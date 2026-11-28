@@ -360,6 +360,36 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "campus-arcedo",
+    "track": "opo",
+    "lessonId": "op2m1",
+    "title": "diseño jerárquico",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/campus-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "capa4-arcedo",
+    "track": "opo",
+    "lessonId": "op4m2",
+    "title": "load balancer",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/capa4-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "capa7-arcedo",
+    "track": "opo",
+    "lessonId": "op4m3",
+    "title": "balanceador",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/capa7-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "capas-halden",
     "track": "secplus",
     "lessonId": "sp4m7",
@@ -430,6 +460,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 402
       }
     ]
+  },
+  {
+    "id": "categoria-arcedo",
+    "track": "opo",
+    "lessonId": "op6m2",
+    "title": "Esquema Nacional de Seguridad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/categoria-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "cia-halden",
@@ -552,6 +592,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 183
       }
     ]
+  },
+  {
+    "id": "conformidad-arcedo",
+    "track": "opo",
+    "lessonId": "op6m4",
+    "title": "Esquema Nacional de Seguridad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/conformidad-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "controles-halden",
@@ -711,6 +761,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "datos-arcedo",
+    "track": "opo",
+    "lessonId": "op6m5",
+    "title": "RGPD",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/datos-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "datos-halden",
     "track": "secplus",
     "lessonId": "sp3m6",
@@ -738,6 +798,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 171
       }
     ]
+  },
+  {
+    "id": "dhcp-arcedo",
+    "track": "opo",
+    "lessonId": "op3m3",
+    "title": "DORA",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/dhcp-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "diamond-e7",
@@ -776,6 +846,26 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "dns-ad-arcedo",
+    "track": "opo",
+    "lessonId": "op3m2",
+    "title": "DNS interno",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/dns-ad-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "dns-arcedo",
+    "track": "opo",
+    "lessonId": "op3m1",
+    "title": "resolución recursiva",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/dns-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "documentos-halden",
     "track": "secplus",
     "lessonId": "sp5m1",
@@ -803,6 +893,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 191
       }
     ]
+  },
+  {
+    "id": "ens-arcedo",
+    "track": "opo",
+    "lessonId": "op6m1",
+    "title": "Esquema Nacional de Seguridad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/ens-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "examen-halden",
@@ -945,6 +1045,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "firma-arcedo",
+    "track": "opo",
+    "lessonId": "op6m7",
+    "title": "firma electrónica avanzada",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/firma-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "fisica-halden",
     "track": "secplus",
     "lessonId": "sp1m4",
@@ -1038,6 +1148,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "gobierno-arcedo",
+    "track": "opo",
+    "lessonId": "op6m6",
+    "title": "Esquema Nacional de Seguridad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/gobierno-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "hilos-pelicula",
     "track": "gcti",
     "lessonId": "s2m4",
@@ -1072,6 +1192,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 437
       }
     ]
+  },
+  {
+    "id": "hora-arcedo",
+    "track": "opo",
+    "lessonId": "op3m4",
+    "title": "NTPv4",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/hora-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "ia-operaciones",
@@ -1255,6 +1385,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 192
       }
     ]
+  },
+  {
+    "id": "ipsec-arcedo",
+    "track": "opo",
+    "lessonId": "op2m2",
+    "title": "VPN IPsec",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/ipsec-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "ir-halden",
@@ -1451,6 +1591,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "medidas-arcedo",
+    "track": "opo",
+    "lessonId": "op6m3",
+    "title": "Esquema Nacional de Seguridad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/medidas-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "mitigacion-halden",
     "track": "secplus",
     "lessonId": "sp2m8",
@@ -1478,6 +1628,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 173
       }
     ]
+  },
+  {
+    "id": "mpls-sara-arcedo",
+    "track": "opo",
+    "lessonId": "op2m5",
+    "title": "MPLS",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/mpls-sara-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "muestra-candidatos",
@@ -1572,6 +1732,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 182
       }
     ]
+  },
+  {
+    "id": "nueves-arcedo",
+    "track": "opo",
+    "lessonId": "op4m1",
+    "title": "disponibilidad",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/nueves-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "operaciones-gobierno",
@@ -1790,6 +1960,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "proxy-arcedo",
+    "track": "opo",
+    "lessonId": "op3m5",
+    "title": "proxy directo",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/proxy-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "recuperacion-halden",
     "track": "secplus",
     "lessonId": "sp3m7",
@@ -1846,6 +2026,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "remoto-arcedo",
+    "track": "opo",
+    "lessonId": "op2m3",
+    "title": "VPN",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/remoto-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "roles-halden",
     "track": "secplus",
     "lessonId": "sp5m2",
@@ -1885,6 +2075,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "chapters": []
   },
   {
+    "id": "salud-arcedo",
+    "track": "opo",
+    "lessonId": "op4m4",
+    "title": "health checks",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/salud-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "sandbox-muestra",
     "track": "gcti",
     "lessonId": "s3m2",
@@ -1911,6 +2111,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 186
       }
     ]
+  },
+  {
+    "id": "sdwan-arcedo",
+    "track": "opo",
+    "lessonId": "op2m4",
+    "title": "WAN definida por software",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/sdwan-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "secretos-codigo",
@@ -2138,6 +2348,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "tls-arcedo",
+    "track": "opo",
+    "lessonId": "op4m5",
+    "title": "descarga de TLS",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/tls-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "tokens-correo",
     "track": "secplus",
     "lessonId": "sp4m8",
@@ -2321,11 +2541,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "wan-wifi-arcedo",
     "track": "opo",
     "lessonId": "op1m5",
-    "title": "MPLS",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/wan-wifi-arcedo/video.json",
-    "chapters": []
+    "title": "WAN y wifi: el carril, los canales y el director",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "9lfwX1PgpaA",
+    "poster": "videos/wan-wifi-arcedo-poster.png",
+    "transcript": "videos/wan-wifi-arcedo-transcript.txt",
+    "captions": "videos/wan-wifi-arcedo-captions.vtt",
+    "durationSeconds": 326,
+    "verifiedAgainst": "videos/wan-wifi-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "wifi-halden",
