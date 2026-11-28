@@ -141,7 +141,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Volvemos al Consorcio. El balanceador manda cada petición a su grupo según el nombre que trae dentro, la cabecera Host. Y tiene un certificado para cada web. ¿Con qué elige cuál enseñar?",
+      "text": "<curious> {q2}Volvemos al Consorcio. El balanceador manda cada petición a su grupo según la cabecera Host. Y tiene un certificado para cada web. ¿Con qué elige cuál enseñar?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -202,7 +202,7 @@
     {
       "id": "s06-04",
       "scene": "s06-mutuo",
-      "text": "<engaging> {note}Así que el balanceador le pasa una nota, una cabecera con el certificado que ha comprobado. {trust}Y, como con la dirección del cliente, el servidor solo se cree esa nota si viene del balanceador.",
+      "text": "<engaging> {note}Así que el balanceador le pasa una nota, una cabecera con el certificado que ha comprobado. {trust}Y, como pasaba con la dirección del cliente en la lección anterior, el servidor solo debe creerse esa nota si viene del balanceador.",
       "pauseAfterMs": 300
     },
     {
@@ -214,7 +214,7 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Cerramos con una nota falsa. Un balanceador termina el TLS y pide certificado. Una petición le llega con la cabecera de la nota ya puesta por el cliente. ¿Qué hace con ella?",
+      "text": "<intrigued> {q3}Cerramos con la nota del certificado. Un balanceador termina el TLS y pide certificado. Una petición le llega con la cabecera de la nota ya puesta por el cliente. ¿Qué hace con ella?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",

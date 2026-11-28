@@ -55,7 +55,7 @@
     {
       "id": "s02-04",
       "scene": "s02-nueves",
-      "text": "<engaging> {month}Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. {base}Así que, cuando des una cifra, di siempre si cuentas por año o por mes.",
+      "text": "<engaging> {month}Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. {base}Así que, cuando des una cifra, di siempre la base: por año o por mes, y de cuántos días.",
       "pauseAfterMs": 300
     },
     {
@@ -152,7 +152,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo hace volver en una hora. ¿Cuál gana?",
+      "text": "<curious> {q2}Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo hace volver en una hora. ¿Cuál deja más disponibilidad?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -286,7 +286,7 @@
     {
       "id": "s08-03",
       "scene": "s08-comparten",
-      "text": "<thoughtful> {calc}Con cifras de ejemplo, la cuenta sale clara. Casi todo el tiempo parado la ponen la línea y el encaminador, que no están doblados.",
+      "text": "<thoughtful> {calc}Con cifras de ejemplo, la cuenta sale clara. Casi todo el tiempo parado lo ponen la línea y el encaminador, que no están doblados.",
       "pauseAfterMs": 300
     },
     {
@@ -347,7 +347,7 @@
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}Con fuente propia, cada uno aguanta que se rompa la suya, pero los dos siguen en la misma sala. {backup}En el Consorcio, compartir edificio se quitaría con un CPD de respaldo en otro, y hoy no lo tiene.",
+      "text": "<firm> {trap-4}Con fuente propia, si se rompe una, el otro sigue, pero los dos están en la misma sala. {backup}En el Consorcio, compartir edificio se quitaría con un CPD de respaldo en otro, y hoy no lo tiene.",
       "pauseAfterMs": 1200
     },
     {
@@ -377,7 +377,7 @@
     {
       "id": "s10-05",
       "scene": "s10-latido",
-      "text": "<engaging> {take}Si decide que ha muerto, se queda con esa dirección. {split}Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
+      "text": "<engaging> {take}Si decide que se ha ido, se queda con la dirección del servicio. {split}Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
       "pauseAfterMs": 400
     },
     {

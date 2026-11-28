@@ -69,7 +69,7 @@
     {
       "id": "s04-umbrales",
       "chapter": 2,
-      "title": "Tres llamadas perdidas",
+      "title": "Tres timbrazos sin respuesta",
       "targetSec": 52,
       "wordBudget": 140,
       "goal": "Los cuatro mandos de una comprobación activa en una ficha: «intervalo · cada cuánto», «timeout · cuánto espera», «umbral de bajada · fallos seguidos para salir», «umbral de subida · aciertos seguidos para volver» (`knobs`); se resaltan el de bajada (`fall`) y el de subida (`rise`). La imagen, rotulada «imagen · no es el Consorcio»: el timbre de la tienda; un timbrazo sin que abran no basta, al tercero seguido se marca «¿cerrada?» (`call`). El grupo «sede»: «intervalo 2 s · 3 fallos para salir · 2 aciertos para volver» (`sede2`), con el rótulo «copiados de los valores por defecto de HAProxy 3.4 (inter 2000 ms, fall 3, rise 2) · valor del fabricante · el ADC del Consorcio no es HAProxy» (`vendor`). Justo después, rótulo «sin norma: cada cifra es de un fabricante» con dos ejemplos en pantalla, «HAProxy 3.4: 2 s, 3, 2» y «AWS ALB: 30 s, 2, 5» (`norm`). Una línea de tiempo: «t = 0 s última comprobación buena; el servidor cae» · «2 s 1.er fallo» · «4 s 2.º fallo» (`count`) · «6 s 3.er fallo → fuera del reparto» (`six`); debajo, «vuelta: 2 × 2 s = 4 s como máximo» (`four`), y en pequeño «peor caso, contando solo intervalos · si el servidor no contesta, cada comprobación agota antes su tiempo de espera». Un servidor saturado que contesta a ratos (`flap`) y entra y sale del grupo, y cada vez que entra recibe de golpe su carga (`inout`); rótulo «vaivén · flapping»",
@@ -125,7 +125,7 @@
       "title": "Peso cero",
       "targetSec": 38,
       "wordBudget": 95,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: el control de peso de un servidor de otra red a media luz, en «0», con la nota «HAProxy 3.4 · peso 0: sin reparto, sí conexiones persistentes · valor del fabricante». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (siguen en ese servidor; solo deja de recibir gente nueva) y en `trap-3` la trampa (pierden la sesión). Vuelve la persiana a media altura en una línea, «peso 0: otra forma de drenar» (`same`). Sin tarjeta de examen en esta escena",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: el control de peso de un servidor de otra red a media luz, en «0», con la nota «HAProxy 3.4 · peso 0: sin reparto, sí conexiones persistentes, se sigue comprobando (si tiene check) · valor del fabricante». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (siguen en ese servidor; solo deja de recibir gente nueva) y en `trap-3` la trampa (pierden la sesión). Vuelve la persiana a media altura en una línea, «peso 0: otra forma de drenar» (`same`). Sin tarjeta de examen en esta escena",
       "requiredCues": [
         "q3",
         "ok-3",

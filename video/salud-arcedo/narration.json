@@ -105,7 +105,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Sacarlo exigiría ver la página de error, y el balanceador no la ve. Solo mira el código. {rule-a}O sea, que mira el código, no la página.",
+      "text": "<firm> {trap-1}Sacarlo exigiría ver la página de error, y el balanceador no la ve. {rule-a}Mira el código, no la página.",
       "pauseAfterMs": 700
     },
     {
@@ -165,7 +165,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, con cronómetro, en un balanceador que no es el nuestro. Pregunta cada dos segundos. Un fallo saca a un servidor, y un acierto lo devuelve. Uno saturado entra y sale sin parar. ¿Qué cambio lo frena?",
+      "text": "<curious> {q2}Ahora, con cronómetro, en un balanceador que no es el de la sede. Pregunta cada dos segundos. Un fallo saca a un servidor, y un acierto lo devuelve. Uno saturado entra y sale sin parar. ¿Qué cambio lo frena?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",

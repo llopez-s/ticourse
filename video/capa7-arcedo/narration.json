@@ -162,8 +162,8 @@
         "q": "¿Qué pasa con las conexiones que les llegan?",
         "options": [
           "El servidor detecta la cabecera y ya ve la IP del cliente",
-          "El servidor no la entiende, la salta y sigue con la IP del balanceador",
-          "El servidor recibe delante de los datos algo que no espera ni entiende",
+          "El servidor la reconoce, la salta y sigue con la IP del balanceador",
+          "El servidor la lee como parte de los datos, que dejan de tener sentido",
           "El balanceador la convierte en una cabecera Forwarded"
         ],
         "answer": 2,
@@ -273,7 +273,7 @@
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Balanceo",
-        "text": "Hash de la IP: un servidor más rompe sesiones en memoria",
+        "text": "Hash simple de IP: un servidor más rompe las sesiones",
         "at": "rule-c",
         "holdSec": 5
       }
