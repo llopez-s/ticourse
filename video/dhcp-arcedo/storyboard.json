@@ -126,7 +126,7 @@
       "title": "Las mesas electorales",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "DHCP1 y DHCP2 juntos en el CPD, unidos por una línea: «conmutación por error · Windows Server» (`pair`). Una barra de 0 a 255 partida en dos mitades, una para cada servidor: «hash del identificador del cliente (o de chaddr) · RFC 3074 · valores 0–255» (`split`). Imagen rotulada «imagen · no es el Consorcio»: dos mesas electorales con carteles «A–L» y «M–Z» (`windows`). Una tabla de tres filas aparece por partes: «protocolo de conmutación por error DHCPv4 · draft-ietf-dhc-failover-12 · caducado en 2003 · nunca fue RFC» y «algoritmo de reparto · RFC 3074» (`draft`); después, «load balance 50:50 (modo por defecto) · hot standby con reserva del 5 % · TCP 647 · valores de Microsoft», y en pequeño «la RFC 8156 es solo para DHCPv6» (`vendor`). Por último, la SVI con sus dos flechas, a 10.20.72.21 y a 10.20.72.22: «cada relay, dos destinos» (`both`); si se borra una, DHCP1 cae y los puestos nuevos se quedan esperando",
+      "goal": "DHCP1 y DHCP2 juntos en el CPD, unidos por una línea: «conmutación por error · Windows Server» (`pair`). Una rejilla de 256 casillas, de 0 a 255, coloreadas de dos colores, la mitad para cada servidor, con el rótulo «la mitad de los valores para cada uno (no tienen por qué ser seguidos)»: «hash del identificador del cliente (o de chaddr) · RFC 3074 · valores 0–255» (`split`). Imagen rotulada «imagen · no es el Consorcio»: dos mesas electorales con carteles «A–L» y «M–Z» (`windows`). Una tabla de tres filas aparece por partes: «protocolo de conmutación por error DHCPv4 · draft-ietf-dhc-failover-12 · caducado en 2003 · nunca fue RFC» y «algoritmo de reparto · RFC 3074» (`draft`); después, «load balance 50:50 (modo por defecto) · hot standby con reserva del 5 % · TCP 647 · valores de Microsoft», y en pequeño «la RFC 8156 es solo para DHCPv6» (`vendor`). Por último, la SVI con sus dos flechas, a 10.20.72.21 y a 10.20.72.22: «cada relay, dos destinos» (`both`); si se borra una, DHCP1 cae y los puestos nuevos se quedan esperando",
       "requiredCues": [
         "pair",
         "split",
@@ -142,7 +142,7 @@
       "title": "¿Quién contesta?",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: las dos mesas electorales a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el que asigna el hash) y en `trap-3` la trampa (los dos). Vuelve la barra de 0 a 255: el identificador del portátil cae en una mitad, solo ese servidor envía el DHCPOFFER y el otro se queda con el sobre sin abrir; rótulo «llega a los dos · contesta uno» (`rule-c`). Sin tarjeta: la de la conmutación por error ya salió en s07",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: las dos mesas electorales a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el que asigna el hash) y en `trap-3` la trampa (los dos). Vuelve la rejilla de 0 a 255: el número del portátil se enciende en una casilla del color de un servidor, solo ese servidor envía el DHCPOFFER y el otro se queda con el sobre sin abrir; rótulo «llega a los dos · contesta uno» (`rule-c`). Sin tarjeta: la de la conmutación por error ya salió en s07",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -156,7 +156,7 @@
       "title": "El cartel del comedor",
       "targetSec": 55,
       "wordBudget": 149,
-      "goal": "Cambio de decorado, rotulado arriba «otra red · el Consorcio no tiene prefijo IPv6» (`v6`). Un encaminador emite un anuncio con el prefijo «2001:db8:0:1::/64 · flag A (autónomo): vale para SLAAC», y un equipo se monta la dirección con él (`pfx`): «SLAAC · RFC 4862» (`slaac`). El anuncio se abre como una ficha: «Router Advertisement · RFC 4861 §4.2 · flag M · flag O» (`ra`). Imagen rotulada «imagen · no es el Consorcio»: el cartel de un comedor con dos casillas, «te servimos el plato» y «pan y cubiertos; el plato, del bufé»; se marca la primera (`sign`) y después solo la segunda (`sign2`). Tabla de tres filas que entra al ritmo de la voz: «M = 1 · direcciones por DHCPv6 (O, redundante)» (`m`), «M = 0, O = 1 · otra configuración por DHCPv6, p. ej. DNS · Information-request» (`o`), «M = 0, O = 0 · nada por DHCPv6» (`none`). Al lado, en pequeño: «DHCPv6 · RFC 9915 (enero de 2026, obsoleta la 8415) · cliente UDP 546 · servidor y relay 547 · Solicit a ff02::1:2». Por último, el anuncio lleva una flecha hacia el equipo: «la puerta de enlace llega por el RA (Router Lifetime)» (`gw`)",
+      "goal": "Cambio de decorado, rotulado arriba «otra red · el Consorcio no tiene prefijo IPv6» (`v6`). Un encaminador emite un anuncio con el prefijo «2001:db8:0:1::/64 · flag A (autónomo): vale para SLAAC», y un equipo se monta la dirección con él (`pfx`): «SLAAC · RFC 4862» (`slaac`). El anuncio se abre como una ficha: «Router Advertisement · RFC 4861 §4.2 · flag M · flag O» (`ra`). Imagen rotulada «imagen · no es el Consorcio»: un comedor con las letras M y O encima: con la M, un camarero sirve el plato (`sign`); con solo la O, el plato se coge del bufé y en la barra dan pan y cubiertos (`sign2`). Tabla de tres filas que entra al ritmo de la voz: «M = 1 · direcciones por DHCPv6 (O, redundante)» (`m`), «M = 0, O = 1 · otra configuración por DHCPv6, p. ej. DNS · Information-request» (`o`), «M = 0, O = 0 · nada por DHCPv6» (`none`). Al lado, en pequeño: «DHCPv6 · RFC 9915 (enero de 2026, obsoleta la 8415) · cliente UDP 546 · servidor y relay 547 · Solicit a ff02::1:2». Por último, el anuncio lleva una flecha hacia el equipo: «la puerta de enlace llega por el RA (Router Lifetime)» (`gw`)",
       "requiredCues": [
         "v6",
         "pfx",
@@ -176,7 +176,7 @@
       "title": "Las dos casillas apagadas",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: el cartel del comedor con las dos casillas vacías, a media luz, y el rótulo «otra red». Cuenta atrás de 5 s. En `ok-4` se marca la correcta (SLAAC y nada por DHCPv6) y en `trap-4` la trampa (los DNS por DHCPv6 sin estado). Vuelve la tabla de s09 con la fila «M = 0, O = 0 · nada por DHCPv6» resaltada y una nota al lado: «los DNS pueden llegar en el propio RA · opción RDNSS, tipo 25, RFC 8106» (`rule-d`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: el comedor con las letras M y O apagadas, a media luz, y el rótulo «otra red». Cuenta atrás de 5 s. En `ok-4` se marca la correcta (SLAAC y nada por DHCPv6) y en `trap-4` la trampa (los DNS por DHCPv6 sin estado). Vuelve la tabla de s09 con la fila «M = 0, O = 0 · nada por DHCPv6» resaltada y una nota al lado: «los DNS pueden llegar en el propio RA · opción RDNSS, tipo 25, RFC 8106» (`rule-d`), y entra la tarjeta",
       "requiredCues": [
         "q4",
         "ok-4",
@@ -206,7 +206,7 @@
       "title": "¿Qué pasa por la boca de un puesto?",
       "targetSec": 34,
       "wordBudget": 92,
-      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: el andén con la cabina a media luz, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (DHCPDISCOVER) y en `trap-5` la trampa (DHCPNAK). Vuelve el conmutador con dos columnas en el puerto de usuario: «de cliente a servidor · pasa: DISCOVER, REQUEST, DECLINE, RELEASE, INFORM» y «de servidor a cliente · se tira: OFFER, ACK, NAK» (`rule-e`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: el andén con la cabina a media luz, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (DHCPDISCOVER) y en `trap-5` la trampa (DHCPNAK). Vuelve el conmutador con dos columnas en el puerto de usuario: «de cliente a servidor · el DHCP-Trust no los frena: DISCOVER, REQUEST, DECLINE, RELEASE, INFORM» y «de servidor a cliente · se tiran: OFFER, ACK, NAK» (`rule-e`), y entra la tarjeta",
       "requiredCues": [
         "q5",
         "ok-5",
@@ -220,7 +220,7 @@
       "title": "Cinco frases",
       "targetSec": 34,
       "wordBudget": 92,
-      "goal": "Cinco ideas, cada una con su icono (la terraza · el libro · el conserje con sus dos teléfonos · el cartel del comedor · la cabina de megafonía) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Si un puesto no recibe dirección, sigue el camino de su pregunta: del puesto al relay y del relay al servidor» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Cinco ideas, cada una con su icono (la terraza · el libro · el conserje con sus dos teléfonos · el comedor con la M y la O · la cabina de megafonía) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Si un puesto no recibe dirección, sigue el camino de su pregunta: del puesto al relay y del relay al servidor» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

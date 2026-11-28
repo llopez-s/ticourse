@@ -27,7 +27,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Es la otra cara del DNS. {promise}Hoy, qué nombres se ven desde fuera, cómo encuentra un puesto a su servidor y por qué firmar no es cifrar.",
+      "text": "<confident> {title}Es la otra cara del DNS. {promise}Toca ver qué nombres se ven desde fuera, cómo encuentra un puesto a su servidor y por qué firmar no es cifrar.",
       "pauseAfterMs": 400
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "s02-03",
       "scene": "s02-dentro-fuera",
-      "text": "<warm> {book}Es como el listín de teléfonos. {internal}El otro es la agenda interna de la casa, y solo la tienen dos servidores del CPD.",
+      "text": "<warm> {book}Ese es el listín de teléfonos. {internal}El otro es la agenda interna de la casa, y solo la tienen dos servidores del CPD.",
       "pauseAfterMs": 300
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Mira este atajo. Con prisas, un técnico apunta el servidor de expedientes en la zona pública, con su dirección interna. Desde la sede funciona. ¿Qué problema ha creado?",
+      "text": "<intrigued> {q1}Mira este atajo. Con prisas, un técnico apunta el servidor de expedientes en el listín, la zona pública, con su dirección interna. Desde la sede funciona. ¿Qué problema ha creado?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -83,7 +83,7 @@
         "scenario": "Con prisas, un técnico da de alta el servidor de expedientes en la zona pública del proveedor, con su dirección interna. Desde la sede funciona.",
         "q": "¿Qué problema crea ese registro?",
         "options": [
-          "Que el servidor de expedientes queda abierto a Internet",
+          "Que desde Internet ya se puede conectar al servidor de expedientes",
           "Que toda la zona interna queda publicada en Internet",
           "Que desde Internet se ven un nombre y una dirección internos",
           "Que DC1 y DC2 dejan de reenviar al operador lo que no es suyo"
@@ -106,8 +106,8 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo que más tienta es pensar que el servidor queda abierto. Pero una dirección privada no se alcanza desde Internet. {rule-a}No se llega, pero se ve.",
-      "pauseAfterMs": 1700,
+      "text": "<firm> {trap-1}Conectarse desde fuera no se puede, porque una dirección privada no se alcanza desde Internet. {rule-a}No se llega, pero se ve.",
+      "pauseAfterMs": 2100,
       "exam": {
         "objective": "Servicios de red",
         "text": "Los nombres internos, solo en el DNS interno",
@@ -136,13 +136,13 @@
     {
       "id": "s04-04",
       "scene": "s04-srv",
-      "text": "<warm> {desk}Piensa en las cajas de un súper. {prio}La prioridad dice qué cajas atienden primero, y gana el número más bajo. {weight}El peso reparte la cola entre las del mismo número.",
+      "text": "<warm> {desk}Pasa como en un súper. {prio}Las cajas de reserva solo abren si las principales están cerradas. Eso es la prioridad, y gana el número más bajo. {weight}El peso reparte la cola entre las abiertas.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
       "scene": "s04-srv",
-      "text": "<calm> {arcedo}En el ejemplo de la lección, los dos controladores empatan en todo. {found}Así que los puestos se reparten entre ellos.",
+      "text": "<calm> {arcedo}En la lección, los dos controladores empatan en todo. {found}Así que los puestos se reparten entre ellos.",
       "pauseAfterMs": 300
     },
     {
@@ -154,7 +154,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, una caja de reserva. Supón que suben a diez la prioridad del segundo controlador, y el primero sigue en cero. Los dos pesan igual y funcionan. ¿Adónde van los puestos?",
+      "text": "<curious> {q2}Ahora, toca mover un número. Supón que suben a diez la prioridad del segundo controlador, y el primero sigue en cero. Los dos pesan igual y funcionan. ¿Adónde van los puestos?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -185,7 +185,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Que pesen igual despista, porque el peso solo reparte entre los que empatan en prioridad. {rule-b}Primero manda la prioridad, y después el peso.",
+      "text": "<firm> {trap-2}El peso solo reparte entre los que empatan en prioridad, y aquí no empatan. {rule-b}Primero manda la prioridad, y después el peso.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
@@ -197,13 +197,13 @@
     {
       "id": "s06-01",
       "scene": "s06-firma-cifra",
-      "text": "<clear> {fake}Y ahora, la firma y el cifrado. Imagina que alguien, por el camino, cambia una respuesta del DNS. El puesto acabaría en un servidor ajeno.",
+      "text": "<clear> {fake}Y ahora, la firma y el cifrado. Imagina que alguien cuela una respuesta falsa en el resolutor. Todos los que le preguntan acabarían en un servidor ajeno.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
       "scene": "s06-firma-cifra",
-      "text": "<steady> {dnssec}Para eso existe DNSSEC. La zona firma sus registros, y el resolutor que valida comprueba que vienen de su dueño y que nadie los ha tocado.",
+      "text": "<steady> {dnssec}Para eso, la zona firma sus registros. El resolutor que valida comprueba que vienen de su dueño y que nadie los ha tocado. Eso es DNSSEC.",
       "pauseAfterMs": 300
     },
     {
@@ -239,7 +239,7 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Queda una, y va de sobres. Imagina que los puestos ya preguntan a su servidor con DNS sobre TLS, y que él sigue reenviando al operador como siempre. ¿Dónde se pueden leer aún las consultas?",
+      "text": "<intrigued> {q3}Y la última, con sobre. Imagina que los puestos ya preguntan a su servidor con DNS sobre TLS, y que él sigue reenviando al operador como siempre. ¿Dónde se pueden leer aún las consultas?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -270,7 +270,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Lo de principio a fin suena bien, pero el sobre se abre en el primer resolutor. {hop2}Lo que ese servidor reenvía después ya es otro tramo.",
+      "text": "<firm> {trap-3}De principio a fin, no. El sobre de DNS sobre TLS se abre en el primer resolutor. {hop2}Lo que ese servidor reenvía después ya es otro tramo.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Servicios de red",
@@ -282,7 +282,7 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Lo esencial, en tres líneas. {rule-1}Lo de dentro, en el DNS de dentro. Lo demás, se reenvía.",
+      "text": "<cheerful> {recap}Cerramos la agenda. {rule-1}Lo de dentro, en el DNS de dentro. Lo demás, se reenvía.",
       "pauseAfterMs": 250
     },
     {
@@ -294,7 +294,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Ante una protección del DNS, pregúntate si evita que lo cambien o que lo lean. {next}La práctica sigue {endcard}en las preguntas de la lección.",
+      "text": "<engaging> {phrase}Toda protección del DNS responde a una duda. ¿Evita que lo cambien, o que lo lean? {next}La práctica sigue {endcard}en las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

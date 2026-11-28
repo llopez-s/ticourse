@@ -26,13 +26,13 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Lo hace el DNS, sin que el Consorcio mueva un dedo. {promise}Vamos a ver quién pregunta a quién, cuánto se recuerda una respuesta y cómo se copia la zona.",
+      "text": "<confident> {title}Lo hace el DNS, sin que el Consorcio mueva un dedo. {promise}Veamos quién pregunta a quién, cuánto se recuerda una respuesta y cómo se copia la zona.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-recursiva",
-      "text": "<clear> {stub}Empecemos por el portátil de la vecina. No sabe buscar nombres, así que le pasa el encargo entero a un resolutor, el de su operador.",
+      "text": "<clear> {stub}Empecemos por el portátil de la vecina. No sabe ir de servidor en servidor, así que le pasa el encargo entero a un resolutor, el de su operador.",
       "pauseAfterMs": 300
     },
     {
@@ -44,13 +44,13 @@
     {
       "id": "s02-03",
       "scene": "s02-recursiva",
-      "text": "<thoughtful> {root}Mientras, la gestora va de ventanilla en ventanilla. La raíz no sabe la dirección, pero le dice a quién preguntar, y la siguiente, igual. {referral}Cada «pregunta allí» es una remisión.",
+      "text": "<thoughtful> {root}Mientras, la gestora va de ventanilla en ventanilla. La primera, la raíz, no sabe la dirección, pero le dice a quién preguntar, y la siguiente, igual. {referral}Cada «pregunta allí» es una remisión.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-recursiva",
-      "text": "<steady> {iterative}Ir así, de servidor en servidor siguiendo remisiones, es la forma iterativa. {auth}Al final contesta el servidor del proveedor, que sí conoce la zona.",
+      "text": "<steady> {iterative}Ir así, de servidor en servidor siguiendo remisiones, es la forma iterativa. {auth}Al final contesta el del proveedor, que guarda la zona, los nombres del Consorcio.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Servicios de red",
@@ -68,7 +68,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}¿Te atreves con esta? Al resolutor le llega la dirección del proveedor, con la marca de autoritativa puesta. Y se la pasa al equipo de la vecina. ¿Cómo va esa marca en lo que recibe?",
+      "text": "<intrigued> {q1}¿Te atreves con esta? Al resolutor le llega la dirección del proveedor, con la marca de autoritativa puesta. Y se la pasa al equipo de la vecina. ¿Le llega con la marca o sin ella?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -93,13 +93,13 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}A cero. Esa marca solo la pone un servidor de la zona, y el resolutor del operador no lo es.",
+      "text": "<confident> {ok-1}Sin ella. Esa marca solo la pone un servidor de la zona, y el resolutor del operador no lo es.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Copiar el uno del proveedor es lo que pide el cuerpo, pero quien contesta al equipo es otro. {rule-a}O sea, el dato es bueno, pero la respuesta no es autoritativa.",
+      "text": "<firm> {trap-1}Dejar la marca del proveedor es lo que pide el cuerpo, pero quien contesta al equipo es otro. {rule-a}O sea, el dato es bueno, pero la respuesta no es autoritativa.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
@@ -111,7 +111,7 @@
     {
       "id": "s04-01",
       "scene": "s04-cache",
-      "text": "<clear> {notebook}Volvamos a la gestora. Lo que le cuentan en cada ventanilla lo apunta en su libreta, para no repetir el viaje. {cache}Esa libreta es la caché del resolutor.",
+      "text": "<clear> {notebook}Volvamos a la gestora. Lo que le cuentan en cada ventanilla lo apunta en su libreta. {cache}Esa libreta es la caché del resolutor.",
       "pauseAfterMs": 300
     },
     {
@@ -123,7 +123,7 @@
     {
       "id": "s04-03",
       "scene": "s04-cache",
-      "text": "<thoughtful> {hour}En la zona del Consorcio, ese plazo es de una hora. {change}Si mañana cambia la dirección de su web, durante una hora habrá resolutores que den la antigua.",
+      "text": "<thoughtful> {hour}En la zona del Consorcio, ese plazo es de una hora. {change}Si mañana cambia la dirección de su web, durante una hora como mucho habrá resolutores que den la antigua.",
       "pauseAfterMs": 300
     },
     {
@@ -135,7 +135,7 @@
     {
       "id": "s04-05",
       "scene": "s04-cache",
-      "text": "<warm> {soa}Con la negativa llega el registro que abre la zona. {min}Y dura el menor de dos números, uno de sus campos y su propio TTL. {fifteen}En el Consorcio, quince minutos.",
+      "text": "<warm> {soa}Con la negativa llega el registro que abre la zona, que trae dos plazos. {min}Y la negativa dura el más corto de los dos. {fifteen}En el Consorcio, quince minutos.",
       "pauseAfterMs": 400,
       "exam": {
         "objective": "Servicios de red",
@@ -147,7 +147,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, una de libreta. Desde fuera, alguien pide la dirección IPv6 de la web del Consorcio. El nombre existe, pero el Consorcio no tiene IPv6. ¿Qué contesta el proveedor?",
+      "text": "<curious> {q2}Ahora, a la libreta. Desde fuera, alguien pide la dirección IPv6 de la web del Consorcio. El nombre existe, pero el Consorcio no tiene IPv6. ¿Qué contesta el proveedor?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -178,7 +178,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}El código de nombre inexistente despista, pero ese es para cuando no hay nombre. {rule-b}Y la libreta apunta las dos negativas el mismo cuarto de hora.",
+      "text": "<firm> {trap-2}El código de nombre inexistente es para cuando no hay nombre, y aquí lo hay. {rule-b}Y las dos negativas se apuntan el mismo cuarto de hora.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
@@ -208,7 +208,7 @@
     {
       "id": "s06-04",
       "scene": "s06-copias",
-      "text": "<engaging> {notify}Para no esperar, el primario avisa de que hay cambios. Pero el aviso solo adelanta la mirada, porque manda el número.",
+      "text": "<engaging> {notify}Para no esperar, el primario avisa de que hay cambios. Pero el aviso solo hace que mire antes, porque manda el número.",
       "pauseAfterMs": 300
     },
     {
@@ -237,7 +237,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "El secundario de arcedo.example pide un IXFR desde la versión que tiene. El primario ya no guarda las diferencias desde esa versión.",
+        "scenario": "El secundario de arcedo.example pide por TCP un IXFR desde la versión que tiene. El primario ya no guarda las diferencias desde esa versión.",
         "q": "¿Qué hace el primario?",
         "options": [
           "Le manda la zona completa, como en un AXFR",
@@ -263,7 +263,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}El rechazo suena lógico, pero ese código es para quien no tiene permiso para copiar. {full}O sea, si no puede dar solo los cambios, va el manual entero.",
+      "text": "<firm> {trap-3}Un rechazo sería para quien no tiene permiso para copiar, y el secundario lo tiene. {full}O sea, si no puede dar solo los cambios, va el manual entero.",
       "pauseAfterMs": 2300
     },
     {
@@ -281,7 +281,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Si un nombre no da lo que esperas, piensa quién te contesta y desde cuándo lo tiene apuntado. {next}Lo siguiente, {endcard}las preguntas de la lección.",
+      "text": "<engaging> {phrase}Si un nombre no da lo que esperas, piensa quién te contesta y desde cuándo lo tiene apuntado. {next}Y para rematar, {endcard}las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

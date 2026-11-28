@@ -49,7 +49,7 @@
     {
       "id": "s02-03",
       "scene": "s02-dora",
-      "text": "<warm> {terrace}Piensa en una plaza con terrazas. Preguntas en voz alta si hay mesa, y te la ofrece un camarero, o dos.",
+      "text": "<warm> {terrace}En una plaza con terrazas, preguntas en voz alta si hay mesa, y te la ofrece un camarero, o dos.",
       "pauseAfterMs": 300
     },
     {
@@ -104,7 +104,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}El aviso de rechazo engaña, porque suena a decir que no. Pero lo manda el puesto cuando ve que su dirección ya la usa otro equipo.",
+      "text": "<firm> {trap-1}El aviso de declinar no es un no a la oferta. Lo manda el puesto cuando ve que su dirección ya la usa otro equipo.",
       "pauseAfterMs": 250
     },
     {
@@ -164,7 +164,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Saca el reloj. Supón un ámbito de ocho horas que manda sus propios tiempos, tres y seis horas. Un puesto recibe su concesión a las ocho de la mañana, y su servidor no contesta. ¿Cuándo pregunta a todos?",
+      "text": "<curious> {q2}Saca el reloj. Supón una concesión de ocho horas en la que el servidor manda sus propios tiempos, tres y seis horas. Un puesto la recibe a las ocho de la mañana, y su servidor no contesta. ¿Cuándo pide la renovación a todos?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -195,7 +195,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Las tres tientan, porque es la cuenta de siempre. Pero si el servidor manda sus tiempos, valen los suyos.",
+      "text": "<firm> {trap-2}Las tres son la cuenta de siempre, siete octavos de ocho horas. Pero si el servidor manda sus tiempos, valen los suyos.",
       "pauseAfterMs": 250
     },
     {
@@ -219,7 +219,7 @@
     {
       "id": "s06-02",
       "scene": "s06-relay",
-      "text": "<steady> {relay}Por eso la puerta de enlace de la VLAN hace de intermediaria, de agente relay. Recoge la difusión y se la manda directamente al servidor.",
+      "text": "<steady> {relay}Por eso la puerta de enlace de la VLAN hace de intermediaria, de agente relay. Recoge la difusión y se la manda directamente a los servidores.",
       "pauseAfterMs": 250
     },
     {
@@ -231,7 +231,7 @@
     {
       "id": "s06-04",
       "scene": "s06-relay",
-      "text": "<engaging> {gi}Ese portal va en un campo del mensaje, donde el relay escribe su dirección. {scope}Con ella, el servidor sabe de qué subred viene y de qué ámbito sacar la dirección.",
+      "text": "<engaging> {gi}Ese «desde qué portal» va en un campo del mensaje, donde el relay escribe su dirección. {scope}Con ella, el servidor sabe de qué subred viene y de qué reserva de direcciones, el ámbito, sacarla.",
       "pauseAfterMs": 250,
       "exam": {
         "objective": "Servicios de red",
@@ -243,19 +243,19 @@
     {
       "id": "s06-05",
       "scene": "s06-relay",
-      "text": "<steady> {back}Y le responde al relay, que se la pasa al puesto. El conserje hace de ida y de vuelta.",
+      "text": "<steady> {back}Y le responde al relay, que se la pasa al puesto.",
       "pauseAfterMs": 300
     },
     {
       "id": "s07-01",
       "scene": "s07-pareja",
-      "text": "<clear> {pair}En el Consorcio hay dos servidores, en conmutación por error. Si uno cae, el otro sigue.",
+      "text": "<clear> {pair}En el Consorcio hay dos servidores, y si uno cae, el otro sigue. Eso es la conmutación por error.",
       "pauseAfterMs": 250
     },
     {
       "id": "s07-02",
       "scene": "s07-pareja",
-      "text": "<steady> {split}Para no pisarse, se reparten a los clientes. Del identificador de cada uno sacan un número del cero al doscientos cincuenta y cinco, y cada servidor atiende su tramo.",
+      "text": "<steady> {split}Para no pisarse, se reparten a los clientes. Del identificador de cada uno sacan un número del cero al doscientos cincuenta y cinco. Cada servidor atiende la mitad de los números.",
       "pauseAfterMs": 250
     },
     {
@@ -316,19 +316,19 @@
     {
       "id": "s08-02",
       "scene": "s08-p3",
-      "text": "<confident> {ok-3}El que le toque por el reparto. Su número cae en el tramo de uno de los dos, y solo ese contesta.",
+      "text": "<confident> {ok-3}El que le toque por el reparto. Su número es de uno de los dos, y solo ese contesta.",
       "pauseAfterMs": 400
     },
     {
       "id": "s08-03",
       "scene": "s08-p3",
-      "text": "<firm> {trap-3}Que contesten los dos parece lógico, porque a los dos les llega. Pero la mesa ya estaba decidida. {rule-c}Les llega a los dos, y contesta uno.",
+      "text": "<firm> {trap-3}Los dos reciben la petición, pero la mesa ya estaba decidida. {rule-c}Les llega a los dos, y contesta uno.",
       "pauseAfterMs": 500
     },
     {
       "id": "s09-01",
       "scene": "s09-ipv6",
-      "text": "<clear> {v6}Cambiamos de familia. El Consorcio no tiene IPv6, así que esto pasa en otra red.",
+      "text": "<clear> {v6}Cambiamos de familia. El Consorcio no tiene prefijo IPv6, así que esto pasa en otra red.",
       "pauseAfterMs": 250
     },
     {
@@ -346,25 +346,25 @@
     {
       "id": "s09-04",
       "scene": "s09-ipv6",
-      "text": "<warm> {sign}Como el cartel de un comedor. Con la primera casilla marcada, el plato te lo sirven.",
+      "text": "<warm> {sign}Como en un comedor. Con la M, te sirven el plato.",
       "pauseAfterMs": 250
     },
     {
       "id": "s09-05",
       "scene": "s09-ipv6",
-      "text": "<engaging> {sign2}Con solo la segunda, el plato lo coges tú del bufé, y lo que te dan es el pan y los cubiertos.",
+      "text": "<engaging> {sign2}Con solo la O, el plato lo coges tú del bufé, y te dan el pan y los cubiertos.",
       "pauseAfterMs": 300
     },
     {
       "id": "s09-06",
       "scene": "s09-ipv6",
-      "text": "<clear> {m}Pues la M dice que la dirección se pide al DHCP de IPv6. {o}Solo la O, que la dirección la monta el equipo, y al servidor le pide otros datos.",
+      "text": "<clear> {m}Pues la M dice que la dirección se pide al DHCP de IPv6. {o}Con solo la O, el servidor no da la dirección, pero sí otros datos.",
       "pauseAfterMs": 250
     },
     {
       "id": "s09-07",
       "scene": "s09-ipv6",
-      "text": "<steady> {none}Por ejemplo, los servidores de nombres. Y sin ninguna casilla, el servidor no da nada.",
+      "text": "<steady> {none}Y sin ninguna casilla, el servidor no da nada.",
       "pauseAfterMs": 300
     },
     {
@@ -407,7 +407,7 @@
     {
       "id": "s10-03",
       "scene": "s10-p4",
-      "text": "<firm> {trap-4}Pedirle los servidores de nombres suena razonable, pero eso es la O encendida. Si los necesita, pueden venir en el propio anuncio.",
+      "text": "<firm> {trap-4}Los servidores de nombres por DHCP de IPv6 son lo que indica la O encendida. Sin ella, si los necesita, pueden venir en el propio anuncio.",
       "pauseAfterMs": 250
     },
     {
@@ -449,19 +449,19 @@
     {
       "id": "s11-05",
       "scene": "s11-snooping",
-      "text": "<firm> {drop}Una oferta que entra por la boca de un puesto, se tira.",
+      "text": "<firm> {drop}Si una oferta entra por la boca de un puesto, se tira.",
       "pauseAfterMs": 300
     },
     {
       "id": "s11-06",
       "scene": "s11-snooping",
-      "text": "<thoughtful> {norfc}Y no es un estándar, es una función de los conmutadores. El estándar equivalente lo tienes en pantalla.",
+      "text": "<thoughtful> {norfc}Y no es un estándar, es una función de los conmutadores.",
       "pauseAfterMs": 400
     },
     {
       "id": "s12-01",
       "scene": "s12-p5",
-      "text": "<intrigued> {q5}Último reto. Con el snooping activo, por la boca de un puesto normal entra un mensaje de DHCP. ¿Cuál de estos deja pasar?",
+      "text": "<intrigued> {q5}Y para acabar, con el snooping activo, por la boca de un puesto normal entra un mensaje de DHCP. ¿Cuál de estos deja pasar?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -492,7 +492,7 @@
     {
       "id": "s12-03",
       "scene": "s12-p5",
-      "text": "<firm> {trap-5}La negativa del servidor despista, porque no reparte nada. Pero decir que no también es hablar por megafonía.",
+      "text": "<firm> {trap-5}La negativa del servidor no reparte nada, pero es un mensaje de servidor. Decir que no también es hablar por megafonía.",
       "pauseAfterMs": 250
     },
     {
@@ -510,7 +510,7 @@
     {
       "id": "s13-01",
       "scene": "s13-cierre",
-      "text": "<cheerful> {recap}Cinco frases para el examen. {rule-1}Pedir una oferta es rechazar las demás. {rule-2}En el T1 se renueva con el mismo servidor, y en el T2, con cualquiera.",
+      "text": "<cheerful> {recap}Repasamos antes de que caduque la concesión. {rule-1}Pedir una oferta es rechazar las demás. {rule-2}En el T1 se renueva con el mismo servidor, y en el T2, con cualquiera.",
       "pauseAfterMs": 250
     },
     {

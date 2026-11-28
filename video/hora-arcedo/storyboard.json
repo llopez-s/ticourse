@@ -124,7 +124,7 @@
       "title": "La hora falsa",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto» (en el campo tag de la pregunta). Fondo quieto: la casa de s06 a media luz, con el tramo entre Internet y NTP1/NTP2 marcado con una interrogación, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (todos los equipos) y en `trap-3` la trampa (solo los equipos fuera del dominio). Vuelve la casa: la hora falsa entra por el tramo de arriba y baja por las dos ramas, la del dominio a pesar del sello de lacre (`rule-c`); en una esquina, «primer candidato a protegerse: NTS (RFC 8915) · en la lección». Entra la tarjeta",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto» (en el campo tag de la pregunta). Fondo quieto: la casa de s06 a media luz, con el tramo entre Internet y NTP1/NTP2 marcado con una interrogación y un reloj adelantado diez minutos, sin más texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (todos los equipos) y en `trap-3` la trampa (solo los equipos fuera del dominio). Vuelve la casa: la hora adelantada diez minutos (más que los 5 de tolerancia del dominio y menos que los 1000 s de pánico) entra por el tramo de arriba y baja por las dos ramas, la del dominio a pesar del sello de lacre (`rule-c`); en una esquina, «primer candidato a protegerse con NTS (RFC 8915) · en la lección». Entra la tarjeta",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -138,7 +138,7 @@
       "title": "Para llevarte",
       "targetSec": 30,
       "wordBudget": 81,
-      "goal": "Tres ideas, cada una con su icono (la escalera · la carta con cuatro sellos · la casa con dos ventanas hacia fuera) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Cuando dos registros no casen, mira de dónde saca la hora cada uno» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Tres ideas, cada una con su icono (la escalera · la carta con cuatro sellos · la casa con dos ventanas hacia fuera) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Cuando dos registros no casan, antes de buscar al culpable, busca su reloj» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

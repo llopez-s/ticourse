@@ -27,7 +27,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Entre esa toma y cualquier web hay tres controles. {promise}Quién te deja entrar en la red, quién se pone en medio y cómo sabe el navegador por dónde salir.",
+      "text": "<confident> {title}Entre esa toma y cualquier web hay tres paradas. {promise}Quién te deja entrar en la red, quién se pone en medio y cómo sabe el navegador por dónde salir.",
       "pauseAfterMs": 400
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Vamos a comprobarlo. Un puesto del Consorcio, que sí sabe identificarse, acaba de enchufarse y todavía no ha terminado. Con lo básico del estándar, ¿qué deja pasar la toma?",
+      "text": "<intrigued> {q1}Vamos a comprobarlo. Un puesto del Consorcio, que sí sabe identificarse, se acaba de enchufar y aún no ha terminado de hacerlo. Sin extras del fabricante, ¿qué deja pasar la toma?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -100,7 +100,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo de la dirección tiene su lógica, porque sin ella no hay red. Pero primero va la identificación. {rule-a}Toma cerrada, solo se habla con el portal.",
+      "text": "<firm> {trap-1}Sin dirección no hay red, eso es verdad. Pero primero va la identificación. {rule-a}Toma cerrada, solo se habla con el portal.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
@@ -154,7 +154,7 @@
     {
       "id": "s04-07",
       "scene": "s04-proxy",
-      "text": "<confident> {gateway}La norma lo llama gateway, y casi todos, proxy inverso. {intercept}Y el de interceptación lo pone la red sin que nadie lo pida.",
+      "text": "<confident> {gateway}La norma lo llama gateway, y casi todos, proxy inverso. {intercept}Y el de interceptación lo pone la red, sin que el navegador se entere.",
       "pauseAfterMs": 300
     },
     {
@@ -172,17 +172,17 @@
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
         "scenario": "Alguien abre desde casa la sede electrónica sin configurar nada. Delante de los servidores, un equipo del Consorcio elige a cuál va cada petición.",
-        "q": "Según la RFC 9110, ¿qué intermediario es ese equipo?",
+        "q": "¿Qué tipo de intermediario es ese equipo?",
         "options": [
           "Un proxy directo, el que configura el cliente",
           "Un proxy de interceptación, el transparente",
-          "Un gateway, también llamado proxy inverso",
+          "Un gateway (RFC 9110), también llamado proxy inverso",
           "Un túnel, que pasa los bytes sin mirarlos"
         ],
         "answer": 2,
         "trap": 1,
         "why": "Lo pone el dueño del servicio y se presenta como el servidor de origen",
-        "trapWhy": "Al de interceptación le desvía el tráfico la red; este hace de cara del servicio",
+        "trapWhy": "El de interceptación lo pone la red de quien navega, no el dueño del servicio",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -197,7 +197,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}La interceptación tentaba, porque no ha configurado nada. Pero a ese le desvía el tráfico la red, y este se presenta como la sede. {rule-b}Quién lo pone decide el nombre.",
+      "text": "<firm> {trap-2}Que no haya configurado nada no lo convierte en interceptación. A ese lo pone la red de quien navega, y este se presenta como la sede. {rule-b}Quién lo pone decide el nombre.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Servicios de red",
@@ -227,7 +227,7 @@
     {
       "id": "s06-04",
       "scene": "s06-pac",
-      "text": "<engaging> {wpad}O se deja que el navegador busque la lista solo. {ping}Pregunta al servidor de direcciones y, si no, prueba nombres de su dominio, cada vez más cortos.",
+      "text": "<engaging> {wpad}O se deja que el navegador busque la lista solo. {ping}Pregunta al servidor de direcciones y, más tarde, prueba nombres de su dominio, cada vez más cortos.",
       "pauseAfterMs": 300
     },
     {
@@ -245,7 +245,7 @@
     {
       "id": "s06-07",
       "scene": "s06-pac",
-      "text": "<calm> {arcedo}El Consorcio no lo usa, porque acabaría preguntando por un nombre de su zona pública, alojada fuera.",
+      "text": "<calm> {arcedo}El Consorcio no lo usa: por DNS acabaría preguntando por un nombre de su zona pública, alojada fuera.",
       "pauseAfterMs": 400
     },
     {
@@ -259,7 +259,7 @@
         "scenario": "En otra red, los navegadores usan WPAD por DNS. Alguien consigue que el nombre wpad del dominio apunte a un servidor suyo.",
         "q": "¿Qué consigue con eso?",
         "options": [
-          "Leer lo que esos equipos envían por HTTPS",
+          "Leer el contenido cifrado (HTTPS) de esos equipos",
           "Que todos sus nombres resuelvan a ese servidor",
           "Cambiar la dirección que les da el DHCP",
           "Decidir por dónde sale la navegación de esos equipos"
@@ -306,7 +306,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Si una web no abre, repasa la toma, la lista y el proxy. {next}Y ahora, enchúfate tú {endcard}a las preguntas de la lección.",
+      "text": "<engaging> {phrase}Y una web que no abre se repasa igual, parada por parada. {next}Ahora enchúfate tú {endcard}a las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 304,
+  "targetTotalSec": 305,
   "chapters": [
     {
       "n": 1,
@@ -37,8 +37,8 @@
       "id": "s02-recursiva",
       "chapter": 1,
       "title": "La gestora y las ventanillas",
-      "targetSec": 48,
-      "wordBudget": 130,
+      "targetSec": 49,
+      "wordBudget": 132,
       "goal": "El portátil de la vecina, rotulado «resolutor stub · no recorre el árbol», manda una sola consulta al «resolutor recursivo del operador»: «consulta A www.arcedo.example · RD = 1 (pide recursión)» (`stub`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: una gestoría; alguien entrega un trámite en el mostrador y recibe el papel hecho (`gestoria`). Entre el portátil y el resolutor, una sola flecha de ida y una de vuelta, rotulada «recursiva · una pregunta, una respuesta, nunca remisiones» (`recursive`). Después, el resolutor (la gestora) va de ventanilla en ventanilla: «a.root-servers.net» (con una nota pequeña: «13 nombres raíz, de a a m · el resolutor los conoce por las pistas de la raíz») devuelve «remisión · NS de example.»; el servidor del dominio de primer nivel «example.» devuelve «remisión · NS ns1/ns2.proveedor-dns.example.» (`root`). Cada remisión es un papelito con una flecha a la ventanilla siguiente, rotulado «remisión» (`referral`). Las flechas entre resolutor y servidores se rotulan «iterativa · servidor a servidor, siguiendo remisiones» (`iterative`). Por último, «ns1.proveedor-dns.example» contesta «www.arcedo.example. 3600 IN A 203.0.113.10» (`auth`), con un sello «AA = 1 · respuesta autoritativa · la da un servidor de la zona» (`aa`). Lo que el resolutor devuelve al portátil NO se dibuja todavía: el valor de AA en esa respuesta es la pregunta 1",
       "requiredCues": [
         "stub",

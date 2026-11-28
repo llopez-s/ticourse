@@ -20,13 +20,13 @@
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {clocks}En el Consorcio de Arcedo, cada puesto, servidor o conmutador lleva su propio reloj. {title}Y todos tienen que decir la misma hora.",
+      "text": "<curious> {clocks}Cada puesto, servidor o conmutador del Consorcio de Arcedo lleva su propio reloj. {title}Y todos tienen que decir la misma hora.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<serious> {drift}Si uno se va más de cinco minutos, el dominio, tal como viene, no le deja entrar. {logs}Y sus registros ya no casan con los de nadie.",
+      "text": "<serious> {drift}Si uno se va más de cinco minutos, con los ajustes de serie el dominio no le deja entrar. {logs}Y sus registros ya no casan con los de nadie.",
       "pauseAfterMs": 300
     },
     {
@@ -50,7 +50,7 @@
     {
       "id": "s02-03",
       "scene": "s02-estratos",
-      "text": "<steady> {strata}En NTP pasa igual, y cada escalón se llama estrato. {s1}Arriba está la referencia, por ejemplo un receptor GPS, y el servidor que la tiene enchufada es el estrato uno.",
+      "text": "<steady> {strata}En NTP, cada uno de esos pasos se llama estrato. {s1}Arriba está la referencia, por ejemplo un receptor GPS, y el servidor que la tiene enchufada es el estrato uno.",
       "pauseAfterMs": 250
     },
     {
@@ -79,7 +79,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Servicios de red",
-        "scenario": "Supuesto: el Consorcio conecta un receptor GPS directamente a NTP1, que hoy anuncia estrato 2 porque toma la hora de servidores públicos.",
+        "scenario": "Supuesto: el Consorcio conecta un receptor GPS directamente a NTP1, que pasa a tomar la hora de él. Hoy anuncia estrato 2 porque la toma de servidores públicos.",
         "q": "¿Qué estrato anuncia NTP1 con el receptor conectado?",
         "options": [
           "Estrato 0",
@@ -117,7 +117,7 @@
     {
       "id": "s04-01",
       "scene": "s04-marcas",
-      "text": "<clear> {letter}Ahora, cómo se mide lo que se ha ido. Piensa en una carta. La mandas y apuntas, con tu reloj, cuándo sale.",
+      "text": "<clear> {letter}Ahora, cómo se mide lo que se ha ido. Mandas una carta y apuntas, con tu reloj, cuándo sale.",
       "pauseAfterMs": 250
     },
     {
@@ -165,7 +165,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Una carta de otra red. La petición tarda cinco milisegundos en llegar, el servidor, muy cargado, cuarenta en contestar, y la respuesta, otros cinco. ¿Qué retardo calcula el cliente?",
+      "text": "<curious> {q2}Una carta de otra red. La petición tarda cinco milisegundos en llegar. El servidor, muy cargado, tarda cuarenta en contestar. Y la respuesta, otros cinco. ¿Qué retardo calcula el cliente?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -196,7 +196,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Cincuenta es lo que el cliente esperó de verdad, y por eso engaña. Pero el retardo mide solo la red. {rule-b}Lo del servidor no cuenta.",
+      "text": "<firm> {trap-2}Cincuenta es toda la espera del cliente, con el servidor dentro. Pero el retardo mide solo la red. {rule-b}Lo del servidor no cuenta.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
@@ -238,12 +238,12 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Y ahora, cambia de bando. Alguien falsea la hora en el camino entre Internet y esos dos servidores. ¿A quién le llega la hora mala?",
+      "text": "<intrigued> {q3}Y ahora, cambia de bando. Alguien adelanta diez minutos la hora en el camino entre Internet y esos dos servidores. ¿A quién le llega la hora mala?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Servicios de red",
-        "scenario": "Supuesto: alguien falsea la hora en el tramo entre Internet y NTP1 y NTP2, y los dos servidores la dan por buena.",
+        "scenario": "Supuesto: alguien adelanta diez minutos la hora en el tramo entre Internet y NTP1 y NTP2, y los dos servidores la dan por buena.",
         "q": "¿Qué equipos del Consorcio acaban con la hora falsa?",
         "options": [
           "Solo NTP1 y NTP2",
@@ -269,7 +269,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Parece que la firma salva a los del dominio, pero firma una hora que ya viene mal. {rule-c}Por eso ese tramo hacia Internet es el primero que se protege.",
+      "text": "<firm> {trap-3}La firma del dominio garantiza quién da la hora, no que sea buena. {rule-c}Por eso ese tramo hacia Internet es el primero que conviene proteger.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Servicios de red",
@@ -281,7 +281,7 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Paramos el reloj un momento. {rule-1}El estrato uno es el servidor con la referencia, y el dieciséis, uno sin sincronizar.",
+      "text": "<cheerful> {recap}Paramos el reloj. {rule-1}El estrato uno es el servidor con la referencia, y el dieciséis, uno sin sincronizar.",
       "pauseAfterMs": 250
     },
     {
@@ -299,7 +299,7 @@
     {
       "id": "s08-04",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Si dos registros no casan, mira primero de dónde saca la hora cada uno. {next}¿Lo pruebas? {endcard}La lección trae más preguntas.",
+      "text": "<engaging> {phrase}Cuando dos registros no casan, antes de buscar al culpable, busca su reloj. {next}¿Te animas a probarlo? {endcard}La lección trae más preguntas.",
       "pauseAfterMs": 250
     }
   ]
