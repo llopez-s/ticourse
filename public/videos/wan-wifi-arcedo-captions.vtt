@@ -1,0 +1,375 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.167
+El Consorcio de Arcedo tiene
+cuatro sedes que hablan entre sí.
+
+2
+00:00:05.167 --> 00:00:10.200
+Y en cada una hay un wifi
+que se reparte el mismo aire.
+
+3
+00:00:10.200 --> 00:00:14.667
+Hoy toca elegir red entre sedes y wifi.
+
+4
+00:00:14.667 --> 00:00:16.400
+Vas a ver con qué unirlas,
+
+5
+00:00:16.400 --> 00:00:20.400
+qué canales poner y quién
+manda en los puntos de acceso.
+
+6
+00:00:21.333 --> 00:00:23.700
+Empecemos por unir las sedes.
+
+7
+00:00:23.700 --> 00:00:27.800
+La central y las tres oficinas
+comparten teléfonos y aplicaciones,
+
+8
+00:00:27.800 --> 00:00:30.533
+así que hablan todas con todas.
+
+9
+00:00:30.533 --> 00:00:34.767
+Lo barato es Internet,
+con un túnel cifrado entre sedes.
+
+10
+00:00:34.767 --> 00:00:37.933
+Es como un furgón blindado
+por la carretera de todos.
+
+11
+00:00:37.933 --> 00:00:41.700
+Nadie lo abre, pero si hay
+atasco, llega tarde.
+
+12
+00:00:41.700 --> 00:00:44.467
+Y en Internet nadie te firma un plazo.
+
+13
+00:00:44.467 --> 00:00:47.933
+Lo otro es alquilarle
+al operador un carril reservado.
+
+14
+00:00:47.933 --> 00:00:52.033
+Ahí sí hay contrato, con plazo
+de entrega y la voz por delante.
+
+15
+00:00:52.033 --> 00:00:55.167
+El operador le pone a cada
+paquete una etiqueta suya,
+
+16
+00:00:55.167 --> 00:00:58.600
+y en el interior de su red
+solo se mira eso.
+
+17
+00:00:58.600 --> 00:01:03.133
+Se llama MPLS,
+y es lo que elige el Consorcio.
+
+18
+00:01:03.133 --> 00:01:06.867
+El túnel por Internet se queda
+de respaldo en cada oficina.
+
+19
+00:01:06.867 --> 00:01:11.933
+¿Y si un día el Consorcio montara
+un segundo centro de datos cerca?
+
+20
+00:01:12.000 --> 00:01:16.633
+Alquilaría la carretera entera,
+vacía, y los carriles los pondría él.
+
+21
+00:01:16.633 --> 00:01:18.733
+Es la fibra oscura.
+
+22
+00:01:19.600 --> 00:01:21.667
+Ahora decides tú.
+
+23
+00:01:21.667 --> 00:01:26.167
+Una oficina comarcal pierde su acceso
+principal y pasa a trabajar por el túnel
+
+24
+00:01:26.167 --> 00:01:31.433
+de respaldo, el de Internet.
+Y la gente sigue llamando a la sede.
+
+25
+00:01:31.467 --> 00:01:34.367
+¿Qué cambia para esas llamadas?
+
+26
+00:01:34.000 --> 00:01:39.000
+A) Nada: el túnel conserva la prioridad de la voz hasta la sede
+B) Se cortan: la voz no puede viajar dentro de un túnel
+C) Van cifradas, pero nadie garantiza retardo ni pérdidas
+D) Mejoran, porque en Internet no se prioriza nada
+
+27
+00:01:39.167 --> 00:01:45.500
+Van cifradas, pero ya nadie garantiza
+cuánto tardan ni que lleguen enteras.
+
+28
+00:01:45.500 --> 00:01:50.300
+El furgón va blindado,
+pero por la carretera de todos.
+
+29
+00:01:50.300 --> 00:01:54.433
+Lo fácil es pensar que el túnel
+conserva la prioridad,
+
+30
+00:01:54.433 --> 00:02:01.500
+pero quien la daba era el operador,
+dentro de su red. Cifrar no es garantizar.
+
+31
+00:02:03.700 --> 00:02:05.533
+Ahora, el wifi.
+
+32
+00:02:05.533 --> 00:02:10.033
+En la banda de dos coma cuatro
+gigahercios, los canales van muy juntos.
+
+33
+00:02:10.033 --> 00:02:14.000
+Entre uno y el siguiente
+solo hay cinco megahercios.
+
+34
+00:02:14.000 --> 00:02:19.467
+Pero un punto de acceso, un AP,
+al emitir ocupa algo más de veinte.
+
+35
+00:02:19.467 --> 00:02:22.933
+O sea, que cada canal pisa a sus vecinos.
+
+36
+00:02:22.933 --> 00:02:26.367
+Imagínate una sala con marcas
+en el suelo cada medio metro,
+
+37
+00:02:26.367 --> 00:02:31.833
+y mesas de algo más de dos metros.
+Sin tocarse, caben muy pocas.
+
+38
+00:02:31.833 --> 00:02:35.233
+Para no pisarse hacen falta
+cinco números de distancia.
+
+39
+00:02:35.233 --> 00:02:40.033
+Por eso el plan de siempre son
+los canales uno, seis y once.
+
+40
+00:02:40.033 --> 00:02:41.900
+¿Y dos AP en el mismo canal?
+
+41
+00:02:41.900 --> 00:02:46.500
+Se oyen, se entienden y se turnan,
+como en una misma mesa.
+
+42
+00:02:46.500 --> 00:02:49.467
+Va más lento, pero funciona.
+
+43
+00:02:50.433 --> 00:02:53.167
+Otra, y esta vez fuera del Consorcio.
+
+44
+00:02:53.167 --> 00:02:58.467
+Dos AP vecinos se oyen entre sí
+y comparten el canal uno.
+
+45
+00:02:58.467 --> 00:03:04.067
+Para separarlos, pasan uno al
+canal tres, y la red va peor.
+
+46
+00:03:04.067 --> 00:03:07.000
+¿Qué explica que vaya peor?
+
+47
+00:03:06.467 --> 00:03:11.467
+A) El canal 3 no está entre los permitidos en Europa
+B) Ya no se entienden, y cada uno es solo ruido para el otro
+C) Dos AP que se oyen tienen que estar siempre en el mismo canal
+D) En el canal 3 cada emisión ocupa más megahercios que en el 1
+
+48
+00:03:11.833 --> 00:03:17.033
+Que ya no se entienden ni se turnan.
+En el mismo canal compartían mesa.
+
+49
+00:03:17.033 --> 00:03:20.400
+Ahora cada uno es solo ruido para el otro.
+
+50
+00:03:20.400 --> 00:03:22.967
+Pero tampoco hay que compartir siempre.
+
+51
+00:03:22.967 --> 00:03:26.400
+Con cinco números de distancia
+ya no se molestan.
+
+52
+00:03:26.400 --> 00:03:30.633
+Mejor compartir un canal
+que pisarse a medias.
+
+53
+00:03:32.600 --> 00:03:38.933
+Y ahora, quién manda. Un AP autónomo
+guarda su configuración y decide solo.
+
+54
+00:03:38.933 --> 00:03:43.100
+Con cincuenta, son cincuenta
+configuraciones que mantener.
+
+55
+00:03:43.100 --> 00:03:48.667
+Es un coro sin director. La otra forma
+es ponerles uno, que es el controlador.
+
+56
+00:03:48.667 --> 00:03:50.767
+Los AP se registran en él,
+
+57
+00:03:50.767 --> 00:03:55.267
+y él les envía la configuración
+y reparte canales y potencias.
+
+58
+00:03:55.267 --> 00:03:59.367
+Se hablan por un túnel propio,
+que no es el de las sedes.
+
+59
+00:03:59.367 --> 00:04:05.200
+Lleva dos caminos, uno protegido
+para las órdenes y otro para los datos.
+
+60
+00:04:05.233 --> 00:04:07.000
+Eso es CAPWAP.
+
+61
+00:04:07.000 --> 00:04:09.833
+Y ojo, ese túnel va por el cable.
+
+62
+00:04:09.833 --> 00:04:15.067
+En el aire, entre tu portátil y el AP,
+sigue habiendo wifi del de siempre.
+
+63
+00:04:16.033 --> 00:04:18.067
+Una más y acabamos.
+
+64
+00:04:18.067 --> 00:04:22.667
+Supón que en la sede un controlador
+gestiona ya los AP con CAPWAP,
+
+65
+00:04:22.667 --> 00:04:25.533
+y hay que cambiarles el canal a doce.
+
+66
+00:04:25.533 --> 00:04:29.633
+¿Dónde se hace ese cambio,
+y cómo le llega a cada uno?
+
+67
+00:04:29.100 --> 00:04:34.100
+A) En el controlador, que lo envía por el túnel de control
+B) En los portátiles, que eligen el canal al asociarse
+C) En cada AP, uno a uno, porque guarda su configuración
+D) En el controlador, que lo emite por radio a los AP
+
+68
+00:04:34.267 --> 00:04:37.033
+En el controlador, una sola vez.
+
+69
+00:04:37.033 --> 00:04:41.700
+Y a cada AP le llega por el túnel,
+por el camino de las órdenes.
+
+70
+00:04:41.700 --> 00:04:45.633
+Ir uno a uno tienta, pero eso
+se hace con los autónomos.
+
+71
+00:04:45.633 --> 00:04:49.233
+Aquí la configuración
+la reparte el director.
+
+72
+00:04:52.133 --> 00:04:57.333
+Resumen en tres. La primera,
+entre sedes eliges por lo que necesitas.
+
+73
+00:04:57.333 --> 00:05:03.100
+Garantías por MPLS, precio con Internet
+y capacidad con fibra oscura.
+
+74
+00:05:03.100 --> 00:05:07.633
+La segunda, en la banda de dos coma
+cuatro, el plan clásico es uno,
+
+75
+00:05:07.633 --> 00:05:12.067
+seis y once. Y mejor
+compartir canal que pisarse.
+
+76
+00:05:12.067 --> 00:05:16.600
+Y la tercera, con controlador,
+se configura en un solo sitio.
+
+77
+00:05:16.600 --> 00:05:21.600
+Cuando te den a elegir, mira
+primero qué te piden que garantices.
+
+78
+00:05:21.600 --> 00:05:25.467
+Ahora te toca a ti,
+con las preguntas de la lección.

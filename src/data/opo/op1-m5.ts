@@ -202,6 +202,13 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
       },
     },
     {
+      t: 'video',
+      title: 'WAN y wifi: el carril, los canales y el director',
+      youtube: '9lfwX1PgpaA',
+      poster: 'videos/wan-wifi-arcedo-poster.png',
+      transcript: 'videos/wan-wifi-arcedo-transcript.txt',
+    },
+    {
       t: 'links',
       title: 'La seguridad wifi está en otra lección',
       items: [{ label: 'WPA3, 802.1X y seguridad inalámbrica en Security+ (sp4m2)', href: '/learn/sp4m2' }],
