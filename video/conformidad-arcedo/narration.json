@@ -14,20 +14,19 @@
     "stamp": "ding",
     "reset": "whoosh",
     "attack": "alarm",
-    "data": "mail",
-    "contractor": "ping2"
+    "data": "mail"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {web}En el Consorcio de Arcedo, la web informativa luce un distintivo de conformidad. {payroll}Y las nóminas, otro distinto. ¿Por qué?",
+      "text": "<curious> {web}En el Consorcio de Arcedo, la web informativa luce un distintivo que firma el propio Consorcio. {payroll}Las nóminas no pueden llevarlo. ¿Por qué?",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Hoy va de conformidad, auditorías e incidentes. {promise}Quién da el visto bueno, cuándo toca volver a auditar y a quién se avisa cuando algo se rompe.",
+      "text": "<confident> {title}Es cosa de la conformidad, las auditorías y los incidentes. {promise}Quién da el visto bueno, cuándo toca volver a auditar y a quién se avisa cuando algo se rompe.",
       "pauseAfterMs": 400
     },
     {
@@ -57,7 +56,7 @@
     {
       "id": "s02-05",
       "scene": "s02-sello",
-      "text": "<confident> {audit}Viene una entidad de fuera, la audita y, si todo cuadra, la certifica. {stamp}Su distintivo lo firma esa entidad.",
+      "text": "<confident> {audit}Viene una entidad de fuera, la audita y, si todo cuadra, la certifica. {stamp}Y entonces el distintivo lo firma esa entidad.",
       "pauseAfterMs": 300
     },
     {
@@ -69,7 +68,7 @@
     {
       "id": "s02-07",
       "scene": "s02-sello",
-      "text": "<thoughtful> {both}Los dos caminos se repiten, como mucho, cada dos años. {optional}Eso sí, una básica también puede certificarse, si la entidad quiere. {publish}Y todo se publica.",
+      "text": "<thoughtful> {both}Los dos caminos se repiten, como mucho, cada dos años. {optional}Una básica también puede certificarse, si su organismo quiere. {publish}Y todo se publica.",
       "pauseAfterMs": 400
     },
     {
@@ -106,7 +105,13 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo que despista es la categoría. Ser básica te deja declarar, pero no te obliga. {rule-a}O sea, básica, autoevaluación y declaración. Media o alta, auditoría y certificación.",
+      "text": "<firm> {trap-1}El propio Consorcio firma el distintivo de una declaración, no el de una certificación. Ser básica te deja declarar, pero no te obliga.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-p1",
+      "text": "<calm> {rule-a}O sea, básica, autoevaluación y declaración. Media o alta, auditoría y certificación.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -124,7 +129,7 @@
     {
       "id": "s04-02",
       "scene": "s04-auditoria",
-      "text": "<warm> {car}Es como un chequeo médico. Va por calendario, pero si te operan, te revisan antes, sin esperar a la fecha.",
+      "text": "<warm> {checkup}Es como un chequeo médico. Va por calendario, pero si te operan, te revisan antes, sin esperar a la fecha.",
       "pauseAfterMs": 300
     },
     {
@@ -142,7 +147,7 @@
     {
       "id": "s04-05",
       "scene": "s04-auditoria",
-      "text": "<steady> {force}El plazo solo se estira por fuerza mayor, y son tres meses. {report}El informe llega a la jefatura de Informática y a la Unidad de Seguridad de la Información.",
+      "text": "<steady> {force}Ese plazo solo se alarga por fuerza mayor, y son tres meses más.",
       "pauseAfterMs": 400
     },
     {
@@ -197,19 +202,19 @@
     {
       "id": "s06-02",
       "scene": "s06-avisos",
-      "text": "<steady> {ccn}Como entidad pública, el Consorcio avisa al CCN, el Centro Criptológico Nacional.",
+      "text": "<steady> {ccn}Como entidad pública, el Consorcio avisa al CCN, el Centro Criptológico Nacional, cuando el impacto es alto, muy alto o crítico.",
       "pauseAfterMs": 250
     },
     {
       "id": "s06-03",
       "scene": "s06-avisos",
-      "text": "<firm> {levels}Es obligatorio si el impacto es alto, muy alto o crítico, y en el momento en que se produce.",
+      "text": "<firm> {levels}Es obligatorio, y en el momento en que se produce, sin esperar a tenerlo todo claro.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
       "scene": "s06-avisos",
-      "text": "<engaging> {lucia}La notificación se hace con una herramienta que se llama LUCIA.",
+      "text": "<engaging> {lucia}Y le avisa con una herramienta que se llama LUCIA.",
       "pauseAfterMs": 250
     },
     {
@@ -227,31 +232,25 @@
     {
       "id": "s06-07",
       "scene": "s06-avisos",
-      "text": "<clear> {any}Sea cual sea el nivel, sin dilación indebida y, si se puede, en setenta y dos horas como mucho.",
-      "pauseAfterMs": 300
+      "text": "<clear> {any}Y a la agencia se avisa sea cual sea el nivel del incidente. Cuanto antes y, si se puede, antes de que pasen setenta y dos horas.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Datos personales: también AEPD, sea cual sea el nivel ENS",
+        "at": "any",
+        "holdSec": 4
+      }
     },
     {
       "id": "s06-08",
       "scene": "s06-avisos",
       "text": "<warm> {home}Es como un robo en casa. Lo denuncias, y además avisas al seguro. {parallel}Un aviso no sustituye al otro.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Datos personales: también a la AEPD, sea cual sea el nivel",
-        "at": "parallel",
-        "holdSec": 4
-      }
-    },
-    {
-      "id": "s06-09",
-      "scene": "s06-avisos",
-      "text": "<calm> {contractor}Y si ese servidor lo llevara una empresa contratada, la empresa avisaría al INCIBE-CERT, que se lo pasaría al equipo del CCN.",
-      "pauseAfterMs": 400
+      "pauseAfterMs": 300
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Una última, para no liar las herramientas. Esta semana, en el Consorcio, toca enviar el informe anual del estado de la seguridad y notificar un incidente de nivel alto. ¿Cuál va con cada tarea?",
+      "text": "<intrigued> {q3}Otra, para no liar las herramientas. Esta semana, el Consorcio tiene que enviar el informe anual del estado de la seguridad y notificar un incidente alto. ¿Cuál va con cada tarea?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -267,7 +266,7 @@
         "answer": 0,
         "trap": 1,
         "why": "INES recoge el informe del estado de la seguridad; LUCIA, la notificación de incidentes",
-        "trapWhy": "Las dos tienen nombre de persona y se cruzan con facilidad",
+        "trapWhy": "INES no notifica incidentes: recoge el informe anual del estado",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -282,7 +281,13 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Cruzarlas es lo más fácil, porque las dos parecen nombres de persona. {rule-c}El incidente alto o más, al CCN, con LUCIA y en el momento.",
+      "text": "<firm> {trap-3}Al revés no vale, porque INES no notifica incidentes. Solo recoge, cada año, el estado de la seguridad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-p3",
+      "text": "<steady> {rule-c}El incidente alto o más, al CCN, con LUCIA y en el momento.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
@@ -294,7 +299,7 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Repasamos rápido. {r1}La básica se declara, y la media o la alta se certifica.",
+      "text": "<cheerful> {recap}Resumiendo. {r1}La básica se declara, y la media o la alta se certifica.",
       "pauseAfterMs": 250
     },
     {
@@ -312,7 +317,7 @@
     {
       "id": "s08-04",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Un distintivo en la web vale poco si nadie mira lo que hay detrás. {next}Ahora te esperan la lección {endcard}y sus preguntas.",
+      "text": "<engaging> {phrase}Un distintivo en la web vale poco si nadie mira lo que hay detrás. {next}Para mirar detrás, tienes {endcard}las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

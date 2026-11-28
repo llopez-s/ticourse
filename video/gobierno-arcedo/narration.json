@@ -39,20 +39,14 @@
     {
       "id": "s02-02",
       "scene": "s02-firmas",
-      "text": "<steady> {value}La Gerencia y la Secretaría General responden de la información y de los servicios, así que son ellas quienes los valoran.",
+      "text": "<steady> {value}La Gerencia responde de la información, y la Secretaría General, de la sede y el registro. Por eso son ellas quienes los valoran.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
       "scene": "s02-firmas",
       "text": "<engaging> {unit}Con esa valoración, la Unidad de Seguridad decide la categoría y las medidas. {soa}Y esa lista de medidas la firma ella. Es la declaración de aplicabilidad.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "La declaración la firma el responsable de la seguridad",
-        "at": "soa",
-        "holdSec": 4
-      }
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
@@ -63,19 +57,19 @@
     {
       "id": "s02-05",
       "scene": "s02-firmas",
-      "text": "<warm> {committee}La política también nombra al Comité de Seguridad de la Información, que preside la Gerencia, y tiene que decir quién lo forma.",
+      "text": "<warm> {committee}La política también nombra al Comité de Seguridad de la Información, que preside la Gerencia. Y tiene que decir quién se sienta en él.",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-06",
       "scene": "s02-firmas",
-      "text": "<firm> {audit}Y la auditoría comprueba que esto está escrito, y que hay un procedimiento por si dos responsables chocan.",
+      "text": "<firm> {audit}Y la auditoría comprueba que todo está escrito en la política.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}A ver si lo tienes. La auditoría de la sede electrónica ya ha visto que la política define los papeles. ¿Qué más tiene que comprobar sobre la organización?",
+      "text": "<intrigued> {q1}Empezamos con la auditoría. La de la sede electrónica ya ha visto que la política define los papeles. ¿Qué más tiene que comprobar sobre la organización?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -154,7 +148,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, un papel de verdad del Consorcio. Dice que, para recuperar un fichero borrado, el usuario lo pide a Informática. Un técnico lo restaura de la copia y lo anota. ¿Qué documento es?",
+      "text": "<curious> {q2}Ahora, un papel con el membrete del Consorcio. Dice que, para recuperar un fichero borrado, el usuario lo pide a Informática. Un técnico lo restaura de la copia y lo anota. ¿Qué documento es?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -185,7 +179,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}La normativa despista, porque también obliga. Pero la normativa marca lo que se puede, lo que no y qué pasa si no se cumple. {rule-b}Aquí no hay prohibiciones, hay pasos.",
+      "text": "<firm> {trap-2}Si has dicho normativa, normal, también obliga. Pero la normativa marca lo que se puede, lo que no y qué pasa si no se cumple. {rule-b}Aquí no hay prohibiciones, hay pasos.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -197,7 +191,7 @@
     {
       "id": "s06-01",
       "scene": "s06-riesgos",
-      "text": "<clear> {cycle}Queda lo que evita que todo esto se quede en papel. Gestionar los riesgos es algo continuo, no un trámite de una vez.",
+      "text": "<clear> {cycle}Falta lo que impide que todo esto se quede en papel. Gestionar los riesgos es algo continuo, no un trámite de una vez.",
       "pauseAfterMs": 300
     },
     {
@@ -215,7 +209,7 @@
     {
       "id": "s06-04",
       "scene": "s06-riesgos",
-      "text": "<warm> {yearly}Como la revisión del coche, no se pasa una vez y ya. Cada año se revisa y se aprueba, y la auditoría lo comprueba.",
+      "text": "<warm> {yearly}Como la revisión del coche, no se pasa una vez y ya. Y en los sistemas que se auditan, la auditoría comprueba que se revisa y aprueba cada año.",
       "pauseAfterMs": 300
     },
     {
@@ -227,22 +221,22 @@
     {
       "id": "s06-06",
       "scene": "s06-riesgos",
-      "text": "<firm> {ines}Con esos datos, la Unidad informa del estado de la seguridad al menos una vez al año, con una herramienta llamada INES. {loop}O sea, analizar, medir y mejorar.",
+      "text": "<firm> {ines}Con esos datos, la Unidad cuenta cómo está la seguridad, al menos una vez al año. Lo envía con una herramienta, INES. {loop}O sea, analizar, medir y mejorar.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}La última, con dos sistemas del Consorcio. Las nóminas son de categoría media, y la web informativa, básica. ¿Qué análisis de riesgos le toca a cada uno?",
+      "text": "<intrigued> {q3}Cerramos con dos sistemas del Consorcio. La sede electrónica es de categoría media, y la web informativa, básica. ¿Qué análisis de riesgos le toca a cada uno?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "En el Consorcio, el sistema de gestión de nóminas es de categoría MEDIA y la web informativa, de categoría BÁSICA.",
+        "scenario": "En el Consorcio, la sede electrónica es de categoría MEDIA y la web informativa, de categoría BÁSICA.",
         "q": "¿Qué pide el anexo II del análisis de riesgos de cada uno?",
         "options": [
-          "Los dos lo necesitan, y el de nóminas, además, semiformal",
-          "Solo nóminas: en BÁSICA no se exige análisis de riesgos",
+          "Los dos lo necesitan, y el de la sede, además, semiformal",
+          "Solo la sede: en BÁSICA no se exige análisis de riesgos",
           "Los dos lo necesitan, y en los dos tiene que ser formal",
           "Ninguno: basta con la auditoría o la autoevaluación"
         ],
@@ -258,7 +252,7 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Los dos lo necesitan, y el de nóminas, además, semiformal.",
+      "text": "<confident> {ok-3}Los dos lo necesitan, y el de la sede, además, semiformal.",
       "pauseAfterMs": 400
     },
     {
@@ -282,13 +276,13 @@
     {
       "id": "s08-02",
       "scene": "s08-cierre",
-      "text": "<clear> {rule-2}De la política al procedimiento, cada papel es más concreto. {rule-3}Y los riesgos se revisan cada año, y lo implantado se mide.",
+      "text": "<clear> {rule-2}De la política al procedimiento, cada papel es más concreto. {rule-3}Y el análisis de riesgos se mantiene vivo, y lo implantado se mide.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Una carpeta llena no es gobierno. {next}Ahora, a por las preguntas {endcard}de la lección.",
+      "text": "<engaging> {phrase}Una carpeta llena no es gobierno. {next}Las preguntas de la lección {endcard}te dirán si lo tienes.",
       "pauseAfterMs": 250
     }
   ]

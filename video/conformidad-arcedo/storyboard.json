@@ -25,7 +25,7 @@
       "title": "Dos distintivos",
       "targetSec": 20,
       "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. El pie de la web informativa del Consorcio, con un distintivo rotulado «Distintivo de Declaración de Conformidad · PDF-A» (`web`). Al lado, la ficha de la aplicación de nóminas, con otro distintivo de forma distinta, «Distintivo de Certificación de Conformidad · PDF-A» (`payroll`). Título «Conformidad, auditoría e incidentes» (`title`, antes de los 12 s) y la promesa en tres chips: «quién da el visto bueno · cuándo se vuelve a auditar · a quién se avisa», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa». En pequeño, abajo: «RD 311/2022 (ENS) · capítulos IV y V · anexo III»",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. El pie de la web informativa del Consorcio, con un distintivo rotulado «Distintivo de Declaración de Conformidad · PDF-A · firmado o sellado por el Consorcio» (`web`). Al lado, la ficha de la aplicación de nóminas (categoría MEDIA), con el hueco del distintivo de declaración tachado y una hoja «Certificación de Conformidad · pendiente de auditoría» (`payroll`). Título «Conformidad, auditoría e incidentes» (`title`, antes de los 12 s) y la promesa en tres chips: «quién da el visto bueno · cuándo se vuelve a auditar · a quién se avisa», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa». En pequeño, abajo: «RD 311/2022 (ENS) · capítulos IV y V · anexo III»",
       "requiredCues": [
         "web",
         "payroll",
@@ -73,15 +73,14 @@
       "title": "La operación que adelanta el chequeo",
       "targetSec": 48,
       "wordBudget": 130,
-      "goal": "Una línea de tiempo con un reloj que corre de cero a dos años, rotulada «auditoría ordinaria · al menos cada dos años (art. 31)», sobre el sistema de nóminas (`cycle`). La imagen, rotulada «imagen · no es el Consorcio»: un calendario con el chequeo médico marcado y, antes de la fecha, una operación que adelanta la revisión; desde ahí, el calendario vuelve a empezar (`car`). En la línea de tiempo, a mitad de camino, un bloque que cambia de forma, «modificación sustancial · puede repercutir en las medidas de seguridad requeridas», y una lupa extra, «auditoría extraordinaria (art. 31)» (`change`, `name`). El reloj salta a cero desde la extraordinaria, rotulado «reinicia el cómputo de los dos años» (`reset`). Al final del tramo, una muesca discontinua de tres meses, «prórroga · solo por fuerza mayor» (`force`). Un informe que se reparte en dos bandejas: «responsable del sistema · jefatura del Servicio de Informática y Comunicaciones» y «responsable de la seguridad · Unidad de Seguridad de la Información» (`report`); debajo, en pequeño, «categoría ALTA: el responsable del sistema puede suspender el servicio · el CCN puede requerir los informes»",
+      "goal": "Una línea de tiempo con un reloj que corre de cero a dos años, rotulada «auditoría ordinaria · al menos cada dos años (art. 31)», sobre el sistema de nóminas (`cycle`). La imagen, rotulada «imagen · no es el Consorcio»: un calendario con el chequeo médico marcado y, antes de la fecha, una operación que adelanta la revisión; desde ahí, el calendario vuelve a empezar (`checkup`). En la línea de tiempo, a mitad de camino, un bloque que cambia de forma, «modificación sustancial · puede repercutir en las medidas de seguridad requeridas», y una lupa extra, «auditoría extraordinaria (art. 31)» (`change`, `name`). El reloj salta a cero desde la extraordinaria, rotulado «reinicia el cómputo de los dos años» (`reset`). Al final del tramo, una muesca discontinua de tres meses, «prórroga · solo por fuerza mayor» (`force`); a la vez, sin voz, un informe que se reparte en dos bandejas: «responsable del sistema · jefatura del Servicio de Informática y Comunicaciones» y «responsable de la seguridad · Unidad de Seguridad de la Información»; debajo, en pequeño, «categoría ALTA: el responsable del sistema puede suspender el servicio · el CCN puede requerir los informes»",
       "requiredCues": [
         "cycle",
-        "car",
+        "checkup",
         "change",
         "name",
         "reset",
-        "force",
-        "report"
+        "force"
       ]
     },
     {
@@ -104,7 +103,7 @@
       "title": "Dos avisos a la vez",
       "targetSec": 58,
       "wordBudget": 157,
-      "goal": "Rótulo «el ejemplo de la lección». La web informativa se apaga y, detrás, se ilumina un servidor rotulado «datos de personal» (`attack`). Una flecha del Consorcio a un buzón «CCN · capacidad de respuesta: CCN-CERT (art. 33.2)» (`ccn`). Al lado, la escala de la ITS de Notificación en seis peldaños, «Irrelevante · Bajo · Medio · Alto · Muy Alto · Crítico (guía CCN-STIC 817)», con los tres de arriba encendidos y la nota «obligatorio · en el momento en que se produzcan» (`levels`). Sobre la flecha, una etiqueta «LUCIA · Listado Unificado de Coordinación de Incidentes y Amenazas» (`lucia`); aparte y tachada sobre esa flecha, «INES · Informe Nacional del Estado de la Seguridad · informe anual (ITS de Informe del Estado)» (`ines`). Segunda flecha, en paralelo, a «AEPD · autoridad de control del Consorcio» (`data`), con «con independencia del nivel en el ENS (ITS de Notificación) · sin dilación indebida y, de ser posible, a más tardar 72 horas (art. 33 RGPD)» (`any`). La imagen, rotulada «imagen · no es el Consorcio»: una casa con la puerta forzada, una denuncia y un parte del seguro que salen a la vez (`home`, `parallel`). Abajo, la vía de las empresas: «empresa privada que presta el servicio · INCIBE-CERT · lo traslada al CCN-CERT (art. 33.7)» (`contractor`). En una esquina, un recuadro gris: «24/48 h · 72 h · 20 y 40 días: anexo del RD 43/2021, solo para OSE y PSD · no es la tabla del Consorcio»",
+      "goal": "Rótulo «el ejemplo de la lección». La web informativa se apaga y, detrás, se ilumina un servidor rotulado «datos de personal» (`attack`). Una flecha del Consorcio a un buzón «CCN · capacidad de respuesta: CCN-CERT (art. 33.2)» (`ccn`). Al lado, la escala de la ITS de Notificación en seis peldaños, «Irrelevante · Bajo · Medio · Alto · Muy Alto · Crítico (guía CCN-STIC 817)», con los tres de arriba encendidos y la nota «obligatorio · en el momento en que se produzcan» (`levels`). Sobre la flecha, una etiqueta «LUCIA · Listado Unificado de Coordinación de Incidentes y Amenazas» (`lucia`); aparte y tachada sobre esa flecha, «INES · Informe Nacional del Estado de la Seguridad · informe anual (ITS de Informe del Estado)» (`ines`). Segunda flecha, en paralelo, a «AEPD · autoridad de control del Consorcio» (`data`), con «con independencia del nivel en el ENS (ITS de Notificación) · sin dilación indebida y, de ser posible, a más tardar 72 horas (art. 33 RGPD)» (`any`). La imagen, rotulada «imagen · no es el Consorcio»: una casa con la puerta forzada, una denuncia y un parte del seguro que salen a la vez (`home`, `parallel`). Abajo, en pequeño y sin voz, la vía de las empresas: «empresa privada que presta el servicio · INCIBE-CERT · lo traslada al CCN-CERT (art. 33.7)», que entra con `parallel`. En una esquina, un recuadro gris: «24/48 h · 72 h · 20 y 40 días: anexo del RD 43/2021, solo para OSE y PSD · no es la tabla del Consorcio»",
       "requiredCues": [
         "attack",
         "ccn",
@@ -114,8 +113,7 @@
         "data",
         "any",
         "home",
-        "parallel",
-        "contractor"
+        "parallel"
       ]
     },
     {

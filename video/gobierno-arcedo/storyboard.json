@@ -39,7 +39,7 @@
       "title": "Cada decisión, un dueño",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "Un organigrama del Consorcio que se va llenando, una casilla por decisión, sin flechas de dependencia entre seguridad y sistema (`owners`). «Gerencia · responsable de la información» y «Secretaría General · responsable del servicio (sede electrónica y registro)», las dos con la etiqueta «valoran · art. 41» (`value`). «Unidad de Seguridad de la Información · responsable de la seguridad · depende de la Gerencia», con «determina la categoría · art. 41» (`unit`); la pluma firma una hoja rotulada «Declaración de Aplicabilidad · art. 28.2» y entra la tarjeta (`soa`). Al margen, en pequeño, «jefatura del Servicio de Informática y Comunicaciones · responsable del sistema · implanta y opera · art. 13.2». Arriba, separada, la «Política de seguridad» con un sello «aprobada formalmente por el órgano competente · art. 12.2» (`policy`); el órgano no tiene nombre en pantalla. De la política sale el «Comité de Seguridad de la Información · lo preside la Gerencia», con la nota «la política tiene que decir quién lo forma · art. 12.1.d · org.1» (`committee`). Una lupa rotulada «auditoría · anexo III, 1.1» repasa el organigrama y marca dos casillas: «roles definidos en la política» y «procedimiento para resolver conflictos entre responsables» (`audit`)",
+      "goal": "Un organigrama del Consorcio que se va llenando, una casilla por decisión, sin flechas de dependencia entre seguridad y sistema (`owners`). «Gerencia · responsable de la información» y «Secretaría General · responsable del servicio (sede electrónica y registro)», las dos con la etiqueta «valoran · art. 41» (`value`). «Unidad de Seguridad de la Información · responsable de la seguridad · depende de la Gerencia», con «determina la categoría · art. 41» (`unit`); la pluma firma una hoja rotulada «Declaración de Aplicabilidad · art. 28.2» (`soa`), sin tarjeta. Al margen, en pequeño, «jefatura del Servicio de Informática y Comunicaciones · responsable del sistema · implanta y opera · art. 13.2». Arriba, separada, la «Política de seguridad» con un sello «aprobada formalmente por el órgano competente · art. 12.2» (`policy`); el órgano no tiene nombre en pantalla. De la política sale el «Comité de Seguridad de la Información · lo preside la Gerencia», con la nota «la política tiene que decir quién lo forma · art. 12.1.d · org.1» (`committee`). Una lupa rotulada «auditoría · anexo III, 1.1» repasa el organigrama y marca una sola casilla: «roles definidos en la política» (`audit`)",
       "requiredCues": [
         "owners",
         "value",
@@ -101,7 +101,7 @@
       "title": "La revisión anual",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "Un ciclo de cuatro pasos que gira: «analizar riesgos · aplicar medidas · medir · mejorar», con el rótulo «gestión basada en los riesgos · actividad continua (art. 7) · mejora continua (art. 27)» (`cycle`). En el paso «analizar»: «cada organización, el suyo · metodología reconocida internacionalmente · art. 14» (`method`) y la medida «op.pl.1 análisis de riesgos · BÁSICA: aplica» (`all`); se completa con «MEDIA: + R1 semiformal · ALTA: + R2 formal» (`formal`). La imagen, rotulada «imagen · no es el Consorcio»: un coche en su revisión anual con la pegatina del año; al lado, «revisión y aprobación anual · anexo III, 1.1.d» (`yearly`). En el paso «medir»: un cuadro de indicadores, «op.mon.2 sistema de métricas · grado de implantación de las medidas» (`metrics`). De ahí sale un sobre hacia «INES · lo envía el responsable de la seguridad (en el Consorcio, la Unidad) · al menos con carácter anual (ITS de Informe del Estado) · datos según la CCN-STIC 824»; en pequeño, «el art. 32 no fija periodicidad» (`ines`). El ciclo da una vuelta completa: «analizar · medir · mejorar» (`loop`)",
+      "goal": "Un ciclo de cuatro pasos que gira: «analizar riesgos · aplicar medidas · medir · mejorar», con el rótulo «gestión basada en los riesgos · actividad continua (art. 7) · mejora continua (art. 27)» (`cycle`). En el paso «analizar»: «cada organización, el suyo · metodología reconocida internacionalmente · art. 14» (`method`) y la medida «op.pl.1 análisis de riesgos · BÁSICA: informal» (`all`); se completa con «MEDIA: + R1 semiformal · ALTA: + R2 formal» (`formal`). La imagen, rotulada «imagen · no es el Consorcio»: un coche en su revisión anual con la pegatina del año; al lado, «revisión y aprobación anual · lo constata la auditoría (anexo III, 1.1.d) · MEDIA y ALTA» (`yearly`). En el paso «medir»: un cuadro de indicadores, «op.mon.2 sistema de métricas · grado de implantación de las medidas» (`metrics`). De ahí sale un sobre hacia «INES · lo envía el responsable de la seguridad (en el Consorcio, la Unidad) · al menos con carácter anual (ITS de Informe del Estado) · datos según la CCN-STIC 824»; en pequeño, «el art. 32 no fija periodicidad» (`ines`). El ciclo da una vuelta completa: «analizar · medir · mejorar» (`loop`)",
       "requiredCues": [
         "cycle",
         "method",
@@ -119,7 +119,7 @@
       "title": "Media y básica",
       "targetSec": 38,
       "wordBudget": 81,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: dos fichas de sistema a media luz, «gestión de nóminas · MEDIA» y «web informativa · BÁSICA». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (los dos; nóminas, además, semiformal) y en `trap-3` la trampa (en BÁSICA no se exige). La escalera del rigor en una línea, «BÁSICA: aplica · MEDIA: semiformal · ALTA: formal» (`rule-c`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: dos fichas de sistema a media luz, «sede electrónica · MEDIA» y «web informativa · BÁSICA». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (los dos; la sede, además, semiformal) y en `trap-3` la trampa (en BÁSICA no se exige). La escalera del rigor en una línea, «BÁSICA: informal · MEDIA: semiformal · ALTA: formal (anexo II, op.pl.1)» (`rule-c`), y entra la tarjeta",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -133,7 +133,7 @@
       "title": "Para llevarte",
       "targetSec": 22,
       "wordBudget": 59,
-      "goal": "Tres ideas, cada una con su icono (dos sellos distintos · la escalera de cuatro papeles · la pegatina del año) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la carpeta del principio, ahora con la casilla «valorado por» rellena: «Una carpeta llena no es gobierno» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Tres ideas, cada una con su icono (dos sellos distintos · la escalera de cuatro papeles · el ciclo que gira) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la carpeta del principio, ahora con la casilla «valorado por» rellena: «Una carpeta llena no es gobierno» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Las preguntas de la lección te dirán si lo tienes» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

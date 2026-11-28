@@ -24,7 +24,7 @@
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {web}El Consorcio de Arcedo tiene una web de noticias, {payroll}y también el sistema que paga la nómina. ¿Les hace falta la misma protección?",
+      "text": "<curious> {web}En el Consorcio de Arcedo conviven una web de noticias {payroll}y el sistema que paga la nómina. ¿Les hace falta la misma protección?",
       "pauseAfterMs": 300
     },
     {
@@ -60,7 +60,7 @@
     {
       "id": "s02-05",
       "scene": "s02-dimensiones",
-      "text": "<firm> {seven}Cuidado, que el artículo uno habla de siete cosas que protege el esquema. {extra}Añade el acceso y la conservación, pero esas dos no se valoran para categorizar.",
+      "text": "<firm> {seven}Ojo, que el artículo uno nombra siete cosas que protege el esquema. {extra}Son estas cinco, más el acceso y la conservación. Y esas dos no se valoran para categorizar.",
       "pauseAfterMs": 400,
       "exam": {
         "objective": "ENS y normativa",
@@ -84,7 +84,7 @@
     {
       "id": "s03-03",
       "scene": "s03-niveles",
-      "text": "<engaging> {mid}Un perjuicio grave, de difícil reparación, es nivel medio. Como que se filtren los importes y las cuentas bancarias de cada persona.",
+      "text": "<engaging> {mid}Un perjuicio grave es nivel medio. Como que se filtren los importes y las cuentas bancarias de cada persona, un daño significativo y difícil de reparar.",
       "pauseAfterMs": 250
     },
     {
@@ -96,7 +96,7 @@
     {
       "id": "s03-05",
       "scene": "s03-niveles",
-      "text": "<warm> {none}Queda una cuarta salida. Las tablas salariales ya son públicas, así que, si se filtran, no pasa nada. {nolevel}Esa dimensión no se ve afectada, y entonces no lleva ningún nivel.",
+      "text": "<warm> {none}Y hay una cuarta salida. Las tablas salariales ya son públicas, así que, si se filtran, no pasa nada. {nolevel}Esa dimensión no se ve afectada, y entonces no lleva ningún nivel.",
       "pauseAfterMs": 400
     },
     {
@@ -133,7 +133,7 @@
     {
       "id": "s04-03",
       "scene": "s04-p1",
-      "text": "<firm> {trap-1}La palabra grave despista, porque suena a lo peor. Pero el alto pide un perjuicio muy grave. {rule-a}O sea, limitado es bajo, grave es medio y muy grave es alto.",
+      "text": "<firm> {trap-1}En esta escala, grave no es el techo. El alto pide un perjuicio muy grave. {rule-a}O sea, limitado es bajo, grave es medio y muy grave es alto.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -157,13 +157,13 @@
     {
       "id": "s05-03",
       "scene": "s05-regla",
-      "text": "<firm> {nomean}Ni se hace la media ni se cuentan votos. Con que una sola información esté en medio, esa dimensión está en medio.",
+      "text": "<firm> {nomean}Ni se hace la media ni se cuentan votos. Con que una sola información o un solo servicio esté en medio, esa dimensión ya no baja de medio.",
       "pauseAfterMs": 300
     },
     {
       "id": "s05-04",
       "scene": "s05-regla",
-      "text": "<warm> {triage}Piensa en el triaje de unas urgencias. Te clasifican por tu síntoma más grave, y da igual que todo lo demás esté bien.",
+      "text": "<warm> {triage}Es como el triaje de unas urgencias. Te clasifican por tu síntoma más grave, y da igual que todo lo demás esté bien.",
       "pauseAfterMs": 300
     },
     {
@@ -208,7 +208,7 @@
         "q": "¿Cuál de estas frases sobre la web es correcta?",
         "options": [
           "Tiene la integridad en categoría BÁSICA",
-          "Es de categoría BÁSICA y su confidencialidad tiene nivel BAJO",
+          "Es de categoría BAJA y su integridad tiene nivel BÁSICO",
           "Es de categoría BÁSICA y su integridad tiene nivel BAJO",
           "Es un sistema de nivel BAJO"
         ],
@@ -248,7 +248,7 @@
     {
       "id": "s07-02",
       "scene": "s07-quien",
-      "text": "<warm> {move}Piensa en una mudanza. Tú sabes qué cosas valen y cuáles son frágiles. La encargada decide cómo se embala y firma la hoja. Y los mozos cargan, pero no deciden.",
+      "text": "<warm> {build}Piensa en una obra. Quien la encarga sabe qué necesita y qué es delicado. La dirección de obra decide cómo se hace y firma el proyecto. Y la constructora levanta, pero no decide.",
       "pauseAfterMs": 300
     },
     {
@@ -260,14 +260,8 @@
     {
       "id": "s07-04",
       "scene": "s07-quien",
-      "text": "<confident> {decide}Con esas valoraciones, la categoría la determina el responsable de la seguridad, que aquí es la Unidad de Seguridad de la Información.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Valoran información y servicio. Determina la seguridad",
-        "at": "decide",
-        "holdSec": 5
-      }
+      "text": "<confident> {decide}Con esas valoraciones, decide la categoría el responsable de la seguridad. Aquí, la Unidad de Seguridad.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s07-05",
@@ -284,7 +278,7 @@
     {
       "id": "s08-01",
       "scene": "s08-p3",
-      "text": "<intrigued> {q3}Vamos con un desacuerdo. Supón que la Unidad de Seguridad cree que alguien se quedó corto al valorar la disponibilidad del pago de la nómina. ¿Quién puede cambiar esa valoración?",
+      "text": "<intrigued> {q3}Vamos con un desacuerdo. Pongamos que la Unidad de Seguridad cree que la disponibilidad del pago de la nómina se valoró demasiado baja. ¿Quién puede cambiar esa valoración?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -315,7 +309,7 @@
     {
       "id": "s08-03",
       "scene": "s08-p3",
-      "text": "<firm> {trap-3}Parece natural que la cambie la Unidad, que decide la categoría. Pero decide con las valoraciones de otros. {rule-c}Lo que vale cada cosa lo dice su dueño.",
+      "text": "<firm> {trap-3}La Unidad decide la categoría, pero con las valoraciones de otros, no con las suyas. {rule-c}Como en la obra, lo que hace falta lo dice quien la encarga.",
       "pauseAfterMs": 1700
     },
     {
@@ -376,7 +370,7 @@
     {
       "id": "s10-03",
       "scene": "s10-p4",
-      "text": "<firm> {trap-4}Esperar a la revisión del año tienta, pero un cambio así no espera. {rule-d}Y las demás dimensiones no suben, cada una se queda con su nivel.",
+      "text": "<firm> {trap-4}La revisión anual es el mínimo, no una fecha para esperar. {rule-d}Y las demás dimensiones no suben, cada una se queda con su nivel.",
       "pauseAfterMs": 1700
     },
     {
@@ -394,7 +388,7 @@
     {
       "id": "s11-03",
       "scene": "s11-declaracion",
-      "text": "<confident> {doc}La lista de medidas elegidas va en un documento, la Declaración de Aplicabilidad. {sign}Y la firma el responsable de la seguridad, como la encargada firma la hoja de la mudanza.",
+      "text": "<confident> {doc}La lista de medidas elegidas va en un documento, la Declaración de Aplicabilidad. {sign}Y la firma el responsable de la seguridad, como la dirección de obra firma el proyecto.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
@@ -412,29 +406,29 @@
     {
       "id": "s11-05",
       "scene": "s11-declaracion",
-      "text": "<warm> {profile}Y para algunos sectores ya hay conjuntos de medidas preparados para una categoría concreta. Son los perfiles de cumplimiento, y en pantalla tienes quién los publica.",
+      "text": "<warm> {profile}Y para algunos sectores hay paquetes de medidas que, desde el análisis de riesgos, sirven para una categoría concreta. Son los perfiles de cumplimiento.",
       "pauseAfterMs": 400
     },
     {
       "id": "s12-01",
       "scene": "s12-p5",
-      "text": "<intrigued> {q5}Y rematamos con las medidas. Supón que, para el sistema de nóminas, la Unidad quiere exigir una medida que el anexo dos no pide con sus niveles. ¿Puede hacerlo?",
+      "text": "<intrigued> {q5}Por último, un nombre que se confunde. Una red de ayuntamientos pequeños, que no es el Consorcio, oye hablar de un perfil de cumplimiento específico para su sector. ¿Qué es?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Supuesto: para el sistema de nóminas, la Unidad de Seguridad de la Información quiere exigir una medida que el anexo II no pide con los niveles de ese sistema.",
-        "q": "¿Puede hacerlo?",
+        "scenario": "Una red de ayuntamientos pequeños, que no es el Consorcio, oye hablar de un perfil de cumplimiento específico para su sector.",
+        "q": "¿Qué es un perfil de cumplimiento específico?",
         "options": [
-          "No, salvo que antes suba la categoría del sistema",
-          "Sí, como medida adicional, porque el anexo II marca mínimos",
-          "Solo como medida compensatoria de otra del anexo II",
-          "Solo si la aprueba la jefatura de Informática, que la implanta"
+          "Una categoría intermedia entre BÁSICA y MEDIA",
+          "Un conjunto de medidas idóneas para una categoría concreta",
+          "Un certificado que sustituye a la auditoría de sus sistemas",
+          "La Declaración de Aplicabilidad de cada uno de sus sistemas"
         ],
         "answer": 1,
         "trap": 0,
-        "why": "Art. 28.2: el anexo II marca mínimos, y el responsable de la seguridad puede ampliarlos",
-        "trapWhy": "La categoría sale de las valoraciones, no de las medidas que se quieran poner",
+        "why": "Art. 30: medidas que, desde el análisis de riesgos, son idóneas para una categoría",
+        "trapWhy": "Las categorías son solo tres; el perfil trabaja dentro de una de ellas",
         "countdownMs": 5000,
         "revealAt": "ok-5",
         "trapAt": "trap-5"
@@ -443,17 +437,17 @@
     {
       "id": "s12-02",
       "scene": "s12-p5",
-      "text": "<confident> {ok-5}Sí, como medida adicional. Lo que pide el anexo dos es el suelo, y el responsable de la seguridad puede ponerse por encima.",
+      "text": "<confident> {ok-5}Un conjunto de medidas para una categoría concreta, pensado para unas entidades o un sector. Lo valida y lo publica el organismo que tienes en pantalla.",
       "pauseAfterMs": 400
     },
     {
       "id": "s12-03",
       "scene": "s12-p5",
-      "text": "<firm> {trap-5}Es fácil pensar que antes hay que subir la categoría. Pero la categoría sale de las valoraciones. {rule-e}El anexo dos es el mínimo, y se puede añadir más.",
+      "text": "<firm> {trap-5}La categoría intermedia no existe, porque solo hay básica, media y alta. {rule-e}El perfil no crea categorías, reúne las medidas para una de ellas.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Anexo II: mínimos. Se pueden añadir medidas adicionales",
+        "text": "Perfil específico: medidas idóneas para una categoría",
         "at": "rule-e",
         "holdSec": 4
       }
@@ -461,25 +455,25 @@
     {
       "id": "s13-01",
       "scene": "s13-cierre",
-      "text": "<cheerful> {recap}Recapitulamos en cinco ideas. {rule-1}Una, se valoran cinco dimensiones, cada una en bajo, medio, alto o sin nivel.",
+      "text": "<cheerful> {recap}Recapitulamos. {rule-1}Se valoran cinco dimensiones, cada una en bajo, medio, alto o sin nivel.",
       "pauseAfterMs": 250
     },
     {
       "id": "s13-02",
       "scene": "s13-cierre",
-      "text": "<clear> {rule-2}Dos, en cada dimensión manda el nivel más alto, y basta una dimensión para marcar la categoría. {rule-3}Tres, la categoría no cambia el nivel de las demás.",
+      "text": "<clear> {rule-2}En cada dimensión manda el nivel más alto, y una sola dimensión marca la categoría. {rule-3}Pero la categoría no sube el nivel de las demás.",
       "pauseAfterMs": 250
     },
     {
       "id": "s13-03",
       "scene": "s13-cierre",
-      "text": "<steady> {rule-4}Cuatro, valoran los responsables de la información y del servicio, y determina el de la seguridad. {rule-5}Y cinco, ese mismo firma la Declaración de Aplicabilidad.",
+      "text": "<steady> {rule-4}La categoría se revisa cada año, o antes si hay un cambio significativo. {rule-5}Y valoran los responsables, y decide y firma el de la seguridad.",
       "pauseAfterMs": 300
     },
     {
       "id": "s13-04",
       "scene": "s13-cierre",
-      "text": "<engaging> {phrase}Ante cualquier sistema, pregúntate primero qué daño haría cada fallo, y luego quién lo valoró. {next}Y ahora, al cuestionario de la lección, {endcard}que trae unas cuantas más.",
+      "text": "<engaging> {phrase}La categoría no se adivina, sale del peor daño posible. Y ese daño lo valora su responsable. {next}Y ahora, al cuestionario de la lección, {endcard}que trae unas cuantas más.",
       "pauseAfterMs": 250
     }
   ]

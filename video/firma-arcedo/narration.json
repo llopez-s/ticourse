@@ -26,13 +26,13 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Todo eso va de firmas, sellos e identidad. {promise}Vamos a subir los tres peldaños de la firma, ver qué vale cada una y cuándo basta con identificarse.",
+      "text": "<confident> {title}Detrás hay firmas, sellos e identidad. {promise}Vamos a subir los tres peldaños de la firma, ver qué vale cada una y cuándo basta con identificarse.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-peldanos",
-      "text": "<clear> {law}Todo esto lo ordena un reglamento europeo. Y la firma, piénsala como una escalera.",
+      "text": "<clear> {law}Los tipos de firma los ordena un reglamento europeo. Y la firma, piénsala como una escalera.",
       "pauseAfterMs": 300
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo del certificado cualificado despista, pero eso es cosa del último peldaño, no de la avanzada. {rule-a}La avanzada se crea con datos que solo controla quien firma.",
+      "text": "<firm> {trap-1}El certificado cualificado es cosa del último peldaño, no de la avanzada. {rule-a}La avanzada se crea con datos que solo controla quien firma.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -163,7 +163,7 @@
         "options": [
           "No tiene efectos jurídicos, porque no es avanzada",
           "Tiene el mismo efecto que una firma manuscrita",
-          "No se le niegan efectos ni valor de prueba por ser electrónica",
+          "No se le niegan efectos ni se rechaza como prueba por ser electrónica",
           "Solo vale si la acompaña un sello cualificado de tiempo"
         ],
         "answer": 2,
@@ -178,13 +178,13 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}No se le pueden negar efectos ni valor de prueba solo por ser electrónica, o por no ser cualificada.",
+      "text": "<confident> {ok-2}No se le pueden negar efectos ni rechazarla como prueba solo por ser electrónica, o por no ser cualificada.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Pensar que no vale nada suena prudente, pero el reglamento dice lo contrario. {rule-b}Lo que solo tiene la cualificada es valer como la firma en papel.",
+      "text": "<firm> {trap-2}Que no vale nada es justo lo que el reglamento descarta. {rule-b}Lo que solo tiene la cualificada es valer como la firma en papel.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -196,13 +196,13 @@
     {
       "id": "s06-01",
       "scene": "s06-identidad",
-      "text": "<clear> {door}Queda un paso que va antes de firmar. Para hacer algo en la sede, primero dices quién eres, o sea, te identificas.",
+      "text": "<clear> {door}Hay un paso que va antes de firmar. Para hacer algo en la sede, primero dices quién eres, o sea, te identificas.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
       "scene": "s06-identidad",
-      "text": "<steady> {three}La ley de procedimiento admite tres vías. Un certificado cualificado de firma, uno de sello, u otros sistemas con registro previo, como las claves concertadas.",
+      "text": "<steady> {three}La ley de procedimiento admite tres vías. Un certificado cualificado de firma, uno de sello, u otros sistemas en los que te registras antes, como las claves concertadas.",
       "pauseAfterMs": 300
     },
     {
@@ -226,13 +226,13 @@
     {
       "id": "s06-05",
       "scene": "s06-identidad",
-      "text": "<thoughtful> {notice}Una clave concertada nueva se comunica antes a la Secretaría General de Administración Digital. {two}Y a los dos meses, ya vale.",
+      "text": "<thoughtful> {notice}Eso sí, un sistema de claves nuevo se comunica antes al Estado, al organismo que tienes en pantalla. {two}Y a los dos meses, ya vale.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}El último caso es un supuesto, en la puerta de la sede. Proponen que los interesados solo entren con una clave concertada propia, ya comunicada y con sus dos meses cumplidos. ¿Lo permite la ley?",
+      "text": "<intrigued> {q3}Y nos plantamos en la puerta de la sede. Alguien propone que solo se pueda entrar con una clave concertada propia, ya comunicada y con sus dos meses cumplidos. ¿Lo permite la ley?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -247,7 +247,7 @@
         ],
         "answer": 2,
         "trap": 0,
-        "why": "La ley exige que siempre se pueda usar un certificado cualificado de firma o de sello",
+        "why": "Ley 39/2015, art. 9.2 (y 10.2): siempre debe poder usarse un certificado cualificado",
         "trapWhy": "Ser eficaz le permite sumarse como una vía más, no quedarse como la única",
         "countdownMs": 5000,
         "revealAt": "ok-3",
@@ -263,7 +263,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Que ya sea eficaz es verdad, y por eso engaña. Eficaz quiere decir que puede sumarse, no que pueda quedarse sola. {keep}La clave concertada se añade, nunca sustituye.",
+      "text": "<firm> {trap-3}Ser eficaz solo le permite sumarse a las otras vías, no quedarse sola. {keep}La clave concertada se añade, nunca sustituye.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
@@ -275,7 +275,7 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Si te llevas algo, que sea esto. {rule-1}Solo la cualificada vale como tu firma en papel.",
+      "text": "<cheerful> {recap}Para no perderte, tres frases. {rule-1}Solo la cualificada vale como tu firma en papel.",
       "pauseAfterMs": 250
     },
     {
@@ -287,7 +287,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Detrás de cada documento electrónico hay alguien que da la cara, una persona o una casa. {next}Lo demás te espera {endcard}en las preguntas de la lección.",
+      "text": "<engaging> {phrase}Detrás de cada documento electrónico hay alguien que da la cara, una persona o una casa. {next}El resto lo pruebas {endcard}en las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

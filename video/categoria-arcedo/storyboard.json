@@ -66,7 +66,7 @@
       "title": "Cuánto duele",
       "targetSec": 44,
       "wordBudget": 119,
-      "goal": "Una escala de tres peldaños, rotulada «niveles de cada dimensión» (`levels`). Peldaño de abajo: «BAJO · perjuicio limitado · molesto, fácilmente reparable», con un calendario que marca un día de retraso en el pago (`low`). Peldaño medio: «MEDIO · perjuicio grave · de difícil reparación», con el sobre de nómina abierto y las cuentas a la vista (`mid`). Peldaño alto: «ALTO · perjuicio muy grave · anulación efectiva de la capacidad · daño muy grave, e incluso irreparable» (`high`). Aparte, una hoja rotulada «tablas salariales y calendario de pagos · ya son públicos» (`none`) con una raya en la casilla de la confidencialidad: «— · sin nivel · la dimensión no se ve afectada» (`nolevel`). En pequeño, abajo: «anexo I · cada nivel se concreta en la capacidad de la organización, los activos, las leyes y las personas»",
+      "goal": "Una escala de tres peldaños, rotulada «niveles de cada dimensión» (`levels`). Peldaño de abajo: «BAJO · perjuicio limitado · molesto, fácilmente reparable», con un calendario que marca un día de retraso en el pago (`low`). Peldaño medio: «MEDIO · perjuicio grave · a una persona: significativo, de difícil reparación», con el sobre de nómina abierto y las cuentas a la vista (`mid`). Peldaño alto: «ALTO · perjuicio muy grave · anulación efectiva de la capacidad · daño muy grave, e incluso irreparable» (`high`). Aparte, una hoja rotulada «tablas salariales y calendario de pagos · ya son públicos» (`none`) con una raya en la casilla de la confidencialidad: «— · sin nivel · la dimensión no se ve afectada» (`nolevel`). En pequeño, abajo: «anexo I · cada nivel se concreta en la capacidad de la organización, los activos, las leyes y las personas»",
       "requiredCues": [
         "levels",
         "low",
@@ -128,13 +128,13 @@
     {
       "id": "s07-quien",
       "chapter": 3,
-      "title": "La mudanza",
+      "title": "La obra",
       "targetSec": 50,
       "wordBudget": 135,
-      "goal": "Rótulo «artículo 41 · quién valora y quién determina» (`who`). La imagen, rotulada «imagen · no es el Consorcio»: una mudanza con tres figuras, la dueña que señala qué cajas valen y cuáles son frágiles, la encargada con la hoja de embalaje y el bolígrafo, y dos mozos cargando cajas (`move`). Encima de cada figura aparece su papel en el Consorcio: sobre la dueña, «valoran · responsables de la información o del servicio (art. 41.1) · la Gerencia (información) · cada servicio, su responsable» (`value`); sobre la encargada, «determina la categoría · responsable de la seguridad (art. 41.2) · Unidad de Seguridad de la Información» (`decide`), y entra la tarjeta; sobre los mozos, «implanta y opera · responsable del sistema (art. 13.2) · jefatura del Servicio de Informática y Comunicaciones · ni valora ni determina» (`system`). Un organigrama pequeño: la Unidad cuelga de la Gerencia, con una línea cortada hacia el Servicio de Informática, «art. 13.3 · distinto del responsable del sistema y sin dependencia jerárquica» (`apart`)",
+      "goal": "Rótulo «artículo 41 · quién valora y quién determina» (`who`). La imagen, rotulada «imagen · no es el Consorcio», la misma obra que ens-arcedo: quien la encarga, con su lista de necesidades y lo delicado marcado; la dirección de obra, con el proyecto y la pluma; y la constructora, con el casco (`build`). Encima de cada figura aparece su papel en el Consorcio: sobre quien la encarga, «valoran · responsables de la información o del servicio (art. 41.1) · la Gerencia (información) · cada servicio, su responsable» (`value`); sobre la dirección de obra, «determina la categoría · responsable de la seguridad (art. 41.2) · Unidad de Seguridad de la Información» (`decide`), sin tarjeta (la de ens-arcedo ya lo dice); sobre la constructora, «implanta y opera · responsable del sistema (art. 13.2) · jefatura del Servicio de Informática y Comunicaciones · ni valora ni determina» (`system`). Un organigrama pequeño: la Unidad cuelga de la Gerencia, con una línea cortada hacia el Servicio de Informática, «art. 13.3 · distinto del responsable del sistema y sin dependencia jerárquica» (`apart`)",
       "requiredCues": [
         "who",
-        "move",
+        "build",
         "value",
         "decide",
         "system",
@@ -147,7 +147,7 @@
       "title": "Un desacuerdo",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». En el escenario, «supuesto». Fondo quieto: la mudanza a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el responsable del servicio) y en `trap-3` la trampa (la propia Unidad). Vuelve la mudanza: la dueña cambia la etiqueta de una caja y la encargada espera con la hoja, «valorar, y modificar después la valoración · art. 41.1» (`rule-c`). Sin tarjeta: la de s07 ya lo dice",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». En el escenario, «supuesto». Fondo quieto: la obra a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el responsable del servicio) y en `trap-3` la trampa (la propia Unidad). Vuelve la obra: quien la encarga corrige su lista de necesidades y la dirección de obra espera con el proyecto, «valorar, y modificar después la valoración · art. 41.1» (`rule-c`). Sin tarjeta",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -189,7 +189,7 @@
       "title": "La lista firmada",
       "targetSec": 50,
       "wordBudget": 135,
-      "goal": "Rótulo «artículo 28 · anexo II». Dos montones de fichas de medidas: «por categoría» y «por dimensión, según su nivel» (`pick`). Una línea marca el suelo, «mínimos exigibles» (`minimum`), y por encima se añade una ficha más, «medidas adicionales · decide el responsable de la seguridad (28.2)» (`extra2`). Las fichas se juntan en un documento, «Declaración de Aplicabilidad» (`doc`), que firma la Unidad de Seguridad de la Información, «firmada por el responsable de la seguridad (28.2)»; vuelve la encargada de la mudanza firmando su hoja (`sign`), y entra la tarjeta. Una ficha se cambia por otra con una nota grapada, «medida compensatoria · protege igual o mejor · justificada por escrito · respeta los principios básicos y los requisitos mínimos (capítulos II y III) · anotada en la declaración» (`swap`), y un sello, «aprobada formalmente por el responsable de la seguridad (28.3)» (`approve`). Abajo, aparte: «perfiles de cumplimiento específicos · art. 30 · medidas idóneas para una categoría concreta, en determinadas entidades o sectores · los valida y publica el CCN (Centro Criptológico Nacional)» (`profile`)",
+      "goal": "Rótulo «artículo 28 · anexo II». Dos montones de fichas de medidas: «por categoría» y «por dimensión, según su nivel» (`pick`). Una línea marca el suelo, «mínimos exigibles» (`minimum`), y por encima se añade una ficha más, «medidas adicionales · decide el responsable de la seguridad (28.2)» (`extra2`). Las fichas se juntan en un documento, «Declaración de Aplicabilidad» (`doc`), que firma la Unidad de Seguridad de la Información, «firmada por el responsable de la seguridad (28.2)»; vuelve la dirección de obra firmando el proyecto (`sign`), y entra la tarjeta. Una ficha se cambia por otra con una nota grapada, «medida compensatoria · protege igual o mejor · justificada por escrito · respeta los principios básicos y los requisitos mínimos (capítulos II y III) · anotada en la declaración» (`swap`), y un sello, «aprobada formalmente por el responsable de la seguridad (28.3)» (`approve`). Abajo, aparte: «perfiles de cumplimiento específicos · art. 30 · partiendo del análisis de riesgos, medidas idóneas para una categoría concreta, en determinadas entidades o sectores» (`profile`), sin decir aún quién los publica",
       "requiredCues": [
         "pick",
         "minimum",
@@ -204,10 +204,10 @@
     {
       "id": "s12-p5",
       "chapter": 5,
-      "title": "Más de lo que se pide",
+      "title": "Un nombre que se confunde",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo» y, en el escenario, «supuesto». Fondo quieto: el documento de la Declaración de Aplicabilidad a media luz, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (sí, como medida adicional) y en `trap-5` la trampa (subir antes la categoría). Vuelve la línea del suelo con una ficha nueva por encima, «medida adicional · art. 28.2», y el sello de categoría de nóminas sin cambiar, «MEDIA» (`rule-e`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo». En el escenario, «otra organización, no el Consorcio». Fondo quieto: un mapa con varios ayuntamientos pequeños a media luz, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (un conjunto de medidas para una categoría concreta) y en `trap-5` la trampa (una categoría intermedia). Vuelve la escala de categorías, «BÁSICA · MEDIA · ALTA · solo tres», con un paquete de fichas de medidas encajado dentro de una de ellas, «perfil de cumplimiento específico · art. 30 · lo valida y publica el CCN (Centro Criptológico Nacional)» (`rule-e`), y entra la tarjeta",
       "requiredCues": [
         "q5",
         "ok-5",
@@ -221,7 +221,7 @@
       "title": "Para llevar",
       "targetSec": 32,
       "wordBudget": 86,
-      "goal": "Cinco ideas, cada una con su icono (las cinco preguntas · el síntoma más grave · el rasguño · la mudanza · la hoja firmada) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Primero, qué daño haría cada fallo. Luego, quién lo ha valorado» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Cinco ideas sin números, cada una con su icono (las cinco preguntas · el síntoma más grave · el rasguño · el calendario de la revisión · la obra y su proyecto firmado) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «La categoría sale del peor daño posible, y ese daño lo valora su responsable» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

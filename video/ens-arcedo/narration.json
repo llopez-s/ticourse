@@ -25,7 +25,7 @@
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {consorcio}El Consorcio de Arcedo tiene sede electrónica y registro. {norma}Y encima de la mesa, una norma de cuarenta y un artículos.",
+      "text": "<curious> {consorcio}Tras la sede electrónica del Consorcio de Arcedo hay servidores, personas y contratos. {norma}Y en la mesa, una norma de cuarenta y un artículos.",
       "pauseAfterMs": 300
     },
     {
@@ -37,7 +37,7 @@
     {
       "id": "s02-01",
       "scene": "s02-ambito",
-      "text": "<clear> {law}Primero, de dónde sale. Lo establece una ley, la cuarenta de dos mil quince, en su artículo ciento cincuenta y seis, apartado dos.",
+      "text": "<clear> {law}Primero, de dónde sale. Lo establece una ley, la cuarenta de dos mil quince. El artículo exacto lo tienes en pantalla.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
@@ -49,7 +49,7 @@
     {
       "id": "s02-02",
       "scene": "s02-ambito",
-      "text": "<steady> {decree}Y lo regula un real decreto, el trescientos once de dos mil veintidós. Está en vigor desde mayo de ese año, y derogó al de dos mil diez.",
+      "text": "<steady> {decree}Y lo regula un real decreto, el trescientos once de dos mil veintidós, que derogó al de dos mil diez.",
       "pauseAfterMs": 300
     },
     {
@@ -67,19 +67,19 @@
     {
       "id": "s02-05",
       "scene": "s02-ambito",
-      "text": "<warm> {surgery}Piensa en un quirófano. La empresa de limpieza que entra cumple las normas de higiene, igual que el hospital, pero con su propio protocolo.",
+      "text": "<warm> {surgery}Imagina un quirófano. La empresa de limpieza que entra cumple las normas de higiene, igual que el hospital, pero con su propio protocolo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
       "scene": "s02-ambito",
-      "text": "<confident> {ownpolicy}Pues eso pide el artículo dos. La empresa aplica el Esquema con su propia política de seguridad, y los pliegos del contrato se lo exigen.",
+      "text": "<confident> {ownpolicy}Pues eso pide la norma. La empresa aplica el Esquema con su propia política de seguridad, y los pliegos del contrato se lo exigen.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-07",
       "scene": "s02-ambito",
-      "text": "<calm> {data}Y si el sistema trata datos personales, se suma la protección de datos. Si su análisis de riesgos pide medidas más exigentes, prevalecen esas.",
+      "text": "<calm> {data}Y si el sistema trata datos personales, se suma la protección de datos. Si el análisis de riesgos de esos datos pide medidas más exigentes, prevalecen esas.",
       "pauseAfterMs": 400
     },
     {
@@ -116,7 +116,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo fácil es pensar que llega siempre, y a todos los eslabones. {rule-a}Pero el artículo dos pone la medida en el análisis de riesgos.",
+      "text": "<firm> {trap-1}Decir siempre y a todos estira la cadena sin límite. {rule-a}Pero la norma pone la medida en el análisis de riesgos.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -164,7 +164,7 @@
     {
       "id": "s04-06",
       "scene": "s04-mapa",
-      "text": "<confident> {requirements}Después vienen los requisitos mínimos. Son quince, de la a a la eñe, y los enumera el artículo doce.",
+      "text": "<confident> {requirements}Después vienen los requisitos mínimos. Son quince, de la a a la eñe, y van todos en una misma lista.",
       "pauseAfterMs": 250
     },
     {
@@ -176,7 +176,7 @@
     {
       "id": "s04-08",
       "scene": "s04-mapa",
-      "text": "<calm> {measures}¿Y cómo se cumplen? Con las medidas del anexo dos, según la categoría del sistema. {soa}Las que se eligen quedan escritas en un documento, la Declaración de Aplicabilidad.",
+      "text": "<calm> {measures}¿Y cómo se cumplen? Con las medidas del anexo dos, según la categoría y los niveles del sistema. {soa}Las elegidas quedan escritas en la Declaración de Aplicabilidad.",
       "pauseAfterMs": 400
     },
     {
@@ -207,13 +207,13 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}El veinticinco. La a está en la taquilla trece, y la eme es la letra número trece, así que va doce taquillas más allá.",
+      "text": "<confident> {ok-2}El veinticinco. La a está en la taquilla trece, y la eme es la letra trece. Trece más doce, veinticinco.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}El treinta y tres despista, porque habla de responder a incidentes. {rule-b}Pero los requisitos mínimos van seguidos, del trece al veintisiete.",
+      "text": "<firm> {trap-2}El treinta y tres trata de cómo se responde a un incidente, y no es uno de los requisitos. {rule-b}Los requisitos mínimos van seguidos, del trece al veintisiete.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -255,7 +255,7 @@
     {
       "id": "s06-06",
       "scene": "s06-politica",
-      "text": "<thoughtful> {small}Cada organización del ámbito necesita la suya. Y la norma se acuerda también de las más pequeñas.",
+      "text": "<thoughtful> {small}Toda organización del ámbito tiene que tener una política. Y la norma se acuerda también de las más pequeñas.",
       "pauseAfterMs": 400
     },
     {
@@ -277,7 +277,7 @@
         "answer": 3,
         "trap": 0,
         "why": "Los municipios pueden apoyarse en una política común comarcal o provincial (art. 12.5)",
-        "trapWhy": "La política la necesita cada organización, sea cual sea la categoría",
+        "trapWhy": "Ninguna categoría libra de tener política: org.1 se aplica también en BÁSICA",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -286,13 +286,13 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Que se apoye en una política común, elaborada por la entidad comarcal o provincial. Lo prevé el artículo doce, en su apartado cinco.",
+      "text": "<confident> {ok-3}Que se apoye en una política común, hecha por la entidad de su comarca o de su provincia.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Librarse por tener sistemas sencillos suena razonable. {rule-c}Pero la política la necesita cada organización, sea cual sea la categoría.",
+      "text": "<firm> {trap-3}La categoría decide qué medidas tocan, no si hace falta política. {rule-c}Ninguna categoría libra de tenerla.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -322,7 +322,7 @@
     {
       "id": "s08-04",
       "scene": "s08-roles",
-      "text": "<engaging> {how}La dirección de obra es el responsable de la seguridad. Decide cómo se cumplen esos requisitos, supervisa que se implanten e informa.",
+      "text": "<engaging> {how}La dirección de obra es el responsable de la seguridad. Decide cómo se cumplen esos requisitos, vigila que se implanten e informa de cómo va.",
       "pauseAfterMs": 250
     },
     {
@@ -352,12 +352,12 @@
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<curious> {q4}Esta toca a una empresa de fuera. El Consorcio le contrata la vigilancia de su red, y no hay causa para una excepción. ¿Qué tiene que nombrar la empresa?",
+      "text": "<curious> {q4}Esta toca a una empresa de fuera. El Consorcio le adjudica el nuevo contrato de vigilancia de su red, sin causa para una excepción. ¿Qué tiene que nombrar la empresa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "El Consorcio contrata a una empresa la vigilancia de su red. No hay ninguna causa justificada y documentada para una excepción.",
+        "scenario": "El Consorcio adjudica a una empresa el nuevo contrato de vigilancia de su red. No hay ninguna causa justificada y documentada para una excepción.",
         "q": "Para la seguridad, ¿qué tiene que designar esa empresa?",
         "options": [
           "Un punto o persona de contacto para la seguridad",
@@ -377,25 +377,25 @@
     {
       "id": "s09-02",
       "scene": "s09-p4",
-      "text": "<confident> {ok-4}Un punto o persona de contacto para la seguridad. Lo pide el artículo trece, en su apartado cinco, cuando un servicio se externaliza.",
+      "text": "<confident> {ok-4}Un punto o persona de contacto para la seguridad. Es lo que pide la norma cuando un servicio se saca fuera de casa.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}Darle un responsable de la información parece lógico, porque esa empresa ve datos. {rule-d}Pero ese papel se queda en casa, en el Consorcio.",
+      "text": "<firm> {trap-4}El responsable de la información es quien fija lo que necesitan los datos. {rule-d}Y ese papel se queda en casa, en la Gerencia del Consorcio.",
       "pauseAfterMs": 2000
     },
     {
       "id": "s10-01",
       "scene": "s10-separacion",
-      "text": "<clear> {split}Queda la regla que más se pregunta, la del artículo trece, apartado tres.",
+      "text": "<clear> {split}Y ahora, la regla que más se pregunta.",
       "pauseAfterMs": 250
     },
     {
       "id": "s10-02",
       "scene": "s10-separacion",
-      "text": "<steady> {rule}El responsable de la seguridad tiene que ser distinto del responsable del sistema. Y entre los dos no puede haber dependencia jerárquica, en ningún sentido.",
+      "text": "<steady> {rule}El responsable de la seguridad tiene que ser otro que el del sistema. Y ninguno puede mandar sobre el otro. O sea, sin dependencia jerárquica, en ningún sentido.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
@@ -425,12 +425,12 @@
     {
       "id": "s11-01",
       "scene": "s11-p5",
-      "text": "<intrigued> {q5}Para rematar, un caso de pocos medios. Una mancomunidad pequeña tiene un solo técnico, que administra sus sistemas. Quiere que sea también responsable de la seguridad. ¿Puede?",
+      "text": "<intrigued> {q5}Toca un caso con pocos medios. Una mancomunidad pequeña tiene un solo técnico, que es el responsable de sus sistemas. Quiere que lo sea también de la seguridad. ¿Puede?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Una mancomunidad pequeña, que no es el Consorcio, tiene un solo técnico, que administra sus sistemas. Quiere nombrarlo también responsable de la seguridad.",
+        "scenario": "Una mancomunidad pequeña, que no es el Consorcio, tiene un solo técnico, responsable de sus sistemas. Quiere nombrarlo también responsable de la seguridad.",
         "q": "¿Lo permite el artículo 13.3 del Real Decreto 311/2022?",
         "options": [
           "No, en ningún caso pueden ser la misma persona",
@@ -456,7 +456,7 @@
     {
       "id": "s11-03",
       "scene": "s11-p5",
-      "text": "<firm> {trap-5}El no rotundo tienta, porque la regla suena muy estricta. {rule-e}Pero tiene esa excepción, y solo esa.",
+      "text": "<firm> {trap-5}El no rotundo olvida que la propia regla trae una salida. {rule-e}Tiene esa excepción, y solo esa.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
@@ -468,7 +468,7 @@
     {
       "id": "s12-01",
       "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Repaso rápido, en cinco frases. {rule-1}Obliga al sector público y a quien le presta servicios, con su propia política.",
+      "text": "<cheerful> {recap}Cinco ideas antes de irte. {rule-1}Obliga al sector público y a quien le presta servicios por contrato, con su propia política.",
       "pauseAfterMs": 250
     },
     {
@@ -480,13 +480,13 @@
     {
       "id": "s12-03",
       "scene": "s12-cierre",
-      "text": "<steady> {rule-4}Valoran información y servicio, y la categoría la determina seguridad. {rule-5}Y seguridad y sistema, separados y sin jerarquía.",
+      "text": "<steady> {rule-4}Valoran información y servicio, y la categoría la determina el de seguridad. {rule-5}Y el de seguridad y el del sistema, separados y sin jerarquía.",
       "pauseAfterMs": 300
     },
     {
       "id": "s12-04",
       "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Ante cualquier caso, pregúntate primero quién decide y quién ejecuta. {next}Con esto ya puedes ir {endcard}a las preguntas de la lección.",
+      "text": "<engaging> {phrase}Y si un caso te lía, vuelve a la obra. ¿Quién encarga, quién dirige y quién construye? {next}Con esto ya puedes ir {endcard}a las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]
