@@ -27,19 +27,19 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Hoy toca el acceso remoto, más allá del segundo factor, que está en la lección. {promise}Qué tráfico va por el túnel, quién decide cada acceso y por dónde se entra a administrar.",
+      "text": "<confident> {title}Hablemos de acceso remoto, más allá del segundo factor. {promise}Qué tráfico va por el túnel, quién decide cada acceso y por dónde se entra a administrar.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-tunel",
-      "text": "<clear> {laptop}Empecemos por un portátil en teletrabajo, con la VPN levantada. ¿Qué tráfico mete en el túnel?",
+      "text": "<clear> {laptop}Primero, un portátil en teletrabajo, con la VPN levantada. ¿Qué tráfico mete en el túnel?",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-02",
       "scene": "s02-tunel",
-      "text": "<warm> {doors}Piensa en un despacho con dos puertas. Una da al pasillo de la organización, y la otra, directa a la calle.",
+      "text": "<warm> {doors}Es como un despacho con dos puertas. Una da al pasillo de la organización, y la otra, directa a la calle.",
       "pauseAfterMs": 300
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "s02-04",
       "scene": "s02-tunel",
-      "text": "<thoughtful> {street}El problema es la puerta de la calle. Quien entre por ella tiene el pasillo al lado, {bridge}y el portátil hace de puente.",
+      "text": "<thoughtful> {street}El problema es la puerta de la calle. Quien entre por ella tiene el pasillo al lado, {bridge}y el portátil hace de puente. {radio}Y la wifi o los datos móviles pueden abrir otra puerta.",
       "pauseAfterMs": 300
     },
     {
@@ -63,13 +63,13 @@
     {
       "id": "s02-06",
       "scene": "s02-tunel",
-      "text": "<firm> {g3}Y la de confianza cero va al revés. Quiere que llegues a lo que usas sin pasar por la sede. {attrib}O sea, di siempre qué guía lo dice.",
+      "text": "<firm> {g3}Y la de confianza cero ni lo nombra, pero empuja al revés. Quiere que llegues a lo que usas sin pasar por la sede. {attrib}O sea, di siempre qué guía lo dice.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}A ver qué harías. Una organización prohíbe el túnel dividido, pero un portátil con la VPN sigue con los datos móviles activos. ¿Qué propone la guía de VPN para cerrar esa otra puerta?",
+      "text": "<intrigued> {q1}Pongamos un caso. Una organización prohíbe el túnel dividido, pero un portátil con la VPN sigue con los datos móviles activos. ¿Qué propone la guía de VPN para cerrar esa otra puerta?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -85,7 +85,7 @@
         "answer": 1,
         "trap": 0,
         "why": "Aun sin túnel dividido, otra interfaz activa puede saltárselo: se deja solo la del túnel",
-        "trapWhy": "MOBIKE mantiene el túnel cuando el equipo cambia de red, pero no cierra la otra",
+        "trapWhy": "La 800-77r1 recomienda MOBIKE para no perder el túnel; no cierra la otra interfaz",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -100,7 +100,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Mantener el túnel al cambiar de red suena bien, pero no cierra nada. {rule-a}Prohibir el dividido no basta si queda otra salida.",
+      "text": "<firm> {trap-1}Mantener el túnel al cambiar de red es otra cosa, y no cierra nada. {rule-a}Prohibir el dividido no basta si queda otra salida.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -112,13 +112,13 @@
     {
       "id": "s04-01",
       "scene": "s04-cero",
-      "text": "<clear> {inside}Ya dentro. Una VPN que comprueba en la puerta deja luego el equipo en la red.",
+      "text": "<clear> {inside}Y una vez dentro, ¿qué? Una VPN que te comprueba en la entrada deja luego el equipo en la red.",
       "pauseAfterMs": 250
     },
     {
       "id": "s04-02",
       "scene": "s04-cero",
-      "text": "<steady> {zone}La confianza cero le da la vuelta. Estar dentro no da confianza, y la zona donde se da todo por fiable tiene que ser lo más pequeña posible.",
+      "text": "<steady> {zone}La confianza cero le da la vuelta. Estar dentro no te hace de fiar, y la zona donde todo se da por bueno tiene que ser mínima.",
       "pauseAfterMs": 300
     },
     {
@@ -130,13 +130,13 @@
     {
       "id": "s04-04",
       "scene": "s04-cero",
-      "text": "<engaging> {pdp}La central es el punto de decisión. El motor de políticas decide y lo apunta, {pa}y el administrador de políticas lo ejecuta y da las credenciales de la sesión.",
+      "text": "<engaging> {pdp}La central es el punto de decisión, y tiene dos mitades. El motor de políticas decide y lo apunta. {pa}El administrador de políticas lo ejecuta y prepara las credenciales de la sesión.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
       "scene": "s04-cero",
-      "text": "<clear> {pep}El lector de la puerta es el punto de aplicación. No decide, solo abre, vigila y corta. {agent}A veces va partido, en el portátil y delante de la aplicación.",
+      "text": "<clear> {pep}El lector de la puerta es el punto de aplicación. No decide, solo abre, vigila y corta.",
       "pauseAfterMs": 300
     },
     {
@@ -146,7 +146,7 @@
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "Postura: el estado del equipo, no solo quién entra",
+        "text": "Postura: el estado de seguridad del equipo al acceder",
         "at": "name",
         "holdSec": 4
       }
@@ -154,23 +154,23 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Vamos con la central. La parte que decide acaba de conceder un acceso. ¿Qué pieza prepara las credenciales de esa sesión y le da la orden a la puerta?",
+      "text": "<curious> {q2}Vamos con la central. El motor acaba de decidir retirar un acceso, porque el equipo ya no cumple. ¿Cómo se corta esa conexión?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Infraestructuras",
-        "scenario": "En una arquitectura de confianza cero según la NIST SP 800-207, el motor de políticas acaba de conceder un acceso a una aplicación.",
-        "q": "¿Qué componente genera las credenciales de la sesión y da la orden al PEP?",
+        "scenario": "Confianza cero según la NIST SP 800-207. El motor de políticas acaba de decidir revocar un acceso, porque el equipo ya no cumple la política.",
+        "q": "¿Cómo se corta esa conexión?",
         "options": [
-          "El propio motor de políticas",
-          "El PEP, que abre la conexión",
-          "El agente del portátil",
-          "El administrador de políticas"
+          "La corta el propio motor de políticas, que es quien ha decidido",
+          "La termina el PEP, por orden del administrador de políticas",
+          "La corta el agente del portátil por su cuenta, sin orden de nadie",
+          "Sigue abierta hasta que el usuario cierre la sesión"
         ],
-        "answer": 3,
+        "answer": 1,
         "trap": 0,
-        "why": "El administrador ejecuta lo que decide el motor: abre el camino y genera las credenciales",
-        "trapWhy": "El motor decide y deja constancia, pero no ejecuta: eso lo hace el administrador",
+        "why": "El motor decide; el administrador da la orden al PEP, y el PEP termina la conexión",
+        "trapWhy": "El motor decide y deja constancia, pero no ejecuta: eso pasa por el administrador y el PEP",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -179,13 +179,13 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}El administrador de políticas. Es la otra mitad de la central, la que ejecuta.",
+      "text": "<confident> {ok-2}La corta el lector de la puerta, por orden del administrador de políticas.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<engaging> {trap-2}Tienta el motor, porque ha sido él quien decidió. Pero el motor decide y apunta, nada más. {rule-b}Uno decide, otro ejecuta y la puerta aplica.",
+      "text": "<engaging> {trap-2}El motor ya hizo su parte, que es decidir y apuntarlo. Cortar les toca a los otros dos. {rule-b}Uno decide, otro da la orden y la puerta aplica.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -215,7 +215,7 @@
     {
       "id": "s06-04",
       "scene": "s06-escritorio",
-      "text": "<thoughtful> {critical}Esa centralita lo oye todo, así que su seguridad es crítica. {gateway}La pasarela de escritorio remoto de Microsoft va así. Se publica ella, no el puerto de cada equipo.",
+      "text": "<thoughtful> {critical}Esa centralita lo oye todo, así que su seguridad es crítica. {gateway}La pasarela de escritorio remoto va así. Lo que se abre hacia fuera es ella, no el puerto de cada equipo.",
       "pauseAfterMs": 300
     },
     {
@@ -227,21 +227,21 @@
     {
       "id": "s06-06",
       "scene": "s06-escritorio",
-      "text": "<calm> {design}Ojo, la lección lo trata solo como idea de diseño. {vlan99}Y el Consorcio no tiene ninguno fijado.",
+      "text": "<calm> {design}Es una idea de diseño, {vlan99}y en el Consorcio no consta ninguno.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}La última es de otra organización. Sus administradores entran desde fuera, por escritorio remoto, en treinta servidores, uno a uno. ¿Qué cambio deja una sola entrada que vigilar?",
+      "text": "<intrigued> {q3}La última es de otra organización. Sus administradores entran desde fuera, por escritorio remoto, en treinta servidores, uno a uno. ¿Qué cambiarías en el diseño?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
         "objective": "Infraestructuras",
-        "scenario": "En otra organización, los administradores entran desde fuera, por escritorio remoto, en cada uno de sus treinta servidores.",
-        "q": "¿Qué cambio deja una sola entrada que vigilar?",
+        "scenario": "En otra organización, los administradores entran desde fuera, por escritorio remoto, en sus treinta servidores. Les preocupan treinta accesos expuestos.",
+        "q": "¿Qué cambio de diseño responde a esa preocupación?",
         "options": [
-          "Entrar en un equipo de salto muy vigilado y saltar desde él",
+          "Entrar en un único equipo intermedio y saltar desde él a los demás",
           "Cambiar en cada servidor el puerto del escritorio remoto",
           "Abrir en cada servidor TCP 443 y UDP 3391",
           "Dar a los administradores túnel dividido en la VPN"
@@ -258,13 +258,13 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Pasar por un equipo de salto. Una sola puerta, y esa sí, bien vigilada.",
+      "text": "<confident> {ok-3}Pasar por un equipo de salto. Una sola entrada, y esa sí, bien vigilada.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Los puertos de la pasarela despistan, pero abiertos en cada servidor siguen siendo treinta puertas. {door}El bastión junta la entrada en un solo sitio.",
+      "text": "<firm> {trap-3}Esos dos puertos son los de la pasarela. Abiertos en cada servidor, siguen siendo treinta entradas. {door}El bastión junta la entrada en un solo sitio.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Infraestructuras",
@@ -276,7 +276,7 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}En tres ideas. {rule-1}Primera, con el túnel, di qué guía habla y no dejes otra salida abierta.",
+      "text": "<cheerful> {recap}En tres ideas. {rule-1}Primera, con el túnel, mira qué guía habla y no dejes otra salida abierta.",
       "pauseAfterMs": 250
     },
     {
@@ -288,7 +288,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Con una contraseña robada, la pregunta es hasta dónde llega. {next}Las preguntas de la lección te esperan. {endcard}A por ellas.",
+      "text": "<engaging> {phrase}Con una contraseña robada, la pregunta es hasta dónde llega. {next}Lo que queda, las preguntas de la lección. {endcard}Ahí se ve si ha calado.",
       "pauseAfterMs": 250
     }
   ]

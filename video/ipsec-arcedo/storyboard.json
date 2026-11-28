@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 537,
+  "targetTotalSec": 538,
   "chapters": [
     {
       "n": 1,
@@ -33,7 +33,7 @@
       "title": "El camino de respaldo",
       "targetSec": 21,
       "wordBudget": 57,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Mapa sencillo: la oficina comarcal «10.20.8.0/24» con su encaminador y dos salidas, «acceso MPLS · principal» y «acceso a Internet · otro proveedor · 198.51.100.31»; al otro lado, la sede con «encaminador central · 203.0.113.10». El acceso MPLS se apaga con una cruz (`office`) y el tráfico sale por Internet, una nube rotulada «Internet · por donde pasa cualquiera» (`internet`). Alrededor del camino aparece un tubo: título «VPN IPsec: SA, IKEv2 y el túnel» (`title`, antes de los 12 s). Promesa en tres chips, las mismas tres cosas que dice la voz: «cómo se protege · cómo cruza un NAT · cuánto cabe por él» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Mapa sencillo: la oficina comarcal «10.20.8.0/24» con su encaminador y dos salidas, «acceso MPLS · principal» y «acceso a Internet · otro proveedor · 198.51.100.31»; al otro lado, la sede con «encaminador central · 203.0.113.10». El acceso MPLS se apaga con una cruz (`office`) y el tráfico sale por Internet, una nube rotulada «Internet · por donde pasa cualquiera» (`internet`). Alrededor del camino aparece un tubo: título «VPN IPsec: SA, IKEv2 y el túnel» (`title`, antes de los 12 s). Promesa en tres chips, las mismas tres cosas que dice la voz: «cómo se protege · cómo cruza un NAT · por qué lo grande a veces no pasa» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
       "requiredCues": [
         "office",
         "internet",
@@ -109,9 +109,9 @@
       "id": "s06-ike",
       "chapter": 3,
       "title": "Cuatro mensajes y una caja",
-      "targetSec": 60,
-      "wordBudget": 162,
-      "goal": "Diagrama de mensajes entre «oficina (inicia)» y «sede (responde)». Rótulo «IKEv2 · RFC 7296 · UDP 500» (`keys`). Mensajes 1 y 2, «IKE_SA_INIT · en claro · algoritmos, Diffie-Hellman y nonces» (`init`), y entre los dos extremos aparece un canal, «SA de IKE» (`ikesa`). Mensajes 3 y 4, con candado, «IKE_AUTH · cifrado · identidades, AUTH y selectores de tráfico» (`auth`); al acabar nace una pareja de flechas, «primera SA hija · ESP» (`child`), y un contador «4 mensajes» (al lado, en pequeño, «6 si la sede pide una COOKIE»). Entre los dos aparece un NAT; un paquete ESP, sin puertos, se queda parado delante de él: «ESP · protocolo 50 · sin puertos» (`nat`). En IKE_SA_INIT se resaltan dos avisos, «NAT_DETECTION_SOURCE_IP · NAT_DETECTION_DESTINATION_IP · un hash de IP y puerto», y uno de los dos no cuadra (`detect`). A partir del mensaje 3 todo cambia de carril: «UDP 4500 · IKE y ESP juntos · nunca encapsular en el 500» (`courier`), con los dos formatos en pequeño: «IKE: cuatro octetos a cero delante · ESP: empieza por su SPI». La imagen, rotulada «imagen · no es el Consorcio»: el sobre opaco de antes dentro de una caja de mensajería que el NAT reparte sin abrir (`box`)",
+      "targetSec": 65,
+      "wordBudget": 176,
+      "goal": "Diagrama de mensajes entre «oficina (inicia)» y «sede (responde)». Rótulo «IKEv2 · RFC 7296 · UDP 500» (`keys`). Mensajes 1 y 2, «IKE_SA_INIT · en claro · algoritmos, Diffie-Hellman y nonces» (`init`); al lado, en llano, «cada uno pone su mitad del cálculo · los dos acaban con el mismo secreto · sin enviarlo», y entre los dos extremos aparece un canal, «SA de IKE» (`ikesa`). Mensajes 3 y 4, con candado, «IKE_AUTH · cifrado · identidades, AUTH y selectores de tráfico» (`auth`); al acabar nace una pareja de flechas, «primera SA hija · ESP» (`child`), y un contador «4 mensajes» (al lado, en pequeño, «6 si la sede pide una COOKIE»). Entre los dos aparece un NAT; un paquete ESP, sin puertos, se queda parado delante de él: «ESP · protocolo 50 · sin puertos» (`nat`). En IKE_SA_INIT se resaltan dos avisos, «NAT_DETECTION_SOURCE_IP · NAT_DETECTION_DESTINATION_IP · un hash de los SPI de IKE, la IP y el puerto», y uno de los dos no cuadra (`detect`). A partir del mensaje 3 todo cambia de carril: «UDP 4500 · IKE y ESP juntos · nunca encapsular en el 500» (`courier`), con los dos formatos en pequeño: «IKE: cuatro octetos a cero delante · ESP: empieza por su SPI». La imagen, rotulada «imagen · no es el Consorcio»: el sobre opaco de antes dentro de una caja de mensajería que el NAT reparte sin abrir (`box`)",
       "requiredCues": [
         "keys",
         "init",
@@ -144,7 +144,7 @@
       "title": "El candado de usar y tirar",
       "targetSec": 57,
       "wordBudget": 154,
-      "goal": "La ficha de la SA con un reloj y un contador de bytes que se vacían: «vida · en tiempo, en bytes o las dos · manda la que venza antes» (`life`). Antes de que lleguen a cero, aparece una SA nueva con otro SPI y la vieja se tacha: «reclave · CREATE_CHILD_SA · primero la nueva, luego se borra la vieja» (`rekey`). La imagen, rotulada «imagen · no es el Consorcio»: un candado de combinación que se cambia por otro, y el papel con la combinación vieja a la papelera (`lock`). Rótulo «IKEv2: la vida no se negocia · reclava el de vida más corta» (`lifeval`) y debajo «valores de vida · los pone cada fabricante, no una RFC» (`vendor`). Dos encaminadores; un ladrón se lleva, de cada uno, una llave rotulada «claves de larga duración» y mira una grabación antigua que sigue cerrada: «secreto perfecto hacia delante (PFS)» (`pfs`). Rótulo «Diffie-Hellman efímero · el de IKE_SA_INIT» (`dh`) y, debajo, «SA hijas siguientes: PFS adicional solo si CREATE_CHILD_SA lleva KE (un DH nuevo)» (`ke`)",
+      "goal": "La ficha de la SA con un reloj y un contador de bytes que se vacían: «vida · en tiempo, en bytes o las dos · manda la que venza antes» (`life`). Antes de que lleguen a cero, aparece una SA nueva con otro SPI y la vieja se tacha: «reclave · CREATE_CHILD_SA · primero la nueva, luego se borra la vieja» (`rekey`). La imagen, rotulada «imagen · no es el Consorcio»: un candado de combinación que se cambia por otro, y el papel con la combinación vieja a la papelera (`lock`). Rótulo «IKEv2: la vida no se negocia · reclava el de vida más corta» (`lifeval`) y debajo «valores de vida · política local o del fabricante, no una RFC» (`vendor`). Dos encaminadores; un ladrón se lleva, de cada uno, una llave rotulada «claves de larga duración» y mira una grabación antigua que sigue cerrada: «secreto perfecto hacia delante (PFS)» (`pfs`). Rótulo «Diffie-Hellman efímero · el de IKE_SA_INIT» (`dh`) y, debajo, «SA hijas siguientes: PFS adicional solo si CREATE_CHILD_SA lleva KE (un DH nuevo) · la reclave de la SA de IKE siempre lo lleva» (`ke`)",
       "requiredCues": [
         "life",
         "rekey",
@@ -174,9 +174,9 @@
       "id": "s10-galibo",
       "chapter": 5,
       "title": "El gálibo del túnel",
-      "targetSec": 67,
-      "wordBudget": 181,
-      "goal": "El paquete del ejemplo con sus capas, una encima de otra (`wrap`). Una barra horizontal, «MTU del acceso · 1500 octetos · supuesto» (`mtu`). La imagen, rotulada «imagen · no es el Consorcio»: un camión que cabe bajo el gálibo de un túnel de carretera y que, con la carga envuelta, ya no pasa (`truck`). La cuenta de la lección, en dos columnas, rotulada «túnel de respaldo de la oficina 10.20.8.0/24 · ESP en modo túnel con ENCR_AES_GCM_16» (`sum`): «1500 · menos IPv4 exterior 20 (supuesto) · menos UDP de NAT-T 0 / 8 · menos ESP 37, con margen (RFC 4106: de 34 a 37)» (`esp37`) · «paquete interior 1443 sin NAT · 1435 con NAT-T · menos IPv4 interior 20 y TCP 20 · MSS 1403 / 1395»; en pequeño, «cuenta exacta sin relleno: MSS 1406 / 1398». Un paquete de 1500 con la marca «DF · no fragmentar» se queda en la boca del túnel; el encaminador lo descarta y devuelve un aviso, «ICMP tipo 3, código 4 · lleva la MTU del siguiente salto · PMTUD, RFC 1191» (`df`). Un cortafuegos tacha ese aviso: el saludo TCP pasa, pequeño, y los segmentos grandes se quedan parados, «agujero negro» (`blackhole`). Rótulo «MSS rebajado (MSS clamping) · en los extremos del túnel · solo TCP · la RFC 4459 lo llama hack» (`clamp`) y «valor y orden · de cada fabricante» (`vendor2`)",
+      "targetSec": 63,
+      "wordBudget": 170,
+      "goal": "El paquete del ejemplo con sus capas, una encima de otra (`wrap`). Una barra horizontal, «MTU del acceso · 1500 octetos · supuesto» (`mtu`). La imagen, rotulada «imagen · no es el Consorcio»: un camión que cabe bajo el gálibo de un túnel de carretera y que, con la carga envuelta, ya no pasa (`truck`). La cuenta de la lección, en dos columnas, rotulada «túnel de respaldo de la oficina 10.20.8.0/24 · ESP en modo túnel con ENCR_AES_GCM_16» (`sum`): «1500 · menos IPv4 exterior 20 (supuesto) · menos UDP de NAT-T 0 / 8 · menos ESP 37, con margen (RFC 4106: de 34 a 37)» (`esp37`) · «paquete interior 1443 sin NAT · 1435 con NAT-T · menos IPv4 interior 20 y TCP 20 · MSS 1403 / 1395»; en pequeño, «cuenta exacta sin relleno: MSS 1406 / 1398». Un paquete de 1500 con la marca «DF · no fragmentar» se queda en la boca del túnel; el encaminador lo descarta y devuelve un aviso, «ICMP tipo 3, código 4 · lleva la MTU del siguiente salto · PMTUD, RFC 1191» (`df`). Un cortafuegos tacha ese aviso: el saludo TCP pasa, pequeño, y los segmentos grandes se quedan parados, «agujero negro» (`blackhole`). Rótulo «MSS rebajado (MSS clamping) · en los extremos del túnel · solo TCP · la RFC 4459 lo llama hack» (`clamp`) y «orden · del fabricante · valor · del administrador, con una cuenta como esta» (sin cue propio)",
       "requiredCues": [
         "wrap",
         "mtu",
@@ -185,8 +185,7 @@
         "esp37",
         "df",
         "blackhole",
-        "clamp",
-        "vendor2"
+        "clamp"
       ]
     },
     {

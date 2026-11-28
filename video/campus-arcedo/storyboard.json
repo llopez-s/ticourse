@@ -39,7 +39,7 @@
       "title": "Calles, avenidas y circunvalación",
       "targetSec": 50,
       "wordBudget": 135,
-      "goal": "La imagen, rotulada «imagen · no es el Consorcio»: un plano de ciudad con calles de portales, avenidas por barrio y una circunvalación (`city`). Se superpone el esquema de un campus de tres capas con el rótulo «modelo jerárquico · guía de diseño de Cisco · valor del fabricante»: «acceso · conecta usuarios y equipos» sobre las calles (`access`); «distribución · agrega los accesos · frontera capa 2 / capa 3 · resume rutas» sobre las avenidas (`dist`); «núcleo · une distribuciones · solo capa 3» sobre la circunvalación (`core`), y entra la tarjeta. Luego la sede: la circunvalación se apaga y DIST1 y DIST2, rotulados «distribución de capa 3 · una SVI por VLAN», se iluminan también como núcleo (`collapsed`). Rótulo «núcleo colapsado (collapsed core) · diseño de dos niveles» (`name`) y, al lado, «guía de Cisco: núcleo dedicado con 3 o más bloques de distribución · la sede: 1 bloque» (`three`). Por último, cada conmutador de planta con una línea a DIST1 y otra a DIST2, rotulado «práctica recomendada de redundancia · no fijado para cada planta de la sede» (`uplinks`)",
+      "goal": "La imagen, rotulada «imagen · no es el Consorcio»: un plano de ciudad con calles de portales, avenidas por barrio y una circunvalación (`city`). Se superpone el esquema de un campus de tres capas con el rótulo «modelo jerárquico · guía de diseño de Cisco · valor del fabricante»: «acceso · conecta usuarios y equipos» sobre las calles (`access`); «distribución · agrega los accesos · frontera capa 2 / capa 3 · resume rutas» sobre las avenidas (`dist`); «núcleo · une distribuciones · solo capa 3» sobre la circunvalación (`core`), y entra la tarjeta. Luego la sede: la circunvalación se apaga y DIST1 y DIST2, rotulados «distribución de capa 3 · una SVI por VLAN», se iluminan también como núcleo (`collapsed`). Rótulo «núcleo colapsado (collapsed core) · diseño de dos niveles» (`name`) y, al lado, «guía de Cisco: núcleo dedicado con 3 o más bloques de distribución · la sede: 1 bloque (2 si se contara el CPD: sigue por debajo de 3)» (`three`). Por último, cada conmutador de planta con una línea a DIST1 y otra a DIST2, rotulado «práctica recomendada de redundancia · no fijado para cada planta de la sede» (`uplinks`)",
       "requiredCues": [
         "city",
         "access",
@@ -72,7 +72,7 @@
       "title": "Que se quede en el bloque",
       "targetSec": 44,
       "wordBudget": 119,
-      "goal": "La ciudad de s02 («imagen · no es el Consorcio»): un atasco en una calle, la circunvalación sigue fluida (`jam`). Rótulo «dominio de fallo · lo que se ve afectado cuando algo se rompe o se porta mal» (`domain`). Un esquema genérico de varias plantas con una sola VLAN que las recorre todas, de un color (`stretch`); se forma un bucle y la tormenta de difusión enciende todos los conmutadores de esa VLAN (`storm`). La frontera «capa 2 / capa 3» baja hasta la distribución y el color se parte en un trozo por bloque (`border`); un tabique encierra cada bloque: «lo que pasa en un bloque se queda en el bloque» (`contain`). Al final, dos distribuciones en un mismo armario con un único enchufe, rotulado «mismo armario, misma alimentación: comparten dominio de fallo físico» (`cabinet`)",
+      "goal": "La ciudad de s02 («imagen · no es el Consorcio»): un atasco en una calle, la circunvalación sigue fluida (`jam`). Rótulo «dominio de fallo · lo que se ve afectado cuando algo se rompe o se porta mal» (`domain`). Un esquema genérico de varias plantas con una sola VLAN que las recorre todas, de un color (`stretch`); se forma un bucle y la tormenta de difusión enciende todos los conmutadores de esa VLAN (`storm`). El esquema sigue siendo un solo bloque de distribución: la frontera «capa 2 / capa 3» baja de la distribución al conmutador de cada planta y el color se parte en un trozo por planta (`border`); un tabique encierra cada planta: «lo que pasa en una planta se queda en la planta» (`contain`). Al final, dos distribuciones en un mismo armario con un único enchufe, rotulado «mismo armario, misma alimentación: comparten dominio de fallo físico · ejemplo genérico, no la sede» (`cabinet`)",
       "requiredCues": [
         "jam",
         "domain",
@@ -89,7 +89,7 @@
       "title": "Una VLAN por el núcleo",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto a media luz: dos edificios, cada uno con acceso y distribución, unidos por un núcleo, y una sola VLAN dibujada de un edificio al otro a través del núcleo. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (una tormenta en esa VLAN alcanzaría los dos edificios) y en `trap-2` la trampa (el núcleo es de capa 3 y frena la difusión). La regla en una línea, «la frontera, abajo; cada avería, en su bloque» (`rule-b`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto a media luz: dos edificios, cada uno con acceso y distribución, unidos por un núcleo, y una sola VLAN dibujada de un edificio al otro a través del núcleo. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (una tormenta en esa VLAN alcanzaría los dos edificios) y en `trap-2` la trampa (el núcleo es de capa 3 y frena la difusión). La regla en una línea, «la frontera, abajo; cada avería, en su trozo» (`rule-b`), y entra la tarjeta",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -103,7 +103,7 @@
       "title": "Calles que desembocan en la avenida",
       "targetSec": 50,
       "wordBudget": 135,
-      "goal": "Un conmutador de acceso de frente: muchas bocas abajo hacia los puestos, dos arriba hacia la distribución (`lanes`). La ciudad («imagen · no es el Consorcio»): muchas calles desembocan en una avenida de dos carriles; los coches salen poco a poco y caben (`avenue`). Rótulo «sobresuscripción (oversubscription) = bajada / subida · N:1» (`ratio`), y entra la tarjeta. El ejemplo de la lección, rotulado «cifras del ejercicio, no del Consorcio»: «48 × 1 Gbit/s = 48» · «2 × 10 Gbit/s = 20» · «48 / 20 = 2,4:1» (`calc`). Un enlace de subida se cae: «1 × 10 Gbit/s = 10» · «48 / 10 = 4,8:1 · el doble» (`down`). Tabla pequeña rotulada «guía de diseño de Cisco · valor del fabricante, no norma»: «acceso → distribución: hasta 20:1» · «distribución → núcleo: hasta 4:1» (`vendor`)",
+      "goal": "Un conmutador de acceso de frente: muchas bocas abajo hacia los puestos, dos arriba hacia la distribución (`lanes`). La ciudad («imagen · no es el Consorcio»): muchas calles desembocan en una avenida de dos carriles; los coches salen poco a poco y caben (`avenue`). Rótulo «sobresuscripción (oversubscription) = bajada (hacia los puestos) / subida · N:1» (`ratio`), y entra la tarjeta. El ejemplo de la lección, rotulado «cifras del ejercicio, no del Consorcio»: «48 × 1 Gbit/s = 48» · «2 × 10 Gbit/s = 20» · «48 / 20 = 2,4:1» (`calc`). Un enlace de subida se cae: «1 × 10 Gbit/s = 10» · «48 / 10 = 4,8:1 · el doble» (`down`). Tabla pequeña rotulada «guía de diseño de Cisco · valor del fabricante, no norma»: «acceso → distribución: hasta 20:1» · «distribución → núcleo: hasta 4:1» (`vendor`)",
       "requiredCues": [
         "lanes",
         "avenue",
@@ -133,7 +133,7 @@
       "title": "Fallar en pequeño",
       "targetSec": 26,
       "wordBudget": 70,
-      "goal": "Tres ideas, cada una con su icono (la ciudad en tres capas · el tabique del bloque · la avenida con un carril cortado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Una buena red no es la que nunca falla, sino la que falla en pequeño» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Tres ideas, cada una con su icono (la ciudad en tres capas · el tabique de la planta · la avenida con un carril cortado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Una buena red no es la que nunca falla, sino la que falla en pequeño» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

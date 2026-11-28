@@ -31,7 +31,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Hoy abrimos la caja del operador. {promise}Quién hace qué ahí dentro, cómo no se mezclan los clientes y qué es la Red SARA.",
+      "text": "<confident> {title}Hoy abrimos la caja del operador. {promise}Qué papel tiene cada equipo, cómo no se mezclan los clientes y qué es la Red SARA.",
       "pauseAfterMs": 400
     },
     {
@@ -55,7 +55,7 @@
     {
       "id": "s02-04",
       "scene": "s02-papeles",
-      "text": "<engaging> {peer}Así que el CE habla de rutas solo con su PE, no con las otras sedes.",
+      "text": "<engaging> {peer}Así que el CE habla de rutas con su PE, no con los encaminadores de las otras sedes.",
       "pauseAfterMs": 250
     },
     {
@@ -79,7 +79,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Empezamos con una de papeles. En una oficina, entre su encaminador y el PE, hay un conmutador de capa dos que solo une los dos equipos. ¿Qué papel tiene ese conmutador?",
+      "text": "<intrigued> {q1}Empezamos por los papeles. En una oficina, entre su encaminador y el PE, hay un conmutador de capa dos que solo une los dos equipos. ¿Qué papel tiene ese conmutador?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -110,7 +110,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Que esté en la oficina suena razonable, pero no basta. {rule-a}La norma lo dice claro, un conmutador de capa dos en medio no es un CE.",
+      "text": "<firm> {trap-1}Estar en la oficina no basta. {rule-a}La norma lo dice claro, un conmutador de capa dos en medio no es un CE.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -164,7 +164,7 @@
     {
       "id": "s04-07",
       "scene": "s04-vrf",
-      "text": "<steady> {export}Cada VRF marca lo que anuncia con sus Route Targets de exportación. {import}Y solo acepta las rutas que traigan alguno de sus Route Targets de importación.",
+      "text": "<steady> {export}Cada VRF pone sus marcas en lo que anuncia, los Route Targets de exportación. {import}Y solo recoge las rutas que traigan alguna de sus marcas de importación.",
       "pauseAfterMs": 400
     },
     {
@@ -213,19 +213,19 @@
     {
       "id": "s06-01",
       "scene": "s06-etiquetas",
-      "text": "<clear> {trip}Sigamos al paquete por dentro. PE1 ya lo ha buscado en la VRF del Consorcio, {two}y ahora le pone dos etiquetas, una encima de otra.",
+      "text": "<clear> {trip}Sigamos al paquete por dentro. El PE de entrada ya lo ha buscado en la VRF del Consorcio. {two}Ahora le pone dos etiquetas, una encima de otra.",
       "pauseAfterMs": 250
     },
     {
       "id": "s06-02",
       "scene": "s06-etiquetas",
-      "text": "<steady> {inner}La de dentro la eligió el PE de salida, PE2, cuando anunció la ruta. Le dice a qué VRF va el paquete, y no cambia en todo el viaje.",
+      "text": "<steady> {inner}La de dentro la eligió el PE de salida cuando anunció la ruta. Le dice a qué VRF va el paquete, y no cambia en todo el viaje.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
       "scene": "s06-etiquetas",
-      "text": "<engaging> {outer}La de fuera lleva el paquete por la red del operador hasta PE2. {swap}Y esa sí cambia, en cada salto.",
+      "text": "<engaging> {outer}La de fuera lleva el paquete por la red del operador hasta el PE de salida. {swap}Y esa sí cambia, en cada salto.",
       "pauseAfterMs": 300
     },
     {
@@ -243,7 +243,7 @@
     {
       "id": "s06-06",
       "scene": "s06-etiquetas",
-      "text": "<confident> {php}Hay además un atajo. El último P antes del PE de salida quita la etiqueta de fuera antes de entregar el paquete.",
+      "text": "<confident> {php}Hay además un atajo. El último P del camino quita la etiqueta de fuera y le entrega el paquete al PE de salida.",
       "pauseAfterMs": 400
     },
     {
@@ -280,7 +280,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}La que lleva dos etiquetas es la que más engaña, porque así llegaría sin el atajo. {rule-c}La de fuera es del camino, y la de dentro, del destino.",
+      "text": "<firm> {trap-3}Quedarte con las dos que dejó el primer P engaña, porque así llegarían sin el atajo. {rule-c}La de fuera es del camino, y la de dentro, del destino.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -304,13 +304,13 @@
     {
       "id": "s08-03",
       "scene": "s08-capa2",
-      "text": "<steady> {vpls}Para eso están las VPN de capa dos, que el Consorcio no tiene. La clásica es VPLS. El operador hace de conmutador gigante, y aprende las MAC mirando el tráfico.",
+      "text": "<steady> {vpls}Para eso están las VPN de capa dos. La clásica es VPLS. El operador hace de conmutador gigante, y aprende las MAC mirando el tráfico.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
       "scene": "s08-capa2",
-      "text": "<thoughtful> {split}Une sus PE en malla completa, con una regla para no formar bucles. Lo que llega por un enlace de la malla no sale por otro. Es el split horizon.",
+      "text": "<thoughtful> {split}Une sus PE en malla completa, con una regla para no formar bucles. Lo que llega por un enlace de la malla no vuelve a salir por otro enlace de la malla. Es el split horizon.",
       "pauseAfterMs": 300
     },
     {
@@ -334,7 +334,7 @@
     {
       "id": "s08-07",
       "scene": "s08-capa2",
-      "text": "<concerned> {flood}Las difusiones de uno llegan al otro, y los efectos de un bucle, también. {need}Así que antes, pregúntate si de verdad hace falta.",
+      "text": "<concerned> {flood}Las difusiones de uno llegan al otro, y los efectos de un bucle, también. {need}Así que antes, mira si de verdad hace falta.",
       "pauseAfterMs": 400
     },
     {
@@ -356,7 +356,7 @@
         "answer": 0,
         "trap": 1,
         "why": "VPLS crea un único dominio de difusión entre los sitios que une",
-        "trapWhy": "Split horizon evita bucles dentro de la malla del operador, no frena la difusión",
+        "trapWhy": "Split horizon evita bucles en la malla, no que la difusión llegue a las otras sedes",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
@@ -389,7 +389,7 @@
     {
       "id": "s10-02",
       "scene": "s10-sara",
-      "text": "<confident> {art13}Lo dice el artículo trece del Real Decreto cuatro de dos mil diez. Dice que usarán preferentemente la red de comunicaciones de las administraciones. {sara}Y que esa red la presta la Red SARA.",
+      "text": "<confident> {art13}Está en el artículo trece del Real Decreto cuatro de dos mil diez. Usarán preferentemente la red de comunicaciones de las administraciones. {sara}Y esa red la presta la Red SARA.",
       "pauseAfterMs": 300
     },
     {
@@ -456,37 +456,37 @@
     {
       "id": "s11-03",
       "scene": "s11-p5",
-      "text": "<firm> {trap-5}Parece lógico que, si la red es solo de administraciones, no haga falta cifrar. {rule-e}Pero ir por una red propia no es ir cifrado.",
+      "text": "<firm> {trap-5}Parece lógico que, si la red es solo de administraciones, no haga falta cifrar. {rule-e}Pero que la red sea solo de administraciones no la hace cifrada.",
       "pauseAfterMs": 2300
     },
     {
       "id": "s12-01",
       "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Cinco ideas para llevarte. {rule-1}Una, el CE es del cliente, el PE y el P, del operador, y el P no sabe de VPN.",
+      "text": "<cheerful> {recap}Vamos atando cabos. {rule-1}El CE es del cliente, el PE y el P, del operador, y el P no sabe de VPN.",
       "pauseAfterMs": 250
     },
     {
       "id": "s12-02",
       "scene": "s12-cierre",
-      "text": "<clear> {rule-2}Dos, la VRF separa a los clientes, el RD hace únicas sus rutas y el Route Target decide adónde van.",
+      "text": "<clear> {rule-2}La VRF separa a los clientes, el RD hace únicas sus rutas y el Route Target decide adónde van.",
       "pauseAfterMs": 250
     },
     {
       "id": "s12-03",
       "scene": "s12-cierre",
-      "text": "<calm> {rule-3}Tres, la etiqueta de dentro dice la VRF, y la de fuera, el camino.",
+      "text": "<calm> {rule-3}La etiqueta de dentro dice la VRF, y la de fuera, el camino.",
       "pauseAfterMs": 250
     },
     {
       "id": "s12-04",
       "scene": "s12-cierre",
-      "text": "<steady> {rule-4}Cuatro, extender la capa dos junta también las difusiones. {rule-5}Y cinco, a la Red SARA una entidad local entra por su comunidad autónoma.",
+      "text": "<steady> {rule-4}Extender la capa dos junta también las difusiones. {rule-5}Y a la Red SARA, una entidad local entra por su comunidad autónoma.",
       "pauseAfterMs": 300
     },
     {
       "id": "s12-05",
       "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Cuando dudes en una de estas, piensa primero si hablas de rutas o de paquetes. {next}Y ahora, a por las preguntas de la lección, {endcard}que te esperan.",
+      "text": "<engaging> {phrase}Muchas trampas de este tema se deshacen separando rutas de paquetes. {next}Te quedan {endcard}las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

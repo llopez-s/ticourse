@@ -51,29 +51,29 @@
     {
       "id": "s02-04",
       "scene": "s02-capas",
-      "text": "<warm> {couriers}Piensa en una empresa de mensajeros. Usan el tren y el autobús, que son de otros, pero el reparto lo deciden ellos. {bag}Y el revisor del tren solo ve a un mensajero con una saca cerrada.",
+      "text": "<warm> {couriers}Funciona como una empresa de mensajeros. Usan el tren y el autobús, que son de otros, pero el reparto lo deciden ellos. {bag}Y si la saca va cerrada, el revisor, sea del tren o del autobús, solo ve a un mensajero con su saca.",
       "pauseAfterMs": 300
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Una para arrancar. Supón que el Consorcio ya la tiene, con túneles cifrados entre el edge de una oficina y el de la sede. ¿Qué ve pasar el proveedor de Internet de esa oficina?",
+      "text": "<intrigued> {q1}Una para arrancar. Supón que el Consorcio ya la tiene, con túneles entre el edge de cada oficina y el de la sede. ¿Quién gestiona esa red de túneles?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Infraestructuras",
-        "scenario": "Supuesto: el Consorcio tiene una SD-WAN, con túneles cifrados entre el Edge de una oficina y el de la sede, por el MPLS y por Internet.",
-        "q": "¿Qué ve pasar el proveedor del acceso a Internet de esa oficina?",
+        "scenario": "Supuesto: el Consorcio tiene una SD-WAN, con túneles entre el Edge de cada oficina y el de la sede, por el MPLS y por Internet.",
+        "q": "¿Quién gestiona esa red de túneles?",
         "options": [
-          "Nada, porque la superposición no pasa por su red",
-          "Paquetes entre el Edge de la oficina y el de la sede",
-          "Cada aplicación de los puestos, con su dirección interna",
-          "Solo el tráfico que la política manda por el MPLS"
+          "El operador del MPLS, porque los túneles cruzan su red",
+          "La organización, o el proveedor que le presta la SD-WAN",
+          "Cada operador, el tramo de túnel que pasa por su red",
+          "Nadie, los Edges montan los túneles solos"
         ],
         "answer": 1,
-        "trap": 2,
-        "why": "Los túneles cifrados van de Edge a Edge: el proveedor solo ve ese tráfico",
-        "trapWhy": "El Edge reconoce cada aplicación, pero antes de meterla en el túnel cifrado",
+        "trap": 0,
+        "why": "Los Edges forman una superposición propia, de la organización o de su proveedor",
+        "trapWhy": "El operador solo lleva paquetes entre dos Edges: la red de encima no es suya",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -82,13 +82,13 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Paquetes entre los dos edges, y nada más. Como el revisor, que ve al mensajero y la saca, pero no lo que lleva dentro.",
+      "text": "<confident> {ok-1}El Consorcio, o quien le preste el servicio. Como los mensajeros, que deciden el reparto aunque el tren sea de otros.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo que despista es que el edge sí reconoce cada aplicación, pero antes de meterla en el túnel. {rule-a}O sea, el proveedor ve la red de debajo, y la de encima es tuya.",
+      "text": "<firm> {trap-1}Los túneles cruzan la red del operador, sí, pero él solo lleva los paquetes. {rule-a}O sea, el operador pone la red de debajo, y la de encima es tuya.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -106,7 +106,7 @@
     {
       "id": "s04-02",
       "scene": "s04-camino",
-      "text": "<steady> {policy}Y a cada una le aplica una regla escrita, la política. Dice por dónde puede ir, si va cifrada o si sale a Internet allí mismo, sin pasar por la sede.",
+      "text": "<steady> {policy}Y a cada una le aplica una regla escrita, la política. Dice por dónde puede ir, si va cifrada o si sale a Internet allí mismo, sin pasar por la sede central.",
       "pauseAfterMs": 300
     },
     {
@@ -124,7 +124,7 @@
     {
       "id": "s04-05",
       "scene": "s04-camino",
-      "text": "<thoughtful> {threshold}¿Y cuánto retraso hace falta para cambiar? Eso no lo fija ninguna norma. {owner}Lo pone la política de cada organización, con los valores de su fabricante.",
+      "text": "<thoughtful> {threshold}¿Y cuánto retraso hace falta para cambiar? Eso no lo fija ninguna norma. {owner}Lo pone la política de cada organización.",
       "pauseAfterMs": 400,
       "exam": {
         "objective": "Infraestructuras",
@@ -136,23 +136,23 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, fuera del Consorcio. Una oficina con SD-WAN tiene sus dos líneas. Su política activa la salida directa a Internet para el correo en la nube. ¿Por dónde sale ese correo hacia Internet?",
+      "text": "<curious> {q2}Vamos a otra organización. Una oficina con SD-WAN manda el correo en la nube por el túnel de Internet hasta la central, y sale allí. ¿Es salida directa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
         "objective": "Infraestructuras",
-        "scenario": "En otra red, una oficina con SD-WAN tiene MPLS e Internet. Su política activa la salida directa a Internet para el correo en la nube.",
-        "q": "¿Por dónde sale hacia Internet el tráfico de ese correo?",
+        "scenario": "En otra red, una oficina con SD-WAN manda el correo en la nube por el túnel de Internet hasta la sede central, y allí sale a Internet.",
+        "q": "¿Está usando la salida directa a Internet?",
         "options": [
-          "Por el MPLS hasta la sede central, y sale allí",
-          "Por el túnel de Internet hasta la central, y sale allí",
-          "Por el acceso a Internet de la propia oficina",
-          "Por el MPLS, que lleva todo mientras funcione"
+          "Sí, porque usa la línea de Internet de la oficina",
+          "No, sale a Internet en la central, aunque vaya por Internet",
+          "Sí, porque el destino está en la nube",
+          "No, porque la salida directa solo puede ir por el MPLS"
         ],
-        "answer": 2,
-        "trap": 1,
-        "why": "La salida directa sale en la propia oficina, sin pasar por la central",
-        "trapWhy": "Ir hasta la central y salir allí es lo de la WAN clásica, aunque sea por Internet",
+        "answer": 1,
+        "trap": 0,
+        "why": "Salida directa es salir a Internet en la propia oficina, sin pasar por la central",
+        "trapWhy": "Usar la línea de Internet como camino hasta la central no es salir por ella",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -161,13 +161,13 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}Por la línea de Internet de la propia oficina, sin pasar por la central. Eso es la salida directa.",
+      "text": "<confident> {ok-2}No. Sale a Internet en la central, aunque el camino sea la línea de Internet.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Ir por el túnel hasta la central y salir allí es lo de la red clásica, aunque viaje por Internet. {rule-b}Aquí cada oficina sale por su propia puerta.",
+      "text": "<firm> {trap-2}La línea de Internet, aquí, solo hace de camino hasta la central. {rule-b}Salida directa es salir por tu propia puerta.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -179,13 +179,13 @@
     {
       "id": "s06-01",
       "scene": "s06-control",
-      "text": "<clear> {who}Falta saber quién reparte esas reglas. {controller}Es un sistema central, el controlador, que gestiona toda la red de encima.",
+      "text": "<clear> {who}Falta saber quién gestiona todo esto. {controller}Es el controlador, un sistema lógico que lleva toda la red de encima.",
       "pauseAfterMs": 250
     },
     {
       "id": "s06-02",
       "scene": "s06-control",
-      "text": "<steady> {channel}Habla con cada edge por un canal que tiene que ser seguro. Lo exige una RFC muy reciente, que es la que define el controlador.",
+      "text": "<steady> {channel}Habla con cada edge por un canal que tiene que ser seguro. Lo exige la RFC que define el controlador.",
       "pauseAfterMs": 300
     },
     {
@@ -197,41 +197,35 @@
     {
       "id": "s06-04",
       "scene": "s06-control",
-      "text": "<engaging> {plug}Con los edges pasa igual. Alguien los enchufa y reciben la configuración desde el lado central. {ztp2}Eso es el aprovisionamiento sin intervención.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-05",
-      "scene": "s06-control",
-      "text": "<thoughtful> {names}Y cuidado con los nombres. El orquestador no lo define ninguna fuente de la lección. {sase}Y SSE, tampoco.",
+      "text": "<engaging> {plug}Con los edges pasa igual. Alguien los enchufa y reciben la configuración desde el lado central. {ztp2}Eso es el aprovisionamiento sin intervención. Cómo se presenta y en quién confía, lo decide cada fabricante.",
       "pauseAfterMs": 400,
       "exam": {
         "objective": "Infraestructuras",
         "text": "Controlador y ZTP: los define la RFC 10090",
-        "at": "names",
+        "at": "ztp2",
         "holdSec": 5
       }
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Para terminar, un estreno. Supón que a una oficina del Consorcio le llega un edge nuevo, y alguien lo enchufa sin que vaya ningún técnico. Según esa RFC, ¿qué tiene que ser seguro sí o sí?",
+      "text": "<intrigued> {q3}Para terminar, un estreno. Supón que a una oficina del Consorcio le llega un edge nuevo, y alguien lo enchufa sin que vaya ningún técnico. ¿Qué parte de ese arranque depende de cada fabricante?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Infraestructuras",
         "scenario": "Supuesto: a una oficina del Consorcio llega un Edge nuevo con aprovisionamiento sin intervención (ZTP). Lo enchufan y no va ningún técnico.",
-        "q": "Según la RFC 10090, ¿qué tiene que ser seguro en cualquier caso?",
+        "q": "¿Qué parte de ese arranque depende de cada fabricante?",
         "options": [
-          "Todo el tráfico de datos, cifrado en IPsec",
-          "El canal entre el Edge y su controlador",
-          "El tráfico de las aplicaciones más importantes",
-          "Nada, lo deja en manos de cada fabricante"
+          "Que el canal con el controlador sea seguro",
+          "Cómo se identifica el Edge y cómo confía en el controlador",
+          "Que se configure sin que vaya ningún técnico",
+          "Que el plano de control esté lógicamente centralizado"
         ],
         "answer": 1,
         "trap": 0,
-        "why": "Por ese canal llega la configuración, y la RFC 10090 lo exige seguro",
-        "trapWhy": "Cifrar todo es la SD-WAN cifrada homogénea: se puede elegir, no es obligatorio",
+        "why": "La RFC 10090 define el ZTP y exige el canal seguro; el cómo es de cada fabricante",
+        "trapWhy": "El canal seguro no lo deja al fabricante: la RFC 10090 lo exige",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -240,13 +234,13 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}El canal entre el edge y su controlador, porque por ahí le llega la configuración.",
+      "text": "<confident> {ok-3}Cómo se presenta el edge y cómo llega a fiarse del controlador.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Cifrar todos los datos suena más seguro, y se puede hacer, pero es una opción de la política. {rule-c}Lo obligatorio es proteger la línea del jefe de reparto.",
+      "text": "<firm> {trap-3}El canal seguro no es cosa del fabricante, ese lo exige la RFC. {rule-c}Lo obligatorio es proteger la línea del jefe de reparto.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Infraestructuras",
@@ -264,13 +258,13 @@
     {
       "id": "s08-02",
       "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Cada aplicación va por el camino que marca su política, según lo que se mide. {rule-3}Y el controlador lo gobierna todo, por un canal seguro.",
+      "text": "<clear> {rule-2}Cada aplicación va por el camino que marca su política, según lo que se mide. {rule-3}Y el controlador gestiona la red de encima, por un canal seguro.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Ante una SD-WAN, separa primero lo de debajo y lo de encima. {next}Y para seguir, {endcard}las preguntas de la lección.",
+      "text": "<engaging> {phrase}O sea, las líneas son de otros, pero la red de encima es tuya. {next}Y para seguir, {endcard}las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

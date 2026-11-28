@@ -44,7 +44,7 @@
     {
       "id": "s02-03",
       "scene": "s02-capas",
-      "text": "<engaging> {dist}La avenida es la distribución, que recoge las plantas y encamina entre VLAN. Ahí se pasa de capa dos a capa tres. {core}Y la circunvalación es el núcleo, que solo une distribuciones, y solo en capa tres.",
+      "text": "<engaging> {dist}La avenida es la distribución, que recoge las plantas y encamina entre VLAN. Ahí se pasa de capa dos a capa tres. {core}Y la circunvalación es el núcleo, que une las distribuciones, y solo en capa tres.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Infraestructuras",
@@ -62,7 +62,7 @@
     {
       "id": "s02-05",
       "scene": "s02-capas",
-      "text": "<confident> {name}Es un núcleo colapsado. {three}La guía de Cisco recomienda núcleo dedicado a partir de tres bloques de distribución, y la sede tiene uno.",
+      "text": "<confident> {name}Es un núcleo colapsado. {three}Un fabricante recomienda núcleo dedicado a partir de tres barrios, o sea, tres bloques de distribución. Y la sede tiene uno.",
       "pauseAfterMs": 300
     },
     {
@@ -74,7 +74,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}A ver qué harías. Supón que una planta de la sede subiera solo a la primera distribución, y las demás, a las dos. La primera se avería, y la otra sigue bien. ¿Qué les pasa a los equipos de la planta?",
+      "text": "<intrigued> {q1}A ver qué harías. Supón que una planta de la sede sube solo a la primera distribución, y las demás, a las dos. La primera se avería, y la otra sigue bien. ¿Qué les pasa a los equipos de esa planta?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -105,7 +105,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}La otra distribución parece el salvavidas, pero esa planta no tiene cable hasta ella. {rule-a}Dos distribuciones sirven si cada planta sube a las dos.",
+      "text": "<firm> {trap-1}La otra distribución está bien, pero esa planta no tiene cable hasta ella. {rule-a}Dos distribuciones sirven si cada planta sube a las dos.",
       "pauseAfterMs": 1900,
       "exam": {
         "objective": "Infraestructuras",
@@ -135,7 +135,7 @@
     {
       "id": "s04-04",
       "scene": "s04-fallo",
-      "text": "<engaging> {border}Por eso importa dónde pones la frontera de capa tres. Cuanto más abajo, más pequeños los trozos. {contain}Lo que pasa en un bloque se queda en el bloque.",
+      "text": "<engaging> {border}Por eso importa dónde pones la frontera de capa tres. Cuanto más abajo, más pequeños los trozos. {contain}Lo que pasa en una planta se queda en esa planta.",
       "pauseAfterMs": 300
     },
     {
@@ -147,7 +147,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Cambiamos de red. Un campus de dos edificios tiene acceso, distribución y núcleo. Para tener los puestos de ambos en la misma VLAN, alguien la estira a través del núcleo. ¿Qué problema crea?",
+      "text": "<curious> {q2}Cambiamos de red. Un campus de dos edificios tiene acceso, distribución y núcleo. Para tener los puestos de los dos en la misma VLAN, alguien la estira a través del núcleo. ¿Qué problema crea?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -172,7 +172,7 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}Una tormenta en esa VLAN cruzaría de un edificio al otro. El núcleo ya lleva capa dos, y el dominio de fallo es todo el campus.",
+      "text": "<confident> {ok-2}Una tormenta en esa VLAN cruzaría de un edificio al otro. El núcleo ya lleva capa dos, y el dominio de fallo abarca los dos edificios.",
       "pauseAfterMs": 400
     },
     {
@@ -190,7 +190,7 @@
     {
       "id": "s06-01",
       "scene": "s06-sobre",
-      "text": "<clear> {lanes}Última cuenta. Un conmutador de acceso tiene muchos puertos hacia los puestos y pocos hacia la distribución.",
+      "text": "<clear> {lanes}Ahora, cuentas. Un conmutador de acceso tiene muchos puertos hacia los puestos y pocos hacia la distribución.",
       "pauseAfterMs": 300
     },
     {
@@ -202,7 +202,7 @@
     {
       "id": "s06-03",
       "scene": "s06-sobre",
-      "text": "<steady> {ratio}Esa apuesta consciente es la sobresuscripción, la capacidad de bajada entre la de subida.",
+      "text": "<steady> {ratio}Esa apuesta consciente es la sobresuscripción, la capacidad hacia los puestos entre la de subida.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Infraestructuras",
@@ -214,7 +214,7 @@
     {
       "id": "s06-04",
       "scene": "s06-sobre",
-      "text": "<engaging> {calc}Por ejemplo, cuarenta y ocho puertos de un gigabit, cuarenta y ocho. Dos subidas de diez, veinte. Sale dos coma cuatro a uno.",
+      "text": "<engaging> {calc}Por ejemplo, cuarenta y ocho puertos de un gigabit suman cuarenta y ocho. Dos subidas de diez, veinte. Sale dos coma cuatro a uno.",
       "pauseAfterMs": 300
     },
     {
@@ -226,13 +226,13 @@
     {
       "id": "s06-06",
       "scene": "s06-sobre",
-      "text": "<calm> {vendor}Según la guía de Cisco, se han puesto hasta veinte a uno entre acceso y distribución. Más arriba, hasta cuatro a uno. Son ejemplos de un fabricante, no una norma.",
+      "text": "<calm> {vendor}Según la guía de un fabricante, se han puesto hasta veinte a uno entre acceso y distribución. Más arriba, hasta cuatro a uno. Son ejemplos, no una norma.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Te toca calcular, en otra red. Una pila de acceso tiene noventa y seis puertos de un gigabit y subidas de diez. No quieren pasar de cuatro a uno ni con una subida caída. ¿Cuántas necesitan, como mínimo?",
+      "text": "<intrigued> {q3}Te toca calcular, en otra red. Una pila de acceso tiene noventa y seis puertos de un gigabit y subidas de diez. Por criterio propio, no quieren pasar de cuatro a uno ni con una subida caída. ¿Cuántas necesitan, como mínimo?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -263,7 +263,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Con tres sale tres coma dos y parece que sobra. Pero se cae una y te vas a cuatro coma ocho. {rule-c}La cuenta, también con el enlace que falla.",
+      "text": "<firm> {trap-3}Con tres, sale tres coma dos mientras no falle nada. Pero se cae una y te vas a cuatro coma ocho. {rule-c}La cuenta, también con el enlace que falla.",
       "pauseAfterMs": 2100,
       "exam": {
         "objective": "Infraestructuras",
@@ -287,7 +287,7 @@
     {
       "id": "s08-03",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}O sea, una buena red no es la que nunca falla, sino la que falla en pequeño. {next}Y ahora, a practicar. {endcard}La lección tiene sus propias preguntas esperándote.",
+      "text": "<engaging> {phrase}O sea, una buena red no es la que nunca falla, sino la que falla en pequeño. {next}A practicar. {endcard}La lección tiene sus propias preguntas esperándote.",
       "pauseAfterMs": 250
     }
   ]

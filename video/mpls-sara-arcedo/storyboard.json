@@ -33,7 +33,7 @@
       "title": "La caja del operador",
       "targetSec": 21,
       "wordBudget": 57,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Mapa esquemático con la «sede central + CPD» y tres «oficina comarcal» sin nombre, unidas a una nube rotulada «red del operador · VPN de capa 3 sobre MPLS», con la nota pequeña «diseño de la lección de WAN (op1m5)» (`sites`). Por la misma nube entra un segundo cliente, en otro color, «otro cliente del operador · ejemplo», y junto a una oficina del Consorcio y a una sede del otro cliente aparece el mismo rótulo «10.20.8.0/24» (`others`). Título «VPN MPLS y Red SARA» (`title`, antes de los 12 s) y la promesa en tres chips, las mismas tres cosas que dice la voz: «quién hace qué dentro · cómo no se mezclan los clientes · qué es la Red SARA» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Mapa esquemático con la «sede central + CPD» y tres «oficina comarcal» sin nombre, unidas a una nube rotulada «red del operador · VPN de capa 3 sobre MPLS», con la nota pequeña «diseño de la lección de WAN (op1m5)» (`sites`). Por la misma nube entra un segundo cliente, en otro color, «otro cliente del operador · ejemplo», y junto a una oficina del Consorcio y a una sede del otro cliente aparece el mismo rótulo «10.20.8.0/24» (`others`). Título «VPN MPLS y Red SARA» (`title`, antes de los 12 s) y la promesa en tres chips, las mismas tres cosas que dice la voz: «qué papel tiene cada equipo · cómo no se mezclan los clientes · qué es la Red SARA» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
       "requiredCues": [
         "sites",
         "others",
@@ -198,7 +198,7 @@
       "title": "Por la red del operador",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo» (`question.tag`). Fondo quieto: la portería del área de conexión a media luz. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (cifrado en túneles que levanta el subsistema externo) y en `trap-5` la trampa (en claro, porque esa red solo la usan administraciones), con «una red propia no es una red cifrada» al lado. La regla en una línea, «NTI §III.1 · todo lo que pasa por el operador, cifrado en túneles» (`rule-e`). Sin tarjeta de examen en esta escena",
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo» (`question.tag`). Fondo quieto: la portería del área de conexión a media luz. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (cifrado en túneles que levanta el subsistema externo) y en `trap-5` la trampa (en claro, porque esa red solo la usan administraciones), con «una red reservada no es una red cifrada» al lado. La regla en una línea, «NTI §III.1 · todo lo que pasa por el operador, cifrado en túneles» (`rule-e`). Sin tarjeta de examen en esta escena",
       "requiredCues": [
         "q5",
         "ok-5",
@@ -212,7 +212,7 @@
       "title": "Rutas o paquetes",
       "targetSec": 48,
       "wordBudget": 130,
-      "goal": "Cinco chips que entran con la voz: «CE del cliente · PE y P del operador · el P no sabe de VPN» (`rule-1`), «VRF separa · RD hace única la ruta · Route Target decide adónde va» (`rule-2`), «interior: la VRF · exterior: el camino» (`rule-3`), «capa 2 entre sedes: un solo dominio de difusión» (`rule-4`) y «entidad local: a la Red SARA por el PAS de su comunidad autónoma» (`rule-5`), tras el rótulo «cinco ideas» (`recap`). Frase final en grande: «¿rutas o paquetes?» (`phrase`). Llamada a las preguntas de la lección (`next`) y tarjeta final de Alertópolis (`endcard`)",
+      "goal": "Cinco chips que entran con la voz: «CE del cliente · PE y P del operador · el P no sabe de VPN» (`rule-1`), «VRF separa · RD hace única la ruta · Route Target decide adónde va» (`rule-2`), «interior: la VRF · exterior: el camino» (`rule-3`), «capa 2 entre sedes: un solo dominio de difusión» (`rule-4`) y «entidad local: a la Red SARA por el PAS de su comunidad autónoma» (`rule-5`), tras el rótulo «atando cabos» (`recap`). Frase final en grande: «separa rutas de paquetes» (`phrase`). Llamada a las preguntas de la lección (`next`) y tarjeta final de Alertópolis (`endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",
