@@ -189,7 +189,7 @@
       "title": "La lista firmada",
       "targetSec": 50,
       "wordBudget": 135,
-      "goal": "Rótulo «artículo 28 · anexo II». Dos montones de fichas de medidas: «por categoría» y «por dimensión, según su nivel» (`pick`). Una línea marca el suelo, «mínimos exigibles» (`minimum`), y por encima se añade una ficha más, «medidas adicionales · decide el responsable de la seguridad (28.2)» (`extra2`). Las fichas se juntan en un documento, «Declaración de Aplicabilidad» (`doc`), que firma la Unidad de Seguridad de la Información, «firmada por el responsable de la seguridad (28.2)»; vuelve la dirección de obra firmando el proyecto (`sign`), y entra la tarjeta. Una ficha se cambia por otra con una nota grapada, «medida compensatoria · protege igual o mejor · justificada por escrito · respeta los principios básicos y los requisitos mínimos (capítulos II y III) · anotada en la declaración» (`swap`), y un sello, «aprobada formalmente por el responsable de la seguridad (28.3)» (`approve`). Abajo, aparte: «perfiles de cumplimiento específicos · art. 30 · partiendo del análisis de riesgos, medidas idóneas para una categoría concreta, en determinadas entidades o sectores» (`profile`), sin decir aún quién los publica",
+      "goal": "Rótulo «artículo 28 · anexo II». Dos montones de fichas de medidas: «por categoría» y «por dimensión, según su nivel» (`pick`). Una línea marca el suelo, «mínimos exigibles» (`minimum`), y por encima se añade una ficha más, «medidas adicionales · decide el responsable de la seguridad (28.2)» (`extra2`). Las fichas se juntan en un documento, «Declaración de Aplicabilidad» (`doc`), que firma la Unidad de Seguridad de la Información, «firmada por el responsable de la seguridad (28.2)»; vuelve la dirección de obra firmando el proyecto (`sign`), y entra la tarjeta. Una ficha se cambia por otra con una nota grapada, «medida compensatoria · protege igual o mejor · justificada por escrito · respeta los principios básicos y los requisitos mínimos (capítulos II y III) · anotada en la declaración» (`swap`), y un sello, «aprobada formalmente por el responsable de la seguridad (28.3)» (`approve`).",
       "requiredCues": [
         "pick",
         "minimum",
@@ -197,8 +197,7 @@
         "doc",
         "sign",
         "swap",
-        "approve",
-        "profile"
+        "approve"
       ]
     },
     {
