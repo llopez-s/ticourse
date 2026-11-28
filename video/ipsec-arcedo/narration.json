@@ -359,7 +359,7 @@
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}La primera SA hija no tuvo un Diffie-Hellman propio, es verdad, pero se apoya en el del arranque. {rule-d}Lo grabado hoy no se abre con las claves que se roben mañana.",
+      "text": "<firm> {trap-4}La primera SA hija no tuvo un Diffie-Hellman propio, es verdad, pero se apoya en el del arranque. {rule-d}Lo grabado hoy no se abre con las claves de larga duración que se roben mañana.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
@@ -419,7 +419,7 @@
     {
       "id": "s11-01",
       "scene": "s11-p5",
-      "text": "<intrigued> {q5}La última va de ese margen. Con el mismo algoritmo, ESP añade unas veces treinta y cuatro octetos y otras treinta y siete. ¿Qué parte cambia?",
+      "text": "<intrigued> {q5}La última vuelve a lo que añade ESP. Con el mismo algoritmo, ESP añade unas veces treinta y cuatro octetos y otras treinta y siete. ¿Qué parte cambia?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
