@@ -26,7 +26,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Lo sabe con comprobaciones de salud. {promise}Vamos a ver qué preguntan, cuánto tardan en notar un fallo y cómo se retira un servidor sin echar a nadie.",
+      "text": "<confident> {title}Lo sabe con comprobaciones de salud. {promise}Te enseño qué preguntan, cuánto tardan en notar un fallo y cómo se retira un servidor sin echar a nadie.",
       "pauseAfterMs": 400
     },
     {
@@ -38,7 +38,7 @@
     {
       "id": "s02-02",
       "scene": "s02-niveles",
-      "text": "<warm> {shop}Piensa en una tienda. {l3}Ver luz dentro dice que hay corriente, no que te vayan a abrir. Eso es un ping, la capa tres.",
+      "text": "<warm> {shop}Fíjate en una tienda de barrio. {l3}Ver luz dentro dice que hay corriente, no que te vayan a abrir. Eso es un ping, la capa tres.",
       "pauseAfterMs": 300
     },
     {
@@ -68,13 +68,13 @@
     {
       "id": "s02-06",
       "scene": "s02-niveles",
-      "text": "<firm> {sede}Por eso, en la sede, el balanceador pide una página de salud y exige un doscientos exacto.",
+      "text": "<firm> {sede}Por eso, en la sede, el balanceador pide una página de salud y exige exactamente el código doscientos.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Fíjate en este servidor, de otra red. Su balanceador acepta cualquier respuesta de éxito o de redirección. Un servidor redirige todas las peticiones, también la de la comprobación, a una página de error. ¿Qué hace el balanceador?",
+      "text": "<intrigued> {q1}Fíjate en esta comprobación. Da por buena cualquier respuesta de éxito o de redirección. Un servidor redirige todas las peticiones, también la suya, a una página de error. ¿Qué hace el balanceador?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -105,7 +105,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Parece que debería sacarlo, pero el balanceador no llega a ver la página de error. Solo ve el código. {rule-a}O sea, que una comprobación vale lo que vale su pregunta.",
+      "text": "<firm> {trap-1}Sacarlo exigiría ver la página de error, y el balanceador no la ve. Solo mira el código. {rule-a}O sea, que mira el código, no la página.",
       "pauseAfterMs": 700
     },
     {
@@ -117,7 +117,7 @@
     {
       "id": "s04-02",
       "scene": "s04-umbrales",
-      "text": "<warm> {call}Como cuando llamas a la tienda. Una vez sin respuesta no la cierra. Tres seguidas, ya sí.",
+      "text": "<warm> {call}Como con el timbre de la tienda. Si no abren una vez, no das por hecho que ha cerrado. Tres seguidas, ya sí.",
       "pauseAfterMs": 300
     },
     {
@@ -129,7 +129,7 @@
     {
       "id": "s04-04",
       "scene": "s04-umbrales",
-      "text": "<thoughtful> {vendor}Son los valores por defecto de un fabricante. {norm}Ninguna norma los fija.",
+      "text": "<thoughtful> {vendor}Los copiaron de los valores por defecto de un fabricante. {norm}Ninguna norma los fija.",
       "pauseAfterMs": 300
     },
     {
@@ -141,7 +141,7 @@
     {
       "id": "s04-06",
       "scene": "s04-umbrales",
-      "text": "<calm> {four}Para volver, dos aciertos, o sea, cuatro segundos.",
+      "text": "<calm> {four}Para volver, dos aciertos, o sea, como mucho cuatro segundos.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -159,13 +159,13 @@
     {
       "id": "s04-08",
       "scene": "s04-umbrales",
-      "text": "<engaging> {inout}Entra y sale sin parar, y cada vez que entra le cae toda su carga. Eso es el flapping.",
+      "text": "<engaging> {inout}Entra y sale sin parar, y cada vez que entra le cae toda su carga. A ese vaivén lo llaman flapping.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, con cronómetro, y en otra red. Su balanceador pregunta cada dos segundos. Un fallo saca a un servidor, y un acierto lo devuelve. Uno saturado entra y sale sin parar. ¿Qué cambio lo frena?",
+      "text": "<curious> {q2}Ahora, con cronómetro, en un balanceador que no es el nuestro. Pregunta cada dos segundos. Un fallo saca a un servidor, y un acierto lo devuelve. Uno saturado entra y sale sin parar. ¿Qué cambio lo frena?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -196,7 +196,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Preguntar más a menudo suena a vigilar mejor. Pero con un solo fallo, más preguntas son más ocasiones de echarlo. {rule-b}Los umbrales son el freno.",
+      "text": "<firm> {trap-2}Preguntar más a menudo empeora el vaivén. Con un solo fallo, más preguntas son más ocasiones de echarlo. {rule-b}Los umbrales son el freno.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -232,11 +232,11 @@
     {
       "id": "s06-05",
       "scene": "s06-drenaje",
-      "text": "<engaging> {maint}Cuando se vacía, lo pasas a mantenimiento. Ahí no le llega nada, ni gente ni comprobaciones, y ya puedes trabajar en él.",
+      "text": "<engaging> {maint}Cuando sus usuarios terminan, lo pasas a mantenimiento. Ahí no le llega nada, ni gente ni comprobaciones, y ya puedes trabajar en él.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
-        "text": "Drain: nadie nuevo. Maint: ni tráfico ni comprobaciones",
+        "text": "En drenaje, nadie nuevo. En mantenimiento, nada",
         "at": "maint",
         "holdSec": 5
       }
@@ -250,7 +250,7 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Para despedirnos, un dial, en otra red. Para retirar un servidor, le ponen el peso a cero, o sea, nada del reparto. Sus usuarios tienen la sesión en su memoria y una cookie que los ata a él. ¿Qué les pasa?",
+      "text": "<intrigued> {q3}Para despedirnos, una de pesos, en otro servicio, no en la sede. Al retirar un servidor le ponen el peso a cero, o sea, nada del reparto. Sus usuarios tienen la sesión en su memoria y una cookie que los ata a él. ¿Qué les pasa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -260,8 +260,8 @@
         "options": [
           "Pierden la sesión, porque con peso 0 ya no recibe tráfico",
           "Siguen en ese servidor; solo deja de recibir gente nueva",
-          "Pasan al otro servidor, que recibe también su sesión",
-          "Reciben un error hasta que el peso vuelve a 1"
+          "Siguen en ese servidor, pero el balanceador deja de comprobarlo",
+          "Pasan al otro servidor, como cuando se pone en mantenimiento"
         ],
         "answer": 1,
         "trap": 0,
@@ -281,19 +281,19 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Lo de perder la sesión tienta, pero el peso solo reparte a los que llegan sin cookie. {same}Es otra forma de drenar.",
+      "text": "<firm> {trap-3}Con peso cero sí recibe tráfico, el de los suyos. El peso solo reparte a los que llegan sin cookie. {same}Es otra forma de drenar.",
       "pauseAfterMs": 700
     },
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Antes de irte, tres ideas. {rule-1}Una, cada comprobación ve solo lo que pregunta.",
+      "text": "<cheerful> {recap}Antes de irte, repasamos. {rule-1}Cada comprobación ve solo lo que pregunta.",
       "pauseAfterMs": 250
     },
     {
       "id": "s08-02",
       "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Dos, salir cuesta fallos por intervalo, y los umbrales frenan el vaivén. {rule-3}Y tres, para retirar un servidor, primero drenaje.",
+      "text": "<clear> {rule-2}Salir cuesta fallos por intervalo, y los umbrales frenan el vaivén. {rule-3}Y para retirar un servidor, primero drenaje.",
       "pauseAfterMs": 300
     },
     {

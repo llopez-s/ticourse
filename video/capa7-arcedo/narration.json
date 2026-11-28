@@ -38,7 +38,7 @@
     {
       "id": "s02-02",
       "scene": "s02-capa7",
-      "text": "<warm> {local}Piensa en un restaurante con una puerta y dos cocinas. {doorman}El portero te deja pasar por tu reserva, pero no sabe qué vas a pedir.",
+      "text": "<warm> {local}Imagínate un restaurante con una puerta y dos cocinas. {doorman}El portero te deja pasar por tu reserva, pero no sabe qué vas a pedir.",
       "pauseAfterMs": 300
     },
     {
@@ -50,7 +50,7 @@
     {
       "id": "s02-04",
       "scene": "s02-capa7",
-      "text": "<thoughtful> {tls}Para eso tiene que verla en claro. Con HTTPS, eso es terminar TLS, tener el certificado y descifrar.",
+      "text": "<thoughtful> {tls}Para eso tiene que verla en claro. Con HTTPS, eso pide tener el certificado y descifrar, lo que se llama terminar el TLS.",
       "pauseAfterMs": 250
     },
     {
@@ -62,13 +62,13 @@
     {
       "id": "s02-06",
       "scene": "s02-capa7",
-      "text": "<firm> {adc}El del Consorcio descifra. {cert}Con el nombre del saludo elige el certificado, {host}y con la cabecera Host de cada petición, el grupo.",
+      "text": "<firm> {adc}El del Consorcio descifra, {host}y elige el grupo con la cabecera Host de cada petición.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Una para pensar, fuera del Consorcio. Un certificado vale para dos webs, citas y pagos, y el balanceador elige grupo solo por el nombre del saludo. Un navegador entra en citas y usa la misma conexión para pagos. ¿Adónde va esa petición?",
+      "text": "<intrigued> {q1}Vamos con una de nombres. Un certificado vale para dos webs, citas y pagos, y el balanceador elige grupo solo por el nombre del saludo. Un navegador entra en citas y usa la misma conexión para pagos. ¿Adónde va esa petición?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -84,7 +84,7 @@
         "answer": 1,
         "trap": 0,
         "why": "El SNI va una sola vez, en el saludo, y con él se eligió el grupo de citas",
-        "trapWhy": "El SNI viaja en el saludo TLS, no en cada petición: el nombre de cada una va en Host",
+        "trapWhy": "El SNI viaja en el saludo TLS, no en cada petición; el nombre de cada una va en Host",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -99,7 +99,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo fácil es creer que cada petición repite ese nombre, pero solo va en la conexión. {rule-a}Por eso se reparte por Host.",
+      "text": "<firm> {trap-1}El nombre del saludo no viaja en cada petición. Va una sola vez, al abrir la conexión. {rule-a}Por eso se reparte por Host.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -111,19 +111,19 @@
     {
       "id": "s04-01",
       "scene": "s04-cliente",
-      "text": "<clear> {kitchen}Segundo asunto. La cocina ve al camarero, no al cliente. {proxyip}Y el servidor ve la dirección del balanceador, que es quien abre la conexión.",
+      "text": "<clear> {kitchen}Segunda cosa. La cocina ve al camarero, no al cliente. {proxyip}Y el servidor ve la dirección del balanceador, que es quien abre la conexión.",
       "pauseAfterMs": 250
     },
     {
       "id": "s04-02",
       "scene": "s04-cliente",
-      "text": "<steady> {header}Así que el balanceador le apunta quién era el cliente. {fwd}La cabecera estándar es Forwarded, {xff}y hay otra más extendida que no lo es.",
+      "text": "<steady> {header}Así que el balanceador le apunta quién era el cliente. {fwd}La cabecera estándar es Forwarded, {xff}y hay otra, muy usada, que no lo es.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
       "scene": "s04-cliente",
-      "text": "<thoughtful> {fake}Ojo, que esa cabecera la puede escribir cualquiera, también el propio cliente. {trust}El servidor solo cree la que añade su balanceador.",
+      "text": "<thoughtful> {fake}Ojo, que estas cabeceras las puede escribir cualquiera, también el propio cliente. {trust}El servidor solo cree lo que añade su balanceador.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -163,7 +163,7 @@
         "options": [
           "El servidor detecta la cabecera y ya ve la IP del cliente",
           "El servidor no la entiende, la salta y sigue con la IP del balanceador",
-          "El servidor toma esa cabecera por basura al principio de la conexión",
+          "El servidor recibe delante de los datos algo que no espera ni entiende",
           "El balanceador la convierte en una cabecera Forwarded"
         ],
         "answer": 2,
@@ -184,7 +184,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Suena lógico que la salte, pero le llega pegada delante de los datos. {rule-b}Los dos extremos tienen que estar de acuerdo, y el servidor no adivina.",
+      "text": "<firm> {trap-2}Saltarla no puede, porque le llega pegada delante de los datos. {rule-b}Los dos extremos tienen que estar de acuerdo, y el servidor no adivina.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -196,7 +196,7 @@
     {
       "id": "s06-01",
       "scene": "s06-persistencia",
-      "text": "<clear> {state}Tercer asunto. La sede guarda cada trámite a medias en la memoria del servidor que lo empezó.",
+      "text": "<clear> {state}Y la tercera. La sede guarda cada trámite a medias en la memoria del servidor que lo empezó.",
       "pauseAfterMs": 250
     },
     {
@@ -214,7 +214,7 @@
     {
       "id": "s06-04",
       "scene": "s06-persistencia",
-      "text": "<thoughtful> {how}¿Cómo lo reconoce? {byip}Por la dirección falla con el NAT, porque un ayuntamiento entero sale por una sola y cae en un solo servidor. {cookie}La sede usa una cookie del balanceador, que reconoce a cada navegador.",
+      "text": "<thoughtful> {how}¿Cómo lo reconoce? {byip}Por la dirección no sirve. Detrás de un NAT, un ayuntamiento entero sale por la misma, y todos caerían en un solo servidor. {cookie}La sede usa una cookie del balanceador, que reconoce a cada navegador.",
       "pauseAfterMs": 300
     },
     {
@@ -238,7 +238,7 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Otra red, para acabar. Su balanceador elige servidor con una cuenta sobre la dirección del cliente, y los dos servidores guardan la sesión en memoria. Añaden un tercero. ¿Qué les pasa a los que tenían un trámite abierto?",
+      "text": "<intrigued> {q3}Y la de cierre va de sesiones, en otro servicio. Su balanceador elige servidor con una cuenta sobre la dirección del cliente, y los dos servidores guardan la sesión en memoria. Añaden un tercero. ¿Qué les pasa a los que tenían un trámite abierto?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -269,11 +269,11 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Parece que el nuevo solo recibiría clientes nuevos, pero la cuenta depende de cuántos servidores haya. {rule-c}Cambias el número, y se remezclan.",
+      "text": "<firm> {trap-3}Que el nuevo solo reciba clientes nuevos no pasa con esta cuenta, que es la de la lección anterior. {rule-c}Cambias el número de servidores, y se remezclan.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Balanceo",
-        "text": "Hash de la IP: cambiar el número de servidores remezcla",
+        "text": "Hash de la IP: un servidor más rompe sesiones en memoria",
         "at": "rule-c",
         "holdSec": 5
       }

@@ -25,7 +25,7 @@
       "title": "Una dirección, dos webs",
       "targetSec": 20,
       "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Un navegador apunta a «203.0.113.10:443» y una flecha del encaminador lleva ese puerto a la VIP «10.20.72.70:443», rotulada «pareja de balanceadores (ADC1 10.20.72.71 · ADC2 10.20.72.72) · CPD» (`building`). Detrás, dos rótulos: «www.arcedo.example · web informativa» y «sede.arcedo.example · sede electrónica» (`two`). Título «Descarga de TLS y publicación» (`title`, antes de los 12 s: la estimación lo pone a los 11,4 s) y la promesa en tres chips: «quién descifra · a qué web va cada visita · quién pide identificarse», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Balanceo»",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Candados sobre las conexiones que llegan (la voz dice que todo llega cifrado). Un navegador apunta a «203.0.113.10:443» y una flecha del encaminador lleva ese puerto a la VIP «10.20.72.70:443», rotulada «pareja de balanceadores (ADC1 10.20.72.71 · ADC2 10.20.72.72) · CPD» (`building`). Detrás, dos rótulos: «www.arcedo.example · web informativa» y «sede.arcedo.example · sede electrónica» (`two`). Título «Descarga de TLS y publicación» (`title`, antes de los 12 s: la estimación lo pone a los 11,4 s) y la promesa en tres chips: «quién descifra · a qué web va cada visita · quién pide identificarse», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Balanceo»",
       "requiredCues": [
         "building",
         "two",
@@ -75,7 +75,7 @@
       "title": "Lo que se dice en abierto",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "El balanceador del Consorcio con dos certificados colgados, rotulados «www.arcedo.example» y «sede.arcedo.example», los dos «emisor ca.example» (`certs`). Un ClientHello dibujado como el bocadillo legible del visitante, rotulado «saludo TLS (ClientHello) · en claro» (`hello`); en él se ilumina «server_name = sede.arcedo.example» con el rótulo «SNI · RFC 6066 §3 · solo nombres DNS, nunca direcciones IP» (`sni`). Debajo, «ALPN = h2, http/1.1 · lista del navegador, por preferencia» y la respuesta del servidor con una sola entrada, rotulada «ALPN · RFC 7301 · el servidor elige exactamente uno · h2 = HTTP/2» (`alpn`), y el sello «también en claro (RFC 7301 §4)» (`alpn2`). El certificado de la sede se ilumina antes de que nada se descifre: «una dirección · un puerto · dos nombres» (`same`). Al final, el pasillo 3 de s02 con el nombre leído y el reparto por nombre, rotulado «repartir por SNI sin descifrar · lo documentan los fabricantes (p. ej. NGINX ssl_preread, HAProxy req.ssl_sni) · valor del fabricante» (`passsni`). Esquina pequeña: «con ECH (RFC 9849), el nombre real va cifrado»",
+      "goal": "El balanceador del Consorcio con dos certificados colgados, rotulados «www.arcedo.example» y «sede.arcedo.example», los dos «emisor ca.example» (`certs`). Un ClientHello dibujado como el bocadillo legible del visitante, rotulado «saludo TLS (ClientHello) · en claro» (`hello`); en él se ilumina «server_name = sede.arcedo.example» con el rótulo «SNI · RFC 6066 §3 · solo nombres DNS, nunca direcciones IP» (`sni`). Debajo, «ALPN = h2, http/1.1 · lista del navegador, por preferencia» y la respuesta del servidor con una sola entrada, rotulada «ALPN · RFC 7301 · el servidor elige exactamente uno · h2 = HTTP/2» (`alpn`), y el sello «también en claro (RFC 7301 §4)» (`alpn2`). El certificado de la sede se ilumina antes de que nada se descifre: «una dirección · un puerto · dos nombres» (`same`). Al final, el pasillo 3 de s02 con el nombre leído y el reparto por nombre, rotulado «repartir por SNI sin descifrar · lo documentan los fabricantes (p. ej. NGINX ssl_preread, HAProxy req.ssl_sni) · valor del fabricante» (`passsni`). Esquina pequeña: «con ECH (RFC 9849), el nombre real y la lista ALPN van cifrados»",
       "requiredCues": [
         "certs",
         "hello",
@@ -92,7 +92,7 @@
       "title": "Qué certificado enseñar",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo». Fondo quieto a media luz: la VIP 10.20.72.70:443 con dos certificados detrás y una conexión que llega, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (el SNI del saludo) y se ilumina el bocadillo del nombre; en `trap-2` la trampa (la cabecera Host), que aparece dentro de los signos cifrados, por detrás del certificado ya presentado. Después, una línea de tiempo de dos pasos: «1 · SNI · certificado» y «2 · TLS descifrado · Host · grupo www o sede» (`rule-b`), y entra la tarjeta. Rótulo pequeño: «con el TLS terminado se reparte por Host, no solo por SNI · RFC 9113 §9.1.1, código 421»",
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo». Fondo quieto, con el rótulo «el ADC elige el grupo por Host» a media luz: la VIP 10.20.72.70:443 con dos certificados detrás y una conexión que llega, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (el SNI del saludo) y se ilumina el bocadillo del nombre; en `trap-2` la trampa (la cabecera Host), que aparece dentro de los signos cifrados, por detrás del certificado ya presentado. Después, una línea de tiempo de dos pasos: «1 · SNI · certificado» y «2 · TLS descifrado · Host · grupo www o sede» (`rule-b`), y entra la tarjeta. Rótulo pequeño: «con el TLS terminado se reparte por Host, no solo por SNI · RFC 9113 §9.1.1, código 421»",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -137,7 +137,7 @@
       "title": "Dónde se descifra",
       "targetSec": 24,
       "wordBudget": 65,
-      "goal": "Tres ideas, cada una con su icono (los tres pasillos del intérprete · el bocadillo con el nombre · la nota del certificado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Pregunta primero dónde se descifra» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Tres ideas, cada una con su icono (los tres pasillos del intérprete · el bocadillo con el nombre · la nota del certificado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «¿Dónde se descifra?» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",

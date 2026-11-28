@@ -55,7 +55,7 @@
     {
       "id": "s02-04",
       "scene": "s02-nueves",
-      "text": "<engaging> {month}Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. {base}Así que una cuenta dice siempre con qué año y qué mes trabaja.",
+      "text": "<engaging> {month}Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. {base}Así que, cuando des una cifra, di siempre si cuentas por año o por mes.",
       "pauseAfterMs": 300
     },
     {
@@ -67,7 +67,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Empezamos con una cuenta de cabeza. Un contrato prometía tres nueves al año, y el nuevo promete cuatro, con la misma base de tiempo. ¿Cuánta parada al año le queda, comparada con la de antes?",
+      "text": "<intrigued> {q1}Empezamos con una cuenta de cabeza. Un contrato prometía tres nueves al año, y el nuevo promete cuatro, con la misma base de tiempo. ¿Cuánto tiempo parado le queda al año, comparado con antes?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -98,7 +98,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo intuitivo es pensar en la mitad, pero cada nueve más divide la parada entre diez. {rule-a}Pasar de tres a cuatro es pasar de casi nueve horas al año a menos de una.",
+      "text": "<firm> {trap-1}La mitad saldría si cada nueve partiera el tiempo parado en dos, y no es así. Cada nueve más lo divide entre diez. {rule-a}Pasar de tres a cuatro es pasar de casi nueve horas al año a menos de una.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -110,13 +110,13 @@
     {
       "id": "s04-01",
       "scene": "s04-mtbf",
-      "text": "<clear> {where}Vale, pero ¿de dónde sale la disponibilidad de un equipo? Pues de dos medias.",
+      "text": "<clear> {where}¿Y de dónde sale la disponibilidad de un equipo? De dos medias.",
       "pauseAfterMs": 250
     },
     {
       "id": "s04-02",
       "scene": "s04-mtbf",
-      "text": "<warm> {lift}Piensa en el ascensor de tu edificio. Se avería cada tanto, y después hay que esperar a que vuelva a funcionar.",
+      "text": "<warm> {lift}Pasa como con el ascensor de tu edificio. Se avería cada tanto, y después hay que esperar a que vuelva a funcionar.",
       "pauseAfterMs": 300
     },
     {
@@ -152,7 +152,7 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo deja volver en una hora. ¿Cuál deja más disponibilidad?",
+      "text": "<curious> {q2}Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo hace volver en una hora. ¿Cuál gana?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -168,7 +168,7 @@
         "answer": 2,
         "trap": 0,
         "why": "4000 / 4002 y 2000 / 2001 son la misma fracción: un 99,95 % en las dos",
-        "trapWhy": "Doblar el MTBF suena a más, pero lo que cuenta es su proporción con el MTTR",
+        "trapWhy": "Doblar el MTBF sí mejora, pero lo mismo que partir el MTTR por la mitad",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -183,7 +183,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Doblar el tiempo entre fallos suena a más, pero no lo es. {rule-b}Y de las dos palancas, la de recuperar suele ser la barata. Por eso casi toda la alta disponibilidad consiste en recuperar antes.",
+      "text": "<firm> {trap-2}Doblar el tiempo entre fallos sí mejora, pero rinde justo lo mismo que volver en la mitad. {rule-b}Y de las dos palancas, la de recuperar suele ser la barata. Por eso casi toda la alta disponibilidad consiste en recuperar antes.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -213,7 +213,7 @@
     {
       "id": "s06-04",
       "scene": "s06-serie",
-      "text": "<thoughtful> {lamps}Ahora piensa en un salón con dos lámparas. Mientras quede una encendida, hay luz. {parallel}Eso es estar en paralelo, y ahí lo que se multiplica es lo que falla, la indisponibilidad.",
+      "text": "<thoughtful> {lamps}Ahora, un salón con dos lámparas. Mientras quede una encendida, hay luz. {parallel}Eso es estar en paralelo, y ahí lo que se multiplica es lo que falla, la indisponibilidad.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -225,7 +225,7 @@
     {
       "id": "s06-05",
       "scene": "s06-serie",
-      "text": "<engaging> {sixnines}Dos piezas de tres nueves en paralelo dan seis nueves. O sea, los nueves se suman.",
+      "text": "<engaging> {sixnines}Dos piezas de tres nueves en paralelo dan seis nueves. O sea, en paralelo, los nueves se suman.",
       "pauseAfterMs": 400
     },
     {
@@ -242,7 +242,7 @@
           "99,9999 %",
           "99,8999 %",
           "99,8001 %",
-          "99,9500 %"
+          "99,95 %"
         ],
         "answer": 1,
         "trap": 0,
@@ -262,7 +262,7 @@
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Los seis nueves despistan, porque son solo de la pareja. {rule-c}La pieza que se queda sin doblar pone el techo, y de ahí no pasas.",
+      "text": "<firm> {trap-3}Los seis nueves son solo los de la pareja, sin contar el encaminador. {rule-c}La pieza que se queda sin doblar pone el techo, y de ahí no pasas.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -280,25 +280,25 @@
     {
       "id": "s08-02",
       "scene": "s08-comparten",
-      "text": "<steady> {line}Pero todo entra por un solo operador, con una sola dirección pública. Y el CPD está en el propio edificio de la sede.",
+      "text": "<steady> {line}Pero todo entra por un solo operador, con una sola dirección pública. Y el CPD está en el propio edificio de la sede central.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
       "scene": "s08-comparten",
-      "text": "<thoughtful> {calc}La lección hace la cuenta con cifras supuestas. Y casi toda la parada la ponen la línea y el encaminador, que no están doblados.",
+      "text": "<thoughtful> {calc}Con cifras de ejemplo, la cuenta sale clara. Casi todo el tiempo parado la ponen la línea y el encaminador, que no están doblados.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
       "scene": "s08-comparten",
-      "text": "<engaging> {lamps2}Aun así, la cifra es optimista. Vuelve a las dos lámparas. {strip}Si las dos van a la misma regleta y la regleta falla, te quedas a oscuras.",
+      "text": "<engaging> {lamps2}Y aun así es optimista. Vuelve a las lámparas. {strip}Si las dos van a la misma regleta y la regleta falla, te quedas a oscuras.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-05",
       "scene": "s08-comparten",
-      "text": "<firm> {shared}El cálculo en paralelo supone que las piezas fallan por causas distintas. Si comparten sala, línea o edificio, un corte de luz las tumba juntas.",
+      "text": "<firm> {shared}El cálculo en paralelo supone que las piezas fallan por causas distintas. Si comparten sala, línea o edificio, un corte de luz o una avería de la línea las tumba juntas.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -310,13 +310,13 @@
     {
       "id": "s08-06",
       "scene": "s08-comparten",
-      "text": "<calm> {spof}A la pieza que, ella sola, para el servicio se la llama punto único de fallo. Encontrarla es lo primero.",
+      "text": "<calm> {spof}Si una pieza, ella sola, puede tumbar el servicio, es un punto único de fallo.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<curious> {q4}Ahora, un caso de enchufes, en otra organización. Una empresa va a montar dos servidores redundantes y duda dónde ponerlos. ¿Con qué colocación se acerca más a la realidad su cálculo en paralelo?",
+      "text": "<curious> {q4}Ahora, un caso de enchufes. Una empresa va a montar dos servidores redundantes y duda dónde ponerlos. ¿Con qué colocación se acerca más a la realidad su cálculo en paralelo?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra organización",
@@ -347,61 +347,61 @@
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}Lo de la fuente propia parece suficiente, pero los dos siguen en la misma sala. {backup}En el Consorcio, quitar ese punto sería un CPD de respaldo en otro edificio, que hoy es solo un supuesto.",
+      "text": "<firm> {trap-4}Con fuente propia, cada uno aguanta que se rompa la suya, pero los dos siguen en la misma sala. {backup}En el Consorcio, compartir edificio se quitaría con un CPD de respaldo en otro, y hoy no lo tiene.",
       "pauseAfterMs": 1200
     },
     {
       "id": "s10-01",
       "scene": "s10-latido",
-      "text": "<clear> {active}Volvemos a la pareja de balanceadores. Uno atiende la dirección virtual del servicio, y el otro espera para relevarlo. Eso es activo-pasivo.",
+      "text": "<clear> {active}Volvemos a la pareja de balanceadores. Uno atiende la dirección por la que entra el servicio, y el otro espera para relevarlo. Eso es activo-pasivo.",
       "pauseAfterMs": 250
     },
     {
       "id": "s10-02",
       "scene": "s10-latido",
-      "text": "<steady> {heartbeat}Para saber si el compañero sigue vivo, se mandan una señal cada poco, el latido. Aquí va por un cable directo entre los dos.",
+      "text": "<steady> {heartbeat}Para saber si el otro sigue vivo, se mandan una señal cada poco, el latido, por un cable directo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-03",
       "scene": "s10-latido",
-      "text": "<warm> {radio}Piensa en dos personas que se turnan en un mostrador y se avisan por radio. Una atiende, y la otra oye cada poco un «sigo aquí».",
+      "text": "<warm> {radio}Es como dos personas que se turnan en un mostrador y se avisan por radio. Una atiende, y la otra oye cada poco un «sigo aquí».",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-04",
       "scene": "s10-latido",
-      "text": "<thoughtful> {cut}Ahora imagina que se suelta ese cable con los dos encendidos. El pasivo deja de oír al otro, y no sabe si ha muerto o si se ha cortado el camino.",
+      "text": "<thoughtful> {cut}Ahora imagina que se suelta ese cable con los dos encendidos. La radio se queda muda, y el pasivo no sabe si su compañero se ha ido o si solo falla la radio.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-05",
       "scene": "s10-latido",
-      "text": "<engaging> {take}Si decide que ha muerto, toma la dirección virtual. {split}Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
+      "text": "<engaging> {take}Si decide que ha muerto, se queda con esa dirección. {split}Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
       "pauseAfterMs": 400
     },
     {
       "id": "s10-06",
       "scene": "s10-latido",
-      "text": "<firm> {quorum}La defensa clásica es el quórum. El grupo solo sigue si reúne más de la mitad de los votos. Así que, tras un corte, solo puede seguir un trozo.",
+      "text": "<firm> {quorum}La defensa clásica es contar votos. Cada equipo del grupo, cada nodo, tiene uno, y el grupo solo sigue con más de la mitad. Eso es el quórum, y tras un corte solo un trozo puede tenerlo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-07",
       "scene": "s10-latido",
-      "text": "<calm> {witness}Con dos no hay desempate, y para eso está el testigo, un tercer voto que no da servicio. Si cae uno, el otro reúne dos votos de tres y sigue.",
+      "text": "<calm> {witness}Con dos no hay desempate, así que se añade un tercer voto que no da servicio, el testigo. Si cae uno, el otro reúne dos votos de tres y sigue.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-08",
       "scene": "s10-latido",
-      "text": "<clear> {vendor}En la pareja del Consorcio, eso lo resuelve su fabricante. La idea es un tercer voto, y no fiar el latido a un solo cable.",
+      "text": "<clear> {vendor}En la pareja del Consorcio, cómo se evita depende de su fabricante. La idea es un tercer voto, y no fiar el latido a un solo cable.",
       "pauseAfterMs": 400
     },
     {
       "id": "s11-01",
       "scene": "s11-p5",
-      "text": "<intrigued> {q5}Para acabar, un recuento de votos en otra organización. Su clúster tiene cinco nodos, con un voto cada uno y sin testigo. Un corte de red lo parte en dos trozos, uno de tres nodos y otro de dos. ¿Qué pasa?",
+      "text": "<intrigued> {q5}Y un recuento de votos para terminar. Un grupo de cinco nodos, con un voto cada uno y sin testigo. Un corte de red lo parte en dos trozos, uno de tres nodos y otro de dos. ¿Qué pasa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra organización",
@@ -417,7 +417,7 @@
         "answer": 1,
         "trap": 3,
         "why": "Tres de cinco votos es más de la mitad; dos de cinco, no",
-        "trapWhy": "Pararlo todo suena prudente, pero el trozo con mayoría tiene quórum y sigue",
+        "trapWhy": "Pararlo todo pasaría sin mayoría; el trozo de tres la tiene y sigue",
         "countdownMs": 5000,
         "revealAt": "ok-5",
         "trapAt": "trap-5"
@@ -432,7 +432,7 @@
     {
       "id": "s11-03",
       "scene": "s11-p5",
-      "text": "<firm> {trap-5}Pararlo todo suena prudente, pero la mayoría está para que un trozo siga. {rule-e}Y como solo uno puede tenerla, nunca hay dos dando servicio a la vez.",
+      "text": "<firm> {trap-5}Pararlo todo es lo que pasaría si ningún trozo tuviera mayoría, y el de tres la tiene. {rule-e}Y como solo uno puede tenerla, nunca hay dos dando servicio a la vez.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -444,7 +444,7 @@
     {
       "id": "s12-01",
       "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Esto es lo que merece la pena guardar. {rule-1}Cada nueve más divide la parada entre diez, y la base de tiempo se dice siempre.",
+      "text": "<cheerful> {recap}Esto es lo que merece la pena guardar. {rule-1}Cada nueve más divide entre diez el tiempo parado, y la base de tiempo se dice siempre.",
       "pauseAfterMs": 250
     },
     {

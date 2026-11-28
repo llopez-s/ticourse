@@ -58,7 +58,7 @@
       "title": "Una redirección que pasa",
       "targetSec": 40,
       "wordBudget": 95,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». El panel tapa la escena, así que el fondo se queda quieto: la tienda a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (lo deja en el reparto: la redirección es un 3xx y cuenta como buena) y en `trap-1` la trampa (lo saca porque es una página de error). Vuelve la idea en una línea, «una comprobación vale lo que vale su pregunta» (`rule-a`). Sin tarjeta de examen en esta escena",
+      "goal": "Pregunta tipo test 1 (`q1`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». El panel tapa la escena, así que el fondo se queda quieto: la tienda a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (lo deja en el reparto: la redirección es un 3xx y cuenta como buena) y en `trap-1` la trampa (lo saca porque es una página de error). Vuelve la idea en una línea, «mira el código, no la página» (`rule-a`). Sin tarjeta de examen en esta escena",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -72,7 +72,7 @@
       "title": "Tres llamadas perdidas",
       "targetSec": 52,
       "wordBudget": 140,
-      "goal": "Los cuatro mandos de una comprobación activa en una ficha: «intervalo · cada cuánto», «timeout · cuánto espera», «umbral de bajada · fallos seguidos para salir», «umbral de subida · aciertos seguidos para volver» (`knobs`); se resaltan el de bajada (`fall`) y el de subida (`rise`). La imagen, rotulada «imagen · no es el Consorcio»: un teléfono que llama a la tienda; una llamada sin contestar no basta, a la tercera seguida se marca «¿cerrada?» (`call`). El grupo «sede»: «intervalo 2 s · 3 fallos para salir · 2 aciertos para volver» (`sede2`), con el rótulo «copiados de los valores por defecto de HAProxy 3.4 (inter 2000 ms, fall 3, rise 2) · valor del fabricante · el ADC del Consorcio no es HAProxy» (`vendor`). Justo después, rótulo «sin norma: cada cifra es de un fabricante» con dos ejemplos en pantalla, «HAProxy 3.4: 2 s, 3, 2» y «AWS ALB: 30 s, 2, 5» (`norm`). Una línea de tiempo: «t = 0 s última comprobación buena; el servidor cae» · «2 s 1.er fallo» · «4 s 2.º fallo» (`count`) · «6 s 3.er fallo → fuera del reparto» (`six`); debajo, «vuelta: 2 × 2 s = 4 s» (`four`), y en pequeño «peor caso, contando solo intervalos · si el servidor no contesta, cada comprobación agota antes su tiempo de espera». Un servidor saturado que contesta a ratos (`flap`) y entra y sale del grupo, y cada vez que entra recibe de golpe su carga (`inout`); rótulo «flapping»",
+      "goal": "Los cuatro mandos de una comprobación activa en una ficha: «intervalo · cada cuánto», «timeout · cuánto espera», «umbral de bajada · fallos seguidos para salir», «umbral de subida · aciertos seguidos para volver» (`knobs`); se resaltan el de bajada (`fall`) y el de subida (`rise`). La imagen, rotulada «imagen · no es el Consorcio»: el timbre de la tienda; un timbrazo sin que abran no basta, al tercero seguido se marca «¿cerrada?» (`call`). El grupo «sede»: «intervalo 2 s · 3 fallos para salir · 2 aciertos para volver» (`sede2`), con el rótulo «copiados de los valores por defecto de HAProxy 3.4 (inter 2000 ms, fall 3, rise 2) · valor del fabricante · el ADC del Consorcio no es HAProxy» (`vendor`). Justo después, rótulo «sin norma: cada cifra es de un fabricante» con dos ejemplos en pantalla, «HAProxy 3.4: 2 s, 3, 2» y «AWS ALB: 30 s, 2, 5» (`norm`). Una línea de tiempo: «t = 0 s última comprobación buena; el servidor cae» · «2 s 1.er fallo» · «4 s 2.º fallo» (`count`) · «6 s 3.er fallo → fuera del reparto» (`six`); debajo, «vuelta: 2 × 2 s = 4 s como máximo» (`four`), y en pequeño «peor caso, contando solo intervalos · si el servidor no contesta, cada comprobación agota antes su tiempo de espera». Un servidor saturado que contesta a ratos (`flap`) y entra y sale del grupo, y cada vez que entra recibe de golpe su carga (`inout`); rótulo «vaivén · flapping»",
       "requiredCues": [
         "knobs",
         "fall",
@@ -108,7 +108,7 @@
       "title": "A la hora de cerrar",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "Un técnico quiere actualizar SEDE1 mientras tiene gente trabajando (`admin`). Dentro de SEDE1 y SEDE2, las sesiones de cada uno en su memoria, «la sesión vive en la memoria de cada servidor» (`memory`), y una pulsera en cada ciudadano con el nombre de su servidor, «cookie que inserta el ADC · SEDE_SRV = s1 / s2» (`cookie`). La imagen, rotulada «imagen · no es el Consorcio»: la misma tienda a la hora de cerrar, la persiana a media altura; ya no entra nadie y los de dentro terminan de pagar (`shutter`). Rótulo «drenaje (drain) · nadie nuevo · los suyos terminan · se sigue comprobando» (`drain`), y después «mantenimiento (maint) · ni tráfico ni comprobaciones» (`maint`), con la nota «estados y comportamiento de HAProxy 3.4 · valor del fabricante (en AWS el drenaje no atiende peticiones nuevas con cookie)». En la sede, la secuencia en tres pasos: «SEDE1: drenaje → cuando terminan sus usuarios, mantenimiento → actualizar → listo (ready)» (`order`). Sin minutos ni límite de drenaje: el de 30 minutos es solo del grupo registro",
+      "goal": "Un técnico quiere actualizar SEDE1 mientras tiene gente trabajando (`admin`). Dentro de SEDE1 y SEDE2, las sesiones de cada uno en su memoria, «la sesión vive en la memoria de cada servidor» (`memory`), y una pulsera en cada ciudadano con el nombre de su servidor, «cookie que inserta el ADC · SEDE_SRV = s1 / s2» (`cookie`). La imagen, rotulada «imagen · no es el Consorcio»: la misma tienda a la hora de cerrar, la persiana a media altura; ya no entra nadie y los de dentro terminan de pagar (`shutter`). Rótulo «drenaje (drain) · nadie nuevo · los suyos terminan · se sigue comprobando» (`drain`), y después «mantenimiento (maint) · ni tráfico ni comprobaciones» (`maint`), con la nota «estados y comportamiento de HAProxy 3.4 · valor del fabricante (en AWS el drenaje no atiende peticiones nuevas con cookie)». En la sede, la secuencia en tres pasos: «SEDE1: drenaje → cuando sus usuarios terminan, mantenimiento → actualizar → listo (ready)» (`order`). Sin minutos ni límite de drenaje: el de 30 minutos es solo del grupo registro",
       "requiredCues": [
         "admin",
         "memory",
@@ -125,7 +125,7 @@
       "title": "Peso cero",
       "targetSec": 38,
       "wordBudget": 95,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: un dial de peso de otra red a media luz, en «0», con la nota «HAProxy 3.4 · peso 0: sin reparto, sí conexiones persistentes · valor del fabricante». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (siguen en ese servidor; solo deja de recibir gente nueva) y en `trap-3` la trampa (pierden la sesión). Vuelve la persiana a media altura en una línea, «peso 0: otra forma de drenar» (`same`). Sin tarjeta de examen en esta escena",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo en `question.tag` «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: el control de peso de un servidor de otra red a media luz, en «0», con la nota «HAProxy 3.4 · peso 0: sin reparto, sí conexiones persistentes · valor del fabricante». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (siguen en ese servidor; solo deja de recibir gente nueva) y en `trap-3` la trampa (pierden la sesión). Vuelve la persiana a media altura en una línea, «peso 0: otra forma de drenar» (`same`). Sin tarjeta de examen en esta escena",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -139,7 +139,7 @@
       "title": "Para llevarte",
       "targetSec": 24,
       "wordBudget": 65,
-      "goal": "Tres ideas, cada una con su icono (el mostrador · el teléfono · la persiana) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Si un panel dice que todo va bien, piensa qué le han preguntado» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Repaso en tres ideas, cada una con su icono (el mostrador · el timbre · la persiana) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Si un panel dice que todo va bien, piensa qué le han preguntado» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
