@@ -221,7 +221,7 @@ export const OP3_CLASSIFY_DATA: Record<string, ClassifyData> = {
       {
         text: 'Al reconstruir un incidente, los registros del cortafuegos aparecen 3 minutos desfasados respecto a los de los controladores de dominio y la secuencia no cuadra',
         answer: 'ntp',
-        why: 'Correlacionar registros exige una hora común. Todos los equipos deben sincronizarse con 10.20.72.41 y 10.20.72.42; el registro de actividad del ENS (op.exp.8) pide además fecha y hora en cada evento.',
+        why: 'Correlacionar registros exige una hora común. Todos los equipos deben sincronizarse con 10.20.72.41 y 10.20.72.42, directamente o a través de la jerarquía del dominio; el registro de actividad del ENS (op.exp.8) pide además fecha y hora en cada evento.',
       },
       {
         text: 'Los equipos de una oficina comarcal dejan de ajustar la hora desde que un cortafuegos nuevo descarta el tráfico UDP 123 hacia 10.20.72.41 y 10.20.72.42',

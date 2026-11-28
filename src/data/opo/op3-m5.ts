@@ -26,7 +26,7 @@ export const OP3_M5: Module = {
       headers: ['Intermediario (RFC 9110 §3.7)', 'Quién lo elige', 'Para qué sirve', 'Ejemplo en el Consorcio'],
       rows: [
         ['**Proxy** (directo, *forward proxy*)', 'El **cliente**, normalmente por configuración local', 'Agrupar las peticiones de una organización: seguridad, registro, caché compartida', 'El proxy web `10.20.72.50:8080` por el que navegan los puestos'],
-        ['**Gateway**, también llamado **proxy inverso** (*reverse proxy*)', 'El **dueño del servicio**: el cliente cree hablar con el servidor de origen', 'Publicar servicios internos, acelerar con caché, repartir carga', 'Ejemplo: un proxy inverso delante de una aplicación del CPD publicada en Internet'],
+        ['**Gateway**, también llamado **proxy inverso** (*reverse proxy*)', 'El **dueño del servicio**: el cliente cree hablar con el servidor de origen', 'Publicar servicios internos, acelerar con caché, repartir carga', 'Los balanceadores del CPD que publican la web y la sede electrónica (lección `op4m2`)'],
         ['**Túnel** (*tunnel*)', '—', 'Retransmisor ciego entre dos conexiones, sin tocar los mensajes', 'Una sesión TLS que atraviesa el proxy tras un CONNECT'],
         ['**Proxy de interceptación** (*interception proxy*, el «transparente»)', '**Nadie en el cliente**: la red desvía el tráfico', 'Filtrar o redirigir el tráfico TCP al puerto 80 (a veces a otros)', 'Accesos públicos o cortafuegos que capturan la navegación sin configurar el navegador'],
       ],

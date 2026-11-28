@@ -92,7 +92,7 @@ export const OP6_M6: Module = {
       t: 'table',
       headers: ['Medida', 'Documento', 'Qué debe recoger (anexo II)', 'Ejemplo en el Consorcio'],
       rows: [
-        ['`org.1`', 'Política de seguridad', 'Objetivos o misión, marco legal y regulatorio, roles con sus deberes y su designación, estructura del comité con sus integrantes, directrices de la documentación', 'La política aprobada por el órgano competente, que nombra al Comité de Seguridad de la Información y a los cuatro responsables'],
+        ['`org.1`', 'Política de seguridad', 'Objetivos o misión, marco legal y regulatorio, roles con sus deberes y su designación, estructura del comité con sus integrantes, directrices de la documentación', 'La política aprobada por el órgano competente, que define los roles de los cuatro responsables y debe recoger además la estructura y composición del Comité de Seguridad de la Información; en el supuesto `op6s1`, la auditoría de la sede anota como no conformidad de org.1 que todavía no la recoge'],
         ['`org.2`', 'Normativa de seguridad', 'Uso correcto de equipos, servicios e instalaciones y lo que se considera uso indebido; responsabilidad del personal: derechos, deberes y medidas disciplinarias. Refuerzo R1: documentación según las guías CCN-STIC aplicables', 'La normativa de uso del correo, de los equipos portátiles y de la red de la sede central y las oficinas comarcales'],
         ['`org.3`', 'Procedimientos de seguridad', 'Cómo hacer las tareas habituales, quién hace cada una, cómo identificar y reportar comportamientos anómalos y cómo tratar la información según su nivel (acceso, almacenamiento, copias, etiquetado de soportes, transmisión). Refuerzo R1: validación por la autoridad correspondiente', 'El procedimiento de alta y baja de usuarios en la gestión de expedientes, o el de copias de seguridad del CPD'],
         ['`org.4`', 'Proceso de autorización', 'Proceso formal para usar instalaciones, poner en producción equipos y aplicaciones, establecer enlaces con otros sistemas, usar medios de comunicación, soportes y equipos móviles, y usar servicios de terceros', 'La autorización previa para poner en producción una nueva aplicación de nóminas o para conectar los portátiles del centro de formación de Valdecierzo'],
@@ -139,7 +139,7 @@ export const OP6_M6: Module = {
     },
     {
       t: 'p',
-      md: 'Gestionar los riesgos es la otra decisión de gobierno. El ENS no explica cómo se hace un análisis de riesgos (para eso está la lección de Security+), pero sí fija tres cosas: cada organización hace el suyo con una metodología reconocida internacionalmente (art. 14); la medida **op.pl.1** lo pide en todas las categorías y le añade el refuerzo R1 en MEDIA y el R2 en ALTA, que lo hacen semiformal y formal; y la auditoría comprueba que el análisis tiene «revisión y aprobación anual» (anexo III, 1.1.d).',
+      md: 'Gestionar los riesgos es la otra decisión de gobierno. El ENS no explica cómo se hace un análisis de riesgos (para eso está la lección de Security+), pero sí fija tres cosas: cada organización hace el suyo con una metodología reconocida internacionalmente (art. 14); la medida **op.pl.1** lo pide en todas las categorías y le añade el refuerzo R1 en MEDIA y el R2 en ALTA, que lo hacen semiformal y formal; y la auditoría de los sistemas MEDIA y ALTA comprueba que el análisis tiene «revisión y aprobación anual» (anexo III, 1.1.d).',
     },
     {
       t: 'links',
@@ -161,7 +161,7 @@ export const OP6_M6: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'De dónde sale cada plazo',
-      md: '«**Anual**» para el informe del estado no está en el artículo 32: sale de la medida **op.mon.2** («informe anual requerido por el artículo 32») y de la **ITS de Informe del Estado** («al menos con carácter anual»). La **auditoría** ordinaria es «al menos cada dos años» (**art. 31**). El **análisis de riesgos** se revisa y aprueba **anualmente** (anexo III, 1.1.d). Y la **categoría** se reevalúa «anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación» (anexo I). Cuatro plazos, cuatro fuentes distintas.',
+      md: '«**Anual**» para el informe del estado no está en el artículo 32: sale de la medida **op.mon.2** («informe anual requerido por el artículo 32») y de la **ITS de Informe del Estado** («al menos con carácter anual»). La **auditoría** ordinaria es «al menos cada dos años» (**art. 31**). Que el **análisis de riesgos** tenga «revisión y aprobación **anual**» es lo que constata la **auditoría** (anexo III, 1.1.d), así que ese plazo se comprueba en los sistemas de categoría MEDIA y ALTA; la BÁSICA no necesita auditoría (anexo III, 2.1). Y la **categoría** se reevalúa «anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación» (anexo I). Cuatro plazos, cuatro fuentes distintas.',
     },
     {
       t: 'check',

@@ -117,7 +117,7 @@ export const OP2_M3: Module = {
       t: 'callout',
       kind: 'warn',
       title: 'Grados distintos, no una respuesta única',
-      md: '«Desaconsejado con fuerza» (SP 800-77r1) no es lo mismo que «plantearse desactivarlo en redes no fiables» (SP 800-46r2), y la SP 800-207 parte de otra idea de red. Si te preguntan por el túnel dividido, **atribuye** la postura a su guía y razona con el contexto: qué controla la organización del equipo, por qué redes se conecta y dónde están los servicios. En el Consorcio, por ejemplo, toda la navegación sale hoy por el proxy `10.20.72.50` (lección `op3m5`); un túnel dividido sacaría la navegación del teletrabajo fuera de ese control. Es un argumento para el supuesto `op2s1`, no una decisión ya tomada.',
+      md: '«Desaconsejado con fuerza» (SP 800-77r1) no es lo mismo que «plantearse desactivarlo en redes no fiables» (SP 800-46r2), y la SP 800-207 parte de otra idea de red. Si te preguntan por el túnel dividido, **atribuye** la postura a su guía y razona con el contexto: qué controla la organización del equipo, por qué redes se conecta y dónde están los servicios. En el Consorcio, por ejemplo, toda la navegación sale hoy por el proxy `10.20.72.50` (lección `op3m5`); un túnel dividido que sacara la navegación por la línea de casa (lo que exige cambiar también el PAC) la dejaría fuera de ese control. Es un argumento para el supuesto `op2s1`, no una decisión ya tomada.',
     },
     {
       t: 'check',
