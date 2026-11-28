@@ -176,12 +176,12 @@
         "options": [
           "Un proxy directo, el que configura el cliente",
           "Un proxy de interceptación, el transparente",
-          "Un gateway (RFC 9110), también llamado proxy inverso",
+          "Un gateway, también llamado proxy inverso",
           "Un túnel, que pasa los bytes sin mirarlos"
         ],
         "answer": 2,
         "trap": 1,
-        "why": "Lo pone el dueño del servicio y se presenta como el servidor de origen",
+        "why": "RFC 9110: lo pone el dueño del servicio y se presenta como servidor de origen",
         "trapWhy": "El de interceptación lo pone la red de quien navega, no el dueño del servicio",
         "countdownMs": 5000,
         "revealAt": "ok-2",

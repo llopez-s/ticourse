@@ -50,7 +50,7 @@
     {
       "id": "s02-03",
       "scene": "s02-estratos",
-      "text": "<steady> {strata}En NTP, cada uno de esos pasos se llama estrato. {s1}Arriba está la referencia, por ejemplo un receptor GPS, y el servidor que la tiene enchufada es el estrato uno.",
+      "text": "<steady> {strata}En NTP, cada uno de esos pasos se llama estrato. {s1}Arriba está la referencia, por ejemplo un reloj atómico, y el servidor que la tiene enchufada es el estrato uno.",
       "pauseAfterMs": 250
     },
     {
@@ -79,7 +79,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Servicios de red",
-        "scenario": "Supuesto: el Consorcio conecta un receptor GPS directamente a NTP1, que pasa a tomar la hora de él. Hoy anuncia estrato 2 porque la toma de servidores públicos.",
+        "scenario": "Hoy NTP1 anuncia estrato 2: toma la hora de servidores públicos. Supuesto: el Consorcio le conecta directamente un receptor GPS y NTP1 pasa a tomarla de él.",
         "q": "¿Qué estrato anuncia NTP1 con el receptor conectado?",
         "options": [
           "Estrato 0",
