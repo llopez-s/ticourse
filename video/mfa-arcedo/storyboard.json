@@ -1,0 +1,150 @@
+{
+  "title": "MFA, permisos y reglas con condiciones",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 329,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "El segundo factor"
+    },
+    {
+      "n": 2,
+      "title": "Quién decide qué abres"
+    },
+    {
+      "n": 3,
+      "title": "Reglas con condiciones (supuesto)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La contraseña y algo más",
+      "targetSec": 20,
+      "wordBudget": 54,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Un portátil del Consorcio en una mesa de casa: alguien teclea la contraseña y, en otro dispositivo, aparece la petición del segundo factor, sin decir de qué tipo es (`laptop`; rótulo «teletrabajo: contraseña del dominio + segundo factor en otro dispositivo»). Al lado, una página de inicio de sesión gemela, con un dominio que no es el bueno, parpadea en rojo y se rotula «página falsa · imagen, no es el Consorcio» (`fake`). Título «MFA, permisos y reglas con condiciones» (`title`, antes de los 12 s) y la promesa en tres chips, lo mismo que dice la voz: «qué segundo factor no se deja engañar · quién decide lo que abres · reglas con condiciones (supuesto)» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "laptop",
+        "fake",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-factores",
+      "chapter": 1,
+      "title": "La tarjeta del gimnasio",
+      "targetSec": 58,
+      "wordBudget": 157,
+      "goal": "Tres fichas de factor: «algo que sabes · contraseña», «algo que tienes · móvil, llave», «algo que eres · huella» (`types`). Una escalera de tres peldaños rotulada «AAL1 · AAL2 · AAL3 · NIST SP 800-63B-4 (final, julio de 2025)», con la nota «guía federal de EE. UU., no norma española» (`levels`). Peldaño 1: «uno o varios factores»; peldaño 2: «multifactor o dos factores distintos · el biométrico nunca va solo» (`aal2`); peldaño 3: «sigue siendo multifactor · autenticador criptográfico con clave no exportable · resistente al phishing · FIPS 140 nivel 1 o superior» (`aal3`). Debajo, la definición en una línea: «resistencia al phishing: no depende de que la persona note el sitio falso (§3.2.5)» (`typed`). Un código de seis dígitos, ficticio, que llega por SMS y otro de una aplicación: los dos se teclean igual en la página buena y en la falsa; en pequeño, «SMS = autenticador restringido: se admite con alternativa y plan para dejarlo» (`sms`). La imagen, rotulada «imagen · no es el Consorcio»: la tarjeta de un gimnasio que abre su torno y no abre el del gimnasio de enfrente, aunque los dos tornos se parezcan (`key`). Una llave de seguridad y un móvil con una clave de acceso, cada uno atado con una línea a «dominio con el que se registró» (en WebAuthn, el RP ID); frente a la página falsa, la credencial no responde: «otro dominio → no sirve» (`rp`). Tarjeta de examen al final",
+      "requiredCues": [
+        "types",
+        "levels",
+        "aal2",
+        "aal3",
+        "typed",
+        "sms",
+        "key",
+        "rp"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Dos de un factor",
+      "targetSec": 34,
+      "wordBudget": 92,
+      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo». El panel tapa la escena, así que el fondo se queda quieto: la escalera de niveles a media luz, con el peldaño AAL2 marcado, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (contraseña y código de una aplicación) y en `trap-1` la trampa (contraseña y huella). La regla en una línea, «dos de un factor: uno, algo que tienes; el biométrico nunca va solo» (`rule-a`), y entra la tarjeta",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-modelos",
+      "chapter": 2,
+      "title": "Cuatro formas de decidir",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "Una puerta de despacho con un cartel «¿quién decide si entras?» (`who`). Cuatro columnas que se llenan una a una, con su sigla solo en pantalla: «DAC · discrecional · decide el propietario · ACL; quien lee puede copiar» (`dac`); «control de acceso obligatorio · decide una autoridad central · etiquetas de sensibilidad y habilitación» (sin ninguna sigla en esta columna) (`mandatory`); «ABAC · por atributos · sujeto, objeto, entorno (hora, ubicación) y política · SP 800-162» (`attrs`); «RBAC · por roles · permisos → rol ← personas · NISTIR 7316» (`roles`). Fuente de las dos primeras: «glosario CSRC de NIST». En la del Consorcio, el ejemplo de grupos: «GG-Nominas (personas) → miembro de → DL-NOM-Lectura (permiso)», con el rótulo «parecido a RBAC · lección op5m2»; una persona entra en GG-Nominas y el recurso no se toca (`gg`). La imagen, rotulada «imagen · no es el Consorcio»: la ventanilla de un banco, cajero y supervisor de cajero, con un aspa entre los dos (`sod`). Rótulo «separación estática: nadie tiene a la vez dos roles excluyentes (restringe la asignación)» y, en pequeño, «dinámica: puede tenerlos, pero no activarlos a la vez en una sesión» (`static`)",
+      "requiredCues": [
+        "who",
+        "dac",
+        "mandatory",
+        "attrs",
+        "roles",
+        "gg",
+        "sod",
+        "static"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Un tercer rol",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: dos fichas de rol a media luz, «Prepara» y «Aprueba», unidas por la marca «excluyentes», sin texto de la pregunta. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (sí, la regla solo excluye los dos roles originales) y en `trap-2` la trampa (no, la separación estática lo impide). Aparece una tercera ficha, «Revisión · permiso de aprobar asignado directamente (sin heredar de Aprueba)», que se cuela por el lado de la marca (`rule-b`), y entra la tarjeta. Rótulo pequeño: «NISTIR 7316 §3.4.5»",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-condicional",
+      "chapter": 3,
+      "title": "El portero",
+      "targetSec": 55,
+      "wordBudget": 149,
+      "goal": "Rótulo fijo en toda la escena: «supuesto · el Consorcio no tiene hoy inquilino de Microsoft Entra ID ni correo en la nube». Una nube con el correo y, debajo, «si… entonces…» (`cloud`, `ifthen`). Cinco señales que llegan a un punto de decisión: «persona o grupo · ubicación IP · dispositivo · aplicación · riesgo» (`signals`); salen dos flechas: «bloquear el acceso» y «conceder exigiendo… (MFA, intensidad resistente al phishing, dispositivo conforme…)» (`decide`). La imagen, rotulada «imagen · no es el Consorcio»: el portero de un edificio de oficinas que deja pasar, pide algo más o para; a quien entra le cuelga una tarjeta rotulada «token» (`porter`). Rótulo «acceso condicional · Microsoft Entra ID · valor del fabricante: Microsoft · se aplica después del primer factor» (`name`). El portero, ahora con una libreta: «modo solo informe · se evalúa y se registra, pero no se aplica» y, al lado, «What If: simula un inicio de sesión» (`report`). Dos tarjetas de identificación aparte: «cuentas de acceso de emergencia · al menos dos · solo en la nube (*.onmicrosoft.com) · excluidas de las directivas que bloquean o restringen» (`emergency`)",
+      "requiredCues": [
+        "cloud",
+        "ifthen",
+        "signals",
+        "decide",
+        "porter",
+        "name",
+        "report",
+        "emergency"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "El token de antes",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft». Fondo quieto: el portero de antes a media luz y un técnico que ya está dentro, con su tarjeta «token» colgada. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (no queda sujeto hasta obtener un token nuevo) y en `trap-3` la trampa (la frecuencia de inicio de sesión de 90 días). El token viejo se cambia por uno nuevo y, con él, aparece el requisito del grupo (`pass`), y entra la tarjeta",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "pass"
+      ]
+    },
+    {
+      "id": "s08-cierre",
+      "chapter": 3,
+      "title": "Para el bolsillo",
+      "targetSec": 30,
+      "wordBudget": 81,
+      "goal": "Tres ideas, cada una con su icono (la tarjeta del gimnasio · las tres fichas de rol · el portero con la libreta) (`recap`, `rule-1`, `rule-2`, `rule-3`): «lo que se teclea no resiste el phishing; la llave atada a su dominio, sí» · «un tercer rol puede romper la separación de funciones» · «directiva nueva: primero, solo informe (supuesto)». La frase final: «Un buen segundo factor no depende de que notes el engaño» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

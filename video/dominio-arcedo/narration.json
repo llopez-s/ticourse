@@ -1,0 +1,493 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
+    "account": "ding",
+    "seal": "lock",
+    "join": "ping2",
+    "pierce": "whoosh",
+    "zero": "alarm"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {building}Alguien empieza mañana en la sede del Consorcio de Arcedo. {account}Y ya le esperan su cuenta, sus grupos y sus directivas.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Todo eso vive en el directorio del dominio. {promise}Te propongo mirar dentro, cómo se ordena, quién manda en cada cosa y qué regla gana cuando dos chocan.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-estructura",
+      "text": "<clear> {forest}De fuera hacia dentro. Arriba está el bosque, uno o varios dominios que comparten la misma lista de qué datos lleva cada objeto. Esa lista es el esquema.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-estructura",
+      "text": "<steady> {domain}Cada dominio es un trozo del bosque, y autentica a su gente. {one}El bosque del Consorcio tiene un solo dominio, y nada más.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-estructura",
+      "text": "<warm> {drawers}Dentro del dominio van las unidades organizativas. Imagínate los cajones de un archivador. {rules}A un cajón le pegas instrucciones, {key}y su llave se la das a quien quieras.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-estructura",
+      "text": "<engaging> {ou}Pues eso hacen. Sirven para aplicar directivas de grupo a lo que guardan, y para delegar su gestión en alguien.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "La OU sirve para aplicar directivas y para delegar",
+        "at": "ou",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-estructura",
+      "text": "<thoughtful> {tree}Por eso el Consorcio guarda a las personas, los equipos y las cuentas de administración en cajones distintos. Así cada rama recibe sus directivas y se delega por separado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-nombres",
+      "text": "<clear> {name}La cuenta de la persona nueva tiene un nombre corto para entrar, nombre punto apellido, de veinte caracteres como mucho.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-nombres",
+      "text": "<steady> {upn}Y otro con arroba, el mismo que su correo, que no se puede repetir en todo el bosque.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-nombres",
+      "text": "<engaging> {sid}Pero por dentro, lo que la identifica no es ninguno de los dos. Es un número, el identificador de seguridad, el SID.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-nombres",
+      "text": "<warm> {club}Es como el número de socio de un club. Puede haber dos socios que se llamen igual, pero cada número es de uno solo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Una compañera deja el Consorcio y borran su cuenta. Al año vuelve, y le crean otra con el mismo nombre, correo y cajón. ¿Qué conserva de la antigua?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Ejemplo: una persona deja el Consorcio y borran su cuenta. Al año vuelve y le crean otra con el mismo nombre de inicio de sesión, el mismo UPN y en la misma OU.",
+        "q": "¿Qué conserva la cuenta nueva de la antigua?",
+        "options": [
+          "Sus grupos y permisos, porque el nombre y el UPN son los mismos",
+          "El mismo SID, porque el SID se calcula a partir del nombre",
+          "Lo mismo que la antigua, si se crea en el mismo controlador",
+          "Ni grupos ni permisos: es otra entidad de seguridad, con otro SID"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Un SID no se reutiliza: es otra entidad, y grupos y permisos eran de la antigua",
+        "trapWhy": "Lo que identifica a la cuenta no es el nombre ni el UPN, sino el SID",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Ni sus grupos ni sus permisos. Es otra cuenta, con otro SID, como el socio que vuelve y estrena número.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Que el nombre y el correo coincidan da igual. {rule-a}Lo que identifica a la cuenta es el SID, y un SID no se vuelve a dar nunca.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Mismo nombre no es misma cuenta: el SID no se reutiliza",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-roles",
+      "text": "<clear> {multi}En el directorio puede escribir cualquier controlador, y por eso se dice que es multimaestro. El cambio se hace en uno y se copia a los demás.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-roles",
+      "text": "<steady> {last}Si dos cambios chocan, gana el último que escribió.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-roles",
+      "text": "<warm> {office}Es como una oficina donde cualquiera rellena impresos. {model}Pero cambiar el modelo de impreso, o repartir los talonarios de números, eso lo hace una sola persona.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-roles",
+      "text": "<engaging> {roles}En el directorio, esas tareas de un solo dueño son cinco, los roles de maestro único. {seal}Uno es el único que puede cambiar el esquema.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-roles",
+      "text": "<thoughtful> {rid}Otro reparte a los controladores los números para las cuentas nuevas, en talonarios de quinientos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-roles",
+      "text": "<firm> {pdc}Y el que más se nota es el emulador de PDC. Lleva la hora del dominio, y en él se procesa el bloqueo de las cuentas.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Cinco roles FSMO; el emulador de PDC procesa el bloqueo",
+        "at": "pdc",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s05-07",
+      "scene": "s05-roles",
+      "text": "<calm> {dc1}En el Consorcio, los cinco están en el primer controlador. {gc}Y los dos guardan además el catálogo global, para buscar en todo el bosque.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}Una mañana sin el primer controlador. Se avería, el segundo sigue en pie y nadie mueve sus roles. ¿Qué no se puede hacer hasta que vuelva?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: una mañana DC1 se avería y queda apagado. DC2 funciona con normalidad y nadie mueve los roles FSMO de DC1.",
+        "q": "Mientras DC1 siga apagado, ¿qué no se puede hacer en el dominio?",
+        "options": [
+          "Dar de alta la cuenta de una persona nueva",
+          "Cambiar el teléfono en los datos de una persona",
+          "Iniciar sesión en un puesto contra DC2",
+          "Ampliar el esquema con un atributo nuevo"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Solo el maestro de esquema puede modificar el esquema, y ese rol está en DC1",
+        "trapWhy": "DC2 crea la cuenta con un RID del bloque de quinientos que ya tiene",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Ampliar el esquema. Su único dueño está apagado, así que el modelo de impreso se queda como está.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Dar de alta a alguien sí se puede. {talon}El segundo controlador ya tiene su talonario de números, y con él crea la cuenta.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-grupos",
+      "text": "<clear> {types}Vamos con los grupos. Los hay de seguridad, que sirven para dar permisos, y de distribución, que solo son listas de correo.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-grupos",
+      "text": "<steady> {scopes}Y cada grupo tiene un ámbito. El global reúne cuentas de su dominio. El local de dominio da permisos, pero solo dentro de su dominio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-grupos",
+      "text": "<warm> {museum}Imagínate la taquilla de un museo con bonos de grupo. La taquilla no apunta nombres, apunta el bono. {pass}Y el bono se le da a una clase entera.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-grupos",
+      "text": "<engaging> {agdlp}El Consorcio hace lo mismo. Las personas van en el global de su área, y ese global, dentro de un local de dominio. El permiso se le da al local.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Cuentas en globales; el permiso, al local de dominio",
+        "at": "agdlp",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-grupos",
+      "text": "<thoughtful> {join}Así, cuando alguien entra en nóminas, solo se le mete en el global. {habit}Y en la carpeta, como en la taquilla, no se toca nada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Llega una carpeta nueva, con los recibos de años anteriores, y el área de nóminas solo tiene que leerla. Siguiendo la costumbre de la casa, ¿qué se hace?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Ejemplo: se abre una carpeta nueva con los recibos de nóminas de años anteriores. El área de nóminas solo tiene que leerla.",
+        "q": "Siguiendo la convención AGDLP del Consorcio, ¿qué se hace?",
+        "options": [
+          "Dar la lectura de la carpeta a GG-Nominas, que ya reúne al área",
+          "Crear un local de dominio con las cuentas de cada persona del área",
+          "Crear un local de dominio, meter en él GG-Nominas y darle la lectura",
+          "Crear un global con las cuentas del área y darle la lectura"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Las cuentas van en el global, el global en un local, y el permiso, al local",
+        "trapWhy": "Funcionaría, pero la convención solo da permisos a los locales de dominio",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Un local de dominio nuevo para esa carpeta, con el global de nóminas dentro, y la lectura para el local.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Dar la lectura al global directamente también funcionaría, pero se salta un escalón. {step}En la casa, los permisos solo se dan a los locales.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-directivas",
+      "text": "<clear> {gpo}Llegan las directivas de grupo. Son paquetes de ajustes, y se vinculan a un sitio, al dominio o a un cajón.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-directivas",
+      "text": "<steady> {order}Se aplican por orden. Primero las del propio equipo, luego las del sitio y después las del dominio. {ou2}Al final, las de los cajones, del de fuera al de dentro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-directivas",
+      "text": "<engaging> {near}Cada una puede pisar a la anterior, así que gana la más cercana a la cuenta o al equipo.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Local, sitio, dominio, OU: gana lo más cercano",
+        "at": "near",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-directivas",
+      "text": "<warm> {cabinet}Vuelve al archivador. Hay instrucciones en la puerta de la sala, en el mueble y en cada cajón, y si chocan, manda la del cajón.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-directivas",
+      "text": "<thoughtful> {enforced}Salvo que una de arriba venga marcada como obligatoria. Eso es Exigido, y nadie de abajo puede pisarla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-directivas",
+      "text": "<firm> {block}Un cajón puede llevar un cartel de que no le lleguen las de arriba, y eso es bloquear la herencia. {pierce}Pero la obligatoria llega igual.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-07",
+      "scene": "s09-directivas",
+      "text": "<calm> {fact}El caso no dice qué directivas tiene el Consorcio. Lo que sí hace es separar puestos y servidores en cajones distintos, para poder darles directivas distintas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Imagina que en el cajón de los puestos hay dos directivas que fijan el mismo ajuste, con valores distintos. Una tiene orden de vínculo uno, y la otra, dos. ¿Qué valor recibe un puesto?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: a OU=Puestos hay vinculadas dos GPO, ninguna exigida, que fijan el mismo ajuste de equipo con valores distintos. Sus órdenes de vínculo son 1 y 2.",
+        "q": "¿Qué valor recibe un puesto de esa OU?",
+        "options": [
+          "El de la GPO con orden de vínculo 1",
+          "El de la GPO con orden de vínculo 2, la última de la lista",
+          "El de la GPO que se modificó más recientemente",
+          "El de la GPO que se creó antes"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "En un mismo contenedor tiene precedencia el orden de vínculo más bajo",
+        "trapWhy": "Lo más cercano gana entre contenedores; dentro de uno, decide el orden de vínculo",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}El de la que tiene el orden de vínculo uno. Dentro de un mismo cajón, manda el número más bajo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}La del dos no gana por ser la segunda de la lista. Lo de la más cercana vale entre cajones distintos. {rule-d}Dentro de uno, decide el orden de vínculo.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Mismo contenedor: gana el orden de vínculo más bajo",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-claves",
+      "text": "<clear> {defaults}Y la última pieza, las contraseñas. El fabricante trae unos valores por defecto, y conviene no confundirlos con los del Consorcio.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-claves",
+      "text": "<serious> {zero}Por defecto, siete caracteres y ningún bloqueo. O sea, la cuenta no se bloquea nunca, por muchas veces que se falle.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Por defecto, umbral 0: la cuenta no se bloquea nunca",
+        "at": "zero",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-claves",
+      "text": "<steady> {consorcio}El Consorcio pide doce caracteres, y tras diez fallos bloquea la cuenta un cuarto de hora. {baseline}Ese diez coincide con una recomendación, pero no es el valor por defecto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-claves",
+      "text": "<engaging> {pso}Las cuentas de administración piden quince. Como una sola directiva no vale para todos, para ellas hay una directiva de contraseña específica.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-05",
+      "scene": "s11-claves",
+      "text": "<thoughtful> {notou}Y fíjate, esa no se le pone al cajón. Va a las cuentas, o a un grupo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-p5",
+      "text": "<intrigued> {q5}Esta mezcla grupos y contraseñas. El Servicio quiere asignar esa directiva de quince a un grupo que reúna las cuentas de administración. ¿Qué grupo le vale?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: el Servicio decide asignar la PSO de 15 caracteres a un grupo que reúna todas las cuentas adm-*.",
+        "q": "Según Microsoft, ¿qué grupo sirve para eso?",
+        "options": [
+          "Un grupo global de seguridad",
+          "Un grupo local de dominio de seguridad, como los DL-",
+          "Un grupo universal de seguridad",
+          "Cualquiera, sea cual sea su ámbito, si es de seguridad"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Las directivas específicas solo se aplican a usuarios y a grupos globales de seguridad",
+        "trapWhy": "Los locales de dominio reciben permisos, pero una PSO no se les aplica",
+        "countdownMs": 5000,
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
+      }
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-p5",
+      "text": "<confident> {ok-5}Un grupo global de seguridad. Esas directivas solo van a cuentas de usuario y a globales de seguridad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-p5",
+      "text": "<firm> {trap-5}El local de dominio es el de los permisos, y aquí no sirve. {rule-e}La costumbre de los permisos no vale para las contraseñas.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "PSO: a usuarios o a grupos globales de seguridad",
+        "at": "rule-e",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s13-01",
+      "scene": "s13-cierre",
+      "text": "<cheerful> {recap}Cinco cosas para el cajón. {rule-1}La unidad organizativa sirve para directivas y para delegar, y una cuenta es su SID, no su nombre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-02",
+      "scene": "s13-cierre",
+      "text": "<clear> {rule-2}Cinco roles tienen un solo dueño, aquí el primer controlador. {rule-3}Las personas, a los globales, y los permisos, a los locales.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-03",
+      "scene": "s13-cierre",
+      "text": "<steady> {rule-4}Gana la directiva más cercana, salvo la exigida. {rule-5}Y por defecto no hay bloqueo. El de los diez fallos es del Consorcio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-04",
+      "scene": "s13-cierre",
+      "text": "<engaging> {phrase}Un dominio ordenado se nota en que, para cambiar algo, tocas un solo sitio. {next}Te dejo con el cuestionario de la lección, {endcard}ocho preguntas para abrir cajones.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

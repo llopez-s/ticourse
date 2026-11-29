@@ -1,0 +1,535 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
+    "band": "ping2",
+    "repeat": "error",
+    "roast": "glitch",
+    "relay": "mail",
+    "laps": "lock"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {login}Son las ocho y cuarto en la sede de Arcedo. Ana entra en su puesto {share}y abre una carpeta compartida sin teclear nada más.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Lo ha hecho Kerberos, sin que su contraseña cruce la red. {promise}Seguimos a Ana paso a paso, a ver qué clave sella cada cosa. Y al final, cómo se protege el dominio.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-feria",
+      "text": "<clear> {nopass}Lo primero, lo que no pasa. La contraseña de Ana no sale de su puesto. De ella sale una clave que también conoce el controlador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-feria",
+      "text": "<steady> {kdc}En cada controlador está el centro de distribución de claves, con dos ventanillas.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-feria",
+      "text": "<warm> {fair}Es como un recinto de ferias. En la primera ventanilla enseñas el carné y te ponen una pulsera. Con ella, en la segunda, te dan una ficha por atracción.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-feria",
+      "text": "<engaging> {band}Pues la primera ventanilla, el servicio de autenticación, le da a Ana su pulsera, un ticket para pedir tickets.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-feria",
+      "text": "<thoughtful> {krbtgt}Lo sella la clave de una cuenta especial del dominio. Ana lo enseña, pero no puede leerlo.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-feria",
+      "text": "<steady> {tgs}Con la pulsera, la segunda ventanilla le da la ficha de la carpeta, el ticket de servicio. {svckey}Y esa ficha la sella la clave de la cuenta del servicio.",
+      "pauseAfterMs": 250,
+      "exam": {
+        "objective": "Identidad",
+        "text": "El TGT lo cifra krbtgt; el ticket de servicio, su cuenta",
+        "at": "svckey",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-feria",
+      "text": "<calm> {ap}Ana se la presenta al servidor de archivos. Tres intercambios, y la contraseña no viaja en ninguno.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-autenticador",
+      "text": "<clear> {copy}Ahora, un problema. La ficha viaja tal cual en cada petición, cifrada, pero se puede copiar.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-autenticador",
+      "text": "<steady> {note}Por eso Ana la acompaña de una nota con la hora, cifrada con la clave de sesión que recibió con la ficha. {auth}Esa nota es el autenticador.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-autenticador",
+      "text": "<thoughtful> {fresh}Prueba que tiene esa clave y que la nota es de hace un momento. {repeat}Si llega una nota repetida, el servidor la rechaza.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-autenticador",
+      "text": "<firm> {skew}Y una con la hora muy desviada, también. O sea, que una ficha copiada, sin nota fresca, no abre nada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Primera pregunta, con un intruso. Alguien captura la petición con la que Ana entra en el servidor, ticket y nota incluidos. Un minuto después, la reenvía igual. ¿Qué hace el servidor?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: con la holgura de reloj por defecto (5 min), alguien captura el KRB_AP_REQ de Ana y lo reenvía igual un minuto después.",
+        "q": "¿Qué hace el servidor de archivos con la copia?",
+        "options": [
+          "La rechaza, porque el autenticador está repetido",
+          "La acepta, porque el ticket de servicio sigue vigente",
+          "La rechaza por desfase de hora, con el error 37",
+          "La acepta si el PAC de Kerberos sigue siendo válido"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Un autenticador repetido se rechaza con KRB_AP_ERR_REPEAT, el error 34",
+        "trapWhy": "El ticket sigue vigente, pero sin un autenticador nuevo no abre nada",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}La rechaza. Esa nota ya la había visto, y una nota repetida no vale.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Que el ticket siga vigente no basta. Cada entrada pide una nota nueva, y solo la escribe quien tiene la clave de sesión.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-p1",
+      "text": "<steady> {rule-a}El ticket se puede copiar. La nota fresca, no.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Autenticador repetido: rechazado (error 34)",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-preaut",
+      "text": "<clear> {plain}Volvamos a la primera ventanilla. La petición de Ana va en claro, y la respuesta trae una parte cifrada con su clave.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-preaut",
+      "text": "<concerned> {offline}Si el controlador contestara a cualquiera, un atacante pediría respuestas en nombre de otra persona, para probar contraseñas sin conexión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-preaut",
+      "text": "<warm> {idcard}Por eso, en la feria, el carné se enseña antes de la pulsera, no después.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-preaut",
+      "text": "<steady> {preauth}Así que el puesto mete ya en la petición la hora, cifrada con la clave de Ana. Es la forma básica de preautenticación.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-preaut",
+      "text": "<thoughtful> {err25}Muchas veces el primer intento va sin ella, y el controlador la pide con un error. Es lo normal.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-preaut",
+      "text": "<engaging> {port}Las dos ventanillas atienden en el ochenta y ocho, por UDP y por TCP. {big}Si la respuesta no cabe en UDP, otro error avisa y se repite por TCP.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}Supón un cortafuegos entre una oficina y el CPD que deja pasar el ochenta y ocho solo por UDP. Un puesto de esa oficina recibe el error cincuenta y dos. ¿Por qué se queda sin ticket?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: un cortafuegos entre una oficina comarcal y el CPD solo deja pasar el 88 por UDP. Un puesto recibe un KRB_ERROR con código 52.",
+        "q": "¿Qué explica que el puesto se quede sin ticket?",
+        "options": [
+          "La respuesta no cabía en UDP y el reintento por TCP se corta",
+          "Falta abrir el 464, que también es de Kerberos",
+          "El reloj del puesto se ha desfasado más de cinco minutos",
+          "El puesto no sabe hacer la preautenticación"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "El 52 obliga a repetir por TCP, que el KDC debe aceptar y los clientes soportar",
+        "trapWhy": "El 464 es solo para cambiar la contraseña, y aquí nadie la cambia",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}La respuesta no cabía en UDP. El puesto quiso repetir por TCP, y el cortafuegos se lo cortó.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}El cuatrocientos sesenta y cuatro es solo para cambiar la contraseña, y aquí nadie la cambia.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-p2",
+      "text": "<steady> {rule-b}Al ochenta y ocho, las dos puertas abiertas, UDP y TCP.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Kerberos: 88 por UDP y TCP; el error 52 obliga a TCP",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-servicio",
+      "text": "<clear> {spn}Otra vez en la segunda ventanilla. Ana pide la ficha por un nombre único del servicio. {account}Va registrado en la cuenta del servicio, y solo en una.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-servicio",
+      "text": "<steady> {pac}Y dentro de la ficha van los grupos de Ana. Así el servidor no pregunta al controlador en cada conexión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-servicio",
+      "text": "<concerned> {roast}Y aquí aparece un ataque con nombre propio, el kerberoasting. Se capturan fichas de servicio para romper su cifrado sin conexión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-servicio",
+      "text": "<thoughtful> {ciphers}Por eso importa con qué se cifran. Las normas de Kerberos ya desaconsejan los cifrados viejos, RC4 incluido. {aes}Lo que queda es AES.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Pongamos que un análisis da la alarma. La cuenta de una aplicación interna está expuesta al kerberoasting. ¿Qué cambio documenta el fabricante?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: un análisis avisa de que la cuenta de una aplicación interna, con su SPN registrado, está expuesta al kerberoasting.",
+        "q": "¿Qué cambio documenta Microsoft contra el kerberoasting?",
+        "options": [
+          "Que sus tickets de servicio usen AES y no RC4",
+          "Restablecer dos veces la contraseña de krbtgt",
+          "Exigir la preautenticación a todas las personas",
+          "Alargar la vida máxima de los tickets de servicio"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "El ataque rompe sin conexión el cifrado del ticket de servicio; pasar a AES lo dificulta",
+        "trapWhy": "krbtgt cifra los TGT, no los tickets de servicio de esa cuenta",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Que sus fichas usen AES, y no RC4. El fabricante dice que eso ayuda, porque el ataque va contra el cifrado de la ficha.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}La cuenta especial del dominio sella las pulseras, no las fichas. Cambiarla es para otro caso, que sale al final.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-p3",
+      "text": "<steady> {rule-c}Con RC4, el ataque lo tiene más fácil. Mejor AES.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Kerberoasting: RC4 lo facilita. Microsoft: pasar a AES",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-ntlm",
+      "text": "<clear> {ntlm}El dominio conserva además otro protocolo, NTLM, de desafío y respuesta. Con él, el cliente no puede comprobar quién es el servidor.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-ntlm",
+      "text": "<warm> {bank}Es como una llamada que dice ser de tu banco. Contestas a sus preguntas, pero no sabes quién hay al otro lado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-ntlm",
+      "text": "<steady> {mutual}Con Kerberos, si el puesto lo pide, el servidor demuestra que tiene la clave. Eso es la autenticación mutua.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-ntlm",
+      "text": "<thoughtful> {calendar}El fabricante lo está retirando. La versión uno ya está retirada en sus sistemas más nuevos. Las demás, en desuso, o sea, todavía funcionan.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-ntlm",
+      "text": "<calm> {phase}Apagarlo por defecto es un plan anunciado, sin fecha.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "NTLMv1 retirado; NTLMv2 y LANMAN, en desuso pero funcionan",
+        "at": "phase",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-ntlm",
+      "text": "<clear> {ldap}Los controladores sirven también el directorio, por LDAP, y aceptan conexiones cifradas con TLS.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s09-07",
+      "scene": "s09-ntlm",
+      "text": "<engaging> {relay}Pero alguien en medio podría reenviar una autenticación NTLM por otra conexión. {cbt}El enlace de canal la ata a su sesión cifrada, y fuera de ella no vale.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Los controladores ya aceptan LDAP cifrado con TLS, y alguien propone exigir además el enlace de canal. ¿Qué se gana?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "DC1 y DC2 aceptan LDAPS con el certificado de la CA interna del Consorcio. Alguien propone exigir además el enlace de canal.",
+        "q": "¿Qué añade el enlace de canal a una sesión que ya va cifrada?",
+        "options": [
+          "Ata la autenticación a esa sesión TLS, y en otra no vale",
+          "Firma cada operación para dar integridad aunque no haya TLS",
+          "Cifra la sesión, que sin él iría en claro por el 636",
+          "Obliga a los clientes a usar NTLM en lugar de Kerberos"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Ata la autenticación a la sesión TLS concreta, sobre todo contra la retransmisión NTLM",
+        "trapWhy": "Integridad sin TLS es la firma LDAP, para sesiones SASL en el 389",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Que la autenticación quede atada a esa sesión cifrada. Si alguien la reenvía por otra conexión, no sirve.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Dar integridad sin TLS es la firma LDAP, otra capa. El enlace de canal, sin sesión cifrada, no tiene nada que atar.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-p4",
+      "text": "<steady> {rule-d}El cifrado protege lo que viaja, y el enlace de canal, que la autenticación no valga en otra sesión.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Enlace de canal: ata la autenticación a la sesión TLS",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-defensas",
+      "text": "<clear> {admins}Para terminar, las cuentas que gobiernan el dominio. En el Consorcio, quien administra ya usa una cuenta aparte.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-defensas",
+      "text": "<warm> {keys}Pasa como con las llaves de un edificio. La maestra no va en el llavero de diario, y cada piso tiene su cerradura.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-defensas",
+      "text": "<steady> {planes}Lo que sigue es una propuesta. Un controlador no se administra desde un puesto de diario, sino desde una estación endurecida.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-defensas",
+      "text": "<engaging> {protected}Esas cuentas pueden ir al grupo de usuarios protegidos. No usan NTLM, no se delegan y su pulsera no se renueva más allá de cuatro horas. {nosvc}Las de servicio, nunca.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-05",
+      "scene": "s11-defensas",
+      "text": "<thoughtful> {deleg}Delegar es que un servicio actúe en nombre de una persona. Sin restricciones, el fabricante lo llama inseguro.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-06",
+      "scene": "s11-defensas",
+      "text": "<clear> {laps}En los puestos, una herramienta rota la contraseña del administrador local, contra el ataque llamado pass-the-hash.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s11-07",
+      "scene": "s11-defensas",
+      "text": "<steady> {gmsa}Y las cuentas de servicio pueden ser administradas, con la contraseña en manos del sistema.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-08",
+      "scene": "s11-defensas",
+      "text": "<firm> {krbtgt2}Y si comprometen un controlador, la guía de recuperación del bosque pide cambiar dos veces la clave que sella las pulseras. Entre una y otra, diez horas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-p5",
+      "text": "<intrigued> {q5}Una más, de vuelta en los puestos. Imagina que todos comparten la contraseña de administrador local que traía la imagen de instalación. ¿Qué pieza documentada lo corrige?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: todos los equipos de OU=Puestos comparten la contraseña del administrador local que traía la imagen de instalación.",
+        "q": "¿Qué pieza documentada por Microsoft lo corrige?",
+        "options": [
+          "Windows LAPS, que la rota y guarda una distinta por equipo",
+          "Una gMSA, porque Windows gestiona su contraseña",
+          "Meter esa cuenta en el grupo Protected Users",
+          "Exigir el enlace de canal en los dos controladores"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Windows LAPS rota la contraseña del administrador local, contra el pass-the-hash",
+        "trapWhy": "La gMSA también rota sola, pero es una cuenta de servicio del dominio",
+        "countdownMs": 5000,
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
+      }
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-p5",
+      "text": "<confident> {ok-5}La herramienta del administrador local. Guarda una contraseña distinta en cada equipo y la rota.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-p5",
+      "text": "<firm> {trap-5}Las cuentas de servicio administradas cambian solas de contraseña, pero son para servicios. El administrador del puesto es otra cuenta.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-p5",
+      "text": "<steady> {rule-e}Cada piso, con su propia cerradura.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Windows LAPS: administrador local distinto en cada equipo",
+        "at": "rule-e",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s13-01",
+      "scene": "s13-cierre",
+      "text": "<cheerful> {recap}Recogemos la feria. {rule-1}La pulsera la sella la cuenta especial, y cada ficha, la de su servicio. {rule-2}Y sin nota fresca, un ticket no abre nada.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s13-02",
+      "scene": "s13-cierre",
+      "text": "<clear> {rule-3}El carné, antes de la pulsera, y el ochenta y ocho, por UDP y TCP. {rule-4}Contra el kerberoasting, mejor AES que RC4, y NTLM, en retirada.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s13-03",
+      "scene": "s13-cierre",
+      "text": "<steady> {rule-5}Y la llave maestra, fuera del llavero de diario.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-04",
+      "scene": "s13-cierre",
+      "text": "<engaging> {phrase}Para entrar, la contraseña no viaja. Lo que viaja son pulseras, fichas y notas cifradas. {next}El siguiente paso es tuyo, {endcard}en el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}
