@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 578,
+  "targetTotalSec": 572,
   "chapters": [
     {
       "n": 1,
@@ -79,7 +79,7 @@
       "title": "El socio que vuelve",
       "targetSec": 42,
       "wordBudget": 113,
-      "goal": "Pregunta tipo test 1 (`q1`, «Esta va de alguien que se fue y vuelve»). El panel tapa la escena, así que el fondo se queda quieto: dos carnés de socio a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (otra entidad de seguridad, con otro SID) y aparece, en pequeño, «una cuenta borrada y creada de nuevo con el mismo nombre es otra entidad de seguridad · el SID nunca se reutiliza · valor del fabricante: Microsoft»; en `trap-1`, la trampa (nombre y UPN iguales). La regla en una línea (`rule-a`) y entra la tarjeta. La persona no tiene nombre ni cuenta en pantalla; la escena es un ejemplo, no un hecho del Consorcio",
+      "goal": "Pregunta tipo test 1 (`q1`, «Esta va de alguien que se fue y vuelve»). El panel tapa la escena, así que el fondo se queda quieto: dos carnés de socio a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (ni grupos ni permisos: otra entidad de seguridad, con otro SID) y aparece, en pequeño, «una cuenta borrada y creada de nuevo con el mismo nombre es otra entidad de seguridad · el SID nunca se reutiliza · valor del fabricante: Microsoft»; en `trap-1`, la trampa (nombre y UPN iguales). La regla en una línea (`rule-a`) y entra la tarjeta. La persona no tiene nombre ni cuenta en pantalla; la escena es un ejemplo, no un hecho del Consorcio",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -113,7 +113,7 @@
       "title": "Una mañana sin DC1",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 2 (`q2`, «Ahora, una mañana sin el primer controlador»). Fondo quieto: DC1 apagado y DC2 encendido, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (ampliar el esquema) y el modelo de impreso con candado vuelve un instante; en `trap-2`, la trampa (dar de alta una cuenta). Al final, DC2 arranca una hoja de su propio talonario, con la nota «el DC pide los RID en bloques de 500 · el SID nuevo = SID del dominio + un RID de su bloque» (`talon`). La escena es un supuesto: DC1 no se ha averiado y mover sus roles solo existe como supuesto (canon §7f)",
+      "goal": "Pregunta tipo test 2 (`q2`, «Ahora, una mañana sin el primer controlador»). Fondo quieto: DC1 apagado y DC2 encendido, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (ampliar el esquema) y el modelo de impreso con candado vuelve un instante; en `trap-2`, la trampa (dar de alta una cuenta). Al final, DC2 arranca una hoja de su propio talonario, con la nota «el DC pide los RID en bloques de 500 · el SID nuevo = SID del dominio + un RID de su bloque» (`talon`). La esquina del capítulo, «valor del fabricante: Microsoft», sigue puesta. La escena es un supuesto: DC1 no se ha averiado y mover sus roles solo existe como supuesto (canon §7f)",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -125,9 +125,9 @@
       "id": "s07-grupos",
       "chapter": 3,
       "title": "El pase del museo",
-      "targetSec": 60,
-      "wordBudget": 162,
-      "goal": "Dos columnas: «seguridad · listas de permisos y derechos de usuario (también sirven para correo)» y «distribución · solo listas de correo · no dan permisos» (`types`). Debajo, la tabla de ámbitos con su esquina «valor del fabricante: Microsoft»: «global · cuentas y globales del mismo dominio · permisos en cualquier dominio del bosque», «universal · cuentas, globales y universales del bosque», «local de dominio · admite globales · permisos solo en su dominio» (`scopes`). La imagen, rotulada «imagen · no es el Consorcio»: la taquilla de un museo con una lista de pases, no de nombres (`museum`); un club entero recibe un solo pase (`pass`). La cadena del Consorcio, de izquierda a derecha: «cuentas · GG-Nominas (global, por área) · DL-NOM-Lectura (local de dominio, por recurso y permiso) · carpeta de nóminas: lectura a DL-NOM-Lectura», dibujada con trazos, sin símbolos de flecha (`agdlp`), y entra la tarjeta. Una persona nueva entra en GG-Nominas y la lista de permisos de la carpeta no cambia (`join`). Rótulo «AGDLP · Accounts, Global, Domain Local, Permissions · práctica habitual y convención del Consorcio · no es término de Microsoft» (`habit`)",
+      "targetSec": 54,
+      "wordBudget": 146,
+      "goal": "Esquina fija durante toda la escena, salvo en el rótulo `habit`, que lleva el suyo: «valor del fabricante: Microsoft». Dos columnas: «seguridad · listas de permisos y derechos de usuario (también sirven para correo)» y «distribución · solo listas de correo · no dan permisos» (`types`). Debajo, la tabla de ámbitos: «global · cuentas y globales del mismo dominio · permisos en cualquier dominio del bosque», «universal · cuentas, globales y universales del bosque», «local de dominio · admite globales · permisos solo en su dominio» (`scopes`). La imagen, rotulada «imagen · no es el Consorcio»: la taquilla de un museo con una lista de bonos de grupo, no de nombres (`museum`); una clase entera recibe un solo bono (`pass`). La cadena del Consorcio, de izquierda a derecha: «cuentas · GG-Nominas (global, por área) · DL-NOM-Lectura (local de dominio, por recurso y permiso) · carpeta de nóminas: lectura a DL-NOM-Lectura», dibujada con trazos, sin símbolos de flecha (`agdlp`), y entra la tarjeta. Una persona nueva entra en GG-Nominas (`join`) y la lista de permisos de la carpeta no cambia, con el rótulo «AGDLP · Accounts, Global, Domain Local, Permissions · práctica habitual y convención del Consorcio · no es término de Microsoft» (`habit`)",
       "requiredCues": [
         "types",
         "scopes",
@@ -191,7 +191,7 @@
       "title": "Sin alarma de fábrica",
       "targetSec": 46,
       "wordBudget": 124,
-      "goal": "Una tabla de dos columnas que se rellena por filas. Cabeceras: «valor por defecto · Default Domain Policy · valor del fabricante: Microsoft, documentación archivada» y «directiva del Consorcio · decisión propia» (`defaults`). Filas: «longitud mínima · 7 (recomienda 8 o más) · 12», «umbral de bloqueo · 0 = la cuenta no se bloquea nunca · 10 intentos», con un golpe de color en el 0 (`zero`), y entra la tarjeta. «duración del bloqueo · no definido · 15 min», «restablecer el contador · no definido · 15 min» y «historial · 24 · 24»; vigencia y complejidad, «sin fijar» en la columna del Consorcio (`consorcio`). Una nota sobre el 10 y el contador de 15: «recomendación de las líneas base de seguridad de Windows · no es valor por defecto» (`baseline`). Las cuentas adm-* en OU=Administracion, con «PSO de longitud mínima 15 · directivas de contraseña específicas (fine grained password policies) · PSO: sigla de uso común» y, en pequeño, «la ficha archivada de la GPO admite de 0 a 14; msDS-MinimumPasswordLength, de 0 a 255» (`pso`). El cajón de OU=Administracion del archivador de s02 con la PSO tachada encima y, al lado, la PSO enganchada a las cuentas y a un grupo sin rotular (`notou`)",
+      "goal": "Una tabla de dos columnas que se rellena por filas. Cabeceras: «valor por defecto · Default Domain Policy · valor del fabricante: Microsoft, documentación archivada» y «directiva del Consorcio · decisión propia» (`defaults`). Filas: «longitud mínima · 7 (recomienda 8 o más) · 12», «umbral de bloqueo · 0 = la cuenta no se bloquea nunca · 10 intentos», con un golpe de color en el 0 (`zero`), y entra la tarjeta. «duración del bloqueo · no definido · 15 min», «restablecer el contador · no definido · 15 min» y «historial · 24 · 24»; filas «vigencia máxima · 42 días · sin fijar», «vigencia mínima · 1 día · sin fijar» y «requisitos de complejidad · Habilitado · sin fijar» (`consorcio`). Una nota sobre el 10 y el contador de 15: «recomendación de las líneas base de seguridad de Windows · no es valor por defecto» (`baseline`). Las cuentas adm-* en OU=Administracion, con «PSO de longitud mínima 15 · directivas de contraseña específicas (fine grained password policies) · PSO: sigla de uso común» y, en pequeño, «la ficha archivada de la GPO admite de 0 a 14; msDS-MinimumPasswordLength, de 0 a 255» (`pso`). El cajón de OU=Administracion del archivador de s02 con la PSO tachada encima y el rótulo «valor del fabricante: Microsoft» y, al lado, la PSO enganchada a las cuentas y a un grupo sin rotular (`notou`)",
       "requiredCues": [
         "defaults",
         "zero",

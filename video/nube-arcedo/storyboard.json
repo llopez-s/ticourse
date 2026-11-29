@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 581,
+  "targetTotalSec": 585,
   "chapters": [
     {
       "n": 1,
@@ -64,8 +64,8 @@
       "id": "s03-p1",
       "chapter": 1,
       "title": "Unos portátiles nuevos",
-      "targetSec": 36,
-      "wordBudget": 76,
+      "targetSec": 34,
+      "wordBudget": 70,
       "goal": "Pregunta tipo test 1 (`q1`, «Arrancamos con unos portátiles»), con `question.tag` «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft» (el rótulo del fabricante va en el tag porque el velo apaga lo que dibuja la escena). El panel tapa la escena, así que el fondo se queda quieto y sin texto: tres portátiles a media luz junto a la nube. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (Intune y acceso condicional) y en `trap-1` la trampa (directiva de grupo en una OU del inquilino). Al final, el hueco «equipos» de s02 se llena: «unión a Entra · Intune · acceso condicional», y entra la tarjeta (`rule-a`)",
       "requiredCues": [
         "q1",
@@ -78,9 +78,9 @@
       "id": "s04-hibrida",
       "chapter": 2,
       "title": "La entrada de una boda",
-      "targetSec": 66,
-      "wordBudget": 178,
-      "goal": "Rótulo fijo en una esquina: «supuesto · valor del fabricante: Microsoft». Del directorio de casa a la nube, una flecha «sincronización» con dos nombres debajo, en pequeño: «Microsoft Entra Connect Sync · Microsoft Entra Cloud Sync» (`sync`). Una pregunta grande: «¿quién comprueba la contraseña?» (`decide`). La imagen, rotulada «imagen · no es el Consorcio»: la entrada de una boda con la organizadora y su lista de invitados (sin portero ni uniforme: mfa-arcedo ya usa el portero de unas oficinas) (`wedding`). Tres carriles, uno por método. Primero: la organizadora con una copia de la lista en clave; rótulo «PHS · sincronización de hash de contraseñas · comprueba Entra ID» (`phs`) y, encima, una cadena que se dibuja paso a paso: «hash MD4 del directorio → + sal de 10 bytes → PBKDF2, 1.000 iteraciones de HMAC-SHA256 → hash del hash · cada 2 min», con el MD4 tachado en la flecha que sube a la nube (`hashofhash`; flechas dibujadas, no texto). Segundo: la organizadora llama por teléfono a los novios; rótulo «PTA · autenticación de paso a través · comprueba el AD local · agentes con salida por 443 · mínimo 3 en producción, hasta 40 por inquilino» (`pta`). Tercero: una flecha a otra puerta; rótulo «federación · un sistema externo de confianza, típicamente AD FS · hoy el Consorcio no tiene AD FS» (`fed`). Sobre el primer carril, una marca «recomendado por Microsoft» y entra la tarjeta (`reco`). Sobre el tercero, «AD FS: Microsoft recomienda encarecidamente migrar · sin fecha de retirada en lo leído» (`adfs`)",
+      "targetSec": 74,
+      "wordBudget": 200,
+      "goal": "Rótulo fijo en una esquina: «supuesto · valor del fabricante: Microsoft». Del directorio de casa a la nube, una flecha «sincronización» con dos nombres debajo, en pequeño: «Microsoft Entra Connect Sync · Microsoft Entra Cloud Sync» (`sync`). Una pregunta grande: «¿quién comprueba la contraseña?» (`decide`). La imagen, rotulada «imagen · no es el Consorcio»: la entrada de una boda con la organizadora y su lista de invitados (sin portero ni uniforme: mfa-arcedo ya usa el portero de unas oficinas) (`wedding`). Tres carriles, uno por método. Primero: la organizadora con una copia de la lista en clave; rótulo «PHS · sincronización de hash de contraseñas · comprueba Entra ID» (`phs`) y, encima, una cadena que se dibuja paso a paso: «hash MD4 del directorio → + sal de 10 bytes → PBKDF2, 1.000 iteraciones de HMAC-SHA256 → hash del hash · cada 2 min», con el MD4 tachado en la flecha que sube a la nube (`hashofhash`; flechas dibujadas, no texto). Segundo: la organizadora llama por teléfono a los novios; rótulo «PTA · autenticación de paso a través · comprueba el AD local · agentes con salida por 443 · mínimo 3 en producción, hasta 40 por inquilino» (`pta`), y el nombre entero, «autenticación de paso a través», se ilumina (`ptaname`). Tercero: una flecha a otra puerta; rótulo «federación · un sistema externo de confianza, típicamente AD FS · hoy el Consorcio no tiene AD FS» (`fed`). Sobre el primer carril, una marca «recomendado por Microsoft» y entra la tarjeta (`reco`). Sobre el tercero, «AD FS: Microsoft recomienda encarecidamente migrar · sin fecha de retirada en lo leído» (`adfs`)",
       "requiredCues": [
         "sync",
         "decide",
@@ -88,6 +88,7 @@
         "phs",
         "hashofhash",
         "pta",
+        "ptaname",
         "fed",
         "reco",
         "adfs"
@@ -97,9 +98,9 @@
       "id": "s05-p2",
       "chapter": 2,
       "title": "Diez y diez",
-      "targetSec": 38,
-      "wordBudget": 81,
-      "goal": "Pregunta tipo test 2 (`q2`, «dos números que hay que cuadrar»), con `question.tag` «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft» (el rótulo del fabricante va en el tag porque el velo apaga lo que dibuja la escena). Fondo quieto: dos contadores a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (bajarlo a 5) y en `trap-2` la trampa (10 en los dos). Al final, una línea con los dos contadores: «dominio del Consorcio: 10 intentos · dato del Consorcio» y «bloqueo inteligente de Entra ID: por defecto 10 · híbrido: el de Entra por debajo, el de AD DS 2-3 veces mayor · valor del fabricante: Microsoft», y la nube con un 5 (`rule-b`). Sin tarjeta de examen",
+      "targetSec": 41,
+      "wordBudget": 89,
+      "goal": "Pregunta tipo test 2 (`q2`, «Dos números que cuadrar, con la segunda manera»; la pregunta pasa a PTA: la regla del umbral es de la autenticación de paso a través, no de PHS), con `question.tag` «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft» (el rótulo del fabricante va en el tag porque el velo apaga lo que dibuja la escena). Fondo quieto: dos contadores a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (bajarlo a 5) y en `trap-2` la trampa (10 en los dos). Al final, una línea con los dos contadores: «dominio del Consorcio: 10 intentos · dato del Consorcio» y «bloqueo inteligente de Entra ID: por defecto 10 · con PTA: el de Entra por debajo, el de AD DS al menos 2-3 veces mayor, y la duración de Entra más larga que la del AD · valor del fabricante: Microsoft», y la nube con un 5 (`rule-b`). Sin tarjeta de examen",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -162,7 +163,7 @@
       "title": "Un polizón en el móvil",
       "targetSec": 38,
       "wordBudget": 81,
-      "goal": "Pregunta tipo test 4 (`q4`, «Un polizón en el móvil»), con `question.tag` «pregunta tipo test · ejemplo · otra organización, no el Consorcio». Fondo quieto: un móvil a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (no tiene el verificador) y en `trap-4` la trampa (state). Al final, una línea: «state: frente a CSRF, lo comprueba el cliente · al punto de token van grant_type, code, redirect_uri y code_verifier» (`rule-d`). Sin tarjeta de examen",
+      "goal": "Pregunta tipo test 4 (`q4`, «Un polizón en el móvil»), con `question.tag` «pregunta tipo test · ejemplo · otra organización, no el Consorcio». Fondo quieto: un móvil a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (no tiene el verificador) y en `trap-4` la trampa (state). Al final, una línea: «state: frente a CSRF, lo comprueba el cliente · al punto de token van grant_type, code, redirect_uri, client_id y code_verifier · state no» (`rule-d`). Sin tarjeta de examen",
       "requiredCues": [
         "q4",
         "ok-4",
@@ -218,9 +219,9 @@
       "id": "s13-cierre",
       "chapter": 5,
       "title": "Antes de cerrar sesión",
-      "targetSec": 48,
-      "wordBudget": 130,
-      "goal": "Resumen (`recap`) en cinco líneas que entran con cada cue: «la nube no es el AD de casa: sin OU, GPO, LDAP ni Kerberos (deducción)» (`rule-1`), «PHS: la nube · PTA: el dominio con agentes · federación: otro sistema» (`rule-2`), «SAML: aserción firmada, para una audiencia, con caducidad» (`rule-3`), «OAuth autoriza · OpenID Connect identifica · PKCE: el código no sirve sin el verificador» (`rule-4`) y «SCIM: la baja llega a cada aplicación» (`rule-5`). Rótulo fijo en una esquina: «supuesto · el Consorcio no tiene inquilino». La frase final sola en pantalla: «quién responde de ti · quién se fía» (`phrase`). Tarjeta final con las preguntas de la lección op5m4 (`next`, `endcard`)",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Resumen (`recap`, «un último vistazo») en cinco líneas que entran con cada cue: «la nube no es el AD de casa: sin OU, GPO, LDAP ni Kerberos (deducción)» (`rule-1`), «PHS: la nube · PTA: el dominio con agentes · federación: otro sistema» (`rule-2`), «SAML: aserción firmada, para una audiencia, con caducidad» (`rule-3`), «OAuth autoriza · OpenID Connect identifica · PKCE: el código no sirve sin el verificador» (`rule-4`) y «SCIM: la baja llega a cada aplicación» (`rule-5`). Rótulo fijo en una esquina: «supuesto · el Consorcio no tiene inquilino». La frase final sola en pantalla: «quién responde de ti · quién se fía» (`phrase`). Tarjeta final con las preguntas de la lección op5m4 (`next`, `endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",

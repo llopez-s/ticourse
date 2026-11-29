@@ -31,7 +31,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Todo eso vive en el directorio del dominio. {promise}Así que lo abrimos, para ver cómo se ordena, quién manda en cada cosa y qué regla gana cuando dos chocan.",
+      "text": "<confident> {title}Todo eso vive en el directorio del dominio. {promise}Te propongo mirar dentro, cómo se ordena, quién manda en cada cosa y qué regla gana cuando dos chocan.",
       "pauseAfterMs": 400
     },
     {
@@ -73,7 +73,7 @@
     {
       "id": "s03-01",
       "scene": "s03-nombres",
-      "text": "<clear> {name}Ahora, la cuenta de la persona nueva. Tiene un nombre corto para entrar, nombre punto apellido, de veinte caracteres como mucho.",
+      "text": "<clear> {name}La cuenta de la persona nueva tiene un nombre corto para entrar, nombre punto apellido, de veinte caracteres como mucho.",
       "pauseAfterMs": 250
     },
     {
@@ -97,7 +97,7 @@
     {
       "id": "s04-01",
       "scene": "s04-p1",
-      "text": "<intrigued> {q1}Esta va de alguien que se fue y vuelve. A una compañera le borran la cuenta cuando deja el Consorcio. Al año regresa, y le crean otra igual, mismo nombre, mismo correo y mismo cajón. ¿Qué conserva de la antigua?",
+      "text": "<intrigued> {q1}Una compañera deja el Consorcio y borran su cuenta. Al año vuelve, y le crean otra con el mismo nombre, correo y cajón. ¿Qué conserva de la antigua?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -108,11 +108,11 @@
           "Sus grupos y permisos, porque el nombre y el UPN son los mismos",
           "El mismo SID, porque el SID se calcula a partir del nombre",
           "Lo mismo que la antigua, si se crea en el mismo controlador",
-          "Nada de lo que tenía: es otra entidad de seguridad, con otro SID"
+          "Ni grupos ni permisos: es otra entidad de seguridad, con otro SID"
         ],
         "answer": 3,
         "trap": 0,
-        "why": "Un SID nunca se reutiliza: la cuenta nueva es otra entidad de seguridad",
+        "why": "Un SID no se reutiliza: es otra entidad, y grupos y permisos eran de la antigua",
         "trapWhy": "Lo que identifica a la cuenta no es el nombre ni el UPN, sino el SID",
         "countdownMs": 5000,
         "revealAt": "ok-1",
@@ -122,7 +122,7 @@
     {
       "id": "s04-02",
       "scene": "s04-p1",
-      "text": "<confident> {ok-1}Nada de lo que tenía la antigua. Es otra cuenta, con otro SID, como el socio que vuelve y estrena número.",
+      "text": "<confident> {ok-1}Ni sus grupos ni sus permisos. Es otra cuenta, con otro SID, como el socio que vuelve y estrena número.",
       "pauseAfterMs": 400
     },
     {
@@ -140,13 +140,13 @@
     {
       "id": "s05-01",
       "scene": "s05-roles",
-      "text": "<clear> {multi}¿Y quién escribe en el directorio? Cualquier controlador. El cambio se hace en uno y se copia a los demás.",
+      "text": "<clear> {multi}En el directorio puede escribir cualquier controlador, y por eso se dice que es multimaestro. El cambio se hace en uno y se copia a los demás.",
       "pauseAfterMs": 250
     },
     {
       "id": "s05-02",
       "scene": "s05-roles",
-      "text": "<steady> {last}Si dos cambios chocan, gana el último que escribió. Por eso se dice que es multimaestro.",
+      "text": "<steady> {last}Si dos cambios chocan, gana el último que escribió.",
       "pauseAfterMs": 300
     },
     {
@@ -164,7 +164,7 @@
     {
       "id": "s05-05",
       "scene": "s05-roles",
-      "text": "<thoughtful> {rid}Otro reparte los números de las cuentas nuevas, en talonarios de quinientos.",
+      "text": "<thoughtful> {rid}Otro reparte a los controladores los números para las cuentas nuevas, en talonarios de quinientos.",
       "pauseAfterMs": 300
     },
     {
@@ -188,7 +188,7 @@
     {
       "id": "s06-01",
       "scene": "s06-p2",
-      "text": "<curious> {q2}Ahora, una mañana sin el primer controlador. Se avería, el segundo sigue en pie y nadie mueve sus roles. ¿Qué no se puede hacer hasta que vuelva?",
+      "text": "<curious> {q2}Una mañana sin el primer controlador. Se avería, el segundo sigue en pie y nadie mueve sus roles. ¿Qué no se puede hacer hasta que vuelva?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -237,7 +237,7 @@
     {
       "id": "s07-03",
       "scene": "s07-grupos",
-      "text": "<warm> {museum}Imagínate la taquilla de un museo con pases de grupo. La taquilla no apunta nombres, apunta el pase. {pass}Y el pase se le da a un club entero.",
+      "text": "<warm> {museum}Imagínate la taquilla de un museo con bonos de grupo. La taquilla no apunta nombres, apunta el bono. {pass}Y el bono se le da a una clase entera.",
       "pauseAfterMs": 300
     },
     {
@@ -255,13 +255,7 @@
     {
       "id": "s07-05",
       "scene": "s07-grupos",
-      "text": "<thoughtful> {join}Así, cuando alguien entra en nóminas, solo se le mete en el global. Y en la carpeta, como en la taquilla, no se toca nada.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s07-06",
-      "scene": "s07-grupos",
-      "text": "<calm> {habit}Esta forma de trabajar tiene una sigla, y es costumbre del oficio, no un nombre del fabricante.",
+      "text": "<thoughtful> {join}Así, cuando alguien entra en nóminas, solo se le mete en el global. {habit}Y en la carpeta, como en la taquilla, no se toca nada.",
       "pauseAfterMs": 400
     },
     {
@@ -304,7 +298,7 @@
     {
       "id": "s09-01",
       "scene": "s09-directivas",
-      "text": "<clear> {gpo}Ahora, las directivas de grupo. Son paquetes de ajustes, y se vinculan a un sitio, al dominio o a un cajón.",
+      "text": "<clear> {gpo}Llegan las directivas de grupo. Son paquetes de ajustes, y se vinculan a un sitio, al dominio o a un cajón.",
       "pauseAfterMs": 250
     },
     {
@@ -346,13 +340,13 @@
     {
       "id": "s09-07",
       "scene": "s09-directivas",
-      "text": "<calm> {fact}En el Consorcio no está fijado qué directivas hay. Sí que separa puestos y servidores en cajones distintos, para darles directivas distintas.",
+      "text": "<calm> {fact}El caso no dice qué directivas tiene el Consorcio. Lo que sí hace es separar puestos y servidores en cajones distintos, para poder darles directivas distintas.",
       "pauseAfterMs": 400
     },
     {
       "id": "s10-01",
       "scene": "s10-p4",
-      "text": "<curious> {q4}Dos directivas en el mismo cajón. En el de los puestos, imagina dos que fijan el mismo ajuste con valores distintos. Una tiene orden de vínculo uno, y la otra, dos. ¿Qué valor recibe un puesto?",
+      "text": "<curious> {q4}Imagina que en el cajón de los puestos hay dos directivas que fijan el mismo ajuste, con valores distintos. Una tiene orden de vínculo uno, y la otra, dos. ¿Qué valor recibe un puesto?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -425,7 +419,7 @@
     {
       "id": "s11-05",
       "scene": "s11-claves",
-      "text": "<thoughtful> {notou}Y fíjate, esa no se le pone al cajón. Va a las cuentas, o a un tipo concreto de grupo.",
+      "text": "<thoughtful> {notou}Y fíjate, esa no se le pone al cajón. Va a las cuentas, o a un grupo.",
       "pauseAfterMs": 400
     },
     {

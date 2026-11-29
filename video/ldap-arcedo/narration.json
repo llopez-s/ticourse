@@ -57,24 +57,24 @@
     {
       "id": "s02-05",
       "scene": "s02-arbol",
-      "text": "<thoughtful> {base}Para buscar, la aplicación dice desde qué cajón empieza. Eso es la base. {scope}Y hasta dónde baja, solo ese cajón, lo de justo debajo o todo. Eso es el ámbito.",
+      "text": "<thoughtful> {base}Para buscar, la aplicación dice desde qué cajón empieza. Eso es la base. {scope}Y hasta dónde baja, el cajón mismo y nada más, lo de justo debajo o todo. Eso es el ámbito.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
       "scene": "s02-arbol",
-      "text": "<firm> {personal}Lo sensato es empezar en Personal y bajar hasta el fondo. Así salen las personas, y ningún equipo.",
+      "text": "<firm> {personal}Conviene empezar en Personal y bajar hasta el fondo. Así salen las personas, y ningún equipo.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Ahora, un cambio de butaca. Marta Gil se va de una oficina comarcal a la sede, y su entrada cambia de cajón. ¿Qué le pasa a su nombre?",
+      "text": "<intrigued> {q1}Supón que Marta Gil se va de su oficina comarcal a la sede, y su entrada pasa a otro cajón. ¿Qué le pasa a su nombre?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Marta Gil pasa de una oficina comarcal a la sede. Su entrada se mueve de OU=Oficinas a OU=Sede, las dos bajo OU=Personal.",
+        "scenario": "Supuesto: Marta Gil pasa de su oficina comarcal a la sede. Su entrada se mueve de OU=Oficinas a OU=Sede, las dos bajo OU=Personal.",
         "q": "¿Qué pasa con su DN y con su RDN?",
         "options": [
           "Cambian los dos",
@@ -100,7 +100,7 @@
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Un nombre fijo desde el alta sería un número de carné, y este no lo es. {rule-a}Es un camino, y si cambias de fila, cambia.",
+      "text": "<firm> {trap-1}El nombre distinguido no se fija en el alta. {rule-a}Es un camino, y si la entrada cambia de cajón, cambia con ella.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
@@ -136,7 +136,7 @@
     {
       "id": "s04-05",
       "scene": "s04-canal",
-      "text": "<steady> {ldaps}La otra puerta es el seiscientos treinta y seis, cifrado desde el principio. {iana}Curiosamente, ninguna norma de LDAP lo define. Solo lo recoge el registro de puertos.",
+      "text": "<steady> {ldaps}La otra puerta es el seiscientos treinta y seis, cifrado desde el principio. {iana}Curiosamente, ninguna norma de LDAP lo define. Lo recoge el registro de puertos.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Identidad",
@@ -185,7 +185,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto se pide. {rule-b}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
+      "text": "<firm> {trap-2}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto el directorio dice que sí. {rule-b}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
@@ -276,13 +276,13 @@
     {
       "id": "s08-01",
       "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Y cerramos la conversación. {rule-1}Una, a cada persona se la nombra por su camino, como a una butaca.",
+      "text": "<cheerful> {recap}Y cerramos la conversación. {rule-1}A cada persona se la nombra por su camino, como a una butaca.",
       "pauseAfterMs": 250
     },
     {
       "id": "s08-02",
       "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Dos, primero el cifrado y luego la contraseña. {rule-3}Y tres, un sí a una contraseña vacía no autentica a nadie.",
+      "text": "<clear> {rule-2}Primero el cifrado y luego la contraseña. {rule-3}Y un sí a una contraseña vacía no autentica a nadie.",
       "pauseAfterMs": 300
     },
     {

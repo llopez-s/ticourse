@@ -27,7 +27,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}El tema es la identidad. {promise}Qué segundo factor no se deja engañar, quién decide lo que abres y cómo serían unas reglas con condiciones.",
+      "text": "<confident> {title}¿Cuál aguanta? {promise}Lo vemos, y también, ya dentro, quién decide lo que abres y qué reglas pueden pedirte algo más.",
       "pauseAfterMs": 400
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "s02-03",
       "scene": "s02-factores",
-      "text": "<engaging> {aal3}Y el tres, un autenticador criptográfico cuya clave no sale del aparato, y que resista el phishing.",
+      "text": "<engaging> {aal3}El tres sigue con dos factores, y uno, criptográfico, con una clave que no sale del aparato y resiste el phishing.",
       "pauseAfterMs": 300
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "s02-05",
       "scene": "s02-factores",
-      "text": "<warm> {key}Una llave de seguridad, en cambio, es como la de tu portal, que solo gira en su cerradura.",
+      "text": "<warm> {key}Una llave de seguridad funciona como la tarjeta del gimnasio. En el torno de enfrente no abre, aunque se parezca.",
       "pauseAfterMs": 250
     },
     {
@@ -118,7 +118,7 @@
     {
       "id": "s04-01",
       "scene": "s04-modelos",
-      "text": "<clear> {who}Ya has entrado. ¿Y qué puedes abrir? Hay cuatro formas de decidirlo.",
+      "text": "<clear> {who}Una vez dentro, falta saber qué puedes abrir. Hay cuatro formas de decidirlo.",
       "pauseAfterMs": 250
     },
     {
@@ -142,7 +142,7 @@
     {
       "id": "s04-05",
       "scene": "s04-modelos",
-      "text": "<warm> {gg}El Consorcio hace algo parecido con sus grupos. Para darte acceso a nóminas, te meten en el grupo del área.",
+      "text": "<warm> {gg}El Consorcio hace algo parecido. Para darte acceso a nóminas, te meten en el grupo del área.",
       "pauseAfterMs": 300
     },
     {
@@ -160,12 +160,12 @@
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<intrigued> {q2}Un supuesto en nóminas. Un rol prepara la nómina, otro la aprueba, y la separación estática impide dárselos a la misma persona. Alguien crea un rol nuevo, de revisión, que también aprueba. ¿Se lo puede asignar a quien prepara?",
+      "text": "<intrigued> {q2}Un supuesto en nóminas. Un rol prepara la nómina, otro la aprueba, y la separación estática impide dárselos a la misma persona. Alguien crea un rol nuevo, de revisión, con el permiso de aprobar asignado directamente. ¿Se lo puede asignar a quien prepara?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Supuesto: en nóminas, los roles «Prepara» y «Aprueba» son excluyentes por separación estática. Se crea el rol «Revisión», que incluye aprobar.",
+        "scenario": "Supuesto: en nóminas, «Prepara» y «Aprueba» son excluyentes (estática). Se crea «Revisión», con el permiso de aprobar asignado directamente, sin herencia.",
         "q": "¿Puede asignárselo el sistema a quien ya tiene «Prepara»?",
         "options": [
           "No, porque la separación estática lo impide",
@@ -191,7 +191,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}El no parece lo seguro, pero la regla prohíbe juntar roles, no permisos. {rule-b}Un tercer rol con el permiso que choca abre el agujero.",
+      "text": "<firm> {trap-2}Decir que no parece lo prudente, pero la regla prohíbe juntar roles, no permisos. {rule-b}Un tercer rol con el permiso que choca abre el agujero.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
@@ -215,7 +215,7 @@
     {
       "id": "s06-03",
       "scene": "s06-condicional",
-      "text": "<warm> {porter}Como el portero de unas oficinas, que te deja pasar, te pide algo más o te para. A quien pasa le da un pase, el token.",
+      "text": "<warm> {porter}Como el portero de unas oficinas, que te deja pasar, te pide algo más o te para. Y a quien entra le da un token.",
       "pauseAfterMs": 250
     },
     {
@@ -233,13 +233,13 @@
     {
       "id": "s06-06",
       "scene": "s06-condicional",
-      "text": "<firm> {emergency}Y de las reglas que bloquean quedan fuera al menos dos cuentas de emergencia, solo en la nube.",
+      "text": "<firm> {emergency}Y de las reglas que bloquean o restringen quedan fuera al menos dos cuentas de emergencia, solo en la nube.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Un detalle que pilla a muchos, sin salir del supuesto. Una regla activa pide al grupo de administración un factor resistente al phishing. Meten en el grupo a un técnico con la sesión abierta, y no le piden la llave. ¿Por qué?",
+      "text": "<intrigued> {q3}Esta pilla a muchos, y seguimos en el supuesto. Una regla activa pide al grupo de administración un factor resistente al phishing. Meten en el grupo a un técnico con la sesión abierta, y no le piden la llave. ¿Por qué?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft",
@@ -264,7 +264,7 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Porque las reglas del grupo no le alcanzan hasta que tenga un token nuevo. Sigue con el pase de antes.",
+      "text": "<confident> {ok-3}Porque las reglas del grupo no le alcanzan hasta que tenga un token nuevo. Sigue con el de antes.",
       "pauseAfterMs": 400
     },
     {
