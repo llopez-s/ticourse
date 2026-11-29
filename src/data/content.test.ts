@@ -487,6 +487,9 @@ describe('lesson videos', () => {
     // subredes-arcedo reads a prefix, splits the office block with VLSM, exits with PAT and drops broadcast in IPv6,
     // after op1m2's last check and before the exam callout
     expect(youtubeVideos.find((v) => v.block.youtube === 'oTPcjIaQG1M')?.module).toBe('op1m2');
+    // ipsec-arcedo explains SAs, ESP against AH, IKEv2, NAT-T and the MTU/MSS sum of the backup tunnel, after op2m2's
+    // last check and before the links
+    expect(youtubeVideos.find((v) => v.block.youtube === 'rqEM506Rmms')?.module).toBe('op2m2');
   });
 
   it('every video block points at relative public assets that exist', async () => {
