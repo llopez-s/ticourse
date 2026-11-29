@@ -33,9 +33,9 @@ import type { Supuesto } from '../../../lib/supuesto';
 // - Algunas personas de las oficinas usan aún un programa de correo antiguo que
 //   solo sabe pedir usuario y contraseña.
 //
-// Lo que no está en los dossiers y por eso no se pregunta: la duración por defecto de la activación en PIM; la regla del umbral
-// del bloqueo inteligente frente al del AD; qué exige por dentro cada refuerzo
-// del ENS.
+// Lo que no está en los dossiers y por eso no se pregunta: la duración por defecto de la activación en PIM y
+// qué exige por dentro cada refuerzo del ENS. La regla del umbral del bloqueo inteligente frente al del AD sí
+// está en el dossier de Microsoft (D20), pero este supuesto no la trata.
 // ---------------------------------------------------------------------------
 
 const L_AD = { label: 'Lección: Active Directory: dominio, roles, grupos y directivas', href: '/learn/op5m2' };
@@ -140,7 +140,7 @@ const op5s1: Supuesto = {
             ['Federación', 'No hay AD FS ni ningún otro servidor de federación.'],
             ['Nube', 'No hay inquilino de Microsoft Entra ID. `SYNC1`, `10.20.72.13`, en el CPD, está reservado para la sincronización y todavía no tiene nada instalado.'],
             ['Cuentas personales', '`sAMAccountName` `nombre.apellido`; UPN `nombre.apellido@arcedo.example` (sufijo UPN alternativo `arcedo.example`, igual que el correo).'],
-            ['Cuentas de administración', 'Separadas de las personales: `adm-<nombre>`, como `adm-reg`, en `OU=Administracion`.'],
+            ['Cuentas de administración', 'Separadas de las personales: `adm-<nombre>`, en `OU=Administracion`.'],
             ['Cuentas de servicio', '`svc-<aplicación>`, como `svc-nominas`, con la que la aplicación de nóminas consulta el directorio por LDAP, en `OU=Cuentas de servicio`.'],
             ['Directiva de contraseñas y bloqueo del dominio', 'Longitud mínima **12**, historial **24**, umbral de bloqueo **10** intentos fallidos, duración del bloqueo **15 min**, restablecer el contador tras **15 min**. Las cuentas `adm-*` tienen una directiva específica con longitud mínima **15**.'],
             ['DNS público', 'La zona `arcedo.example` está en el proveedor de DNS externo (`ns1.proveedor-dns.example` y `ns2.proveedor-dns.example`). Su MX apunta a `correo.arcedo.example`.'],

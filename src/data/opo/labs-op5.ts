@@ -150,7 +150,7 @@ export const OP5_CLASSIFY_DATA: Record<string, ClassifyData> = {
       {
         text: 'Quien prepara las nóminas no puede tener asignado también el perfil de quien las aprueba: los dos son mutuamente excluyentes',
         answer: 'rbac',
-        why: 'Es la separación de funciones estática de RBAC, restricciones sobre la asignación de roles (SSOD en la NISTIR 7316 §3.4 y §5.2, con el ejemplo de cajero y supervisor). Nóminas es un sistema MEDIA (canon §7b), y op.acc.3, segregación de funciones, aplica desde MEDIA.',
+        why: 'Es la separación de funciones estática de RBAC, restricciones sobre la asignación de roles (SSOD en la NISTIR 7316 §3.4 y §5.2, con el ejemplo de cajero y supervisor). Nóminas es un sistema MEDIA (canon §7b), y op.acc.3, segregación de funciones, se exige por C I T A y aplica desde el nivel MEDIO (nóminas tiene C, I y A en MEDIO).',
       },
       {
         text: 'El perfil de jefatura de servicio incluye todos los permisos del perfil de técnico y añade los suyos',

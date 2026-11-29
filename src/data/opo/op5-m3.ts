@@ -176,7 +176,7 @@ export const OP5_M3: Module = {
     { t: 'h', text: 'LDAP: firma, TLS y enlace de canal' },
     {
       t: 'p',
-      md: 'El otro protocolo que todo controlador sirve es LDAP, y Microsoft documenta cuatro capas de protección (valor del fabricante: Microsoft). La **firma LDAP** da integridad y autenticidad, **no** confidencialidad, y solo se aplica a sesiones **SASL** (*Simple Authentication and Security Layer*) sin TLS en el puerto 389; **no protege los enlaces simples** (*simple binds*), que necesitan TLS. El **sellado SASL** añade confidencialidad. **TLS** llega por **LDAPS en el 636** o por **StartTLS en el 389**. Y el **enlace de canal** (*channel binding*) ata la autenticación a la sesión TLS concreta, sobre todo contra la **retransmisión de NTLM**. Los controladores del Consorcio tienen certificado de servidor de una CA (*certification authority*, autoridad de certificación) interna y aceptan LDAPS (canon §7f); cómo se integra una aplicación con ellos lo verás en `op5m1` y en el supuesto `op5s2`.',
+      md: 'El otro protocolo que todo controlador sirve es LDAP, y Microsoft documenta cuatro capas de protección (valor del fabricante: Microsoft). La **firma LDAP** da integridad y autenticidad, **no** confidencialidad, y solo se aplica a sesiones **SASL** (*Simple Authentication and Security Layer*) sin TLS en el puerto 389; **no protege los binds simples**, que necesitan TLS. El **sellado SASL** añade confidencialidad. **TLS** llega por **LDAPS en el 636** o por **StartTLS en el 389**. Y el **enlace de canal** (*channel binding*) ata la autenticación a la sesión TLS concreta, sobre todo contra la **retransmisión de NTLM**. Los controladores del Consorcio tienen certificado de servidor de una CA (*certification authority*, autoridad de certificación) interna y aceptan LDAPS (canon §7f); cómo se integra una aplicación con ellos lo viste en `op5m1` y lo verás en el supuesto `op5s2`.',
     },
     {
       t: 'list',
@@ -229,7 +229,7 @@ export const OP5_M3: Module = {
     { t: 'h', text: 'Defensas del dominio' },
     {
       t: 'p',
-      md: 'Las cuentas que gestionan el dominio son el premio. El Consorcio ya tiene una costumbre que ayuda: las personas que administran usan una cuenta **`adm-<nombre>`** separada de la suya, en `OU=Administracion`, con una directiva de contraseña específica (PSO; la verás en `op5m2`) de longitud mínima **15** (la del dominio es de 12), y las aplicaciones usan cuentas `svc-<aplicación>` en `OU=Cuentas de servicio` (canon §7f). En el incidente del registro de entrada (`op6s2`), según el análisis preliminar, todo empezó con la contraseña robada de una de esas cuentas, `adm-reg`. Lo que sigue son las piezas que documenta Microsoft para ir más allá; cuáles adopta el Consorcio es **propuesta**, no hecho del canon.',
+      md: 'Las cuentas que gestionan el dominio son el premio. El Consorcio ya tiene una costumbre que ayuda: las personas que administran usan una cuenta **`adm-<nombre>`** separada de la suya, en `OU=Administracion`, con una directiva de contraseña específica (PSO; la viste en `op5m2`) de longitud mínima **15** (la del dominio es de 12), y las aplicaciones usan cuentas `svc-<aplicación>` en `OU=Cuentas de servicio` (canon §7f). En el incidente del registro de entrada (`op6s2`), según el análisis preliminar, todo empezó con la contraseña robada de una de esas cuentas, `adm-reg`. Lo que sigue son las piezas que documenta Microsoft para ir más allá; cuáles adopta el Consorcio es **propuesta**, no hecho del canon.',
     },
     {
       t: 'table',
@@ -268,7 +268,7 @@ export const OP5_M3: Module = {
       t: 'callout',
       kind: 'tip',
       title: 'Para repasar',
-      md: '**Puerto** 88 UDP y TCP; 464 para el cambio de contraseña. **Mensajes:** `KRB_AS_REQ` 10, `KRB_AS_REP` 11, `KRB_TGS_REQ` 12, `KRB_TGS_REP` 13, `KRB_AP_REQ` 14, `KRB_AP_REP` 15 (opcional, autenticación mutua), `KRB_ERROR` 30 (sin cifrar). **Claves:** el TGT lo cifra `krbtgt`; el ticket de servicio, la cuenta del servicio. **Preautenticación:** `PA-ENC-TIMESTAMP` = padata 2; errores 24 (fallida) y 25 (requerida). **Holgura:** «typically on the order of 5 minutes» en la RFC; 5 minutos en la directiva de Windows (Microsoft). **Vidas:** RFC 1 día y 1 semana; Windows 10 horas, 7 días y 600 minutos. **Cifrados:** AES 17/18/19/20; SHOULD NOT DES (1, 2, 3), 3DES (5, 7, 16), RC4-HMAC (23); RFC 4757 HISTORIC. **NTLM:** v1 retirado (Windows 11 24H2, Server 2025); todo en desuso; deshabilitado por defecto = fase 3 anunciada. **LDAP:** la firma no protege enlaces simples; Server 2025 nuevo exige firma y pone el enlace de canal en «When supported».',
+      md: '**Puerto** 88 UDP y TCP; 464 para el cambio de contraseña. **Mensajes:** `KRB_AS_REQ` 10, `KRB_AS_REP` 11, `KRB_TGS_REQ` 12, `KRB_TGS_REP` 13, `KRB_AP_REQ` 14, `KRB_AP_REP` 15 (opcional, autenticación mutua), `KRB_ERROR` 30 (sin cifrar). **Claves:** el TGT lo cifra `krbtgt`; el ticket de servicio, la cuenta del servicio. **Preautenticación:** `PA-ENC-TIMESTAMP` = padata 2; errores 24 (fallida) y 25 (requerida). **Holgura:** «typically on the order of 5 minutes» en la RFC; 5 minutos en la directiva de Windows (Microsoft). **Vidas:** RFC 1 día y 1 semana; Windows 10 horas, 7 días y 600 minutos. **Cifrados:** AES 17/18/19/20; SHOULD NOT DES (1, 2, 3), 3DES (5, 7, 16), RC4-HMAC (23); RFC 4757 HISTORIC. **NTLM:** v1 retirado (Windows 11 24H2, Server 2025); todo en desuso; deshabilitado por defecto = fase 3 anunciada. **LDAP:** la firma no protege los binds simples; Server 2025 nuevo exige firma y pone el enlace de canal en «When supported».',
     },
   ],
   quiz: [
@@ -354,12 +354,12 @@ export const OP5_M3: Module = {
       choices: [
         'Nada: la firma y el enlace de canal están en «None» y «Never», como en Windows Server 2022',
         'Enlace de canal en «Always» y firma opcional',
-        'Firma exigida, que además protege los enlaces simples por el puerto 389',
+        'Firma exigida, que además protege los binds simples por el puerto 389',
         'Firma LDAP exigida y enlace de canal en «When supported», con auditoría',
       ],
       answer: 3,
       explain:
-        'Según Microsoft, Windows Server 2025 exige la firma LDAP por defecto en despliegues nuevos y pone el enlace de canal en «When supported» con auditoría activa. «Never» y la firma opcional son lo de 2022 o anterior. La firma solo se aplica a sesiones SASL sin TLS: no protege los enlaces simples, que necesitan TLS.',
+        'Según Microsoft, Windows Server 2025 exige la firma LDAP por defecto en despliegues nuevos y pone el enlace de canal en «When supported» con auditoría activa. «Never» y la firma opcional son lo de 2022 o anterior. La firma solo se aplica a sesiones SASL sin TLS: no protege los binds simples, que necesitan TLS.',
     },
     {
       id: 'op5m3q7',

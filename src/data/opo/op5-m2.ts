@@ -59,7 +59,7 @@ export const OP5_M2: Module = {
 │   ├── OU=Puestos
 │   └── OU=Servidores
 ├── OU=Cuentas de servicio   (svc-<aplicación>, p. ej. svc-nominas)
-├── OU=Administracion        (adm-<nombre>, p. ej. adm-reg; sin tilde en el DN)
+├── OU=Administracion        (adm-<nombre>; sin tilde en el DN)
 └── OU=Grupos                (GG-<área>, DL-<recurso>-<permiso>)`,
     },
     {

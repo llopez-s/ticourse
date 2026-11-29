@@ -3,7 +3,7 @@ import type { Module } from '../../lib/types';
 // ---------------------------------------------------------------------------
 // OP5M4 — Identidad en la nube y federación: Microsoft Entra ID (inquilino, lo que
 // no trae frente a AD DS, Entra Domain Services), identidad híbrida (Connect Sync,
-// Cloud Sync, PHS, PTA, federación con AD FS, Seamless SSO y PRT), SAML 2.0, OAuth 2.0
+// Cloud Sync, PHS, PTA, federación con AD FS, inicio de sesión único de conexión directa y PRT), SAML 2.0, OAuth 2.0
 // con PKCE y la RFC 9700 (BCP 240), OpenID Connect, JWT y SCIM 2.0; Cl@ve solo como
 // puntero a op6m7.
 // Fuentes únicas: docs/superpowers/sources/2026-11-29-op5-fuentes.md (§6–§11) y
@@ -121,7 +121,7 @@ export const OP5_M4: Module = {
     },
     {
       t: 'p',
-      md: 'Queda el inicio de sesión sin volver a escribir la contraseña. **Seamless SSO** (*Microsoft Entra seamless single sign-on*, inicio de sesión único sin interacción) inicia la sesión automáticamente en equipos **unidos al dominio** dentro de la red corporativa; funciona con **PHS o PTA**, **no** con AD FS. Para Windows 10 y Windows Server 2016 o posteriores, Microsoft recomienda en su lugar el SSO mediante el **PRT** (*Primary Refresh Token*), un artefacto que se emite a los agentes de tokens de Microsoft en el dispositivo, con claves ligadas al TPM (módulo de plataforma segura) si lo hay, **válido 90 días** y renovado **cada 4 horas** mientras se usa el equipo. Seamless SSO sigue documentado y **sin anuncio de retirada**.',
+      md: 'Queda el inicio de sesión sin volver a escribir la contraseña. El **inicio de sesión único de conexión directa** (*Microsoft Entra seamless single sign-on*, Seamless SSO) inicia la sesión automáticamente en equipos **unidos al dominio** dentro de la red corporativa; funciona con **PHS o PTA**, **no** con AD FS. Para Windows 10 y Windows Server 2016 o posteriores, Microsoft recomienda en su lugar el SSO mediante el **PRT** (*Primary Refresh Token*), un artefacto que se emite a los agentes de tokens de Microsoft en el dispositivo, con claves ligadas al TPM (módulo de plataforma segura) si lo hay, **válido 90 días** y renovado **cada 4 horas** mientras se usa el equipo. El inicio de sesión único de conexión directa sigue documentado y **sin anuncio de retirada**.',
     },
     {
       t: 'callout',
@@ -133,7 +133,7 @@ export const OP5_M4: Module = {
       t: 'callout',
       kind: 'example',
       title: 'Supuesto: el umbral de bloqueo del Consorcio y el de la nube',
-      md: 'La directiva del dominio del Consorcio bloquea una cuenta tras **10** intentos fallidos durante 15 minutos (dato del Consorcio, no el valor por defecto de Microsoft). Si un día hubiera inquilino con PHS, el umbral por defecto del bloqueo inteligente (también 10) **no** cumpliría lo que pide Microsoft para el híbrido: el de Entra tiene que quedar por debajo del de AD DS. Habría que bajarlo, o subir el del dominio. Es una de las decisiones del supuesto `op5s1`.',
+      md: 'La directiva del dominio del Consorcio bloquea una cuenta tras **10** intentos fallidos durante 15 minutos (dato del Consorcio, no el valor por defecto de Microsoft). Si un día hubiera inquilino con PHS, el umbral por defecto del bloqueo inteligente (también 10) **no** cumpliría lo que pide Microsoft para el híbrido: el de Entra tiene que quedar por debajo del de AD DS. Habría que bajarlo, o subir el del dominio. Es una decisión que un diseño real tendría que tomar; el supuesto `op5s1` no la trata.',
     },
     {
       t: 'check',
@@ -413,7 +413,7 @@ export const OP5_M4: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'Lo que se confunde a menudo',
-      md: '**Entra ID no es AD en la nube**: sin OU, directiva de grupo, LDAP ni Kerberos (deducción de Microsoft Learn); eso lo da Entra Domain Services, un servicio aparte. **Ciclos (valor del fabricante: Microsoft)**: PHS cada **2 min**, Cloud Sync cada **dos minutos**, Connect Sync cada **30 min**; PTA con **3** agentes como mínimo y **40** como máximo; AD FS: migrar, «recomienda encarecidamente», **sin fecha**; Seamless SSO, sin retirada anunciada. **SAML**: la `<Response>` del SSO va por POST o Artifact, **nunca** por Redirect; con POST, aserción firmada; `RelayState` ≤ **80 bytes**; «IdP-initiated» = `<Response>` no solicitada. **OAuth**: RFC 9700 = **BCP 240**; implícita **SHOULD NOT**, contraseña **MUST NOT**, PKCE **MUST** en clientes públicos; código de un solo uso y **10 min** recomendados; `code_verifier` de **43 a 128** caracteres; sin método, PKCE vale `plain`. **OAuth 2.1** es un **borrador** (-17). **OIDC** = ISO/IEC 26131:2024; `scope` `openid`; `sub` ≤ **255**. **SCIM**: 7643 y 7644 actualizadas por la 9865 y la 9967; **201** alta, **409** conflicto, **204** borrado.',
+      md: '**Entra ID no es AD en la nube**: sin OU, directiva de grupo, LDAP ni Kerberos (deducción de Microsoft Learn); eso lo da Entra Domain Services, un servicio aparte. **Ciclos (valor del fabricante: Microsoft)**: PHS cada **2 min**, Cloud Sync cada **dos minutos**, Connect Sync cada **30 min**; PTA con **3** agentes como mínimo y **40** como máximo; AD FS: migrar, «recomienda encarecidamente», **sin fecha**; inicio de sesión único de conexión directa, sin retirada anunciada. **SAML**: la `<Response>` del SSO va por POST o Artifact, **nunca** por Redirect; con POST, aserción firmada; `RelayState` ≤ **80 bytes**; «IdP-initiated» = `<Response>` no solicitada. **OAuth**: RFC 9700 = **BCP 240**; implícita **SHOULD NOT**, contraseña **MUST NOT**, PKCE **MUST** en clientes públicos; código de un solo uso y **10 min** recomendados; `code_verifier` de **43 a 128** caracteres; sin método, PKCE vale `plain`. **OAuth 2.1** es un **borrador** (-17). **OIDC** = ISO/IEC 26131:2024; `scope` `openid`; `sub` ≤ **255**. **SCIM**: 7643 y 7644 actualizadas por la 9865 y la 9967; **201** alta, **409** conflicto, **204** borrado.',
     },
   ],
   quiz: [

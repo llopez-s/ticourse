@@ -311,7 +311,7 @@ Respuesta
     },
     {
       t: 'p',
-      md: 'La otra vía es el puerto **636**, con TLS desde el primer byte. Aquí está la trampa: el 636 **no está en ninguna RFC de LDAPv3** (ni la 4511, ni la 4513, ni la 4516, que tampoco define un esquema `ldaps://`). Solo figura en el registro de puertos de IANA, como `ldaps`, «ldap protocol over TLS/SSL (was sldap)», sin referencia a una RFC. Microsoft sí lo documenta entre los puertos de Active Directory como «LDAP SSL», TCP 636 (valor del fabricante: Microsoft), y exige al certificado del controlador la clave privada, el uso extendido *Server Authentication* (`1.3.6.1.5.5.7.3.1`) y el nombre del controlador en el sujeto o en el nombre alternativo. En el Consorcio, los DC tienen un certificado de servidor emitido por una CA interna, así que aceptan LDAPS en el 636.',
+      md: 'La otra vía es el puerto **636**, con TLS desde el primer byte. Aquí está la trampa: el 636 **no está en ninguna RFC de LDAPv3** (ni la 4511, ni la 4513, ni la 4516, que tampoco define un esquema `ldaps://`). Solo figura en el registro de puertos de IANA, como `ldaps`, «ldap protocol over TLS/SSL (was sldap)», sin referencia a una RFC. Microsoft sí lo documenta entre los puertos de Active Directory como «LDAP SSL», TCP 636 (valor del fabricante: Microsoft), y exige al certificado del controlador la clave privada, el uso extendido *Server Authentication* (`1.3.6.1.5.5.7.3.1`) y el nombre del controlador en el sujeto o en el nombre alternativo. En el Consorcio, los DC tienen un certificado de servidor emitido por una CA (autoridad de certificación) interna, así que aceptan LDAPS en el 636.',
     },
     {
       t: 'table',

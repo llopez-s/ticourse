@@ -125,7 +125,7 @@ export const OP_SECTIONS: SectionMeta[] = [
       codename: 'LLAVE MAESTRA',
       adversary: 'LA CUENTA QUE NADIE DIO DE BAJA',
       flavor:
-        'Un lunes, nadie del Consorcio Provincial de Arcedo puede entrar en la aplicación de nóminas y el directorio se llena de cuentas bloqueadas. A la vez, la Gerencia quiere llevar el correo a la nube «sin que cambie nada para nadie». Alguien tiene que saber quién es quién en el dominio, qué cuenta abre qué puerta y cuál de ellas lleva meses abriendo puertas que ya no le tocan.',
+        'Un jueves, nadie del Consorcio Provincial de Arcedo puede entrar en la aplicación de nóminas y una cuenta de servicio se bloquea una y otra vez. A la vez, la Gerencia estudia llevar el correo a la nube «sin que cambie nada para nadie». Alguien tiene que saber quién es quién en el dominio, qué cuenta abre qué puerta y cuál de ellas lleva meses abriendo puertas que ya no le tocan.',
       dossier:
         'LA CUENTA QUE NADIE DIO DE BAJA, deshabilitada. La aplicación de nóminas consulta el directorio cifrado y con una cuenta que solo puede leer, la contraseña de servicio cambia con un procedimiento y no con prisas, y cada persona que administra entra con su cuenta adm y su segundo factor. En la revisión de accesos queda una línea subrayada: «svc-antiguo-registro: último uso, hace catorce meses».',
     },

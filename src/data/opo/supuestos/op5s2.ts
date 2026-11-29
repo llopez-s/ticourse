@@ -599,7 +599,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
             { id: 'r4', label: 'Enlace de canal (*channel binding*)', answer: { protege: 'No, por sí solo', fuente: 'Documentación de Microsoft' } },
           ],
           points: 8,
-          hint: { text: 'Microsoft dice expresamente que la firma no protege los enlaces simples. Y el 636 no aparece en ninguna RFC de LDAPv3.', cost: 2 },
+          hint: { text: 'Microsoft dice expresamente que la firma no protege los binds simples. Y el 636 no aparece en ninguna RFC de LDAPv3.', cost: 2 },
           explain:
             'Según Microsoft (valor del fabricante: Microsoft), la firma LDAP da integridad y autenticidad, no confidencialidad, solo se aplica a sesiones SASL sin TLS y **no protege los binds simples**, que necesitan TLS; el enlace de canal ata la autenticación a una sesión TLS que ya existe, así que sin TLS no hay nada que atar. Lo que cifra es TLS: StartTLS es una operación extendida de la RFC 4511 (§4.14), y la RFC 4513 §3.1.1 pide hacerlo antes del bind; LDAPS en el 636 está registrado en IANA como «ldap protocol over TLS/SSL», pero ninguna RFC de LDAPv3 lo define, aunque Microsoft lo documente y lo use. La trampa es pensar que exigir la firma en los controladores arregla NOM-APP: no protege sus binds simples, y además Microsoft indica que exigirla rechaza los binds simples por conexiones sin cifrar, así que dejaría fuera a NOM-APP; lo que lo arregla es TLS.',
           refs: [L_LDAP, L_SEG, RFC4511, RFC4513, IANA, MS_SIGNING, MS_CBT],
@@ -714,7 +714,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           options: [
             { id: 'a', text: 'Una alerta en DC1 cuando se bloquee cualquier cuenta `svc-*`: el bloqueo se procesa en el emulador de PDC (valor del fabricante: Microsoft)' },
             { id: 'b', text: 'Antes de que se exijan la firma y el enlace de canal, revisar los eventos 2887 y 2889 de los dos controladores hasta que no quede ningún cliente con enlaces sin firma o simples en claro' },
-            { id: 'c', text: 'Medidas del anexo II que tocan el caso, por su nombre: `op.acc.4` «Proceso de gestión de derechos de acceso» y `op.ext.2` «Gestión diaria» (del grupo de recursos externos) aplican en MEDIA' },
+            { id: 'c', text: 'Medidas del anexo II que tocan el caso, por su nombre: `op.acc.4` «Proceso de gestión de derechos de acceso» (por C I T A, en todos los niveles) y `op.ext.2` «Gestión diaria» (del grupo de recursos externos; por categoría, desde MEDIA) aplican a nóminas' },
             { id: 'd', text: '`op.ext.3` «Protección de la cadena de suministro» obliga ya en MEDIA' },
             { id: 'e', text: 'Quitar el bloqueo de cuenta a todas las cuentas `svc-*` para que una rotación no vuelva a parar nada' },
             { id: 'f', text: 'Rotar las contraseñas de servicio solo cuando la empresa lo pida' },
@@ -722,7 +722,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           answer: ['a', 'b', 'c'],
           points: 4,
           explain:
-            'La alerta de bloqueo habría avisado a las 07:36, casi veinticinco minutos antes de la primera llamada, y va en DC1 porque allí se procesan los bloqueos. Los eventos 2887 (resumen) y 2889 (detalle por cliente) son los que Microsoft da para encontrar quién hace enlaces sin firma o simples en claro antes de exigirla; hoy solo aparece NOM-APP, pero hay que mirar los dos controladores. En la tabla del anexo II del RD 311/2022, `op.acc.4` y `op.ext.2` aplican en MEDIA (los derechos de acceso de la cuenta y el trabajo diario con la empresa contratada); `op.ext.3`, en cambio, es «n.a.» en MEDIA y solo aplica en ALTA. Quitar el bloqueo a las cuentas de servicio deja sin protección justo las cuentas más valiosas, y rotar «cuando la empresa lo pida» es lo contrario de lo que pide el contrato (avisar cuando alguien se va) y de lo que hizo bien el Consorcio el jueves.',
+            'La alerta de bloqueo habría avisado a las 07:36, casi veinticinco minutos antes de la primera llamada, y va en DC1 porque allí se procesan los bloqueos. Los eventos 2887 (resumen) y 2889 (detalle por cliente) son los que Microsoft da para encontrar quién hace enlaces sin firma o simples en claro antes de exigirla; hoy solo aparece NOM-APP, pero hay que mirar los dos controladores. En la tabla del anexo II del RD 311/2022, `op.acc.4` (se exige por C I T A, en todos los niveles) y `op.ext.2` (por categoría, desde MEDIA) aplican a nóminas (los derechos de acceso de la cuenta y el trabajo diario con la empresa contratada); `op.ext.3`, en cambio, es «n.a.» en MEDIA y solo aplica en ALTA. Quitar el bloqueo a las cuentas de servicio deja sin protección justo las cuentas más valiosas, y rotar «cuando la empresa lo pida» es lo contrario de lo que pide el contrato (avisar cuando alguien se va) y de lo que hizo bien el Consorcio el jueves.',
           refs: [L_ENS, L_AD, L_SEG, ENS, MS_FSMO, MS_SIGNING],
         },
         {
