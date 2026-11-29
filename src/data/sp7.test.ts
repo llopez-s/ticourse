@@ -40,14 +40,26 @@ describe('sp7 optional section', () => {
     expect(isOptionalSection('sp6')).toBe(false);
   });
 
-  it('sp7 lessons follow sp6 in the track and carry no quiz', () => {
+  it('sp7 lessons follow sp6 in the track and carry a quiz but no mandatory check', () => {
     const ids = secplus.modules.map((m) => m.id);
     expect(ids.slice(-8)).toEqual(['sp6m1', 'sp7m1', 'sp7m2', 'sp7m3', 'sp7m4', 'sp7m5', 'sp7m6', 'sp7m7']);
     const mods = modulesOf('sp7');
     expect(mods).toHaveLength(7);
     for (const m of mods) {
       expect(m.sectionId).toBe('sp7');
-      expect(m.quiz).toEqual([]);
+      expect(m.quiz.length, `${m.id} quiz size`).toBeGreaterThanOrEqual(6);
+      m.quiz.forEach((q, i) => {
+        expect(q.id).toBe(`${m.id}q${i + 1}`);
+        expect(q.choices, q.id).toHaveLength(4);
+        expect(q.answer, q.id).toBeGreaterThanOrEqual(0);
+        expect(q.answer, q.id).toBeLessThan(4);
+        expect(q.prompt.trim().length, q.id).toBeGreaterThan(0);
+        expect(q.explain.trim().length, q.id).toBeGreaterThan(0);
+        expect(secplus.domains, q.id).toContain(q.domain);
+        // 801 draft objective numbers would read as SY0-701 objectives in the review screen.
+        expect(q.objectiveIds, q.id).toBeUndefined();
+        if (q.choiceExplanations) expect(q.choiceExplanations, q.id).toHaveLength(4);
+      });
       const mandatory = m.blocks.filter((b) => b.t === 'check' && !b.q.optional);
       expect(mandatory, `${m.id} has a mandatory check`).toEqual([]);
     }
@@ -81,9 +93,12 @@ describe('sp7 optional section', () => {
     const blocks = placementBlocks('secplus');
     expect(blocks).toHaveLength(5);
     expect(blocks.some((b) => b.sectionId === 'sp7')).toBe(false);
-    // The sp7 lessons carry `quiz: []` (asserted above), so no question can reach
-    // the exam bank; the mock still samples its full size.
-    expect(sampleExam('secplus', 90, '1')).toHaveLength(90);
+    // sp7 has quizzes of its own, but none of them may reach the SY0-701 mock.
+    for (const seed of ['1', '2', '3', 'a', 'b', 'exam-2026']) {
+      const exam = sampleExam('secplus', 90, seed);
+      expect(exam).toHaveLength(90);
+      expect(exam.filter((q) => q.id.startsWith('sp7')), seed).toEqual([]);
+    }
   });
 
   it('nextLessonAfter follows the exam path and stays inside optional sections', () => {
@@ -156,10 +171,13 @@ describe('sp7 optional section', () => {
     }
   });
 
-  it('no sp7 card or term says that an omitted topic stops being tested in the 701', () => {
+  it('no sp7 card, term or quiz question says that an omitted topic stops being tested in the 701', () => {
     const text = [
       ...SP7_FLASHCARDS.map((c) => `${c.front} ${c.back}`),
       ...SP7_GLOSSARY.map((g) => `${g.term} ${g.def}`),
+      ...SP7_MODULES.flatMap((m) => m.quiz).map(
+        (q) => `${q.prompt} ${q.choices.join(' ')} ${q.explain} ${(q.choiceExplanations ?? []).join(' ')}`,
+      ),
     ].join('\n');
     expect(text).not.toMatch(/no longer (tested|assessed|covered)|stops? being tested|ya no (cae|entra|se examina)|dejó de caer/i);
   });

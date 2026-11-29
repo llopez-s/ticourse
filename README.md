@@ -82,7 +82,7 @@ preguntas de quiz y las flashcards van en inglés, como en el examen real.
 | **Prueba de nivel** | 5 bloques · 60 preguntas | 5 bloques · 60 preguntas |
 
 Las cifras de Security+ son solo del SY0-701. Además, la sección opcional SY0-801
-(ver más abajo) añade 7 lecciones, 73 tarjetas y 102 términos, que no figuran
+(ver más abajo) añade 7 lecciones, 56 preguntas de quiz, 73 tarjetas y 102 términos, que no figuran
 en la tabla.
 
 - **Labs GCTI**: kill chain mapping, Diamond, Courses of Action, Pivot Hunt
@@ -152,7 +152,7 @@ y los [resultados de verificación](docs/reviews/2026-10-19-practical-curriculum
 CompTIA prepara el SY0-801 (Security+ V8), con lanzamiento previsto hacia el
 17 de noviembre de 2026. Quien estudia aquí se prepara para el SY0-701, pero
 puede querer ver qué añade el examen nuevo. La sección **S7 · SY0-801** reúne
-7 lecciones (unas 2,4 horas), 73 tarjetas y 102 términos de glosario: el mapa
+7 lecciones (unas 2,4 horas), cada una con su quiz de 8 preguntas (56 en total), 73 tarjetas y 102 términos de glosario: el mapa
 701 → 801, un bloque nuevo de IA (riesgos y ataques, e IA en las operaciones),
 vectores e indicadores nuevos, código, repositorios y credenciales, arquitectura
 y datos, y operaciones y gobierno.
@@ -160,7 +160,9 @@ y datos, y operaciones y gobierno.
 Es **opcional y queda fuera de todo cálculo del 701**: no entra en el simulacro,
 la prueba de nivel, los bosses, la campaña ni la preparación por dominio, y el
 botón «Continuar» del panel nunca lleva a ella. Sus comprobaciones son opcionales
-y no dan XP; leer una lección sí cuenta como lección. Se basa en el borrador de
+y no dan XP; leer una lección sí cuenta como lección. Sus quizzes dan XP como
+cualquier otro y suben el dominio de la propia sección, pero sus preguntas nunca
+entran en el simulacro del SY0-701. Se basa en el borrador de
 objetivos v2.0 (previo al lanzamiento), que puede cambiar: tras el lanzamiento
 conviene contrastarla con los objetivos finales. Diseño y plan en
 `docs/superpowers/specs/2026-10-20-sy0-801-novedades-design.md` y
