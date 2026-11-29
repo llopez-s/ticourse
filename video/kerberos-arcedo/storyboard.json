@@ -174,7 +174,7 @@
       "title": "Si ya va cifrado, ¿para qué?",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: DC1 y DC2 con su túnel TLS a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (ata la autenticación a la sesión TLS) y en `trap-4` la trampa (firmar cada operación). Vuelve el esquema con cuatro capas apiladas, como las documenta Microsoft: «firma LDAP · integridad, sin TLS» · «sellado SASL · confidencialidad» · «TLS · LDAPS 636 o StartTLS 389» · «enlace de canal · ata la autenticación a la sesión TLS», con la última resaltada y el rótulo «valor del fabricante: Microsoft» (`rule-d`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: DC1 y DC2 con su túnel TLS a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (ata la autenticación a la sesión TLS) y en `trap-4` la trampa (firmar cada operación). Vuelve el esquema con cuatro capas apiladas, como las documenta Microsoft: «firma LDAP · integridad, sin TLS» · «sellado SASL · confidencialidad» · «TLS · LDAPS 636 o StartTLS 389» · «enlace de canal · ata la autenticación a la sesión TLS», con la última resaltada y el rótulo «valor del fabricante: Microsoft» (`rule-d`), y entra la tarjeta",
       "requiredCues": [
         "q4",
         "ok-4",
