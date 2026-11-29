@@ -40,6 +40,8 @@ import { SP_PLACEMENT } from './secplus/placement';
 import { OP_DOMAIN_WEIGHTS, OP_DOMAINS, OP_RANKS, OP_SECTIONS } from './opo/sections';
 import { OP1_MODULES } from './opo/op1';
 import { OP2_MODULES } from './opo/op2';
+import { OP5_MODULES } from './opo/op5';
+import { OP5_FLASHCARDS, OP5_GLOSSARY } from './opo/op5-cards';
 import { OP3_MODULES } from './opo/op3';
 import { OP4_MODULES } from './opo/op4';
 import { OP6_MODULES } from './opo/op6';
@@ -185,10 +187,10 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     domains: OP_DOMAINS,
     domainWeights: OP_DOMAIN_WEIGHTS,
     sections: OP_SECTIONS,
-    modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP6_MODULES],
+    modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES],
     placement: [],
-    flashcards: [...OP1_FLASHCARDS, ...OP2_FLASHCARDS, ...OP3_FLASHCARDS, ...OP4_FLASHCARDS, ...OP6_FLASHCARDS],
-    glossary: [...OP1_GLOSSARY, ...OP2_GLOSSARY, ...OP3_GLOSSARY, ...OP4_GLOSSARY, ...OP6_GLOSSARY],
+    flashcards: [...OP1_FLASHCARDS, ...OP2_FLASHCARDS, ...OP3_FLASHCARDS, ...OP4_FLASHCARDS, ...OP5_FLASHCARDS, ...OP6_FLASHCARDS],
+    glossary: [...OP1_GLOSSARY, ...OP2_GLOSSARY, ...OP3_GLOSSARY, ...OP4_GLOSSARY, ...OP5_GLOSSARY, ...OP6_GLOSSARY],
     labs: OP_LABS,
     ranks: OP_RANKS,
     exam: {

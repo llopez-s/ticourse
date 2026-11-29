@@ -112,6 +112,25 @@ export const OP_SECTIONS: SectionMeta[] = [
     },
   },
   {
+    id: 'op5',
+    track: 'opo',
+    num: 5,
+    title: 'Identidad corporativa',
+    short: 'Identidad',
+    subtitle:
+      'Directorios y LDAP, Active Directory (bosque, OU, roles FSMO, grupos y GPO), Kerberos y la seguridad del dominio, identidad en la nube y federación (Entra ID, SAML, OAuth, OIDC, SCIM), MFA, modelos de control de acceso y acceso condicional.',
+    domain: 'Identidad corporativa',
+    icon: '🔑',
+    boss: {
+      codename: 'LLAVE MAESTRA',
+      adversary: 'LA CUENTA QUE NADIE DIO DE BAJA',
+      flavor:
+        'Un jueves, nadie del Consorcio Provincial de Arcedo puede entrar en la aplicación de nóminas y una cuenta de servicio se bloquea una y otra vez. A la vez, la Gerencia estudia llevar el correo a la nube «sin que cambie nada para nadie». Alguien tiene que saber quién es quién en el dominio, qué cuenta abre qué puerta y cuál de ellas lleva meses abriendo puertas que ya no le tocan.',
+      dossier:
+        'LA CUENTA QUE NADIE DIO DE BAJA, deshabilitada. La aplicación de nóminas consulta el directorio cifrado y con una cuenta que solo puede leer, la contraseña de servicio cambia con un procedimiento y no con prisas, y cada persona que administra entra con su cuenta adm y su segundo factor. En la revisión de accesos queda una línea subrayada: «svc-antiguo-registro: último uso, hace catorce meses».',
+    },
+  },
+  {
     id: 'op6',
     track: 'opo',
     num: 6,

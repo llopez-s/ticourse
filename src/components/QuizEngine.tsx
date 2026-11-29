@@ -187,16 +187,16 @@ export default function QuizEngine({
               }`}
             >
               <div className="mb-1 text-sm font-medium text-slate-200">
-                {r.ok ? '✅' : '❌'} {r.q.prompt}
+                {r.ok ? '✅' : '❌'} {md(r.q.prompt)}
               </div>
               {!r.ok && (
                 <div className="text-xs text-rose-300">
                   Tu respuesta:{' '}
-                  {r.chosen >= 0 ? r.q.choices[r.chosen] : '(sin responder)'}
+                  {r.chosen >= 0 ? md(r.q.choices[r.chosen]) : '(sin responder)'}
                 </div>
               )}
               <div className="text-xs text-emerald-300">
-                Correcta: {r.q.choices[r.q.answer]}
+                Correcta: {md(r.q.choices[r.q.answer])}
               </div>
               <div className="mt-1 text-xs leading-relaxed text-slate-400">
                 {md(r.q.explain)}
@@ -308,7 +308,7 @@ export default function QuizEngine({
           {q.domain}
         </div>
         <p className="mb-4 font-medium leading-relaxed text-slate-100">
-          {q.prompt}
+          {md(q.prompt)}
         </p>
 
         <div className="flex flex-col gap-2">
@@ -335,7 +335,7 @@ export default function QuizEngine({
                 disabled={submitted}
                 onClick={() => setChosen(origIdx)}
               >
-                {c}
+                {md(c)}
               </button>
             );
           })}

@@ -249,7 +249,7 @@ function CheckBlock({
       <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-400">
         {q.optional ? 'Práctica complementaria · opcional' : '⚡ Checkpoint'}
       </div>
-      <p className="mb-3 font-medium text-slate-100">{q.q}</p>
+      <p className="mb-3 font-medium text-slate-100">{md(q.q)}</p>
       <div className="flex flex-col gap-2">
         {q.choices.map((c, i) => {
           let cls =
@@ -273,7 +273,7 @@ function CheckBlock({
               disabled={submitted}
               onClick={() => setChosen(i)}
             >
-              {c}
+              {md(c)}
             </button>
           );
         })}
