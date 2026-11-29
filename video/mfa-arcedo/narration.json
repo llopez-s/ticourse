@@ -165,7 +165,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Supuesto: en nóminas, «Prepara» y «Aprueba» son excluyentes (estática). Se crea «Revisión», con el permiso de aprobar asignado directamente, sin herencia.",
+        "scenario": "Supuesto: en nóminas, «Prepara» y «Aprueba» son excluyentes (estática) y esa regla no se toca. Se crea «Revisión», con aprobar asignado directo, sin herencia.",
         "q": "¿Puede asignárselo el sistema a quien ya tiene «Prepara»?",
         "options": [
           "No, porque la separación estática lo impide",

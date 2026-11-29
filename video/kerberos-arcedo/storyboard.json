@@ -142,7 +142,7 @@
       "title": "¿Qué llave se cambia?",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: la bolsa de fichas del kerberoasting a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (AES y no RC4 en sus tickets de servicio) y en `trap-3` la trampa (restablecer krbtgt). Vuelve la feria con dos sellos, uno sobre la pulsera, «krbtgt · sella los TGT», y otro sobre la ficha, «cuenta del servicio · sella el ticket de servicio · aquí ataca el kerberoasting · Microsoft: AES ayuda (helps protect)» (`rule-c`), y entra la tarjeta. Fuente pequeña: «Microsoft, Detect and remediate RC4 usage in Kerberos (2026-02-06)»",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: la bolsa de fichas del kerberoasting a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (AES y no RC4 en sus tickets de servicio) y en `trap-3` la trampa (restablecer krbtgt). Vuelve la feria con dos sellos, uno sobre la pulsera, «krbtgt · sella los TGT», y otro sobre la ficha, «cuenta del servicio · sella el ticket de servicio · aquí ataca el kerberoasting · Microsoft: AES ayuda a protegerse» (`rule-c`), y entra la tarjeta. Fuente pequeña: «Microsoft, Detect and remediate RC4 usage in Kerberos (2026-02-06)»",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -221,7 +221,7 @@
       "title": "Recogemos la feria",
       "targetSec": 34,
       "wordBudget": 92,
-      "goal": "Cinco ideas, cada una con su icono (la pulsera y la ficha con sus dos sellos · la nota con el reloj · la ventanilla 1 con el carné y el 88 UDP/TCP · la bolsa de fichas con un candado AES y una llamada en sombra · la llave maestra en su caja) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «En esta feria, la contraseña nunca sale del puesto. Solo viajan papeles sellados» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "goal": "Cinco ideas, cada una con su icono (la pulsera y la ficha con sus dos sellos · la nota con el reloj · la ventanilla 1 con el carné y el 88 UDP/TCP · la bolsa de fichas con un candado AES y una llamada en sombra · la llave maestra en su caja) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Para entrar, la contraseña no viaja. Lo que viaja son pulseras, fichas y notas cifradas» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
