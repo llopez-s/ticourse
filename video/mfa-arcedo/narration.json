@@ -1,0 +1,307 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "laptop": "typing",
+    "fake": "glitch",
+    "key": "lock",
+    "gg": "ding",
+    "decide": "ping2"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {laptop}Para teletrabajar, en el Consorcio de Arcedo se entra con contraseña y un segundo factor. {fake}Pero no todo segundo factor aguanta una página falsa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}El tema es la identidad. {promise}Qué segundo factor no se deja engañar, quién decide lo que abres y cómo serían unas reglas con condiciones.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-factores",
+      "text": "<clear> {types}Un factor es una prueba de que eres tú. Algo que sabes, algo que tienes, como el móvil, o algo que eres, como la huella.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-factores",
+      "text": "<steady> {levels}Una guía técnica mide la autenticación en tres niveles. {aal2}El uno se conforma con un factor. El dos pide dos distintos, y ojo, la huella nunca cuenta sola.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-factores",
+      "text": "<engaging> {aal3}Y el tres, un autenticador criptográfico cuya clave no sale del aparato, y que resista el phishing.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-factores",
+      "text": "<thoughtful> {typed}Resistir el phishing es no depender de que notes la página falsa. {sms}Un código por SMS, o el de una aplicación, lo teclearías igual en la falsa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-factores",
+      "text": "<warm> {key}Una llave de seguridad, en cambio, es como la de tu portal, que solo gira en su cerradura.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-factores",
+      "text": "<steady> {rp}Queda atada al dominio donde la registraste, como las claves de acceso, y en otro sitio no sirve.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Lo que se teclea a mano no resiste el phishing",
+        "at": "rp",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Ahí va la primera. Un servicio quiere el nivel dos con dos autenticadores de un solo factor. ¿Qué pareja le vale?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Un servicio quiere llegar a AAL2 (NIST SP 800-63B-4) combinando dos autenticadores de un solo factor cada uno.",
+        "q": "¿Qué pareja le vale?",
+        "options": [
+          "Una contraseña y la huella dactilar",
+          "Dos contraseñas distintas",
+          "Una contraseña y un código de una aplicación del móvil",
+          "La huella dactilar y el reconocimiento facial"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Uno se sabe y el otro se tiene: un código de un solo uso es algo que tienes",
+        "trapWhy": "La huella nunca va sola: con dos de un factor, uno tiene que ser algo que tienes",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Contraseña y código de la aplicación. Uno lo sabes, y el otro lo llevas en el móvil.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Contraseña y huella son factores distintos, sí. Pero con dos de un factor, uno tiene que ser algo que tienes. {rule-a}La huella sola nunca cuenta.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Nivel 2 con dos de un factor: uno, algo que tienes",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-modelos",
+      "text": "<clear> {who}Ya has entrado. ¿Y qué puedes abrir? Hay cuatro formas de decidirlo.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-modelos",
+      "text": "<steady> {dac}En el discrecional decide el dueño del fichero. {mandatory}En el control de acceso obligatorio, una autoridad central, con etiquetas de sensibilidad.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-modelos",
+      "text": "<calm> {attrs}En el de atributos, una política que mira quién eres, qué pides y desde dónde.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-modelos",
+      "text": "<engaging> {roles}Y en el control por roles, los permisos van al rol, y las personas, al rol.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-modelos",
+      "text": "<warm> {gg}El Consorcio hace algo parecido con sus grupos. Para darte acceso a nóminas, te meten en el grupo del área.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-modelos",
+      "text": "<thoughtful> {sod}Los roles permiten separar funciones, como en un banco, donde el cajero no puede ser también su supervisor.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-modelos",
+      "text": "<firm> {static}Si nadie puede tener asignados los dos roles, la separación es estática.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<intrigued> {q2}Un supuesto en nóminas. Un rol prepara la nómina, otro la aprueba, y la separación estática impide dárselos a la misma persona. Alguien crea un rol nuevo, de revisión, que también aprueba. ¿Se lo puede asignar a quien prepara?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: en nóminas, los roles «Prepara» y «Aprueba» son excluyentes por separación estática. Se crea el rol «Revisión», que incluye aprobar.",
+        "q": "¿Puede asignárselo el sistema a quien ya tiene «Prepara»?",
+        "options": [
+          "No, porque la separación estática lo impide",
+          "Sí, porque la regla solo excluye los dos roles originales",
+          "Solo si no activa los dos roles en la misma sesión",
+          "Solo si antes le retiran el rol «Prepara»"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "La regla excluye dos roles, no un permiso: el rol nuevo cuela el de aprobar",
+        "trapWhy": "La regla estática solo excluye los roles declarados, y «Revisión» no lo es",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Sí. La regla solo excluye los dos roles de antes, y ese es nuevo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}El no parece lo seguro, pero la regla prohíbe juntar roles, no permisos. {rule-b}Un tercer rol con el permiso que choca abre el agujero.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Un tercer rol con el permiso que choca rompe la separación",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-condicional",
+      "text": "<calm> {cloud}Lo último es un supuesto, porque el Consorcio no tiene hoy el correo en la nube. {ifthen}Si lo tuviera, podría poner reglas del tipo si pasa esto, exige aquello.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-condicional",
+      "text": "<clear> {signals}Miran señales, como quién eres, desde dónde entras, con qué equipo y cuánto riesgo hay. {decide}Y deciden. Bloquean, o te dejan entrar exigiendo algo más.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-condicional",
+      "text": "<warm> {porter}Como el portero de unas oficinas, que te deja pasar, te pide algo más o te para. A quien pasa le da un pase, el token.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-condicional",
+      "text": "<steady> {name}Es el acceso condicional, y actúa después del primer factor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-condicional",
+      "text": "<engaging> {report}Para estrenar una regla, se pone en solo informe. El portero apunta a quién habría parado, pero deja pasar a todos.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-condicional",
+      "text": "<firm> {emergency}Y de las reglas que bloquean quedan fuera al menos dos cuentas de emergencia, solo en la nube.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}Un detalle que pilla a muchos, sin salir del supuesto. Una regla activa pide al grupo de administración un factor resistente al phishing. Meten en el grupo a un técnico con la sesión abierta, y no le piden la llave. ¿Por qué?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft",
+        "objective": "Identidad",
+        "scenario": "Supuesto en Entra ID: una directiva activa exige MFA resistente al phishing al grupo de administración. Entra en él un técnico con la sesión abierta.",
+        "q": "¿Por qué no se le pide aún su llave?",
+        "options": [
+          "No queda sujeto a la directiva hasta tener un token nuevo",
+          "La frecuencia de inicio de sesión lo aplaza 90 días",
+          "El acceso condicional se evalúa antes del primer factor",
+          "La directiva solo afecta a las cuentas creadas después"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Quien entra en un grupo no queda sujeto a sus directivas hasta obtener un token nuevo",
+        "trapWhy": "Los 90 días son la frecuencia de inicio de sesión por defecto, otra cosa",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Porque las reglas del grupo no le alcanzan hasta que tenga un token nuevo. Sigue con el pase de antes.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Los noventa días son otra cosa, la frecuencia de inicio de sesión por defecto. {pass}Las reglas de un grupo llegan con el token nuevo.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Entrar en un grupo: sus directivas, con un token nuevo",
+        "at": "pass",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-cierre",
+      "text": "<cheerful> {recap}Para el bolsillo. {rule-1}Lo que tecleas se lo puedes dar a una página falsa, y la llave atada a su sitio, no.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-cierre",
+      "text": "<clear> {rule-2}Un tercer rol puede colarse entre dos funciones separadas.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-cierre",
+      "text": "<steady> {rule-3}Y cada regla nueva se estrena en solo informe.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-cierre",
+      "text": "<engaging> {phrase}Un buen segundo factor no depende de que notes el engaño. {next}Lo que falta lo tienes {endcard}en las preguntas de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

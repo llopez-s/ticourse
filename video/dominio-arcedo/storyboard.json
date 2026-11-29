@@ -1,0 +1,238 @@
+{
+  "title": "Active Directory: un archivador, un talonario y un museo",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 578,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Bosque, dominio y cajones"
+    },
+    {
+      "n": 2,
+      "title": "Cinco tareas de un solo dueño"
+    },
+    {
+      "n": 3,
+      "title": "Personas, equipos y permisos"
+    },
+    {
+      "n": 4,
+      "title": "Qué directiva gana"
+    },
+    {
+      "n": 5,
+      "title": "Contraseñas y bloqueo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Una cuenta antes del primer día",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. La sede de noche, con un puesto apagado en una mesa vacía (`building`). Sobre el puesto aparecen, una tras otra, tres fichas: «cuenta · CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example», «grupos · GG-<área>» y «directivas» (`account`); en pequeño, «Ana Ruiz · persona de ejercicio, sin cargo». Título «Active Directory: dominio, roles, grupos y directivas» (`title`, antes de los 12 s) con la nota «Active Directory Domain Services · valor del fabricante: Microsoft» y la promesa en tres chips, los mismos que dice la voz: «cómo se ordena · quién manda en cada cosa · qué regla gana» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "building",
+        "account",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-estructura",
+      "chapter": 1,
+      "title": "Los cajones del archivador",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "goal": "Esquina fija durante todo el capítulo: «valor del fabricante: Microsoft». Un gran contorno rotulado «bosque · comparten esquema, configuración y catálogo global» y, dentro, una línea «esquema = definiciones de clases y atributos» (`forest`). Dentro del bosque, un solo recuadro «dominio · partición del bosque · autentica · todos sus DC son iguales» (`domain`); el recuadro se rotula «ad.arcedo.example · NetBIOS ARCEDO · DN base DC=ad,DC=arcedo,DC=example · un solo dominio · sin dominios hijos ni confianzas» (`one`). La imagen, rotulada «imagen · no es el Consorcio»: un archivador metálico de cajones (`drawers`); a un cajón se le pega una hoja de instrucciones (`rules`) y su llave pasa a la mano de una persona (`key`). Rótulo «OU (unidad organizativa) · aplicar directiva de grupo · delegar autoridad (con las ACL de la OU)» (`ou`) y entra la tarjeta. El archivador se convierte en el árbol de OU del Consorcio, con su DN base arriba: «OU=Personal (OU=Sede, OU=Oficinas) · OU=Equipos (OU=Puestos, OU=Servidores) · OU=Cuentas de servicio (svc-<aplicación>) · OU=Administracion (adm-<nombre>; sin tilde en el DN) · OU=Grupos (GG-<área>, DL-<recurso>-<permiso>)»; cada rama se ilumina como un cajón aparte (`tree`). La voz nombra solo tres ramas; el árbol entero va en pantalla",
+      "requiredCues": [
+        "forest",
+        "domain",
+        "one",
+        "drawers",
+        "rules",
+        "key",
+        "ou",
+        "tree"
+      ]
+    },
+    {
+      "id": "s03-nombres",
+      "chapter": 1,
+      "title": "Dos nombres y un número",
+      "targetSec": 34,
+      "wordBudget": 92,
+      "goal": "Una tarjeta de cuenta con tres líneas que se rellenan. «sAMAccountName · ana.ruiz · 20 caracteres o menos · pensado para clientes antiguos» (`name`). «UPN (userPrincipalName) · ana.ruiz@arcedo.example · prefijo@sufijo · único en todo el bosque · sufijo UPN alternativo arcedo.example, igual que el correo» (`upn`). «SID (security identifier) · SID del dominio + RID · lo asigna el DC con un RID de su bloque», con el número dibujado como una fila de bloques sin cifras reales (`sid`). La imagen, rotulada «imagen · no es el Consorcio»: dos carnés de socio de un club con el mismo nombre y números distintos (`club`). Esquina: «valor del fabricante: Microsoft»",
+      "requiredCues": [
+        "name",
+        "upn",
+        "sid",
+        "club"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 1,
+      "title": "El socio que vuelve",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 1 (`q1`, «Esta va de alguien que se fue y vuelve»). El panel tapa la escena, así que el fondo se queda quieto: dos carnés de socio a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (otra entidad de seguridad, con otro SID) y aparece, en pequeño, «una cuenta borrada y creada de nuevo con el mismo nombre es otra entidad de seguridad · el SID nunca se reutiliza · valor del fabricante: Microsoft»; en `trap-1`, la trampa (nombre y UPN iguales). La regla en una línea (`rule-a`) y entra la tarjeta. La persona no tiene nombre ni cuenta en pantalla; la escena es un ejemplo, no un hecho del Consorcio",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s05-roles",
+      "chapter": 2,
+      "title": "La oficina de los impresos",
+      "targetSec": 62,
+      "wordBudget": 167,
+      "goal": "Esquina fija durante todo el capítulo: «valor del fabricante: Microsoft». DC1 y DC2 en el CPD, con sus direcciones 10.20.72.11 y 10.20.72.12; un cambio entra por cualquiera de los dos y viaja al otro (`multi`). Dos cambios chocan y gana el último, con el rótulo «multimaestro · gana la última escritura (KB 197132)» (`last`). La imagen, rotulada «imagen · no es el Consorcio»: una oficina donde varias personas rellenan impresos (`office`); en un despacho aparte, una sola persona guarda el modelo de impreso y un montón de talonarios numerados (`model`). Rótulo «roles FSMO (Flexible Single Master Operations) · operaciones de maestro único · cinco» y la tabla de los cinco: «maestro de esquema · bosque (literal: uno por bosque)», «maestro de nombres de dominio · bosque (deducido)», «maestro RID · dominio (literal: uno por dominio)», «emulador de PDC · dominio (deducido)», «maestro de infraestructura · dominio (deducido)» (`roles`). Se ilumina el maestro de esquema, «único DC que puede modificar el esquema», y el modelo de impreso se cierra con candado (`seal`). Se ilumina el maestro RID, «reparte bloques de 500 RID a los DC del dominio» (`rid`). Se ilumina el emulador de PDC: «autoridad horaria (toma la hora de NTP1 y NTP2) · recibe con preferencia los cambios de contraseña · procesa el bloqueo de cuentas» (`pdc`) y entra la tarjeta. Los cinco roles se van a DC1, con la columna «En el Consorcio: DC1» (`dc1`). DC1 y DC2 llevan los dos la etiqueta «catálogo global · réplica parcial de solo lectura de los demás dominios · TCP 3268 y 3269 (cuál lleva SSL lo dice IANA, no la tabla de Microsoft)» y, en pequeño, «maestro de infraestructura en un catálogo global: sin problema, porque los dos DC lo son» (`gc`)",
+      "requiredCues": [
+        "multi",
+        "last",
+        "office",
+        "model",
+        "roles",
+        "seal",
+        "rid",
+        "pdc",
+        "dc1",
+        "gc"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Una mañana sin DC1",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 2 (`q2`, «Ahora, una mañana sin el primer controlador»). Fondo quieto: DC1 apagado y DC2 encendido, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (ampliar el esquema) y el modelo de impreso con candado vuelve un instante; en `trap-2`, la trampa (dar de alta una cuenta). Al final, DC2 arranca una hoja de su propio talonario, con la nota «el DC pide los RID en bloques de 500 · el SID nuevo = SID del dominio + un RID de su bloque» (`talon`). La escena es un supuesto: DC1 no se ha averiado y mover sus roles solo existe como supuesto (canon §7f)",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "talon"
+      ]
+    },
+    {
+      "id": "s07-grupos",
+      "chapter": 3,
+      "title": "El pase del museo",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Dos columnas: «seguridad · listas de permisos y derechos de usuario (también sirven para correo)» y «distribución · solo listas de correo · no dan permisos» (`types`). Debajo, la tabla de ámbitos con su esquina «valor del fabricante: Microsoft»: «global · cuentas y globales del mismo dominio · permisos en cualquier dominio del bosque», «universal · cuentas, globales y universales del bosque», «local de dominio · admite globales · permisos solo en su dominio» (`scopes`). La imagen, rotulada «imagen · no es el Consorcio»: la taquilla de un museo con una lista de pases, no de nombres (`museum`); un club entero recibe un solo pase (`pass`). La cadena del Consorcio, de izquierda a derecha: «cuentas · GG-Nominas (global, por área) · DL-NOM-Lectura (local de dominio, por recurso y permiso) · carpeta de nóminas: lectura a DL-NOM-Lectura», dibujada con trazos, sin símbolos de flecha (`agdlp`), y entra la tarjeta. Una persona nueva entra en GG-Nominas y la lista de permisos de la carpeta no cambia (`join`). Rótulo «AGDLP · Accounts, Global, Domain Local, Permissions · práctica habitual y convención del Consorcio · no es término de Microsoft» (`habit`)",
+      "requiredCues": [
+        "types",
+        "scopes",
+        "museum",
+        "pass",
+        "agdlp",
+        "join",
+        "habit"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "Una carpeta nueva",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 3 (`q3`, «Llega una carpeta nueva»). Fondo quieto: una carpeta nueva junto a la de nóminas, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (un local de dominio nuevo con GG-Nominas dentro) y la cadena de s07 se repite con un local nuevo rotulado «local de dominio nuevo · por recurso y permiso» (sin nombre: el vídeo no inventa uno); en `trap-3`, la trampa (lectura directa a GG-Nominas). Nota final: «permisos, solo a los locales de dominio · convención del Consorcio» (`step`). La carpeta de recibos antiguos es un ejemplo, no un recurso fijado del Consorcio",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "step"
+      ]
+    },
+    {
+      "id": "s09-directivas",
+      "chapter": 4,
+      "title": "Instrucciones en cascada",
+      "targetSec": 62,
+      "wordBudget": 167,
+      "goal": "Esquina fija durante todo el capítulo: «valor del fabricante: Microsoft · Group Policy processing». Un paquete rotulado «GPO (Group Policy Object) · se vincula a un sitio, a un dominio o a una OU» (`gpo`). Cuatro capas que se apilan en orden: «1 · local», «2 · sitio», «3 · dominio» (`order`) y «4 · OU, de la padre a la hija» (`ou2`). Cada capa tapa en parte a la anterior y queda arriba la más cercana, con el rótulo «gana el contenedor más cercano · LSDOU: regla mnemotécnica de uso común, no de Microsoft» (`near`), y entra la tarjeta. Vuelve el archivador de s02, rotulado «imagen · no es el Consorcio», con hojas de instrucciones en la puerta de la sala, en el mueble y en cada cajón; si chocan, queda arriba la del cajón (`cabinet`). Una hoja de la puerta de la sala recibe el sello «obligatoria» y el rótulo «Exigido (Enforced) · propiedad del vínculo» (`enforced`). En un cajón se cuelga un cartel «aquí no llegan las de arriba», con el rótulo «bloquear la herencia · propiedad del contenedor» (`block`), y la norma sellada lo atraviesa: «Exigido prevalece sobre el bloqueo de herencia» (`pierce`). Abajo, en pequeño, otras reglas: «equipo gana a usuario · filtrado de seguridad y filtro WMI · clientes cada 90 min + hasta 30 aleatorios, DC cada 5 min». Al final, el árbol de OU del Consorcio con OU=Puestos y OU=Servidores separadas y el rótulo «qué GPO hay vinculadas: no fijado» (`fact`)",
+      "requiredCues": [
+        "gpo",
+        "order",
+        "ou2",
+        "near",
+        "cabinet",
+        "enforced",
+        "block",
+        "pierce",
+        "fact"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "Dos en el mismo cajón",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 4 (`q4`, «Dos directivas en el mismo cajón»). Fondo quieto: el cajón de OU=Puestos con dos hojas dentro, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (orden de vínculo 1); en `trap-4`, la trampa (orden 2). La regla en una línea, «en un mismo contenedor, tiene precedencia el orden de vínculo más bajo» (`rule-d`), y entra la tarjeta. La escena es un supuesto: qué GPO hay vinculadas a OU=Puestos no está fijado",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-claves",
+      "chapter": 5,
+      "title": "Sin alarma de fábrica",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Una tabla de dos columnas que se rellena por filas. Cabeceras: «valor por defecto · Default Domain Policy · valor del fabricante: Microsoft, documentación archivada» y «directiva del Consorcio · decisión propia» (`defaults`). Filas: «longitud mínima · 7 (recomienda 8 o más) · 12», «umbral de bloqueo · 0 = la cuenta no se bloquea nunca · 10 intentos», con un golpe de color en el 0 (`zero`), y entra la tarjeta. «duración del bloqueo · no definido · 15 min», «restablecer el contador · no definido · 15 min» y «historial · 24 · 24»; vigencia y complejidad, «sin fijar» en la columna del Consorcio (`consorcio`). Una nota sobre el 10 y el contador de 15: «recomendación de las líneas base de seguridad de Windows · no es valor por defecto» (`baseline`). Las cuentas adm-* en OU=Administracion, con «PSO de longitud mínima 15 · directivas de contraseña específicas (fine grained password policies) · PSO: sigla de uso común» y, en pequeño, «la ficha archivada de la GPO admite de 0 a 14; msDS-MinimumPasswordLength, de 0 a 255» (`pso`). El cajón de OU=Administracion del archivador de s02 con la PSO tachada encima y, al lado, la PSO enganchada a las cuentas y a un grupo sin rotular (`notou`)",
+      "requiredCues": [
+        "defaults",
+        "zero",
+        "consorcio",
+        "baseline",
+        "pso",
+        "notou"
+      ]
+    },
+    {
+      "id": "s12-p5",
+      "chapter": 5,
+      "title": "El grupo que vale",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 5 (`q5`, «Esta mezcla grupos y contraseñas»). Fondo quieto: las cuentas adm-* y tres grupos vacíos, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (grupo global de seguridad) con la nota «solo a grupos de seguridad globales y a objetos de usuario · valor del fabricante: Microsoft»; en `trap-5`, la trampa (local de dominio). La regla (`rule-e`) y entra la tarjeta. La escena es un supuesto: a qué se asigna la PSO de las adm-* no está fijado en el Consorcio (cuentas o grupo global)",
+      "requiredCues": [
+        "q5",
+        "ok-5",
+        "trap-5",
+        "rule-e"
+      ]
+    },
+    {
+      "id": "s13-cierre",
+      "chapter": 5,
+      "title": "Cinco cosas en un cajón",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "El archivador de s02 con un cajón abierto (`recap`). Entran cinco fichas, una por idea: «OU: directivas y delegación · la cuenta es su SID» (`rule-1`), «cinco roles FSMO, los cinco en DC1» (`rule-2`), «cuentas a globales, permisos a locales (AGDLP)» (`rule-3`), «gana lo más cercano, salvo lo exigido» (`rule-4`) y «por defecto, umbral 0 · 10/15/15 y PSO de 15: del Consorcio» (`rule-5`). La frase final, «para cambiar algo, un solo sitio» (`phrase`). Indicación hacia el cuestionario de la lección op5m2 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "rule-5",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

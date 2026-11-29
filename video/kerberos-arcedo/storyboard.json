@@ -1,0 +1,238 @@
+{
+  "title": "Kerberos: una feria, una pulsera y la llave maestra",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 554,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Una pulsera y una ficha"
+    },
+    {
+      "n": 2,
+      "title": "El carné, antes de la pulsera"
+    },
+    {
+      "n": 3,
+      "title": "La llave de cada servicio"
+    },
+    {
+      "n": 4,
+      "title": "NTLM y el canal"
+    },
+    {
+      "n": 5,
+      "title": "La llave maestra"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Un minuto sin contraseña en la red",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Un puesto de la VLAN 10 de la sede; reloj de pared en las 08:15. En la pantalla del puesto, la ventana de inicio de sesión con «ana.ruiz» y una contraseña tapada; a un lado, una ficha pequeña «Ana Ruiz · persona de ejercicio · CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example» (`login`). La ventana da paso a una carpeta compartida que se abre sola, con el rótulo «servidor de archivos · supuesto» (`share`). Entra el título «Kerberos: tickets, NTLM y defensas del dominio» (`title`, antes de los 12 s) y, debajo, una línea punteada del puesto al CPD, hacia dos controladores «DC1 · 10.20.72.11» y «DC2 · 10.20.72.12 · dominio ad.arcedo.example», con un candado tachado sobre la línea: «la contraseña no viaja». Promesa en tres chips, las mismas tres cosas que dice la voz: «qué se pide en cada paso · qué llave cierra cada cosa · cómo se protege el dominio» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "login",
+        "share",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-feria",
+      "chapter": 1,
+      "title": "Dos ventanillas y una feria",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "El puesto y DC1. De la contraseña sale una flecha que se queda en el puesto: «contraseña → clave derivada · la misma clave la tiene el controlador» (`nopass`). Dentro de DC1 (y de DC2, en gris) aparece una caja «KDC · centro de distribución de claves · corre en cada controlador (valor del fabricante: Microsoft)» con dos ventanillas: «servicio de autenticación» y «TGS · servicio de concesión de tickets» (`kdc`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: un recinto de ferias de noche, con una taquilla de entrada donde a alguien le ponen una pulsera tras enseñar el carné y una caseta de fichas junto a las atracciones (`fair`). Vuelve el esquema: de la primera ventanilla sale una pulsera con el rótulo «KRB_AS_REP (11) · TGT, ticket para pedir tickets» (`band`); la pulsera lleva un sello «cifrado con la clave de krbtgt · cuenta KRBTGT: no se puede borrar ni renombrar (valor del fabricante: Microsoft)» y un ojo tachado sobre la mano de Ana: «lo presenta, no lo lee» (`krbtgt`). De la segunda ventanilla sale una ficha: «KRB_TGS_REP (13) · ticket de servicio · para la carpeta» (`tgs`), sellada con «la clave de la cuenta del servicio» (`svckey`), y entra la tarjeta. Ana lleva la ficha al servidor de archivos: «KRB_AP_REQ (14)». Abajo, en fila, los tres intercambios con sus números: «AS-REQ 10 / AS-REP 11 · TGS-REQ 12 / TGS-REP 13 · AP-REQ 14 / AP-REP 15 (opcional)» y, en rojo pálido, «contraseña: en ningún mensaje» (`ap`). Fuente pequeña: «RFC 4120 §1.1, §3, §7.3 y §7.5.7»",
+      "requiredCues": [
+        "nopass",
+        "kdc",
+        "fair",
+        "band",
+        "krbtgt",
+        "tgs",
+        "svckey",
+        "ap"
+      ]
+    },
+    {
+      "id": "s03-autenticador",
+      "chapter": 1,
+      "title": "La nota con la hora",
+      "targetSec": 34,
+      "wordBudget": 92,
+      "goal": "La ficha viaja del puesto al servidor dentro del mensaje; una fotocopiadora la duplica al vuelo: «el ticket viaja tal cual · cifrado, pero se puede copiar (RFC 4120 §1.1)» (`copy`). Junto a la ficha aparece una nota pequeña con un reloj: «autenticador · marca de tiempo cifrada con la clave de sesión del ticket» (`note`, `auth`). Dos casillas se marcan: «tiene la clave de sesión · es de hace un momento» (`fresh`). Llega una segunda nota idéntica y el servidor la aparta con un sello «KRB_AP_ERR_REPEAT · 34 · Request is a replay» (`repeat`). Una nota con el reloj muy desviado se aparta también: «error 37, desfase de hora · lo viste en la lección op3m4» (`skew`). Cierre: ficha copiada sin nota fresca, con un candado cerrado: «sin autenticador nuevo, el ticket no abre nada»",
+      "requiredCues": [
+        "copy",
+        "note",
+        "auth",
+        "fresh",
+        "repeat",
+        "skew"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 1,
+      "title": "Un intruso con una copia",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo · supuesto» (lo dibuja el motor con `tag`). Fondo quieto: el servidor de archivos a media luz con una silueta que sostiene una copia de la ficha y de la nota, rótulo «supuesto · directiva Kerberos por defecto (valor del fabricante: Microsoft)». Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (autenticador repetido) y en `trap-1` la trampa (el ticket sigue vigente). Vuelve el servidor con dos columnas: «ticket · vigente hasta 600 minutos (valor del fabricante) · se puede copiar» y «autenticador · uno por entrada · repetido = error 34»; debajo, «1 minuto < 5 minutos de holgura: no es el 37» (`rule-a`), y entra la tarjeta",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s05-preaut",
+      "chapter": 2,
+      "title": "La taquilla pide el carné",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "El primer intercambio en grande: «KRB_AS_REQ · va en claro · lleva un nonce» y la respuesta «KRB_AS_REP · una parte cifrada con la clave de Ana» (`plain`). Una figura genérica, rotulada «atacante · ejemplo», pide respuestas «en nombre de otra cuenta» y se las lleva a un portátil desconectado con un diccionario: «ataque sin conexión a la clave derivada de la contraseña (RFC 4120 §3.1)» (`offline`). Vuelve la imagen de la feria («imagen · no es el Consorcio»): la taquilla mira el carné antes de sacar la pulsera (`idcard`). Esquema: el AS-REQ lleva ya una nota con reloj y candado: «PA-ENC-TIMESTAMP · padata tipo 2 · la hora cifrada con la clave del cliente · los clientes MUST soportarlo» (`preauth`). Una captura de ejemplo de tres líneas: «AS-REQ sin preautenticación → KRB_ERROR 25 KDC_ERR_PREAUTH_REQUIRED → AS-REQ con PA-ENC-TIMESTAMP», con el rótulo «normal, no es un fallo» (`err25`). En una esquina, pequeño: «solo mitiga · FAST (RFC 6113) la mete en un canal protegido · PKINIT (RFC 4556), con clave pública». Abajo: «KDC · puerto 88 · MUST aceptar UDP y TCP (RFC 4120 §7.2) · 464: cambio de contraseña (kpasswd)» (`port`) y, al final, «KRB_ERR_RESPONSE_TOO_BIG · 52 · repetir por TCP» (`big`)",
+      "requiredCues": [
+        "plain",
+        "offline",
+        "idcard",
+        "preauth",
+        "err25",
+        "port",
+        "big"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Un cortafuegos a medias",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: una oficina comarcal unida al CPD por la WAN, con un cortafuegos en medio rotulado «supuesto · 88/UDP permitido · 88/TCP bloqueado». Cuenta atrás de 5 s. En `ok-2` se marca la correcta (el reintento por TCP se corta) y en `trap-2` la trampa (el 464). Vuelve el esquema con el camino completo: «AS-REQ por UDP → KRB_ERROR 52 → AS-REQ por TCP → bloqueado» y, aparte, «464 · solo cambio de contraseña» (`rule-b`), y entra la tarjeta. Nota pequeña: «las oficinas no tienen controlador: autentican contra DC1 y DC2 por la WAN»",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-servicio",
+      "chapter": 3,
+      "title": "La ficha y su cuenta",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "La ficha de la carpeta, ampliada. Ana escribe en el TGS-REQ un nombre de servicio genérico «SPN del servicio de archivos · supuesto» (sin nombre de equipo) (`spn`); una línea lo une a una cuenta del directorio con el rótulo «SPN: nombre principal de servicio · registrado en una sola cuenta (valor del fabricante: Microsoft)» (`account`). Dentro de la ficha se abre un sobre: «PAC de Kerberos (Privilege Attribute Certificate) · grupos, credenciales adicionales, perfil y directiva · el servidor no pregunta al DC en cada conexión, salvo para validarlo (valor del fabricante: Microsoft, [MS-PAC])» (`pac`). Una mano anónima, rotulada «ataque · solo el nombre», guarda fichas en una bolsa y se aleja hacia un portátil desconectado: «kerberoasting · capturar tickets de servicio y romper su cifrado sin conexión · detalle en Security+ (sp4m8)» (`roast`). Tabla de cifrados: tachados «DES 1, 2, 3 · RC4-HMAC-EXP 24 (RFC 6649)» y «3DES 5, 7, 16 · RC4-HMAC 23 (RFC 8429) · RFC 4757: HISTORIC» (`ciphers`); en verde, «AES 17 y 18 (RFC 3962) · 19 y 20 (RFC 8009) · obligatorio en la 4120: el 18»; debajo, «Windows Server 2025: el KDC ya no emite TGT con RC4 (valor del fabricante: Microsoft)» y, más pequeño, «anunciado: dejar de suponer RC4 por defecto a finales del segundo trimestre de 2026 · la lección no comprueba si ya ha ocurrido» (`aes`)",
+      "requiredCues": [
+        "spn",
+        "account",
+        "pac",
+        "roast",
+        "ciphers",
+        "aes"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "¿Qué llave se cambia?",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: la bolsa de fichas del kerberoasting a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (AES y no RC4 en sus tickets de servicio) y en `trap-3` la trampa (restablecer krbtgt). Vuelve la feria con dos sellos, uno sobre la pulsera, «krbtgt · sella los TGT», y otro sobre la ficha, «cuenta del servicio · sella el ticket de servicio · aquí ataca el kerberoasting» (`rule-c`), y entra la tarjeta. Fuente pequeña: «Microsoft, Detect and remediate RC4 usage in Kerberos (2026-02-06)»",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s09-ntlm",
+      "chapter": 4,
+      "title": "Una llamada sin cara y un canal atado",
+      "targetSec": 54,
+      "wordBudget": 146,
+      "goal": "Rótulo «NTLM · lo conserva Windows · desafío y respuesta · el cliente no puede verificar al servidor (valor del fabricante: Microsoft)» (`ntlm`). La imagen rotulada «imagen · no es el Consorcio»: alguien contesta al móvil una llamada «de tu banco», con la silueta del otro lado en sombra (`bank`). Vuelve el esquema: el servidor de archivos devuelve un sobre al puesto, «KRB_AP_REP (15) · solo con MUTUAL-REQUIRED · repite la marca de tiempo del cliente», con el rótulo «autenticación mutua» (`mutual`). Una línea de tiempo con tres sellos distintos, para no confundir las palabras: «en desuso (junio de 2024) · LANMAN, NTLMv1 y NTLMv2 · siguen funcionando» · «retirado (noviembre de 2024) · NTLMv1, desde Windows 11 24H2 y Windows Server 2025» (`calendar`) y, en gris con «anunciado», «fase 2: IAKerb y Local KDC, segundo semestre de 2026 · fase 3: NTLM de red deshabilitado por defecto, sin fecha»; abajo, «recomendación: Negotiate, que intenta Kerberos» (`phase`), y entra la tarjeta. Cambio de plano a DC1 y DC2 con «LDAPS 636 · StartTLS 389 · certificado de la CA interna del Consorcio» (`ldap`). Una figura en medio de dos conexiones toma un sobre «autenticación NTLM» de una y lo mete en otra (`relay`); un cordón une la autenticación a su túnel TLS: «enlace de canal (channel binding) · ata la autenticación a esa sesión TLS · sobre todo contra la retransmisión de NTLM», y en pequeño «LdapEnforceChannelBinding: 0 Never · 1 When supported · 2 Always» y «firma LDAP: integridad, no confidencialidad · solo SASL sin TLS · no protege los binds simples (lección op5m1)» (`cbt`). Rótulo de esquina: «el canon no fija la versión de Windows Server de DC1 y DC2»",
+      "requiredCues": [
+        "ntlm",
+        "bank",
+        "mutual",
+        "calendar",
+        "phase",
+        "ldap",
+        "relay",
+        "cbt"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "Si ya va cifrado, ¿para qué?",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: DC1 y DC2 con su túnel TLS a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (ata la autenticación a la sesión TLS) y en `trap-4` la trampa (firmar cada operación). Vuelve el esquema con cuatro capas apiladas, como las documenta Microsoft: «firma LDAP · integridad, sin TLS» · «sellado SASL · confidencialidad» · «TLS · LDAPS 636 o StartTLS 389» · «enlace de canal · ata la autenticación a la sesión TLS», con la última resaltada y el rótulo «valor del fabricante: Microsoft» (`rule-d`), y entra la tarjeta",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-defensas",
+      "chapter": 5,
+      "title": "La llave maestra, fuera del llavero",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "goal": "El árbol del directorio con «OU=Administracion · cuentas adm-<nombre> · PSO con longitud mínima 15 (la del dominio, 12)» y «OU=Cuentas de servicio · svc-<aplicación>»; en una esquina, la ficha del incidente del registro de entrada (op6s2): «según el análisis preliminar, todo empezó con la contraseña robada de adm-reg» (`admins`). La imagen rotulada «imagen · no es el Consorcio»: una llave maestra separada en una caja fuerte y, al lado, un llavero de diario; una fila de puertas de pisos, cada una con una cerradura distinta (`keys`). Rótulo grande «propuesta, no hecho del canon · piezas documentadas por Microsoft» y un esquema del modelo de acceso empresarial: «plano de control (antes Tier 0) · plano de gestión y de datos (Tier 1) · acceso de usuarios y de aplicaciones (Tier 2) · desde un plano inferior no se controla uno superior», con una estación endurecida «estación de trabajo privilegiada · control de aplicaciones, Credential Guard, BitLocker, sin administrador local» (`planes`). Las cuentas adm-* entran en un recuadro «Protected Users · grupo global, RID 525 · sin NTLM · sin DES ni RC4 en la preautenticación · no se delegan · TGT no renovable más allá de 4 horas» (`protected`); una cuenta svc-* rebota con el rótulo «Microsoft: no meter cuentas de servicio ni de equipo» (`nosvc`). Tres filas de delegación: «sin restricciones · la alternativa insegura (Microsoft)» · «restringida · en la cuenta del servicio de entrada · S4U2Proxy» · «basada en recursos · en la cuenta del destino · desde Windows Server 2012», y debajo la casilla «Account is sensitive and cannot be delegated» marcada: «nunca se delega» (`deleg`). En los puestos de «OU=Puestos», un candado distinto en cada uno: «Windows LAPS · rota y guarda la contraseña del administrador local · contra el pass-the-hash y el movimiento lateral · BackupDirectory 2 = Active Directory (propuesta)» (`laps`); en los servidores, «gMSA · la contraseña la calcula el DC con claves del KDS · exige clave raíz KDS · dMSA desde Windows Server 2025» (`gmsa`). Cierre: «guía de recuperación del bosque · restablecer krbtgt dos veces · 10 horas entre ambas (la vida máxima de los tickets) · historial de 2 contraseñas» (`krbtgt2`) y, aparte y más pequeño, una pulsera falsa con el rótulo «ticket dorado · TGT falsificado con la clave de krbtgt · nombre de uso común · la documentación de esta lección no lo define ni lo liga a una mitigación»",
+      "requiredCues": [
+        "admins",
+        "keys",
+        "planes",
+        "protected",
+        "nosvc",
+        "deleg",
+        "laps",
+        "gmsa",
+        "krbtgt2"
+      ]
+    },
+    {
+      "id": "s12-p5",
+      "chapter": 5,
+      "title": "Una llave para todos los pisos",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · supuesto». Fondo quieto: la fila de puertas de pisos a media luz, todas con la misma cerradura, sin texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (Windows LAPS) y en `trap-5` la trampa (gMSA). Vuelven los puestos de «OU=Puestos», cada uno con su candado distinto, y aparte un servidor con su gMSA: «LAPS · administrador local de cada equipo» frente a «gMSA · cuenta de servicio del dominio» (`rule-e`), y entra la tarjeta",
+      "requiredCues": [
+        "q5",
+        "ok-5",
+        "trap-5",
+        "rule-e"
+      ]
+    },
+    {
+      "id": "s13-cierre",
+      "chapter": 5,
+      "title": "Recogemos la feria",
+      "targetSec": 34,
+      "wordBudget": 92,
+      "goal": "Cinco ideas, cada una con su icono (la pulsera y la ficha con sus dos sellos · la nota con el reloj · la taquilla con el carné y el 88 UDP/TCP · la bolsa de fichas con un candado AES y una llamada en sombra · la llave maestra en su caja) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Cuando un inicio de sesión falle, busca en qué ventanilla se ha quedado» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: el cuestionario de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "rule-5",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ask": "ping2",
+    "sniff": "alarm",
+    "starttls": "lock",
+    "found": "ding",
+    "anon": "error"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {app}La aplicación de nóminas del Consorcio de Arcedo no guarda las contraseñas de quien entra. {ask}Y aun así, sabe a quién dejar pasar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Porque se lo pregunta al directorio, en su idioma, LDAP. {promise}Aquí verás cómo se nombra a alguien, cómo se protege la conversación y cómo se comprueba una contraseña.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-arbol",
+      "text": "<clear> {tree}El directorio es un árbol. Arriba, el dominio del Consorcio, y debajo, cajones para personas, equipos y cuentas de servicio. {entry}Cada persona es una entrada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-arbol",
+      "text": "<warm> {seat}Tu sitio en un teatro se dice así. Butaca doce, fila ocho, platea. De lo concreto a lo general.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-arbol",
+      "text": "<engaging> {dn}A Ana Ruiz se la nombra igual. Ella, en Sede, en Personal, en el dominio. Ese camino entero es su nombre distinguido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-arbol",
+      "text": "<steady> {rdn}El primer trozo, solo ella, es su nombre distinguido relativo. Como la butaca doce, no se repite en su fila.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-arbol",
+      "text": "<thoughtful> {base}Para buscar, la aplicación dice desde qué cajón empieza. Eso es la base. {scope}Y hasta dónde baja, solo ese cajón, lo de justo debajo o todo. Eso es el ámbito.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-arbol",
+      "text": "<firm> {personal}Lo sensato es empezar en Personal y bajar hasta el fondo. Así salen las personas, y ningún equipo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Ahora, un cambio de butaca. Marta Gil se va de una oficina comarcal a la sede, y su entrada cambia de cajón. ¿Qué le pasa a su nombre?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Marta Gil pasa de una oficina comarcal a la sede. Su entrada se mueve de OU=Oficinas a OU=Sede, las dos bajo OU=Personal.",
+        "q": "¿Qué pasa con su DN y con su RDN?",
+        "options": [
+          "Cambian los dos",
+          "Cambia el DN, y el RDN sigue siendo CN=Marta Gil",
+          "No cambia ninguno, el DN se fija en el alta",
+          "Cambia el RDN, y el DN sigue igual"
+        ],
+        "answer": 1,
+        "trap": 2,
+        "why": "El DN es el RDN más el DN del padre. Si cambia el padre, cambia el DN",
+        "trapWhy": "El DN identifica la entrada sin ambigüedad, pero lleva dentro el camino",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Cambia el nombre distinguido, porque cambia el camino. El relativo, el suyo, sigue igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Un nombre fijo desde el alta sería un número de carné, y este no lo es. {rule-a}Es un camino, y si cambias de fila, cambia.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Mover la entrada a otra OU cambia el DN, no el RDN",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-canal",
+      "text": "<clear> {bind}Pasamos a la conversación. Antes de preguntar, la aplicación se presenta con nombre y contraseña. Eso es el bind.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-canal",
+      "text": "<serious> {plain}En el bind simple, la contraseña va tal cual. {sniff}Si nadie protege el camino, quien escuche el cable se la lleva.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-canal",
+      "text": "<warm> {cafe}En una cafetería, alguien dice en voz alta «a partir de ahora, en clave». Esa frase la oye la mesa de al lado. Lo demás, ya no.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-canal",
+      "text": "<engaging> {starttls}Eso hace StartTLS. Entras por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que pides es el cifrado. Antes de cualquier contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-canal",
+      "text": "<steady> {ldaps}La otra puerta es el seiscientos treinta y seis, cifrado desde el principio. {iana}Curiosamente, ninguna norma de LDAP lo define. Solo lo recoge el registro de puertos.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "StartTLS cifra la sesión del 389. El 636, desde el inicio",
+        "at": "ldaps",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-canal",
+      "text": "<thoughtful> {sign}Y firmar no es cifrar. La firma avisa si alguien toca el mensaje, pero deja leerlo. {simple}Así que un bind simple, solo dentro del cifrado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}Ponte en el lugar de quien escucha. Una aplicación entra por el trescientos ochenta y nueve, pide el cifrado, se lo dan y se presenta. Tú lo grabas todo. ¿Qué puedes leer?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Una aplicación abre sesión en el 389, pide StartTLS, se lo aceptan y después hace el bind. Alguien graba la sesión desde el primer paquete.",
+        "q": "¿Qué mensajes LDAP de esa sesión puede leer?",
+        "options": [
+          "Ninguno, todo va cifrado desde la conexión",
+          "Solo la petición de StartTLS y su respuesta",
+          "El bind con la contraseña y la búsqueda",
+          "Todos, porque el 389 es el puerto sin cifrar"
+        ],
+        "answer": 1,
+        "trap": 3,
+        "why": "TLS empieza tras la operación StartTLS. Solo esa petición y su respuesta van en claro",
+        "trapWhy": "El 389 empieza en claro, pero con StartTLS la misma sesión pasa a TLS",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Solo la petición de cifrado y su respuesta, la frase en voz alta. Lo demás ya va en clave.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto se pide. {rule-b}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Primero StartTLS, después el bind",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-binds",
+      "text": "<thoughtful> {who}Volvamos al principio. ¿Cómo comprueba la aplicación una contraseña que no guarda? En dos pasos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-binds",
+      "text": "<clear> {svc}Primero se presenta con su propia cuenta, de consulta, y busca a la persona por su usuario. {found}Así obtiene su nombre distinguido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-binds",
+      "text": "<engaging> {second}Después se presenta otra vez, con ese nombre y la contraseña tecleada. {yes}Si el directorio acepta, entra. Si no, se queda fuera.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-binds",
+      "text": "<curious> {empty}Pero ojo con la contraseña en blanco. Con un usuario bueno y sin contraseña, un directorio que lo permita contesta que sí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-binds",
+      "text": "<serious> {anon}Y ese sí no autentica a nadie. La sesión queda anónima. Es el bind no autenticado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-binds",
+      "text": "<firm> {fooled}Si la aplicación solo mira el sí, cree que ha entrado esa persona.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}Te dejo una puerta mal cerrada, fuera del Consorcio. Alguien pone el usuario de una compañera, deja la contraseña vacía y entra como ella. ¿Qué cambio en la aplicación lo evita?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "objective": "Identidad",
+        "scenario": "En otra organización, el servidor acepta un bind con DN y contraseña vacía. Alguien deja la contraseña en blanco y entra como una compañera.",
+        "q": "¿Qué cambio en la aplicación lo evita?",
+        "options": [
+          "Conectar por el 636 y comprobar el certificado",
+          "Comprobar que la búsqueda devuelve una sola entrada",
+          "Rechazar la contraseña vacía antes del segundo bind",
+          "Hacer el segundo bind con la cuenta de consulta"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Con DN y contraseña vacía el bind no autentica. El cliente debería impedirlo",
+        "trapWhy": "TLS protege el camino, pero no comprueba qué contraseña llega",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Rechazar la contraseña vacía antes del segundo paso. Y el directorio, por su parte, debería negarse a ese bind.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<calm> {trap-3}El seiscientos treinta y seis cifra el camino, pero no mira qué contraseña llega. {rule-c}Vacía y cifrada, sigue vacía.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "DN y contraseña vacía: bind no autenticado, sesión anónima",
+        "at": "rule-c",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-cierre",
+      "text": "<cheerful> {recap}Y cerramos la conversación. {rule-1}Una, a cada persona se la nombra por su camino, como a una butaca.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-cierre",
+      "text": "<clear> {rule-2}Dos, primero el cifrado y luego la contraseña. {rule-3}Y tres, un sí a una contraseña vacía no autentica a nadie.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-cierre",
+      "text": "<engaging> {phrase}Cada vez que alguien entra, la aplicación se presenta dos veces ante el directorio. Que no lo oiga la mesa de al lado. {next}Y la conversación sigue {endcard}en las preguntas de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}
