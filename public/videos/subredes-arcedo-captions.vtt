@@ -1,0 +1,636 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.967
+A una oficina del Consorcio de Arcedo
+le dan un bloque de direcciones.
+
+2
+00:00:05.967 --> 00:00:11.667
+Y ahí tienen que caber puestos,
+teléfonos, impresoras y un enlace.
+
+3
+00:00:11.667 --> 00:00:13.933
+Eso se hace con subredes.
+
+4
+00:00:13.933 --> 00:00:16.433
+Cuando acabes sabrás leer un prefijo,
+
+5
+00:00:16.433 --> 00:00:21.133
+repartir un bloque sin pisarte
+y qué pasa al salir a Internet.
+
+6
+00:00:22.000 --> 00:00:24.433
+Una dirección tiene dos partes.
+
+7
+00:00:24.433 --> 00:00:27.867
+Lo de la izquierda dice en qué
+red estás, y lo de la derecha,
+
+8
+00:00:27.867 --> 00:00:30.600
+qué equipo eres dentro de ella.
+
+9
+00:00:30.600 --> 00:00:32.933
+Es como una calle y un portal.
+
+10
+00:00:32.933 --> 00:00:36.100
+Y el prefijo, ese número
+detrás de la barra,
+
+11
+00:00:36.100 --> 00:00:39.100
+dice dónde acaba la calle
+y empieza el portal.
+
+12
+00:00:39.100 --> 00:00:42.767
+Mira un teléfono de la oficina,
+con barra veintiséis.
+
+13
+00:00:42.767 --> 00:00:45.200
+Una dirección tiene treinta y dos bits.
+
+14
+00:00:45.200 --> 00:00:48.900
+Aquí veintiséis son de red,
+y quedan seis para equipos.
+
+15
+00:00:48.900 --> 00:00:52.700
+Con seis bits salen sesenta
+y cuatro direcciones.
+
+16
+00:00:52.700 --> 00:00:56.967
+Pero la primera es el nombre de la red,
+como el cartel de la calle.
+
+17
+00:00:56.967 --> 00:01:01.600
+Y la última es la de difusión,
+un megáfono que oyen todos.
+
+18
+00:01:01.600 --> 00:01:06.833
+Ninguna de las dos se le da a un equipo,
+así que caben sesenta y dos.
+
+19
+00:01:08.033 --> 00:01:11.500
+Y ahora, el truco para no pasar a binario.
+
+20
+00:01:11.500 --> 00:01:15.867
+El prefijo también se escribe
+como cuatro números, que es la máscara.
+
+21
+00:01:15.867 --> 00:01:20.700
+Cada número es un octeto.
+Busca el que no está ni lleno ni a cero.
+
+22
+00:01:20.700 --> 00:01:23.633
+Aquí es el último, ciento noventa y dos.
+
+23
+00:01:23.633 --> 00:01:27.400
+Doscientos cincuenta y seis menos
+ese número te da el tamaño de bloque,
+
+24
+00:01:27.400 --> 00:01:29.167
+aquí sesenta y cuatro.
+
+25
+00:01:29.167 --> 00:01:32.967
+Y las redes empiezan de sesenta
+y cuatro en sesenta y cuatro.
+
+26
+00:01:32.967 --> 00:01:35.600
+El teléfono acaba
+en ciento cuarenta y uno,
+
+27
+00:01:35.600 --> 00:01:40.400
+así que cae en el bloque que empieza
+en ciento veintiocho. Esa es su red.
+
+28
+00:01:40.400 --> 00:01:43.333
+La siguiente red empieza
+en ciento noventa y dos.
+
+29
+00:01:43.333 --> 00:01:46.900
+Una menos, ciento noventa
+y uno, es la difusión,
+
+30
+00:01:46.900 --> 00:01:49.733
+y lo de en medio son los equipos.
+
+31
+00:01:50.633 --> 00:01:52.633
+A ver ese cálculo.
+
+32
+00:01:52.633 --> 00:01:56.567
+A un equipo de otra oficina le ponen una
+dirección que acaba en doscientos tres,
+
+33
+00:01:56.567 --> 00:01:57.533
+con barra veintiocho.
+
+34
+00:01:57.533 --> 00:02:02.700
+¿Cuál es la última dirección de su
+subred que puede llevar un equipo?
+
+35
+00:02:02.267 --> 00:02:07.267
+A) 10.20.9.207
+B) 10.20.9.208
+C) 10.20.9.254
+D) 10.20.9.206
+
+36
+00:02:07.433 --> 00:02:10.033
+La que acaba en doscientos seis.
+
+37
+00:02:10.033 --> 00:02:12.833
+Con barra veintiocho
+los bloques son de dieciséis,
+
+38
+00:02:12.833 --> 00:02:17.733
+y este va del ciento noventa
+y dos al doscientos siete.
+
+39
+00:02:17.733 --> 00:02:22.867
+La trampa es la que acaba en doscientos
+siete, la última del bloque.
+
+40
+00:02:22.867 --> 00:02:28.233
+Pero esa es el megáfono.
+La difusión es la siguiente red menos uno.
+
+41
+00:02:30.400 --> 00:02:35.467
+Ya sabes leer un prefijo, así que vamos
+a repartir el bloque de la oficina.
+
+42
+00:02:35.467 --> 00:02:39.067
+Hay que colocar cuatro cosas,
+y no son del mismo tamaño.
+
+43
+00:02:39.067 --> 00:02:41.467
+Piensa en cómo se carga un maletero.
+
+44
+00:02:41.467 --> 00:02:43.067
+Primero entra la maleta grande,
+
+45
+00:02:43.067 --> 00:02:46.767
+y cada cosa va en el hueco
+más justo que le sirve.
+
+46
+00:02:46.767 --> 00:02:48.967
+Lo más grande son los cien puestos.
+
+47
+00:02:48.967 --> 00:02:52.333
+En una barra veintiséis
+caben sesenta y dos,
+
+48
+00:02:52.333 --> 00:02:56.567
+así que necesitan una barra
+veinticinco, que es medio bloque.
+
+49
+00:02:56.567 --> 00:02:58.900
+Después, los cincuenta teléfonos.
+
+50
+00:02:58.900 --> 00:03:02.400
+Les vale una barra veintiséis,
+que empieza donde acaba la anterior,
+
+51
+00:03:02.400 --> 00:03:07.400
+en el ciento veintiocho.
+Es la subred del teléfono de antes.
+
+52
+00:03:07.400 --> 00:03:11.867
+Impresoras y equipos de gestión suman
+veinte, y les toca una barra veintisiete,
+
+53
+00:03:11.867 --> 00:03:12.967
+donde caben treinta.
+
+54
+00:03:12.967 --> 00:03:19.067
+Al enlace con la sede le basta
+una barra treinta, donde solo caben dos.
+
+55
+00:03:19.067 --> 00:03:24.167
+Cada subred ocupa el primer hueco libre
+que empieza en un múltiplo de su tamaño,
+
+56
+00:03:24.167 --> 00:03:29.567
+y por eso ninguna pisa a otra.
+Y aún sobran direcciones para crecer.
+
+57
+00:03:29.567 --> 00:03:35.367
+Repartir así, con prefijos
+de distinta longitud, se llama VLSM.
+
+58
+00:03:35.367 --> 00:03:41.200
+O sea, de mayor a menor, y a cada uno
+la subred más pequeña que le sirve.
+
+59
+00:03:42.067 --> 00:03:43.667
+Vamos con otra.
+
+60
+00:03:43.667 --> 00:03:47.933
+En otra oficina ya hay dos subredes
+repartidas, una barra veintiséis y,
+
+61
+00:03:47.933 --> 00:03:53.967
+pegada a ella, una barra veintisiete.
+Falta una para quince equipos de gestión.
+
+62
+00:03:53.967 --> 00:03:59.167
+¿Dónde va la subred más pequeña
+que sirve, sin pisar a las otras dos?
+
+63
+00:03:58.633 --> 00:04:03.633
+A) 10.20.9.96/28
+B) 10.20.9.96/27
+C) 10.20.9.64/27
+D) 10.20.9.128/25
+
+64
+00:04:03.967 --> 00:04:06.600
+En el noventa y seis,
+y con barra veintisiete.
+
+65
+00:04:06.600 --> 00:04:09.833
+Es el primer hueco libre, y caben treinta.
+
+66
+00:04:09.833 --> 00:04:14.767
+En el sesenta y cuatro cabría igual,
+pero ese sitio ya está ocupado.
+
+67
+00:04:14.767 --> 00:04:19.700
+Lo fácil es la barra veintiocho, con
+dieciséis direcciones para quince equipos.
+
+68
+00:04:19.700 --> 00:04:22.333
+Pero dos no se asignan y quedan catorce.
+
+69
+00:04:22.333 --> 00:04:26.567
+La más pequeña que sirva,
+y en un hueco libre.
+
+70
+00:04:28.800 --> 00:04:33.600
+Fíjate en que todas las direcciones
+de la oficina empiezan por diez.
+
+71
+00:04:33.600 --> 00:04:37.667
+Son privadas, de un bloque que cualquiera
+puede usar dentro de su red.
+
+72
+00:04:37.667 --> 00:04:40.567
+Son como las extensiones
+de una centralita.
+
+73
+00:04:40.567 --> 00:04:46.500
+La ciento uno existe en miles de empresas,
+y fuera del edificio no significa nada.
+
+74
+00:04:46.500 --> 00:04:52.667
+Hay tres bloques privados, y los tienes en
+pantalla. Ninguno se encamina en Internet.
+
+75
+00:04:52.667 --> 00:04:55.200
+Ojo con dos que se les parecen.
+
+76
+00:04:55.200 --> 00:04:59.533
+Una se la pone el propio equipo
+cuando nadie le da dirección.
+
+77
+00:04:59.533 --> 00:05:04.000
+Solo vale en su enlace,
+o sea, entre vecinos directos.
+
+78
+00:05:04.000 --> 00:05:09.033
+La otra es el equipo hablando
+consigo mismo, y nunca sale a la red.
+
+79
+00:05:09.800 --> 00:05:15.000
+Como una privada no llega a Internet, al
+salir hay que cambiarla por una pública.
+
+80
+00:05:15.000 --> 00:05:17.867
+De eso se encarga
+el encaminador de salida.
+
+81
+00:05:17.867 --> 00:05:22.067
+En la sede hay doscientos puestos
+y una sola dirección pública.
+
+82
+00:05:22.067 --> 00:05:24.667
+Así que todos salen con la misma.
+
+83
+00:05:24.667 --> 00:05:27.700
+¿Y cómo sabe luego
+de quién es cada respuesta?
+
+84
+00:05:27.700 --> 00:05:31.600
+Pues porque no cambia solo la dirección.
+
+85
+00:05:31.600 --> 00:05:37.433
+Cambia también el puerto de origen,
+y apunta cada cambio en una tabla.
+
+86
+00:05:37.433 --> 00:05:39.267
+Es la centralita otra vez.
+
+87
+00:05:39.267 --> 00:05:41.600
+Todos llaman fuera con el mismo número,
+
+88
+00:05:41.600 --> 00:05:45.900
+y ella apunta qué extensión
+hizo cada llamada.
+
+89
+00:05:45.900 --> 00:05:49.967
+Traducir dirección y puerto,
+muchos equipos por una sola pública,
+
+90
+00:05:49.967 --> 00:05:51.933
+se llama PAT.
+
+91
+00:05:51.933 --> 00:05:56.600
+Y cuando lo hace el operador con todos
+sus clientes, usa un bloque propio,
+
+92
+00:05:56.600 --> 00:05:59.933
+que no es privado ni tampoco público.
+
+93
+00:06:00.833 --> 00:06:02.200
+La tercera.
+
+94
+00:06:02.200 --> 00:06:06.400
+Dos puestos de la sede
+abren a la vez la misma web,
+
+95
+00:06:06.400 --> 00:06:09.900
+y por casualidad eligen
+el mismo puerto de origen.
+
+96
+00:06:09.900 --> 00:06:13.533
+Los dos salen por la única
+dirección pública.
+
+97
+00:06:13.533 --> 00:06:18.100
+¿Qué reescribe el encaminador
+para repartir luego las respuestas?
+
+98
+00:06:17.733 --> 00:06:22.733
+A) La dirección y el puerto de destino
+B) Solo la dirección de origen
+C) La dirección y el puerto de origen
+D) Solo el puerto de destino
+
+99
+00:06:22.900 --> 00:06:25.467
+La dirección y el puerto de origen.
+
+100
+00:06:25.467 --> 00:06:30.800
+El puerto nuevo es lo que apunta en su
+tabla, y con él reparte las respuestas.
+
+101
+00:06:30.800 --> 00:06:34.133
+Si has pensado en cambiar
+solo la dirección, normal,
+
+102
+00:06:34.133 --> 00:06:36.333
+es lo primero que se te ocurre.
+
+103
+00:06:36.333 --> 00:06:39.033
+Pero con una sola pública
+y el mismo puerto,
+
+104
+00:06:39.033 --> 00:06:42.367
+las dos respuestas volverían iguales.
+
+105
+00:06:44.400 --> 00:06:48.000
+Y nos falta el otro protocolo, IPv6.
+
+106
+00:06:48.000 --> 00:06:53.067
+Sus direcciones tienen ciento veintiocho
+bits, y se escriben en hexadecimal,
+
+107
+00:06:53.067 --> 00:06:54.933
+en ocho grupos.
+
+108
+00:06:54.933 --> 00:06:59.800
+Como son tan largas, se abrevian. Quitas
+los ceros a la izquierda de cada grupo.
+
+109
+00:06:59.800 --> 00:07:05.233
+Y una tira de ceros, solo una,
+se cambia por un doble dos puntos.
+
+110
+00:07:05.233 --> 00:07:10.500
+Aquí cada interfaz se pone ella misma
+una dirección que solo vale en su enlace.
+
+111
+00:07:10.500 --> 00:07:14.567
+Ningún encaminador la reenvía.
+Se llama link-local.
+
+112
+00:07:14.567 --> 00:07:20.033
+Para salir a Internet hace falta otra,
+la global, que sí se encamina allí.
+
+113
+00:07:20.033 --> 00:07:22.767
+Una interfaz puede tener las dos a la vez.
+
+114
+00:07:22.767 --> 00:07:27.867
+Y aquí no hay megáfono. En IPv6
+no existe la dirección de difusión.
+
+115
+00:07:27.867 --> 00:07:32.400
+Lo que hay son grupos, y solo
+te oyen los que están apuntados.
+
+116
+00:07:32.400 --> 00:07:37.867
+Eso es la multidifusión. Hasta preguntar
+quién tiene una dirección se hace así.
+
+117
+00:07:37.867 --> 00:07:42.733
+De eso se encarga NDP,
+que aquí hace el trabajo de ARP.
+
+118
+00:07:43.467 --> 00:07:45.100
+La última.
+
+119
+00:07:45.100 --> 00:07:49.267
+Un equipo con IPv6 tiene
+que enviar un aviso a todos
+
+120
+00:07:49.267 --> 00:07:54.000
+los nodos de su mismo enlace.
+¿A qué dirección lo envía?
+
+121
+00:07:53.500 --> 00:07:58.500
+A) A ff02::1, la multidifusión de todos los nodos del enlace
+B) A la dirección de difusión de su subred /64
+C) A fe80::1, la link-local reservada para todos los nodos
+D) A ::1, que representa a todos los equipos de la red
+
+122
+00:07:58.733 --> 00:08:01.800
+A la multidifusión de todos
+los nodos del enlace.
+
+123
+00:08:01.800 --> 00:08:05.800
+Es un grupo en el que están todos,
+y por eso llega a todos.
+
+124
+00:08:05.800 --> 00:08:10.500
+La difusión de la subred tienta,
+porque en IPv4 se hace así.
+
+125
+00:08:10.500 --> 00:08:14.267
+Pero en IPv6 esa dirección no existe.
+
+126
+00:08:17.100 --> 00:08:19.233
+Te llevas cuatro ideas.
+
+127
+00:08:19.233 --> 00:08:22.467
+Una, el tamaño de bloque
+sale de una resta,
+
+128
+00:08:22.467 --> 00:08:26.467
+y la difusión es la
+siguiente red menos uno.
+
+129
+00:08:26.467 --> 00:08:32.400
+Dos, al repartir, de mayor a menor
+y la subred más pequeña que sirva.
+
+130
+00:08:32.400 --> 00:08:37.500
+Tres, las privadas salen a Internet
+traducidas, con dirección y puerto.
+
+131
+00:08:37.500 --> 00:08:42.033
+Y cuatro, en IPv6 no hay
+difusión, hay grupos.
+
+132
+00:08:42.033 --> 00:08:46.000
+Y ante cualquier prefijo,
+empieza por el tamaño del bloque.
+
+133
+00:08:46.000 --> 00:08:49.867
+Ahora te toca a ti,
+con las preguntas de la lección.

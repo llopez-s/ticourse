@@ -2321,11 +2321,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "subredes-arcedo",
     "track": "opo",
     "lessonId": "op1m2",
-    "title": "subnetting",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/subredes-arcedo/video.json",
-    "chapters": []
+    "title": "Subredes a mano: una calle, un maletero y una centralita",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "oTPcjIaQG1M",
+    "poster": "videos/subredes-arcedo-poster.png",
+    "transcript": "videos/subredes-arcedo-transcript.txt",
+    "captions": "videos/subredes-arcedo-captions.vtt",
+    "durationSeconds": 530,
+    "verifiedAgainst": "videos/subredes-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "tlp-comunidades",
