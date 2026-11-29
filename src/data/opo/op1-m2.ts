@@ -228,6 +228,13 @@ Ejemplo 2 · 10.20.8.141/26
       },
     },
     {
+      t: 'video',
+      title: 'Subredes a mano: una calle, un maletero y una centralita',
+      youtube: 'oTPcjIaQG1M',
+      poster: 'videos/subredes-arcedo-poster.png',
+      transcript: 'videos/subredes-arcedo-transcript.txt',
+    },
+    {
       t: 'callout',
       kind: 'exam',
       title: 'Cómo cae en un examen',

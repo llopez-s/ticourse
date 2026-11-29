@@ -484,6 +484,9 @@ describe('lesson videos', () => {
     // wan-wifi-arcedo walks the MPLS lane against the VPN over Internet, channels 1-6-11 and the WLAN controller, after
     // op1m5's last check and before the wifi-security link
     expect(youtubeVideos.find((v) => v.block.youtube === '9lfwX1PgpaA')?.module).toBe('op1m5');
+    // subredes-arcedo reads a prefix, splits the office block with VLSM, exits with PAT and drops broadcast in IPv6,
+    // after op1m2's last check and before the exam callout
+    expect(youtubeVideos.find((v) => v.block.youtube === 'oTPcjIaQG1M')?.module).toBe('op1m2');
   });
 
   it('every video block points at relative public assets that exist', async () => {
