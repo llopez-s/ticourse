@@ -1,6 +1,6 @@
 # Canon · Consorcio Provincial de Arcedo (pista «Redes y ENS»)
 
-Registro de los hechos fijos del escenario que usan las lecciones del bloque 1 (`op1`, Redes de comunicaciones); los de los bloques 6 (§7b), 3 (§7c, Servicios de red), 4 (§7d, Balanceo y alta disponibilidad) y 2 (§7e, Infraestructuras de comunicaciones) se añadieron después.
+Registro de los hechos fijos del escenario que usan las lecciones del bloque 1 (`op1`, Redes de comunicaciones); los de los bloques 6 (§7b), 3 (§7c, Servicios de red), 4 (§7d, Balanceo y alta disponibilidad), 2 (§7e, Infraestructuras de comunicaciones) y 5 (§7f, Identidad corporativa) se añadieron después.
 Los guiones de vídeo se escriben contra este registro: lo que salga en pantalla tiene que coincidir con la lección.
 
 Última revisión: 2026-11-25, sobre la rama `video-redes-guiones` (commit `1f76b337`). Fuentes leídas enteras:
@@ -492,6 +492,48 @@ Datos del supuesto, no del Consorcio: el puerto 61702 del NAT, los SPI `0xc1a4e2
 
 - Jefe de `op2`: nombre en clave TÚNEL APAGADO, adversario EL RESPALDO QUE NADIE PROBÓ: una excavadora corta la fibra del operador, una oficina se queda sola y el túnel no levanta; a la vez, el teletrabajo tiene que aguantar desde el primer día (`src/data/opo/sections.ts:68`, `src/data/opo/sections.ts:69`, `src/data/opo/sections.ts:71`). Es la historia de `op2s2` más la de `op2s1`.
 - Al cerrar: el túnel negocia a la primera, el tráfico vuelve por el MPLS al repararse la fibra y cada persona que teletrabaja entra con su segundo factor; en la libreta del técnico del operador, «el cliente pidió una segunda fibra por otro trazado; presupuesto pendiente» (`src/data/opo/sections.ts:73`), como en el aviso de `op2s2`.
+
+## 7f. Identidad corporativa (bloque op5)
+
+Hechos que fija el bloque 5, «Identidad corporativa» (`op5m1`–`op5m5`, `opl5a`–`opl5c`, supuestos `op5s1` y `op5s2`, jefe
+de sección). El controlador fijó estas filas el 2026-11-29, **antes de escribir**, para que las piezas no se contradigan;
+las piezas añadirán sus citas y lo que no encaje irá a §9 desde el punto 99. Ya estaban fijados y no se tocan: el dominio
+`ad.arcedo.example`, DC1 `10.20.72.11` (emulador de PDC) y DC2 `10.20.72.12` (§7c), el RADIUS `10.20.72.60` (§7c), la
+política del teletrabajo (contraseña del dominio y segundo factor en otro dispositivo, §7e), la cuenta `adm-reg` y la VPN
+de administración (§7b, `op6s2`) y el correo propio `correo.arcedo.example` con reenvío de puertos (§7c). Todo lo de
+Active Directory y Entra ID es comportamiento del fabricante y va rotulado «valor del fabricante: Microsoft».
+
+### Directorio (decisión del controlador)
+
+| Hecho | Nota |
+|---|---|
+| Un bosque con un solo dominio, `ad.arcedo.example`; nombre NetBIOS `ARCEDO`; DN base `DC=ad,DC=arcedo,DC=example` | Sin dominios hijos ni confianzas con otras organizaciones: lo contrario es «supuesto» |
+| DC1 tiene los cinco roles FSMO; DC1 y DC2 son los dos catálogo global y servidores DNS (§7c) | Mover un rol a DC2 solo como «supuesto» o como paso de un supuesto |
+| Un solo sitio de Active Directory (la sede con su CPD). Las oficinas comarcales y Valdecierzo no tienen controlador: autentican contra DC1 y DC2 a través de la WAN | |
+| Árbol de OU bajo el DN base: `OU=Personal` (con `OU=Sede` y `OU=Oficinas`), `OU=Equipos` (con `OU=Puestos` y `OU=Servidores`), `OU=Cuentas de servicio`, `OU=Administracion` (sin tilde en el DN) y `OU=Grupos` | Ejemplo de DN: `CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example` (persona de ejercicio, sin cargo) |
+| Cuentas personales: `sAMAccountName` `nombre.apellido` y UPN `nombre.apellido@arcedo.example` (sufijo UPN alternativo `arcedo.example`, igual que el correo) | |
+| Cuentas de administración separadas, `adm-<nombre>` (como `adm-reg`), en `OU=Administracion`; cuentas de servicio `svc-<aplicación>` en `OU=Cuentas de servicio` | |
+| Grupos con la estrategia AGDLP: globales `GG-<área>` (personas), de dominio local `DL-<recurso>-<permiso>` (permisos) | Ejemplo: `GG-Nominas` miembro de `DL-NOM-Lectura` |
+| Directiva de contraseñas y bloqueo del dominio (dato del Consorcio, no el valor por defecto): longitud mínima **12**, historial **24**, umbral de bloqueo **10** intentos fallidos, duración del bloqueo **15 min**, restablecer el contador tras **15 min**. Las cuentas `adm-*` tienen una PSO con longitud mínima **15**. La caducidad periódica no está fijada | Las piezas que comparen con el valor por defecto de Microsoft lo rotulan |
+| Los DC tienen certificado de servidor emitido por una **CA interna** del Consorcio (raíz propia, sin nombre de equipo fijado), y por tanto aceptan LDAPS en 636 | Quién emite `registro.ad.arcedo.example` sigue abierto (§9, punto 44) |
+
+### Aplicación de nóminas (`op5s2`)
+
+| Hecho | Nota |
+|---|---|
+| `NOM-APP`, servidor de la aplicación de gestión de nóminas (sistema MEDIA, §7b), en `10.20.72.14`, CPD; la mantiene la empresa contratada de nóminas (§7b) | Dirección libre comprobada el 2026-11-29 |
+| La aplicación valida a las personas contra el directorio por LDAP: se conecta con la cuenta `svc-nominas`, busca a la persona y repite el bind con sus credenciales | La avería concreta y sus horas las fija `op5s2` |
+
+### Nube (`op5s1`, siempre «supuesto»)
+
+| Hecho | Nota |
+|---|---|
+| El Consorcio **no** tiene hoy inquilino de Microsoft Entra ID ni correo en la nube. `op5s1` es el estudio de esa migración y las lecciones que pongan ejemplos en Entra ID dicen «supuesto» | |
+| Si el supuesto necesita servidor de sincronización: `SYNC1`, `10.20.72.13`, CPD | Dirección libre comprobada el 2026-11-29; solo dentro de `op5s1` |
+
+### Jefe de sección
+
+- Jefe de `op5`: nombre en clave LLAVE MAESTRA, adversario LA CUENTA QUE NADIE DIO DE BAJA.
 
 ## 8. Datos que añaden los guiones de vídeo (borradores sin congelar, 2026-11-28)
 
