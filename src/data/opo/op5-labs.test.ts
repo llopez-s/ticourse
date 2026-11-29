@@ -135,6 +135,7 @@ describe('pista Redes y ENS · laboratorios del bloque 5', () => {
       // AS de Kerberos solo dentro de AS-REQ/AS-REP (y KRB_AS_*); el resto, «servicio de autenticación».
       expect(t, t).not.toMatch(/\bAS\b(?!-RE[QP])/);
       expect(t, t).not.toMatch(/\bMAC\b/);
+      expect(t, t).not.toMatch(/(?<!MS-)\bPAC\b(?! de Kerberos)/);
       expect(t, t).not.toMatch(/\bCA\b/);
       expect(t, t).not.toMatch(/examen|tipo examen/i);
     }

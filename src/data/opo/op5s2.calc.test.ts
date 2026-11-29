@@ -155,6 +155,7 @@ describe('op5s2: cálculos del expediente', () => {
     expect(secs('07:51:20') - secs('07:36:20')).toBeGreaterThanOrEqual(resetMin * 60);
     // el carry de f1 y el modelo del parte repiten las cifras
     for (const h of ['07:36:20', '07:51:20', '07:57:40', '08:12:40', '380 s']) expect(phase('f1').carry).toContain(h);
+    expect(written('f4t4').model).toContain('07:51:20');
     expect(written('f4t4').model).toContain('07:36:20');
     expect(written('f4t4').model).toContain('380 segundos');
   });
@@ -162,18 +163,28 @@ describe('op5s2: cálculos del expediente', () => {
   it('el registro de DC1 cuadra con el cálculo y con el registro de NOM-APP', () => {
     const dc = codeOf('d-registro-dc1');
     const lock = [...dc.matchAll(/^(\d{2}:\d{2}:\d{2})\s+svc-nominas\s+bind con contraseña incorrecta \(fallo 10 de 10\) -> CUENTA BLOQUEADA/gm)].map((m) => m[1]);
-    const unlock = [...dc.matchAll(/^(\d{2}:\d{2}:\d{2})\s+svc-nominas\s+desbloqueo automático/gm)].map((m) => m[1]);
-    expect(lock).toEqual(['07:36:20', '07:57:40']);
+    const unlock = [...dc.matchAll(/^(\d{2}:\d{2}:\d{2})\s+svc-nominas\s+\(fin de la duración del bloqueo/gm)].map((m) => m[1]);
+    expect(lock).toEqual(['07:36:20', '07:57:40', '08:20:20']);
     expect(unlock).toEqual(['07:51:20', '08:12:40']);
+    // el último bind correcto pone el contador a 0; el siguiente fallo es de nom-sync y el décimo, nueve intervalos después
+    expect(dc).toContain('08:13:05  svc-nominas  bind correcto (contador a 0)');
+    expect(dc).toContain('el último bind correcto de svc-nominas, a las 08:14:10');
+    expect((secs('08:14:20') - secs('07:30:20')) % 120).toBe(0); // instante de nom-sync
+    expect(secs('08:14:20') - secs('08:14:10')).toBeLessThanOrEqual(40);
+    expect(secs('08:20:20') - secs('08:14:20')).toBe(9 * 40);
+    // el tercer bloqueo dura hasta las 08:35:20: el desbloqueo manual de las 08:33 cae dentro
+    expect(secs('08:20:20') + 15 * 60).toBe(secs('08:35:20'));
+    expect(secs('08:33:00')).toBeLessThan(secs('08:35:20'));
+    expect(phase('f2').carry).toContain('08:33');
     // cada «fallo 1 de 10» cae en un instante de intento del ritmo de 40 s
     const first = secs('07:30:20');
     const ones = [...dc.matchAll(/^(\d{2}:\d{2}:\d{2})\s+svc-nominas\s+bind con contraseña incorrecta \(fallo 1 de 10\)/gm)].map((m) => secs(m[1]));
-    expect(ones.map(hms)).toEqual(['07:30:20', '07:51:40', '08:13:00']);
+    expect(ones.map(hms)).toEqual(['07:30:20', '07:51:40', '08:13:00', '08:14:20']);
     for (const t of ones) expect((t - first) % 40).toBe(0);
     // y los rechazos con la cuenta bloqueada también
     for (const m of dc.matchAll(/^(\d{2}:\d{2}:\d{2})\s+svc-nominas\s+bind rechazado: cuenta bloqueada/gm)) {
       const t = secs(m[1]);
-      const inLock = (t > secs('07:36:20') && t < secs('07:51:20')) || (t > secs('07:57:40') && t < secs('08:12:40'));
+      const inLock = (t > secs('07:36:20') && t < secs('07:51:20')) || (t > secs('07:57:40') && t < secs('08:12:40')) || (t > secs('08:20:20') && t < secs('08:35:20'));
       expect(inLock, m[1]).toBe(true);
     }
     // el inicio de sesión de las 08:01:12 de NOM-APP es el rechazo de DC1 a esa hora

@@ -166,7 +166,7 @@ conviene contrastarla con los objetivos finales. Diseño y plan en
 `docs/superpowers/specs/2026-10-20-sy0-801-novedades-design.md` y
 `docs/superpowers/plans/2026-10-21-sy0-801-novedades.md`.
 
-## Redes y ENS (tercera pista, en construcción)
+## Redes y ENS (tercera pista)
 
 Pista para temarios de técnico/a TIC de la administración pública: redes, servicios de red,
 infraestructuras, identidad corporativa y Esquema Nacional de Seguridad. **Material no oficial**: no está
@@ -196,6 +196,15 @@ afiliado a ninguna administración ni tribunal de selección y no sustituye a la
   PERDIDA / EL NODO QUE MIENTE. Dos supuestos: *El registro, sin una sola caída* y *El último día de plazo*. Fuentes:
   RFC (TLS 1.3 es ya la RFC 9846, ECH la 9849 y VRRP la 9568) y documentación oficial de HAProxy, NGINX, AWS y
   Microsoft, rotulada como valor del fabricante, porque casi nada del balanceo está normalizado.
+- **Disponible:** bloque 5, *Identidad corporativa* (`op5`, 2026-11-29): 5 lecciones (directorios y LDAP; Active
+  Directory: bosque, OU, roles FSMO, grupos y GPO; Kerberos y la seguridad del dominio; identidad en la nube y
+  federación: Entra ID, SAML, OAuth, OIDC y SCIM; MFA, modelos de control de acceso y acceso condicional), 40 preguntas,
+  31 checkpoints, 32 flashcards, 82 términos de glosario y tres labs (ordenar un inicio de sesión Kerberos, clasificar
+  requisitos por modelo de acceso y situaciones por protocolo de identidad). Jefe: LLAVE MAESTRA / LA CUENTA QUE NADIE
+  DIO DE BAJA. Dos supuestos: *El correo se muda a la nube* y *La cuenta que bloquea a todos*. Fuentes: RFC de LDAPv3,
+  Kerberos, OAuth (con la BCP 240, RFC 9700), JWT y SCIM; OASIS SAML 2.0; OpenID Connect; W3C WebAuthn nivel 3; NIST
+  SP 800-63-4, SP 800-162 y NISTIR 7316; y Microsoft Learn para Active Directory y Entra ID, rotulado como valor del
+  fabricante. En el escenario, la nube es siempre un supuesto: el Consorcio no tiene inquilino de Entra ID.
 - **Disponible:** bloque 6, *ENS y normativa* (`op6`, 2026-11-26): 7 lecciones (marco del ENS y roles,
   categorización, medidas del anexo II, conformidad, auditoría e incidentes, protección de datos RGPD/LOPDGDD,
   gobierno de la seguridad, firma e identificación electrónicas eIDAS), 56 preguntas con nivel de artículo y anexo,
@@ -203,13 +212,13 @@ afiliado a ninguna administración ni tribunal de selección y no sustituye a la
   notifica, medidas del anexo II). Jefe: PAPEL MOJADO / EL CUMPLIMIENTO DE FACHADA. Toda la normativa sale de textos
   consolidados del BOE y EUR-Lex consultados el 2026-11-26 (dossier en `docs/superpowers/sources/`); NIS2 estaba
   pendiente de transposición a esa fecha y de las guías CCN-STIC no se afirma contenido alguno.
-- **Pendiente:** identidad corporativa.
 - A diferencia de las otras dos pistas, **todo está en español**, también las preguntas. El glosario añade el
   término en catalán (`cat.`) cuando está confirmado en TERMCAT o en la Viquipèdia, y se puede buscar por él.
 - Lo que ya enseña Security+ (seguridad wifi, 802.1X, VPN) no se repite: las lecciones lo enlazan.
 - **Supuestos prácticos**: casos con expediente de documentos y 4–6 fases encadenadas (cálculo, tablas, citar
-  documentos, ordenar, redactar), en modo práctica o simulacro con reloj y nota sobre 10. Hay cinco:
-  *La oficina comarcal nueva*, *El edificio anexo de la sede*, *Un lunes sin hora ni nombres*, *La sede electrónica del Consorcio* y *El cifrado del registro de entrada*. Guía para escribirlos: `docs/supuestos.md`.
+  documentos, ordenar, redactar), en modo práctica o simulacro con reloj y nota sobre 10. Hay once, dos por bloque
+  (salvo el bloque 1, con uno), entre ellos *La oficina comarcal nueva*, *La excavadora y el túnel*, *El último día de plazo*,
+  *La cuenta que bloquea a todos* y *La sede electrónica del Consorcio*. Guía para escribirlos: `docs/supuestos.md`.
 - No tiene prueba de nivel y solo un logro propio, el de los supuestos (`sup-first-exam`). El simulacro reparte las preguntas entre los seis dominios
   del temario (*Redes de comunicaciones*, *Infraestructuras de comunicaciones*, *Servicios de red*, *Balanceo y alta
   disponibilidad*, *Identidad corporativa*, *ENS y normativa*) con pesos iguales (1/6); no existen pesos oficiales.

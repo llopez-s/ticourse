@@ -8,7 +8,7 @@ import type { Supuesto } from '../../../lib/supuesto';
 // Fuentes: docs/superpowers/sources/2026-11-29-op5-fuentes.md (RFC 4511 y 4513,
 // registro de puertos de IANA, ENS por punteros a op6) y
 // docs/superpowers/sources/2026-11-29-op5-fuentes-microsoft.md (A5 emulador de
-// PDC y bloqueo, A10 directiva de bloqueo por defecto, B10 Protected Users,
+// PDC y bloqueo, A.10 / A25–A27 directiva de bloqueo por defecto, B10 Protected Users,
 // B12–B13 gMSA, B20 firma LDAP, B21 enlace de canal, B22 certificado LDAPS),
 // más docs/superpowers/sources/2026-11-26-op6-fuentes.md (tabla del anexo II:
 // op.acc.4, op.ext.2, op.ext.3).
@@ -153,9 +153,9 @@ const op5s2: Supuesto = {
 07:33:00  nom-avisos    bind de svc-nominas en 10.20.72.11:389: resultado 49 invalidCredentials; reintento en 120 s
 07:33:40  nom-informes  bind de svc-nominas en 10.20.72.11:389: resultado 49 invalidCredentials; reintento en 120 s
    ...    (los tres procesos siguen igual, cada uno cada 120 s, sin un solo bind correcto)
-08:01:12  nom-web       inicio de sesión de «ana.ruiz»: bind de svc-nominas en 10.20.72.11:389: resultado 49 invalidCredentials; se muestra «Usuario o contraseña incorrectos»
-08:03:27  nom-web       inicio de sesión de «marta.gil»: bind de svc-nominas en 10.20.72.11:389: resultado 49 invalidCredentials; se muestra «Usuario o contraseña incorrectos»
-08:06:51  nom-web       inicio de sesión de «pablo.sanz»: bind de svc-nominas en 10.20.72.11:389: resultado 49 invalidCredentials; se muestra «Usuario o contraseña incorrectos»`,
+08:01:12  nom-web       inicio de sesión de «ana.ruiz»: bind de svc-nominas en 10.20.72.11:389: rechazado por el directorio; se muestra «Usuario o contraseña incorrectos»
+08:03:27  nom-web       inicio de sesión de «marta.gil»: bind de svc-nominas en 10.20.72.11:389: rechazado por el directorio; se muestra «Usuario o contraseña incorrectos»
+08:06:51  nom-web       inicio de sesión de «pablo.sanz»: bind de svc-nominas en 10.20.72.11:389: rechazado por el directorio; se muestra «Usuario o contraseña incorrectos»`,
         },
       ],
     },
@@ -180,7 +180,7 @@ ana.ruiz      CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example
     // --- fase 2 -------------------------------------------------------------
     {
       id: 'd-registro-dc1',
-      title: 'Registro de seguridad de DC1 (emulador de PDC) · cuenta svc-nominas, jueves de 07:30 a 08:13',
+      title: 'Registro de seguridad de DC1 (emulador de PDC) · cuenta svc-nominas, jueves de 07:30 a 08:21',
       kind: 'log',
       unlockedBy: 'f1',
       body: [
@@ -195,20 +195,24 @@ ana.ruiz      CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example
 07:36:20  svc-nominas  bind con contraseña incorrecta (fallo 10 de 10) -> CUENTA BLOQUEADA
 07:37:00  svc-nominas  bind rechazado: cuenta bloqueada (no se cuenta como fallo)
    ...    (lo mismo cada 40 s)
-07:51:20  svc-nominas  desbloqueo automático (duración del bloqueo cumplida); contador a 0
+07:51:20  svc-nominas  (fin de la duración del bloqueo: la cuenta vuelve a admitir binds; contador a 0)
 07:51:40  svc-nominas  bind con contraseña incorrecta (fallo 1 de 10)
    ...    (un fallo cada 40 s)
 07:57:40  svc-nominas  bind con contraseña incorrecta (fallo 10 de 10) -> CUENTA BLOQUEADA
 08:01:12  svc-nominas  bind rechazado: cuenta bloqueada (no se cuenta como fallo)
    ...
-08:12:40  svc-nominas  desbloqueo automático (duración del bloqueo cumplida); contador a 0
+08:12:40  svc-nominas  (fin de la duración del bloqueo: la cuenta vuelve a admitir binds; contador a 0)
 08:13:00  svc-nominas  bind con contraseña incorrecta (fallo 1 de 10)
-08:13:05  svc-nominas  bind correcto
-08:13:06  ana.ruiz     bind correcto`,
+08:13:05  svc-nominas  bind correcto (contador a 0)
+08:13:06  ana.ruiz     bind correcto
+   ...    (más inicios de sesión de personas; el último bind correcto de svc-nominas, a las 08:14:10)
+08:14:20  svc-nominas  bind con contraseña incorrecta (fallo 1 de 10)
+   ...    (un fallo cada 40 s; nadie más intenta entrar)
+08:20:20  svc-nominas  bind con contraseña incorrecta (fallo 10 de 10) -> CUENTA BLOQUEADA`,
         },
         {
           t: 'p',
-          md: 'Cómo trata el controlador los intentos que llegan con la cuenta ya bloqueada es lo que **observó el Consorcio en este registro**; el caso no lo da como regla general del fabricante. Que el bloqueo se procese en el emulador de PDC sí lo dice Microsoft (**valor del fabricante: Microsoft**).',
+          md: 'Cómo trata el controlador los intentos que llegan con la cuenta ya bloqueada es lo que **observó el Consorcio en este registro**; el caso no lo da como regla general del fabricante. Que el bloqueo se procese en el emulador de PDC y que un bind correcto devuelva el contador a 0 sí lo dice Microsoft (**valor del fabricante: Microsoft**). El controlador no anota el fin del bloqueo: las líneas entre paréntesis las añade el Consorcio al extracto.',
         },
       ],
     },
@@ -309,8 +313,8 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           t: 'code',
           lang: 'text',
           title: 'Eventos con su número de Microsoft (valor del fabricante: Microsoft). Nivel de diagnóstico «16 LDAP Interface Events» en 2, activado por la Unidad para ver el detalle por cliente',
-          text: `2886  al arrancar: este controlador no rechaza los enlaces sin firma
-2887  resumen de 24 h: 3412 enlaces sin firma permitidos
+          text: `2886  al arrancar: este controlador no rechaza los enlaces SASL sin firma ni los simples en claro
+2887  resumen de 24 h: 3412 enlaces SASL sin firma o simples en claro permitidos
 2889  cliente 10.20.72.14 · identidad CN=svc-nominas,OU=Cuentas de servicio,DC=ad,DC=arcedo,DC=example
 2889  cliente 10.20.72.14 · identidad CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example
 2889  cliente 10.20.72.14 · identidad CN=Pablo Sanz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example
@@ -382,7 +386,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
       context:
         'Jueves, 08:10. Desde que empezó la jornada nadie consigue entrar en la aplicación de nóminas, y la unidad de personal tiene prisa. Tienes las llamadas recibidas, el registro de cambios de NOM-APP, la directiva de bloqueo del dominio, el registro de la aplicación y la consulta que la guardia acaba de hacer en el directorio. Averigua qué está fallando y cuándo se bloquea y se desbloquea lo que falla.',
       carry:
-        'No es la contraseña de nadie: la que se bloquea es `svc-nominas`. A las 07:30 se cambió su contraseña y solo se reinició `nom-web`; `nom-sync`, `nom-avisos` y `nom-informes` siguen enviando la vieja, un fallo cada 40 s entre los tres. Con la directiva del Consorcio (10 fallos, 15 min, 15 min), la cuenta se bloqueó a las 07:36:20, se desbloqueó a las 07:51:20, volvió a bloquearse a las 07:57:40 y se desbloquea a las 08:12:40: tras cada desbloqueo, en 380 s vuelve a estar bloqueada.',
+        'No es la contraseña de nadie: la que se bloquea es `svc-nominas`. A las 07:30 se cambió su contraseña y solo se reinició `nom-web`; `nom-sync`, `nom-avisos` y `nom-informes` siguen enviando la vieja, un fallo cada 40 s entre los tres. Con la directiva del Consorcio (10 fallos, 15 min, 15 min), la cuenta se bloqueó a las 07:36:20, se desbloqueó a las 07:51:20, volvió a bloquearse a las 07:57:40 y se desbloquea a las 08:12:40: tras el desbloqueo de las 07:51:20, en 380 s volvió a estar bloqueada.',
       tasks: [
         {
           id: 'f1t1',
@@ -464,11 +468,10 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           prompt: 'Señala los documentos que, juntos, prueban que la avería la provoca la contraseña vieja de la cuenta de servicio y no las cuentas de las personas.',
           answerSets: [
             ...withExtras(['d-registro-app', 'd-estado'], ['d-rotacion', 'd-avisos']),
-            ...withExtras(['d-rotacion', 'd-estado'], ['d-avisos']),
           ],
           points: 4,
           explain:
-            'La consulta de la guardia separa las dos cosas (la cuenta de servicio bloqueada, la persona sin fallos), y hace falta un documento que diga por qué falla la de servicio: el registro de la aplicación (los procesos con la contraseña rechazada desde las 07:30:20) o el registro de cambios (la rotación de las 07:30, con un solo proceso reiniciado). Las llamadas pueden sumarse, pero solo cuentan lo que ve la gente. La directiva sirve para calcular, no prueba la causa.',
+            'La consulta de la guardia separa las dos cosas (la cuenta de servicio bloqueada, la persona sin fallos), y hace falta el registro de la aplicación, que enseña quién falla: los procesos con la contraseña rechazada desde las 07:30:20. El registro de cambios (la rotación de las 07:30, con un solo proceso reiniciado) explica el porqué y puede sumarse, igual que las llamadas, que solo cuentan lo que ve la gente. La directiva sirve para calcular, no prueba la causa.',
           refs: [L_LDAP, L_AD],
         },
       ],
@@ -498,7 +501,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           points: 6,
           hint: { text: 'Si desbloqueas mientras queda algo enviando la contraseña vieja, ya has calculado cuánto dura.', cost: 2 },
           explain:
-            'Primero hay que saber qué usa la credencial; si no, se reinicia lo que se ve y queda algo fuera, como ya pasó a las 07:30. Después se corta la fuente de fallos (los tres procesos, que leen la contraseña al arrancar), y solo entonces se desbloquea: al revés, la cuenta vuelve a bloquearse en 380 s. La comprobación tiene dos partes, el registro del controlador y un inicio de sesión real, porque la del jueves («la página abre») no probaba nada. El aviso va al final, cuando se ha comprobado.',
+            'Primero hay que saber qué usa la credencial; si no, se reinicia lo que se ve y queda algo fuera, como ya pasó a las 07:30. Después se corta la fuente de fallos (los tres procesos, que leen la contraseña al arrancar), y solo entonces se desbloquea: al revés, la cuenta vuelve a bloquearse en unos seis minutos. La comprobación tiene dos partes, el registro del controlador y un inicio de sesión real, porque la del jueves («la página abre») no probaba nada. El aviso va al final, cuando se ha comprobado.',
           refs: [L_AD, L_SEG],
         },
         {
@@ -508,14 +511,14 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           prompt: 'Alguien propone desbloquear la cuenta a mano en cuanto vuelva a bloquearse, «y mientras tanto que la empresa vaya mirando los procesos». ¿Qué pasará?',
           options: [
             { id: 'a', text: 'Nada malo: al desbloquear, el contador vuelve a 0 y harían falta 15 minutos de fallos para bloquearla otra vez' },
-            { id: 'b', text: 'Que, con los tres procesos fallando cada 40 s entre todos, la cuenta vuelve a bloquearse en poco más de seis minutos, como pasó entre las 07:51:20 y las 07:57:40' },
+            { id: 'b', text: 'Que, con los tres procesos fallando cada 40 s entre todos, la cuenta vuelve a bloquearse en cuanto pasen poco más de seis minutos sin un inicio de sesión correcto, como pasó entre las 07:51:20 y las 07:57:40' },
             { id: 'c', text: 'Que se bloquearán también las cuentas de las personas que intenten entrar mientras tanto' },
             { id: 'd', text: 'Que el controlador dejará de contar los fallos de esa cuenta durante 15 minutos, por haberla desbloqueado a mano' },
           ],
           answer: 'b',
           points: 4,
           explain:
-            'Los diez fallos llegan en menos de siete minutos (como mucho 40 s hasta el primero y 9 × 40 = 360 s hasta el décimo), muy por debajo de los 15 min que tendrían que pasar sin fallos para que el contador se reiniciara. La a confunde el contador con el umbral: lo que se cuenta son fallos, no minutos. Las cuentas de las personas no acumulan nada, porque su bind ni siquiera llega a hacerse. Y la d se inventa una regla que no está en la directiva ni en el registro.',
+            'Los diez fallos llegan en menos de siete minutos (como mucho 40 s hasta el primero y 9 × 40 = 360 s hasta el décimo), muy por debajo de los 15 min que tendrían que pasar sin fallos para que el contador se reiniciara. Cada inicio de sesión correcto pone el contador a 0 (valor del fabricante: Microsoft), pero basta un rato sin ninguno, como de madrugada o entre las 08:14:10 y las 08:20:20. La a confunde el contador con el umbral: lo que se cuenta son fallos, no minutos. Las cuentas de las personas no acumulan nada, porque su bind ni siquiera llega a hacerse. Y la d se inventa una regla que no está en la directiva ni en el registro.',
           refs: [L_AD, MS_LOCKOUT],
         },
         {
@@ -543,11 +546,11 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           topic: 'op5m2',
           prompt: 'Señala los documentos que, juntos, prueban que la cuenta se bloquea una y otra vez por los procesos que no se reiniciaron.',
           answerSets: [
-            ...withExtras(['d-registro-dc1', 'd-procesos'], ['d-registro-app', 'd-rotacion', 'd-avisos-2', 'd-directiva', 'd-estado']),
+            ...withExtras(['d-registro-dc1', 'd-procesos'], ['d-registro-app', 'd-rotacion', 'd-avisos', 'd-avisos-2', 'd-directiva', 'd-estado']),
           ],
           points: 4,
           explain:
-            'El registro de DC1 es el que enseña el ciclo (bloqueo, desbloqueo y vuelta a bloquear, siempre desde `10.20.72.14`), y la lista de la empresa, por qué: tres procesos siguen con lo que leyeron el viernes. El registro de la aplicación, el de cambios, la llamada de las 08:14 (el hueco tras el desbloqueo de las 08:12:40), la directiva y la consulta de la guardia encajan y pueden sumarse, pero sin el registro del controlador no se ve que se bloquee más de una vez, y sin la lista no se sabe qué proceso tiene qué.',
+            'El registro de DC1 es el que enseña el ciclo (bloqueo, desbloqueo y vuelta a bloquear, siempre desde `10.20.72.14`), y la lista de la empresa, por qué: tres procesos siguen con lo que leyeron el viernes. El registro de la aplicación, el de cambios, las llamadas (las de primera hora y la de las 08:14, en el hueco tras las 08:12:40), la directiva y la consulta de la guardia encajan y pueden sumarse, pero sin el registro del controlador no se ve que se bloquee más de una vez, y sin la lista no se sabe qué proceso tiene qué.',
           refs: [L_AD],
         },
       ],
@@ -598,7 +601,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           points: 8,
           hint: { text: 'Microsoft dice expresamente que la firma no protege los enlaces simples. Y el 636 no aparece en ninguna RFC de LDAPv3.', cost: 2 },
           explain:
-            'Según Microsoft (valor del fabricante: Microsoft), la firma LDAP da integridad y autenticidad, no confidencialidad, solo se aplica a sesiones SASL sin TLS y **no protege los binds simples**, que necesitan TLS; el enlace de canal ata la autenticación a una sesión TLS que ya existe, así que sin TLS no hay nada que atar. Lo que cifra es TLS: StartTLS es una operación extendida de la RFC 4511 (§4.14), y la RFC 4513 §3.1.1 pide hacerlo antes del bind; LDAPS en el 636 está registrado en IANA como «ldap protocol over TLS/SSL», pero ninguna RFC de LDAPv3 lo define, aunque Microsoft lo documente y lo use. La trampa es pensar que exigir la firma en los controladores arregla NOM-APP: no protege sus binds simples; lo que lo arregla es TLS.',
+            'Según Microsoft (valor del fabricante: Microsoft), la firma LDAP da integridad y autenticidad, no confidencialidad, solo se aplica a sesiones SASL sin TLS y **no protege los binds simples**, que necesitan TLS; el enlace de canal ata la autenticación a una sesión TLS que ya existe, así que sin TLS no hay nada que atar. Lo que cifra es TLS: StartTLS es una operación extendida de la RFC 4511 (§4.14), y la RFC 4513 §3.1.1 pide hacerlo antes del bind; LDAPS en el 636 está registrado en IANA como «ldap protocol over TLS/SSL», pero ninguna RFC de LDAPv3 lo define, aunque Microsoft lo documente y lo use. La trampa es pensar que exigir la firma en los controladores arregla NOM-APP: no protege sus binds simples, y además Microsoft indica que exigirla rechaza los binds simples por conexiones sin cifrar, así que dejaría fuera a NOM-APP; lo que lo arregla es TLS.',
           refs: [L_LDAP, L_SEG, RFC4511, RFC4513, IANA, MS_SIGNING, MS_CBT],
         },
         {
@@ -679,7 +682,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           answer: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
           points: 6,
           explain:
-            'Cada paso tapa un agujero del jueves: sin la lista se reinició solo un proceso y `nom-cierre` ni se conocía; parar todo antes de cambiar la contraseña evita que algo siga enviando la vieja mientras tanto; y la prueba con un inicio de sesión real y el registro del controlador sustituye a «la página abre». La ventana se acuerda antes de parar nada, porque el contrato dice que los cambios de configuración van en la ventana que acuerden las partes. Y la contraseña no se dicta por teléfono a cualquiera: va por el canal que se acuerde.',
+            'Cada paso tapa un agujero del jueves: sin la lista se reinició solo un proceso y `nom-cierre` ni se conocía; parar todo antes de cambiar la contraseña evita que algo siga enviando la vieja mientras tanto; y la prueba con un inicio de sesión real y el registro del controlador sustituye a «la página abre». La ventana se acuerda antes de parar nada, porque el contrato dice que los cambios de configuración van en la ventana que acuerden las partes. La lista va primero porque de ella sale qué hay que parar y cuánto tiene que durar la ventana. Y la contraseña no se dicta por teléfono a cualquiera: va por el canal que se acuerde.',
           refs: [L_SEG, L_AD],
         },
         {
@@ -710,7 +713,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           prompt: 'Marca **todo** lo que conviene vigilar o tener en cuenta a partir de ahora. Nóminas es un sistema de categoría MEDIA, con la confidencialidad en nivel MEDIO.',
           options: [
             { id: 'a', text: 'Una alerta en DC1 cuando se bloquee cualquier cuenta `svc-*`: el bloqueo se procesa en el emulador de PDC (valor del fabricante: Microsoft)' },
-            { id: 'b', text: 'Antes de que se exijan la firma y el enlace de canal, revisar los eventos 2887 y 2889 de los dos controladores hasta que no quede ningún cliente con enlaces sin firma' },
+            { id: 'b', text: 'Antes de que se exijan la firma y el enlace de canal, revisar los eventos 2887 y 2889 de los dos controladores hasta que no quede ningún cliente con enlaces sin firma o simples en claro' },
             { id: 'c', text: 'Medidas del anexo II que tocan el caso, por su nombre: `op.acc.4` «Proceso de gestión de derechos de acceso» y `op.ext.2` «Gestión diaria» (del grupo de recursos externos) aplican en MEDIA' },
             { id: 'd', text: '`op.ext.3` «Protección de la cadena de suministro» obliga ya en MEDIA' },
             { id: 'e', text: 'Quitar el bloqueo de cuenta a todas las cuentas `svc-*` para que una rotación no vuelva a parar nada' },
@@ -719,7 +722,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
           answer: ['a', 'b', 'c'],
           points: 4,
           explain:
-            'La alerta de bloqueo habría avisado a las 07:36, casi veinticinco minutos antes de la primera llamada, y va en DC1 porque allí se procesan los bloqueos. Los eventos 2887 (resumen) y 2889 (detalle por cliente) son los que Microsoft da para encontrar quién hace enlaces sin firma antes de exigirla; hoy solo aparece NOM-APP, pero hay que mirar los dos controladores. En la tabla del anexo II del RD 311/2022, `op.acc.4` y `op.ext.2` aplican en MEDIA (los derechos de acceso de la cuenta y el trabajo diario con la empresa contratada); `op.ext.3`, en cambio, es «n.a.» en MEDIA y solo aplica en ALTA. Quitar el bloqueo a las cuentas de servicio deja sin protección justo las cuentas más valiosas, y rotar «cuando la empresa lo pida» es lo contrario de lo que pide el contrato (avisar cuando alguien se va) y de lo que hizo bien el Consorcio el jueves.',
+            'La alerta de bloqueo habría avisado a las 07:36, casi veinticinco minutos antes de la primera llamada, y va en DC1 porque allí se procesan los bloqueos. Los eventos 2887 (resumen) y 2889 (detalle por cliente) son los que Microsoft da para encontrar quién hace enlaces sin firma o simples en claro antes de exigirla; hoy solo aparece NOM-APP, pero hay que mirar los dos controladores. En la tabla del anexo II del RD 311/2022, `op.acc.4` y `op.ext.2` aplican en MEDIA (los derechos de acceso de la cuenta y el trabajo diario con la empresa contratada); `op.ext.3`, en cambio, es «n.a.» en MEDIA y solo aplica en ALTA. Quitar el bloqueo a las cuentas de servicio deja sin protección justo las cuentas más valiosas, y rotar «cuando la empresa lo pida» es lo contrario de lo que pide el contrato (avisar cuando alguien se va) y de lo que hizo bien el Consorcio el jueves.',
           refs: [L_ENS, L_AD, L_SEG, ENS, MS_FSMO, MS_SIGNING],
         },
         {
@@ -730,7 +733,7 @@ paso_2            bind simple con el DN encontrado y la contraseña que teclea l
             'Redacta en **150 a 230 palabras** el parte para la jefatura del Servicio de Informática y Comunicaciones: qué pasó, cuánto duró, qué se corrigió y qué propones. Después, compáralo con el modelo y marca los criterios que cumple.',
           words: 230,
           model:
-            'El jueves a las 07:30 rotamos la contraseña de `svc-nominas`, la cuenta con la que NOM-APP consulta el directorio. La empresa solo reinició `nom-web`; otros tres procesos siguieron enviando la contraseña vieja, un fallo cada 40 segundos. Con nuestra directiva (diez fallos, quince minutos) la cuenta se bloqueó a las 07:36:20 y volvía a bloquearse 380 segundos después de cada desbloqueo. Sin ese bind la aplicación no busca a nadie: nadie entró, aunque las cuentas de las personas estaban bien. A las 08:31 se reiniciaron los procesos y a las 08:33 se desbloqueó la cuenta: de 08:00 a 08:34, nóminas estuvo caída, salvo unos minutos tras el desbloqueo automático de las 08:12:40. También se corrigió la contraseña escrita en el script del cierre mensual.\n\nAl revisarlo vimos que la aplicación hace binds simples por el 389 sin cifrar: las contraseñas de todas las personas viajan en claro. Pasará a LDAPS por nombre contra los dos controladores, con la CA interna, antes de que la Unidad exija la firma y el enlace de canal. `svc-nominas` sale de Domain Admins.\n\nPropongo un procedimiento de rotación con la lista de usos que mantiene la empresa, parada previa y prueba de un inicio de sesión real, y una alerta en DC1 para los bloqueos de cuentas de servicio. La directiva de bloqueo y los eventos citados son de Microsoft.',
+            'El jueves a las 07:30 rotamos la contraseña de `svc-nominas`, la cuenta con la que NOM-APP consulta el directorio. La empresa solo reinició `nom-web`; otros tres procesos siguieron enviando la contraseña vieja, un fallo cada 40 segundos. Con nuestra directiva (diez fallos, quince minutos) la cuenta se bloqueó a las 07:36:20 y, tras desbloquearse sola a las 07:51:20, volvió a bloquearse 380 segundos después. Sin ese bind la aplicación no busca a nadie: nadie entró, aunque las cuentas de las personas estaban bien. A las 08:31 se reiniciaron los procesos y a las 08:33 se desbloqueó la cuenta: de 08:00 a 08:34, nóminas estuvo caída, salvo unos minutos tras el desbloqueo automático de las 08:12:40. También se corrigió la contraseña escrita en el script del cierre mensual.\n\nAl revisarlo vimos que la aplicación hace binds simples por el 389 sin cifrar: las contraseñas de todas las personas viajan en claro. Pasará a LDAPS por nombre contra los dos controladores, con la CA interna, antes de que la Unidad exija la firma y el enlace de canal. `svc-nominas` sale de Domain Admins.\n\nPropongo un procedimiento de rotación con la lista de usos que mantiene la empresa, parada previa y prueba de un inicio de sesión real, y una alerta en DC1 para los bloqueos de cuentas de servicio. La directiva de bloqueo y los eventos citados son de Microsoft.',
           rubric: [
             { id: 'r1', text: 'Explica la causa: rotación con un solo proceso reiniciado, tres procesos con la contraseña vieja y la cuenta de servicio bloqueada, no las de las personas', points: 3 },
             { id: 'r2', text: 'Da el alcance con cifras del expediente: bloqueo a las 07:36:20, 380 s hasta el nuevo bloqueo y nóminas caída de 08:00 a 08:34 (salvo el hueco tras las 08:12:40)', points: 2 },

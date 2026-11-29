@@ -157,11 +157,12 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
 - **Third track `opo`, «Redes y ENS» (2026-11-24).** Networks, network services and the Spanish ENS for
   public-administration IT syllabuses; unofficial, with its own disclaimer. Lives in `src/data/opo/`
   (`sections.ts`, `op1.ts` + one lesson per file `op1-m1.ts`…`op1-m5.ts`, `op1-cards.ts`, `labs-op1.ts`, the same
-  for `op2`, `op3`, `op4` and `op6`, `labs.ts`, `opo.test.ts`, `op2-labs.test.ts`, `op3-labs.test.ts`, `op4-labs.test.ts`, `op6-labs.test.ts`). Ids: `op1` / `op1m1` / `op1m1q1` / `fco101` / `opl1a`;
+  for `op2`, `op3`, `op4`, `op5` and `op6`, `labs.ts`, `opo.test.ts`, `op2-labs.test.ts` … `op6-labs.test.ts`). Ids: `op1` / `op1m1` / `op1m1q1` / `fco101` / `opl1a`;
   block 2: `op2` / `op2m1`–`op2m5` / `op2m1q1` / `fco201`–`fco230` / `opl2a`–`opl2c` / `op2s1`–`op2s2`;
   block 3: `op3` / `op3m1`–`op3m5` / `op3m1q1` / `fco301`–`fco330` / `opl3a`–`opl3c` / `op3s1`–`op3s2`;
   block 4: `op4` / `op4m1`–`op4m5` / `op4m1q1` / `fco401`–`fco430` / `opl4a`–`opl4c` / `op4s1`–`op4s2`;
-  block 6: `op6` / `op6m1`–`op6m7` / `op6m1q1` / `fco601`–`fco648` / `opl6a`–`opl6c` / `op6s1`–`op6s2`. Five blocks exist:
+  block 5: `op5` / `op5m1`–`op5m5` / `op5m1q1` / `fco501`–`fco532` / `opl5a`–`opl5c` / `op5s1`–`op5s2`;
+  block 6: `op6` / `op6m1`–`op6m7` / `op6m1q1` / `fco601`–`fco648` / `opl6a`–`opl6c` / `op6s1`–`op6s2`. Six blocks exist (one per syllabus topic; the track is complete):
   block 1 («Redes de comunicaciones», 5 lessons, 40 questions, 2 labs, 30 cards, 111 glossary terms) and block 6
   («ENS y normativa», 2026-11-26: 7 lessons — ENS framework and roles, categorisation, Annex II measures,
   conformity/audit/incidents, GDPR/LOPDGDD, security governance, eIDAS e-signature and identification — 56
@@ -201,15 +202,31 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   MPLS text (always «Real Decreto» in full in op2), PE = Provider Edge (zero trust's Policy Engine is spelled out), DPD =
   delegado de protección de datos (dead peer detection is spelled out). Canon §7e. Design/plan
   `docs/superpowers/specs|plans/2026-11-27-opo-op2-infraestructuras*`.
-  Track totals: 27 lessons, 216 questions, 14 labs, 168 cards, 406 glossary entries, 9 supuestos. Block 5
-  (identidad) still needs their own plan like
-  `docs/superpowers/plans/2026-11-24-redes-ens-bloque1.md` / `2026-11-26-opo-op6-ens.md`, a new section in `OP_SECTIONS` and
-  their modules spread into `TRACKS.opo.modules`. All the regulation in op6 comes from the dossier
+  Block 5 («Identidad corporativa», 2026-11-29, section `op5`, `num: 5`, between op4 and op6): 5 lessons (`op5m1`
+  directorios y LDAP; `op5m2` Active Directory; `op5m3` Kerberos y la seguridad del dominio; `op5m4` identidad en la nube y
+  federación; `op5m5` MFA, modelos de control de acceso y acceso condicional), 40 questions, 31 checkpoints, 3 labs (`opl5a`
+  order a Kerberos logon; `opl5b` classify access-control models; `opl5c` classify identity protocols), 32 cards, 82 glossary
+  entries of which 4 have `ca`, 2 supuestos `op5s1` «El correo se muda a la nube» (design, all of it a labelled supuesto)
+  and `op5s2` «La cuenta que bloquea a todos» (a service-account lockout loop with the canon's 10/15/15 policy; its calc test
+  recomputes the lockout times), boss LLAVE MAESTRA / LA CUENTA QUE NADIE DIO DE BAJA. Lessons are defined by what
+  Security+ `sp4m8` does not cover (protocol, messages, defaults, design) and link to it. Dossiers
+  `docs/superpowers/sources/2026-11-29-op5-fuentes.md` (standards: NIST SP 800-63-4 is final since July 2025 — 15-char
+  single-factor passwords, no composition rules or periodic change; WebAuthn Level 3 is a Recommendation since 2026-08-25;
+  OAuth 2.1 is still a draft; RFC 9700 = BCP 240; OIDC Core = ISO/IEC 26131:2024; RFC 6614 RADIUS/TLS is Experimental) and
+  `…-op5-fuentes-microsoft.md` (AD DS and Entra ID, always «valor del fabricante: Microsoft»; Default Domain Policy lockout
+  threshold is 0; NTLMv1 removed in Windows 11 24H2 / Server 2025; a successful logon resets the bad-password counter).
+  Canon §7f holds the directory facts (one-domain forest, DC1 with the five FSMO roles, OU tree, `adm-*`/`svc-*`/AGDLP
+  conventions, the Consorcio's 12/24/10/15/15 password and lockout policy with a 15-char PSO for `adm-*`, an internal CA
+  for LDAPS, NOM-APP `10.20.72.14`; the cloud and `SYNC1` `10.20.72.13` exist only as supuesto). Acronym rules: the
+  mandatory model is never «MAC»; Kerberos' PAC is «PAC de Kerberos»; Kerberos' AS only as `AS-REQ`/`AS-REP`; conditional
+  access is never abbreviated. In ENS `op.acc.*` the columns are the dimension level (BAJO/MEDIO/ALTO), not the category.
+  Design/plan `docs/superpowers/specs|plans/2026-11-29-opo-op5-identidad*`.
+  Track totals: 32 lessons, 256 questions, 17 labs, 200 cards, 488 glossary entries, 11 supuestos. All the regulation in op6 comes from the dossier
   `docs/superpowers/sources/2026-11-26-op6-fuentes.md` (consolidated BOE and EUR-Lex text, consulted 2026-11-26;
   NIS2 not yet transposed on that date; the CCN-STIC guides 803/804/808/817/824 could not be read, so nothing is
   claimed as their content; ISO 27001/27002 only at the level of what they are). Design
   `docs/superpowers/specs/2026-11-26-opo-op6-ens-design.md`; the canon `docs/superpowers/canon/arcedo.md` §7b holds
-  the Consorcio's security organisation (§7c holds the op3 network-services facts, §7d the op4 balancers, §7e the op2 WAN and remote access), and bodies named by the law (CCN, CCN-CERT, AEPD, INCIBE-CERT, Cl@ve) are
+  the Consorcio's security organisation (§7c holds the op3 network-services facts, §7d the op4 balancers, §7e the op2 WAN and remote access, §7f the op5 directory), and bodies named by the law (CCN, CCN-CERT, AEPD, INCIBE-CERT, Cl@ve) are
   named in content. Differences from the other two tracks: **everything is in
   Spanish, questions included** (the real exams are not in English); six `Domain` values in Spanish, in syllabus
   order (`Redes de comunicaciones`, `Infraestructuras de comunicaciones`, `Servicios de red`, `Balanceo y alta
@@ -232,8 +249,8 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   are always a labelled «supuesto»; VLAN 20 holds the sede's floor servers and the corporate applications live in the
   CPD (a room in the sede building); Valdecierzo (`10.20.40.0/22`) is a training centre hanging off the sede by the
   Consorcio's own fibre with OSPF, not a fourth office. An example that needs anything else says «supuesto» or «otra red». Tests pinning totals that a new block
-  must update: `practical.test.ts` (`originals`), `src/lib/labChallenge.test.ts` (lab count, now 41), `acronyms.test.ts`, and in
-  `src/data/opo/opo.test.ts` the «block 3 (servicios de red)…» and «block 4 (balanceo…)» tests (exact card and glossary totals), the «block 6 (ENS y normativa) lessons follow the shape» test (≥ 2 questions per lesson that cite
+  must update: `practical.test.ts` (`originals`), `src/lib/labChallenge.test.ts` (lab count, now 44), `acronyms.test.ts`, and in
+  `src/data/opo/opo.test.ts` the «block 2…» to «block 5…» tests (exact card and glossary totals), the «block 6 (ENS y normativa) lessons follow the shape» test (≥ 2 questions per lesson that cite
   an article or annex, and an «Artículo · Qué regula» table), and the block's own lab test (`op3-labs.test.ts`, `op6-labs.test.ts`).
 
 - **SY0-801 novelties, section `sp7` (2026-10-21).** Optional Security+ section «Novedades SY0-801»: 7 lessons
