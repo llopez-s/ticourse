@@ -226,5 +226,177 @@ export const SP7M4: Module = {
       ],
     },
   ],
-  quiz: [],
+  quiz: [
+    {
+      id: 'sp7m4q1',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A user follows a link from an email and lands on a page with a "verify you are human" check. Instead of a checkbox or an image grid, the page tells her to copy a line of text, paste it into a system window and press Enter. What is the BEST interpretation?',
+      choices: [
+        'A fake CAPTCHA used as a lure to make the user run something',
+        'A legitimate CAPTCHA with an accessibility fallback for screen readers',
+        'A browser extension asking for permission to read site data',
+        'An expired session token forcing the user to sign in again',
+      ],
+      answer: 0,
+      explain:
+        'CAPTCHA is listed as an image-based vector because attackers imitate the "I am not a robot" check to look legitimate. A real CAPTCHA is solved inside the page; one that asks you to paste text into a system window or run something is a lure. The accessibility option is tempting, but no legitimate fallback asks the user to execute commands.',
+      choiceExplanations: [
+        'Correct. A legitimate CAPTCHA is solved inside the page; asking the user to paste text into a system window or run something is the sign of a fake one.',
+        'Incorrect. Accessibility alternatives still work inside the page; none of them asks the user to execute text in a system window.',
+        'Incorrect. An extension permission request comes from the browser itself, not from a web page posing as a human check.',
+        'Incorrect. An expired session simply asks you to sign in again; it never asks you to paste and run text.',
+      ],
+    },
+    {
+      id: 'sp7m4q2',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'After a malicious browser extension is found on a laptop, the analyst sees that someone accessed the user\'s webmail from another country. The attacker never knew the password and the user never received an MFA prompt. Which item was MOST likely stolen from the browser?',
+      choices: [
+        'The browser\'s saved autofill form history',
+        'The hash of the user\'s password',
+        'An active session token for the webmail',
+        'The TLS certificate of the webmail site',
+      ],
+      answer: 2,
+      explain:
+        'A session token is the proof that the user already signed in, so whoever copies it can impersonate the user without the password and without passing MFA again. A password hash would still have to be cracked and then used in a normal sign-in, which would trigger the MFA prompt.',
+      choiceExplanations: [
+        'Incorrect. Autofill history may reveal personal data, but it does not grant an authenticated session.',
+        'Incorrect. A password hash would need to be cracked and used in a new sign-in, which would still face MFA.',
+        'Correct. A stolen session token lets the attacker reuse an existing authenticated session, skipping both the password and MFA.',
+        'Incorrect. The site\'s public certificate is not a secret and does not authenticate the user.',
+      ],
+    },
+    {
+      id: 'sp7m4q3',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'understand',
+      prompt:
+        'A web developer is concerned that malicious JavaScript running on a page could read the session cookie and send it to an attacker. Which cookie attribute addresses this specific risk?',
+      choices: ['Secure', 'HttpOnly', 'SameSite', 'Max-Age'],
+      answer: 1,
+      explain:
+        'HttpOnly prevents JavaScript from reading the cookie, which is exactly the risk described. Secure is tempting because it sounds protective, but it only ensures the cookie travels over HTTPS; SameSite limits sending the cookie from other sites.',
+      choiceExplanations: [
+        'Incorrect. Secure only makes the cookie travel over HTTPS; script on the page can still read it.',
+        'Correct. HttpOnly stops JavaScript from reading the cookie.',
+        'Incorrect. SameSite limits whether the cookie is sent from other sites; it does not stop script on the page from reading it.',
+        'Incorrect. Max-Age only sets how long the cookie lives; it does not control script access.',
+      ],
+    },
+    {
+      id: 'sp7m4q4',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A finance clerk joins a video call with someone who looks and sounds exactly like the CEO. The caller asks for an urgent, confidential transfer that skips the normal approval process and says there is no time to check with anyone. Which control BEST counters this attack?',
+      choices: [
+        'Train staff to recognize the CEO\'s voice and face more reliably',
+        'Scan the recording of the call with an antivirus tool',
+        'Ask the caller to repeat the request by email from the CEO account',
+        'Confirm through a callback to a known, pre-agreed number',
+      ],
+      answer: 3,
+      explain:
+        'This is the deepfake pattern: what gives it away is the exceptional request that resists verification, not how the caller sounds. The control is a process one, a second confirmation channel agreed in advance such as a callback to a known number. Training people to recognize the voice fails because a deepfake makes the voice and face credible.',
+      choiceExplanations: [
+        'Incorrect. A deepfake imitates the voice and face, so recognizing them is no longer enough.',
+        'Incorrect. A deepfake is generated media, not malware; an antivirus scan does not verify who is asking.',
+        'Incorrect. An email request does not use an independent channel and could come from a compromised or spoofed account.',
+        'Correct. A pre-agreed second channel, such as a callback to a known number, verifies the request outside the attacker\'s control.',
+      ],
+    },
+    {
+      id: 'sp7m4q5',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'analyze',
+      prompt:
+        'While investigating a compromised server, an analyst finds a 40-minute gap in the security log, several entries out of chronological order and a record showing the logging service was stopped briefly. Which indicator is this, and which control would have BEST preserved the evidence?',
+      choices: [
+        'Log manipulation; forward logs in near real time to a separate write-only store',
+        'Impossible travel; enforce conditional access policies for all administrator accounts',
+        'Concurrent sessions; limit each account to a single active session',
+        'Log rotation; increase the maximum log file size on the server',
+      ],
+      answer: 0,
+      explain:
+        'Time gaps, out-of-order entries and a stopped logging service are the classic signs of log manipulation, where the attacker edits or deletes records to hide activity. The defense is to get logs off the compromised host almost in real time, into an immutable store. Increasing the local file size is tempting but leaves the evidence on the machine the attacker controls.',
+      choiceExplanations: [
+        'Correct. These are signs of deliberate log editing, and shipping logs to a separate write-only store keeps a copy the attacker cannot alter.',
+        'Incorrect. Impossible travel concerns sign-ins from unreachable locations, not gaps in a server log.',
+        'Incorrect. Concurrent sessions describe one account active in two places at once, which does not explain missing or reordered entries.',
+        'Incorrect. Normal rotation does not stop the logging service or reorder entries, and a bigger local file stays within the attacker\'s reach.',
+      ],
+    },
+    {
+      id: 'sp7m4q6',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'analyze',
+      prompt:
+        'An employee reports that she received dozens of MFA push notifications late at night and finally approved one just to make them stop. The next morning, her account shows a sign-in from an unfamiliar location. Which attack is this, and which control BEST prevents it?',
+      choices: [
+        'Password spraying; enforce longer passwords and account lockout',
+        'Session hijacking; set the SameSite attribute on all cookies',
+        'MFA bypass; phishing-resistant MFA and push prompt limits',
+        'Credential stuffing; require users to rotate passwords every 30 days',
+      ],
+      answer: 2,
+      explain:
+        'Flooding the user with requests until she accepts one is a form of MFA bypass: the attacker already has the password and wears down the second factor. Resisting it requires phishing-resistant factors and limits on push notifications. Password-focused controls are tempting but miss the point, because the password was already compromised. This push-flooding technique is also commonly called MFA fatigue.',
+      choiceExplanations: [
+        'Incorrect. Password spraying guesses common passwords; it does not explain repeated MFA prompts after the password is known.',
+        'Incorrect. Session hijacking reuses an existing token and would not generate a flood of push prompts.',
+        'Correct. Exhausting the user with push requests is MFA bypass, countered by phishing-resistant factors and limits on push prompts.',
+        'Incorrect. Credential stuffing reuses leaked passwords, and forcing rotation does nothing about the user approving a push prompt.',
+      ],
+    },
+    {
+      id: 'sp7m4q7',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'The access control system shows a contractor\'s badge being read at a door on the far side of the site while she was in a meeting, and the badge never left her pocket. The badges carry a static identifier. Which control would MOST effectively prevent this?',
+      choices: [
+        'Turn off Bluetooth on all contractor phones during working hours',
+        'Replace static-ID badges with challenge-response credentials',
+        'Add more CCTV cameras near the main entrance gate',
+        'Require contractors to change their network password monthly',
+      ],
+      answer: 1,
+      explain:
+        'A card read far from its usual door is a signal-based indicator, consistent with a cloned static identifier. Challenge-response credentials cannot be replayed by simply copying the identifier. Disabling Bluetooth is a good habit for another signal-based vector, but it does nothing for a badge.',
+      choiceExplanations: [
+        'Incorrect. Disabling Bluetooth when unused is a good habit, but the issue here is a badge, not a phone.',
+        'Correct. Challenge-response credentials stop an attacker from reusing a copied static identifier.',
+        'Incorrect. More cameras may help investigate, but they do not stop a cloned badge from opening doors.',
+        'Incorrect. Network passwords are unrelated to physical badge credentials.',
+      ],
+    },
+    {
+      id: 'sp7m4q8',
+      domain: 'Security Program Management & Oversight',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A company is updating its security awareness program. Accounts payable recently received an email, apparently from a long-standing supplier, asking them to update the supplier\'s bank details before the next invoice. Which practice should the training teach as the MAIN defense against this business email compromise pattern?',
+      choices: [
+        'Check that the signature and logo match previous invoices',
+        'Reply to the email asking the supplier to confirm the change',
+        'Rely on the email gateway to quarantine spoofed supplier mail',
+        'Call back on the number already on file before any change',
+      ],
+      answer: 3,
+      explain:
+        'BEC is stopped by a procedure, not a filter: a callback to a number already registered, dual approval and no bank-account changes by email. Relying on the email gateway is tempting, but a BEC message often contains no malicious link or attachment and may even come from a real, compromised mailbox.',
+      choiceExplanations: [
+        'Incorrect. Signatures and logos are easy to copy, so a matching look proves nothing.',
+        'Incorrect. Replying goes back to the attacker\'s channel, who will simply confirm the change.',
+        'Incorrect. BEC messages often carry no malicious content and can come from a genuine compromised account, so a filter is not enough.',
+        'Correct. Calling back on a number already on file verifies the request through an independent channel before any change.',
+      ],
+    },
+  ],
 };

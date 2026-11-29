@@ -9,5 +9,9 @@ import { SP7M7 } from './sp7-m7';
 
 export { SP7M1, SP7M2, SP7M3, SP7M4, SP7M5, SP7M6, SP7M7 };
 
-/** Optional section «Novedades del SY0-801»: lessons only (no quiz, labs, boss or placement). */
+/**
+ * Optional section «Novedades del SY0-801»: lessons with their own quizzes, but
+ * no labs, boss or placement. The quizzes stay out of the SY0-701 mock exam
+ * (`sampleExam` skips optional sections).
+ */
 export const SP7_MODULES: Module[] = [SP7M1, SP7M2, SP7M3, SP7M4, SP7M5, SP7M6, SP7M7];

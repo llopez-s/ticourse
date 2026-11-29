@@ -52,7 +52,8 @@ export const questionsOfTrack = (track: TrackId): Question[] =>
   TRACKS[track].modules.flatMap((m) => m.quiz);
 /**
  * Sections outside the exam path: never suggested as "next lesson" and never
- * counted in readiness. Today only the SY0-801 novelties (sp7).
+ * counted in readiness; their quizzes never enter the mock exam. Today only
+ * the SY0-801 novelties (sp7).
  */
 export const OPTIONAL_SECTIONS: readonly string[] = ['sp7'];
 export const isOptionalSection = (sectionId: string): boolean =>
@@ -153,7 +154,11 @@ export function examReadiness(track: TrackId, s: Prog): number {
  */
 export function sampleExam(track: TrackId, n: number, seed: string): Question[] {
   const t = TRACKS[track];
-  const all = questionsOfTrack(track);
+  // Optional sections (the SY0-801 novelties) have their own quizzes but sit
+  // outside the exam the track prepares for, so they never reach the mock.
+  const all = TRACKS[track].modules
+    .filter((m) => !isOptionalSection(m.sectionId))
+    .flatMap((m) => m.quiz);
   const pools = t.domains
     .map((d) => ({ d, qs: all.filter((q) => q.domain === d) }))
     .filter((p) => p.qs.length > 0);

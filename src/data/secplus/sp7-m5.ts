@@ -3,7 +3,8 @@ import type { Module } from '../../lib/types';
 /**
  * sp7m5 — Código, repositorios y credenciales.
  * Complemento opcional del borrador de objetivos SY0-801 (v2.0): 2.4, 4.1, 4.5 y 3.2.
- * Sin preguntas de banco (`quiz: []`) y todas las comprobaciones son opcionales.
+ * Todas las comprobaciones son opcionales; el quiz de la lección no entra en el
+ * simulacro del SY0-701.
  * Ejemplos ficticios: ningún valor es una credencial real ni un hecho del canon de Halden.
  */
 export const SP7M5: Module = {
@@ -395,5 +396,182 @@ export const SP7M5: Module = {
       ],
     },
   ],
-  quiz: [],
+  quiz: [
+    {
+      id: 'sp7m5q1',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'When a search request fails, a web application displays the full stack trace to the visitor, including server paths, the SQL query and table names. Which change BEST addresses this weakness?',
+      choices: [
+        'Disable logging of the failed requests to protect the database details',
+        'Encrypt the stack trace before it is shown in the browser',
+        'Show a short generic message with an incident ID and log the details internally',
+        'Retry the request automatically until it succeeds without an error',
+      ],
+      answer: 2,
+      explain:
+        'This is unsafe exception handling: a talkative error hands the attacker free reconnaissance. The fix gives the user a short, neutral message with an incident identifier and sends the detail only to internal logs. Disabling logging is the tempting wrong answer, but it swaps one flaw (oversharing) for another (a swallowed error that hides attacks).',
+      choiceExplanations: [
+        'Wrong: not logging the failure creates a swallowed error, so attacks stop being visible; the problem is what the user sees, not what is logged.',
+        'Wrong: an encrypted trace is still sent to the client and does nothing useful for the user; the detail should never leave the internal logs.',
+        'Correct: one audience gets a neutral message and an incident ID, the security team gets the full detail in the logs.',
+        'Wrong: retrying does not change what the page discloses when the error eventually appears.',
+      ],
+    },
+    {
+      id: 'sp7m5q2',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'analyze',
+      prompt:
+        'During an outage of the authorization service, a code review finds that the application catches the timeout exception and lets every request through "so nobody is blocked." Which statement BEST describes the flaw and its correction?',
+      choices: [
+        'It fails open; it should fail closed by denying the request and raising an alert',
+        'It is a race condition; it should lock the resource before checking authorization',
+        'It is a hardcoded secret; it should read the credential from a secrets manager',
+        'It swallows the error; it should keep allowing access but write a log entry',
+      ],
+      answer: 0,
+      explain:
+        'Allowing access when the authorization check cannot run is fail open, one of the forms of unsafe exception handling. The correction is fail closed: when in doubt, deny and alert. Merely logging while still allowing access is tempting because logging is good practice, but it leaves the bypass in place.',
+      choiceExplanations: [
+        'Correct: granting access because the check failed is fail open; the lesson\'s fix is to deny and alert (fail closed).',
+        'Wrong: there is no gap between a check and a use being exploited here; the check never ran at all.',
+        'Wrong: nothing in the scenario involves a credential written into the code.',
+        'Wrong: logging helps visibility, but continuing to let every request through keeps the fail-open bypass.',
+      ],
+    },
+    {
+      id: 'sp7m5q3',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'analyze',
+      prompt:
+        'Thousands of customers install a vendor update that carries a backdoor. Every client verified the code signature successfully before installing. Which explanation is MOST likely?',
+      choices: [
+        'The clients skipped the hash check, which is what actually blocks malicious code',
+        'Code signing only proves integrity, so the update must have been altered in transit',
+        'The customers installed the update too quickly instead of waiting for a patch window',
+        'The attacker stole the signing key or compromised the build before the code was signed',
+      ],
+      answer: 3,
+      explain:
+        'A valid signature proves who signed and that nothing changed afterwards, not that the code is good. If the attacker steals the signing key or compromises the build before signing, the malware ships with a valid signature, which is why the key belongs in an HSM with minimal access and auditing. Alteration in transit is the tempting answer, but that is exactly what a valid signature rules out.',
+      choiceExplanations: [
+        'Wrong: a hash check confirms the file matches what the vendor published; it cannot detect a backdoor the vendor\'s own pipeline produced.',
+        'Wrong: a change made after signing would break the signature; a valid signature rules out tampering in transit.',
+        'Wrong: timing does not explain how malicious code obtained a valid signature, although staged rollout limits the blast radius.',
+        'Correct: a stolen key or a build compromised before signing produces malware with a valid signature.',
+      ],
+    },
+    {
+      id: 'sp7m5q4',
+      domain: 'Security Operations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A team wants a secrets scanning control that stops a credential before it ever exists in the repository history. Where should this control run?',
+      choices: [
+        'As push protection on the repository server, rejecting the push',
+        'As a pre-commit check on the developer\'s workstation',
+        'As a CI/CD pipeline stage that reviews each merged change',
+        'As a periodic scan of old repositories and their full history',
+      ],
+      answer: 1,
+      explain:
+        'Secrets scanning works best in layers, and the earlier the cheaper: a pre-commit check on the developer\'s machine stops the secret before it exists in the repository. Push protection is the tempting choice, but by then the secret is already in a local commit; it is the second layer that catches what slipped past the first.',
+      choiceExplanations: [
+        'Wrong: push protection is a valuable second layer, but the secret has already been committed locally when it runs.',
+        'Correct: pre-commit scanning on the workstation blocks the secret before any commit contains it.',
+        'Wrong: the pipeline reviews changes after they are in the repository, so the secret is already in history.',
+        'Wrong: scanning old repositories finds forgotten secrets long after they were written.',
+      ],
+    },
+    {
+      id: 'sp7m5q5',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'An online wallet checks the balance and then deducts the amount as two separate steps. Two withdrawal requests sent at the same instant both succeed, spending the same funds twice. Which vulnerability does this show?',
+      choices: [
+        'A malicious update delivered through the payment provider',
+        'Unsafe exception handling that fails open on errors',
+        'A time-of-check/time-of-use (TOC/TOU) race condition',
+        'Privilege creep in the account that processes payments',
+      ],
+      answer: 2,
+      explain:
+        'The balance check (TOC) and the deduction (TOU) are separate, so a second request slips into the gap and both see the same balance: a TOC/TOU race condition, the same check-then-use pattern the lesson shows in business operations. Fail open is tempting because something is wrongly allowed, but no error or exception is involved here; the timing is the flaw.',
+      choiceExplanations: [
+        'Wrong: nothing reached the system through an update channel; the flaw is in the application\'s own logic.',
+        'Wrong: no exception occurs; both requests pass a valid check that becomes stale before the deduction.',
+        'Correct: the result depends on the order of two competing operations across the check-to-use gap.',
+        'Wrong: privilege creep is accumulated permissions over time, unrelated to concurrent requests.',
+      ],
+    },
+    {
+      id: 'sp7m5q6',
+      domain: 'Security Operations',
+      cognitiveLevel: 'understand',
+      prompt:
+        'After an organization replaces passwords with passkeys for all users, which part of the authentication process becomes the attacker\'s MOST attractive target?',
+      choices: [
+        'The account recovery process used when a user loses access',
+        'The public keys stored by each service after registration',
+        'The biometric data, which is sent to the server at every sign-in',
+        'Reused passkeys that work across several different sites',
+      ],
+      answer: 0,
+      explain:
+        'With passkeys the weak point moves: account recovery becomes what the attacker tries to trick, so it must be designed carefully. Stealing the stored public keys is the tempting answer, but the service holds only public keys, which are useless for signing in.',
+      choiceExplanations: [
+        'Correct: the lesson notes that the weakness shifts to recovery, which then needs careful design.',
+        'Wrong: the server stores only the public key, so a breach yields nothing usable to sign in.',
+        'Wrong: the biometric or PIN unlocks the device locally and never leaves it.',
+        'Wrong: reuse is impossible; each site gets its own key pair.',
+      ],
+    },
+    {
+      id: 'sp7m5q7',
+      domain: 'Security Operations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A company forces every employee to change passwords every 60 days, and staff respond with predictable variations. Which policy change BEST follows the modern guidance described in the lesson?',
+      choices: [
+        'Shorten the interval to 30 days and add symbol requirements',
+        'Lock accounts permanently after the third password change in a year',
+        'Keep the 60-day cycle and send reminders a week before expiry',
+        'Change passwords on signs of compromise and block known-breached ones',
+      ],
+      answer: 3,
+      explain:
+        'Modern guidance discourages calendar-based mandatory changes without reason and prefers changing when there is an indication of compromise, backed by compromised credential monitoring that also rejects passwords already found in breach lists. Shortening the interval with more symbols is tempting, but it favours complexity over length and makes the predictable-variation problem worse.',
+      choiceExplanations: [
+        'Wrong: more frequent calendar changes and complexity rules work against the guidance of length over complexity.',
+        'Wrong: this punishes users and does nothing to detect or prevent compromised credentials.',
+        'Wrong: reminders keep the calendar-based expiration that the guidance discourages.',
+        'Correct: change on indication of compromise, supported by monitoring that rejects breached passwords at creation.',
+      ],
+    },
+    {
+      id: 'sp7m5q8',
+      domain: 'Security Operations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A systems administrator reads email, browses the web and manages the domain with the same highly privileged account. Which change BEST limits the damage a phishing email could cause?',
+      choices: [
+        'Require the administrator to change the account password every month',
+        'Give the administrator a normal account for email and a separate admin account',
+        'Exempt the administrator\'s account from MFA to avoid lockouts during incidents',
+        'Convert the administrator\'s account into a gMSA so the domain rotates its password',
+      ],
+      answer: 1,
+      explain:
+        'Least privilege access accounts separate identities: a normal account for mail and browsing and a distinct, restricted and monitored account for administrative tasks, so phishing the everyday mailbox does not hand over the keys to the domain. A gMSA is tempting because it removes password handling, but it is meant for services, not people, and does not allow interactive sign-in.',
+      choiceExplanations: [
+        'Wrong: calendar rotation does not stop a phished session or reduce what the single account can do.',
+        'Correct: separating the daily account from the admin account keeps phishing away from domain privileges.',
+        'Wrong: removing MFA weakens the most powerful account instead of protecting it.',
+        'Wrong: gMSAs are service accounts with no interactive sign-in; they are not for a person\'s daily work.',
+      ],
+    },
+  ],
 };

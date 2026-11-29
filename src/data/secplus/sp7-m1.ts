@@ -235,5 +235,182 @@ export const SP7M1: Module = {
       ],
     },
   ],
-  quiz: [],
+  quiz: [
+    {
+      id: 'sp7m1q1',
+      domain: 'Security Operations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A study group notices that Domain 2 of the SY0-801 draft is renamed from "Threats, Vulnerabilities, and Mitigations" to "Threats, Vulnerabilities, and Attacks". A member asks where hardening and mitigation techniques now hang in the draft. What is the best answer?',
+      choices: [
+        'Objective 5.5, among audit and assessment activities',
+        'Objective 4.1, the central mitigation objective',
+        'Objective 2.1, with threat and vulnerability traits',
+        'They are absent from the draft objectives entirely',
+      ],
+      answer: 1,
+      explain:
+        'In the draft, mitigation and hardening techniques (sp2m8 in this course) move to objective 4.1, which becomes the central mitigation objective. The rename of Domain 2 does not mean the content disappeared; 2.1 is where CVSS/CVE land, not mitigations.',
+      choiceExplanations: [
+        'Wrong: 5.5 is where the draft places gap analysis among audit and assessment engagement types, not mitigation techniques.',
+        'Correct: the draft moves mitigation and hardening techniques to 4.1, which becomes the central mitigation objective.',
+        'Wrong: 2.1 covers threat and vulnerability characteristics such as CVSS, CVE and prioritization, not mitigations.',
+        'Wrong: the content still exists in the draft; it only hangs from another objective, which is why reading just the index is misleading.',
+      ],
+    },
+    {
+      id: 'sp7m1q2',
+      domain: 'General Security Concepts',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A candidate plans to sit the Security+ SY0-701 in Spanish on July 20, 2027. A colleague says it will be too late because the SY0-801 is already out. Based on the announced schedule, what is accurate?',
+      choices: [
+        'It is too late: the SY0-701 retires in every language on June 11, 2027',
+        'It is too late: the SY0-701 retired when the SY0-801 launched in 2026',
+        'It is possible only if she switches to the English version of the exam',
+        'It is possible: the Spanish SY0-701 is set to retire on August 13, 2027',
+      ],
+      answer: 3,
+      explain:
+        'The SY0-701 retires on June 11, 2027 in English and on August 13, 2027 in Japanese, Portuguese, Spanish and Thai, so a Spanish sitting in July 2027 is still within its validity period. The June date applies only to the English version.',
+      choiceExplanations: [
+        'Wrong: June 11, 2027 is the English retirement date; the Spanish version stays available until August 13, 2027.',
+        'Wrong: the 801 launch does not retire the 701; both coexist until the 701 retirement dates in 2027.',
+        'Wrong: the English version retires first (June 11, 2027), so switching to English would make a July sitting impossible.',
+        'Correct: the Spanish SY0-701 retires on August 13, 2027, so a July 2027 sitting is still valid.',
+      ],
+    },
+    {
+      id: 'sp7m1q3',
+      domain: 'General Security Concepts',
+      cognitiveLevel: 'understand',
+      prompt:
+        'According to the SY0-801 draft weights, which domain remains the heaviest on the exam, as it is in the SY0-701?',
+      choices: [
+        'Security Operations',
+        'Threats, Vulnerabilities, and Attacks',
+        'General Security Concepts',
+        'Security Program Management and Oversight',
+      ],
+      answer: 0,
+      explain:
+        'Security Operations goes from 28% to 27% and is still the heaviest domain, so the work done in section 4 keeps almost all its value. Threats, Vulnerabilities, and Attacks rises to 24%, which is still below Operations.',
+      choiceExplanations: [
+        'Correct: Security Operations drops only one point (28% to 27%) and remains the heaviest domain.',
+        'Wrong: Domain 2 rises from 22% to 24%, the second-heaviest, but still below Operations.',
+        'Wrong: General Security Concepts gains the most (12% to 16%), but at 16% it is far from the top.',
+        'Wrong: Program Management and Oversight loses six points and falls to 14%, the lightest domain in the draft.',
+      ],
+    },
+    {
+      id: 'sp7m1q4',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A trainer is mapping this course\'s lesson on vulnerability analysis (CVSS scores, CVE identifiers and prioritization) to the SY0-801 draft. Under which draft objective should she file it?',
+      choices: [
+        '3.4, resilience and recovery',
+        '4.1, mitigation controls',
+        '2.1, threat and vulnerability characteristics',
+        '5.5, audit and assessment engagement types',
+      ],
+      answer: 2,
+      explain:
+        'The draft places CVSS, CVE and prioritization under objective 2.1, the characteristics of threats and vulnerabilities, even though this course teaches them in Security Operations (sp4m5). 4.1 is tempting because it is about mitigation, but it holds hardening and deception controls, not scoring.',
+      choiceExplanations: [
+        'Wrong: 3.4 is where RTO, RPO, MTTR and MTBF land, not vulnerability scoring.',
+        'Wrong: 4.1 holds mitigation and hardening techniques and deception controls such as honeytokens, not CVSS or CVE.',
+        'Correct: the draft names CVSS, CVE and prioritization under 2.1, threat and vulnerability characteristics.',
+        'Wrong: 5.5 is where gap analysis appears among audit and assessment engagement types.',
+      ],
+    },
+    {
+      id: 'sp7m1q5',
+      domain: 'Security Operations',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A blue team plants a fake administrator account that nobody should ever use, so that any login attempt raises an alert. The SY0-801 draft names this as a canary account. In which draft objective does it sit, together with honeypots and honeytokens?',
+      choices: [
+        '2.3, as a physical-based threat vector',
+        '1.1, among the control categories and types',
+        '3.3, as part of data protection',
+        '4.1, among the mitigation controls',
+      ],
+      answer: 3,
+      explain:
+        'Deception technologies (honeypot, honeynet, honeyfile, honeytoken, plus the new canary account) move in the draft to objective 4.1 as mitigation controls. In this course they are taught with physical security in sp1m4, which is why 2.3 is tempting, but in the draft only the physical security items go to 2.3.',
+      choiceExplanations: [
+        'Wrong: 2.3 receives physical security (lock and key, access vestibule, access passes) as a threat vector, not deception tools.',
+        'Wrong: 1.1 keeps foundations such as CIA, AAA, Zero Trust and control categories, not deception technologies.',
+        'Wrong: 3.3 is data protection, where the data roles land, not honeytokens or canary accounts.',
+        'Correct: the draft lists honeypot, honeynet, honeyfile, honeytoken and canary account under 4.1 as mitigation controls.',
+      ],
+    },
+    {
+      id: 'sp7m1q6',
+      domain: 'Threats, Vulnerabilities & Mitigations',
+      cognitiveLevel: 'understand',
+      prompt:
+        'The SY0-801 draft adds an entire objective on the risks of artificial intelligence. Which of the following is one of the AI risks it names?',
+      choices: [
+        'Prompt injection',
+        'Quishing',
+        'Data transpose',
+        'Fail forward',
+      ],
+      answer: 0,
+      explain:
+        'The AI risk objective names model manipulation, poisoning, prompt injection, jailbreaking, hallucinations, bias, explainability, evasion and more. The other options are also new terms in the draft, but each belongs to a different area: vectors, data, and change management.',
+      choiceExplanations: [
+        'Correct: prompt injection is listed among the AI risks, alongside poisoning, jailbreaking and hallucinations.',
+        'Wrong: quishing is new in the draft, but it is listed under vectors and indicators (2.3, 2.5), not AI risks.',
+        'Wrong: data transpose is listed under architecture and data (3.3), not as an AI risk.',
+        'Wrong: fail forward is a change management term in the operations and governance area, not an AI risk.',
+      ],
+    },
+    {
+      id: 'sp7m1q7',
+      domain: 'Security Architecture',
+      cognitiveLevel: 'analyze',
+      prompt:
+        'An architect reviews the SY0-801 draft\'s resilience objective (3.4) to see what it adds beyond the SY0-701 material. Which item does the draft list there as a point of its own?',
+      choices: [
+        'Cloud security posture management (CSPM)',
+        'Immutability',
+        'Hot, warm and cold recovery sites',
+        'Out-of-band management',
+      ],
+      answer: 1,
+      explain:
+        'Under 3.4 the draft names autoscaling, backup immutability and restoration testing as their own points, and RTO, RPO, MTTR and MTBF also land there. CSPM belongs to operations and governance, recovery sites were already SY0-701 material (sp3m7), and out-of-band management to architecture and data (3.2, 3.3).',
+      choiceExplanations: [
+        'Wrong: CSPM appears in the operations and governance area, not in the resilience objective.',
+        'Correct: immutability of backups is listed under 3.4 as a point of its own, together with autoscaling and restoration testing.',
+        'Wrong: hot, warm and cold sites were already part of the SY0-701 material (sp3m7); the draft does not list them as a new point of 3.4.',
+        'Wrong: out-of-band management is listed under architecture and data (3.2, 3.3), not resilience in 3.4.',
+      ],
+    },
+    {
+      id: 'sp7m1q8',
+      domain: 'Security Architecture',
+      cognitiveLevel: 'apply',
+      prompt:
+        'A privacy officer studied data owner, custodian, steward and controller for the SY0-701. Reading the SY0-801 draft, she finds these roles under data protection (3.3) with two additions. Which pair did the draft add?',
+      choices: [
+        'Data broker and data auditor',
+        'Data custodian and data steward',
+        'Data operator and data subprocessor',
+        'Data guardian and data trustee',
+      ],
+      answer: 2,
+      explain:
+        'The draft moves the data roles to 3.3 (data protection) and adds data operator and data subprocessor, while controller vs. processor also stays in 5.4. Custodian and steward are already part of the SY0-701 list, so they are not additions.',
+      choiceExplanations: [
+        'Wrong: neither data broker nor data auditor is named among the roles the draft adds.',
+        'Wrong: custodian and steward are already taught for the SY0-701 (sp5m2); they are not new in the draft.',
+        'Correct: the draft adds data operator and data subprocessor to the data roles under 3.3.',
+        'Wrong: data guardian and data trustee are not roles named in the draft.',
+      ],
+    },
+  ],
 };

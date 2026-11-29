@@ -243,7 +243,9 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   `OPTIONAL_SECTIONS = ['sp7']` / `isOptionalSection` in `course.ts` keep it out of `nextModule` (the Dashboard
   «Continuar» never lands there), out of the «siguiente lección» link at the end of `sp6m1`, out of the Dashboard grid
   (own «Novedades del SY0-801 · opcional» card) and in its own «Opcional» sidebar group; `SectionPage` hides the exam
-  panel for it. Lessons have `quiz: []`, every `check` is `optional` (the flag lives in `q`, not on the block), and
+  panel for it. Since 2026-11-29 each lesson has an 8-question quiz (`sp7mNq1..q8`, 56 in all; English, domain by the
+  801 draft objective, no `objectiveIds` so the review screen never shows 801 numbers as 701 objectives). `sampleExam`
+  skips optional sections, so they never reach the mock; their best scores do feed the sp7 section mastery. Every `check` is `optional` (the flag lives in `q`, not on the block), and
   reading a lesson gives normal XP and counts as a lesson. Its cards come last in `track.flashcards`, so `buildQueue`
   serves them after the 701 deck. Source: CompTIA's SY0-801 objectives **v2.0 draft** (pre-launch, expected launch
   «on or around» 2026-11-17), kept out of git; the text was extracted with `pdftotext -layout`. IoT and virtualization are
