@@ -895,6 +895,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "dominio-arcedo",
+    "track": "opo",
+    "lessonId": "op5m2",
+    "title": "AD DS",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/dominio-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "ens-arcedo",
     "track": "opo",
     "lessonId": "op6m1",
@@ -1390,11 +1400,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "ipsec-arcedo",
     "track": "opo",
     "lessonId": "op2m2",
-    "title": "VPN IPsec",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/ipsec-arcedo/video.json",
-    "chapters": []
+    "title": "VPN IPsec: un tique, dos sobres y un gálibo",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "rqEM506Rmms",
+    "poster": "videos/ipsec-arcedo-poster.png",
+    "transcript": "videos/ipsec-arcedo-transcript.txt",
+    "captions": "videos/ipsec-arcedo-captions.vtt",
+    "durationSeconds": 512,
+    "verifiedAgainst": "videos/ipsec-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "ir-halden",
@@ -1461,6 +1481,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "kerberos-arcedo",
+    "track": "opo",
+    "lessonId": "op5m3",
+    "title": "TGT",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/kerberos-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "kill-chain-eslabon",
     "track": "gcti",
     "lessonId": "s2m1",
@@ -1495,6 +1525,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 409
       }
     ]
+  },
+  {
+    "id": "ldap-arcedo",
+    "track": "opo",
+    "lessonId": "op5m1",
+    "title": "LDAPv3",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/ldap-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "logs-halden",
@@ -1601,6 +1641,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "chapters": []
   },
   {
+    "id": "mfa-arcedo",
+    "track": "opo",
+    "lessonId": "op5m5",
+    "title": "autenticación multifactor",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/mfa-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "mitigacion-halden",
     "track": "secplus",
     "lessonId": "sp2m8",
@@ -1703,6 +1753,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 218
       }
     ]
+  },
+  {
+    "id": "nube-arcedo",
+    "track": "opo",
+    "lessonId": "op5m4",
+    "title": "federación",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/nube-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "nube-halden",

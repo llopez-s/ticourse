@@ -258,6 +258,13 @@ Un puesto que envía un paquete de 1500 con DF activo:
       },
     },
     {
+      t: 'video',
+      title: 'VPN IPsec: un tique, dos sobres y un gálibo',
+      youtube: 'rqEM506Rmms',
+      poster: 'videos/ipsec-arcedo-poster.png',
+      transcript: 'videos/ipsec-arcedo-transcript.txt',
+    },
+    {
       t: 'links',
       title: 'Lo que ya está explicado en otras lecciones',
       items: [
