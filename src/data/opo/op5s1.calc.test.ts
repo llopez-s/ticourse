@@ -92,6 +92,9 @@ describe('op5s1: cuentas que se sincronizan', () => {
   it('345 objetos quedan muy por debajo del límite de Cloud Sync', () => {
     const limite = Number(/\*\*([\d.]+)\*\* objetos por dominio/.exec(textOf('d-sync'))![1].replace(/\./g, ''));
     expect(limite).toBe(150000);
+    // el expediente dice que la herramienta elegida también sincroniza los hashes (decisión de f1)
+    expect(textOf('d-sync')).toMatch(/hash de contraseñas/);
+    expect(textOf('d-sync')).toContain('Lo que tienen las dos');
     expect(sede + oficinas).toBeLessThan(limite);
     expect(task('f2t1').explain).toContain('150.000');
   });

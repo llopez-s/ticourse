@@ -97,8 +97,9 @@ export const OP5_M4: Module = {
         ['**Dónde corre**', 'Un servidor local con su propia base de datos SQL', 'El Microsoft Entra provisioning agent: ligero, solo conexiones salientes, se actualiza solo; la configuración vive en la nube'],
         ['**Cada cuánto**', 'Ciclo por defecto cada **30 minutos** (`CustomizedSyncCycleInterval` lo cambia); al menos un ciclo cada **7 días**', 'El servicio de aprovisionamiento sincroniza **cada dos minutos** y usa **SCIM**'],
         ['**Reserva**', 'Un segundo servidor en **modo provisional** (*staging mode*): importa y sincroniza, pero no exporta ni sincroniza contraseñas', '**Varios agentes activos** a la vez'],
+        ['**Las dos**', 'Sincronización de hash de contraseñas (paridad completa), escritura de contraseñas de vuelta al directorio, filtrado por unidad organizativa e inicio de sesión único de conexión directa (Seamless SSO)', 'Lo mismo: según la guía de decisión de Microsoft, las cuatro funciones están en las dos herramientas'],
         ['**Solo esta herramienta**', 'Configurar **PTA** y **AD FS**, reglas de sincronización avanzadas, escritura diferida de dispositivos hacia AD (*device writeback*)', 'Bosques desconectados, aprovisionamiento de grupos hacia AD, aprovisionamiento a demanda'],
-        ['**Límites citados**', '—', '**150.000** objetos por dominio y grupos de **50.000** miembros'],
+        ['**Límites citados**', 'Sin límite de objetos por dominio; grupos de hasta **250.000** miembros', '**150.000** objetos por dominio y grupos de **50.000** miembros'],
       ],
     },
     {

@@ -33,14 +33,12 @@ import type { Supuesto } from '../../../lib/supuesto';
 // - Algunas personas de las oficinas usan aún un programa de correo antiguo que
 //   solo sabe pedir usuario y contraseña.
 //
-// Lo que no está en los dossiers y por eso no se pregunta: cómo filtra cada
-// herramienta de sincronización por OU (aquí se decide QUÉ entra, no cómo se
-// configura); duración por defecto de la activación en PIM; la regla del umbral
+// Lo que no está en los dossiers y por eso no se pregunta: la duración por defecto de la activación en PIM; la regla del umbral
 // del bloqueo inteligente frente al del AD; qué exige por dentro cada refuerzo
 // del ENS.
 // ---------------------------------------------------------------------------
 
-const L_AD = { label: 'Lección: Active Directory', href: '/learn/op5m2' };
+const L_AD = { label: 'Lección: Active Directory: dominio, roles, grupos y directivas', href: '/learn/op5m2' };
 const L_NUBE = { label: 'Lección: Identidad en la nube y federación', href: '/learn/op5m4' };
 const L_MFA = { label: 'Lección: MFA, modelos de control de acceso y acceso condicional', href: '/learn/op5m5' };
 const L_DNS = { label: 'Lección: DNS: cómo funciona', href: '/learn/op3m1' };
@@ -73,6 +71,8 @@ const MS_BEST = { label: 'Microsoft Learn (valor del fabricante): buenas prácti
 const MS_ROLES = { label: 'Microsoft Learn (valor del fabricante): roles integrados de Microsoft Entra', href: 'https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference' };
 const MS_PIM = { label: 'Microsoft Learn (valor del fabricante): qué es Privileged Identity Management', href: 'https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure' };
 const MS_PIMSET = { label: 'Microsoft Learn (valor del fabricante): ajustes de los roles en PIM', href: 'https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings' };
+const MS_PROTECT = { label: 'Microsoft Learn (valor del fabricante): proteger Microsoft 365 de los ataques desde el entorno local (cuentas solo en la nube para los roles privilegiados)', href: 'https://learn.microsoft.com/en-us/entra/architecture/protect-m365-from-on-premises-attacks' };
+const MS_TEMPLATES = { label: 'Microsoft Learn (valor del fabricante): plantillas de acceso condicional («Secure foundation»)', href: 'https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common' };
 const MS_LIC = { label: 'Microsoft Learn (valor del fabricante): licencias de Microsoft Entra', href: 'https://learn.microsoft.com/en-us/entra/fundamentals/licensing' };
 const NIST63B = { label: 'NIST SP 800-63B-4 (julio de 2025): contraseñas §3.1.1.2, OTP §3.1.4, PSTN §3.1.3.3 y §3.2.9, resistencia al phishing §3.2.5, AAL2 §2.2.2', href: 'https://csrc.nist.gov/pubs/sp/800/63/b/4/final' };
 const ENS = { label: 'Real Decreto 311/2022 (ENS), anexo II: op.acc.3, op.acc.5 y op.acc.6', href: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191' };
@@ -117,7 +117,7 @@ const op5s1: Supuesto = {
         {
           t: 'list',
           items: [
-            'Lo del lunes del registro empezó con la contraseña de una cuenta de administración, `adm-reg`, robada con un correo de suplantación. No queremos que **ninguna contraseña que abre el dominio o una aplicación interna** se pueda probar también desde Internet.',
+            'Lo del lunes del registro empezó con la contraseña de una cuenta de administración, `adm-reg`, que según el análisis se robó con un correo de suplantación. No queremos que **ninguna contraseña que abre el dominio o una aplicación interna** se pueda probar también desde Internet.',
             'Queremos **enterarnos si la contraseña de alguien del Consorcio aparece en una filtración**, para obligar a cambiarla.',
             'Todo el mundo entrará al correo desde Internet: **segundo factor para todas las personas**, y para quien administre, uno que no se pueda robar con una página falsa.',
             'Cualquier diseño tiene que encajar con el ENS. La categoría del servicio la determinaremos nosotros cuando esté definido.',
@@ -203,7 +203,8 @@ const op5s1: Supuesto = {
           headers: ['Herramienta', 'Qué dice la documentación'],
           rows: [
             ['Microsoft Entra Connect Sync', 'Azure AD Connect V1 se retiró el **31-8-2022**: hay que usar Microsoft Entra Connect V2. Ciclo de sincronización por defecto cada **30 minutos**. Un servidor en **modo provisional** (*staging mode*) importa y sincroniza pero **no exporta**, ni sincroniza contraseñas: sirve de reserva lista para tomar el relevo y tiene su propia base de datos SQL.'],
-            ['Microsoft Entra Cloud Sync', 'Usa el **agente de aprovisionamiento** de Microsoft Entra: ligero, **solo conexiones salientes** y actualización automática. El servicio de aprovisionamiento sincroniza **cada dos minutos** y usa SCIM. Admite **varios agentes activos** y bosques desconectados. Límites: **150.000** objetos por dominio y grupos de **50.000** miembros (Connect Sync: 250.000).'],
+            ['Microsoft Entra Cloud Sync', 'Usa el **agente de aprovisionamiento** de Microsoft Entra: ligero, **solo conexiones salientes** y actualización automática. El servicio de aprovisionamiento sincroniza **cada dos minutos** y usa SCIM. Admite **varios agentes activos** y bosques desconectados. Límites: **150.000** objetos por dominio y grupos de **50.000** miembros (Connect Sync: grupos de hasta 250.000 miembros y sin límite de objetos por dominio).'],
+            ['Lo que tienen las dos (guía de decisión)', 'Sincronización de hash de contraseñas (paridad completa), escritura de contraseñas de vuelta al directorio, filtrado por unidad organizativa e inicio de sesión único de conexión directa (Seamless SSO).'],
             ['Lo que solo tiene Connect Sync (guía de decisión)', 'Configurar PTA y AD FS, reglas de sincronización avanzadas, referencias entre bosques, fusión de atributos de varios dominios y escritura de dispositivos de vuelta al directorio.'],
             ['Lo que solo tiene Cloud Sync (guía de decisión)', 'Bosques desconectados, varias instancias activas, aprovisionamiento de grupos hacia el AD, aprovisionamiento a demanda y configuración desde la nube.'],
             ['Migración', 'Microsoft ofrece una herramienta guiada para pasar de Connect Sync a Cloud Sync; si un escenario no está soportado, recomienda seguir con Connect Sync.'],
@@ -395,7 +396,7 @@ const op5s1: Supuesto = {
           points: 6,
           hint: { text: 'Compara la nota del Servicio con la fila de lo que solo tiene cada herramienta.', cost: 2 },
           explain:
-            'Valor del fabricante: Microsoft. El Servicio pide un componente que se actualice solo, que se configure desde la nube y al que se pueda añadir otra instancia activa: es lo que Microsoft describe para Cloud Sync (agente ligero, solo conexiones salientes, actualización automática, varios agentes activos, configuración desde la nube). En Connect Sync, la reserva es un servidor en modo provisional, con su propia base de datos SQL, que no exporta: no es otra instancia activa. Y nada de lo que solo tiene Connect Sync hace falta aquí: no hay PTA ni AD FS, no hay varios bosques ni varios dominios, y 345 cuentas están lejísimos de los 150.000 objetos por dominio de Cloud Sync. Azure AD Connect V1 se retiró el 31-8-2022. Un servidor de Connect Sync en modo provisional no exporta nada ni sincroniza contraseñas: no copiaría ni una cuenta a la nube. Y PTA ya se descartó.',
+            'Valor del fabricante: Microsoft. El Servicio pide un componente que se actualice solo, que se configure desde la nube y al que se pueda añadir otra instancia activa: es lo que Microsoft describe para Cloud Sync (agente ligero, solo conexiones salientes, actualización automática, varios agentes activos, configuración desde la nube). Y la sincronización de hash de contraseñas, la decisión de la fase 1, la tienen las dos herramientas por igual. En Connect Sync, la reserva es un servidor en modo provisional, con su propia base de datos SQL, que no exporta: no es otra instancia activa. Y nada de lo que solo tiene Connect Sync hace falta aquí: no hay PTA ni AD FS, no hay varios bosques ni varios dominios, y 345 cuentas están lejísimos de los 150.000 objetos por dominio de Cloud Sync. Azure AD Connect V1 se retiró el 31-8-2022. Un servidor de Connect Sync en modo provisional no exporta nada ni sincroniza contraseñas: no copiaría ni una cuenta a la nube. Y PTA ya se descartó.',
           refs: [L_NUBE, MS_CLOUDSYNC, MS_SYNCGUIDE, MS_CONNECT, MS_STAGING],
         },
         {
@@ -412,8 +413,8 @@ const op5s1: Supuesto = {
           ],
           points: 4,
           explain:
-            'Las personas de la sede y de las oficinas tienen que entrar al correo con su nombre y su contraseña: sus unidades entran. Las cuentas `adm-*` abren el dominio: con PHS, su contraseña serviría también en Internet, que es justo lo que la Unidad no quiere después de lo de `adm-reg`; y el modelo de acceso empresarial de Microsoft pide que desde un plano inferior no se pueda controlar uno superior. Las `svc-*` no son personas ni leen correo; si se sincronizaran, la contraseña de, por ejemplo, `svc-nominas` se podría probar desde Internet. Es mínimo privilegio: a la nube solo va lo que hace falta allí. Las fuentes de este bloque no describen cómo filtra cada herramienta por unidad organizativa; aquí solo se decide qué entra.',
-          refs: [L_NUBE, L_AD, MS_ACCESS],
+            'Las personas de la sede y de las oficinas tienen que entrar al correo con su nombre y su contraseña: sus unidades entran. Las cuentas `adm-*` abren el dominio: con PHS, su contraseña serviría también en Internet, que es justo lo que la Unidad no quiere después de lo de `adm-reg`; y el modelo de acceso empresarial de Microsoft pide que desde un plano inferior no se pueda controlar uno superior. Las `svc-*` no son personas ni leen correo; si se sincronizaran, la contraseña de, por ejemplo, `svc-nominas` se podría probar desde Internet. Es mínimo privilegio: a la nube solo va lo que hace falta allí. Según la guía de decisión de Microsoft, las dos herramientas admiten filtrar por unidad organizativa (valor del fabricante); aquí solo se decide qué entra, no cómo se configura.',
+          refs: [L_NUBE, L_AD, MS_ACCESS, MS_SYNCGUIDE],
         },
         {
           id: 'f2t3',
@@ -455,7 +456,7 @@ const op5s1: Supuesto = {
       context:
         'Supuesto. Todas las personas entrarán al correo desde Internet. Lee el acta de la reunión del Servicio con la Unidad y decide qué segundo factor usa cada cual.',
       carry:
-        'Segundo factor para todas las personas. Quien administre usa métodos resistentes al *phishing* (llave FIDO2, Windows Hello para empresas o autenticación basada en certificados). El resto, Microsoft Authenticator con coincidencia de número, con la opción de una llave para quien la quiera. El SMS no es el método general: solo como excepción documentada, con alternativa y plan para dejarlo. La contraseña del dominio, de 12 caracteres como mínimo, se usa siempre dentro de MFA.',
+        'Segundo factor para todas las personas. Quien administre usa métodos resistentes al *phishing* (llave FIDO2, Windows Hello para empresas o autenticación basada en certificados). El resto, Microsoft Authenticator con coincidencia de número, con la opción de una llave para quien la quiera. El SMS no es el método general: solo como excepción documentada, con alternativa y plan para dejarlo. En la nube, la contraseña del dominio, de 12 caracteres como mínimo, se usa siempre dentro de MFA.',
       tasks: [
         {
           id: 'f3t1',
@@ -567,7 +568,7 @@ const op5s1: Supuesto = {
           points: 5,
           explain:
             'Valor del fabricante: Microsoft. La autenticación heredada no admite MFA, así que deja una puerta en la que basta la contraseña, y Microsoft da las cifras: más del 97 % del relleno de credenciales y más del 99 % del *password spray* van por ella. Por eso está en las plantillas básicas («Secure foundation»). El acceso condicional se aplica después del primer factor, no antes. Las cuentas de emergencia no tienen nada que ver. Y si estuviera retirada en todas partes, Microsoft no recomendaría bloquearla: lo que hay que hacer con quien usa el programa antiguo es pasarle a uno que admita MFA, y el modo solo informe dice quién es.',
-          refs: [L_MFA, MS_LEGACY, MS_CA],
+          refs: [L_MFA, MS_LEGACY, MS_TEMPLATES, MS_CA],
         },
         {
           id: 'f4t3',
@@ -628,8 +629,8 @@ const op5s1: Supuesto = {
           points: 6,
           hint: { text: 'Cuenta cuántos Global Administrator deja cada opción y piensa qué cuenta lee el correo.', cost: 2 },
           explain:
-            'Valor del fabricante: Microsoft. Microsoft recomienda menos de cinco Global Administrator (con cinco o más aparece una alerta), PIM para el acceso justo a tiempo y repartir el trabajo en roles concretos; y al menos dos cuentas de emergencia solo en la nube, con dominio `*.onmicrosoft.com`, ni sincronizadas ni federadas, con Global Administrator activo permanente y un método sin contraseña resistente al *phishing*. La opción elegida deja cuatro: dos de emergencia y dos elegibles. La propuesta deja siete, permanentes y en la cuenta con la que se lee el correo, la más expuesta a una página falsa. Sincronizar las `adm-*` deshace lo decidido en la fase 2, y una sola cuenta de emergencia compartida se queda corta. Tampoco vale dejarlo todo elegible: Microsoft pide que las de emergencia sean permanentes, y PIM no deja quitar la última asignación activa de Global Administrator.',
-          refs: [L_MFA, MS_BEST, MS_EMERG, MS_ROLES, MS_PIM],
+            'Valor del fabricante: Microsoft. Microsoft recomienda menos de cinco Global Administrator (con cinco o más aparece una alerta), PIM para el acceso justo a tiempo y repartir el trabajo en roles concretos; las cuentas con roles privilegiados, solo en la nube: ninguna cuenta del directorio local debe tener privilegios en la nube (coherente con no sincronizar las `adm-*` en la fase 2); y al menos dos cuentas de emergencia solo en la nube, con dominio `*.onmicrosoft.com`, ni sincronizadas ni federadas, con Global Administrator activo permanente y un método sin contraseña resistente al *phishing*. La opción elegida deja cuatro: dos de emergencia y dos elegibles. La propuesta deja siete, permanentes y en la cuenta con la que se lee el correo, la más expuesta a una página falsa. Sincronizar las `adm-*` deshace lo decidido en la fase 2, y una sola cuenta de emergencia compartida se queda corta. Tampoco vale dejarlo todo elegible: Microsoft pide que las de emergencia sean permanentes, y PIM no deja quitar la última asignación activa de Global Administrator.',
+          refs: [L_MFA, MS_BEST, MS_PROTECT, MS_EMERG, MS_ROLES, MS_PIM],
         },
         {
           id: 'f5t2',
@@ -677,7 +678,7 @@ const op5s1: Supuesto = {
           model:
             'Cada persona entrará en el correo nuevo con el mismo nombre y la misma contraseña de siempre: el directorio del Consorcio sigue siendo el único sitio de altas, bajas y cambios, y la nube comprueba la contraseña por su cuenta, así que el correo funcionará aunque se caiga la línea de la sede. Lo que sí cambia es que todo el mundo usará un segundo factor en el móvil.\n\n' +
             'Las cuentas de administración y las de las aplicaciones no salen del directorio. Unas reglas de acceso bloquearán los programas antiguos que no admiten segundo factor; antes de activarlas, se verá a quién afectan. Dos cuentas de emergencia, guardadas y vigiladas, evitan quedarse fuera.\n\n' +
-            'Solo dos técnicos podrán ser administradores globales, y únicamente cuando lo activen para una tarea, con llave de seguridad.\n\n' +
+            'Solo dos técnicos podrán ser administradores globales, y únicamente cuando lo activen para una tarea, con un método que no se puede robar con una página falsa, como una llave de seguridad.\n\n' +
             'Queda pendiente: comprar las licencias necesarias, cambiar los programas de correo antiguos, permitir la salida del servidor de sincronización y decidir cuándo se mueve el correo.',
           rubric: [
             { id: 'r1', text: 'Dice que se entra con el mismo nombre y contraseña, que todo sigue gestionándose en el directorio y que el correo no depende de la línea de la sede', points: 2 },
@@ -698,8 +699,8 @@ const op5s1: Supuesto = {
     L_AD, L_NUBE, L_MFA, L_DNS, L_ENS,
     MS_CONNECT, MS_CLOUDSYNC, MS_SYNCGUIDE, MS_STAGING, MS_PHS, MS_PTA, MS_AUTHN, MS_ADFS, MS_DOMAIN, MS_ACCESS,
     MS_METHODS, MS_PHONE, MS_NUMBER, MS_STRENGTH,
-    MS_CA, MS_CAPOL, MS_COND, MS_GRANT, MS_LOC, MS_REPORT, MS_WHATIF, MS_LEGACY,
-    MS_EMERG, MS_BEST, MS_ROLES, MS_PIM, MS_PIMSET, MS_LIC,
+    MS_CA, MS_CAPOL, MS_COND, MS_GRANT, MS_LOC, MS_REPORT, MS_WHATIF, MS_LEGACY, MS_TEMPLATES,
+    MS_EMERG, MS_BEST, MS_PROTECT, MS_ROLES, MS_PIM, MS_PIMSET, MS_LIC,
     NIST63B, ENS,
   ],
 };
