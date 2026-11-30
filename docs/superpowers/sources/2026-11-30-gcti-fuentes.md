@@ -45,9 +45,10 @@
 
 ### [F2] JP 2-0, *Joint Intelligence* (edición de 2013)
 
-- **Referencia:** U.S. Joint Chiefs of Staff, Joint Publication 2-0, *Joint Intelligence*, 22 de octubre de 2013. Copia
-  pública: `https://everyspec.com/DoD/DoD-PUBLICATIONS/download.php?spec=JOINT_PUB_2-0_22OCT2013.054548.pdf`
-  (índice en jcs.mil: `https://www.jcs.mil/Doctrine/Joint-Doctrine-Pubs/2-0-Intelligence-Series`).
+- **Referencia:** U.S. Joint Chiefs of Staff, Joint Publication 2-0, *Joint Intelligence*, 22 de octubre de 2013. Página
+  canónica de la serie: `https://www.jcs.mil/Doctrine/Joint-Doctrine-Pubs/2-0-Intelligence-Series` (publica la edición
+  vigente, que no es la de 2013). Copia leída (espejo público de la edición de 2013):
+  `https://everyspec.com/DoD/DoD-PUBLICATIONS/download.php?spec=JOINT_PUB_2-0_22OCT2013.054548.pdf`.
 - **Lectura:** texto completo (PDF, `pdftotext`). **Límite:** es la edición de 2013 desde un espejo; existe una edición
   posterior que no se ha consultado. Enseñar el contenido como «JP 2-0 (2013)».
 - **Sostiene:**
@@ -162,8 +163,9 @@
 - **Sostiene:** las seis fases y su sentido (Find fija un punto de partida para la colección; Fix fija el objetivo en
   espacio y tiempo; Finish es la acción, cinética o no; Exploit procesa lo capturado; Analyze lo convierte en
   inteligencia que guía operaciones; Disseminate rompe compartimentos); **verificadas:** el esfuerzo principal es la
-  parte de inteligencia, «exploit-analyze-disseminate», y con el *finish* ese esfuerzo «is just beginning»; resumen:
-  Exploit es «the most critical single step» y la explotación lleva al siguiente objetivo.
+  parte de inteligencia, «exploit-analyze-disseminate», y con el *finish* ese esfuerzo «is just beginning»; la fase
+  Exploit «is the most critical single step in the process» porque lleva a encontrar, fijar y acabar el siguiente
+  objetivo y perpetúa el ciclo (verificada).
 - **Uso en `s1`:** `s1m4` 4.6.
 
 ### [F8] Hutchins, Cloppert y Amin, *Intelligence-Driven Computer Network Defense…*
@@ -240,9 +242,10 @@
   Snort o Suricata; resumen); logs `conn`, `dns`, `http`, `ssl`, `files`, `x509`, `notice`, `weird` y otros; el `uid` son
   «unique identifiers assigned by Zeek that we will use to track related activity in other transaction logs»
   (verificada); campos de `conn.log` (ts, uid, id.orig_h/resp_h, id.resp_p, proto, service, duration, orig/resp_bytes,
-  conn_state, history) y de `dns.log` (query, qtype_name, rcode_name, answers, TTLs, uid). Historia: Vern Paxson, 1995,
-  Lawrence Berkeley National Laboratory; renombrado de Bro a Zeek decidido en otoño de 2018, primera versión con el nombre
-  nuevo (3.0) en otoño de 2019 (resumen).
+  conn_state, history) y de `dns.log` (query, qtype_name, rcode_name, answers, TTLs, uid). Historia (página `…/about/history.html`, verificada
+  literalmente con `curl`): Vern Paxson diseñó la primera versión en 1995 en el Lawrence Berkeley National Laboratory;
+  «In the fall of 2018, the project leadership team decided to change the name of the software from Bro to Zeek»; la
+  versión 3.0, de otoño de 2019, fue la primera con el nombre Zeek.
 - **Uso en `s1`:** `s1m6` 6.4–6.5.
 
 ### [F14] Microsoft Sysinternals, *Sysmon*
@@ -299,41 +302,54 @@
 ### [F18] Squid, formato de `access.log`
 
 - **Referencia:** Squid wiki, «Features/LogFormat», `https://wiki.squid-cache.org/Features/LogFormat`.
-- **Lectura:** resumen de la herramienta (no verificado literalmente). Usar solo como ejemplo de qué campos tiene un log
-  de proxy, parafraseado.
-- **Sostiene:** formato nativo de diez columnas: tiempo (UTC, ms), duración, cliente, código de resultado/estado HTTP,
-  bytes, método, URL, usuario, jerarquía/peer, tipo de contenido.
-- **Uso en `s1`:** `s1m6` 6.4.
+- **Lectura:** página descargada con `curl`; lista de campos **verificada literalmente**.
+- **Sostiene:** el formato nativo es «time elapsed remotehost code/status bytes method URL rfc931 peerstatus/peerhost
+  type» (al menos 10 columnas separadas por espacios); `time` es una marca Unix en segundos UTC con resolución de
+  milisegundos y es el momento en que Squid empezó a registrar la transacción, normalmente al final de su ciclo; Squid
+  recomienda el formato nativo porque guarda más información que el formato común (duración, servidor siguiente, tipo
+  de contenido).
+- **Uso en `s1`:** `s1m6` 6.4, como ejemplo de qué campos tiene un log de proxy.
 
-### [F19] Cisco, «What is endpoint detection and response (EDR)?» — fuente secundaria
+### [F19] IBM, «What is endpoint detection and response (EDR)?» — fuente secundaria
 
-- **Referencia:** Cisco, `https://www.cisco.com/c/en/us/products/security/endpoint-security/what-is-endpoint-detection-response-edr.html`.
-- **Lectura:** resumen de la herramienta. **Fuente de fabricante**: citarla como tal. No se encontró una definición de
-  EDR en el glosario de NIST (la entrada de CSRC solo remite a SP 1800-24C y SP 800-66r2, sin texto).
-- **Sostiene:** EDR vigila los endpoints de forma continua, registra su actividad, señala comportamientos sospechosos y
-  ayuda a investigar y responder, incluida la contención automatizada.
-- **Uso en `s1`:** `s1m6` 6.7 (definición genérica, sin nombrar productos).
+- **Referencia:** IBM Think, `https://www.ibm.com/think/topics/edr` (publicada el 2024-12-17, modificada el
+  2025-11-17, según los metadatos de la página).
+- **Lectura:** página descargada con `curl`; frases **verificadas literalmente**. **Fuente de fabricante**: citarla como
+  tal y sin nombrar productos. Antes se usó la página de Cisco sobre EDR, pero `curl` recibe «Access Denied» y solo se
+  tenía el resumen de la herramienta: **retirada**. No se encontró una definición de EDR en el glosario de NIST (la
+  entrada de CSRC solo remite a SP 1800-24C y SP 800-66r2, sin texto).
+- **Sostiene:** EDR es software que protege usuarios, endpoints y activos frente a amenazas que pasan el antivirus y
+  otras herramientas tradicionales; «EDR collects data continuously from all endpoints on the network» (equipos,
+  servidores, móviles, IoT…), en concreto datos de procesos, cambios de configuración, conexiones de red, descargas o
+  transferencias y comportamiento de usuario o equipo; busca indicadores de compromiso y de ataque.
+- **Uso en `s1`:** `s1m6` 6.7 (definición genérica). Las afirmaciones de marketing de la página (IA, tiempo real) no se
+  enseñan.
 
 ### [F20] MITRE ATT&CK, *Data Sources*
 
 - **Referencia:** `https://attack.mitre.org/datasources/` (pie: ATT&CK content v20.1).
-- **Lectura:** resumen.
-- **Sostiene:** data sources y data components (definiciones), y que **las data sources se dejaron obsoletas en la v18
-  (octubre de 2025)**; la página queda como referencia y no se añadirán más.
+- **Lectura:** página descargada con `curl`; frases **verificadas literalmente**.
+- **Sostiene:** las data sources son «subjects/topics of information that can be collected by sensors/logs»; los data
+  components, «specific properties/values of a data source relevant to detecting a given ATT&CK technique or
+  sub-technique»; las data sources fueron «deprecated in the ATT&CK v18 release in October 2025».
 - **Uso en `s1`:** solo como aviso: `s1m6` no enseña las data sources de ATT&CK como modelo vigente. Task 7 (`s2m5`) debe
   revisar el modelo nuevo (detection strategies, analytics).
 
 ### [F21] GIAC, GCTI — solo lista de temas
 
-- `https://www.giac.org/certifications/cyber-threat-intelligence-gcti/`. Resumen. Sostiene: los 9 objetivos y su
-  descripción (parafraseada en el mapa), y el formato (1 examen supervisado, 82 preguntas, 3 horas, 71 % para la versión
-  del 26-12-2017 o posterior). La página no dice si el examen es a libro abierto: esa parte del diseño no sale de aquí.
+- `https://www.giac.org/certifications/cyber-threat-intelligence-gcti/`. Página descargada con `curl`; **verificado
+  literalmente**: «1 proctored exam 82 questions 3 hours Minimum passing score of 71%», los nombres de los nueve
+  objetivos y, por ejemplo, la descripción de Intelligence Fundamentals («network indicators, log repositories, and
+  forensics tools») y de Collecting and Storing Data Sets («threat feeds, domains, TLS certificates, and internal
+  sources»). En el mapa las descripciones van parafraseadas. El dato «versión del 26-12-2017 o posterior» venía solo del
+  resumen: no se usa. La página no dice si el examen es a libro abierto: esa parte del diseño no sale de aquí.
 
 ### [F22] SANS, FOR578 — solo lista de temas
 
-- `https://www.sans.org/cyber-security-courses/cyber-threat-intelligence/`. Resumen; solo los títulos de sección y de
-  tema, que se usaron para detectar temas sin lección («Human-Operated Ransomware», «Storing and Structuring Data»).
-  **No** se ha usado ni se usará ningún texto de la página.
+- `https://www.sans.org/cyber-security-courses/cyber-threat-intelligence/`. Página descargada con `curl`; se comprobó
+  literalmente que aparecen los títulos de tema «Human-Operated Ransomware», «Storing and Structuring Data», «Different
+  Styles of Analysis» y «Clustering Intrusions…». Solo esos títulos se usaron, para detectar temas sin lección. **No** se
+  ha usado ni se usará ningún texto de la página.
 
 ## Afirmaciones de `s1` que hoy **no** tienen fuente
 
