@@ -93,9 +93,9 @@ quiz, banco) puede depender de él**: la respuesta correcta tiene que salir de l
 
 | Lección | Vídeo | Va justo después de | Y antes de |
 |---|---|---|---|
-| `s1m1` | `qNNJgHIN9KY` «De un dato a un juicio» | el check data/information/intelligence (apartado 1.2) | el párrafo de transición hacia la amenaza |
-| `s1m3` | `FW0X9_djBv4` «Niveles de CTI y Sliding Scale» | la nota de examen de la Sliding Scale (apartado 3.4) | el check «Threat hunting belongs to…» |
-| `s1m4` | `rM8Syyp6JlM` «El ciclo de inteligencia y los PIRs» | el texto de F3EAD (apartado 4.5) | el check de F3EAD |
+| `s1m1` | `qNNJgHIN9KY` «De un dato a un juicio» | la lista «Lo esencial» (movido ahí en Task 5: resume también 1.3–1.4 y `s1m2`) | el párrafo de transición hacia la amenaza |
+| `s1m3` | `FW0X9_djBv4` «Niveles de CTI y Sliding Scale» | la nota de examen de la Sliding Scale (apartado 3.4) | el aviso «Si comparas con el vídeo» y, tras él, el check «Threat hunting belongs to…» |
+| `s1m4` | `rM8Syyp6JlM` «El ciclo de inteligencia y los PIRs» | el texto de F3EAD (apartado 4.5) | el aviso «Si comparas con el vídeo» y, tras él, el check de F3EAD |
 
 **Ampliaciones prácticas que ya cuelgan de `s1`:** solo `s1m3` (enlace a TaHiTI, `practical/hunting.ts:8-13`). Se
 mantiene; el texto nuevo de `s1m3` debe seguir encajando con «hunting = Active Defense».

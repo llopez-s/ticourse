@@ -206,14 +206,14 @@ export const S1M4: Module = {
     },
     {
       t: 'table',
-      headers: ['Fase', 'Qué se hace (paráfrasis de Faint y Harris)', 'Mitad'],
+      headers: ['Fase', 'Qué se hace (paráfrasis de Faint y Harris)', 'Acción y foco'],
       rows: [
-        ['Find', 'Dar con un punto de partida para la colección: una pista de dónde mirar', 'Operaciones'],
-        ['Fix', 'Fijar el objetivo en el espacio y en el tiempo con certeza suficiente para actuar', 'Operaciones'],
-        ['Finish', 'La acción sobre el objetivo, cinética o no', 'Operaciones'],
-        ['Exploit', 'Procesar y explotar lo que la acción ha capturado', 'Inteligencia'],
-        ['Analyze', 'Convertir lo explotado en inteligencia que guía las operaciones siguientes', 'Inteligencia'],
-        ['Disseminate', 'Hacerla llegar a todos los que pueden usarla, sin compartimentos', 'Inteligencia'],
+        ['Find', 'Dar con un punto de partida para la colección: una pista de dónde mirar', 'Inteligencia y operaciones juntas: el punto de partida'],
+        ['Fix', 'Fijar el objetivo en el espacio y en el tiempo con certeza suficiente para actuar', 'La colección de inteligencia fija el objetivo para que operaciones actúe'],
+        ['Finish', 'La acción sobre el objetivo, cinética o no', 'Operaciones: la acción'],
+        ['Exploit', 'Procesar y explotar lo que la acción ha capturado', 'Esfuerzo principal (inteligencia)'],
+        ['Analyze', 'Convertir lo explotado en inteligencia que guía las operaciones siguientes', 'Esfuerzo principal (inteligencia)'],
+        ['Disseminate', 'Hacerla llegar a todos los que pueden usarla, sin compartimentos', 'Esfuerzo principal (inteligencia)'],
       ],
     },
     {
@@ -238,9 +238,15 @@ export const S1M4: Module = {
       transcript: 'videos/ciclo-pir-transcript.txt',
     },
     {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Si comparas con el vídeo',
+      md: 'El vídeo presenta como regla que un PIR bien formado es una sola pregunta, concreta y factible, y que dos asuntos unidos por un «y también» son dos requisitos. Esos criterios son del curso (lección S1M5), no de JP 2-0. Lo que pide la doctrina es que el PIR sirva a una decisión crítica y que lo designe quien decide.',
+    },
+    {
       t: 'check',
       q: {
-        q: 'In F3EAD, which phases belong to the intelligence half of the cycle?',
+        q: 'Which phases of F3EAD do Faint and Harris call the main (intelligence) effort?',
         choices: [
           'Find, Fix, Finish',
           'Exploit, Analyze, Disseminate',
@@ -249,7 +255,7 @@ export const S1M4: Module = {
         ],
         answer: 1,
         explain:
-          'F3 (Find, Fix, Finish) is the operations half; EAD (Exploit, Analyze, Disseminate) is the intelligence half, which Faint and Harris call the main effort. Finish is the action itself, not intelligence work.',
+          'Faint and Harris put the main effort in the exploit-analyze-disseminate portion, the intelligence part of the cycle. Find and Fix involve intelligence too (Fix applies intelligence collection to the target), but they lead to Finish, the action itself.',
       },
     },
     { t: 'h', text: '4.7 Fallos típicos por fase' },

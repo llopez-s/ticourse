@@ -110,7 +110,7 @@ export const S1M5: Module = {
         [
           '"Tell me about ransomware."',
           '"Which ransomware affiliates exploit internet-facing VPN appliances like ours, and what would their first access look like in our logs?"',
-          'Si se adelanta el cambio de los concentradores VPN y qué alertas se crean mientras tanto',
+          'Supuesto: si se adelanta el cambio de los concentradores VPN y qué alertas se crean mientras tanto',
         ],
         [
           '"Collect all phishing indicators against aerospace."',
@@ -121,7 +121,7 @@ export const S1M5: Module = {
     },
     {
       t: 'p',
-      md: '**Ejemplo resuelto.** En su primera semana, el CISO te dice: «Quiero saberlo todo sobre las amenazas al sector aeroespacial». Eso es un tema, no un requisito. La pregunta que lo convierte en PIR no es de inteligencia, es para el CISO: **¿qué vas a decidir con la respuesta, y cuándo?** Resulta que en seis semanas tiene que aprobar el presupuesto de vigilancia de los servidores CAD del programa de propulsión. Ahora sí: «¿Hay grupos que estén intentando robar diseños de propulsión a fabricantes europeos este año, y por qué vías entran?». La decisión (dónde reforzar la vigilancia), el plazo (seis semanas) y el alcance (propulsión, Europa, este año) salen de esa conversación. Cuando el presupuesto quede aprobado, el PIR se revisa: o se cierra, o pasa a vigilar si la medida funciona.',
+      md: '**Ejemplo resuelto.** En su primera semana, el CISO te dice: «Quiero saberlo todo sobre las amenazas al sector aeroespacial». Eso es un tema, no un requisito. La pregunta que lo convierte en PIR no es de inteligencia, es para el CISO: **¿qué vas a decidir con la respuesta, y cuándo?** Supongamos que en seis semanas tiene que aprobar el presupuesto de vigilancia de los servidores CAD del programa de propulsión. Ahora sí: «¿Hay grupos que estén intentando robar diseños de propulsión a fabricantes europeos este año, y por qué vías entran?». La decisión (dónde reforzar la vigilancia), el plazo (seis semanas) y el alcance (propulsión, Europa, este año) salen de esa conversación. Cuando el presupuesto quede aprobado, el PIR se revisa: o se cierra, o pasa a vigilar si la medida funciona.',
     },
     {
       t: 'callout',
@@ -132,7 +132,7 @@ export const S1M5: Module = {
     {
       t: 'check',
       q: {
-        q: 'A PIR at Meridian asks which threats target the VPN concentrators "to inform the replacement decision". The board approved and completed the replacement last month. What should happen to this PIR?',
+        q: 'Suppose a PIR at Meridian asks which threats target the VPN concentrators "to inform the replacement decision", and the board approved and completed the replacement last month. What should happen to this PIR?',
         choices: [
           'Keep it unchanged, since standing PIRs never expire',
           'Hand it over to the SOC as a detection rule to maintain',
@@ -166,7 +166,7 @@ export const S1M5: Module = {
     },
     {
       t: 'p',
-      md: 'La JP 2-0 lo ilustra con un ejemplo militar: si el PIR es si el enemigo atacará en las próximas 72 horas, las EEIs son preguntas como dónde está una división acorazada o si se están cargando aviones con munición. Ninguna EEI responde el PIR por sí sola; juntas permiten el juicio. Además, para cubrir las EEIs, el personal de inteligencia debe identificar los **indicadores concretos** que llenarían el hueco de conocimiento. Ese es el puente hacia la colección: un indicador es algo que una fuente puede ver.',
+      md: 'La JP 2-0 lo ilustra con un ejemplo militar: si el PIR es si el enemigo atacará en las próximas 72 horas, las EEIs son preguntas como dónde está una división acorazada o si se están cargando aviones con munición. El ejemplo descompone un PIR en varias EEIs, así que una sola EEI negativa no cierra el PIR. Además, para cubrir las EEIs, el personal de inteligencia debe identificar los **indicadores concretos** que llenarían el hueco de conocimiento. Ese es el puente hacia la colección: un indicador es algo que una fuente puede ver.',
     },
     {
       t: 'p',
@@ -239,7 +239,7 @@ export const S1M5: Module = {
     },
     {
       t: 'p',
-      md: 'La última fila es la lógica del **Collection Management Framework (CMF)** que construirás en S3M1: un cuadro que cruza fuentes, el tipo de dato que dan, su puntualidad, su retención y a qué requisito sirven. La JP 2-0 apunta en la misma dirección cuando pide resolver los conflictos por recursos y eliminar redundancias innecesarias. Qué ve exactamente cada fuente interna (EDR, proxy, DNS, NetFlow, SIEM) lo verás en S1M6; aquí basta con la regla: **el requisito manda y la fuente se elige por lo que puede responder**, no al revés.',
+      md: 'La última fila es la lógica del **Collection Management Framework (CMF)** que construirás en S3M1: un cuadro que cruza fuentes, el tipo de dato que dan, su puntualidad, su retención y a qué requisito sirven. Qué ve exactamente cada fuente interna (EDR, proxy, DNS, NetFlow, SIEM) lo verás en S1M6; aquí basta con la regla: **el requisito manda y la fuente se elige por lo que puede responder**, no al revés.',
     },
     {
       t: 'p',
@@ -298,7 +298,7 @@ export const S1M5: Module = {
     },
     {
       t: 'p',
-      md: '**Una petición ad hoc en el mismo caso.** Un viernes, el CISO escribe: «El lunes firmamos la compra de un taller de mecanizado. Antes del lunes, ¿hay algo que diga que su red está comprometida?». No es un PIR nuevo del trimestre ni un standing requirement: es una **RFI**, urgente y nacida de un evento. Lo primero es mirar qué tienes ya (avisos del ISAC, búsquedas previas); si no hay nada, se abre un collection requirement con SIRs concretos (dominios del taller, fechas, qué tipo de compromiso).',
+      md: '**Una petición ad hoc en el mismo caso (supuesto).** Supongamos que un viernes el CISO escribe: «El lunes firmamos la compra de un taller de mecanizado. Antes del lunes, ¿hay algo que diga que su red está comprometida?». No es un PIR nuevo del trimestre ni un standing requirement: es una **RFI**, urgente y nacida de un evento. Lo primero es mirar qué tienes ya (avisos del ISAC, búsquedas previas); si no hay nada, se abre un collection requirement con SIRs concretos (dominios del taller, fechas, qué tipo de compromiso).',
     },
     {
       t: 'callout',
@@ -478,7 +478,7 @@ export const S1M5: Module = {
       cognitiveLevel: 'apply',
       objectiveIds: ['GCTI-3'],
       prompt:
-        'On Friday, after announcing a merger, the CISO asks: "Before we sign on Monday, is there any sign the target company\'s network is compromised?" This request is BEST classified as:',
+        'Suppose that on Friday, after announcing a merger, the CISO asks: "Before we sign on Monday, is there any sign the target company\'s network is compromised?" This request is BEST classified as:',
       choices: [
         'A standing requirement for the merger programme',
         'A new PIR that replaces the quarter\'s list',

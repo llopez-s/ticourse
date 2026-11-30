@@ -47,16 +47,16 @@ export const S1_BANK: Question[] = [
     cognitiveLevel: 'analyze',
     objectiveIds: ['GCTI-5'],
     prompt:
-      'Suppose flow records show that a Meridian workstation other than ENG-WS-041 exchanged traffic with 185.220.x.x on port 443. That address also serves update-svc-cdn.com, the C2 seen on ENG-WS-041. What is the MOST defensible conclusion from the flows alone?',
+      'At another company, standard NetFlow records show a file server sending 2 GB to an unfamiliar external IP on port 443 between 02:00 and 02:40. The server has no EDR agent. What is the MOST defensible conclusion from the flows alone?',
     choices: [
-      'The workstation is infected, since it reached the same C2 address',
-      'It reached the IP, but flows cannot show which domain it used',
-      'It visited a benign site, since the IP is shared by many domains',
-      'It is unrelated, since its flows show no beacon domain at all',
+      'Confidential design files were exfiltrated to that address',
+      'A large outbound transfer to that IP took place in that window',
+      'Nothing sensitive left, since port 443 is ordinary web traffic',
+      'The nightly backup program sent the data to a cloud provider',
     ],
     answer: 1,
     explain:
-      'Flow records hold addresses, ports, times and counters, never a domain name, and 185.220.x.x is shared hosting with thousands of domains. The flows prove contact with the IP, not with the C2; DNS, proxy or host data must say which name was involved. "Benign" is just as unsupported as "infected", and no flow carries a domain to look for.',
+      'Standard flow records carry addresses, ports, times and byte counts: they prove that about 2 GB went to that IP in that window, which justifies investigating. "Design files were exfiltrated" is the trap: flows normally hold no content, so they cannot say what the bytes were. Port 443 says nothing about benign intent, and which program sent the data needs host data the server does not have.',
   },
   {
     id: 'gb-s1-004',
@@ -146,16 +146,16 @@ export const S1_BANK: Question[] = [
     cognitiveLevel: 'analyze',
     objectiveIds: ['GCTI-5'],
     prompt:
-      'At another company, a technician powered off an infected workstation and then imaged its disk. For intelligence purposes, which evidence is MOST likely lost?',
+      'At another company, all web traffic must go through a forward proxy that does not inspect TLS. An implant on one laptop beacons over HTTPS, and the analyst wants the exact path and query string of each beacon. What is the MOST accurate assessment of the proxy log?',
     choices: [
-      'The live C2 connection and the implant state held in memory',
-      'The implant executable that was written under ProgramData',
-      'The scheduled task created to restart the implant at logon',
-      'The proxy entries for the beacon traffic on the day before',
+      'It ties the laptop to the C2 host and port, not its path',
+      'It holds the full URL, because every web request crosses it',
+      'It holds nothing, because HTTPS traffic never uses a proxy',
+      'It shows the path but hides which client sent it',
     ],
     answer: 0,
     explain:
-      'NIST SP 800-86 calls memory, active network connections and running processes volatile: they are lost at power-off, which is why they are usually collected first. The executable and the scheduled task are on disk and survive shutdown, and proxy logs live on another system.',
+      'Without TLS inspection the client asks the proxy for CONNECT host:443 and the proxy then forwards encrypted data blindly (RFC 9110, 9.3.6), so the log ties the client to the host name and port, not to the path. "Full URL" is the trap: it holds only for plain HTTP or a proxy that inspects TLS. The request does cross the proxy, and the client is exactly what a proxy log keeps.',
   },
   {
     id: 'gb-s1-011',
@@ -499,7 +499,7 @@ export const S1_BANK: Question[] = [
     cognitiveLevel: 'apply',
     objectiveIds: ['GCTI-3'],
     prompt:
-      'Meridian\'s CISO asks which of the company\'s VPN appliances still run unpatched firmware. In JP 2-0 vocabulary, this need for knowledge about one\'s own side is BEST described as which kind of requirement?',
+      'Suppose Meridian\'s CISO asks which of the company\'s VPN appliances still run unpatched firmware. In JP 2-0 vocabulary, this need for knowledge about one\'s own side is BEST described as which kind of requirement?',
     choices: [
       'A friendly force information requirement (FFIR)',
       'A priority intelligence requirement (PIR)',
@@ -559,7 +559,7 @@ export const S1_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'JP 2-0 shows that no EEI answers its PIR on its own: together they allow the judgment, and this PIR also asks who is trying and how they get in elsewhere. Mail and proxy logs are exactly the sources for that EEI, so the search was valid; who runs it and RFIs to every source are not the issue.',
+      'JP 2-0\'s example breaks one PIR into several EEIs; one negative EEI cannot close the PIR, and this one also asks who is trying and how they get in elsewhere. Mail and proxy logs are exactly the sources for that EEI, so the search was valid; who runs it and RFIs to every source are not the issue.',
   },
   {
     id: 'gb-s1-035',
@@ -653,7 +653,7 @@ export const S1_BANK: Question[] = [
     choices: ['Tactical', 'Operational', 'Technical', 'Strategic'],
     answer: 3,
     explain:
-      'INSA\'s strategic examples are a competitor or foreign government entering your market, or one that has already obtained your intellectual property, and the audience is the CEO, executives and board who set objectives. Operational covers the adversary\'s campaigns, TTPs and chosen attack path; technical is not one of INSA\'s three levels.',
+      'INSA\'s strategic examples are a competitor deciding to enter your market and indications that a competitor or foreign government has already acquired your intellectual property, and the audience is the CEO, executives and board who set objectives. Operational covers the adversary\'s campaigns, TTPs and chosen attack path; technical is not one of INSA\'s three levels.',
   },
 
   // ── Extra items (added after the first pass, thin objectives) ───────────
@@ -663,16 +663,16 @@ export const S1_BANK: Question[] = [
     cognitiveLevel: 'apply',
     objectiveIds: ['GCTI-3'],
     prompt:
-      'At another company, an RFI could not be answered from existing holdings, so the IR lead must now write the collection request for an ISAC partner. According to JP 2-0, what should the request BEST contain?',
+      'At another company, an EEI must be answered every Monday for a weekly decision. The only source that sees its indicators is a partner portal that publishes its data once a month. While mapping requirements to sources for the collection plan, what should the analyst BEST conclude?',
     choices: [
-      'A request for every report the partner holds on the whole sector',
-      'The basic questions it must answer, such as dates and the vector',
-      'The name of the PIR, with the decision left for the partner to infer',
-      'A draft of the final assessment, so the partner can confirm it',
+      'The EEI is covered, since one source does see its indicators',
+      'The source is too slow, so the EEI is not really covered yet',
+      'The EEI should become a standing PIR reviewed each quarter',
+      'The portal should be dropped, since it serves no requirement',
     ],
     answer: 1,
     explain:
-      'JP 2-0 asks that a collection requirement come with specific information requirements (SIRs): the basic questions the collection has to answer. "Everything on the sector" cannot be executed, a bare PIR name leaves the partner guessing what to look for, and a draft for confirmation is not a collection request.',
+      'A source only covers a requirement if its retention and timeliness are enough for the question; monthly data cannot answer a weekly decision in time, so for that decision the EEI is a gap: seek a timelier source or state the limitation. "Covered" is the trap: mapping a source is not enough. The portal does serve the requirement, only late, and turning an EEI into a PIR confuses the levels.',
   },
   {
     id: 'gb-s1-042',

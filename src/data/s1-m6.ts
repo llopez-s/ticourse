@@ -80,8 +80,8 @@ export const S1M6: Module = {
       t: 'table',
       headers: ['Fuente', 'Qué registra', 'Pregunta que responde', 'Qué no ve'],
       rows: [
-        ['Flujos (NetFlow / IPFIX)', 'IPs, puertos, protocolo, bytes, tiempos', '¿Habló algún equipo con esta IP? ¿Cuánto y cuándo?', 'Contenido, URL, nombre de dominio'],
-        ['Proxy web', 'Cada petición; suele registrar la URL', '¿Qué URL pidió este cliente?', 'Lo que no pasa por el proxy'],
+        ['Flujos (NetFlow / IPFIX)', 'IPs, puertos, protocolo, bytes, tiempos', '¿Habló algún equipo con esta IP? ¿Cuánto y cuándo?', 'Normalmente, contenido, URL y nombre de dominio'],
+        ['Proxy web', 'Cada petición; suele registrar la URL', '¿Qué URL (o, con HTTPS, qué dominio) pidió este cliente?', 'Lo que no pasa por el proxy'],
         ['DNS (resolutor, Zeek)', 'Consultas y respuestas', '¿Qué equipo resolvió este dominio y a qué IP?', 'Qué proceso preguntó'],
         ['Zeek', 'Logs por protocolo unidos por `uid`', '¿Qué pasó en esta conexión?', 'Lo que no cruza su sensor; no bloquea'],
         ['Captura de paquetes', 'Paquetes completos', '¿Qué decía exactamente el tráfico?', 'Lo antiguo: se guarda poco'],
@@ -119,7 +119,7 @@ export const S1M6: Module = {
     },
     {
       t: 'p',
-      md: 'Estatus, que se pregunta: NetFlow v9 es un RFC **Informational** que documenta el formato de un fabricante; IPFIX es un estándar del IETF (Standards Track, **STD 77**) y su número de versión es uno más que el de NetFlow v9. Los flujos son baratos de guardar y ven a todo equipo cuyo tráfico cruce el punto de observación, tenga agente o no. Su límite: como los logs de cortafuegos y routers, registran fecha, IPs, protocolo, puertos y contadores, **nunca el contenido**.',
+      md: 'Estatus, que se pregunta: NetFlow v9 es un RFC **Informational** que documenta el formato de un fabricante; IPFIX es un estándar del IETF (Standards Track, **STD 77**) y su número de versión es uno más que el de NetFlow v9. Los flujos son baratos de guardar y ven a todo equipo cuyo tráfico cruce el punto de observación, tenga agente o no. Su límite: como los logs de cortafuegos y routers, registran fecha, IPs, protocolo, puertos y contadores, **no el contenido**. Eso es el uso habitual: IPFIX tiene elementos opcionales que pueden llevar trozos del paquete o el host y la ruta HTTP (registro de Information Elements de IANA, IE 314 y 460–461), pero se usan poco y no los des por supuestos.',
     },
     {
       t: 'callout',
@@ -131,7 +131,7 @@ export const S1M6: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'Nota de examen',
-      md: 'Si una opción dice que el flujo muestra la URL o el contenido, es falsa: muestra **quién, con quién, cuándo, por qué puerto y cuánto**. Y no digas que IPFIX «es» NetFlow v9: uno es estándar del IETF y el otro, Informational.',
+      md: 'Si una opción dice que un flujo típico muestra la URL o el contenido, es falsa: muestra **quién, con quién, cuándo, por qué puerto y cuánto**. Y no digas que IPFIX «es» NetFlow v9: uno es estándar del IETF y el otro, Informational.',
     },
     {
       t: 'check',
@@ -148,6 +148,10 @@ export const S1M6: Module = {
     {
       t: 'p',
       md: 'Un **proxy web** hace las peticiones en nombre del cliente: cliente → proxy y proxy → servidor, **dos conexiones**. Según NIST, los proxies suelen registrar todas las URL que pasan por ellos y, si todo el tráfico web de la red debe atravesarlo, su log es muy valioso: une la máquina que pidió con la dirección completa que pidió. Lo que sale a Internet sin pasar por él, no lo ve.',
+    },
+    {
+      t: 'p',
+      md: 'Ojo con HTTPS: si el proxy no descifra TLS, solo ve `CONNECT dominio:443`, es decir, el nombre y el puerto, no la ruta (RFC 9110 §9.3.6: en `CONNECT` el destino es solo host y puerto, y después el proxy reenvía a ciegas). La URL completa solo está en el log si la petición iba en claro o si el proxy inspecciona TLS.',
     },
     {
       t: 'p',
@@ -174,7 +178,7 @@ export const S1M6: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'Nota de examen',
-      md: 'URL completa de una petición web: **log del proxy**. Qué equipo resolvió un dominio: **log DNS**. Qué proceso hizo esa consulta: **Sysmon 22**. El distractor habitual es el flujo, que no ve URL ni nombre de dominio.',
+      md: 'URL completa de una petición web en claro (o con un proxy que inspecciona TLS): **log del proxy**. Qué equipo resolvió un dominio: **log DNS**. Qué proceso hizo esa consulta: **Sysmon 22**. El distractor habitual es el flujo, que no ve URL ni nombre de dominio.',
     },
     {
       t: 'check',
@@ -195,7 +199,7 @@ export const S1M6: Module = {
     { t: 'h', text: 'Zeek y la captura de paquetes' },
     {
       t: 'p',
-      md: '**Zeek** es, según su documentación, un analizador de tráfico de red **pasivo** y de código abierto: mira una copia del tráfico y no puede bloquear, descartar ni modificar nada. Escribe **logs estructurados** (TSV o JSON), uno por actividad: `conn.log`, `dns.log`, `http.log`, `ssl.log`, `files.log`, `x509.log`, `notice.log`, `weird.log`… No es un IDS de firmas clásico; para eso su documentación remite a Snort o Suricata.',
+      md: '**Zeek** es, según su documentación, un analizador de tráfico de red **pasivo** y de código abierto: mira una copia del tráfico y no puede bloquear, descartar ni modificar nada por sí mismo; como mucho, sus scripts piden a un cortafuegos o a un switch que lo haga a través de su API. Escribe **logs estructurados** (TSV o JSON), uno por actividad: `conn.log`, `dns.log`, `http.log`, `ssl.log`, `files.log`, `x509.log`, `notice.log`, `weird.log`… No es un IDS de firmas clásico; para eso su documentación remite a Snort o Suricata.',
     },
     {
       t: 'p',
@@ -230,7 +234,7 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         ],
         answer: 2,
         explain:
-          'Zeek watches a copy of the traffic and writes logs; it cannot block, drop or modify packets. Blocking needs an inline control. Zeek does analyze live traffic and records names in dns.log, and it needs no host agent.',
+          'Zeek watches a copy of the traffic and writes logs; it cannot directly block, drop or modify packets. Blocking needs an inline control (Zeek scripts can at most ask a firewall to do it). Zeek does analyze live traffic and records names in dns.log, and it needs no host agent.',
       },
     },
 
@@ -429,7 +433,7 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
       ],
       answer: 3,
       explain:
-        'Flow records carry header fields, counters and timestamps: who talked to whom, when, on which port and how much, which reveals the regular rhythm. They hold no content field, so no URL or body, no domain name (flows carry IPs) and no process (that needs host data such as Sysmon 3).',
+        'Flow records carry header fields, counters and timestamps: who talked to whom, when, on which port and how much, which reveals the regular rhythm. Typical flow exports hold no content, so no URL or body, no domain name (flows carry IPs) and no process (that needs host data such as Sysmon 3).',
     },
     {
       id: 's1m6q6',
@@ -445,7 +449,7 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
       ],
       answer: 0,
       explain:
-        'RFC 7011 (IPFIX) is Standards Track, STD 77; RFC 3954 documents Cisco NetFlow v9 as Informational. Swapping the two is the common trap. Neither defines a payload field: flows summarize traffic without content.',
+        'RFC 7011 (IPFIX) is Standards Track, STD 77; RFC 3954 documents Cisco NetFlow v9 as Informational. Swapping the two is the common trap. RFC 3954 defines no payload field, so "both" is false (IPFIX only has optional, rarely used elements for packet sections).',
     },
     {
       id: 's1m6q7',

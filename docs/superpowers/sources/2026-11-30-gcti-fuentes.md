@@ -229,7 +229,8 @@
 - **Sostiene:** Flow = «a set of packets or frames passing an Observation Point in the network during a certain time
   interval» (verificada) con propiedades comunes (Flow Keys); Exporter, Collector, Observation Point; el número de
   versión de IPFIX es uno más que el de NetFlow v9. **No** dice literalmente que IPFIX «se basa» en NetFlow v9: no
-  afirmarlo con esa fuente.
+  afirmarlo con esa fuente. Los Information Elements no están en el RFC: remite al registro de IANA (ver [F23]), así
+  que «IPFIX nunca lleva contenido» **no** se puede afirmar con esta fuente.
 - **Uso en `s1`:** `s1m6` 6.3.
 
 ### [F13] Documentación de Zeek
@@ -350,6 +351,26 @@
   literalmente que aparecen los títulos de tema «Human-Operated Ransomware», «Storing and Structuring Data», «Different
   Styles of Analysis» y «Clustering Intrusions…». Solo esos títulos se usaron, para detectar temas sin lección. **No** se
   ha usado ni se usará ningún texto de la página.
+
+### [F23] IANA, registro de *IP Flow Information Export (IPFIX) Entities* — Information Elements
+
+- **Referencia:** `https://www.iana.org/assignments/ipfix/ipfix.xhtml` (registro al que remite RFC 7011 §11).
+  Consultado el **2026-11-30** (revisión de exactitud de Task 5, texto descargado y leído).
+- **Sostiene:** IPFIX tiene Information Elements que pueden llevar contenido: `ipPayloadPacketSection` (IE **314**, «a
+  series of n octets from the IP payload»), `dataLinkFrameSection` (IE 315) y `httpRequestHost` / `httpRequestTarget`
+  (IE **460** / **461**). Son opcionales; lo habitual es exportar cabeceras y contadores.
+- **Uso en `s1`:** `s1m6` 6.3 (los flujos «normalmente» no llevan contenido; elementos opcionales poco usados), glosario
+  IPFIX y NetFlow, tarjeta `fc138`, explicación de `s1m6q6`, `gb-s1-003`.
+
+### [F24] RFC 9110, *HTTP Semantics*, §9.3.6 CONNECT
+
+- **Referencia:** R. Fielding, M. Nottingham y J. Reschke (eds.), RFC 9110, junio de 2022, Internet Standard (STD 97).
+  `https://www.rfc-editor.org/rfc/rfc9110#section-9.3.6`. Consultado el **2026-11-30** (revisión de exactitud de Task 5,
+  frases comprobadas en el texto).
+- **Sostiene:** «CONNECT uses a special form of request target… consisting of only the host and port number of the
+  tunnel destination» y, tras la respuesta 2xx, el proxy pasa a un «blind forwarding of data». Es decir: un proxy que no
+  descifra TLS solo ve `CONNECT host:443`, no la ruta ni la consulta.
+- **Uso en `s1`:** `s1m6` 6.4 (aviso «Ojo con HTTPS» y tabla de fuentes), glosario «Web proxy log», `gb-s1-010`.
 
 ## Afirmaciones de `s1` que hoy **no** tienen fuente
 

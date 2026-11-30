@@ -91,7 +91,7 @@ export const S1M1: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'Nota de examen',
-      md: 'La distinción **data → information → intelligence** es examinable. Truco: si la frase contiene un *juicio analítico* orientado a decisión («we assess», «likely», recomendación), es intelligence. Si es un hecho verificable aislado, es data o information. Ojo: filtrar, ordenar o seleccionar un feed según el requirement del decisor no lo convierte en intelligence — sigue siendo information, mejor apuntada; el salto lo da el juicio analítico que contesta su pregunta y sostiene su decisión.',
+      md: 'La distinción **data → information → intelligence** es examinable. Truco: si la frase contiene un *juicio analítico* orientado a decisión («we assess», «likely», recomendación), es intelligence. Si es un hecho verificable aislado, es data o information. ¿Dónde cae un recuento? Un evento suelto (un inicio de sesión fallido, una línea del cortafuegos) es **data**; un panel o un informe que ya ha contado y agrupado esos eventos («300 conexiones bloqueadas desde 5 países esta mañana») es **information**: alguien, persona o herramienta, ya los ha procesado y correlacionado, pero nadie ha juzgado qué significan. Ojo: filtrar, ordenar o seleccionar un feed según el requirement del decisor no lo convierte en intelligence — sigue siendo information, mejor apuntada; el salto lo da el juicio analítico que contesta su pregunta y sostiene su decisión.',
     },
     {
       t: 'callout',
@@ -114,19 +114,12 @@ export const S1M1: Module = {
           'Intelligence contains an analytic judgment tied to a decision (monitoring), with estimative language ("likely"). The rest are facts: data or information.',
       },
     },
-    {
-      t: 'video',
-      title: 'De un dato a un juicio: inteligencia, amenaza y riesgo',
-      youtube: 'qNNJgHIN9KY',
-      poster: 'videos/dato-a-juicio-poster.png',
-      transcript: 'videos/dato-a-juicio-transcript.txt',
-    },
 
     // 1.3 ------------------------------------------------------------------
     { t: 'h', text: 'Tres tipos de afirmación' },
     {
       t: 'p',
-      md: 'Sherman Kent presidió entre 1950 y 1967 el Board of National Estimates, el órgano que supervisaba las estimaciones nacionales de inteligencia de EE. UU. (las NIE, *National Intelligence Estimates*), y dedicó buena parte de su carrera a que los analistas escribieran con precisión. En su ensayo *Words of Estimative Probability* cuenta una sesión informativa en la que alguien señala en un mapa un aeródromo nuevo, fotografiado desde el aire, y hace tres afirmaciones de naturaleza distinta:',
+      md: 'Sherman Kent fue vicepresidente y después presidente del Board of National Estimates entre 1950 y 1967, el órgano que supervisaba las estimaciones nacionales de inteligencia de EE. UU. (las NIE, *National Intelligence Estimates*), y dedicó buena parte de su carrera a que los analistas escribieran con precisión. En su ensayo *Words of Estimative Probability* cuenta una sesión informativa en la que alguien señala en un mapa un aeródromo nuevo, fotografiado desde el aire, y hace tres afirmaciones de naturaleza distinta:',
     },
     {
       t: 'table',
@@ -265,8 +258,8 @@ export const S1M1: Module = {
         ['**SIGINT** (Signals Intelligence)', 'Señales; se divide en **COMINT** (Communications Intelligence), **ELINT** (Electronic Intelligence) y **FISINT** (Foreign Instrumentation Signals Intelligence)', 'Propia de los estados; la telemetría de tu red no es SIGINT'],
         ['**MASINT** (Measurement and Signature Intelligence)', 'Medidas y firmas técnicas', 'Poco frecuente'],
         ['**OSINT** (Open-Source Intelligence)', 'Fuentes públicas', 'WHOIS, DNS pasivo, certificados, informes públicos, foros abiertos'],
-        ['**TECHINT** (Technical Intelligence)', 'Disciplina técnica', 'El análisis de malware y herramientas es lo más parecido'],
-        ['**CI** (counterintelligence)', 'Contrainteligencia', 'Sin equivalente directo en esta lección'],
+        ['**TECHINT** (Technical Intelligence)', 'Explotación de material y equipos extranjeros y de información científica', 'El análisis de malware y herramientas es lo más parecido'],
+        ['**CI** (counterintelligence)', 'Detectar y contrarrestar la inteligencia del adversario', 'Criterio del curso: la contrainteligencia de la propia organización (OPSEC) queda fuera de esta lección'],
       ],
     },
     {
@@ -323,6 +316,13 @@ export const S1M1: Module = {
       ],
     },
     {
+      t: 'video',
+      title: 'De un dato a un juicio: inteligencia, amenaza y riesgo',
+      youtube: 'qNNJgHIN9KY',
+      poster: 'videos/dato-a-juicio-poster.png',
+      transcript: 'videos/dato-a-juicio-transcript.txt',
+    },
+    {
       t: 'p',
       md: 'Con la definición clara, el siguiente paso es precisar qué es exactamente una **threat** — porque sin amenaza definida, no hay *threat intelligence* posible.',
     },
@@ -338,7 +338,7 @@ export const S1M1: Module = {
       choices: ['Intelligence', 'Information', 'An assessment', 'Raw data'],
       answer: 1,
       explain:
-        'Correlated facts answering a factual question ("how many, from where") are information. There is no analytic judgment or decision support yet, so it is neither intelligence nor an assessment; a requirement is a question, not an answer.',
+        'Correlated facts answering a factual question ("how many, from where") are information. There is no analytic judgment or decision support yet, so it is neither intelligence nor an assessment. Raw data would be the individual logon events before the SIEM counted and grouped them.',
     },
     {
       id: 's1m1q3',
@@ -486,7 +486,7 @@ export const S1M1: Module = {
         'The event she is assessing has only a 20 to 45 percent chance of ever occurring',
         'The decision maker needs the answer within hours rather than within weeks',
         'The judgment rests on several key assumptions and one uncorroborated source',
-        'The judgment concerns an intention the actor may not yet have decided on',
+        'The decision maker has already said she dislikes the conclusion',
       ],
       answer: 2,
       explain:

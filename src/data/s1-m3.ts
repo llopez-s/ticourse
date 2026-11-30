@@ -32,7 +32,7 @@ export const S1M3: Module = {
           'Strategic',
           'Se fijan los objetivos de la organización',
           '¿Qué tenemos que otros quieren, cuánto vale y cómo lo protegemos?',
-          'Un competidor o un gobierno extranjero que entra en tu mercado, o que ya ha obtenido tu propiedad intelectual',
+          'Un competidor que decide entrar en tu mercado; indicios de que un competidor o un gobierno extranjero ya obtuvo tu propiedad intelectual',
         ],
         [
           'Operational',
@@ -61,7 +61,7 @@ export const S1M3: Module = {
     {
       t: 'check',
       q: {
-        q: 'INSA lists "indications that an adversary has chosen a specific path to attack you" as an example of which level of cyber intelligence?',
+        q: 'INSA lists "indications that an adversary has selected an avenue of approach for targeting your organization" as an example of which level of cyber intelligence?',
         choices: ['Tactical', 'Strategic', 'Operational', 'Technical'],
         answer: 2,
         explain:
@@ -250,6 +250,12 @@ export const S1M3: Module = {
       transcript: 'videos/niveles-audiencia-transcript.txt',
     },
     {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Si comparas con el vídeo',
+      md: 'El vídeo es de una versión anterior; para el examen manda el texto. El vídeo dice que el nivel lo marca quién lee: el nivel lo fija la pregunta y la decisión que apoya (JP 2-0, INSA), no el lector. Según **INSA**, la audiencia **operational** son el CIO y el CISO, no los *hunters*; los horizontes temporales son orientativos. Según **Lee**, Intelligence es **generar** inteligencia (consumirla es Active Defense) y una organización civil hoy no puede hacer Offense dentro del espíritu de la ley.',
+    },
+    {
       t: 'check',
       q: {
         q: 'Threat hunting belongs to which category of the Sliding Scale of Cyber Security?',
@@ -258,12 +264,6 @@ export const S1M3: Module = {
         explain:
           'Hunting requires analysts in the loop actively searching for adversaries inside their own network — the definition of Active Defense.',
       },
-    },
-    {
-      t: 'callout',
-      kind: 'tip',
-      title: 'Si comparas con el vídeo',
-      md: 'El vídeo se grabó con una versión anterior de la lección. Para el examen manda el texto: según **INSA**, el CISO es audiencia **operational** (no strategic); según **Lee**, la categoría Intelligence es **generar** inteligencia (consumirla es Active Defense, ver abajo); y Offense se explica con la postura de Lee: una organización civil hoy no puede hacerlo dentro del espíritu de la ley.',
     },
 
     // 3.5 Generar frente a consumir

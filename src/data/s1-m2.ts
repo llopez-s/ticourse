@@ -132,7 +132,7 @@ export const S1M2: Module = {
     },
     {
       t: 'p',
-      md: 'Y una matización práctica: los componentes no son interruptores de sí o no, sino que tienen grado. Una intención clara con una capacidad pobre y poca oportunidad es una **amenaza limitada**, que se vigila por si alguno de los componentes crece; no es lo mismo que ninguna amenaza ni que una amenaza grave. Por eso las preguntas a veces piden el componente **más débil** en lugar del que falta.',
+      md: 'Un matiz que es **criterio del curso**, no parte de la definición: en la práctica, una forma útil de verlo es que los componentes tienen grado. Una intención clara con una capacidad pobre y poca oportunidad se vigila por si alguno de los componentes crece. Pero la definición de Lee es conjunta: amenaza es el adversario que tiene **a la vez** intención, capacidad y oportunidad. En el examen, razona con la definición y pregunta qué componente **falta** contra ti.',
     },
     {
       t: 'callout',
@@ -335,16 +335,16 @@ export const S1M2: Module = {
       cognitiveLevel: 'apply',
       objectiveIds: ['GCTI-5'],
       prompt:
-        'A hacktivist collective loudly announces a campaign against your industry but has only ever performed website defacements using public tools, and your web presence is hosted by a hardened third party. Under the intent/capability/opportunity triad, what is the MOST accurate characterization?',
+        'A hacktivist collective loudly announces a campaign against your industry and has defaced other companies\' sites with public exploit kits. Your only internet-facing service is a reachable but hardened, fully patched portal that none of those kits can exploit. Under the intent/capability/opportunity triad, which component is MISSING against your organization today?',
       choices: [
-        'A high threat, because public and explicit intent is the decisive component',
-        'No threat at all, since hacktivist groups never cause any material harm',
-        'A limited threat today: strong intent, weak capability, little opportunity',
-        'A critical threat, because all three components are present against the sector',
+        'Intent: a motivation to target your organization',
+        'Opportunity: a reachable path into your systems',
+        'Capability: tools that work against your systems',
+        'None: all three are present, so it is a threat',
       ],
       answer: 2,
       explain:
-        'Good CTI weighs each component honestly: intent without matching capability and opportunity is a limited threat that still deserves monitoring in case either changes. "High threat" fails because no single component is decisive; the triad needs all three, and here two are weak.',
+        'Lee defines a threat as an adversary with intent, capability and opportunity at the same time. Intent is announced and the portal is reachable, so a path exists; but kits that cannot exploit your hardened portal are not a capability against you. "None" is the trap: a loud campaign and an exposed service are not enough without a capability that fits your environment.',
     },
     {
       id: 's1m2q4',
@@ -384,7 +384,7 @@ export const S1M2: Module = {
       cognitiveLevel: 'apply',
       objectiveIds: ['GCTI-5'],
       prompt:
-        'An espionage group has both custom implants and remote access to your supplier portal, but analysis shows your data has no value to its sponsor\'s collection goals. Under the triad, which component is weakest?',
+        'An espionage group has both custom implants and remote access to your supplier portal, but analysis shows your data has no value to its sponsor\'s collection goals. Under the triad, which component is missing?',
       choices: [
         'Opportunity: the access path into your environment',
         'Capability: the implants and tradecraft available',
