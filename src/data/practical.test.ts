@@ -62,7 +62,9 @@ describe('practical curriculum compatibility', () => {
     for (const track of TRACK_IDS) {
       const pool = originals.filter((m) => TRACKS[track].sections.some((s) => s.id === m.sectionId)).flatMap((m) => m.quiz);
       expect(TRACKS[track].modules.flatMap((m) => m.quiz).map(q=>q.id)).toEqual(pool.map(q=>q.id));
-      for (const q of sampleExam(track, 90, 'practical-safety')) expect(pool.some(original => original.id === q.id)).toBe(true);
+      // The mock draws from the lesson quizzes and the reserved bank, never from practical checks.
+      const examPool = [...pool, ...(TRACKS[track].examBank ?? [])];
+      for (const q of sampleExam(track, 90, 'practical-safety')) expect(examPool.some(original => original.id === q.id)).toBe(true);
     }
     expect(ALL_PLACEMENT.flatMap((b) => b.questions)).toHaveLength(120);
   });

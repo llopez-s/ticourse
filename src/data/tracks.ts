@@ -4,6 +4,7 @@ import type {
   GlossaryEntry,
   Module,
   PlacementBlock,
+  Question,
   SectionMeta,
   TrackId,
 } from '../lib/types';
@@ -81,9 +82,21 @@ export interface TrackMeta {
     name: string;
     realFormat: string;
     passPct: number;
+    /**
+     * Points lost per wrong answer, as a fraction of a right one (1/3 = each
+     * wrong answer takes away a third). Blank answers never score or lose.
+     * Absent = no penalty, and the mock offers no «leave blank» button.
+     */
+    penalty?: number;
     sprint: { n: number; minutes: number };
     full: { n: number; minutes: number };
   };
+  /**
+   * Questions reserved for the mock: they never appear in a lesson quiz, so a
+   * learner who did every lesson still meets unseen questions. `sampleExam`
+   * draws from here first and tops up each domain from the lesson quizzes.
+   */
+  examBank?: Question[];
   campaign: { title: string; intro: string };
   /** Metadatos de los supuestos prácticos; los datos se cargan bajo demanda. */
   supuestos: SupuestoMeta[];
@@ -118,6 +131,9 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
       ...S6_MODULES,
     ].map(withPracticalExpansion),
     placement: GCTI_PLACEMENT,
+    // The placement questions are written apart from the lesson bank, so they
+    // are the first reserved questions for the mock.
+    examBank: GCTI_PLACEMENT.flatMap((b) => b.questions),
     flashcards: [...GCTI_FLASHCARDS, ...PRACTICAL_CARDS.gcti],
     glossary: [...GCTI_GLOSSARY, ...PRACTICAL_GLOSSARY.gcti],
     labs: GCTI_LABS,
@@ -182,7 +198,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     name: 'Redes y ENS',
     icon: '🌐',
     tagline:
-      'Redes, servicios de red y Esquema Nacional de Seguridad para temarios TIC de la administración pública. En construcción: disponible el bloque de redes.',
+      'Redes, infraestructuras, servicios de red, alta disponibilidad, identidad y Esquema Nacional de Seguridad para temarios TIC de la administración pública.',
     disclaimer:
       'Material de estudio no oficial e independiente, elaborado a partir de estándares públicos (RFC, IEEE) y normativa publicada. No afiliado a ninguna administración pública ni a ningún tribunal de selección; no sustituye al temario ni a las bases de ninguna convocatoria.',
     domains: OP_DOMAINS,
@@ -197,8 +213,9 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     exam: {
       name: 'Simulacro Redes y ENS',
       realFormat:
-        'Preguntas muestreadas de los bloques disponibles, cronometradas y sin feedback hasta el final. Cada convocatoria fija su propio formato: comprueba en sus bases el número de preguntas, el tiempo y la penalización.',
+        'Preguntas muestreadas de todos los bloques, cronometradas y sin feedback hasta el final. Cada fallo resta un tercio de acierto y las preguntas en blanco no puntúan, así que practicas también cuándo dejar una en blanco. El número de preguntas, el tiempo y la nota de corte varían con cada convocatoria: compruébalos en sus bases.',
       passPct: 70,
+      penalty: 1 / 3,
       sprint: { n: 20, minutes: 20 },
       full: { n: 40, minutes: 45 },
     },

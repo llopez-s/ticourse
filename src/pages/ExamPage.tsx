@@ -4,6 +4,7 @@ import { useStore } from '../lib/store';
 import { sampleExam } from '../data/course';
 import QuizEngine, { type QuizResult } from '../components/QuizEngine';
 import { todayStr } from '../lib/util';
+import { penaltyLabel } from '../lib/examScore';
 import { Bar, PageTitle, Panel } from '../components/Bits';
 import { useTrack } from '../components/Layout';
 
@@ -15,15 +16,16 @@ export default function ExamPage() {
   const allExams = useStore((s) => s.exams);
   const exams = allExams.filter((e) => e.track === track.id);
   const passPct = track.exam.passPct;
+  const penalty = track.exam.penalty;
   const [config, setConfig] = useState<Config | null>(null);
   const [attempt, setAttempt] = useState(0);
 
+  // One seed per attempt: it picks the questions and the order of their options,
+  // so a retry never shows the same options in the same places.
+  const seed = useMemo(() => `exam-${attempt}-${Date.now()}`, [attempt]);
   const questions = useMemo(
-    () =>
-      config
-        ? sampleExam(track.id, config.n, `exam-${attempt}-${Date.now()}`)
-        : [],
-    [config, attempt, track.id],
+    () => (config ? sampleExam(track.id, config.n, seed) : []),
+    [config, seed, track.id],
   );
 
   if (track.id === 'secplus') return <Navigate to="/security/study?view=exam" replace />;
@@ -53,13 +55,20 @@ export default function ExamPage() {
         <PageTitle
           kicker={`Examen de práctica · ${track.name}`}
           title={`⏱️ ${track.exam.name}`}
-          sub={`${questions.length} preguntas · ${config.minutes} minutos · sin feedback hasta el final, como el examen real. Objetivo: ≥${passPct}%.`}
+          sub={`${questions.length} preguntas · ${config.minutes} minutos · sin feedback hasta el final, como el examen real.${
+            penalty
+              ? ` Cada fallo resta ${penaltyLabel(penalty)} de acierto; si dudas, puedes dejarla en blanco.`
+              : ''
+          } Objetivo: ≥${passPct}%.`}
         />
         <QuizEngine
           key={attempt}
           questions={questions}
           mode="exam"
           timeLimitSec={config.minutes * 60}
+          attemptSeed={seed}
+          penalty={penalty}
+          passPct={passPct}
           onFinish={(r) =>
             recordExam({
               date: todayStr(),
@@ -68,6 +77,9 @@ export default function ExamPage() {
               correct: r.correct,
               total: r.total,
               domains: r.domains,
+              wrong: r.wrong,
+              blank: r.blank,
+              ...(penalty ? { penalty } : {}),
             })
           }
           onRetry={() => setAttempt((a) => a + 1)}
@@ -194,6 +206,9 @@ export default function ExamPage() {
                       </td>
                       <td className="py-2 pr-4 text-slate-400">
                         {e.correct}/{e.total}
+                        {e.penalty && e.wrong !== undefined
+                          ? ` · ${e.wrong} fallos · ${e.blank ?? 0} en blanco`
+                          : ''}
                       </td>
                       <td className="py-2 text-xs text-slate-400">
                         {worst ? worst[0] : '—'}

@@ -9,12 +9,14 @@ import { objectiveForLesson } from '../data/security/objectives';
 import { Panel } from './Bits';
 import { shuffle } from '../lib/util';
 export const learningButton = 'rounded-lg border border-cyan-500/40 bg-cyan-950/30 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-900/40 focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:opacity-40';
-export function LearningItemInput({ item, answer, onChange, language = 'es', disabled = false }: {
+export function LearningItemInput({ item, answer, onChange, language = 'es', disabled = false, shuffleSeed }: {
     item: AssessmentItem;
     answer?: ItemAnswer;
     onChange: (v: ItemAnswer) => void;
     language?: LearningLanguage;
     disabled?: boolean;
+    /** Assessment attempts pass their id, so each attempt shows the choices in a new order. */
+    shuffleSeed?: string;
 }) {
     if (item.kind === 'pbq') {
         const values = answer && !Array.isArray(answer) ? answer : {};
@@ -30,7 +32,7 @@ export function LearningItemInput({ item, answer, onChange, language = 'es', dis
     const values = Array.isArray(answer) ? answer : [];
     return <fieldset disabled={disabled}><legend className="mb-3 text-base font-semibold leading-relaxed text-slate-100">{item.prompt[language]}</legend>
     <p className="mb-3 text-xs text-slate-400">{item.kind === 'multiple' ? (language === 'es' ? 'Selecciona todas las respuestas solicitadas.' : 'Select all requested answers.') : (language === 'es' ? 'Una respuesta correcta.' : 'Select one answer.')}</p>
-    <div className="space-y-2">{item.choices.map(c => <label key={c.id} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm ${values.includes(c.id) ? 'border-cyan-400 bg-cyan-950/40 text-cyan-50' : 'border-ink-600 text-slate-300'}`}>
+    <div className="space-y-2">{(shuffleSeed ? shuffle(item.choices, `${item.id}-${shuffleSeed}`) : item.choices).map(c => <label key={c.id} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm ${values.includes(c.id) ? 'border-cyan-400 bg-cyan-950/40 text-cyan-50' : 'border-ink-600 text-slate-300'}`}>
       <input className="mt-1 accent-cyan-400" type={item.kind === 'multiple' ? 'checkbox' : 'radio'} name={item.id} value={c.id} checked={values.includes(c.id)} onChange={() => onChange(item.kind === 'single' ? [c.id] : values.includes(c.id) ? values.filter(x => x !== c.id) : [...values, c.id])}/><span>{c.text[language]}</span>
     </label>)}</div>
   </fieldset>;

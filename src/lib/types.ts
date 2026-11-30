@@ -219,10 +219,16 @@ export interface Totals {
 export interface ExamResult {
   date: string;
   track: TrackId;
+  /** Net percentage: with negative marking, wrong answers already subtract. */
   pct: number;
   correct: number;
   total: number;
   domains: Record<string, { n: number; c: number }>;
+  /** Wrong and blank answers; absent on results saved before 2026-11-30. */
+  wrong?: number;
+  blank?: number;
+  /** Penalty per wrong answer in force for this attempt (absent = none). */
+  penalty?: number;
 }
 
 /** Best attempt at a supuesto in one mode. grade is 0-10, auto the auto-graded part. */
