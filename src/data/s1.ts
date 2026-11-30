@@ -63,7 +63,7 @@ export const S1_MODULES: Module[] = [
         t: 'list',
         items: [
           '**OSINT** — Open Source Intelligence: fuentes públicas (web, registros, redes, prensa).',
-          '**HUMINT** — Human Intelligence: fuentes humanas (en CTI: foros underground, brokers, personas).',
+          '**HUMINT** — Human Intelligence: fuentes humanas (en CTI: conversar con brokers o actores en foros underground, a menudo con una identidad ficticia o *persona*). Leer un foro abierto sin interactuar es OSINT.',
           '**SIGINT** — Signals Intelligence: interceptación de señales y comunicaciones.',
           '**GEOINT** — Geospatial Intelligence: imágenes y datos geoespaciales.',
           '**MASINT** — Measurement and Signature Intelligence: firmas técnicas y medidas físicas.',
@@ -80,10 +80,10 @@ export const S1_MODULES: Module[] = [
         q: {
           q: 'Which of the following is BEST described as intelligence rather than information?',
           choices: [
-            'IP 141.98.6.10 appears in the proxy logs',
-            'The IP hosted a phishing panel on Tuesday',
-            'We assess the actor will likely re-register lookalike domains within 30 days; monitor new registrations',
-            'The domain meridian-sso-portal.com resolves to 141.98.6.10',
+            'IP 141.98.6.10 appears in the proxy logs of three workstations since Monday',
+            'The IP hosted a phishing panel on Tuesday that imitated our single sign-on page',
+            'We assess the actor will likely re-register lookalike domains soon; monitor new registrations',
+            'The domain meridian-sso-portal.com was registered six days ago and resolves to 141.98.6.10 today',
           ],
           answer: 2,
           explain:
@@ -109,10 +109,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'What is the key element that turns analyzed information into intelligence?',
         choices: [
-          'It is stored in a threat intelligence platform',
+          'It is stored and tagged in a threat intelligence platform for later retrieval',
           'It supports a decision maker by reducing uncertainty about a requirement',
-          'It comes from classified or paid sources',
-          'It contains technical indicators that can be blocked',
+          'It comes from classified, paid or otherwise restricted collection sources',
+          'It contains technical indicators that defenders can block immediately',
         ],
         answer: 1,
         explain:
@@ -134,10 +134,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'According to the Sherman Kent school of analysis, what should an analyst do when evidence is incomplete?',
         choices: [
-          'Wait until enough evidence exists to be certain',
-          'Escalate to a senior analyst who can decide',
+          'Wait until enough corroborating evidence exists to state a certain conclusion',
+          'Escalate the question to a senior analyst who has the authority to decide',
           'Deliver a calibrated judgment and state the confidence level explicitly',
-          'Report only the verified facts and avoid any judgment',
+          'Report only the verified facts and leave any judgment to the decision maker',
         ],
         answer: 2,
         explain:
@@ -147,21 +147,26 @@ export const S1_MODULES: Module[] = [
         id: 's1m1q4',
         domain: 'Collection',
         prompt:
-          'Monitoring underground forums where access brokers advertise stolen credentials is closest to which collection discipline?',
-        choices: ['GEOINT', 'MASINT', 'SIGINT', 'HUMINT/OSINT'],
+          'Passively reading openly accessible underground forums where access brokers advertise stolen credentials, without interacting with anyone, is closest to which collection discipline?',
+        choices: [
+          'HUMINT (Human Intelligence)',
+          'MASINT (Measurement and Signature Intelligence)',
+          'SIGINT (Signals Intelligence)',
+          'OSINT (Open Source Intelligence)',
+        ],
         answer: 3,
         explain:
-          'Forum monitoring blends OSINT (openly accessible content) and HUMINT tradecraft (engaging human sources/personas). GEOINT, MASINT and SIGINT involve imagery, signatures and signals.',
+          'Passive collection of openly accessible content is OSINT. It would move toward HUMINT only if the analyst engaged human sources, for example talking to brokers through a persona. MASINT and SIGINT involve technical signatures and intercepted signals.',
       },
       {
         id: 's1m1q5',
         domain: 'Requirements',
         prompt: '"Intelligence" can correctly refer to all of the following EXCEPT:',
         choices: [
-          'The process used to produce assessments',
-          'The final analytic product delivered to a consumer',
-          'The profession and its practitioners',
-          'Any feed of technical indicators, regardless of analysis',
+          'The process used to plan, collect, analyze and produce assessments',
+          'The final analytic product delivered to a consumer for a decision',
+          'The profession and the practitioners who carry out that work',
+          'Any feed of technical indicators, whether or not anyone analyzed it',
         ],
         answer: 3,
         explain:
@@ -173,10 +178,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'Which source is typically the MOST valuable starting point for a new CTI team?',
         choices: [
-          'Commercial premium feeds',
+          'Commercial premium feeds covering global threat actors',
           'The organization\'s own incident and network telemetry',
-          'Government classified briefings',
-          'Social media trend monitoring',
+          'Classified government briefings on nation-state actors',
+          'Social media monitoring of trending vulnerabilities',
         ],
         answer: 1,
         explain:
@@ -280,10 +285,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'Why is malware on its own NOT a threat?',
         choices: [
-          'Because modern EDR blocks most malware automatically',
+          'Because modern EDR blocks nearly all commodity malware automatically before it can execute',
           'Because malware is a capability; the threat is the human adversary operating it with intent',
-          'Because malware only becomes a threat once it is signed by an antivirus vendor',
-          'Because threats can only be nation-state actors',
+          'Because malware only becomes a threat once an antivirus vendor has assigned it a signature name',
+          'Because threats are defined by nation-state sponsorship, not by the tools they use',
         ],
         answer: 1,
         explain:
@@ -295,10 +300,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'A hacktivist collective loudly announces a campaign against your industry but has only ever performed website defacements using public tools, and your web presence is hosted by a hardened third party. CTI\'s most accurate characterization is:',
         choices: [
-          'High threat: intent is explicit',
-          'No threat: hacktivists never matter',
+          'High threat: the intent is explicit and public, which is the decisive component',
+          'No threat: hacktivists only deface websites and never cause material harm',
           'Limited threat today: strong intent, weak capability, little opportunity — monitor for changes',
-          'Critical risk: all three components are present',
+          'Critical risk: intent, capability and opportunity are all present against your sector',
         ],
         answer: 2,
         explain:
@@ -312,7 +317,7 @@ export const S1_MODULES: Module[] = [
           'The vulnerability factor',
           'The consequence factor',
           'The threat factor',
-          'The insurance premium',
+          'The asset value factor',
         ],
         answer: 2,
         explain:
@@ -323,10 +328,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'The "defender\'s advantage" rests on which observation?',
         choices: [
-          'Defenders have bigger budgets than attackers',
-          'An intrusion requires the adversary to complete many steps inside terrain the defender controls and can instrument',
-          'Law enforcement deters most attackers',
-          'Attackers cannot change tools quickly',
+          'Defenders usually have larger budgets and headcount than the attackers they face',
+          'An intrusion requires many adversary steps inside terrain the defender controls and can instrument',
+          'Law enforcement and the threat of prosecution deter most capable attackers',
+          'Attackers cannot change their tooling quickly once defenders publish detection signatures for it',
         ],
         answer: 1,
         explain:
@@ -337,7 +342,12 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt:
           'An espionage group has both custom implants and remote access to your supplier portal, but analysis shows your data has no value to its sponsor\'s collection goals. Which component is weakest?',
-        choices: ['Opportunity', 'Capability', 'Intent', 'Attribution'],
+        choices: [
+          'Opportunity: the access path into your environment',
+          'Capability: the implants and tradecraft available',
+          'Intent: the actor\'s motivation to target your data',
+          'Attribution: confidence in who sponsors the actor',
+        ],
         answer: 2,
         explain:
           'Capability and opportunity exist; what is missing is intent — your assets do not serve the actor\'s goals. Requirements analysis avoids overestimating such actors.',
@@ -448,10 +458,10 @@ export const S1_MODULES: Module[] = [
         q: {
           q: 'Which product best serves a STRATEGIC consumer?',
           choices: [
-            'A YARA rule pack for the latest loader',
+            'A YARA rule pack for the latest loader used against the sector',
             'A quarterly assessment of espionage trends affecting the aerospace sector',
-            'A list of 4,000 malicious IPs',
-            'A Sigma rule for suspicious PowerShell',
+            'A list of 4,000 malicious IPs observed targeting aerospace firms this quarter',
+            'A Sigma rule for suspicious PowerShell seen in recent sector intrusions',
           ],
           answer: 1,
           explain:
@@ -475,10 +485,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'The PRIMARY consumers of tactical intelligence are:',
         choices: [
-          'The board of directors',
-          'SOC analysts and detection engineering',
-          'Regulators and auditors',
-          'Procurement teams',
+          'The board of directors and executive leadership',
+          'SOC analysts and detection engineering teams',
+          'Regulators, auditors and compliance officers',
+          'Procurement teams selecting security vendors',
         ],
         answer: 1,
         explain:
@@ -515,10 +525,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'Why does a mature intelligence function provide limited value to an organization with no defensible architecture or monitoring?',
         choices: [
-          'Because intelligence is only useful to governments',
-          'Because intelligence multiplies existing defensive functions; with nothing to enable, its output cannot be acted on',
-          'Because feeds are too expensive for small organizations',
-          'Because attackers avoid organizations with intelligence teams',
+          'Because intelligence only produces real value for government agencies that conduct offensive operations',
+          'Because intelligence multiplies other defensive functions; with none in place, nobody can act on it',
+          'Because commercial feeds and analyst salaries cost more than most organizations can justify',
+          'Because attackers deliberately avoid organizations that are known to run intelligence teams',
         ],
         answer: 1,
         explain:
@@ -620,7 +630,7 @@ export const S1_MODULES: Module[] = [
             'Find, Fix, Finish',
             'Exploit, Analyze, Disseminate',
             'Fix, Exploit, Disseminate',
-            'Find, Analyze, Finish',
+            'Finish, Exploit, Analyze, Disseminate',
           ],
           answer: 1,
           explain:
@@ -663,10 +673,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'What is the purpose of the Feedback phase?',
         choices: [
-          'To archive old reports',
+          'To archive finished reports and sources so analysts can reuse them in later production cycles',
           'To verify whether the consumer\'s need was met and refine requirements for the next cycle',
-          'To rate analysts\' individual performance',
-          'To convert reports into IOC feeds',
+          'To rate each analyst\'s individual output against the team\'s production targets',
+          'To convert finished reports into machine-readable IOC feeds for automated blocking',
         ],
         answer: 1,
         explain:
@@ -678,10 +688,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'A team subscribes to twelve feeds "to have everything," with no requirements defined. Which failure does this illustrate?',
         choices: [
-          'Processing failure',
+          'Processing failure — too much raw data to normalize in time',
           'Collection without direction — skipping Planning & Direction',
-          'Excessive feedback',
-          'Over-dissemination',
+          'Dissemination failure — feed data is pushed to the wrong audience',
+          'Analysis failure — analysts lack the skills to exploit the feeds',
         ],
         answer: 1,
         explain:
@@ -692,10 +702,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'In F3EAD, what happens immediately after "Finish"?',
         choices: [
-          'Find — the cycle restarts',
-          'Exploit — captured material/evidence is exploited for intelligence value',
-          'Disseminate — results are published',
-          'Fix — the target is located precisely',
+          'Find — the cycle restarts by searching for the next target',
+          'Exploit — captured evidence is mined for intelligence value',
+          'Disseminate — results are published to stakeholders at once',
+          'Fix — the target is pinned down precisely before action',
         ],
         answer: 1,
         explain:
@@ -774,10 +784,10 @@ export const S1_MODULES: Module[] = [
         q: {
           q: 'Above all else, a PIR must be tied to:',
           choices: [
-            'A technology the SOC owns',
-            'A pending decision of a stakeholder',
-            'A nation-state actor',
-            'A quarterly reporting calendar',
+            'A technology stack the SOC owns and operates',
+            'A pending decision of a specific stakeholder',
+            'A nation-state actor tracked by the team',
+            'A quarterly reporting calendar for the board',
           ],
           answer: 1,
           explain:
@@ -801,10 +811,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'What distinguishes a PIR from a generic intelligence requirement?',
         choices: [
-          'PIRs only concern nation-state actors',
+          'PIRs only concern nation-state actors and advanced persistent threat groups',
           'PIRs are the highest-priority questions, tied to specific stakeholder decisions',
-          'PIRs are classified',
-          'PIRs never expire',
+          'PIRs are classified requirements that only cleared analysts may read',
+          'PIRs are permanent standing questions that never expire or need periodic review',
         ],
         answer: 1,
         explain:
@@ -815,10 +825,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'Which is the BEST-formed PIR for a European aerospace manufacturer?',
         choices: [
-          '"What are APT groups doing this year?"',
-          '"Which intrusion sets targeting aerospace IP use supplier access for initial entry, and what would that access look like in our environment?"',
-          '"Is ransomware dangerous, and also what about insider threats?"',
-          '"Collect all indicators related to phishing."',
+          '"What are APT groups doing this year across the aerospace and defense industries worldwide?"',
+          '"Which intrusion sets targeting aerospace IP use supplier access for entry, and how would we detect it here?"',
+          '"Is ransomware a real danger to our aerospace plants this year, and what about insiders stealing our designs?"',
+          '"Collect all indicators related to phishing campaigns against European aerospace manufacturers."',
         ],
         answer: 1,
         explain:
@@ -829,10 +839,10 @@ export const S1_MODULES: Module[] = [
         domain: 'Requirements',
         prompt: 'Requirements primarily drive which next activity?',
         choices: [
-          'The collection plan — mapping questions to sources',
-          'The incident response retainer',
-          'The SOC shift schedule',
-          'Report formatting standards',
+          'The collection plan — mapping each question to specific sources',
+          'The IR retainer — deciding which incidents to outsource',
+          'The SOC shift schedule — staffing alerts around the clock',
+          'Report formatting — templates for each consumer audience',
         ],
         answer: 0,
         explain:
@@ -847,7 +857,7 @@ export const S1_MODULES: Module[] = [
           'Ad hoc requirement',
           'Standing requirement',
           'Collection gap',
-          'Course of action',
+          'Course of action (COA)',
         ],
         answer: 1,
         explain:
@@ -859,10 +869,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'A stakeholder asks for "everything about APT28, APT29, Lazarus, and also cybercrime trends, weekly." The main problem with this requirement is:',
         choices: [
-          'It mentions named groups',
+          'It names specific groups instead of describing the behaviors to watch for',
           'It is multiple broad questions bundled together with no decision attached',
-          'Weekly cadence is too slow',
-          'It should go to the SOC instead',
+          'Its weekly cadence is too slow to support tactical blocking decisions',
+          'It should be routed to the SOC, which owns day-to-day detection instead',
         ],
         answer: 1,
         explain:
@@ -874,10 +884,10 @@ export const S1_MODULES: Module[] = [
         prompt:
           'Who should ultimately validate that a PIR is truly a priority?',
         choices: [
-          'The CTI analyst who wrote it',
+          'The CTI analyst who drafted and wrote it',
           'The stakeholder/decision maker it serves',
-          'The feed vendor',
-          'The red team',
+          'The feed vendor that supplies its sources',
+          'The red team that will emulate the threat',
         ],
         answer: 1,
         explain:

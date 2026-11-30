@@ -6,7 +6,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { sectionId: 's1', term: 'Intelligence', def: 'Información recopilada, procesada y analizada para responder al requirement de un decisor reduciendo su incertidumbre. Es proceso, producto y profesión.' },
   { sectionId: 's1', term: 'Data / Information / Intelligence', def: 'Hechos crudos → datos correlacionados que responden una pregunta factual → información analizada que sostiene una decisión.' },
   { sectionId: 's1', term: 'OSINT', def: 'Open Source Intelligence: colección a partir de fuentes públicas (web, registros, prensa, redes).' },
-  { sectionId: 's1', term: 'HUMINT', def: 'Inteligencia de fuentes humanas; en CTI: foros underground, brokers, personas.' },
+  { sectionId: 's1', term: 'HUMINT', def: 'Inteligencia de fuentes humanas; en CTI: interactuar con brokers o actores, a menudo con una identidad ficticia. Leer foros sin interactuar es OSINT.' },
   { sectionId: 's1', term: 'SIGINT', def: 'Inteligencia de señales: interceptación de comunicaciones. Base habitual de la atribución gubernamental.' },
   { sectionId: 's1', term: 'GEOINT (Geospatial Intelligence)', def: 'Inteligencia geoespacial: imágenes y datos de localización. Una de las disciplinas clásicas de colección.' },
   { sectionId: 's1', term: 'MASINT (Measurement and Signature Intelligence)', def: 'Inteligencia de medidas y firmas: firmas técnicas y mediciones de fenómenos físicos. Otra disciplina clásica de colección.' },

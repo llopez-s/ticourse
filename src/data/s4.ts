@@ -70,10 +70,10 @@ export const S4_MODULES: Module[] = [
         q: {
           q: 'An analyst writes: "Activity occurred during UTC+8 business hours, so the operator is certainly Chinese state-sponsored." The PRIMARY reasoning failure is:',
           choices: [
-            'Hindsight bias',
+            'Hindsight bias — the attribution only looks obvious once the real operator has been identified',
             'Base-rate neglect plus overconfidence — timezone is weak, non-diagnostic evidence',
-            'Mirror imaging',
-            'There is no failure; timezones are conclusive',
+            'Anchoring — over-weighting the first timestamp that appeared in the logs',
+            'No failure — consistent working hours are diagnostic of the sponsoring state',
           ],
           answer: 1,
           explain:
@@ -86,9 +86,9 @@ export const S4_MODULES: Module[] = [
           q: '"A sophisticated actor would never reuse infrastructure, so these incidents must be unrelated." This is:',
           choices: [
             'Mirror imaging — assuming the adversary follows your logic of what is "professional"',
-            'Availability bias',
-            'Anchoring',
-            'Sound analytic reasoning',
+            'Availability bias — recalling only the well-publicized cases of highly disciplined actors',
+            'Anchoring — fixing on the first incident and judging the others against it',
+            'Sound reasoning — mature actors rotate infrastructure, so reuse rules out a link',
           ],
           answer: 0,
           explain:
@@ -115,7 +115,7 @@ export const S4_MODULES: Module[] = [
         domain: 'Analysis',
         prompt:
           'After an early vendor report names Group X, the team interprets every subsequent artifact as Group X activity despite contradictions. This is primarily:',
-        choices: ['Availability bias', 'Anchoring plus confirmation bias', 'Hindsight bias', 'Base-rate neglect'],
+        choices: ['Availability bias from vendor coverage', 'Anchoring plus confirmation bias', 'Hindsight bias about the early report', 'Base-rate neglect of other groups'],
         answer: 1,
         explain:
           'The first label anchored the analysis; subsequent evidence is bent to confirm it. The classic attribution failure pattern.',
@@ -126,10 +126,10 @@ export const S4_MODULES: Module[] = [
         prompt:
           'Why can biases NOT be removed by simply being aware of them?',
         choices: [
-          'Because they are useful',
+          'Because they are useful heuristics, so experienced analysts rightly keep relying on them rather than on structured methods',
           'Because they operate pre-consciously in perception and memory; only structured external process reliably counters them',
-          'Because analysts are poorly trained',
-          'They can be removed with enough coffee',
+          'Because they stem mainly from poor training, and fade only after analysts accumulate enough attribution cases',
+          'Because they are driven by emotion, and fade only when analysts stay detached from high-pressure incidents',
         ],
         answer: 1,
         explain:
@@ -160,10 +160,10 @@ export const S4_MODULES: Module[] = [
         domain: 'Analysis',
         prompt: 'Which practice BEST counters confirmation bias in attribution work?',
         choices: [
-          'Assigning the analysis to one senior expert',
+          'Assigning the analysis to one senior expert whose experience filters out weak leads',
           'Explicitly competing multiple hypotheses and seeking evidence that would REFUTE the favorite (ACH)',
-          'Reading more reports that mention the suspected group',
-          'Waiting for law enforcement',
+          'Reading every available report on the suspected group to build a complete supporting case',
+          'Waiting for a law-enforcement indictment before forming any attribution hypothesis',
         ],
         answer: 1,
         explain:
@@ -176,7 +176,7 @@ export const S4_MODULES: Module[] = [
           'Registering analytic judgments in writing BEFORE outcomes are known primarily mitigates:',
         choices: [
           'Anchoring',
-          'Hindsight bias — and enables honest calibration of the team over time',
+          'Hindsight bias',
           'Availability bias',
           'Mirror imaging',
         ],
@@ -254,10 +254,10 @@ export const S4_MODULES: Module[] = [
         q: {
           q: '"Three vendors say it is Group Y, so it must be Group Y." If all three trace back to one original report, this argument is:',
           choices: [
-            'Strong corroboration',
+            'Strong corroboration — three vendors agreeing on a name raises confidence substantially',
             'An appeal to authority resting on circular citation — one source counted three times',
-            'A valid statistical inference',
-            'Ad hominem',
+            'A valid statistical inference — agreement across a sample of three reports is significant',
+            'Ad hominem — the vendors\' commercial motives are being used to judge the claim',
           ],
           answer: 1,
           explain:
@@ -269,10 +269,10 @@ export const S4_MODULES: Module[] = [
         q: {
           q: '"After we deployed the new EDR, no APT activity was detected for a month — the EDR stopped them." The reasoning gap is:',
           choices: [
-            'Post hoc ergo propter hoc — absence of detection after deployment does not prove causation (or even absence of activity)',
-            'False dilemma',
-            'Hasty generalization',
-            'No gap; the conclusion follows',
+            'Post hoc ergo propter hoc — a quiet month proves neither that the EDR caused it nor that activity stopped',
+            'False dilemma — it assumes the EDR either stopped the actor or the actor never existed at all',
+            'Hasty generalization — it extends one EDR product\'s result to every tool in the same category',
+            'No gap — a month without detections right after deployment is direct evidence that it worked',
           ],
           answer: 0,
           explain:
@@ -319,7 +319,7 @@ export const S4_MODULES: Module[] = [
         domain: 'Analysis',
         prompt:
           'Concluding an entire malware family communicates over DNS after analyzing a single sample is:',
-        choices: ['Hasty generalization', 'Post hoc', 'False dilemma', 'Mirror imaging'],
+        choices: ['Hasty generalization', 'Post hoc reasoning', 'False dilemma fallacy', 'Mirror imaging bias'],
         answer: 0,
         explain:
           'One sample is a tiny, possibly unrepresentative sample of a family. Variants differ — generalize only with sufficient sampling.',
@@ -330,10 +330,10 @@ export const S4_MODULES: Module[] = [
         prompt:
           '"Either we attribute this publicly to a nation-state, or we admit we know nothing." The flaw is:',
         choices: [
-          'False dilemma — intermediate options (activity-group tracking, confidence-bounded assessments) exist',
-          'Appeal to authority',
-          'Ad hominem',
-          'Sound reasoning',
+          'False dilemma — intermediate options such as activity-group tracking or bounded confidence exist',
+          'Appeal to authority — it defers to whoever owns the public nation-state attribution decision',
+          'Ad hominem — it dismisses analysts who cannot name a sponsor as people who know nothing useful at all',
+          'Sound reasoning — without a named sponsor state, the technical analysis has no real value',
         ],
         answer: 0,
         explain:
@@ -345,10 +345,10 @@ export const S4_MODULES: Module[] = [
         prompt:
           'What converts "VendorCo attributes this to APT-Z" from fallacy into legitimate evidence?',
         choices: [
-          'VendorCo\'s market share',
-          'Independently evaluating VendorCo\'s published evidence and methodology, and weighing its visibility and track record',
-          'Two more vendors repeating the claim',
-          'The confidence of the press release',
+          'VendorCo\'s market share and reputation, which make its public statements authoritative on their own',
+          'Independently evaluating VendorCo\'s published evidence and methodology, then weighing its visibility and record',
+          'Two more vendors repeating the claim, which turns a single attribution into a broad, well-established industry consensus',
+          'The confident wording of the press release, since vendors rarely state attribution without proof',
         ],
         answer: 1,
         explain:
@@ -360,10 +360,10 @@ export const S4_MODULES: Module[] = [
         prompt:
           'The "feed echo" problem — many feeds repeating one origin — undermines which analytic principle?',
         choices: [
-          'Timeliness',
+          'Timeliness of the shared indicators',
           'Independence of corroborating sources',
-          'Need to know',
-          'Defense in depth',
+          'Need to know for sensitive reporting',
+          'Defense in depth across detection layers',
         ],
         answer: 1,
         explain:
@@ -459,10 +459,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         q: {
           q: 'In this matrix, which row has the HIGHEST diagnostic value and which has essentially ZERO — and why can the zero-diagnosticity row not support the conclusion?',
           choices: [
-            'E1 is highest; E4 is zero',
-            'E2 (or E3/E4) is highest; E1 is zero — "used spearphishing" is consistent with all three hypotheses, so it discriminates nothing',
-            'All rows are equal',
-            'E4 is zero because it is a strong link',
+            'E1 is highest; E4 is zero — spearphishing appears under every hypothesis, so it carries the most overall support',
+            'E2 (or E3/E4) is highest; E1 is zero — spearphishing fits all three hypotheses, so it discriminates nothing',
+            'All rows are equal — each has one mark per hypothesis, so diagnosticity is uniform across the matrix',
+            'E1 is highest; E4 is zero — a strong link is what deception would plant, so it can never count at all',
           ],
           answer: 1,
           explain:
@@ -474,10 +474,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         q: {
           q: 'If E4 (the shared TLS cert) turns out to be a planted false flag, what happens to the conclusion?',
           choices: [
-            'It collapses — H1 was entirely dependent on E4',
+            'It collapses: H1 was entirely dependent on E4, the only strong link tying it to espionage',
             'It holds: H1 is still least-inconsistent on E2+E3, which is exactly what the sensitivity line checks',
-            'H2 now wins automatically',
-            'The matrix must be discarded',
+            'H2 now wins: removing one Inconsistent mark for H2 makes the ransomware hypothesis the leader',
+            'The matrix must be discarded: one planted item means every other row may be deceptive too',
           ],
           answer: 1,
           explain:
@@ -489,10 +489,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         q: {
           q: 'In ACH, the winning hypothesis is the one:',
           choices: [
-            'With the most consistent evidence',
+            'With the most consistent evidence after weighting each row by source reliability',
             'With the FEWEST inconsistencies after attempting to refute all hypotheses',
-            'Proposed by the most senior analyst',
-            'That matches the latest vendor report',
+            'Favored by team consensus after a structured group discussion of every item',
+            'That best matches the latest vendor report and its published indicator set',
           ],
           answer: 1,
           explain:
@@ -504,10 +504,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         q: {
           q: 'Evidence that is consistent with every hypothesis in the matrix:',
           choices: [
-            'Proves all hypotheses',
+            'Confirms every hypothesis, so it should raise confidence in the leading one',
             'Has low diagnostic value — it cannot discriminate between them',
-            'Should be weighted double',
-            'Eliminates the need for more evidence',
+            'Should be weighted double — it is corroborated under every column',
+            'Removes the need for more collection on those same hypotheses',
           ],
           answer: 1,
           explain:
@@ -534,10 +534,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         domain: 'Analysis',
         prompt: 'The FIRST step of ACH is:',
         choices: [
-          'Rating evidence against your preferred hypothesis',
+          'Rating all evidence against your preferred hypothesis first',
           'Generating the full set of plausible competing hypotheses',
-          'Writing the conclusion',
-          'Collecting more data',
+          'Drafting the key judgment for the consumer first',
+          'Collecting more data before considering any explanation',
         ],
         answer: 1,
         explain:
@@ -548,10 +548,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         domain: 'Analysis',
         prompt: 'Why does ACH focus on INCONSISTENT evidence?',
         choices: [
-          'Inconsistencies are easier to find',
-          'Confirming evidence accumulates for many hypotheses at once, while inconsistencies actively eliminate hypotheses',
-          'Consistent evidence is usually fabricated',
-          'It reduces the matrix size',
+          'Inconsistencies are easier to find in logs, so focusing on them speeds up the whole analysis',
+          'Confirming evidence fits many hypotheses at once, while inconsistencies actively eliminate hypotheses',
+          'Consistent evidence is usually planted by the adversary, so it must be set aside as deceptive',
+          'Counting only inconsistencies shrinks the matrix, which keeps the analysis manageable for large analytic teams',
         ],
         answer: 1,
         explain:
@@ -563,10 +563,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         prompt:
           'A "Key Assumptions Check" on the assessment "the actor cannot reach the OT network" would ask:',
         choices: [
-          'Who wrote the assessment?',
-          'What unstated assumptions (e.g., "the IT/OT segmentation works as documented") underpin it, and what happens if each is wrong?',
-          'Which font the report uses',
-          'Whether the actor agrees',
+          'Which evidence most strongly confirms that the actor lacks OT access, so it can be cited first?',
+          'Which unstated premises, such as "IT/OT segmentation works as documented", underpin it, and what if each is wrong?',
+          'How confident the senior analyst is, and whether that confidence should set the estimative language?',
+          'Which competing hypotheses explain the evidence, and which one shows the fewest inconsistencies?',
         ],
         answer: 1,
         explain:
@@ -578,10 +578,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         prompt:
           'Sensitivity analysis at the end of ACH identifies:',
         choices: [
-          'The most junior analyst',
-          'Which pieces of evidence, if wrong or deceptive, would flip the conclusion — so they get extra scrutiny and monitoring',
-          'The cheapest collection source',
-          'How fast the report can be published',
+          'Which hypotheses have the most consistent evidence, so they can be ranked by overall support',
+          'Which pieces of evidence, if wrong or deceptive, would flip the conclusion and so need extra scrutiny',
+          'Which collection sources are cheapest to task, so the next round of gathering is efficient',
+          "Which analyst's ratings differ most, so the team can reconcile them before the final matrix",
         ],
         answer: 1,
         explain:
@@ -593,10 +593,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         prompt:
           'Which evidence item has the HIGHEST diagnosticity between "state espionage" and "ransomware affiliate" hypotheses?',
         choices: [
-          'The actor sent phishing emails',
-          'The actor used PowerShell',
+          'The actor sent tailored phishing emails to engineers to gain initial access',
+          'The actor used PowerShell and living-off-the-land tools for lateral movement inside the network',
           'Six months of access with data staging and zero encryption or extortion attempts',
-          'Activity occurred on weekdays',
+          'Activity clustered on weekdays during working hours in a single time zone',
         ],
         answer: 2,
         explain:
@@ -607,10 +607,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         domain: 'Analysis',
         prompt: 'A completed ACH should be reported as:',
         choices: [
-          'Only the winning hypothesis, stated as fact',
+          'Only the winning hypothesis, stated as fact so consumers are not confused by rejected options',
           'The least-inconsistent hypothesis with confidence level, PLUS the rejected alternatives and why they fell',
-          'The full raw matrix with no conclusion',
-          'A list of IOCs',
+          'The full raw matrix with no conclusion, leaving consumers to weigh each row and hypothesis',
+          'A list of IOCs tied to the winning hypothesis, ready for the detection and blocking teams',
         ],
         answer: 1,
         explain:
@@ -622,10 +622,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         prompt:
           'Evidence "consistent with espionage" (H1) does NOT prove espionage because:',
         choices: [
-          'Consistency is fabricated evidence',
-          'Consistency accumulates for several hypotheses at once; only inconsistency eliminates — proof comes from what the evidence rules OUT',
-          'Espionage is never the answer',
-          'ACH ignores consistent evidence entirely',
+          'Consistency marks are subjective, so ACH discards them and scores only the lead analyst\'s confidence',
+          'The same fact can be consistent with several hypotheses; only inconsistency eliminates rivals',
+          'Espionage hypotheses need an official government indictment before any evidence can count',
+          'ACH ignores consistent evidence entirely and never records it anywhere in the matrix',
         ],
         answer: 1,
         explain:
@@ -653,9 +653,9 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'The team keeps unconsciously assuming the intruder is state-sponsored, skewing every reading. Which SAT most directly targets this?',
         choices: [
           'What-If Analysis',
-          'Key Assumptions Check — surface and challenge the implicit assumptions',
-          'Brainstorming',
-          'Devil\'s Advocacy',
+          'Key Assumptions Check',
+          'Structured Brainstorming',
+          'Red Team Analysis',
         ],
         answer: 1,
         explain:
@@ -667,10 +667,10 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
         prompt:
           'A hypothesis has five Consistent marks and one lethal Inconsistency. ACH says:',
         choices: [
-          'Five-to-one, so it wins',
-          'A single solid inconsistency can eliminate it despite many consistencies — inconsistencies carry the eliminating weight',
-          'Consistencies and inconsistencies cancel out',
-          'It must be re-scored until consistent',
+          'It wins five-to-one, since consistent marks outnumber the single contradiction in the matrix',
+          'A single solid inconsistency can eliminate it, however many consistencies it has',
+          'The marks cancel out, leaving it tied with any hypothesis that has no entries',
+          'It must be re-scored until the inconsistent item reads as consistent with it',
         ],
         answer: 1,
         explain:
@@ -766,10 +766,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'The only overlap between A and B is one shared-hosting IP (300+ tenant domains). Does that justify a merge?',
           choices: [
-            'Yes — a shared IP is a strong link',
+            'Yes — a shared IP is a strong infrastructure link, because the same server hosted both clusters',
             'No — shared-hosting IPs connect hundreds of unrelated tenants; it is a weak link, not multi-vertex evidence',
-            'Yes — any infrastructure overlap merges clusters',
-            'Only if they are in the same country',
+            'Yes — any overlap on the infrastructure vertex is enough to merge clusters under the Diamond Model',
+            'Only if both clusters also use IPs geolocated in the same country, which would confirm one operator',
           ],
           answer: 1,
           explain:
@@ -781,10 +781,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'A and B both hit aerospace suppliers but use different tradecraft, tooling, and registrars. The right call is:',
           choices: [
-            'Merge — same sector means same actor',
-            'Track separately — shared victimology (sector) is a weak link; distinct tradecraft argues against a common actor (cf. the DNC dual-intrusion lesson)',
-            'Delete cluster B',
-            'Rename B to match A',
+            'Merge — consistent victimology over time is the strongest Diamond vertex for linking two clusters',
+            'Track separately — a shared sector is a weak link, and distinct tradecraft argues against a common actor',
+            'Merge provisionally — the shared sector justifies one cluster until the tooling differences are explained',
+            'Delete cluster B — overlapping victims mean its activity is already covered by cluster A',
           ],
           answer: 1,
           explain:
@@ -796,10 +796,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'Two vendors publish "Group A" and "Group B" with 70% overlapping indicators. The analytically sound position is:',
           choices: [
-            'They are the same group; merge them',
+            'Treat them as the same group and merge them, because 70% indicator overlap crosses any sensible threshold',
             'Track them as related-but-distinct clusters until your own evidence justifies a merge under explicit criteria',
-            'Ignore both names',
-            'Adopt whichever name is more famous',
+            'Discard both names and their indicators, since vendor clusters that disagree cannot be relied upon at all',
+            'Adopt the name of the vendor with greater visibility, since its larger telemetry makes its cluster definitively correct',
           ],
           answer: 1,
           explain:
@@ -811,10 +811,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'Multiple unrelated intrusions all drop the same commodity RAT sold in forums. Clustering them as one actor based on the RAT alone fails because:',
           choices: [
-            'RATs cannot be detected',
+            'RATs rotate hashes per build, so the samples can never be proven identical',
             'Shared/sold capability is a weak link — many actors buy the same tool',
-            'Forums are TLP:RED',
-            'It violates the kill chain',
+            'Forum-sourced intelligence is TLP:RED and cannot be used for clustering',
+            'Commodity RATs leave no host artifacts, so the intrusions cannot be compared',
           ],
           answer: 1,
           explain:
@@ -834,10 +834,10 @@ un weaponizer o cert compartido.`,
         domain: 'Analysis',
         prompt: 'A vendor\'s named group (e.g., "GLASS VIPER") fundamentally represents:',
         choices: [
-          'A legally identified organization',
+          'A legally identified organization, named once the vendor confirms its members and its state sponsor',
           'That vendor\'s analytic cluster of related activity, built from its own visibility and criteria',
-          'A malware family',
-          'A government attribution',
+          'A malware family, named after the distinctive toolset the vendor first reverse engineered',
+          'A government attribution, published by the vendor on behalf of national intelligence agencies',
         ],
         answer: 1,
         explain:
@@ -848,10 +848,10 @@ un weaponizer o cert compartido.`,
         domain: 'Analysis',
         prompt: 'Why is "uses the same malware" weak evidence for clustering?',
         choices: [
-          'Malware analysis is unreliable',
+          'Malware analysis is unreliable — sandboxes routinely misclassify families across vendors',
           'Malware is sold, shared, leaked and stolen — multiple unrelated actors operate identical families',
-          'Malware changes its hash',
-          'It is actually the strongest evidence',
+          'Malware changes its hash with every build, so two samples can never be shown to match',
+          'It is not weak — a shared family is the strongest single link available for clustering two intrusions',
         ],
         answer: 1,
         explain:
@@ -862,10 +862,10 @@ un weaponizer o cert compartido.`,
         domain: 'Analysis',
         prompt: 'A CAMPAIGN differs from an ACTIVITY GROUP in that a campaign is:',
         choices: [
-          'Larger and permanent',
+          'A larger, permanent structure that contains several activity groups sharing one sponsor',
           'A time-bounded, objective-bounded subset of activity, while the group is the enduring cluster',
-          'Only used for nation-states',
-          'A synonym',
+          'A term reserved for nation-state operations, while criminal activity is tracked as an activity group',
+          'A synonym used by different vendors for the same enduring cluster of observed activity',
         ],
         answer: 1,
         explain:
@@ -877,10 +877,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'New evidence shows half of a tracked cluster uses different infrastructure patterns, victimology, and hours. Best practice is to:',
         choices: [
-          'Ignore it to keep reporting consistent',
+          'Ignore it to keep reporting consistent with what customers have already received',
           'Consider SPLITTING the cluster and document the revised criteria and evidence',
-          'Merge with another vendor\'s group',
-          'Rename the group',
+          'Merge the cluster with another vendor\'s group that shares the new infrastructure',
+          'Rename the group so the new activity is reported under a fresh analytic label',
         ],
         answer: 1,
         explain:
@@ -892,10 +892,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'The safest use of public "Rosetta stone" name-mapping tables is:',
         choices: [
-          'Authoritative merging of all listed groups',
+          'Authoritative merging of all listed groups, since the table reflects a broad industry consensus',
           'A navigation aid for reading reports, while maintaining your own clusters on your own evidence',
-          'A replacement for internal tracking',
-          'Legal attribution',
+          'A replacement for internal tracking, so analysts can adopt the most widely used names',
+          'Legal attribution evidence, since each row links a vendor name to a known sponsor',
         ],
         answer: 1,
         explain:
@@ -907,10 +907,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Which combination BEST justifies merging two internally tracked clusters?',
         choices: [
-          'Both use phishing and Cobalt Strike',
-          'Strong links on several Diamond vertices: shared unique weaponizer, same infrastructure registration pattern, and consistent victimology over time',
-          'A tweet claims they are the same',
-          'They have similar names',
+          'Both use phishing and Cobalt Strike, and both have targeted the same industry sector for years',
+          'Strong links on several vertices: a unique shared weaponizer, the same registration pattern, stable victimology',
+          'A widely shared researcher post stating the two clusters are the same actor, listing a few indicators',
+          'Similar group names in vendor reports, plus overlapping shared-hosting IPs used in both campaigns',
         ],
         answer: 1,
         explain:
@@ -922,10 +922,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Which single NEW piece of evidence would most justify merging Cluster-A and Cluster-B?',
         choices: [
-          'A second shared-hosting IP overlap',
+          'A second shared-hosting IP overlap between A and B on a large hosting provider',
           'The same custom weaponizer, or the reused self-signed TLS cert, appearing in B',
-          'Both targeting aerospace again',
-          'B registering a domain at NameFlow LLC once',
+          'Both clusters targeting aerospace suppliers again in the same quarter',
+          'B registering one domain at NameFlow LLC, the registrar that A favors',
         ],
         answer: 1,
         explain:
@@ -940,7 +940,7 @@ un weaponizer o cert compartido.`,
           'Different weaponizers (bespoke loader vs commodity RAT)',
           'Different registrars and infrastructure patterns',
           'They share a reused self-signed TLS certificate across servers',
-          'Overlap limited to one shared-hosting IP and the same sector',
+          'Overlap limited to one shared-hosting IP and the same target sector',
         ],
         answer: 2,
         explain:
@@ -952,10 +952,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'A vendor "Rosetta" table equates their GLASS VIPER with your Cluster-A. The safe use of it is:',
         choices: [
-          'Immediately merge your cluster into theirs',
-          'Treat it as a hint to compare evidence; adopt equivalence only after reviewing their clustering criteria and links yourself',
-          'Rename your cluster to theirs',
-          'Discard your own cluster as redundant',
+          'Immediately merge your cluster into theirs, since the vendor has broader telemetry than you',
+          'Treat it as a hint to compare evidence, adopting equivalence only after reviewing their criteria and links',
+          'Rename your cluster to theirs so that reporting across the community uses a single label',
+          'Discard your own cluster as redundant and import their indicators into detection directly',
         ],
         answer: 1,
         explain:
@@ -967,10 +967,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'New evidence shows half of Cluster-A used a different weaponizer and operated in a distinct timezone. The disciplined action is:',
         choices: [
-          'Ignore it — the cluster is already published',
+          'Ignore it, since the cluster is already published and customers rely on its current scope',
           'Split the cluster along the divergent evidence and document the new inclusion criteria',
-          'Merge it with Cluster-B',
-          'Delete Cluster-A entirely',
+          'Merge it with Cluster-B, which might explain the divergent weaponizer and timezone',
+          'Delete Cluster-A entirely and restart tracking from scratch with the new evidence',
         ],
         answer: 1,
         explain:
@@ -1068,10 +1068,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'In STIX 2.1 terms, a time-bounded phishing wave with a specific objective, run by a persistent adversary you track as GLASS VIPER, is modeled as:',
           choices: [
-            'A threat-actor related to an indicator',
+            'A threat-actor object linked by an indicates relationship to the indicators seen in the wave',
             'A campaign linked by an attributed-to relationship (with explicit confidence) to an intrusion-set',
-            'An intrusion-set attributed to a campaign',
-            'A single malware object',
+            'An intrusion-set linked by an attributed-to relationship (with explicit confidence) to a campaign',
+            'A single malware object, with the phishing wave recorded as properties of that malware',
           ],
           answer: 1,
           explain:
@@ -1099,10 +1099,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'A binary contains Russian-language strings and compile times in a Moscow workday. Alone, this evidence:',
           choices: [
-            'Proves Russian state sponsorship',
+            'Proves Russian state sponsorship, since language and working hours are hard to fake consistently together',
             'Is cheap to fabricate and supports only low-confidence inferences — classic false-flag material',
-            'Rules out all non-Russian actors',
-            'Is irrelevant in all cases',
+            'Rules out non-Russian actors, because foreign operators rarely work in another time zone',
+            'Is irrelevant in all cases and should be removed from the attribution record entirely',
           ],
           answer: 1,
           explain:
@@ -1114,10 +1114,10 @@ un weaponizer o cert compartido.`,
         q: {
           q: 'For a private-sector defender, the MOST actionable attribution level is usually:',
           choices: [
-            'Sponsor (country) attribution',
+            'Sponsor level: the country whose interests the activity serves',
             'Activity-group level: cluster behavior, objectives, and TTPs',
-            'Individual operator names',
-            'No attribution has value',
+            'Operator level: the names and aliases of individual hackers',
+            'None: attribution has no value for private-sector defense',
           ],
           answer: 1,
           explain:
@@ -1144,10 +1144,10 @@ un weaponizer o cert compartido.`,
         domain: 'Analysis',
         prompt: 'The three commonly cited levels of attribution are:',
         choices: [
-          'Tactical, operational, strategic',
+          'Tactical, operational and strategic layers of intelligence consumers',
           'Machine/infrastructure, human operator, organization/sponsor',
-          'Low, medium, high',
-          'IOC, TTP, campaign',
+          'Low, moderate and high confidence in the named actor',
+          'IOC, TTP and campaign levels of the observed activity',
         ],
         answer: 1,
         explain:
@@ -1159,10 +1159,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Why does sponsor-level attribution usually exceed what technical evidence alone can support?',
         choices: [
-          'Technical evidence is always classified',
-          'Linking activity to a directing organization typically requires non-technical sources (HUMINT/SIGINT/geopolitical context) beyond defender telemetry',
-          'Sponsors do not use computers',
-          'It does not — hashes identify countries',
+          'Technical evidence is always classified, so defenders cannot publish what their telemetry shows',
+          'Linking activity to a directing organization usually needs non-technical sources (HUMINT, SIGINT, geopolitics)',
+          'Sponsors outsource operations entirely, so no technical evidence ever touches their own systems',
+          'It does not: malware hashes and compile metadata reliably identify the sponsoring country',
         ],
         answer: 1,
         explain:
@@ -1174,10 +1174,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'An actor plants another group\'s leaked tool and foreign-language strings. This deception is MOST likely to fool analysis that:',
         choices: [
-          'Weighs structural, long-term evidence',
+          'Weighs structural, long-term evidence such as years of domain registration patterns',
           'Anchors on cheap, single-source artifacts without ACH or deception sensitivity',
-          'Uses the Diamond Model',
-          'Considers victimology',
+          'Uses the Diamond Model to relate adversary, capability and infrastructure',
+          'Considers victimology sustained across many campaigns and several years',
         ],
         answer: 1,
         explain:
@@ -1189,10 +1189,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Which question BEST determines whether to invest in deeper attribution?',
         choices: [
-          'Which name will trend on social media?',
+          'Which actor name will attract the most attention on social media?',
           'What consumer decision would change with a more specific answer?',
-          'Which country is easiest to blame?',
-          'How fast can we publish?',
+          'Which country is easiest to blame given the current political climate?',
+          'How fast can we publish before another vendor names the actor first?',
         ],
         answer: 1,
         explain:
@@ -1204,10 +1204,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Sustained victimology aligned with a specific state\'s collection interests, over years and many campaigns, is valuable attribution evidence because:',
         choices: [
-          'Victims never lie',
+          'Victims always report intrusions accurately, so the targeting record is complete and reliable',
           'It is structurally expensive to fake consistently at scale, unlike strings or timestamps',
-          'It is the only public evidence',
-          'It identifies the operators by name',
+          'It is the only evidence available publicly, so it carries weight by default in every report',
+          'It identifies the individual operators by name once the targeting pattern becomes stable',
         ],
         answer: 1,
         explain:
@@ -1219,10 +1219,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'A government publicly attributes a campaign to a foreign intelligence service. A mature CTI team should:',
         choices: [
-          'Treat it as one more (often well-resourced) source: note its evidence basis and confidence, and update assessments accordingly',
-          'Automatically adopt it as ground truth for clustering',
-          'Ignore it as propaganda',
-          'Delete its own conflicting analysis',
+          'Treat it as one more well-resourced source, noting its evidence basis and confidence, and update assessments',
+          'Automatically adopt it as ground truth for clustering, since governments hold sources defenders lack',
+          'Ignore it as propaganda, since governments attribute publicly mainly to serve political goals',
+          'Delete its own conflicting analysis so the team stays aligned with the government\'s official national position',
         ],
         answer: 0,
         explain:
@@ -1233,10 +1233,10 @@ un weaponizer o cert compartido.`,
         domain: 'Analysis',
         prompt: 'The distinction between a campaign and an intrusion set is:',
         choices: [
-          'They are synonyms used by different vendors',
-          'A campaign is time-bounded activity toward a specific objective; an intrusion set is the persistent pattern of behavior and resources spanning multiple campaigns',
-          'Campaigns are public, intrusion sets are classified',
-          'An intrusion set is always state-sponsored',
+          'They are synonyms used by different vendors for the same persistent cluster of adversary behavior',
+          'A campaign is time-bounded activity toward one objective; an intrusion set is the persistent pattern across campaigns',
+          'Campaigns are reported publicly by vendors, while intrusion sets are classified government constructs',
+          'An intrusion set is always state-sponsored, while a campaign covers criminal and hacktivist operations',
         ],
         answer: 1,
         explain:
@@ -1248,10 +1248,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'Which evidence typically UNLOCKS operator-level (vs. machine-level) attribution?',
         choices: [
-          'More C2 domain telemetry',
-          'Human opsec failures: personal account logins from operation infrastructure, alias reuse across years, idiosyncratic tradecraft habits',
-          'A larger IOC feed',
-          'Sandbox detonation reports',
+          'More C2 domain telemetry: passive DNS history and certificate data across the operation\'s full infrastructure',
+          'Human opsec failures: personal logins from operation infrastructure, alias reuse, idiosyncratic habits',
+          'A larger IOC feed: more hashes and IPs from partners that track the same intrusion set',
+          'Sandbox detonation reports: full behavioral traces of every sample linked to the operation',
         ],
         answer: 1,
         explain:
@@ -1263,10 +1263,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'A reputable vendor reports "GLASS VIPER intrusion set, moderate-confidence operator overlap with previously reported activity" instead of naming a country. This restraint reflects:',
         choices: [
-          'Fear of legal action only',
-          'Evidence-type honesty: sponsor claims need access (SIGINT, HUMINT, financial records) that private telemetry cannot provide',
-          'Lack of analytic skill',
-          'Marketing strategy',
+          'Fear of legal action only, since naming a country exposes the vendor to suits from that state',
+          'Evidence-type honesty: sponsor claims need access (SIGINT, HUMINT, financial records) private telemetry lacks',
+          'Lack of analytic skill, since a mature team would always be able to name the sponsoring country',
+          'Marketing strategy: a vague label keeps the intrusion set available for future paid reporting',
         ],
         answer: 1,
         explain:
@@ -1278,10 +1278,10 @@ un weaponizer o cert compartido.`,
         prompt:
           'In STIX 2.1, attribution of a campaign to an intrusion set is expressed as a relationship object carrying its own confidence value. This design matters because:',
         choices: [
-          'It reduces file size',
-          'It forces attribution to travel as an explicit, confidence-qualified analytic claim rather than an implicit binary label',
-          'It encrypts the attribution',
-          'It makes attribution permanent',
+          'It reduces bundle size, since relationship objects are smaller than embedding attribution in each campaign',
+          'It forces attribution to travel as an explicit, confidence-qualified claim, not an implicit binary label',
+          'It encrypts the attribution so only consumers with the right TLP marking can read the claim',
+          'It makes attribution permanent, since STIX relationship objects can never be revoked or revised',
         ],
         answer: 1,
         explain:

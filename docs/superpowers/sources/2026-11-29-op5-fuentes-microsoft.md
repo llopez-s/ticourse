@@ -462,7 +462,7 @@ Todas proceden de fichas **archivadas** (Windows 10 «security policy settings»
 |---|---|---|
 | D19 | Contraseña de cuentas creadas en Entra ID: mínimo **8** y máximo **256** caracteres. Caducidad: valor por defecto **90 días** («Password expiry duration») y «Let passwords never expire» = **false** por defecto, según esta página | Ver §Discrepancias |
 | D19 | La directiva de Entra **no** se aplica a usuarios sincronizados salvo que se active `CloudPasswordPolicyForPasswordSyncedUsersEnabled` | — |
-| D20 | **Bloqueo inteligente** (*smart lockout*): por defecto bloquea tras **10** intentos fallidos (Azure público) o **3** (US Government); primer bloqueo de **un minuto**, luego más largo; no cuenta dos veces la misma contraseña errónea (recuerda las **3** últimas). En híbrido, el umbral de Entra debe ser **menor** que el de AD DS (este, 2-3 veces mayor) | — |
+| D20 | **Bloqueo inteligente** (*smart lockout*): por defecto bloquea tras **10** intentos fallidos (Azure público) o **3** (US Government); primer bloqueo de **un minuto**, luego más largo; no cuenta dos veces la misma contraseña errónea (recuerda las **3** últimas). Se integra con PHS o con PTA, pero la regla de ajuste va bajo «When using pass-through authentication»: **solo con PTA**, el umbral de Entra debe ser **menor** que el de AD DS (este, al menos 2-3 veces mayor) y la duración del bloqueo de Entra, **más larga** que la de AD DS. No se aplica a PHS (corregido 2026-11-30, canon §9 punto 122) | — |
 
 ---
 
