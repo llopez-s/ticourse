@@ -314,6 +314,14 @@ rama del bloque `op3`. Los valores que son del fabricante (Windows Server, Cisco
 | El cortafuegos de salida solo admite tráfico web desde el proxy; un navegador que no encuentra el PAC no sabe que debe ir por él y se queda sin salida | `src/data/opo/labs-op3.ts:239` |
 | Servidor RADIUS `10.20.72.60` (CPD); 802.1X en los puestos de la VLAN 10, con asignación de VLAN en el `Access-Accept` (ejemplo: VLAN 10) | `src/data/opo/op3-m5.ts:209`, `src/data/opo/op3-m5.ts:211`, `src/data/opo/op3-m5.ts:221`, `src/data/opo/op3-m5.ts:224` |
 
+### Gestión y monitorización de red (`op3m6`, 2026-11-30)
+
+| Hecho | Fuente |
+|---|---|
+| MON1 `10.20.72.65` (CPD): gestor SNMP, colector syslog y colector de flujos; sondea cada 5 minutos | `src/data/opo/op3-m6.ts:32`, `src/data/opo/op3-m6.ts:47`, `src/data/opo/op3-m6.ts:201` |
+| Interfaces de gestión de la distribución de la sede en la VLAN 99: DIST1 `10.20.99.2`, DIST2 `10.20.99.3` | `src/data/opo/op3-m6.ts:47`, `src/data/opo/op3-m6.ts:201` |
+| Decisiones del Consorcio: SNMPv1 y v2c desactivados; usuario USM de solo lectura `mon-ro`, authPriv con HMAC-SHA-256 y AES-128, vista VACM de `mib-2` sin escritura; informs a MON1 en UDP 162; syslog sobre TLS en TCP 6514 donde se admite y UDP 514 en el resto, solo en la red de gestión; IPFIX desde DIST1 y DIST2 a MON1 en el 4739 | `src/data/opo/op3-m6.ts:48`, `src/data/opo/op3-m6.ts:201` |
+
 ### Edificio anexo (`op3s1`)
 
 | Hecho | Fuente |
