@@ -3,6 +3,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
+import { renderEnvironment, renderTempRoot } from './render-temp.mjs';
 import path from 'node:path';
 import {
   BUNDLE_MANIFEST,
@@ -26,13 +27,16 @@ function assertCli() {
 /** Synchronous CLI call. `capture` returns stdout/stderr instead of streaming them. */
 export function runRemotion(args, { capture = false } = {}) {
   assertCli();
+  const temporary = renderEnvironment(args[0]);
   const res = spawnSync(process.execPath, [PATHS.remotionCli, ...args], {
+    env: temporary.env,
     cwd: REPO_ROOT,
     stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
     windowsHide: true,
   });
+  temporary.finish(!res.error && res.status === 0);
   if (res.error) throw res.error;
   return { status: res.status, stdout: res.stdout ?? '', stderr: res.stderr ?? '' };
 }
@@ -58,7 +62,7 @@ export function bundleVideo({ cache = process.env.BUNDLE_CACHE !== '0' } = {}) {
     }
   };
   if (!cache) {
-    const dir = mkdtempSync(path.join(os.tmpdir(), `${VIDEO}-bundle-`));
+    const dir = mkdtempSync(path.join(renderTempRoot(), `${VIDEO}-bundle-`));
     build(dir);
     console.log(`bundle: built (cache off) in ${secs()}`);
     return { dir, remove: () => removeDirQuietly(dir) };
@@ -139,7 +143,11 @@ export function runFfmpeg(args) {
 /** Asynchronous CLI call with captured output (used for parallel ffprobe). */
 export function runRemotionAsync(args, { inherit = false } = {}) {
   assertCli();
-  return spawnAsync(process.execPath, [PATHS.remotionCli, ...args], { inherit });
+  const temporary = renderEnvironment(args[0]);
+  return spawnAsync(process.execPath, [PATHS.remotionCli, ...args], { inherit, env: temporary.env }).then(
+    (result) => { temporary.finish(result.status === 0); return result; },
+    (error) => { temporary.finish(false); throw error; },
+  );
 }
 
 /**

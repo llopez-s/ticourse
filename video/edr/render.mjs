@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { renderEnvironment } from '../engine/scripts/lib/render-temp.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,11 +24,13 @@ const browser = configuredBrowser && existsSync(configuredBrowser) ? configuredB
 const browserArg = browser ? [`--browser-executable=${browser}`] : [];
 
 function run(args) {
+  const temporary = renderEnvironment(args[0]);
   const result = spawnSync(process.execPath, [cli, ...args, ...browserArg], {
     cwd: repoRoot,
     stdio: 'inherit',
-    env: process.env,
+    env: temporary.env,
   });
+  temporary.finish(!result.error && result.status === 0);
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
