@@ -148,9 +148,9 @@ export const OP2_M1: Module = {
         q: 'Las VLAN 10 Usuarios y 20 Servidores de la sede del Consorcio tienen sus SVI en DIST1 y DIST2, en la misma tabla de rutas. ¿Qué afirmación es correcta?',
         choices: [
           'Al estar en VLAN distintas, sus equipos nunca pueden comunicarse entre sí',
-          'Comparten dominio de difusión, porque terminan en los mismos conmutadores',
-          'Están separadas en capa 2, pero se comunican en capa 3 a través de DIST1 o DIST2 salvo que se filtre ese tráfico',
-          'Están en VRF distintas, porque cada SVI crea su propia tabla de rutas',
+          'Comparten dominio de difusión, porque terminan en los mismos conmutadores de distribución',
+          'Están separadas en capa 2, pero DIST1 y DIST2 encaminan entre ellas si no hay un filtro',
+          'Están en VRF distintas, porque cada SVI crea su propia tabla de rutas y de reenvío',
         ],
         answer: 2,
         explain:
@@ -167,7 +167,7 @@ export const OP2_M1: Module = {
       q: {
         q: 'Un bucle de capa 2 satura los troncales de la sede. Los técnicos intentan entrar a DIST1 por su dirección de la VLAN 99 y no responde. ¿Qué explica mejor el fallo?',
         choices: [
-          'La VLAN 99 es gestión dentro de banda: comparte conmutadores y troncales con el tráfico saturado, así que cae con él',
+          'La VLAN 99 es gestión dentro de banda: viaja por los troncales saturados y cae con ellos',
           'La VLAN 99 no tiene puerta de enlace fijada, luego nunca ha funcionado',
           'DIST1 ha perdido su SVI de la VLAN 10 y con ella toda su configuración',
           'Las VLAN de gestión se bloquean automáticamente cuando el árbol de expansión detecta un bucle',
@@ -340,7 +340,7 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'La RFC 7938 describe el encaminamiento de CPD grandes en hoja-espina. ¿Qué propone?',
       choices: [
         'OSPF en las hojas y BGP solo en las espinas, con ASN públicos',
-        'EBGP como único protocolo de la red, con números de sistema autónomo privados del 64512 al 65534',
+        'EBGP como único protocolo de la red, con ASN privados del 64512 al 65534',
         'IBGP con un único sistema autónomo para todo el CPD y reflectores de rutas en las hojas',
         'Rutas estáticas en cada hoja, porque la topología Clos no cambia',
       ],
@@ -355,9 +355,9 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
       prompt:
         'Una organización quiere que la red de un contratista conectada a sus conmutadores no pueda alcanzar las redes internas ni por un error de encaminamiento, aunque compartan los mismos equipos. Hoy cada una está en su VLAN, con las SVI en la misma tabla de rutas. ¿Qué cambio responde mejor a ese requisito?',
       choices: [
-        'Cambiar el número de VLAN del contratista por uno más alto',
-        'Poner la red del contratista en una VRF propia, con su tabla de rutas separada de la de las redes internas',
-        'Activar el árbol de expansión en los puertos del contratista',
+        'Cambiar el número de VLAN del contratista por uno más alto, fuera del rango de las internas',
+        'Llevar la red del contratista a una VRF propia, con su tabla de rutas separada',
+        'Activar el árbol de expansión en los puertos del contratista para bloquear sus caminos hacia dentro',
         'Agrupar con LACP los enlaces del contratista para que no compartan troncal',
       ],
       answer: 1,
@@ -370,9 +370,9 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
       prompt:
         'La medida del ENS mp.com.4 «Separación de flujos de información en la red» se valora por la categoría del sistema. ¿Cómo se aplica?',
       choices: [
-        'Se exige tal cual en las tres categorías, sin refuerzos',
-        'Solo en ALTA; en BÁSICA y MEDIA no aplica',
-        'No aplica en BÁSICA; en MEDIA se exige con uno de los refuerzos R1, R2 o R3, y en ALTA con R2 o R3 más R4',
+        'Se exige igual en las tres categorías, sin ningún refuerzo en MEDIA ni en ALTA',
+        'Solo en ALTA, con los refuerzos R2 y R4; en BÁSICA y MEDIA no aplica',
+        'No aplica en BÁSICA; en MEDIA, con R1, R2 o R3; en ALTA, con R2 o R3 más R4',
         'Se exige en BÁSICA y MEDIA, y en ALTA se sustituye por la medida de perímetro seguro',
       ],
       answer: 2,

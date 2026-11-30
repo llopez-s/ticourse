@@ -79,7 +79,7 @@ describe('practical curriculum compatibility', () => {
       for (const item of block.items) {
         if (item.href.startsWith('/learn/')) expect(moduleById(item.href.slice(7)), item.href).toBeDefined();
         else if (item.href.startsWith('/lab/')) expect(LABS.some((lab) => lab.id === item.href.slice(5)), item.href).toBe(true);
-        else expect(['learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io', 'www.nvb.nl', 'docs.suricata.io', 'www.circl.lu', 'www.misp-project.org', 'docs.maltego.com']).toContain(new URL(item.href).hostname);
+        else expect(['learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io', 'www.nvb.nl', 'docs.suricata.io', 'www.rfc-editor.org', 'www.circl.lu', 'www.misp-project.org', 'docs.maltego.com']).toContain(new URL(item.href).hostname);
       }
     }
   });

@@ -74,7 +74,7 @@ export const OP6_M5: Module = {
         q: 'Una persona pide al Consorcio, con base en el derecho de portabilidad, que le entregue en formato de lectura mecánica los datos de su expediente de una subvención, que el Consorcio tramita en ejercicio de una competencia atribuida por ley. ¿Qué es lo correcto?',
         choices: [
           'Entregarlos: la portabilidad procede frente a cualquier tratamiento automatizado',
-          'La portabilidad no procede, porque exige que la base sea el consentimiento o un contrato',
+          'La portabilidad no procede: exige como base el consentimiento o un contrato',
           'La portabilidad solo procede si la persona es mayor de dieciséis años',
           'Pedir primero autorización a la Agencia Española de Protección de Datos (AEPD)',
         ],
@@ -97,9 +97,9 @@ export const OP6_M5: Module = {
       q: {
         q: 'Alguien del centro de formación de Valdecierzo sostiene que, si el Consorcio empleara a menos de 250 personas, quedaría libre de llevar el registro de actividades de tratamiento. ¿Qué responde el DPD?',
         choices: [
-          'Tiene razón: el artículo 30.5 del RGPD exime sin más a toda entidad de menos de 250 personas',
-          'La excepción no aplica si el tratamiento no es ocasional, entraña riesgo o incluye categorías especiales; y además el Consorcio, como entidad del artículo 77.1 de la LOPDGDD, tiene que publicar un inventario de sus actividades',
-          'El registro solo es obligatorio para los encargados del tratamiento',
+          'Tiene razón: el artículo 30.5 del RGPD exime sin más a toda entidad que emplee a menos de 250 personas, sea cual sea el tratamiento y su riesgo',
+          'La excepción no aplica si el tratamiento no es ocasional, entraña riesgo o incluye categorías especiales, y el Consorcio (art. 77.1 LOPDGDD) debe publicar su inventario',
+          'El registro solo es obligatorio para los encargados del tratamiento, no para los responsables',
           'El registro lo sustituye la Declaración de Aplicabilidad del ENS',
         ],
         answer: 1,
@@ -134,10 +134,10 @@ export const OP6_M5: Module = {
       q: {
         q: 'Según el RGPD, ¿cuándo hay que comunicar una violación de seguridad directamente a las personas afectadas?',
         choices: [
-          'Siempre, en el mismo plazo de 72 horas que la notificación a la autoridad',
-          'Solo cuando la autoridad de control lo ordene',
+          'Siempre, en el mismo plazo de 72 horas que la notificación a la autoridad de control',
+          'Solo cuando la autoridad de control, tras recibir la notificación de la violación, se lo ordene expresamente al responsable del tratamiento',
           'Cuando sea probable un alto riesgo para sus derechos y libertades, sin dilación indebida, salvo las exenciones del artículo 34.3',
-          'Solo si la violación afecta a categorías especiales de datos',
+          'Solo si la violación afecta a categorías especiales de datos o a datos de menores',
         ],
         answer: 2,
         explain:
@@ -154,10 +154,10 @@ export const OP6_M5: Module = {
       q: {
         q: 'El Consorcio nombra un nuevo DPD. ¿Qué afirmación es correcta?',
         choices: [
-          'El nombramiento sería voluntario si el Consorcio empleara a menos de 250 personas',
-          'El DPD rinde cuentas al responsable del sistema y recibe de él las instrucciones sobre cómo supervisar',
-          'El nombramiento se comunica a la AEPD en el plazo de diez días y, si es persona física integrada en la plantilla, el DPD no puede ser removido salvo dolo o negligencia grave',
-          'Si el DPD no detecta una infracción, responde personalmente con una sanción',
+          'El nombramiento sería voluntario si el Consorcio empleara a menos de 250 personas en total',
+          'El DPD rinde cuentas al responsable del sistema del ENS y recibe de él las instrucciones sobre cómo debe supervisar los tratamientos de datos',
+          'Se comunica a la AEPD en diez días y, si es persona física integrada en la plantilla, no puede ser removido salvo dolo o negligencia grave',
+          'Si el DPD no detecta una infracción, responde personalmente con una sanción de la AEPD',
         ],
         answer: 2,
         explain:
@@ -237,10 +237,10 @@ export const OP6_M5: Module = {
       prompt:
         'Según el artículo 33 del RGPD, ¿en qué plazo debe el responsable notificar una violación de la seguridad de los datos personales a la autoridad de control?',
       choices: [
-        'En 24 horas desde que se produjo la violación',
-        'Sin dilación indebida y, de ser posible, a más tardar 72 horas después de haber tenido constancia de ella',
+        'En 24 horas desde que se produjo la violación, aunque aún no se conozca su alcance',
+        'Sin dilación indebida y, de ser posible, a más tardar 72 horas tras tener constancia',
         'En el plazo de un mes, prorrogable otros dos',
-        'Sin dilación indebida, sin plazo máximo en horas',
+        'Sin dilación indebida, sin plazo máximo en horas ni obligación de justificar el retraso',
       ],
       answer: 1,
       explain:
@@ -253,9 +253,9 @@ export const OP6_M5: Module = {
         'La AEPD concluye que el Consorcio de Arcedo ha cometido una infracción grave de protección de datos. Según el artículo 77 de la LOPDGDD, ¿cómo termina el procedimiento?',
       choices: [
         'Con una multa de hasta 10 000 000 EUR, como cualquier responsable',
-        'Con una multa reducida, porque es una entidad del sector público',
-        'Con una resolución que declara la infracción y establece, en su caso, las medidas que proceda adoptar, sin multa',
-        'Se archiva, porque las administraciones están excluidas del régimen sancionador',
+        'Con una multa reducida a la mitad, porque es una entidad del sector público',
+        'Con una resolución que declara la infracción y fija, en su caso, las medidas que procedan, sin multa',
+        'Se archiva, porque las administraciones públicas están excluidas del régimen sancionador de la LOPDGDD',
       ],
       answer: 2,
       explain:
@@ -282,10 +282,10 @@ export const OP6_M5: Module = {
       prompt:
         'Un ciudadano ejerce su derecho de acceso ante el Consorcio. La solicitud es compleja y llegan muchas a la vez. ¿Qué plazo tiene el Consorcio para responder?',
       choices: [
-        'Diez días hábiles, como cualquier solicitud administrativa',
+        'Diez días hábiles, como cualquier solicitud administrativa ante el Consorcio',
         'Quince días hábiles desde la recepción',
         'Seis meses, el plazo del procedimiento ante la AEPD',
-        'Un mes, prorrogable otros dos meses si es necesario, informando al interesado',
+        'Un mes, prorrogable otros dos si es necesario, informando al interesado',
       ],
       answer: 3,
       explain:
@@ -298,9 +298,9 @@ export const OP6_M5: Module = {
         '¿Qué dice el artículo 37 del RGPD, completado por la LOPDGDD, sobre el delegado de protección de datos de una administración como el Consorcio?',
       choices: [
         'Es obligatorio solo si la entidad emplea 250 personas o más',
-        'Es voluntario, salvo que la entidad trate categorías especiales a gran escala',
-        'Es obligatorio para toda autoridad u organismo público, salvo los tribunales en su función judicial, y su designación se comunica a la autoridad en diez días',
-        'Es obligatorio, y lo asume por ley el responsable de la seguridad del ENS',
+        'Es voluntario, salvo que la entidad trate categorías especiales de datos o haga observación sistemática, ambas a gran escala',
+        'Es obligatorio para toda autoridad u organismo público, salvo los tribunales en su función judicial; se comunica a la autoridad de control en diez días',
+        'Es obligatorio, y por ley lo asume el responsable de la seguridad designado conforme al ENS en cada entidad',
       ],
       answer: 2,
       explain:
@@ -312,9 +312,9 @@ export const OP6_M5: Module = {
       prompt:
         'Roban en una oficina comarcal un portátil con datos de ciudadanos. El disco estaba cifrado y la clave no se ha visto comprometida. ¿Qué exige el RGPD respecto a los afectados?',
       choices: [
-        'Comunicarles la violación en las 72 horas siguientes',
-        'No es necesario comunicárselo, porque los datos estaban protegidos con cifrado; la violación se documenta',
-        'Hacer una comunicación pública en el boletín oficial',
+        'Comunicarles la violación en las 72 horas siguientes a tener constancia de ella',
+        'No es necesario: los datos estaban cifrados y la violación se documenta',
+        'Hacer una comunicación pública en el boletín oficial en lugar de avisarles uno a uno',
         'Comunicárselo solo si lo pide el DPD',
       ],
       answer: 1,

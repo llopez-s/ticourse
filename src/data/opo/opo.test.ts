@@ -86,7 +86,7 @@ describe('pista Redes y ENS', () => {
 
   it('block 3 (servicios de red) lessons follow the shape', () => {
     const mods = ALL_MODULES.filter((m) => m.sectionId === 'op3');
-    expect(mods.map((m) => m.id)).toEqual(['op3m1', 'op3m2', 'op3m3', 'op3m4', 'op3m5']);
+    expect(mods.map((m) => m.id)).toEqual(['op3m1', 'op3m2', 'op3m3', 'op3m4', 'op3m5', 'op3m6']);
     for (const m of mods) {
       expect(m.objectives.length, m.id).toBeGreaterThanOrEqual(4);
       expect(m.blocks.filter((b) => b.t === 'check').length, m.id).toBeGreaterThanOrEqual(4);
@@ -102,9 +102,9 @@ describe('pista Redes y ENS', () => {
     expect(order.indexOf('op3')).toBeGreaterThan(order.indexOf('op1'));
     expect(order.indexOf('op3')).toBeLessThan(order.indexOf('op6'));
     const cards = opo.flashcards.filter((c) => c.sectionId === 'op3');
-    expect(cards).toHaveLength(30);
-    expect(cards.map((c) => c.id)).toEqual(Array.from({ length: 30 }, (_, i) => `fco${301 + i}`));
-    expect(opo.glossary.filter((g) => g.sectionId === 'op3')).toHaveLength(67);
+    expect(cards).toHaveLength(36);
+    expect(cards.map((c) => c.id)).toEqual(Array.from({ length: 36 }, (_, i) => `fco${301 + i}`));
+    expect(opo.glossary.filter((g) => g.sectionId === 'op3')).toHaveLength(80);
   });
 
   it('block 4 (balanceo y alta disponibilidad) lessons follow the shape', () => {
@@ -244,6 +244,51 @@ describe('pista Redes y ENS', () => {
     expect(withCa.length).toBeGreaterThanOrEqual(40);
     for (const g of withCa) expect(g.ca!.trim().length, g.term).toBeGreaterThan(0);
   });
+});
+
+describe('Redes y ENS: la longitud no delata la respuesta', () => {
+  // Choices are shuffled on screen, but length still gave the answer away: the
+  // key was the longest option in 169 of 256 quiz questions (2026-11-30 audit).
+  // Same criterion as «GCTI answer-length cues» in content.test.ts.
+  type Item = { id: string; choices: string[]; answer: number };
+  const quiz: Item[] = opo.modules.flatMap((m) => m.quiz);
+  const checks: Item[] = opo.modules.flatMap((m) =>
+    m.blocks.flatMap((b, i) =>
+      b.t === 'check' && !b.q.optional
+        ? [{ id: `${m.id}#${i}`, choices: b.q.choices, answer: b.q.answer }]
+        : [],
+    ),
+  );
+  const measure = (items: Item[]) => {
+    let longest = 0;
+    let shortest = 0;
+    const standOut: string[] = [];
+    for (const q of items) {
+      const len = q.choices.map((c) => c.length);
+      const key = len[q.answer];
+      const others = len.filter((_, i) => i !== q.answer);
+      if (key > Math.max(...others)) longest++;
+      if (key < Math.min(...others)) shortest++;
+      if (key >= 1.3 * Math.max(...others) || key <= 0.6 * Math.min(...others)) standOut.push(q.id);
+    }
+    return { longest, shortest, standOut, n: items.length };
+  };
+
+  for (const [name, items] of [
+    ['quiz', quiz],
+    ['checkpoints', checks],
+  ] as const) {
+    it(`${name}: the key is not usually the longest or the shortest option`, () => {
+      const r = measure(items);
+      // Chance level with four options is 25 %.
+      expect(r.longest / r.n, `${name} longest`).toBeLessThanOrEqual(0.35);
+      expect(r.shortest / r.n, `${name} shortest`).toBeLessThanOrEqual(0.35);
+    });
+
+    it(`${name}: the key never stands out by length`, () => {
+      expect(measure(items).standOut).toEqual([]);
+    });
+  }
 });
 
 describe('supuestos de la pista Redes y ENS', () => {

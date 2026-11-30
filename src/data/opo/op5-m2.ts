@@ -72,7 +72,7 @@ export const OP5_M2: Module = {
         q: 'El Servicio de Informática quiere que un técnico pueda restablecer contraseñas del personal de las oficinas comarcales y de nadie más. Según el modelo lógico que describe Microsoft, ¿dónde encaja mejor?',
         choices: [
           'Creando un dominio nuevo para las oficinas, porque el dominio es la unidad de administración',
-          'Delegando ese permiso en la OU `OU=Oficinas`, porque las OU sirven para aplicar directiva de grupo y para delegar autoridad',
+          'Delegando ese permiso en la OU `OU=Oficinas`: las OU sirven para delegar autoridad',
           'Añadiendo al técnico al grupo Domain Admins, que es global',
           'Creando un sitio de Active Directory para las oficinas',
         ],
@@ -125,9 +125,9 @@ export const OP5_M2: Module = {
       q: {
         q: 'Una persona de una oficina comarcal se equivoca de contraseña varias veces y su puesto está hablando con DC2. Según Microsoft, ¿dónde se procesa el bloqueo de su cuenta en el Consorcio?',
         choices: [
-          'En DC2, porque cada DC bloquea por su cuenta y luego replica',
+          'En DC2, porque cada DC bloquea por su cuenta y después replica el bloqueo a los demás',
           'En el servidor RADIUS `10.20.72.60`, que es quien cuenta los intentos',
-          'En DC1, porque tiene el rol de emulador de PDC y el bloqueo de cuentas se procesa en él',
+          'En DC1, que tiene el rol de emulador de PDC, donde se procesa el bloqueo',
           'En ningún sitio: los DC de un mismo sitio no comparten el contador',
         ],
         answer: 2,
@@ -178,10 +178,10 @@ export const OP5_M2: Module = {
       q: {
         q: 'Ejemplo de ejercicio: se incorpora una persona llamada María Fernández-Castellanos. Siguiendo la convención `nombre.apellido` del Consorcio, su `sAMAccountName` sería `maria.fernandez-castellanos`. ¿Qué problema hay?',
         choices: [
-          'Ninguno, el guion es un carácter prohibido pero se escapa solo',
-          'Que el UPN no puede llevar guion',
+          'Ninguno: el guion es un carácter prohibido, pero el sistema lo escapa solo',
+          'Que el UPN no puede llevar guion, así que tampoco el `sAMAccountName` que sale de él',
           'Que el `sAMAccountName` tiene que coincidir con el SID',
-          'Que pasa de 20 caracteres, el máximo que documenta Microsoft para `sAMAccountName`, así que la convención necesita una regla para nombres largos',
+          'Que pasa de 20 caracteres, el máximo que documenta Microsoft para `sAMAccountName`',
         ],
         answer: 3,
         explain:
@@ -211,8 +211,8 @@ export const OP5_M2: Module = {
       q: {
         q: 'Una persona nueva del área de nóminas necesita leer la carpeta de nóminas. Siguiendo la convención del Consorcio, ¿qué se hace?',
         choices: [
-          'Meterla en `GG-Nominas`, que ya es miembro de `DL-NOM-Lectura`, el grupo que tiene el permiso de lectura',
-          'Dar a su cuenta permiso de lectura directamente en la carpeta',
+          'Meterla en `GG-Nominas`, miembro ya de `DL-NOM-Lectura`, que tiene el permiso',
+          'Dar a su cuenta permiso de lectura directamente en la carpeta de nóminas del servidor',
           'Meter su cuenta en `DL-NOM-Lectura` y quitar de ahí `GG-Nominas`',
           'Crear un grupo de distribución para nóminas y darle el permiso',
         ],
@@ -249,9 +249,9 @@ export const OP5_M2: Module = {
       q: {
         q: 'Supón que una GPO vinculada al dominio `ad.arcedo.example` está marcada como Exigido y que la OU `OU=Servidores` tiene activado el bloqueo de herencia. ¿Qué pasa con esa GPO en los servidores?',
         choices: [
-          'No se aplica, porque el bloqueo de herencia corta todo lo que viene de arriba',
+          'No se aplica, porque el bloqueo de herencia corta todo lo que viene de los contenedores de arriba',
           'Se aplica solo la parte de usuario',
-          'Se aplica, porque Exigido es una propiedad del vínculo que prevalece sobre el bloqueo de herencia',
+          'Se aplica: Exigido, propiedad del vínculo, prevalece sobre el bloqueo de herencia',
           'Depende de qué DC tenga el rol de emulador de PDC',
         ],
         answer: 2,
@@ -297,10 +297,10 @@ export const OP5_M2: Module = {
       q: {
         q: 'Un técnico quiere que la directiva de contraseña específica de 15 caracteres se aplique a todas las cuentas de `OU=Administracion`. ¿Qué le dirías, según Microsoft?',
         choices: [
-          'Que la vincule a la OU, como una GPO',
-          'Que no se puede: las directivas específicas solo admiten a Domain Admins',
+          'Que la vincule a la OU, como una GPO, y la herede todo lo que cuelga de ella',
+          'Que no se puede: las directivas específicas solo se pueden asignar al grupo Domain Admins',
           'Que la asigne a un grupo de distribución con esas cuentas',
-          'Que no se aplica a OU: tiene que asignarla a los objetos de usuario o a un grupo global de seguridad que los contenga',
+          'Que no se aplica a OU: va a usuarios o a un grupo global de seguridad que los contenga',
         ],
         answer: 3,
         explain:
@@ -351,7 +351,7 @@ export const OP5_M2: Module = {
       choices: [
         'Reenvía la autenticación fallida al emulador de PDC, que en el Consorcio es DC1',
         'Devuelve el error de inmediato, sin consultar a ningún otro DC',
-        'Reenvía la petición al catálogo global más cercano, fuera del sitio',
+        'Reenvía la petición al catálogo global más cercano, aunque esté fuera de su sitio',
         'Espera al siguiente ciclo de réplica del KCC',
       ],
       answer: 0,
@@ -365,9 +365,9 @@ export const OP5_M2: Module = {
         'Una GPO vinculada al dominio fija un ajuste de equipo con un valor, y otra GPO vinculada a `OU=Puestos` fija ese mismo ajuste con otro. Ninguna está exigida y no hay bloqueo de herencia. ¿Qué valor recibe un puesto de esa OU?',
       choices: [
         'El del dominio, porque el dominio está por encima de la OU',
-        'El de la directiva local del puesto, que se procesa la primera',
+        'El de la directiva local del puesto, que se procesa la primera y tiene preferencia',
         'Ninguno: los dos valores se anulan y queda el valor por defecto',
-        'El de la GPO de `OU=Puestos`, porque se procesa después de la del dominio y gana el contenedor más cercano',
+        'El de `OU=Puestos`: se procesa después que la del dominio y gana el más cercano',
       ],
       answer: 3,
       explain:
@@ -379,8 +379,8 @@ export const OP5_M2: Module = {
       prompt:
         '¿Qué afirmación sobre el bloqueo de herencia y la opción Exigido de la directiva de grupo es correcta según Microsoft?',
       choices: [
-        'El bloqueo de herencia se configura en el vínculo y Exigido en el contenedor',
-        'Exigido es una propiedad del vínculo y prevalece sobre el bloqueo de herencia, que es una propiedad del contenedor',
+        'El bloqueo de herencia se configura en el vínculo de la GPO y Exigido, en el contenedor',
+        'Exigido es del vínculo y prevalece sobre el bloqueo de herencia, que es del contenedor',
         'El bloqueo de herencia impide aplicar todas las GPO superiores, también las exigidas',
         'Solo pueden usarse en GPO vinculadas a sitios',
       ],
@@ -395,8 +395,8 @@ export const OP5_M2: Module = {
         '¿Cuál de estas frases sobre el bloqueo de cuentas distingue bien el valor por defecto de Microsoft de la directiva del Consorcio?',
       choices: [
         'Por defecto la cuenta se bloquea a los 10 intentos durante 15 minutos, y el Consorcio ha mantenido esos valores',
-        'Por defecto la cuenta se bloquea a los 5 intentos, y el Consorcio lo ha subido a 10',
-        'En la Default Domain Policy el umbral es 0, es decir, sin bloqueo; el umbral de 10 intentos con 15 minutos de bloqueo y de contador es decisión del Consorcio',
+        'Por defecto la cuenta se bloquea a los 5 intentos fallidos, y el Consorcio ha subido ese umbral a 10',
+        'En la Default Domain Policy el umbral es 0 (sin bloqueo); los 10 intentos y los 15 minutos de bloqueo y de contador los fija el Consorcio',
         'El bloqueo no puede configurarse en un dominio: solo existe en Microsoft Entra ID',
       ],
       answer: 2,
@@ -409,10 +409,10 @@ export const OP5_M2: Module = {
       prompt:
         'Con la convención AGDLP del Consorcio, el permiso de lectura de la carpeta de nóminas se da a `DL-NOM-Lectura` y no a `GG-Nominas`. ¿Qué regla de ámbito de Microsoft hace posible ese reparto?',
       choices: [
-        'Que un grupo global no puede contener cuentas de usuario',
-        'Que un grupo local de dominio admite grupos globales como miembros y da permisos en su dominio, donde está la carpeta',
+        'Que un grupo global no puede contener cuentas de usuario, solo otros grupos de su dominio',
+        'Que un local de dominio admite grupos globales y da permisos en su dominio, el de la carpeta',
         'Que los grupos globales son siempre de distribución',
-        'Que solo los grupos universales pueden ser miembros de un local de dominio',
+        'Que solo los grupos universales, y no los globales, pueden ser miembros de un local de dominio',
       ],
       answer: 1,
       explain:
@@ -423,10 +423,10 @@ export const OP5_M2: Module = {
       domain: 'Identidad corporativa',
       prompt: '¿Qué guarda un catálogo global, según Microsoft?',
       choices: [
-        'Una réplica completa de su dominio, del esquema y de la configuración, y una réplica parcial de solo lectura de todos los demás dominios del bosque',
-        'Solo las cuentas de los administradores del bosque',
-        'Una copia completa y modificable de todos los dominios del bosque',
-        'Los registros SRV del dominio, en lugar del DNS',
+        'Réplica completa de su dominio, del esquema y de la configuración, y parcial y de solo lectura de los demás dominios',
+        'Solo las cuentas de los administradores del bosque, para autenticarlos en cualquier dominio',
+        'Una copia completa y modificable de todos los dominios del bosque, que replica con los demás catálogos',
+        'Los registros SRV del dominio, en lugar del DNS, para que los clientes localicen los DC',
       ],
       answer: 0,
       explain:
@@ -441,7 +441,7 @@ export const OP5_M2: Module = {
         'Cualquiera de los tres soportados: 2025, 2016 y 2012 R2',
         'Solo 2022, que es el nivel propio de Windows Server 2022 y 2025',
         '2019 o 2022, porque son los más recientes antes de 2025',
-        '2025 o 2016, pero no 2012 R2',
+        'Los niveles 2025 o 2016, pero no el 2012 R2',
       ],
       answer: 3,
       explain:

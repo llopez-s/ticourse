@@ -22,7 +22,7 @@ export default function SecurityAssessmentPage() {
     useEffect(() => setTrack('secplus'), [setTrack]);
     useEffect(() => { if (!active)
         return; const tick = () => setNow(Date.now()); const timer = setInterval(tick, 1000); document.addEventListener('visibilitychange', tick); return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); }; }, [active]);
-    useEffect(() => { if (!attempt || !active || !form || now < attempt.deadline)
+    useEffect(() => { if (!attempt || !active || !form || now < attempt.deadline || attempt.revision !== form.revision)
         return; update(s => ({ ...s, attempts: s.attempts.map(a => a.id === attempt.id ? finishLearningAttempt(a, form, now) : a) })); }, [attempt, active, form, now, update]);
     if (!form)
         return <Panel>Evaluación no encontrada. <Link to="/security/study?view=exam">Ver formas disponibles</Link></Panel>;

@@ -105,9 +105,9 @@ export const OP5_M5: Module = {
       q: {
         q: 'El dominio del Consorcio exige contraseñas de al menos 12 caracteres. Leído con la NIST SP 800-63B-4, ¿qué conclusión es correcta?',
         choices: [
-          'Es contraria a NIST en todos los casos, porque NIST exige siempre 15 caracteres',
-          'Supera el mínimo de 8 cuando la contraseña va dentro de MFA, pero queda por debajo de los 15 que NIST pide cuando es el único factor',
-          'Es irrelevante, porque NIST solo regula los códigos de un solo uso',
+          'Es contraria a NIST en todos los casos, porque NIST exige siempre 15 caracteres como mínimo',
+          'Supera los 8 de NIST dentro de MFA, pero no llega a los 15 que pide como factor único',
+          'Es irrelevante, porque NIST solo regula los códigos de un solo uso y no las contraseñas',
           'Cumple siempre, porque NIST solo pide 8 caracteres en cualquier caso',
         ],
         answer: 1,
@@ -146,10 +146,10 @@ export const OP5_M5: Module = {
       q: {
         q: 'Un validador TOTP con los valores por defecto de la RFC 6238 acaba de aceptar un código. La misma persona vuelve a enviar ese código diez segundos después, dentro del mismo paso de 30 s. ¿Qué debe hacer el validador?',
         choices: [
-          'Rechazarlo, porque la RFC prohíbe aceptar dos veces el mismo código ya validado',
-          'Aceptarlo, porque sigue dentro del mismo paso de tiempo',
+          'Rechazarlo: la RFC prohíbe aceptar dos veces un código ya validado',
+          'Aceptarlo, porque sigue dentro del mismo paso de tiempo de 30 segundos',
           'Aceptarlo y sumar 1 a su contador, como en HOTP',
-          'Aceptarlo solo si la ventana de anticipación lo permite',
+          'Aceptarlo solo si la ventana de anticipación del validador lo permite',
         ],
         answer: 0,
         explain:
@@ -180,9 +180,9 @@ export const OP5_M5: Module = {
         q: 'Un proveedor anuncia que su producto admite «resident keys». ¿Cómo lo nombra hoy WebAuthn Level 3, y qué dice NIST de su versión sincronizada?',
         choices: [
           'WebAuthn L3 lo sigue llamando «resident key» como término preferente, y NIST lo admite en AAL3',
-          'WebAuthn L3 lo llama «passkey» solo si es una llave física, y NIST no se pronuncia',
-          'WebAuthn L3 lo llama credencial detectable o passkey, marca «resident key» en desuso, y NIST prohíbe los autenticadores sincronizables en AAL3',
-          'WebAuthn L3 ha eliminado la opción residentKey de la API, y NIST exige que toda passkey sea sincronizable',
+          'WebAuthn L3 lo llama «passkey» solo si es una llave física, y NIST no se pronuncia sobre su sincronización',
+          'WebAuthn L3 lo llama credencial detectable o passkey y deja «resident key» en desuso; NIST prohíbe los sincronizables en AAL3',
+          'WebAuthn L3 ha eliminado la opción residentKey de la API, y NIST exige que toda passkey sea sincronizable entre los dispositivos',
         ],
         answer: 2,
         explain:
@@ -212,9 +212,9 @@ export const OP5_M5: Module = {
       q: {
         q: 'Supón que el Consorcio abre a empresas colaboradoras un servicio cuyas dimensiones C, I, T y A están en nivel MEDIO. ¿Qué admite op.acc.5 como mecanismo de autenticación?',
         choices: [
-          'Cualquiera entre R1 y R4, también solo contraseñas',
+          'Cualquiera entre R1 y R4, también solo contraseñas, sin requisito de registro',
           'Solo R8, el doble factor desde zonas no controladas',
-          'Nada: op.acc.5 solo se aplica a sistemas de nivel ALTO',
+          'Nada: op.acc.5 solo se aplica a sistemas con alguna dimensión de nivel ALTO',
           'Uno entre R2, R3 y R4, más R5 Registro: la contraseña sola ya no vale',
         ],
         answer: 3,
@@ -254,10 +254,10 @@ export const OP5_M5: Module = {
       q: {
         q: 'Una persona tiene asignados los roles de cajero y de contable, pero el sistema le impide activar los dos en la misma sesión. Según la NISTIR 7316, ¿qué modelo RBAC se aplica?',
         choices: [
-          'RBAC núcleo, porque solo hay usuarios, roles y permisos',
+          'RBAC núcleo, porque en el caso solo intervienen usuarios, roles, permisos y sesiones',
           'RBAC jerárquico, porque contable hereda de cajero',
           'Separación de funciones estática, porque restringe la asignación de roles',
-          'Separación de funciones dinámica, porque restringe la activación de roles en una sesión',
+          'Separación de funciones dinámica: restringe la activación de roles en una sesión',
         ],
         answer: 3,
         explain:
@@ -307,7 +307,7 @@ export const OP5_M5: Module = {
         q: 'En un inquilino de Entra ID (supuesto), a un inicio de sesión le aplican dos directivas: una exige MFA y otra exige un dispositivo marcado como conforme. La persona completa la MFA desde un portátil no conforme. ¿Qué ocurre, según Microsoft?',
         choices: [
           'Entra, porque basta con cumplir una de las directivas que aplican',
-          'No entra: hay que cumplir todas las directivas que aplican, y falta el dispositivo conforme',
+          'No entra: hay que cumplir todas las directivas que aplican',
           'Entra, porque la MFA siempre prevalece sobre los requisitos del dispositivo',
           'Depende del orden en que se crearon las directivas',
         ],
@@ -336,9 +336,9 @@ export const OP5_M5: Module = {
         q: 'Un administrador va a activar en un inquilino de Entra ID (supuesto) una directiva que bloquea el acceso desde fuera de las ubicaciones con nombre. ¿Qué recomienda Microsoft antes de aplicarla?',
         choices: [
           'Aplicarla directamente a todos, incluidas las cuentas de emergencia, para no dejar huecos',
-          'Pasarla a solo informe para medir su impacto, simular con What If y excluir las cuentas de acceso de emergencia',
+          'Ponerla en solo informe, simular con What If y excluir las cuentas de acceso de emergencia',
           'Desactivar primero la MFA, para que el bloqueo no se sume a otros requisitos',
-          'Asignarla solo a las cuentas de emergencia para probarla con ellas',
+          'Asignarla solo a las cuentas de emergencia para probarla con ellas antes que con nadie',
         ],
         answer: 1,
         explain:
@@ -353,7 +353,7 @@ export const OP5_M5: Module = {
       prompt:
         'Según la NIST SP 800-63B-4, ¿qué longitud mínima de contraseña hay que exigir si la contraseña es el único factor de autenticación, y cuál si solo se usa dentro de MFA?',
       choices: [
-        '15 caracteres como factor único y 8 dentro de MFA',
+        '15 caracteres como factor único y 8 si va dentro de MFA',
         '8 caracteres en los dos casos, con reglas de composición',
         '12 caracteres en los dos casos y cambio cada 90 días',
         '64 caracteres como factor único y 15 dentro de MFA',
@@ -368,10 +368,10 @@ export const OP5_M5: Module = {
       prompt:
         'Una organización quiere enviar los códigos de su segundo factor por SMS. Según la NIST SP 800-63B-4, ¿qué implica?',
       choices: [
-        'Está prohibido en cualquier nivel: el SMS SHALL NOT usarse',
-        'Es lo mismo que enviarlo por correo electrónico, que también se admite',
-        'El SMS es un autenticador restringido: hay que ofrecer una alternativa no restringida, avisar de los riesgos y tener un plan para dejarlo',
-        'Es resistente al phishing si el código caduca en 10 minutos',
+        'Está prohibido en cualquier nivel de garantía: el SMS SHALL NOT usarse como segundo factor',
+        'Es lo mismo que enviarlo por correo electrónico, que la guía también admite como fuera de banda',
+        'Es un autenticador restringido: requiere alternativa no restringida, aviso de riesgos y un plan para dejarlo',
+        'Es resistente al phishing si el código caduca en 10 minutos y se teclea en la misma sesión',
       ],
       answer: 2,
       explain:
@@ -386,7 +386,7 @@ export const OP5_M5: Module = {
         'Una llave de seguridad con la clave privada no exportable y validación FIPS 140 de nivel 1',
         'Un autenticador criptográfico multifactor resistente al phishing',
         'Un autenticador criptográfico de un factor, con clave no exportable, acompañado de una contraseña',
-        'Una passkey sincronizada entre los dispositivos de la persona',
+        'Una passkey sincronizada entre los distintos dispositivos de la persona',
       ],
       answer: 3,
       explain:
@@ -398,7 +398,7 @@ export const OP5_M5: Module = {
       prompt:
         'Con los valores por defecto de la RFC 6238 (X = 30 s, T0 = 0), ¿qué valor de T corresponde a la hora Unix 1 800 000 059?',
       choices: [
-        '60 000 001',
+        '60 000 001, porque la división se redondea hacia abajo',
         '60 000 002, porque se redondea al entero más cercano',
         '1 800 000 059, porque TOTP usa directamente la hora Unix',
         '30 000 000, porque el paso por defecto es de 60 s',
@@ -413,8 +413,8 @@ export const OP5_M5: Module = {
       prompt: '¿Qué afirmación sobre WebAuthn y las claves de acceso es correcta?',
       choices: [
         'La versión vigente es la Level 4, que es Recommendation desde septiembre de 2026',
-        'En WebAuthn Level 3, una passkey es una credencial detectable, y «resident key» está marcado en desuso',
-        'Una credencial WebAuthn sirve en cualquier dominio, y por eso es cómoda',
+        'En WebAuthn Level 3 una passkey es una credencial detectable, y «resident key» está en desuso',
+        'Una credencial WebAuthn sirve en cualquier dominio, y por eso es cómoda de usar en varios sitios',
         'La prueba de presencia (un toque) es una forma de verificación del usuario',
       ],
       answer: 1,

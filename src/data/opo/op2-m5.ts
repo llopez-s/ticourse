@@ -74,7 +74,7 @@ export const OP2_M5: Module = {
       q: {
         q: 'El Consorcio y otro cliente del mismo operador usan los dos la red 10.20.8.0/24. ¿Qué permite que el PE que recibe ambas rutas por BGP las trate como rutas distintas?',
         choices: [
-          'El Route Target, que hace único cada prefijo',
+          'El Route Target, que se añade a cada ruta y hace único cada prefijo dentro del operador',
           'El RD de 8 bytes que se antepone al prefijo y forma una dirección VPN-IPv4 de 12 bytes',
           'La etiqueta exterior de la pila MPLS, que cambia en cada salto',
           'Que los P guarden una copia de cada VRF para separar a los clientes',
@@ -144,10 +144,10 @@ Con penultimate hop popping, P quitaría la exterior y PE2 recibiría [72].`,
       q: {
         q: 'Un operador ofrece eBGP como protocolo entre PE y CE a varias sedes stub de un mismo cliente. Según la RFC 4364 §7, ¿qué ventaja tiene frente a OSPF?',
         choices: [
-          'Que los P de la troncal aprenden las rutas del cliente y pueden encaminar por IP',
-          'Que no hace falta VRF en el PE, porque eBGP ya separa a los clientes',
-          'Que las rutas de las sedes se filtran al protocolo interior de la troncal y convergen antes',
-          'Que el PE no necesita varias instancias de protocolo interior y los CE stub pueden compartir un número de sistema autónomo privado, que el PE quita',
+          'Que los P de la troncal aprenden las rutas del cliente y pueden encaminar por IP sin mirar las etiquetas',
+          'Que no hace falta VRF en el PE, porque eBGP ya separa a los clientes por su número de sistema autónomo',
+          'Que las rutas de las sedes se filtran al protocolo interior de la troncal, que así converge antes ante cualquier cambio en las sedes',
+          'Que el PE se ahorra varias instancias de protocolo interior y los CE stub pueden compartir un sistema autónomo privado',
         ],
         answer: 3,
         explain:
@@ -233,9 +233,9 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       q: {
         q: 'La primera oficina comarcal pierde el acceso MPLS. ¿Por dónde sigue hablando con la sede y por qué el diseño del Consorcio usa otro proveedor para ese camino?',
         choices: [
-          'Por un segundo PE del mismo operador, porque así la VRF del Consorcio no cambia',
-          'Por un pseudocable VPLS del mismo operador, que extiende la LAN de la oficina hasta la sede',
-          'Por el túnel IPsec sobre el acceso a Internet de otro proveedor hasta 203.0.113.10; con otro proveedor, una avería del operador MPLS no deja también sin respaldo a la oficina',
+          'Por un segundo PE del mismo operador, porque así la VRF del Consorcio no cambia y la conmutación es inmediata',
+          'Por un pseudocable VPLS del mismo operador, que extiende la LAN de la oficina hasta la sede sin pasar por la VRF',
+          'Por el túnel IPsec sobre Internet de otro proveedor: así una avería del operador MPLS no tumba el respaldo',
           'Por la Red SARA, que une a todas las administraciones y sustituye a la WAN del Consorcio',
         ],
         answer: 2,
@@ -316,8 +316,8 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         q: 'En un informe se lee que la base legal de la Red SARA es el artículo 43 de la Ley 11/2007. ¿Qué corrección es la adecuada?',
         choices: [
           'Ninguna: la Ley 11/2007 sigue vigente y es la norma de referencia',
-          'Citar la Ley 40/2015, que regula expresamente la Red SARA',
-          'Citar el artículo 13 del Real Decreto 4/2010 (ENI), vigente, y la NTI de requisitos de conexión; la Ley 11/2007 está derogada aunque el artículo 13 aún la mencione',
+          'Citar la Ley 40/2015, de Régimen Jurídico del Sector Público, que regula expresamente la Red SARA',
+          'Citar el artículo 13 del Real Decreto 4/2010 y la NTI de requisitos de conexión; la Ley 11/2007 está derogada',
           'Citar solo la ficha del Portal de Administración Electrónica, porque ninguna norma del BOE nombra la Red SARA',
         ],
         answer: 2,
@@ -341,8 +341,8 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       choices: [
         '4 bytes, igual que una dirección IPv4, y forma una dirección VPN-IPv4 de 8 bytes',
         '6 bytes de valor sin campo de tipo, y forma una dirección VPN-IPv4 de 10 bytes',
-        '8 bytes, con un campo Type de 2 bytes y un Value de 6, y forma una dirección VPN-IPv4 de 12 bytes',
-        '8 bytes que identifican la VPN de destino, y sustituyen a la dirección IPv4 en la troncal',
+        '8 bytes, con un Type de 2 bytes y un Value de 6, y forma una dirección VPN-IPv4 de 12 bytes',
+        '8 bytes que identifican la VPN de destino, y sustituyen a la dirección IPv4 al cruzar la troncal',
       ],
       answer: 2,
       explain:
@@ -372,7 +372,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Una VRF por cada cliente, igual que los PE',
         'Las rutas de todos los clientes, filtradas al protocolo interior de la troncal',
         'Solo los Route Targets, para saber a qué PE reenviar cada paquete',
-        'Ninguna: las rutas de cada VPN están solo en los PE que tienen sedes de esa VPN',
+        'Ninguna: las rutas de cada VPN solo están en los PE con sedes de esa VPN',
       ],
       answer: 3,
       explain:
@@ -385,7 +385,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Según el artículo 13 del Real Decreto 4/2010, Esquema Nacional de Interoperabilidad, ¿qué papel tiene la Red SARA?',
       choices: [
         'Es una red privada de cada comunidad autónoma, que las administraciones locales pueden usar si quieren',
-        'Presta la red de comunicaciones de las administraciones públicas españolas, que estas usarán preferentemente para comunicarse entre sí y con las instituciones de la Unión Europea',
+        'Presta la red de las administraciones públicas españolas, de uso preferente entre ellas y con las instituciones de la UE',
         'Sustituye a Internet para todos los servicios que las administraciones ofrecen a la ciudadanía',
         'Es la red transeuropea TESTA de la Comisión Europea, con otro nombre',
       ],
@@ -401,8 +401,8 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       choices: [
         'Se convierte en Proveedor de Acceso a la Red SARA y monta su propia área de conexión',
         'Contrata la conexión directamente con el operador de su WAN, que la une al CPD de SARA',
-        'A través del Proveedor de Acceso de su comunidad autónoma, al que tiene asignado y al que pide la conexión',
-        'A través de la red sTESTA, que es el punto de presencia de las administraciones locales',
+        'A través del Proveedor de Acceso de su comunidad autónoma, al que está asignado y pide la conexión',
+        'A través de la red sTESTA, que es el punto de presencia de las administraciones locales en la Red SARA',
       ],
       answer: 2,
       explain:
@@ -414,7 +414,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       prompt:
         '¿Qué diferencia de fondo hay entre EVPN (RFC 7432) y VPLS en la forma de aprender las direcciones MAC?',
       choices: [
-        'EVPN las aprende por el plano de control, con BGP, y VPLS por el plano de datos, como un conmutador',
+        'EVPN por el plano de control, con BGP, y VPLS por el plano de datos, como un conmutador',
         'EVPN las aprende por el plano de datos y VPLS por BGP en todos los casos',
         'Ninguna: las dos aprenden por el plano de datos y solo cambia el protocolo de señalización',
         'EVPN no aprende direcciones MAC, porque solo transporta rutas IP',
@@ -429,10 +429,10 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       prompt:
         'En VPLS con señalización LDP (RFC 4762), los PE forman una malla completa de pseudocables. ¿Qué regla evita los bucles sin depender del árbol de expansión en la red del operador?',
       choices: [
-        'Cada PE ejecuta el protocolo de árbol de expansión con los demás PE y bloquea un pseudocable',
+        'Cada PE ejecuta el protocolo de árbol de expansión con los demás PE y bloquea el pseudocable redundante',
         'El RD de cada PE es distinto, así que una trama nunca vuelve al mismo PE',
-        'Solo el PE con el ESI más bajo reenvía las tramas de difusión',
-        'Split horizon: un PE no debe reenviar lo que llega por un pseudocable a otro pseudocable de la misma malla',
+        'Solo el PE con el ESI más bajo reenvía las tramas de difusión, y los demás las descartan',
+        'Split horizon: un PE no debe reenviar lo que llega por un pseudocable a otro de la misma malla',
       ],
       answer: 3,
       explain:
@@ -445,7 +445,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Un responsable del Consorcio dice que su VPN de capa 3 sobre MPLS es «una superposición de túneles entre nuestros CE, como una SD-WAN». ¿Qué responde la RFC 4364 §1.2?',
       choices: [
         'Tiene razón: cada CE mantiene túneles con los CE de las otras sedes',
-        'No: el CE es par de encaminamiento del PE y no de los CE de otras sedes, y la RFC dice que la VPN no es una superposición sobre la red del operador',
+        'No: el CE es par del PE, no de los CE de otras sedes, y la RFC dice que no es una superposición',
         'Tiene razón solo si el protocolo entre PE y CE es eBGP',
         'No, porque en una VPN MPLS el CE no intercambia rutas con nadie y todo se configura con estáticas en el PE',
       ],
