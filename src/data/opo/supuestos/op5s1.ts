@@ -35,7 +35,7 @@ import type { Supuesto } from '../../../lib/supuesto';
 //
 // Lo que no está en los dossiers y por eso no se pregunta: la duración por defecto de la activación en PIM y
 // qué exige por dentro cada refuerzo del ENS. La regla del umbral del bloqueo inteligente frente al del AD sí
-// está en el dossier de Microsoft (D20), pero este supuesto no la trata.
+// está en el dossier de Microsoft (D20), pero es solo de PTA y este supuesto diseña PHS.
 // ---------------------------------------------------------------------------
 
 const L_AD = { label: 'Lección: Active Directory: dominio, roles, grupos y directivas', href: '/learn/op5m2' };
