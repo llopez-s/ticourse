@@ -1,11 +1,12 @@
 /// <reference types="vite/client" />
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import YaraPractice from './YaraPractice';
 import SuricataPractice from './SuricataPractice';
 import type { Block, CheckQ, VideoFileBlock, YouTubeVideoBlock } from '../lib/types';
 import { isYouTubeBlock, youtubeEmbedUrl, youtubeWatchUrl } from '../lib/youtube';
 import { md } from '../lib/md';
+import { shuffle } from '../lib/util';
 import { useStore } from '../lib/store';
 import { SecurityVideoStudy } from './SecurityLearning';
 
@@ -236,6 +237,11 @@ function CheckBlock({
   const [chosen, setChosen] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const awardCheckpoint = useStore((s) => s.awardCheckpoint);
+  // Stable display order per checkpoint: the source order must not give the answer away.
+  const order = useMemo(
+    () => shuffle(q.choices.map((_, i) => i), `check-${q.q}`),
+    [q],
+  );
 
   const submit = () => {
     if (chosen === null || submitted) return;
@@ -251,7 +257,8 @@ function CheckBlock({
       </div>
       <p className="mb-3 font-medium text-slate-100">{md(q.q)}</p>
       <div className="flex flex-col gap-2">
-        {q.choices.map((c, i) => {
+        {order.map((i) => {
+          const c = q.choices[i];
           let cls =
             'rounded-lg border px-3 py-2 text-left text-sm transition-colors ';
           if (!submitted) {

@@ -28,7 +28,7 @@ export const S6_MODULES: Module[] = [
         t: 'list',
         items: [
           '**Practice tests**: GIAC incluye intentos de práctica oficiales con el voucher — son la mejor radiografía del examen real. Hazlos *con tu índice*, simulando condiciones.',
-          '**Ritmo**: ~130 segundos por pregunta (3 horas entre 82 preguntas). Marca y salta lo que te atasque; vuelve al final.',
+          '**Ritmo**: ~130 segundos por pregunta (3 horas entre 82 preguntas). Si una pregunta te atasca, sáltala sin responder y vuelve a ella al final: GIAC permite saltar un número limitado de preguntas, pero una vez que respondes una ya no puedes revisarla ni cambiarla.',
           '**Lectura quirúrgica**: las preguntas GIAC premian distinguir el matiz («BEST», «FIRST», «MOST likely», «PRIMARY»). Dos respuestas serán defendibles; una es *mejor*.',
           '**Eliminación**: descarta 2 distractores rápido; decide entre las 2 restantes con la lógica del curso (¿qué diría el framework?).',
         ],
@@ -85,10 +85,10 @@ is the one the evidence ACTUALLY supports — no more.`,
         q: {
           q: 'A question asks for the FIRST step after receiving a brand-new intelligence requirement. Two options describe valid activities: "begin collecting from relevant sources" and "define what specific questions must be answered and plan the effort". You should choose:',
           choices: [
-            'Collecting — intelligence needs data',
-            'Planning/direction — FIRST asks for process order, and the lifecycle starts there, even though both activities are valid',
-            'Either one — both are correct',
-            'Neither — escalate to management',
+            'Collection — no analysis can start until data from relevant sources has been gathered',
+            'Planning & direction — FIRST tests process order, and the lifecycle starts there',
+            'Either one — both activities are valid, so the qualifier does not matter',
+            'Neither — return it to the requester until a deadline and budget are set',
           ],
           answer: 1,
           explain:
@@ -100,7 +100,7 @@ is the one the evidence ACTUALLY supports — no more.`,
         q: {
           q: 'All of the following are strong grouping links EXCEPT:',
           choices: [
-            'A unique PDB path shared by two loaders',
+            'A unique PDB path shared by the loaders found in both separate intrusions',
             'The same self-signed TLS certificate across C2 servers',
             'Both intrusions used a popular commercial post-exploitation framework',
             'C2 domains registered with an identical, unusual registrant pattern',
@@ -130,14 +130,14 @@ is the one the evidence ACTUALLY supports — no more.`,
         q: {
           q: 'You have spent 3 minutes on question 12 of 82 and remain stuck between two defensible options. The best move is:',
           choices: [
-            'Stay until you resolve it — early questions matter more',
-            'Mark it, pick your current best guess, move on, and return with fresh eyes and remaining time at the end',
-            'Skip it without answering and never return',
-            'Spend up to 10 minutes — accuracy beats pace',
+            'Stay until you resolve it — early questions carry more weight in the final score',
+            'Skip it without answering (skips are limited) and come back to it at the end with fresh eyes',
+            'Enter your best guess now and plan to revisit and change it during a final review pass at the end',
+            'Spend up to 10 minutes on it — accuracy on hard items matters more than overall pace',
           ],
           answer: 1,
           explain:
-            'At ~130 seconds per question, a 3-minute stall already borrowed from other questions. Mark-and-return protects the pace; a provisional answer protects against running out of time.',
+            'At ~130 seconds per question, a 3-minute stall already borrowed time from other questions. GIAC lets you skip a limited number of questions and return to them later, but an answered question cannot be reviewed or changed, so "guess now, fix it later" is not an option. Save your skips for genuine stalls like this one.',
         },
       },
       {
@@ -258,10 +258,10 @@ Mirror imaging          they think like you?         S4M1
         q: {
           q: 'Why should the index be built DURING study (passes 1–2) rather than the week before the exam?',
           choices: [
-            'Printing takes a week',
-            'Deciding what deserves an entry and compressing it into a one-line note IS active study — and rushed last-minute indexes are unfamiliar exactly when speed matters',
-            'GIAC requires proof of early indexing',
-            'Index pages expire',
+            'Because printing, tabbing and binding a complete multi-section index takes several days',
+            'Because choosing entries and writing one-line notes is active study, and you learn where everything is',
+            'Because GIAC proctors may ask to see that your index was prepared well before the exam date',
+            'Because course books change between editions, so a last-minute index tends to point at stale pages',
           ],
           answer: 1,
           explain:
@@ -277,10 +277,10 @@ Mirror imaging          they think like you?         S4M1
         q: {
           q: 'Which question type will your index NOT answer, no matter how good it is?',
           choices: [
-            '"Which ICD 203 band corresponds to very unlikely?"',
-            '"In which kill chain phase does weaponization occur?"',
-            '"Which response BEST balances timeliness and completeness in this scenario?" — judgment questions are won by training, not lookup',
-            '"What does TLP:GREEN permit?"',
+            '"Which ICD 203 band corresponds to very unlikely, and what percentage range?"',
+            '"In which kill chain phase does weaponization occur, and what comes right after?"',
+            '"Which response BEST balances timeliness and completeness in this scenario?"',
+            '"What does TLP:GREEN permit, and with whom can the recipient share it?"',
           ],
           answer: 2,
           explain:

@@ -104,7 +104,7 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
           q: 'In the EDR chain, the schtasks line and the winhlp.exe→443 line correspond respectively to:',
           choices: [
             'C2 and Actions on Objectives',
-            'Installation and C2',
+            'Installation and Command and Control',
             'Exploitation and Installation',
             'Installation and Actions on Objectives',
           ],
@@ -140,10 +140,10 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
         domain: 'Intrusion Analysis',
         prompt: 'Why is Weaponization special for defenders?',
         choices: [
-          'It is the easiest phase to block with a firewall',
+          'It is the easiest phase to block, because builder kits are hosted on known public infrastructure',
           'It happens in adversary-controlled space and can only be inferred from delivered artifacts',
-          'It always involves zero-day exploits',
-          'It is the only phase that leaves indicators',
+          'It always involves zero-day exploits, so it surfaces only in vendor vulnerability feeds',
+          'It is the only phase that leaves host indicators, so endpoint telemetry records it directly',
         ],
         answer: 1,
         explain:
@@ -179,10 +179,10 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
         prompt:
           'All your detections fire at Actions on Objectives. What does this indicate?',
         choices: [
-          'Excellent coverage — the final phase is the most important',
+          'Excellent coverage — the final phase is where the damage occurs, so it matters most of all',
           'Detection posture is too late in the chain; earlier-phase visibility is needed',
-          'The adversary is unsophisticated',
-          'Your Kill Chain mapping is wrong',
+          'The adversary is unsophisticated, since a skilled actor would evade the final phase',
+          'Your Kill Chain mapping is wrong; those alerts belong to Installation instead',
         ],
         answer: 1,
         explain:
@@ -209,10 +209,10 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
         prompt:
           'Given the reconstructed chain (ZIP attachment → LNK → PowerShell → scheduled task → beacon), the EARLIEST phase a host-based control could break is:',
         choices: [
-          'Delivery — the email gateway runs on the host',
+          'Delivery — the mail gateway is a host control running on each workstation',
           'Exploitation — preventing the LNK from launching PowerShell',
-          'Installation — deleting the dropped binary',
-          'C2 — blocking the outbound beacon',
+          'Installation — deleting the dropped binary before the task runs',
+          'C2 — blocking the outbound beacon with the host firewall',
         ],
         answer: 1,
         explain:
@@ -223,10 +223,10 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
         domain: 'Intrusion Analysis',
         prompt: 'Which evidence lets an analyst INFER Weaponization without observing it?',
         choices: [
-          'The Received header chain',
+          'The Received header chain showing the sending relay path',
           'The LNK disguised as a PDF inside the ZIP attachment',
-          'The scheduled task name',
-          'The beacon interval',
+          'The scheduled task name created on the compromised host',
+          'The 60-second beacon interval recorded in the proxy logs',
         ],
         answer: 1,
         explain:
@@ -252,10 +252,10 @@ Attachment: CV_Ingeniero.zip (contiene: CV_Ingeniero.pdf.lnk)       [Weaponizati
         prompt:
           'The actor spoofed a plausible sender domain (meridian-careers.com) so the email would be trusted and opened. This craft belongs to which phase — and why NOT Reconnaissance?',
         choices: [
-          'Reconnaissance, because it required researching the company',
+          'Reconnaissance, because choosing the domain required researching the company first',
           'Delivery, because it is part of successfully transmitting the artifact to the victim',
-          'Exploitation, because it exploits human trust',
-          'Weaponization, because headers are part of the payload',
+          'Exploitation, because it abuses human trust to make the recipient open the file',
+          'Weaponization, because the spoofed headers are packaged into the malicious payload',
         ],
         answer: 1,
         explain:
@@ -356,10 +356,10 @@ ACTIONS ON OBJECTIVES
         q: {
           q: 'Which cell of this matrix carries the HIGHEST risk of tipping off the actor, and what is the lower-signature alternative in the same phase?',
           choices: [
-            'The DLP detection; alternative: canary tokens',
+            'The DLP detection on CAD reads; alternative: canary tokens on decoy drawings',
             'The C2 sinkhole; alternative: Detect + Degrade (throttle) while mapping the operation',
-            'The HR decoy mailbox; alternative: blocking the domain',
-            'The EDR rule on LNK→PowerShell; alternative: AppLocker policy',
+            'The HR decoy mailbox that detonates attachments; alternative: blocking the domain at the gateway',
+            'The EDR rule on LNK→PowerShell; alternative: an AppLocker policy for standard users',
           ],
           answer: 1,
           explain:
@@ -430,10 +430,10 @@ ACTIONS ON OBJECTIVES
         prompt:
           'An IR lead proposes watching an active C2 channel for 48 hours instead of blocking it immediately. The PRIMARY justification is:',
         choices: [
-          'Blocking is technically difficult',
-          'Intelligence gain — observing may reveal additional infrastructure, tools, and objectives before the actor rotates',
-          'Compliance requires 48-hour observation periods',
-          'It reduces SOC alert volume',
+          'Blocking is technically difficult, because the C2 rides TLS on a shared CDN that the proxy cannot filter safely',
+          'Intelligence gain — observing may reveal more infrastructure, tools and objectives before the actor rotates',
+          'Compliance — notification rules require a 48-hour observation window before any containment',
+          'Alert volume — blocking now would trigger a flood of SOC alerts across the whole fleet',
         ],
         answer: 1,
         explain:
@@ -455,10 +455,10 @@ ACTIONS ON OBJECTIVES
         prompt:
           'Why should defenders populate MULTIPLE Courses of Action per Kill Chain phase?',
         choices: [
-          'To maximize security tool spending',
-          'Resilience: a single control per phase is a single point of failure; layered passive and active options survive control failures',
-          'Because auditors require seven controls per phase',
-          'To ensure the adversary is always blocked at phase 1',
+          'Budget: several tools per phase justify security spending and simplify vendor procurement',
+          'Resilience: one control per phase is a single point of failure; layered options survive control failures',
+          'Audit: assessors expect all seven actions populated in every phase before they sign off',
+          'Blocking: stacking controls guarantees the adversary is always stopped at the very first phase of the chain',
         ],
         answer: 1,
         explain:
@@ -470,10 +470,10 @@ ACTIONS ON OBJECTIVES
         prompt:
           'In the worked matrix, Exploitation has Detect + Deny populated while Actions on Objectives has three cells. A phase left with a SINGLE populated cell means:',
         choices: [
-          'That phase is fully covered',
+          'That phase is fully covered, since one well-tuned control is enough to stop any technique there',
           'A single point of failure: if that one control fails or is bypassed, the phase goes unopposed',
-          'The adversary cannot reach that phase',
-          'The matrix is complete once every phase has at least one cell',
+          'The adversary cannot reach that phase, because earlier phases already absorb the intrusion',
+          'The matrix is complete, because the goal is at least one populated cell for every Kill Chain phase',
         ],
         answer: 1,
         explain:
@@ -485,10 +485,10 @@ ACTIONS ON OBJECTIVES
         prompt:
           'Choosing Detect + Degrade over an immediate C2 Deny is the WRONG call when:',
         choices: [
-          'The actor is still in early lateral movement',
+          'The actor is still in early lateral movement and has not yet located the engineering shares',
           'Crown-jewel data is actively being exfiltrated and every hour of observation costs irreplaceable assets',
-          'The SOC wants to map additional adversary infrastructure',
-          'Leadership has accepted the monitoring risk in writing',
+          'The SOC wants to map additional adversary infrastructure before the actor rotates its C2 domains next week',
+          'Leadership has accepted the monitoring risk in writing and legal counsel has approved the plan',
         ],
         answer: 1,
         explain:
@@ -515,10 +515,10 @@ ACTIONS ON OBJECTIVES
         prompt:
           'Planting decoy CAD drawings seeded with canary tokens in the propulsion file share is BEST classified as:',
         choices: [
-          'Degrade, because it slows the adversary down',
+          'Degrade, because it slows the adversary down while they sift through worthless drawings',
           'Deceive, because it feeds the adversary false assets and reveals access when tokens fire',
-          'Deny, because the real files are protected',
-          'Destroy, because the stolen data is useless',
+          'Deny, because the real propulsion files stay protected behind the decoy share layer',
+          'Destroy, because the stolen data is useless and corrupts the adversary collection effort',
         ],
         answer: 1,
         explain:
@@ -621,7 +621,7 @@ Eje tecnológico    : Capability ↔ Infrastructure
         q: {
           q: 'From event E7, which pivot has the HIGHEST discriminating power for expanding the adversary infrastructure?',
           choices: [
-            'The IP address, because shared hosting connects many domains',
+            'The IP address, because shared hosting connects many actor domains to the same server',
             'The reused self-signed TLS certificate, because only the actor deploys it',
             'The victim hostname, because it identifies the target',
             'The beacon jitter value, because it is unusual',
@@ -636,10 +636,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         q: {
           q: 'Analysts later find event E9 with the same methodology, the same capability, and a phase of Actions on Objectives, two days after E7. Combining E7 and E9 chronologically produces:',
           choices: [
-            'A new Diamond vertex',
+            'A new Diamond vertex for the recurring methodology',
             'An activity thread — the analytic bridge to S2M4',
-            'A completed attribution',
-            'A Courses of Action matrix',
+            'A completed attribution to the operator behind both',
+            'A Courses of Action matrix for both phases',
           ],
           answer: 1,
           explain:
@@ -650,7 +650,7 @@ Eje tecnológico    : Capability ↔ Infrastructure
         t: 'check',
         q: {
           q: 'In the Diamond Model, a C2 domain and the VPS hosting it belong to which vertex?',
-          choices: ['Capability', 'Infrastructure', 'Adversary', 'Victim'],
+          choices: ['The Capability vertex', 'The Infrastructure vertex', 'The Adversary vertex', 'The Victim vertex'],
           answer: 1,
           explain:
             'Domains, IPs, and servers that connect capabilities to victims are Infrastructure. The implant itself is the Capability.',
@@ -703,10 +703,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Within the Adversary vertex, the distinction between OPERATOR and CUSTOMER matters because:',
         choices: [
-          'Operators are always more skilled',
-          'The hands-on-keyboard entity and the benefiting/tasking entity can differ, which changes attribution and intent analysis',
-          'Customers never use contractors',
-          'It determines which IOCs to block first',
+          'Operators are always more skilled than customers, so capability analysis should focus on them',
+          'The hands-on-keyboard crew and the tasking beneficiary can differ, which changes attribution and intent analysis',
+          'Customers never hire contractors, so the operator directly reveals the sponsoring state or group',
+          'It decides which IOCs to block first, since operator infrastructure rotates faster than the customer-owned assets do',
         ],
         answer: 1,
         explain:
@@ -734,9 +734,9 @@ Eje tecnológico    : Capability ↔ Infrastructure
           'Which meta-feature set belongs to a Diamond event?',
         choices: [
           'Timestamp, kill chain phase, result, direction, methodology, resources',
-          'Severity, CVSS, patch level',
-          'Country, language, time zone',
-          'Cost, duration, headcount',
+          'Severity, CVSS score, patch level, asset criticality, exposure, owner',
+          'Country, language, time zone, registrar, hosting provider, toolmarks',
+          'Cost, duration, headcount, budget, analyst hours, ticket priority',
         ],
         answer: 0,
         explain:
@@ -748,10 +748,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Why does the Diamond Model pair naturally with the Kill Chain?',
         choices: [
-          'They were created by the same authors',
-          'Each Kill Chain phase of an intrusion can be expressed as a Diamond event, producing an activity thread over time',
-          'The Diamond replaces the need for phases',
-          'Kill Chain handles insiders; Diamond handles malware',
+          'They were created by the same Lockheed Martin authors, so their terms map one to one',
+          'Each phase of an intrusion can be expressed as a Diamond event, and the events chain into an activity thread',
+          'The Diamond replaces the need for phases, since the vertices already encode the attack sequence',
+          'The Kill Chain handles insider cases and the Diamond handles malware, so together they cover every intrusion type',
         ],
         answer: 1,
         explain:
@@ -763,10 +763,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'In event E7 the Adversary vertex is documented as UNKNOWN with a pending WHOIS pivot. The BEST reading of this practice is:',
         choices: [
-          'The analysis failed — every vertex must be filled before reporting',
+          'The analysis failed — every vertex must be filled with confirmed data before any report goes out to readers',
           'The model forces you to make what you do not know explicit, together with the pivot that could fill it',
-          'Adversary is optional because attribution never matters',
-          'UNKNOWN means the event should be discarded',
+          'Adversary is optional, because attribution never changes the defensive decisions taken',
+          'UNKNOWN means the event should be discarded until more telemetry fills that vertex',
         ],
         answer: 1,
         explain:
@@ -793,10 +793,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Evidence later suggests the intrusion was executed by a contractor crew while the stolen designs flow to a separate beneficiary. In Diamond terms:',
         choices: [
-          'The contractor is the customer; the beneficiary is the operator',
+          'Both fit in the Adversary vertex, but the crew is the customer and the beneficiary the operator',
           'Both fit in the Adversary vertex: the crew as operator, the beneficiary as customer',
-          'The beneficiary belongs in the Victim vertex',
-          'The model cannot represent two entities behind one intrusion',
+          'The beneficiary belongs in the Victim vertex, since it is the one receiving the stolen designs',
+          'The model cannot represent two entities, so only the crew fills the Adversary vertex',
         ],
         answer: 1,
         explain:
@@ -808,10 +808,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'A C2 domain hardcoded inside the implant binary is analytically special because:',
         choices: [
-          'It proves the operator\'s identity',
+          'It proves the operator identity, because the registrant details lead straight to the person behind it',
           'It welds Capability to Infrastructure — a strong link the actor chose at build time, ideal for grouping',
-          'It makes the malware easier to detect with hashes',
-          'It belongs to the Victim vertex',
+          'It makes the malware easier to detect with hashes, since the domain string is fixed in every build',
+          'It belongs to the Victim vertex, because the domain is resolved from inside the compromised network',
         ],
         answer: 1,
         explain:
@@ -863,10 +863,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         q: {
           q: 'Two intrusions at different companies share: the same custom loader, C2 domains registered with the same email pattern, and aerospace targeting. This MOST supports:',
           choices: [
-            'Random coincidence',
+            'Coincidence, since many actors target aerospace firms with similar custom loaders',
             'Grouping them into one activity group based on multiple strong shared features',
-            'Attribution to a specific country',
-            'Both being false positives',
+            'Attribution to a specific country, given the targeted sector and the shared tooling',
+            'Both being false positives from the same over-broad loader detection signature',
           ],
           answer: 1,
           explain:
@@ -920,10 +920,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         q: {
           q: 'In the walkthrough, the two intrusions used DIFFERENT C2 domains. Why does the analyst still group them?',
           choices: [
-            'Because both used HTTPS',
-            'A strong development artifact (shared unique PDB path) outweighs rotated infrastructure — absence of a cheap-to-change link does not break a group',
-            'Because the victims know each other',
-            'Grouping was a mistake',
+            'Because both beaconed over HTTPS on port 443, revealing the same operator habits at both victims',
+            'A strong build artifact (the unique PDB path) outweighs rotated domains; losing a cheap-to-change link does not break a group',
+            'Because Victim 2 supplies Victim 1, and a supply-chain relationship alone is enough to group the two intrusions into one cluster',
+            'It should not: different C2 domains break the link, so grouping the two intrusions was a mistake',
           ],
           answer: 1,
           explain:
@@ -939,10 +939,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         q: {
           q: 'Victim 2\'s thread shows Delivery → Exploitation → Installation → C2 but no staging or exfil yet. Per the activity-attack graph logic, the BEST immediate defensive move is:',
           choices: [
-            'Wait for exfiltration to confirm the pattern',
-            'Hunt and instrument the phases the group performed at Victim 1 but not yet here: archive staging in temp paths and large outbound transfers',
-            'Block HTTPS for all users',
-            'Declare the incident closed',
+            'Wait for staging or exfiltration to confirm the pattern before committing hunting resources to Victim 2',
+            'Hunt and instrument what the group did at Victim 1 but not yet here: archive staging in temp paths and large outbound transfers',
+            'Block outbound HTTPS for all Victim 2 users, since both implants beacon over port 443 to their C2 servers',
+            'Declare the incident closed once the implant is removed, since no staging or exfiltration was observed',
           ],
           answer: 1,
           explain:
@@ -969,10 +969,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         domain: 'Intrusion Analysis',
         prompt: 'An activity thread is:',
         choices: [
-          'A list of IOCs from one feed',
+          'A list of IOCs from one feed, ordered by the date each indicator was first published',
           'The sequence of Diamond events across kill chain phases for a single intrusion',
-          'A Twitter thread about an APT',
-          'A SIEM correlation rule',
+          'A chain of linked vendor reports that track a single named APT across several years',
+          'A SIEM correlation rule linking alerts from the same host within a time window',
         ],
         answer: 1,
         explain:
@@ -984,10 +984,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Which shared feature provides the STRONGEST basis for linking two intrusions?',
         choices: [
-          'Both used phishing emails',
-          'Both used PowerShell',
+          'Both used phishing emails with resume-themed lures sent to HR staff',
+          'Both used PowerShell with encoded commands to launch the first stage',
           'Both delivered a custom implant containing the same unique PDB path',
-          'Both occurred on a Tuesday',
+          'Both occurred during the same week and within the same business hours',
         ],
         answer: 2,
         explain:
@@ -998,10 +998,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         domain: 'Intrusion Analysis',
         prompt: 'The purpose of an activity-attack graph is to:',
         choices: [
-          'Replace the kill chain entirely',
+          'Replace the kill chain entirely with a graph of every technique the actor has ever used',
           'Overlay observed adversary paths with potential alternative paths to anticipate variations',
-          'Visualize SOC ticket volume',
-          'Map the org chart of the adversary',
+          'Chart alert volume per kill chain phase to show where the SOC spends most of its time',
+          'Map the adversary organization, linking its operators, customers and sponsors together',
         ],
         answer: 1,
         explain:
@@ -1013,10 +1013,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Why is "both groups use Cobalt Strike" a weak grouping criterion?',
         choices: [
-          'Cobalt Strike is detected by all EDRs',
+          'Cobalt Strike is detected by all EDRs, so its presence says nothing about the operator skill',
           'Commodity/public tooling is shared across hundreds of unrelated actors, so it discriminates poorly',
-          'Cobalt Strike is legal software',
-          'It is actually a strong criterion',
+          'Cobalt Strike is legal software, so its use cannot be counted as evidence of malicious intent',
+          'It is actually a strong criterion, because sharing a C2 framework implies a shared operator team',
         ],
         answer: 1,
         explain:
@@ -1028,10 +1028,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Your new incident matches a known activity group. The MAIN practical benefit is:',
         choices: [
-          'You can name the attacker publicly',
+          'You can name the attacker publicly and notify the sponsoring government of the activity',
           'You inherit testable hypotheses about the actor\'s next steps, tooling, and objectives',
-          'You can close the incident immediately',
-          'Insurance premiums drop',
+          'You can close the incident immediately, since the group playbook is already documented',
+          'You can skip containment planning, because the group has already been blocked elsewhere',
         ],
         answer: 1,
         explain:
@@ -1042,10 +1042,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         domain: 'Intrusion Analysis',
         prompt: 'An activity group is best described as:',
         choices: [
-          'Any two intrusions in the same sector',
+          'Any two intrusions in the same sector during the same reporting period',
           'A set of activity threads clustered on shared, analytically justified features',
-          'A government attribution statement',
-          'A malware family tree',
+          'A government attribution statement naming the state sponsor of an operation',
+          'A malware family tree showing how one codebase evolved across its variants',
         ],
         answer: 1,
         explain:
@@ -1057,10 +1057,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Two intrusions share a phishing lure theme and a unique PDB path, but use different C2 domains. The correct analytic conclusion is:',
         choices: [
-          'No grouping — infrastructure does not match',
-          'Group them: the rare development artifact is a strong link, and rotated infrastructure is expected actor behavior',
-          'Group them only if the same IP appears',
-          'Attribute them to a known APT immediately',
+          'No grouping — the infrastructure does not match, and C2 overlap is the minimum required link',
+          'Group them: the rare build artifact is a strong link, and rotated infrastructure is expected actor behavior',
+          'Group them only if the same IP appears, since shared hosting is the most reliable grouping link between intrusions',
+          'Attribute them to a known APT immediately, because a shared lure theme reveals the actor',
         ],
         answer: 1,
         explain:
@@ -1071,10 +1071,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         domain: 'Intrusion Analysis',
         prompt: 'The correct ORDER of analytic construction is:',
         choices: [
-          'Activity group → threads → events',
+          'Activity group → activity threads → Diamond events, starting from the named actor and working down to the evidence',
           'Diamond events → activity threads (per victim, across kill chain phases) → compared threads → activity group',
-          'IOC feed → attribution → threads',
-          'Kill chain → attribution → events',
+          'IOC feed → attribution → activity threads, so that each thread inherits the attributed actor',
+          'Kill chain → attribution → Diamond events, mapping the phases first and naming the actor second',
         ],
         answer: 1,
         explain:
@@ -1086,10 +1086,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'A partially-observed thread (Delivery through C2, nothing after) at a new victim matches a known group. Its analytic value is that it:',
         choices: [
-          'Proves data was already stolen',
+          'Proves data was already stolen, since this group always exfiltrates within hours of C2',
           'Lets defenders anticipate and instrument the unobserved phases the group historically performs next',
-          'Means the intrusion failed',
-          'Downgrades the group\'s confidence',
+          'Means the intrusion failed, because the group would have reached staging and exfiltration by now otherwise',
+          'Lowers confidence in the group, because a partial thread contradicts its known playbook',
         ],
         answer: 1,
         explain:
@@ -1101,10 +1101,10 @@ Eje tecnológico    : Capability ↔ Infrastructure
         prompt:
           'Why should "both intrusions beacon over HTTPS on port 443" be discarded as a grouping criterion?',
         choices: [
-          'HTTPS beacons are impossible to detect',
+          'HTTPS beacons are impossible to detect, so the shared feature can never be confirmed in telemetry',
           'It is a near-universal technique with no discriminating power — virtually every modern actor matches it',
-          'Port 443 is reserved for legitimate traffic',
-          'It is actually the strongest available link',
+          'Port 443 is reserved for legitimate traffic, so the beacons were probably benign software updates',
+          'It is actually the strongest available link, because both implants chose the exact same port for their beacons',
         ],
         answer: 1,
         explain:
@@ -1211,10 +1211,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         q: {
           q: 'Given THIS process tree, where should limited detection-engineering effort go for the most durable coverage — and why is the winhlp.exe hash the weakest investment?',
           choices: [
-            'The file hash — it uniquely identifies the binary and never changes',
-            'The behavioral techniques (certutil decoding, explorer→PowerShell→scheduled task) — they survive recompiles and renames, while the hash dies on any rebuild',
-            'The C2 IP address, because blocking it halts the whole intrusion',
-            'Every node equally — ATT&CK assigns them the same weight',
+            'The file hash — it uniquely identifies the binary, so it stays valid across every future build of the loader',
+            'The behavioral chain (certutil decoding, PowerShell spawning a scheduled task): it survives recompiles; the hash dies on rebuild',
+            'The C2 IP address, because blocking it at the perimeter halts every later phase of the intrusion at once',
+            'Every node equally — ATT&CK gives each mapped technique the same weight, so coverage should be spread evenly',
           ],
           answer: 1,
           explain:
@@ -1226,10 +1226,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         q: {
           q: 'The exact command "schtasks /create /tn WindowsUpdateCheck /sc onlogon" in this tree is, in ATT&CK terms, a:',
           choices: [
-            'Tactic',
-            'Technique',
+            'Tactic — the Persistence goal that this scheduled task serves',
+            'Technique — the generic Scheduled Task method the command shows',
             'Procedure — this actor\'s specific implementation of T1053.005',
-            'Mitigation',
+            'Mitigation — the ATT&CK countermeasure entry linked to T1053.005',
           ],
           answer: 2,
           explain:
@@ -1240,7 +1240,7 @@ winhlp.exe → TLS update-svc-cdn.com:443
         t: 'check',
         q: {
           q: 'According to the Pyramid of Pain, which is MOST painful for an adversary to change?',
-          choices: ['C2 IP addresses', 'File hashes', 'Their core TTPs/behaviors', 'Domain names'],
+          choices: ['Their C2 IP addresses and hosts', 'The file hashes of their tools', 'Their core TTPs and tradecraft', 'The domain names they register'],
           answer: 2,
           explain:
             'Behaviors sit at the top: changing how they operate requires retraining and re-tooling. Hashes/IPs/domains are cheap to rotate.',
@@ -1288,10 +1288,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         prompt:
           'Why do hash-based indicators provide the SHORTEST-lived detection value?',
         choices: [
-          'Hashing algorithms expire',
+          'Hashing algorithms expire, so SHA-256 values must be recomputed every few months',
           'Any recompilation or byte change produces a new hash at zero cost to the adversary',
-          'EDRs cannot match hashes at scale',
-          'Hashes are usually wrong',
+          'EDRs cannot match hashes at scale, so the rules are dropped once the fleet grows',
+          'Hashes are usually wrong, because sandboxes alter the sample before computing them',
         ],
         answer: 1,
         explain:
@@ -1302,10 +1302,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         domain: 'Intrusion Analysis',
         prompt: 'A defensible use of an ATT&CK heatmap is:',
         choices: [
-          'Proving the organization is unhackable',
+          'Proving the organization is unhackable once every technique cell shows green coverage',
           'Comparing techniques used by priority threats against current detection coverage to find gaps',
-          'Counting techniques to report a security score',
-          'Selecting which employees to phish',
+          'Counting covered techniques to report a single security score to the board each quarter',
+          'Replacing the threat model, since the heatmap already lists every technique worth defending',
         ],
         answer: 1,
         explain:
@@ -1317,10 +1317,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         prompt:
           'A group\'s ATT&CK page does not list "Exfiltration Over Web Service." You should conclude:',
         choices: [
-          'The group cannot exfiltrate over web services',
-          'The technique has simply not been publicly reported for that group — absence of evidence is not evidence of absence',
-          'The page is malware',
-          'The group has been inactive',
+          'The group cannot exfiltrate over web services, because ATT&CK lists every technique each group uses',
+          'The technique has not been publicly reported for that group — absence of evidence is not evidence of absence',
+          'The page is outdated and should be ignored, since ATT&CK group pages are no longer maintained',
+          'The group has been inactive since the page was last updated, so the technique is no longer relevant to defenders',
         ],
         answer: 1,
         explain:
@@ -1332,10 +1332,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         prompt:
           'Which detection investment aligns with the TOP of the Pyramid of Pain?',
         choices: [
-          'Daily import of a 100k hash blocklist',
+          'Daily import of a 100k-entry hash blocklist aggregated from several commercial threat feeds',
           'Behavioral analytics for credential-dumping and lateral-movement patterns regardless of tool',
-          'Blocking one C2 IP range',
-          'A weekly domain blocklist',
+          'Blocking the C2 IP ranges of the priority actor at the perimeter firewall',
+          'A weekly blocklist of newly registered domains linked to the actor campaigns',
         ],
         answer: 1,
         explain:
@@ -1347,10 +1347,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         prompt:
           'The line "wcssvc.exe -decode a.txt payload.bin (OriginalFileName: CertUtil.exe)" maps to which tactic and technique?',
         choices: [
-          'Execution / T1059.001 PowerShell',
+          'Execution / T1059.001 Command and Scripting Interpreter: PowerShell',
           'Defense Evasion / T1140 Deobfuscate/Decode Files or Information',
-          'Persistence / T1053.005 Scheduled Task',
-          'Command and Control / T1071.001 Web Protocols',
+          'Persistence / T1053.005 Scheduled Task/Job: Scheduled Task',
+          'Command and Control / T1071.001 Application Layer Protocol: Web Protocols',
         ],
         answer: 1,
         explain:
@@ -1360,12 +1360,12 @@ winhlp.exe → TLS update-svc-cdn.com:443
         id: 's2m5q8',
         domain: 'Intrusion Analysis',
         prompt:
-          'The actor replaces renamed-certutil with a bespoke in-house decoder. Which detection from the tree SURVIVES this change?',
+          'The actor replaces renamed-certutil with a bespoke in-house decoder and recompiles its tools for every victim. Which detection from the tree is MOST likely to survive these changes?',
         choices: [
-          'The winhlp.exe SHA-256 signature',
+          'The SHA-256 signature for winhlp.exe, the loader written by the decoder stage',
           'A behavioral rule for "explorer→PowerShell→creates non-inventoried logon scheduled task"',
-          'The block on the certutil OriginalFileName',
-          'The C2 domain blocklist entry',
+          'The rule matching OriginalFileName CertUtil.exe in the PE header of the renamed binary',
+          'The command-line rule for "certutil -decode" writing a file into the user\'s Temp folder',
         ],
         answer: 1,
         explain:
@@ -1379,7 +1379,7 @@ winhlp.exe → TLS update-svc-cdn.com:443
         choices: [
           'Alerting on any process decoding a file then executing it',
           'Alerting on a logon-persistence scheduled task created by a scripting host',
-          'Alerting on the specific hash 4c81...b3',
+          'Alerting on the specific SHA-256 hash 4c81...b3 of the winhlp.exe loader',
           'Alerting on encoded PowerShell spawned by explorer.exe',
         ],
         answer: 2,
@@ -1392,10 +1392,10 @@ winhlp.exe → TLS update-svc-cdn.com:443
         prompt:
           'This tree shows T1071.001 for C2, but the group\'s public ATT&CK page does not list it. The sound conclusion is:',
         choices: [
-          'The mapping is wrong and should be removed',
+          'The mapping is wrong and should be removed so the report matches the public group page',
           'ATT&CK pages reflect public reporting; your own observed procedure is valid evidence and unlisted ≠ unused',
-          'The group did not really use web protocols',
-          'The EDR telemetry must be corrupted',
+          'The group did not really use web protocols; the traffic belongs to another actor active on the same compromised host',
+          'The EDR telemetry must be corrupted, since it contradicts the curated ATT&CK knowledge base',
         ],
         answer: 1,
         explain:

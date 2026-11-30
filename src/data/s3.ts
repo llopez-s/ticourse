@@ -84,10 +84,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         q: {
           q: 'PIR-3 (supplier compromise) has no source in the matrix. The two VALID responses are:',
           choices: [
-            'Buy more IOC feeds, or ignore the PIR',
-            'Instrument/acquire a fitting source (e.g., third-party monitoring), OR document it as an explicit analytic limitation',
-            'Delete PIR-3, or merge it into PIR-1',
-            'Wait for the actor to attack a supplier first',
+            'Subscribe to more commercial IOC feeds, or lower PIR-3\'s priority until a supplier incident actually confirms it',
+            'Instrument a source that sees supplier security (e.g., third-party monitoring), or document it as a limitation',
+            'Merge PIR-3 into PIR-1, or answer it with the internal EDR telemetry that already covers your endpoints',
+            'Wait for a supplier breach to appear in vendor reporting, or drop PIR-3 because no source supports it',
           ],
           answer: 1,
           explain:
@@ -99,10 +99,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         q: {
           q: 'The commercial feed "X" ingests huge volumes of generic IOCs but serves no PIR. In CMF terms it is:',
           choices: [
-            'The most valuable source, because volume equals coverage',
-            'A cancellation candidate — spend serving no requirement, and the budget could close the PIR-3 gap',
-            'A collection gap',
-            'A processing failure',
+            'The most valuable source in the matrix, because its high volume maximizes coverage of every PIR',
+            'A cancellation candidate: it answers no requirement, so its budget could fund the PIR-3 gap',
+            'A collection gap, because the feed delivers data that no current requirement has asked for',
+            'A processing failure, because the TIP should enrich those IOCs until they match some PIR',
           ],
           answer: 1,
           explain:
@@ -131,10 +131,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         domain: 'Collection',
         prompt: 'The PRIMARY purpose of a Collection Management Framework is to:',
         choices: [
-          'Store IOCs in a database',
+          'Store and deduplicate IOCs from every feed in a single central database',
           'Map sources to the data they provide and the requirements they answer',
-          'Rank vendors by price',
-          'Automate alert triage',
+          'Rank intelligence vendors by price, volume and reputation before renewal',
+          'Automate alert triage by scoring incoming indicators against the SIEM',
         ],
         answer: 1,
         explain:
@@ -161,10 +161,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         prompt:
           'A team pays for six overlapping IOC feeds while its PIR about supplier compromise has no supporting source. The CMF would reveal:',
         choices: [
-          'Perfect collection posture',
+          'A strong collection posture, since six overlapping feeds give broad coverage',
           'Redundant sources serving no requirement, plus a collection gap on the PIR',
-          'A need for more feeds',
-          'A dissemination failure',
+          'A need for a seventh feed that also carries supplier-related indicators',
+          'A dissemination failure, since the PIR\'s consumers never received the feeds',
         ],
         answer: 1,
         explain:
@@ -175,10 +175,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         domain: 'Collection',
         prompt: 'Why is internal telemetry usually the highest-value collection source?',
         choices: [
-          'It is free',
+          'It is free, so its cost per indicator is lower than any commercial feed',
           'It describes adversaries that demonstrably target your organization',
-          'It is easier to parse than external data',
-          'Regulators require it',
+          'It is easier to parse than external data because its formats are standard',
+          'Regulators require it, so it carries more weight than vendor reporting',
         ],
         answer: 1,
         explain:
@@ -204,10 +204,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         prompt:
           'Threat DATA becomes threat INTELLIGENCE when:',
         choices: [
-          'It is stored in a TIP',
+          'It is stored, normalized and deduplicated in a threat intelligence platform',
           'It is analyzed in the context of your requirements and supports a decision',
-          'It comes from a government source',
-          'It is older than 30 days',
+          'It comes from a vetted government source with a formal confidence rating',
+          'It has been enriched with WHOIS, pDNS and geolocation data automatically',
         ],
         answer: 1,
         explain:
@@ -219,10 +219,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         prompt:
           'To close the PIR-3 (supplier-compromise) gap in Meridian\'s CMF, the BEST first move is:',
         choices: [
-          'Add a seventh generic IOC feed',
-          'Instrument a source that actually sees supplier security — e.g., contractual telemetry sharing or a supply-chain ISAC',
-          'Increase EDR retention from 90 days to 1 year',
-          'Re-run the sandbox on old samples',
+          'Add a seventh generic IOC feed so supplier-related indicators are more likely to show up somewhere',
+          'Instrument a source that sees supplier security, such as contractual telemetry sharing or a supply-chain ISAC',
+          'Extend EDR retention from 90 days to one year so supplier-originated intrusions can be found later',
+          'Re-run the sandbox on old samples to extract supplier names from their configurations and strings',
         ],
         answer: 1,
         explain:
@@ -234,10 +234,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         prompt:
           'For "Is this C2 domain being contacted RIGHT NOW?", which source property matters most — and which barely matters?',
         choices: [
-          'Retention matters most; timeliness barely matters',
+          'Retention matters most (years of history); timeliness barely matters since logs arrive eventually',
           'Timeliness matters most (seconds/minutes); long retention barely matters for a live question',
-          'Price matters most; coverage barely matters',
-          'Brand matters most; accuracy barely matters',
+          'Completeness matters most (full packet capture); timeliness barely matters for a yes/no question',
+          'Historical pDNS coverage matters most; latency barely matters because resolutions rarely change',
         ],
         answer: 1,
         explain:
@@ -248,10 +248,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         domain: 'Collection',
         prompt: 'When rating a collection source, which is NOT a sound evaluation criterion?',
         choices: [
-          'Coverage of the requirement',
-          'Timeliness and accuracy',
-          'Only indicators per day and subscription price, ignoring requirements and analyst effort',
-          'Completeness of the data it provides',
+          'Coverage of the requirement, including whether the source can see the relevant assets',
+          'Timeliness and accuracy, measured against the latency the decision actually needs',
+          'Raw indicators per day and license price alone, regardless of requirements or analyst effort',
+          'Completeness of the data, such as whether records keep the fields analysts pivot on',
         ],
         answer: 2,
         explain:
@@ -263,10 +263,10 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
         prompt:
           'Three purchased feeds and internal netflow all answer PIR-1. The CMF-driven decision is to:',
         choices: [
-          'Keep all four — redundancy is always good',
-          'Assess overlap and keep the sources that add unique coverage/timeliness, cutting purely redundant paid feeds',
-          'Cancel the internal source since it is not a vendor product',
-          'Add a fourth paid feed for safety',
+          'Keep all four, because redundant sources always raise confidence and protect against outages',
+          'Assess overlap and keep sources adding unique coverage or timeliness; cut purely redundant paid feeds',
+          'Cancel the internal netflow, since the vendor feeds already cover PIR-1 and cost far less analyst effort',
+          'Add a fourth paid feed so PIR-1 keeps coverage even if two vendors fail at the same time',
         ],
         answer: 1,
         explain:
@@ -359,10 +359,10 @@ Hosts contactados:
         q: {
           q: 'Of the five contacted hosts, which should be actioned as C2 — and what is the risk of blocking all five?',
           choices: [
-            'All five; there is no risk in blocking more',
-            'Only update-svc-cdn.com and ocsp-verify-node.example; blocking the three Windows hosts breaks time sync and connectivity checks fleet-wide',
-            'Only time.windows.com, because NTP is abused',
-            'None; sandbox output is never actionable',
+            'All five, because any host contacted by a confirmed malicious sample should be treated as C2 and blocked',
+            'Only update-svc-cdn.com and ocsp-verify-node.example; blocking the three Windows hosts breaks time sync and OS checks fleet-wide',
+            'Only time.windows.com, since NTP is commonly abused for C2; the other four are routine OS telemetry',
+            'None of them, because sandbox network output is never reliable enough to justify blocking anything',
           ],
           answer: 1,
           explain:
@@ -374,10 +374,10 @@ Hosts contactados:
         q: {
           q: 'A second sample shows the SAME imphash but a DIFFERENT SHA-256; a third shows a 92% ssdeep match. These respectively indicate:',
           choices: [
-            'Both are unrelated files',
-            'Shared normalized imports and approximate similarity — candidates requiring corroboration',
-            'The samples are identical',
-            'A false positive in the sandbox',
+            'Recompiled copies of one source tree with identical code — proof that both come from the same actor',
+            'Shared normalized imports and approximate content similarity — leads that need corroboration',
+            'Shared compile timestamps and identical packers — enough on their own to merge the two clusters',
+            'Unrelated files whose matches are sandbox false positives, since the SHA-256 values differ',
           ],
           answer: 1,
           explain:
@@ -388,7 +388,12 @@ Hosts contactados:
         t: 'check',
         q: {
           q: 'Which artifact lets you prioritize potentially related variants despite different cryptographic hashes?',
-          choices: ['SHA-256', 'Fuzzy hashing (ssdeep)', 'The file name', 'The PE timestamp'],
+          choices: [
+            'SHA-256 of the file',
+            'Fuzzy hashing (ssdeep)',
+            'The original file name',
+            'The PE compile timestamp',
+          ],
           answer: 1,
           explain:
             'Fuzzy hashes measure similarity between files, sometimes tolerating changes that alter SHA-256; it does not prove family membership.',
@@ -403,10 +408,10 @@ Hosts contactados:
         q: {
           q: 'A PDB path like C:\\Users\\kaz\\dev\\stage2\\bin\\release\\st2.pdb found in two different samples is valuable because:',
           choices: [
-            'It reveals the victim\'s username',
+            'It reveals the victim\'s username, identifying which user account was compromised',
             'It is a possible build-environment clue to corroborate; it can be copied or forged',
-            'It contains the C2 address',
-            'It proves nation-state involvement',
+            'It contains the C2 address the stage-2 loader uses to fetch its next payload',
+            'It proves nation-state involvement, since only state teams use structured build paths',
           ],
           answer: 1,
           explain:
@@ -420,10 +425,10 @@ Hosts contactados:
         domain: 'Collection',
         prompt: 'Static analysis differs from dynamic analysis in that static analysis:',
         choices: [
-          'Requires detonating the sample in an isolated VM',
+          'Requires detonating the sample in an isolated VM and recording its behavior',
           'Examines the file without executing it (strings, imports, structure)',
-          'Only works on packed samples',
-          'Produces network indicators exclusively',
+          'Only works on packed samples, since unpacking reveals the original imports',
+          'Produces network indicators exclusively, by emulating the C2 handshake',
         ],
         answer: 1,
         explain:
@@ -434,10 +439,10 @@ Hosts contactados:
         domain: 'Collection',
         prompt: 'Imphash groups PE files by:',
         choices: [
-          'Their compile timestamp',
+          'A hash of the PE compile timestamp and linker version, useful for dating builds',
           'A hash of normalized imported libraries/functions, useful for candidate generation',
-          'Their file size',
-          'Their icon resources',
+          'A hash of the file size and PE section layout, useful for spotting packed variants',
+          'A hash of embedded icon and version resources, useful for clustering lure themes',
         ],
         answer: 1,
         explain:
@@ -449,10 +454,10 @@ Hosts contactados:
         prompt:
           'Why can uploading a targeted implant to a public multi-AV service harm your investigation?',
         choices: [
-          'The service might patch the malware',
-          'Adversaries monitor for their samples appearing publicly, learning they were discovered and rotating infrastructure',
-          'It violates the Kill Chain model',
-          'Public services cannot analyze implants',
+          'The service detonates the implant on the open internet, infecting other customers of the platform',
+          'Actors monitor public services for their samples, learn they were discovered and rotate infrastructure',
+          'Public services strip PE metadata on upload, destroying the imphash and PDB path needed for pivots',
+          'Uploading counts as distributing malware, so the case evidence becomes inadmissible in court',
         ],
         answer: 1,
         explain:
@@ -464,10 +469,10 @@ Hosts contactados:
         prompt:
           'A sandbox report lists 14 contacted domains. Before adding them to blocklists you should:',
         choices: [
-          'Block all 14 immediately',
-          'Determine which are actor infrastructure versus legitimate services the malware abuses or background noise',
-          'Upload the report to social media',
-          'Convert them all to YARA rules',
+          'Block all 14 at once, since every domain a malicious sample contacts must be attacker-controlled',
+          'Separate actor infrastructure from legitimate services the malware abuses and OS background noise',
+          'Resolve each domain from the corporate network to confirm which ones are still live right now',
+          'Convert all 14 into YARA string rules so future samples contacting them are flagged on disk',
         ],
         answer: 1,
         explain:
@@ -480,9 +485,9 @@ Hosts contactados:
           'Which extracted artifact most directly feeds the INFRASTRUCTURE vertex of the Diamond Model?',
         choices: [
           'The hardcoded C2 domain in the config',
-          'The mutex name',
-          'The compiler version',
-          'The ransom note text',
+          'The mutex name created when it starts up',
+          'The compiler version in the header',
+          'The wording of the ransom note',
         ],
         answer: 0,
         explain:
@@ -494,10 +499,10 @@ Hosts contactados:
         prompt:
           'Two samples share an identical, unusual code-signing certificate. The BEST interpretation is:',
         choices: [
-          'Coincidence — certificates are commonly shared',
+          'Coincidence, since code-signing certificates are routinely shared between vendors',
           'A useful pivot on signing material, requiring validation and independent context',
-          'The samples are benign because they are signed',
-          'The certificate authority is the adversary',
+          'Proof the samples are benign, since a trusted CA vetted the signer before issuance',
+          'Evidence that the certificate authority itself is operating the malicious campaign',
         ],
         answer: 1,
         explain:
@@ -509,10 +514,10 @@ Hosts contactados:
         prompt:
           'Which artifact offers the most specific build-environment pivot among these options, subject to corroboration?',
         choices: [
-          'The compile timestamp',
+          'The compile timestamp showing the developer\'s working hours',
           'The PDB path revealing the developer\'s project directory',
-          'The file size',
-          'The number of imported functions',
+          'The file size, which stays constant across a family\'s builds',
+          'The number of imported functions in the import address table',
         ],
         answer: 1,
         explain:
@@ -524,10 +529,10 @@ Hosts contactados:
         prompt:
           'In the report, the named pipe format vc_pipe_%08x versus the contacted host update-svc-cdn.com feed which Diamond vertices respectively?',
         choices: [
-          'Both feed Infrastructure',
+          'Both feed Infrastructure, because a named pipe is a communication channel like the C2 domain',
           'The pipe format feeds Capability (an implant artifact); the C2 domain feeds Infrastructure',
-          'Both feed Capability',
-          'The pipe feeds Victim; the domain feeds Adversary',
+          'Both feed Capability, because the domain is hardcoded inside the implant\'s configuration',
+          'The pipe feeds Victim (it lives on the host); the domain feeds Adversary (who registered it)',
         ],
         answer: 1,
         explain:
@@ -539,10 +544,10 @@ Hosts contactados:
         prompt:
           'The sample is digitally signed by "Bright Meridian Software Kft.", an unknown signer. The correct reading is:',
         choices: [
-          'It is benign — signed binaries are trusted',
-          'A signature does not imply benign; an unknown signer with a plausible name is a flag and a pivot, not a pass',
-          'The certificate authority created the malware',
-          'Signing is irrelevant to analysis',
+          'It is benign, because a CA validated the publisher before issuing the code-signing certificate',
+          'Not benign by default: an unknown signer with a plausible name is a flag and a pivot, not a pass',
+          'It is malicious by definition, because any signer missing from your allow-list used a stolen certificate',
+          'Signing is irrelevant to analysis, because certificates carry no information worth pivoting on',
         ],
         answer: 1,
         explain:
@@ -554,10 +559,10 @@ Hosts contactados:
         prompt:
           'Before any public upload of this targeted implant, the safer FIRST step is:',
         choices: [
-          'Upload immediately to get more detections',
-          'Search the hash first (which does not expose the file); upload only if the intelligence gain outweighs tipping off the actor and leaking any embedded data',
-          'Email the sample to the vendor',
-          'Post the SHA-256 on social media',
+          'Upload it immediately to every multi-AV service, since more detections give the fastest family verdict',
+          'Search the hash first, which exposes nothing; upload only if the gain outweighs tipping off the actor or leaking data',
+          'Email the sample to the AV vendor, since private submissions never reach shared threat-intel feeds',
+          'Post the SHA-256 on social media, so peers can confirm whether the same implant hit them as well',
         ],
         answer: 1,
         explain:
@@ -622,10 +627,10 @@ Hosts contactados:
         q: {
           q: 'A suspect domain resolves to an IP. Passive DNS shows 14,000 other domains on that IP. Your next step:',
           choices: [
-            'Add all 14,000 domains to the blocklist',
-            'Treat the IP as shared hosting — a noisy pivot — and pivot on something dedicated instead (cert, WHOIS, registration pattern)',
-            'Report all domains to law enforcement',
-            'Conclude the suspect domain is benign',
+            'Add all 14,000 domains to the blocklist, since sharing an IP with the suspect domain implicates them',
+            'Treat the IP as shared hosting, a noisy pivot, and pivot on dedicated features (cert, WHOIS, registration)',
+            'Report all 14,000 domains to law enforcement as a single cluster operated by the same actor',
+            'Conclude the suspect domain is benign, since malicious infrastructure never sits on shared hosting',
           ],
           answer: 1,
           explain:
@@ -652,10 +657,10 @@ Hosts contactados:
         domain: 'Collection',
         prompt: 'Passive DNS answers which question?',
         choices: [
-          'Who registered this domain?',
+          'Who registered this domain, and which other domains share that registrant email?',
           'What did this domain historically resolve to, and what else resolved to this IP?',
-          'What certificate does this server present?',
-          'What email provider does the actor use?',
+          'What certificate does this server present, and which hosts reuse that fingerprint?',
+          'What content does this URL serve today, and which files has it delivered to users?',
         ],
         answer: 1,
         explain:
@@ -667,10 +672,10 @@ Hosts contactados:
         prompt:
           'WHOIS privacy protection hides registrant details. Which technique can still link domains to a common operator?',
         choices: [
-          'Nothing — privacy protection ends the investigation',
-          'Historical WHOIS plus registration patterns (registrar, nameservers, creation timing, naming convention)',
-          'Pinging the domains',
-          'Checking their Alexa rank',
+          'None, since privacy protection removes every registration field and the WHOIS pivot ends there',
+          'Historical WHOIS plus registration patterns (registrar, nameservers, creation timing, naming)',
+          'Pinging each domain and comparing response latency to infer that they share physical hosting',
+          'Comparing the domains\' Alexa or Tranco ranks to find ones with similar traffic profiles',
         ],
         answer: 1,
         explain:
@@ -681,10 +686,10 @@ Hosts contactados:
         domain: 'Collection',
         prompt: 'Certificate Transparency logs are valuable to CTI because they:',
         choices: [
-          'Hide certificates from adversaries',
-          'Publish every certificate issued by publicly trusted CAs, exposing new domains/subdomains as infrastructure is stood up',
-          'Block invalid certificates automatically',
-          'Contain malware samples',
+          'Hide pending certificate requests from adversaries until the CA has validated the domain owner',
+          'Publish certificates issued by public CAs, exposing new domains and subdomains as infrastructure is stood up',
+          'Block invalid or self-signed certificates automatically in the browser before a connection completes',
+          'Record the full TLS sessions of each server, so analysts can decrypt past C2 traffic retrospectively',
         ],
         answer: 1,
         explain:
@@ -695,10 +700,10 @@ Hosts contactados:
         domain: 'Collection',
         prompt: 'Which is the STRONGEST infrastructure pivot?',
         choices: [
-          'Two domains behind the same CDN IP',
+          'Two domains resolving to the same shared CDN edge IP address on one day',
           'Two servers presenting the same self-signed TLS certificate fingerprint',
-          'Two domains using the registrar\'s default nameservers',
-          'Two domains with .com TLD',
+          'Two domains using the registrar\'s default nameservers and the same TLD',
+          'Two domains registered under .com within the same calendar month',
         ],
         answer: 1,
         explain:
@@ -711,9 +716,9 @@ Hosts contactados:
           'Domains registered in a batch, parked for weeks, then activated shortly before a phishing wave illustrate:',
         choices: [
           'The malicious domain lifecycle — and an opportunity to detect/block before first use',
-          'Normal CDN behavior',
-          'Certificate transparency',
-          'DNS load balancing',
+          'Normal CDN provisioning, where edge domains are pre-registered before traffic shifts',
+          'Certificate Transparency at work, since new certificates expose domains before use',
+          'DNS load balancing, where idle domains are kept in reserve and rotated in under load',
         ],
         answer: 0,
         explain:
@@ -725,10 +730,10 @@ Hosts contactados:
         prompt:
           'An IP previously hosted a C2 four years ago. Today it belongs to a cloud provider\'s recycled pool. Treating current tenants as malicious is an error of:',
         choices: [
-          'Timeliness/context — infrastructure changes hands; old resolutions need temporal context',
-          'Fuzzy hashing',
-          'Certificate validation',
-          'Kill chain mapping',
+          'Timeliness/context — infrastructure changes hands, so old resolutions need a time window',
+          'Fuzzy hashing — similar resolution histories were treated as the same infrastructure',
+          'Certificate validation — the tenant\'s certificate was trusted without checking its chain',
+          'Kill chain mapping — a delivery-phase indicator was applied to the C2 phase instead',
         ],
         answer: 0,
         explain:
@@ -795,10 +800,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'Querying passive DNS history for an adversary domain differs from browsing the domain yourself in that:',
           choices: [
-            'Passive DNS is less accurate, so it should be avoided',
-            'Passive sources replay data already collected by third parties — invisible to the actor — while active contact generates traffic the actor can observe in their own logs',
-            'Browsing is always safe over HTTPS',
-            'There is no practical difference',
+            'Passive DNS is less accurate than browsing, so it should only be used once the site has gone offline',
+            'Passive DNS replays data third parties already collected, so the actor cannot see it; browsing hits their logs',
+            'Browsing over HTTPS hides the visit from the actor\'s logs, so both methods carry the same exposure',
+            'There is no practical difference, since both are public lookups that any internet user can perform',
           ],
           answer: 1,
           explain:
@@ -855,10 +860,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'A partner shares a report marked TLP:AMBER. You may share it with:',
           choices: [
-            'Anyone, it is public',
+            'Anyone, since AMBER only marks it as unverified',
             'Your organization and your clients who need to know',
-            'A public blog post',
-            'Nobody at all, ever',
+            'Sector peers in your ISAC, but not your clients',
+            'Only the named individuals in the original exchange',
           ],
           answer: 1,
           explain:
@@ -870,10 +875,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'Why should vendor reporting be weighed against the vendor\'s visibility?',
           choices: [
-            'Vendors always exaggerate',
+            'Vendors routinely exaggerate threats to sell their products, so their reports should be discounted',
             'Each vendor only observes activity affecting its own customer base — a structural sampling bias',
-            'Vendor reports are TLP:RED by default',
-            'Vendors cannot analyze malware',
+            'Vendor reports are TLP:RED by default, so their visibility limits who may read the findings',
+            'Vendors cannot analyze malware themselves and rely on public sandboxes for all their findings',
           ],
           answer: 1,
           explain:
@@ -887,10 +892,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'TLP:RED information may be shared with:',
         choices: [
-          'Your whole organization',
+          'Your whole organization, on a need-to-know basis',
           'Only the specific named participants who received it',
-          'Sector peers',
-          'Clients under NDA',
+          'Sector peers in your ISAC or a trusted sharing group',
+          'Your organization and any clients bound by an NDA',
         ],
         answer: 1,
         explain:
@@ -901,10 +906,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'What did TLP 2.0 add over the previous version?',
         choices: [
-          'TLP:BLACK for governments',
-          'TLP:AMBER+STRICT, limiting sharing to the recipient organization only (no clients), and renamed WHITE to CLEAR',
-          'Automatic encryption',
-          'A 24-hour embargo rule',
+          'TLP:BLACK for classified government material, and GREEN was renamed COMMUNITY',
+          'TLP:AMBER+STRICT (recipient organization only, no clients), and WHITE was renamed CLEAR',
+          'Mandatory encryption for AMBER and RED material, and CLEAR was split into WHITE and PUBLIC',
+          'A 24-hour embargo on RED material, and AMBER was extended to cover sector peers',
         ],
         answer: 1,
         explain:
@@ -916,10 +921,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'Browsing an active adversary C2 panel from your corporate IP range is dangerous because:',
         choices: [
-          'It is illegal in all countries',
+          'It is illegal in every jurisdiction, so any evidence collected cannot be used in any proceeding',
           'The adversary can observe the visit in server logs, revealing your investigation and organization',
-          'It consumes too much bandwidth',
-          'Browsers cannot render C2 panels',
+          'The panel can saturate the corporate link, degrading bandwidth for business-critical traffic',
+          'Browsers cannot render C2 panels safely, so the page will crash the analyst\'s workstation',
         ],
         answer: 1,
         explain:
@@ -930,10 +935,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'Sector ISACs primarily provide:',
         choices: [
-          'Free EDR licenses',
+          'Free EDR licenses and managed detection for member organizations in the sector',
           'Trusted intra-sector sharing of threat activity, indicators and best practices',
-          'Government attribution statements',
-          'Penetration testing services',
+          'Official government attribution statements on the actors targeting the sector',
+          'Penetration testing and red-team services priced for member organizations',
         ],
         answer: 1,
         explain:
@@ -945,10 +950,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'The MOST durable value to extract from a vendor campaign report is:',
         choices: [
-          'The IOC appendix',
+          'The IOC appendix, loaded into blocklists so detections start immediately',
           'The documented TTPs and analytic reasoning, mapped to your own environment',
-          'The report\'s marketing summary',
-          'The actor\'s codename',
+          'The actor\'s codename, used to correlate the report with other vendors\' reports',
+          'The executive summary, which states the vendor\'s attribution and its confidence',
         ],
         answer: 1,
         explain:
@@ -960,10 +965,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'A peer consistently consumes shared intel but never contributes. The likely long-term outcome in trust groups is:',
         choices: [
-          'They are promoted to moderator',
+          'Promotion to moderator, since heavy readers know the material best',
           'Reduced access — reciprocity sustains sharing communities',
-          'Nothing; sharing is unconditional',
-          'They receive more data to encourage them',
+          'Nothing changes, because sharing in trust groups is unconditional',
+          'More data is sent to them, to encourage future contributions',
         ],
         answer: 1,
         explain:
@@ -975,10 +980,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'A phishing domain\'s WHOIS shows a privacy-proxy registrant. Which pivots REMAIN useful?',
         choices: [
-          'None — privacy protection ends the analysis',
+          'None, since the privacy proxy replaces every registration field with the provider\'s own details',
           'Creation date, registrar, and nameserver pattern: batch-registered domains tend to repeat them',
-          'Only the proxy service\'s email address',
-          'The registry expiry date alone',
+          'Only the proxy service\'s contact email, which is unique per customer and links all their domains',
+          'Only the registry expiry date, since actors renew all their domains on the same anniversary',
         ],
         answer: 1,
         explain:
@@ -990,10 +995,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'A domain was registered three days before it delivered phishing against your organization. The strongest inference is:',
         choices: [
-          'The domain was compromised from a legitimate owner',
+          'It was compromised from a legitimate owner, since brand-new domains cannot pass reputation checks',
           'It was purpose-registered for this operation — typical single-use attack infrastructure',
-          'The registrar is complicit',
-          'The campaign has been running for years',
+          'The registrar is complicit, since it let a phishing domain be registered and used so quickly',
+          'The campaign has run for years and only now rotated onto this freshly registered domain',
         ],
         answer: 1,
         explain:
@@ -1005,10 +1010,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'An analyst extracts "just the IOCs" from a TLP:AMBER ISAC report and posts them to an open mailing list. Beyond the trust breach, the operational risk is:',
         choices: [
-          'None — IOCs are not covered by the report\'s marking',
-          'The adversary, also monitoring open sources, learns they are detected and rotates infrastructure before all victims are notified',
-          'The mailing list gets too much traffic',
-          'The IOCs expire faster',
+          'None, because IOCs extracted from a report are not covered by its marking and may be shared freely',
+          'The adversary, also watching open sources, learns it is detected and rotates infrastructure before all victims are warned',
+          'The mailing list\'s spam filters flag the post, so the IOCs never reach the defenders who need them',
+          'The IOCs expire sooner once public, because feeds automatically age out anything seen on open lists',
         ],
         answer: 1,
         explain:
@@ -1019,10 +1024,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'The correct OPSEC sequence when investigating live adversary infrastructure is:',
         choices: [
-          'Browse it immediately from the corporate network to confirm it is live',
-          'Exhaust passive sources (pDNS, CT logs, cached WHOIS) first; touch the infrastructure only from managed-attribution environments when the value justifies possible exposure',
-          'Scan it aggressively to gather data before it disappears',
-          'Upload all related samples to public sandboxes first',
+          'Browse it at once from the corporate network to confirm it is live, then pivot on pDNS, CT and WHOIS records',
+          'Exhaust passive sources (pDNS, CT logs, cached WHOIS) first; touch it only from managed-attribution infrastructure when justified',
+          'Scan it aggressively from a cloud VM to capture banners and paths before the actor takes it down for good',
+          'Upload all related samples to public sandboxes first, so their detonations reveal which servers are still live',
         ],
         answer: 1,
         explain:
@@ -1095,10 +1100,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'The incoming indicator\'s valid_until (2026-06-25) is already in the past. The BEST action is:',
           choices: [
-            'Push it to live blocklists anyway — an indicator is an indicator',
-            'Use it for a retrospective hunt over historical logs, not a live block, unless you re-validate the domain is still actor-controlled',
-            'Delete it and ignore the source',
-            'Extend valid_until yourself to next year',
+            'Push it to live blocklists anyway, since the issuer\'s expiry date is advisory and rarely accurate',
+            'Use it to retro-hunt historical logs rather than live-block, unless you re-validate it is still actor-controlled',
+            'Delete it and stop trusting the source, since publishing expired indicators shows poor quality',
+            'Extend valid_until yourself to next year, so the TIP keeps the indicator active in every control',
           ],
           answer: 1,
           explain:
@@ -1143,10 +1148,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'Which statement is correct?',
           choices: [
-            'TAXII is the language; STIX is the transport',
+            'TAXII is the language for expressing threat information; STIX is the protocol for exchanging it',
             'STIX is the language for expressing threat information; TAXII is the protocol for exchanging it',
-            'STIX only carries file hashes',
-            'TAXII replaces the need for TLP',
+            'STIX is a format that only carries file hashes; TAXII adds the context needed to make them useful',
+            'TAXII is a sharing protocol that replaces TLP, since its access controls define who may read data',
           ],
           answer: 1,
           explain:
@@ -1158,10 +1163,10 @@ first_seen           last_seen            type  rdata
         q: {
           q: 'A YARA rule with condition "any of them" over three strings, one of which is "Mozilla/5.0", risks:',
           choices: [
-            'Missing all malware variants',
+            'Missing every variant, because "any" requires all strings to match',
             'False positives on benign files containing the common string',
-            'Breaking the TAXII server',
-            'Nothing — more matches is better',
+            'Slow scans that overload the TAXII server distributing the rule',
+            'Nothing serious, since more matches simply mean better coverage',
           ],
           answer: 1,
           explain:
@@ -1175,10 +1180,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'What turns a bare indicator into a USEFUL indicator?',
         choices: [
-          'Uploading it to more feeds',
+          'Distribution: uploading it to more feeds so more partners can block it right away',
           'Context: associated actor/campaign, kill chain phase, first/last seen, confidence',
-          'Converting it to uppercase',
-          'Hashing it',
+          'Normalization: converting it to uppercase and a consistent defanged format',
+          'Hashing: replacing the raw value with its SHA-256 so it can be shared safely',
         ],
         answer: 1,
         explain:
@@ -1189,10 +1194,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'In STIX, relationships between objects (e.g., indicator "indicates" malware) exist so that:',
         choices: [
-          'Files compress better',
+          'Bundles compress better, since related objects can share common property values on disk',
           'Context and analytic links travel with the data instead of being lost in flat lists',
-          'TAXII servers can bill per relationship',
-          'Indicators expire automatically',
+          'TAXII servers can bill and rate-limit clients per relationship they download',
+          'Indicators expire automatically when the malware they indicate is retired',
         ],
         answer: 1,
         explain:
@@ -1203,10 +1208,10 @@ first_seen           last_seen            type  rdata
         domain: 'Collection',
         prompt: 'Why must indicator lifecycles include RETIREMENT?',
         choices: [
-          'Storage is expensive',
-          'Infrastructure is recycled and hashes die; stale indicators cause false positives against innocent current owners',
-          'Regulations require deletion after 7 days',
-          'Retired indicators become YARA rules',
+          'Storage is expensive, and TIP licensing is usually priced by the number of active indicators held',
+          'Infrastructure is recycled and hashes go stale; old indicators hit innocent current owners as false positives',
+          'Regulations such as GDPR require indicators to be deleted seven days after they were first observed',
+          'Retired indicators are converted into YARA rules, which is how detections move from network to host',
         ],
         answer: 1,
         explain:
@@ -1230,26 +1235,26 @@ first_seen           last_seen            type  rdata
         id: 's3m5q5',
         domain: 'Collection',
         prompt:
-          'For a corpus where each target preserves at least two of three tested rare patterns and controls contain at most one, which condition fits that evidence?',
+          'In a test corpus, every target sample contains at least two of three rare, independent strings, and no benign control contains more than one. Which YARA condition best fits that evidence?',
         choices: [
-          'any of them — with three strings including common library names',
-          '2 of ($rare1,$rare2,$rare3) — requiring two of three rare, independent artifacts',
-          'filesize > 0',
-          'all of them — with ten strings including the C2 domain only',
+          'any of them, over the three rare strings plus two common library names',
+          '2 of ($rare1,$rare2,$rare3), requiring two of the three rare strings',
+          'filesize < 2MB, since every target sample falls within that size range',
+          'all of them, requiring every rare string to be present in each sample',
         ],
         answer: 1,
         explain:
-          'The stated corpus supports a two-pattern threshold. Common strings, filesize alone and requiring every changing pattern do not fit this evidence. This is not a universal recipe; re-test against new variants and benign controls.',
+          'Two of three matches every target (each has at least two) and excludes every control (each has at most one). Adding common library strings to "any of them" fires on benign files, "all of them" misses targets that lack one string, and file size alone does not separate targets from controls. This is not a universal recipe; re-test against new variants and benign controls.',
       },
       {
         id: 's3m5q6',
         domain: 'Collection',
         prompt: 'A TAXII "collection" is:',
         choices: [
-          'A YARA ruleset',
+          'A versioned set of YARA rules that a server compiles and pushes to sensors',
           'A logical repository of STIX content that clients can poll/query from a server',
-          'A list of TLP markings',
-          'A sandbox feature',
+          'A list of TLP markings that define which clients may read a given object',
+          'A sandbox feature that groups detonation results by malware family on a server',
         ],
         answer: 1,
         explain:
@@ -1261,10 +1266,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'Which incoming item is READY for ingestion, and what is the hidden cost of the other?',
         choices: [
-          'A bare SHA-256 with no context is ready; the STIX indicator is too heavy',
-          'A STIX indicator with pattern, valid_until, confidence and a source is ready; the bare hash costs SOC time to contextualize and expire manually',
-          'Both are equally ready',
-          'Neither can be ingested without YARA',
+          'The bare SHA-256 is ready, since hashes never go stale; the STIX indicator is too heavy for the TIP to parse',
+          'The STIX indicator with pattern, valid_until, confidence and source is ready; the bare hash costs SOC time to contextualize',
+          'Both are equally ready, since the TIP enriches any indicator automatically and expires it on a default timer',
+          'Neither is ready until converted to YARA, since TIPs cannot act on hashes or STIX patterns directly',
         ],
         answer: 1,
         explain:
@@ -1276,10 +1281,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'A partner indicator\'s valid_until expired, but your incident shows the domain is STILL beaconing today. You should:',
         choices: [
-          'Trust the expiry and drop the indicator',
-          'Re-validate against your own evidence and, since it is confirmed active, keep/extend it in YOUR tracking with fresh dates',
-          'Do nothing — the partner owns the indicator',
-          'Block every domain the partner ever shared',
+          'Trust the partner\'s expiry and drop the indicator, since the issuer knows the state of its infrastructure best',
+          'Re-validate against your own evidence and, since it is active, keep it in YOUR tracking with fresh dates',
+          'Do nothing, because only the partner who owns the indicator may change its validity window',
+          'Block every domain the partner has ever shared, since this one proved to outlive its expiry date',
         ],
         answer: 1,
         explain:
@@ -1291,10 +1296,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'The partner feed and your internal telemetry both carry update-svc-cdn.com. Correct handling on ingestion is:',
         choices: [
-          'Store both as separate indicators',
-          'Deduplicate/merge into one tracked indicator, preserving the highest-confidence context and both source references',
-          'Discard the internal one because the partner is authoritative',
-          'Discard the partner one because internal is authoritative',
+          'Store both as separate indicators, so alerts fire twice and confirm each hit independently',
+          'Merge them into one tracked indicator, keeping the strongest context and both source references',
+          'Keep only the partner\'s copy, because an external ISAC source is more authoritative than your own',
+          'Keep only the internal copy, because your own telemetry outranks anything a partner sends',
         ],
         answer: 1,
         explain:
@@ -1306,10 +1311,10 @@ first_seen           last_seen            type  rdata
         prompt:
           'At ingestion, which STIX construct answers "whose activity is this indicator part of?"',
         choices: [
-          'The pattern field',
+          'The pattern field, which encodes the observable the indicator matches',
           'A relationship object linking the indicator to a malware/intrusion-set',
-          'The valid_from timestamp',
-          'The TLP marking',
+          'The valid_from timestamp, which marks when the activity was first seen',
+          'The TLP marking, which records which organization produced the object',
         ],
         answer: 1,
         explain:
