@@ -54,7 +54,7 @@ export const OP6_M6: Module = {
         q: 'El Comité de Seguridad de la Información del Consorcio quiere que el pliego del nuevo contrato de vigilancia de la red exija que la empresa adjudicataria aporte personal cualificado. ¿En qué requisito mínimo del ENS se apoya?',
         choices: [
           'En la mejora continua del proceso de seguridad (art. 27)',
-          'En la profesionalidad (art. 16), que obliga a exigir profesionales cualificados a quien presta servicios de seguridad',
+          'En la profesionalidad (art. 16)',
           'En la gestión de personal (art. 15)',
           'En el mínimo privilegio (art. 20)',
         ],
@@ -109,10 +109,10 @@ export const OP6_M6: Module = {
       q: {
         q: 'El Servicio de Informática y Comunicaciones quiere establecer un enlace de comunicaciones permanente entre el registro electrónico del Consorcio y el sistema de otra administración. Según el anexo II, ¿qué medida exige que ese enlace pase antes por un trámite formal?',
         choices: [
-          'org.3, porque todo enlace necesita un procedimiento escrito',
+          'org.3, porque todo enlace necesita antes un procedimiento escrito y aprobado',
           'org.2, porque la normativa de seguridad regula el uso de los servicios',
           'org.1, porque la política debe enumerar todos los sistemas conectados',
-          'org.4, el proceso de autorización, que cubre el establecimiento de enlaces de comunicaciones con otros sistemas',
+          'org.4, el proceso de autorización, que cubre los enlaces con otros sistemas',
         ],
         answer: 3,
         explain:
@@ -206,7 +206,7 @@ export const OP6_M6: Module = {
         q: 'Una empresa que gestiona el CPD de otra entidad pública alega que, como tiene certificado su SGSI según ISO/IEC 27001, ya no le hace falta el ENS para prestar ese servicio. ¿Qué es correcto?',
         choices: [
           'Tiene razón: la certificación ISO/IEC 27001 equivale por ley a la certificación de conformidad con el ENS',
-          'No: el ENS se aplica al sector privado que presta servicios al sector público (art. 2.3), y su conformidad se acredita con el procedimiento del artículo 38; la ISO es voluntaria',
+          'No: se le aplica el ENS (art. 2.3) y su conformidad se acredita por el artículo 38; la ISO es voluntaria',
           'Tiene razón si además aplica todos los controles de ISO/IEC 27002',
           'No, porque las normas ISO están prohibidas en el sector público',
         ],
@@ -243,7 +243,7 @@ export const OP6_M6: Module = {
       q: {
         q: 'La Unidad de Seguridad de la Información del Consorcio prepara por primera vez el envío del estado de la seguridad a través de INES. ¿Qué guía CCN-STIC señala la ITS de Informe del Estado como referencia de los datos que hay que aportar?',
         choices: [
-          'La CCN-STIC 817, de gestión de ciberincidentes',
+          'La CCN-STIC 817, de gestión de ciberincidentes y su nivel de impacto',
           'La CCN-STIC 803, de valoración de los sistemas',
           'La CCN-STIC 824, de información del estado de seguridad',
           'La CCN-STIC 825, de certificaciones 27001',
@@ -360,8 +360,8 @@ export const OP6_M6: Module = {
       domain: 'ENS y normativa',
       prompt: '¿Qué afirmación sobre ISO/IEC 27001:2022 e ISO/IEC 27002:2022 es correcta?',
       choices: [
-        'La 27001 establece los requisitos de un sistema de gestión de la seguridad de la información y es certificable; la 27002 es una guía de controles',
-        'La 27002 establece los requisitos del SGSI y la 27001 es la guía de controles',
+        'La 27001 fija los requisitos de un SGSI y es certificable; la 27002 es una guía de controles',
+        'La 27002 establece los requisitos del SGSI y es certificable; la 27001 es la guía de controles',
         'Las dos son obligatorias para el sector público español porque el ENS las incorpora',
         'La 27002:2022 sustituyó a la 27001, que dejó de estar vigente en 2022',
       ],

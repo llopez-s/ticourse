@@ -57,8 +57,8 @@ export const OP4_M5: Module = {
         q: 'Alguien propone pasar el grupo `sede` a paso directo «para que las claves privadas de la sede no estén en el balanceador». ¿Qué implica ese cambio para las claves?',
         choices: [
           'Ninguno: el ADC seguiría guardando la clave, porque es quien presenta el certificado al cliente',
-          'La clave privada del certificado de `sede.arcedo.example` tendría que estar en SEDE1 y en SEDE2, que pasarían a terminar el TLS del cliente',
-          'Las claves pasarían a la pareja de ADC y a los servidores a la vez, como en el recifrado',
+          'La clave privada de la sede tendría que estar en SEDE1 y SEDE2, que pasarían a terminar el TLS',
+          'Las claves pasarían a la pareja de ADC y a los servidores a la vez, como ocurre en el recifrado',
           'Con paso directo no hace falta certificado, porque el ADC ya autentica al servidor',
         ],
         answer: 1,
@@ -118,9 +118,9 @@ Si el SNI y el Host son www.arcedo.example:
         q: 'Un técnico prueba la publicación escribiendo `https://203.0.113.10` en el navegador. ¿Por qué en esa conexión el ADC no puede elegir el certificado por nombre, como hace con `sede.arcedo.example`?',
         choices: [
           'Porque TLS 1.3 eliminó la extensión server_name y el ADC elige siempre el primer certificado',
-          'Porque ALPN solo negocia el certificado cuando el cliente usa HTTP/2',
-          'Porque el puerto 443 reenviado por NAT impide que el SNI llegue a la VIP',
-          'Porque el SNI solo transporta nombres DNS: con una dirección IP en la URL el navegador no envía nombre que el ADC pueda usar',
+          'Porque ALPN solo negocia el certificado cuando el cliente y el ADC usan HTTP/2',
+          'Porque el puerto 443 reenviado por NAT impide que el SNI llegue hasta la VIP del ADC',
+          'Porque el SNI solo lleva nombres DNS, y con una IP en la URL el navegador no envía ninguno',
         ],
         answer: 3,
         explain:
@@ -150,7 +150,7 @@ Si el SNI y el Host son www.arcedo.example:
       q: {
         q: 'Supón que la sede empezara a pedir certificado de cliente y que el grupo `sede` siguiera con recifrado. ¿Cómo sabría SEDE1 qué certificado presentó la persona?',
         choices: [
-          'Por una cabecera que añade el ADC, como Client-Cert (RFC 9440), porque la sesión TLS que llega a SEDE1 la abre el ADC',
+          'Por una cabecera que añade el ADC, como Client-Cert (RFC 9440)',
           'Por su propia sesión TLS: en el recifrado el certificado del cliente pasa intacto hasta el servidor',
           'Por la lista ALPN, que incluye el certificado del cliente',
           'Por la cabecera X-Forwarded-For, que lleva la dirección y el certificado del cliente',
@@ -194,7 +194,7 @@ y una petición HTTP en el puerto 80.`,
         q: 'Tras la descarga del TLS, la aplicación de WEB1 genera enlaces que empiezan por http:// aunque la persona entró por https. ¿Qué le falta?',
         choices: [
           'El certificado de www instalado en WEB1, porque sin él no sabe que la conexión fue cifrada',
-          'Que el ADC le indique el protocolo original, por ejemplo con Forwarded y su parámetro proto=https (RFC 7239 §5.4)',
+          'Que el ADC le indique el protocolo original, por ejemplo con Forwarded y proto=https',
           'Que el ADC le pase la lista ALPN del cliente en una cabecera Client-Cert',
           'Cambiar WEB1 al puerto 443 sin cifrado, para que la aplicación lo interprete como HTTPS',
         ],
@@ -208,10 +208,10 @@ y una petición HTTP en el puerto 80.`,
       q: {
         q: 'Una auditora pregunta por qué el tráfico entre el ADC y WEB1 va sin cifrar y el que va a SEDE1 no. ¿Qué respuesta se ajusta a lo que dice el ENS?',
         choices: [
-          'El ENS prohíbe cifrar el tráfico interno de los sistemas de categoría BÁSICA',
-          'El ENS obliga a recifrar en todos los sistemas MEDIA y lo prohíbe en los BÁSICA',
-          'Es una decisión del Consorcio: mp.com.2 se exige por la confidencialidad, la sede tiene C MEDIO y la web no tiene nivel en C, pero la tabla no prescribe cómo cifrar ese tramo',
-          'Es una limitación técnica: con SNI solo se puede recifrar uno de los nombres que comparten dirección',
+          'El ENS prohíbe cifrar el tráfico interno de los sistemas de categoría BÁSICA, aunque traten datos personales',
+          'El ENS obliga a recifrar en todos los sistemas de categoría MEDIA y lo prohíbe en los de categoría BÁSICA',
+          'Lo decide el Consorcio: la sede tiene C MEDIO y la web ningún nivel en C, y mp.com.2 no prescribe cómo cifrar ese tramo',
+          'Es una limitación técnica: con SNI solo se puede recifrar uno de los nombres que comparten la misma dirección',
         ],
         answer: 2,
         explain:
@@ -262,8 +262,8 @@ y una petición HTTP en el puerto 80.`,
       prompt:
         'Un organismo quiere que el TLS vaya del navegador al servidor de aplicación sin que ningún equipo intermedio vea la petición en claro, aunque haya un balanceador delante. ¿Qué modo debe configurar en el balanceador?',
       choices: [
-        'Paso directo (passthrough): el balanceador reparte conexiones sin descifrar y el servidor termina el TLS',
-        'Recifrado, porque hay TLS en los dos tramos',
+        'Paso directo (passthrough): el balanceador reparte sin descifrar y el servidor termina el TLS',
+        'Recifrado, porque hay TLS en los dos tramos y nadie ve la petición',
         'Terminación con cabecera Forwarded, para que el servidor sepa que el cliente usó HTTPS',
         'Terminación con persistencia por cookie insertada, para que cada sesión vaya siempre al mismo servidor',
       ],
@@ -279,7 +279,7 @@ y una petición HTTP en el puerto 80.`,
       choices: [
         'La RFC 5246, que sigue vigente para TLS 1.3',
         'La RFC 8446, la de agosto de 2018',
-        'La RFC 9846, de julio de 2026, que deja obsoleta a la 8446',
+        'La RFC 9846, que deja obsoleta a la 8446',
         'La RFC 6066, porque define la extensión server_name',
       ],
       answer: 2,
@@ -292,8 +292,8 @@ y una petición HTTP en el puerto 80.`,
       prompt:
         'Según la RFC 6066 §3, ¿qué puede llevar la extensión server_name (SNI) que el cliente incluye en el ClientHello?',
       choices: [
-        'Un nombre DNS o, si no lo hay, la dirección IPv4 o IPv6 del servidor',
-        'Solo nombres DNS (host_name), en ASCII y sin punto final; no se permiten direcciones IP literales',
+        'Un nombre DNS o, si el cliente no lo conoce, la dirección IPv4 o IPv6 literal del servidor',
+        'Solo nombres DNS (host_name) en ASCII, sin punto final ni direcciones IP literales',
         'La lista de protocolos de aplicación que el cliente acepta, por orden de preferencia',
         'El certificado que el cliente espera recibir, para que el servidor lo elija',
       ],
@@ -307,10 +307,10 @@ y una petición HTTP en el puerto 80.`,
       prompt:
         'Un cliente ofrece por ALPN solo «http/1.1» y el servidor solo tiene configurado «h2». ¿Qué ocurre según la RFC 7301?',
       choices: [
-        'El servidor devuelve los dos protocolos y el cliente elige',
-        'El servidor responde con la alerta unrecognized_name(112)',
+        'El servidor devuelve los dos protocolos en su respuesta y el cliente elige el que prefiera',
+        'El servidor responde con la alerta unrecognized_name(112) y cierra la conexión',
         'La conexión sigue con HTTP/2, porque el servidor impone su protocolo',
-        'No hay protocolo en común y el servidor responde con la alerta no_application_protocol(120)',
+        'No hay protocolo común y el servidor responde con no_application_protocol(120)',
       ],
       answer: 3,
       explain:
@@ -322,7 +322,7 @@ y una petición HTTP en el puerto 80.`,
       prompt:
         'En TLS 1.3, ¿cómo pide el servidor un certificado al cliente para la autenticación mutua, según la RFC 9846?',
       choices: [
-        'Con el mensaje CertificateRequest (§4.4.2), que puede enviar un servidor que se autentica con certificado y que va después de EncryptedExtensions',
+        'Con el mensaje CertificateRequest (§4.4.2), que el servidor envía después de EncryptedExtensions',
         'Con la extensión server_name, en la que el servidor indica qué certificado de cliente acepta',
         'Con la cabecera HTTP Client-Cert, que el servidor envía al cliente en la primera respuesta',
         'Con un NewSessionTicket, que obliga al cliente a presentar su certificado en el siguiente saludo',
@@ -337,9 +337,9 @@ y una petición HTTP en el puerto 80.`,
       prompt:
         'La sede del Consorcio guarda la sesión en la memoria de cada servidor y depende de la cookie de persistencia que inserta el ADC. ¿Qué pasaría si el grupo sede pasara a paso directo?',
       choices: [
-        'Nada: el ADC seguiría insertando la cookie dentro del flujo cifrado',
+        'Nada: el ADC seguiría insertando la cookie dentro del flujo cifrado sin necesidad de descifrarlo',
         'El ADC podría leer la cookie gracias a ssl_preread, que descifra el ClientHello',
-        'El ADC ya no podría leer ni insertar cookies; solo le quedaría persistir por IP de origen, y si una persona cambia de servidor pierde la sesión',
+        'El ADC ya no podría leer ni insertar cookies; solo podría persistir por IP de origen',
         'La persistencia seguiría por identificador de sesión TLS, que es el método recomendado en TLS 1.3',
       ],
       answer: 2,
@@ -369,8 +369,8 @@ y una petición HTTP en el puerto 80.`,
       choices: [
         'Para descargas largas por TCP, porque el encaminamiento garantiza que todos los paquetes lleguen al mismo nodo',
         'Para cualquier servicio, porque cada sitio tiene una dirección distinta y el cliente elige la más cercana',
-        'Solo para redes locales, porque el anycast global no está permitido',
-        'Para transacciones cortas como las consultas DNS sobre UDP, porque un cambio de ruta o un reparto ECMP puede partir una conexión TCP larga entre nodos distintos',
+        'Solo para redes locales, porque el anycast global no está permitido por los registros regionales',
+        'Para transacciones cortas como DNS sobre UDP: un cambio de ruta o ECMP puede partir una conexión TCP larga',
       ],
       answer: 3,
       explain:

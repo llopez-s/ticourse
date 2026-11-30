@@ -164,10 +164,10 @@ Ejemplo 2 · 10.20.8.141/26
       q: {
         q: 'Un puesto configurado para obtener su dirección por DHCP muestra 169.254.23.7 con máscara 255.255.0.0. ¿Qué ha ocurrido?',
         choices: [
-          'El servidor DHCP le ha entregado una dirección privada de la RFC 1918',
+          'El servidor DHCP le ha entregado una dirección privada de la RFC 1918 con máscara de clase B',
           'El operador le ha asignado una dirección del espacio compartido de CGNAT',
           'Alguien le ha puesto a mano la dirección de loopback',
-          'No ha recibido respuesta de ningún servidor DHCP y se ha asignado una dirección de enlace local (APIPA)',
+          'No ha recibido respuesta de DHCP y se ha asignado una dirección de enlace local (APIPA)',
         ],
         answer: 3,
         explain:
@@ -217,8 +217,8 @@ Ejemplo 2 · 10.20.8.141/26
       q: {
         q: '¿Qué mecanismo usa un equipo IPv6 para averiguar la dirección MAC de un vecino de su mismo enlace?',
         choices: [
-          'NDP: un Neighbor Solicitation de ICMPv6 enviado a la dirección de multidifusión de nodo solicitado',
-          'Una petición ARP enviada a la dirección de difusión de la subred',
+          'NDP: un Neighbor Solicitation de ICMPv6 a la dirección de multidifusión de nodo solicitado',
+          'Una petición ARP enviada a la dirección de difusión de la subred, como en IPv4',
           'SLAAC: el encaminador reparte las MAC en sus Router Advertisement',
           'Una consulta DHCPv6 al servidor de direcciones',
         ],
@@ -306,8 +306,8 @@ Ejemplo 2 · 10.20.8.141/26
       prompt:
         'Los 200 puestos de la sede central, numerados en 10.20.10.0/24, deben navegar por Internet a la vez y el operador solo ha asignado una dirección pública, 203.0.113.10. ¿Qué tipo de traducción hay que configurar en el encaminador de salida?',
       choices: [
-        'PAT (NAPT): todas las direcciones internas se traducen a la única pública y las conversaciones se distinguen por el puerto de origen',
-        'NAT estático: una correspondencia fija entre cada dirección interna y la dirección pública',
+        'PAT (NAPT): todos salen con la única pública y cada conversación se distingue por el puerto de origen',
+        'NAT estático: una correspondencia fija entre cada dirección interna y la dirección pública del operador',
         'NAT dinámico con un conjunto formado por esa única dirección pública',
         'Doble pila, para que los puestos salgan con su dirección IPv6',
       ],
@@ -322,8 +322,8 @@ Ejemplo 2 · 10.20.8.141/26
         'Tras conectarlo a la red, la única dirección IPv6 que muestra un equipo es fe80::200:5eff:fe00:532a. ¿Qué se puede afirmar?',
       choices: [
         'Tiene una dirección global unicast y ya puede comunicarse con Internet por IPv6',
-        'Tiene una dirección ULA, válida en toda la red interna del Consorcio pero no en Internet',
-        'Solo tiene una dirección link-local: puede hablar con los vecinos de su mismo enlace, pero no con otras redes',
+        'Tiene una dirección ULA, válida en toda la red interna del Consorcio aunque no se encamine hacia Internet',
+        'Solo tiene una dirección link-local: habla con los vecinos de su enlace, pero no con otras redes',
         'Tiene una dirección de multidifusión, de modo que recibe el tráfico dirigido a todos los nodos',
       ],
       answer: 2,
@@ -337,9 +337,9 @@ Ejemplo 2 · 10.20.8.141/26
         'El enlace punto a punto entre dos encaminadores del Consorcio se numera con 10.20.255.0/31, como permite la RFC 3021. ¿Cuántas direcciones pueden asignarse a los extremos del enlace?',
       choices: [
         'Ninguna: 2^1 − 2 = 0, por lo que un /31 no puede usarse en una interfaz',
-        'Una: la otra se reserva como dirección de difusión',
-        'Cuatro: las mismas que en un /30',
-        'Dos: 10.20.255.0 y 10.20.255.1, porque en un /31 punto a punto no se reservan dirección de red ni de difusión',
+        'Una: la otra se reserva como dirección de difusión, igual que en cualquier subred',
+        'Cuatro: las mismas que en un /30, con red y difusión incluidas',
+        'Dos: 10.20.255.0 y 10.20.255.1, sin reservar dirección de red ni de difusión',
       ],
       answer: 3,
       explain:

@@ -118,7 +118,7 @@ DN de su padre:      OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example`,
         q: '¿Cuál es el RDN de la entrada `CN=svc-nominas,OU=Cuentas de servicio,DC=ad,DC=arcedo,DC=example`?',
         choices: [
           '`DC=ad,DC=arcedo,DC=example`, porque es la parte que identifica el dominio',
-          '`CN=svc-nominas`, porque el primer RDN de la cadena es el de la propia entrada',
+          '`CN=svc-nominas`: el primer RDN de la cadena es el de la entrada',
           '`OU=Cuentas\\ de\\ servicio`, que además necesita escapar sus espacios',
           'El DN entero, porque en LDAP RDN y DN son lo mismo',
         ],
@@ -197,7 +197,7 @@ DN de su padre:      OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example`,
         q: 'Un servidor recibe un Bind simple con el DN `CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example` y la contraseña vacía, y lo acepta. ¿Qué estado tiene la sesión según la RFC 4513?',
         choices: [
           'Anónimo: es un bind no autenticado y el DN solo queda para las trazas',
-          'Autenticada como Ana Ruiz, porque el DN existe',
+          'Autenticada como Ana Ruiz, porque el DN existe y el servidor ha aceptado el Bind',
           'Autenticada como Ana Ruiz, pero solo con permisos de lectura',
           'Ninguno: el servidor está obligado a cerrar la conexión',
         ],
@@ -261,7 +261,7 @@ Respuesta
         q: 'Una búsqueda con base `OU=Personal,DC=ad,DC=arcedo,DC=example` y ámbito `singleLevel` (1), ¿qué entradas puede devolver?',
         choices: [
           'Solo la entrada `OU=Personal`',
-          '`OU=Personal` y sus hijos inmediatos, `OU=Sede` y `OU=Oficinas`',
+          '`OU=Personal` y sus hijos inmediatos, `OU=Sede` y `OU=Oficinas`, pero no los nietos',
           'Todo el subárbol, Ana Ruiz incluida',
           'Solo los hijos inmediatos, `OU=Sede` y `OU=Oficinas`, sin la base',
         ],
@@ -335,10 +335,10 @@ Respuesta
       q: {
         q: '¿Qué afirmación sobre el puerto 636 es correcta?',
         choices: [
-          'Lo define la RFC 4511 como el puerto de LDAP sobre TLS',
+          'Lo define la RFC 4511 como el puerto de LDAP sobre TLS, junto al 389 sin cifrar',
           'Lo define la RFC 4516 junto con el esquema `ldaps://`',
-          'Está registrado en IANA como `ldaps`, sin referencia a una RFC; el TLS normalizado de LDAPv3 es StartTLS sobre el 389',
-          'Ya no se usa: la RFC 8996 lo retiró junto con TLS 1.0 y 1.1',
+          'Lo registra IANA como `ldaps`, sin RFC; el TLS normalizado de LDAPv3 es StartTLS',
+          'Ya no se usa: la RFC 8996 lo retiró junto con TLS 1.0 y 1.1, y solo queda StartTLS',
         ],
         answer: 2,
         explain:
@@ -399,7 +399,7 @@ Respuesta
         'Según la RFC 4512, ¿qué ocurre si se intenta añadir una clase auxiliar a una entrada cuya clase estructural no tiene regla de contenido del DIT (DIT content rule)?',
       choices: [
         'Se añade sin más, porque las clases auxiliares pueden ir y venir siempre',
-        'No se puede: sin regla de contenido, la entrada no admite ninguna clase auxiliar',
+        'No se puede: sin regla de contenido, no admite ninguna clase auxiliar',
         'Se añade y sustituye a la clase estructural de la entrada',
         'Se añade, pero solo si la clase auxiliar deriva de `top`',
       ],
@@ -429,7 +429,7 @@ Respuesta
         'Un servidor LDAP recibe un Bind con versión 2 y no la admite. ¿Qué hace, según la RFC 4511?',
       choices: [
         'Responde `protocolError` (2): en LDAPv3 no hay negociación de versión',
-        'Negocia automáticamente la versión 3 y responde `success` (0)',
+        'Negocia automáticamente la versión 3 con el cliente y responde `success` (0)',
         'Responde `authMethodNotSupported` (7)',
         'Envía una notificación de desconexión con `strongerAuthRequired`',
       ],
@@ -443,7 +443,7 @@ Respuesta
       prompt:
         'Una aplicación localiza a la persona con el filtro `(userPrincipalName=` + lo tecleado + `)`. Alguien escribe `ana*`. ¿Qué valor debería haber puesto la aplicación en el filtro, según la RFC 4515?',
       choices: [
-        '`ana*`, porque el asterisco es un carácter válido en un UPN',
+        '`ana*`, porque el asterisco es un carácter válido dentro de un UPN',
         '`ana\\*`, con la barra delante como en un DN',
         '`ana\\2a`, el asterisco escapado como barra invertida y su valor hexadecimal',
         '`(!(ana*))`, para negar la búsqueda por subcadenas',
@@ -459,9 +459,9 @@ Respuesta
         'Según la RFC 4513, ¿qué diferencia hay entre el bind anónimo y el bind no autenticado?',
       choices: [
         'Ninguna: son dos nombres del mismo mecanismo',
-        'El anónimo lleva nombre y contraseña vacíos; el no autenticado lleva un DN con la contraseña vacía, y los dos terminan en estado anónimo',
-        'El no autenticado usa SASL ANONYMOUS y el anónimo, el método simple',
-        'El no autenticado autentica a la persona sin contraseña si el DN existe',
+        'El anónimo lleva nombre y contraseña vacíos; el no autenticado, un DN con contraseña vacía, y ambos acaban en estado anónimo',
+        'El no autenticado usa SASL ANONYMOUS y el anónimo, el método simple con nombre vacío',
+        'El no autenticado da por autenticada a la persona sin contraseña si su DN existe en el directorio',
       ],
       answer: 1,
       explain:
@@ -473,10 +473,10 @@ Respuesta
       prompt:
         'NOM-APP hace Bind como `svc-nominas`, busca a una persona y después hace Bind con el DN de esa persona en la misma sesión. Quiere buscar a la siguiente. ¿Qué tiene que tener en cuenta, según la RFC 4511?',
       choices: [
-        'Nada: la sesión conserva las dos identidades y usa la de más privilegios',
-        'Que tiene que hacer Unbind y Bind de nuevo, porque Unbind deshace solo el último Bind',
+        'Nada: la sesión conserva las dos identidades y, en cada operación, usa la que tenga más privilegios',
+        'Que tiene que hacer Unbind y Bind de nuevo, porque Unbind deshace solo el último Bind y devuelve la sesión a `svc-nominas`',
         'Que la segunda búsqueda fallará con `referral` (10)',
-        'Que el segundo Bind sustituyó la autenticación anterior: la sesión es ahora la de la persona, y para buscar hay que volver a autenticarse como `svc-nominas` o usar otra sesión',
+        'Que el segundo Bind sustituyó al primero: para buscar hace falta otro Bind como `svc-nominas` u otra sesión',
       ],
       answer: 3,
       explain:
@@ -505,8 +505,8 @@ Respuesta
       choices: [
         'Base `DC=ad,DC=arcedo,DC=example`, ámbito `wholeSubtree` y filtro `(objectClass=*)`',
         'Base vacía, ámbito `wholeSubtree` y filtro `(objectClass=subschema)`',
-        'Base vacía (el DSE raíz), ámbito `baseObject` y filtro `(objectClass=*)`, y se leen `namingContexts` y `supportedSASLMechanisms`',
-        'Un Compare sobre el atributo `supportedLDAPVersion`',
+        'Base vacía (el DSE raíz), ámbito `baseObject` y filtro `(objectClass=*)`',
+        'Un Compare sobre el atributo `supportedLDAPVersion` del DSE raíz',
       ],
       answer: 2,
       explain:

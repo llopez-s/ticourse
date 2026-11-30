@@ -114,7 +114,7 @@ ADC  ->  SEDE1 10.20.72.91:443   (TLS de nuevo: recifrado hacia el servidor)
           '198.51.100.200, porque el primer elemento de la lista es siempre el cliente original',
           '10.20.72.70, porque es la IP virtual por la que entró la petición',
           'Ninguna: X-Forwarded-For está prohibida desde la RFC 7239',
-          '192.0.2.43, la última, que es la que escribió el ADC; la primera pudo traerla el propio cliente',
+          '192.0.2.43, la última, que es la única que escribió el ADC',
         ],
         answer: 3,
         explain:
@@ -191,8 +191,8 @@ Versión 2 (binaria):
         q: 'El Consorcio publica la sede electrónica para ciudadanos que llegan desde todo tipo de redes, incluidos ayuntamientos que salen a Internet con una sola dirección pública. ¿Por qué es mejor la cookie insertada por el ADC que la persistencia por IP de origen?',
         choices: [
           'Porque la cookie insertada no necesita que el ADC termine TLS',
-          'Porque la RFC 6265 obliga a los balanceadores a usar cookies para la persistencia',
-          'Porque reconoce a cada navegador, mientras que por IP todos los usuarios tras un mismo NAT irían al mismo servidor',
+          'Porque la RFC 6265 obliga a los balanceadores a usar cookies, y no la IP, cuando necesitan persistencia',
+          'Porque distingue cada navegador; por IP, todos los usuarios tras un mismo NAT irían al mismo servidor',
           'Porque la persistencia por IP solo funciona con IPv6',
         ],
         answer: 2,
@@ -219,7 +219,7 @@ Versión 2 (binaria):
         q: 'SEDE1 se apaga por una avería. Un ciudadano con la cookie de persistencia que apunta a SEDE1 envía su siguiente petición. ¿Qué ocurre, con la configuración actual del Consorcio?',
         choices: [
           'El ADC lo manda a SEDE2 y su trámite continúa, porque la cookie de persistencia guarda la sesión de la aplicación',
-          'El ADC lo manda a SEDE2, pero SEDE2 no tiene su sesión, que estaba en la memoria de SEDE1: tiene que volver a identificarse',
+          'El ADC lo manda a SEDE2, pero su sesión estaba en la memoria de SEDE1 y debe volver a identificarse',
           'El ADC espera a que SEDE1 vuelva, porque la persistencia por cookie no admite otro servidor',
           'El navegador borra la cookie y pide otra dirección IP al DNS',
         ],
@@ -272,10 +272,10 @@ Versión 2 (binaria):
       prompt:
         '¿Qué afirmación sobre X-Forwarded-For es correcta?',
       choices: [
-        'No es estándar: la RFC 7239 la describe como cabecera no estándar y define Forwarded en su lugar; además, solo es fiable lo que añadió un proxy de confianza',
-        'La define la RFC 7239 y por eso los servidores pueden confiar en su primer elemento',
-        'La define la especificación del protocolo PROXY de HAProxy',
-        'Solo puede contener direcciones IPv4',
+        'No es estándar (la RFC 7239 define Forwarded) y solo es fiable lo que añadió un proxy de confianza',
+        'La define la RFC 7239 y por eso los servidores pueden confiar en su primer elemento, el del cliente',
+        'La define la especificación del protocolo PROXY de HAProxy, en su versión de texto',
+        'Solo puede contener direcciones IPv4; para IPv6 hay que usar Forwarded',
       ],
       answer: 0,
       explain:
@@ -287,10 +287,10 @@ Versión 2 (binaria):
       prompt:
         '¿Qué es el protocolo PROXY v2 y cuándo se usa?',
       choices: [
-        'Una cabecera HTTP de la RFC 7239 para pasar la IP del cliente a través de un proxy inverso',
-        'Una especificación de HAProxy, binaria, que antepone las direcciones originales al principio de cada conexión; la usa sobre todo un balanceador de capa 4 que quiere que el servidor conozca la IP del cliente',
+        'Una cabecera HTTP de la RFC 7239 para pasar la IP del cliente a través de un proxy inverso o de un balanceador',
+        'Una especificación binaria de HAProxy que antepone las direcciones originales a la conexión; típica en capa 4',
         'Un estándar IETF de texto, de como máximo 107 caracteres, que el servidor detecta automáticamente',
-        'La versión del protocolo HTTP que usan los balanceadores entre sí',
+        'La versión del protocolo HTTP que usan los balanceadores entre sí para intercambiar el estado',
       ],
       answer: 1,
       explain:
@@ -302,10 +302,10 @@ Versión 2 (binaria):
       prompt:
         'Una organización balancea su aplicación con persistencia por IP de origen. Un día descubre que casi toda la carga cae en un solo servidor. ¿Cuál es la causa más probable?',
       choices: [
-        'Que los clientes usan TLS 1.3 y el identificador de sesión ya no existe',
-        'Que el balanceador inserta una cookie de sesión que el navegador borra al cerrarse',
+        'Que los clientes usan TLS 1.3 y el identificador de sesión en el que se apoyaba ya no existe',
+        'Que el balanceador inserta una cookie de sesión que el navegador borra al cerrarse, y cada visita vuelve a empezar',
         'Que la cabecera Host de las peticiones es siempre la misma',
-        'Que muchos usuarios llegan desde unas pocas direcciones por estar detrás de NAT, y la persistencia por IP los manda a todos al mismo miembro',
+        'Que muchos usuarios comparten unas pocas direcciones tras un NAT y la persistencia los manda al mismo miembro',
       ],
       answer: 3,
       explain:
@@ -317,10 +317,10 @@ Versión 2 (binaria):
       prompt:
         'En HAProxy (valor del fabricante), ¿qué diferencia hay entre «cookie SRV insert» y «cookie SRV prefix»?',
       choices: [
-        'Con insert, HAProxy añade su propia cookie de persistencia; con prefix, antepone el identificador del servidor a una cookie que ya crea la aplicación y lo quita en las peticiones',
-        'Con insert la cookie caduca a los 7 días; con prefix, al cerrar el navegador',
-        'Con insert la cookie la crea la aplicación; con prefix, la crea HAProxy',
-        'Las dos son iguales; prefix es el nombre antiguo de insert',
+        'Con insert, HAProxy añade su cookie; con prefix, antepone el identificador del servidor a la de la aplicación',
+        'Con insert la cookie caduca a los 7 días; con prefix, en cuanto el usuario cierra el navegador',
+        'Con insert la cookie la crea la aplicación y HAProxy solo la lee; con prefix, la crea el propio balanceador',
+        'Las dos son iguales; prefix es el nombre antiguo de insert, que se mantiene por compatibilidad',
       ],
       answer: 0,
       explain:
@@ -333,8 +333,8 @@ Versión 2 (binaria):
         'Un balanceador persiste por cookie. El servidor que guardaba en memoria la sesión de un usuario se avería. ¿Qué cambio de diseño evita que el usuario pierda su sesión en un caso así?',
       choices: [
         'Cambiar a persistencia por IP de origen, que sobrevive a la caída del servidor',
-        'Alargar la caducidad de la cookie de persistencia',
-        'Guardar las sesiones en un almacén compartido por todos los servidores, para que cualquiera pueda atender cualquier petición',
+        'Alargar la caducidad de la cookie de persistencia para que dure más que la avería',
+        'Guardar las sesiones en un almacén compartido por todos los servidores',
         'Activar el protocolo PROXY entre el balanceador y los servidores',
       ],
       answer: 2,
@@ -347,8 +347,8 @@ Versión 2 (binaria):
       prompt:
         'En el ADC del Consorcio, el grupo sede tiene persistencia por cookie insertada y el grupo www no tiene persistencia. ¿Por qué esa diferencia?',
       choices: [
-        'Porque el grupo www usa el puerto 80 y la persistencia solo funciona en el 443',
-        'Porque la aplicación de la sede guarda la sesión en la memoria de cada servidor, mientras que la web informativa no tiene sesión de usuario que conservar',
+        'Porque el grupo www usa el puerto 80 y la persistencia por cookie solo funciona sobre el 443 con TLS',
+        'Porque la sede guarda la sesión en la memoria de cada servidor y la web informativa no tiene sesión',
         'Porque la RFC 6265 prohíbe las cookies en sitios de categoría BÁSICA',
         'Porque el grupo www está detrás del NAT de los 200 puestos de la sede',
       ],

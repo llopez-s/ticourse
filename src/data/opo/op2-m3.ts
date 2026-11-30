@@ -90,7 +90,7 @@ export const OP2_M3: Module = {
         q: 'Una VPN de cliente con IKEv2 autentica a cada persona con EAP. Según la RFC 7296, ¿qué tiene que hacer además la pasarela?',
         choices: [
           'Nada más: EAP sustituye a cualquier otra autenticación en los dos sentidos',
-          'Autenticarse ella misma con una firma de clave pública, porque EAP debe ir acompañado de esa autenticación del respondedor',
+          'Autenticarse también ella, con una firma de clave pública',
           'Repetir el intercambio IKE_SA_INIT por cada mensaje EAP',
           'Pasar a TCP 4500, porque EAP no funciona sobre UDP',
         ],
@@ -161,10 +161,10 @@ export const OP2_M3: Module = {
       q: {
         q: 'Un sistema con sus dimensiones C, I, T y A en nivel BAJO dará acceso desde casa a parte del personal. ¿Qué exige op.acc.6?',
         choices: [
-          'Solo contraseñas (R1), porque el nivel es BAJO',
-          'R5 Registro y nada más, porque el acceso es remoto',
+          'Solo contraseñas (R1), porque en nivel BAJO no se exige ningún refuerzo más',
+          'R5 Registro y nada más, porque el acceso remoto se controla registrando cada conexión',
           'Nada: op.acc.6 se aplica solo a sistemas de categoría ALTA',
-          'Un mecanismo a elegir entre R1 y R4, más R8 (doble factor desde zonas no controladas) y R9 (acceso remoto)',
+          'Uno de R1 a R4, más R8 (doble factor desde zonas no controladas) y R9',
         ],
         answer: 3,
         explain:
@@ -219,7 +219,7 @@ export const OP2_M3: Module = {
       q: {
         q: 'En una arquitectura de confianza cero según la SP 800-207, ¿qué componente decide conceder, denegar o revocar un acceso y deja constancia de esa decisión?',
         choices: [
-          'El motor de políticas (Policy Engine), que forma parte del PDP junto con el administrador de políticas',
+          'El motor de políticas (Policy Engine), parte del PDP',
           'El PEP, que es quien abre y cierra las conexiones',
           'El agente instalado en el equipo del usuario',
           'La pasarela VPN, que sigue siendo el punto de decisión',
@@ -258,7 +258,7 @@ export const OP2_M3: Module = {
         choices: [
           'TCP 3389, el de RDP, porque la pasarela solo reenvía ese puerto',
           'UDP 500 y 4500, como cualquier VPN',
-          'TCP 443 y UDP 3391',
+          'TCP 443 (HTTPS) y UDP 3391 hacia la pasarela',
           'TCP 4500, porque la pasarela encapsula RDP en TCP',
         ],
         answer: 2,
@@ -310,7 +310,7 @@ export const OP2_M3: Module = {
         'Una VPN de cliente con IKEv2 autentica a las personas con EAP. ¿Cuántos mensajes tiene el ejemplo mínimo de la RFC 7296 para ese caso?',
       choices: [
         '8: un intercambio IKE_SA_INIT y tres IKE_AUTH',
-        '4: un intercambio IKE_SA_INIT y uno IKE_AUTH',
+        '4: un intercambio IKE_SA_INIT y otro IKE_AUTH, como sin EAP',
         '6: los mismos 4 más el intercambio de COOKIE',
         '2: EAP va entero dentro de IKE_SA_INIT',
       ],
@@ -337,9 +337,9 @@ export const OP2_M3: Module = {
       domain: 'Infraestructuras de comunicaciones',
       prompt: '¿Qué afirmación sobre WireGuard se apoya en su documentación oficial?',
       choices: [
-        'Es un estándar de la IETF y su puerto por defecto normativo es el 51820',
-        'Negocia los algoritmos con el par, como IKEv2',
-        'No es un estándar de la IETF, fija sus algoritmos y en su documento técnico Rekey-After-Time vale 120 s y Reject-After-Time 180 s',
+        'Es un estándar de la IETF, publicado como RFC, y su puerto por defecto normativo es el 51820',
+        'Negocia los algoritmos con el par en cada saludo, como hace IKEv2 en IKE_SA_INIT',
+        'No es un estándar de la IETF, fija sus algoritmos y usa Rekey-After-Time 120 s y Reject-After-Time 180 s',
         'Funciona sobre TCP y renueva claves una vez al día',
       ],
       answer: 2,
@@ -352,10 +352,10 @@ export const OP2_M3: Module = {
       prompt:
         'Un equipo de teletrabajo con túnel dividido navega por una wifi pública mientras está conectado a la red corporativa. ¿Qué riesgo señala la NIST SP 800-46r2?',
       choices: [
-        'Que el equipo haga de puente entre una red de confianza y otra que no lo es, y que la organización no pueda examinar buena parte del tráfico',
+        'Que el equipo haga de puente entre redes y no se pueda examinar parte del tráfico',
         'Que la VPN pase automáticamente a TCP 4500 y se corte',
-        'Que el túnel dividido obligue a reautenticar cada 30 minutos',
-        'Ninguno: la SP 800-46r2 lo recomienda precisamente en redes públicas',
+        'Que el túnel dividido obligue a reautenticar cada 30 minutos mientras se use una red pública',
+        'Ninguno: la SP 800-46r2 lo recomienda precisamente en redes públicas, para no saturar la VPN',
       ],
       answer: 0,
       explain:
@@ -382,9 +382,9 @@ export const OP2_M3: Module = {
       prompt: '¿Qué relación hay entre la NIST SP 800-207 y el término ZTNA?',
       choices: [
         'La SP 800-207 define ZTNA como sustituto de la VPN de acceso remoto',
-        'ZTNA es el nombre que la SP 800-207 da al Policy Enforcement Point',
+        'ZTNA es el nombre que la SP 800-207 da al Policy Enforcement Point cuando está en la nube',
         'La SP 800-207 obliga a usar ZTNA en lugar del modelo de enclave',
-        'La SP 800-207 no usa el término; ZTNA es de analistas y fabricantes, y Mplify 117.1 recoge su definición y la de Gartner',
+        'La SP 800-207 no usa el término; ZTNA viene de analistas y fabricantes',
       ],
       answer: 3,
       explain:
@@ -397,9 +397,9 @@ export const OP2_M3: Module = {
         'Según la NIST SP 800-46r2, ¿qué caracteriza al escritorio remoto indirecto?',
       choices: [
         'El cliente se conecta directamente al equipo interno por el puerto 3389',
-        'La conexión pasa por un servidor intermedio cuya seguridad es crítica, porque autentica y ve el tráfico entre las dos conexiones',
-        'Los cortafuegos del perímetro pueden inspeccionar el contenido de la sesión',
-        'Solo puede usarse dentro de una VPN IPsec',
+        'Pasa por un servidor intermedio, de seguridad crítica: autentica y ve el tráfico',
+        'Los cortafuegos del perímetro pueden inspeccionar el contenido de la sesión aunque vaya cifrada',
+        'Solo puede usarse dentro de una VPN IPsec, que es la que hace de intermediario',
       ],
       answer: 1,
       explain:

@@ -87,9 +87,9 @@ Lectura:
       q: {
         q: 'Dos conmutadores quedan unidos por dos cables en paralelo, sin árbol de expansión ni agregación de enlaces. Un PC envía una petición de difusión. ¿Qué ocurre y por qué?',
         choices: [
-          'La trama circula indefinidamente y se multiplica, porque la trama Ethernet no tiene un campo TTL que la haga caducar',
-          'La trama da 255 vueltas y se descarta al agotarse su TTL',
-          'El segundo cable se desactiva solo, porque Ethernet detecta el bucle mediante CSMA/CD',
+          'Circula sin fin y se multiplica, porque la trama Ethernet no tiene un TTL que la haga caducar',
+          'La trama da 255 vueltas por el bucle y los conmutadores la descartan al agotarse su TTL',
+          'El segundo cable se desactiva solo, porque Ethernet detecta el bucle gracias a su mecanismo CSMA/CD',
           'No ocurre nada: los conmutadores nunca reenvían difusiones entre sí',
         ],
         answer: 0,
@@ -138,9 +138,9 @@ Lectura:
         q: 'Dos PC están conectados al mismo conmutador, con las direcciones 10.20.10.21/24 y 10.20.10.37/24. El puerto del primero es de acceso en la VLAN 10 y el del segundo, de acceso en la VLAN 20. El conmutador tiene activado el encaminamiento entre VLAN. No se responden al ping. ¿Cuál es la causa?',
         choices: [
           'Falta una ruta estática entre las dos VLAN',
-          'El árbol de expansión ha bloqueado uno de los dos puertos de acceso',
-          'Las máscaras no coinciden y cada PC cree que el otro está en una red remota',
-          'Cada PC cree que el otro está en su misma subred y lo busca con ARP, pero esa difusión no sale de su VLAN',
+          'El árbol de expansión ha bloqueado uno de los dos puertos de acceso para evitar un bucle',
+          'Las máscaras no coinciden, así que cada PC cree que el otro está en una red remota y se lo envía a su puerta de enlace',
+          'Cada PC cree que el otro está en su subred y lo busca con ARP, pero esa difusión no sale de su VLAN',
         ],
         answer: 3,
         explain:
@@ -198,9 +198,9 @@ interfaz G0.20
       q: {
         q: 'Un servidor de copias se une a un conmutador mediante un LAG de dos enlaces de 1 Gbit/s negociado con LACP. Una única copia entre ese servidor y otro equipo nunca pasa de 1 Gbit/s aproximadamente. ¿Por qué?',
         choices: [
-          'Porque LACP mantiene uno de los dos enlaces en reserva y solo lo usa si el otro cae',
-          'Porque el reparto de carga se hace por flujo: todas las tramas de una misma conversación salen por el mismo enlace miembro',
-          'Porque el árbol de expansión bloquea uno de los dos enlaces para evitar el bucle',
+          'Porque LACP mantiene uno de los dos enlaces en reserva y solo lo activa si el otro cae o se desconecta',
+          'Porque el reparto es por flujo: todas las tramas de una conversación salen por el mismo enlace miembro',
+          'Porque el árbol de expansión bloquea uno de los dos enlaces para evitar el bucle entre servidor y conmutador',
           'Porque la etiqueta 802.1Q limita la velocidad del enlace troncal',
         ],
         answer: 1,
@@ -271,10 +271,10 @@ interfaz G0.20
       prompt:
         'Tres conmutadores forman un triángulo con STP. Sus identificadores son: SW-A, prioridad 32768 y MAC 00:00:5e:00:53:0c; SW-B, prioridad 32768 y MAC 00:00:5e:00:53:03; SW-C, prioridad 4096 y MAC 00:00:5e:00:53:9f. ¿Cuál se elige como puente raíz?',
       choices: [
-        'SW-C, porque tiene la prioridad más baja y la prioridad se compara antes que la MAC',
-        'SW-B, porque tiene la dirección MAC más baja',
-        'SW-A, porque es el primero que envía BPDU',
-        'SW-C, porque tiene la dirección MAC más alta',
+        'SW-C: tiene la prioridad más baja, y la prioridad se compara antes que la MAC',
+        'SW-B, porque tiene la dirección MAC más baja y la MAC es lo primero que se compara',
+        'SW-A, porque es el primero que envía BPDU al arrancar el triángulo',
+        'SW-C, porque tiene la dirección MAC más alta de los tres conmutadores',
       ],
       answer: 0,
       explain:
@@ -302,8 +302,8 @@ interfaz G0.20
         'En el Consorcio de Arcedo, el PC-1 (10.20.10.21/24) está en un puerto de acceso de la VLAN 10 del conmutador de la planta 1, y el PC-2 (10.20.10.37/24), en un puerto de acceso de la VLAN 10 del conmutador de la planta 2. Los dos conmutadores se unen por un troncal 802.1Q cuya lista de VLAN permitidas es 20, 30 y 99 en ambos extremos, con la VLAN nativa 999. Cada PC responde al ping de otros equipos de su misma planta, pero no se ven entre sí. ¿Cuál es la causa más probable?',
       choices: [
         'Los dos PC están en subredes distintas y necesitan una puerta de enlace',
-        'La VLAN nativa no coincide en los dos extremos del troncal',
-        'La VLAN 10 no está en la lista de VLAN permitidas del troncal, así que sus tramas no cruzan de una planta a otra',
+        'La VLAN nativa no coincide en los dos extremos del troncal y las tramas se pierden al cruzar',
+        'La VLAN 10 no está permitida en el troncal, así que sus tramas no pasan de una planta a otra',
         'RSTP mantiene el troncal en estado de descarte',
       ],
       answer: 2,
@@ -318,7 +318,7 @@ interfaz G0.20
         'Otra red, no la del Consorcio: la sede de un organismo pasa de 4 a 30 VLAN y el tráfico entre ellas (usuarios hacia servidores, copias de seguridad) crece mucho. Hoy las comunica un encaminador con subinterfaces unido al conmutador por un único enlace troncal de 1 Gbit/s, que está saturado. ¿Qué diseño resuelve mejor el problema?',
       choices: [
         'Encaminar entre VLAN en un conmutador de capa 3, con una SVI por VLAN como puerta de enlace',
-        'Crear una subinterfaz adicional en el encaminador por cada VLAN nueva',
+        'Crear una subinterfaz adicional en el encaminador por cada VLAN nueva, sobre el mismo troncal',
         'Unificar todos los equipos en una sola VLAN para que no haga falta encaminar',
         'Activar RSTP en el enlace troncal para que converja más deprisa',
       ],
@@ -333,9 +333,9 @@ interfaz G0.20
         'Un atacante conectado a un puerto de acceso envía tramas con dos etiquetas 802.1Q para alcanzar una VLAN que no es la suya (doble etiquetado). ¿Qué medida de diseño impide directamente este ataque?',
       choices: [
         'Reducir el tiempo de envejecimiento de la tabla MAC',
-        'Dar a todos los conmutadores la misma prioridad de árbol de expansión',
+        'Dar a todos los conmutadores la misma prioridad de árbol de expansión en todas las VLAN',
         'Agregar los enlaces troncales con LACP',
-        'Usar como VLAN nativa de los troncales una VLAN sin equipos, distinta de cualquier VLAN de usuario',
+        'Usar como nativa de los troncales una VLAN sin equipos, distinta de las de usuario',
       ],
       answer: 3,
       explain:
@@ -349,8 +349,8 @@ interfaz G0.20
         'En el CPD del Consorcio, dos conmutadores se unen con cuatro enlaces de 10 Gbit/s agrupados mediante LACP. ¿Qué afirmación describe correctamente el resultado?',
       choices: [
         'El árbol de expansión bloquea tres de los cuatro enlaces y deja uno activo',
-        'El grupo se ve como un único enlace lógico; reparte los flujos entre los cuatro enlaces, pero un flujo individual no supera los 10 Gbit/s',
-        'Cualquier transferencia individual alcanza 40 Gbit/s, porque sus tramas se reparten entre los cuatro enlaces',
+        'El grupo es un único enlace lógico que reparte los flujos entre los cuatro, pero un flujo no pasa de 10 Gbit/s',
+        'Cualquier transferencia individual alcanza 40 Gbit/s, porque sus tramas se reparten por turnos entre los cuatro enlaces',
         'LACP solo funciona si los cuatro enlaces pertenecen a VLAN distintas',
       ],
       answer: 1,

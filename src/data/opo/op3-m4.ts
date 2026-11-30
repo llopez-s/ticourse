@@ -42,10 +42,10 @@ export const OP3_M4: Module = {
       q: {
         q: 'Durante un incidente, el analista compara los registros del cortafuegos, del proxy y de un servidor del CPD y ve que la misma conexión aparece con minutos de diferencia en cada uno. ¿Qué es lo primero que pone en duda?',
         choices: [
-          'Que el cortafuegos esté filtrando el tráfico correcto',
+          'Que el cortafuegos esté filtrando el tráfico correcto y no deje pasar conexiones de más',
           'Que el proxy esté registrando todas las conexiones',
-          'Que los tres equipos tengan el reloj sincronizado con la misma fuente de hora',
-          'Que el servidor tenga activado el registro de auditoría',
+          'Que los tres relojes estén sincronizados con la misma fuente de hora',
+          'Que el servidor tenga activado el registro de auditoría para esas conexiones',
         ],
         answer: 2,
         explain:
@@ -118,10 +118,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       q: {
         q: 'Un cliente NTP calcula un desfase de 300 ms respecto de su servidor. Según la RFC 5905, ¿cómo corrige su reloj?',
         choices: [
-          'Ajusta el reloj de forma gradual, porque el desfase es pequeño',
-          'Da un salto de hora si el desfase persiste, porque supera los 125 ms pero no los 1000 s',
+          'Ajusta el reloj de forma gradual, porque el desfase es pequeño y no merece un salto',
+          'Da un salto de hora si el desfase persiste, porque pasa de 125 ms sin llegar a 1000 s',
           'Deja de usar ese servidor, porque el desfase indica un Kiss-o\'-Death',
-          'Sale con un diagnóstico, porque el desfase supera el umbral de pánico',
+          'Sale con un diagnóstico, porque el desfase supera el umbral de pánico que fija la RFC 5905',
         ],
         answer: 1,
         explain:
@@ -188,10 +188,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       q: {
         q: 'Un técnico dice: «Activar NTS es poner NTP dentro de TLS, así que hay que abrir el TCP 4460 y cerrar el UDP 123». ¿Qué falla en su razonamiento?',
         choices: [
-          'Nada: con NTS toda la sincronización pasa a TCP 4460',
-          'Por TLS en TCP 4460 solo va el establecimiento de claves (NTS-KE); la hora sigue por UDP 123, con campos de extensión autenticados',
+          'Nada: con NTS toda la sincronización pasa a TCP 4460 y el UDP 123 queda sin uso',
+          'Por TLS (TCP 4460) solo va NTS-KE, el establecimiento de claves; la hora sigue por UDP 123, autenticada',
           'NTS usa DTLS sobre UDP 4460 y el TCP 4460 no interviene',
-          'NTS solo funciona en modo difusión, así que el UDP 123 no hace falta',
+          'NTS solo funciona en modo difusión, así que el UDP 123 ya no hace falta y basta con abrir el TCP 4460',
         ],
         answer: 1,
         explain:
@@ -263,10 +263,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       domain: 'Servicios de red',
       prompt: '¿Qué afirmación sobre la tolerancia de hora de Kerberos es correcta?',
       choices: [
-        'La RFC 4120 fija una tolerancia obligatoria de 5 minutos para todas las implementaciones',
+        'La RFC 4120 fija una tolerancia obligatoria de 5 minutos para todas las implementaciones, sin margen de configuración',
         'En Active Directory la tolerancia no puede superar los 5 minutos',
-        'La RFC 4120 deja la tolerancia configurable, del orden de 5 minutos; los 5 minutos por defecto de Active Directory los fija Microsoft en la Default Domain Policy',
-        'Kerberos solo comprueba la diferencia de hora cuando el controlador de dominio usa NTS',
+        'La RFC 4120 la deja configurable, del orden de 5 minutos; los 5 por defecto de Active Directory los fija Microsoft',
+        'Kerberos solo comprueba la diferencia de hora cuando el controlador de dominio usa NTS para sincronizarse',
       ],
       answer: 2,
       explain:
@@ -277,10 +277,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       domain: 'Servicios de red',
       prompt: '¿Qué protege NTS (RFC 8915) y cómo?',
       choices: [
-        'Todos los modos de NTP, metiendo los paquetes NTP dentro de una sesión TLS en el puerto 123',
-        'El modo cliente-servidor de NTP: las claves se establecen por TLS 1.3 o posterior en TCP 4460 (NTS-KE) y la hora sigue por UDP 123 con campos de extensión autenticados',
+        'Todos los modos de NTP, porque mete los paquetes NTP dentro de una sesión TLS que se abre en el puerto 123',
+        'El modo cliente-servidor: NTS-KE fija las claves por TLS 1.3 o posterior (TCP 4460) y la hora va por UDP 123 autenticada',
         'Solo el modo de difusión, firmando los paquetes con la clave de Kerberos',
-        'El modo cliente-servidor, cifrando la hora con TLS 1.2 en TCP 123',
+        'El modo cliente-servidor, cifrando la hora con TLS 1.2 en una conexión TCP al puerto 123',
       ],
       answer: 1,
       explain:
@@ -292,10 +292,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       prompt:
         'El Consorcio quiere que toda su red tenga la misma hora y que solo dos equipos salgan a Internet por NTP. Con los servidores internos 10.20.72.41 y 10.20.72.42 y el dominio ad.arcedo.example, ¿qué diseño cumple ambas cosas y respeta la jerarquía de Windows?',
       choices: [
-        'Todos los equipos, incluidos los controladores de dominio, se sincronizan directamente con servidores públicos de referencia',
-        'Los servidores internos se sincronizan con los controladores de dominio, y los controladores con los puestos',
+        'Todos los equipos, incluidos los controladores de dominio, se sincronizan directamente con servidores públicos de referencia en Internet',
+        'Los servidores internos se sincronizan con los controladores de dominio, y los controladores con los puestos de trabajo',
         'Cada equipo del dominio se configura a mano contra time.windows.com y los conmutadores contra los servidores internos',
-        'Los servidores internos se sincronizan con fuentes públicas; el emulador de PDC con ellos; el dominio sigue su jerarquía y el resto de equipos apunta a los dos servidores internos',
+        'Los servidores internos, con fuentes públicas; el emulador de PDC, con ellos; el dominio, por su jerarquía; el resto, con los dos servidores internos',
       ],
       answer: 3,
       explain:
@@ -307,10 +307,10 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       prompt:
         'Un puesto de la VLAN 10 del Consorcio no puede iniciar sesión en el dominio aunque la contraseña es correcta. El registro muestra KRB_AP_ERR_SKEW y el reloj del puesto va 9 minutos atrasado respecto del controlador de dominio, que conserva la configuración por defecto. ¿Cuál es el diagnóstico?',
       choices: [
-        'La diferencia de hora supera la tolerancia de Kerberos (5 minutos por defecto en Active Directory, valor de Microsoft); hay que corregir la sincronización del puesto',
-        'La contraseña ha caducado y Kerberos lo indica con ese error',
+        'El desfase supera la tolerancia de Kerberos (en Active Directory, 5 minutos por defecto, valor de Microsoft): hay que resincronizar el puesto',
+        'La contraseña ha caducado y Kerberos lo indica con ese error, aunque el usuario la escriba bien',
         'El controlador de dominio no escucha en el puerto 88',
-        'La RFC 4120 impone 5 minutos y el error solo se resuelve reinstalando el puesto',
+        'La RFC 4120 impone una tolerancia fija de 5 minutos y el error solo se resuelve reinstalando el puesto en el dominio',
       ],
       answer: 0,
       explain:
@@ -322,7 +322,7 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       prompt: 'El Consorcio quiere que DHCP anuncie sus servidores NTP 10.20.72.41 y 10.20.72.42 a las impresoras y demás equipos que no son del dominio y toman su configuración por DHCP. ¿Qué opción de DHCPv4 tiene que usar?',
       choices: [
         'La opción 4, «Time Server»',
-        'La opción 6, servidores DNS',
+        'La opción 6, servidores de nombres DNS',
         'La opción 42, servidores NTP',
         'La opción 3, encaminador',
       ],
