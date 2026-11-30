@@ -77,12 +77,6 @@ export default function SectionPage() {
           >
             🖨️ Versión imprimible
           </Link>
-          <Link
-            to="/print/index"
-            className="rounded-lg border border-ink-600 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-ink-800"
-          >
-            Índice de términos
-          </Link>
         </div>
       )}
 

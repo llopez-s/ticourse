@@ -23,10 +23,14 @@ function variants(term: string): string[] {
   return list.map((v) => v.trim()).filter((v) => v.length >= 2);
 }
 
-function termRegex(term: string): RegExp | null {
-  const vs = variants(term);
-  if (!vs.length) return null;
-  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${vs.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'iu');
+/** Short all-caps acronyms (IR, TIP, PE) match case-sensitively, so «ir» in Spanish prose is not a hit. */
+const isAcronym = (v: string) => v.length <= 4 && v === v.toUpperCase() && v !== v.toLowerCase();
+
+function termTests(term: string): ((text: string) => boolean)[] {
+  return variants(term).map((v) => {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(v)}(?![\\p{L}\\p{N}])`, isAcronym(v) ? 'u' : 'iu');
+    return (text: string) => re.test(text);
+  });
 }
 
 /** Lesson label «S{n}·L{pos}»: section number from the id, position among its lessons in `modules`. */
@@ -44,21 +48,24 @@ export function lessonLabels(modules: Module[]): Map<string, string> {
 /** Alphabetical term index: where each glossary term appears in the lessons' prose. */
 export function buildIndex(modules: Module[], glossary: GlossaryEntry[]): IndexEntry[] {
   const labels = lessonLabels(modules);
+  // Block text and nearest heading are computed once per module, not once per term.
+  const prepared = modules.map((mod) => {
+    let heading: string | null = null;
+    const blocks: { text: string; heading: string | null }[] = [];
+    for (const b of mod.blocks) {
+      if (b.t === 'h') heading = b.text;
+      if (SEARCHED.has(b.t)) blocks.push({ text: blockText(b), heading });
+    }
+    return { mod, blocks };
+  });
   const entries: IndexEntry[] = [];
   for (const g of glossary) {
-    const re = termRegex(g.term);
-    if (!re) continue;
+    const tests = termTests(g.term);
+    if (!tests.length) continue;
     const refs: IndexRef[] = [];
-    for (const mod of modules) {
-      let heading: string | null = null;
-      for (const b of mod.blocks) {
-        if (b.t === 'h') heading = b.text;
-        if (!SEARCHED.has(b.t)) continue;
-        if (re.test(blockText(b))) {
-          refs.push({ moduleId: mod.id, lesson: labels.get(mod.id)!, heading });
-          break;
-        }
-      }
+    for (const { mod, blocks } of prepared) {
+      const hit = blocks.find((b) => tests.some((t) => t(b.text)));
+      if (hit) refs.push({ moduleId: mod.id, lesson: labels.get(mod.id)!, heading: hit.heading });
     }
     if (refs.length) entries.push({ term: g.term, refs });
   }

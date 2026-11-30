@@ -46,4 +46,15 @@ describe('buildIndex', () => {
     const m = mod('s1m1', [{ t: 'p', md: 'zeta alpha' }]);
     expect(buildIndex([m], [g('zeta'), g('alpha')]).map((e) => e.term)).toEqual(['alpha', 'zeta']);
   });
+  it('matches short acronyms case-sensitively but long forms case-insensitively', () => {
+    const m = mod('s1m1', [{ t: 'p', md: 'Hay que ir al sitio.' }]);
+    const m2 = mod('s1m2', [{ t: 'p', md: 'Una IR rápida; incident response manda.' }]);
+    const [e] = buildIndex([m, m2], [g('IR (Incident Response)')]);
+    expect(e.refs.map((r) => r.moduleId)).toEqual(['s1m2']);
+  });
+  it('escapes regex characters and finds hits inside heading blocks', () => {
+    const m = mod('s1m1', [{ t: 'h', text: 'APT28+29 (2016) en detalle' }]);
+    const [e] = buildIndex([m], [g('APT28+29 (2016)')]);
+    expect(e.refs[0]).toMatchObject({ moduleId: 's1m1', heading: 'APT28+29 (2016) en detalle' });
+  });
 });
