@@ -69,6 +69,23 @@ export default function SectionPage() {
         </Panel>
       )}
 
+      {section.track === 'gcti' && mods.length > 0 && (
+        <div className="mb-5 flex flex-wrap gap-2">
+          <Link
+            to={`/print/${section.id}`}
+            className="rounded-lg border border-ink-600 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-ink-800"
+          >
+            🖨️ Versión imprimible
+          </Link>
+          <Link
+            to="/print/index"
+            className="rounded-lg border border-ink-600 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-ink-800"
+          >
+            Índice de términos
+          </Link>
+        </div>
+      )}
+
       {/* lessons */}
       <h2 className="mb-2 text-sm font-bold uppercase tracking-wider text-slate-400">
         📖 Teoría
