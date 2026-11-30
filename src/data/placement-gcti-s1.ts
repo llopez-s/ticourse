@@ -103,7 +103,7 @@ export const S1_PLACEMENT: PlacementBlock = {
       choices: ['Active Defense', 'Passive Defense', 'Offense', 'Intelligence'],
       answer: 2,
       explain:
-        "Offense covers action taken against the adversary's own infrastructure; it sits at the far end of the scale and is nearly the exclusive territory of states that hold the legal authority to act. Active Defense is the tempting answer because this is the most active of the three proposals, but that category means analysts working inside terrain you own — the watching option here — not reaching into someone else's host.",
+        "Offense covers action taken against the adversary's own infrastructure, outside your own systems; it sits at the far end of the scale. Lee notes that the legality of a civilian organization acting against systems that are not its own is hotly disputed and, in his opinion, it cannot do so today within the spirit of the law. Active Defense is the tempting answer because this is the most active of the three proposals, but that category means analysts working inside terrain you own — the watching option here — not reaching into someone else's host.",
     },
     {
       id: 'pl-s1q8',
