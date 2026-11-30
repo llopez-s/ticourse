@@ -82,14 +82,14 @@ export const OP4_M2: Module = {
       q: {
         q: 'En un *backend* de HAProxy con `balance static-rr`, un técnico baja en caliente, sin recargar la configuración, el peso de un servidor que va sobrecargado. El reparto no cambia. ¿Por qué?',
         choices: [
-          'Porque el peso solo admite valores entre 1 y 10',
+          'Porque el peso solo admite valores entre 1 y 10 y cualquier otro valor se ignora',
           'Porque con un peso distinto de 1 HAProxy pasa automáticamente a `leastconn`',
-          'Porque cambiar pesos exige `mode http`',
-          'Porque `static-rr` es estático: cambiar el peso en caliente no surte efecto; con `roundrobin`, que es dinámico, sí lo haría',
+          'Porque cambiar pesos en caliente solo funciona en `mode http`',
+          'Porque `static-rr` es estático y no aplica un cambio de peso hecho en caliente',
         ],
         answer: 3,
         explain:
-          'HAProxy tiene dos turnos: `roundrobin`, dinámico, en el que el peso puede cambiarse en caliente (a cambio de un límite de diseño de 4095 servidores activos por *backend*), y `static-rr`, estático y sin ese límite, en el que cambiar el peso en caliente no tiene efecto. El modo no tiene nada que ver: el modo no tiene nada que ver con que el peso cambie en caliente. El peso de HAProxy llega hasta 256, y ningún peso cambia el algoritmo por su cuenta.',
+          'HAProxy tiene dos turnos: `roundrobin`, dinámico, en el que el peso puede cambiarse en caliente (a cambio de un límite de diseño de 4095 servidores activos por *backend*), y `static-rr`, estático y sin ese límite, en el que cambiar el peso en caliente no tiene efecto. El modo no tiene nada que ver con que el peso cambie en caliente. El peso de HAProxy llega hasta 256, y ningún peso cambia el algoritmo por su cuenta.',
       },
     },
     { t: 'h', text: 'Modos de reenvío: qué se reescribe y por dónde vuelve la respuesta' },
@@ -124,9 +124,9 @@ reescribe a VIP, y C la descarta porque él abrió la conexión contra la VIP.`,
       q: {
         q: 'En una red de pruebas, un balanceador hace NAT de destino hacia dos servidores, cuya puerta de enlace por defecto es el encaminador central y no el balanceador. Las conexiones de los clientes externos no llegan a establecerse, aunque los servidores reciben el primer segmento. ¿Qué pasa y cómo se arregla sin tocar a los clientes?',
         choices: [
-          'Las respuestas salen con la dirección real del servidor por un camino que no pasa por el balanceador; o la vuelta pasa por él (puerta de enlace o encaminamiento por origen), o se cambia a NAT de origen',
-          'El algoritmo no admite NAT de destino; hay que pasar de menos conexiones a *round robin*',
-          'Los servidores no pueden ver la IP del cliente con NAT de destino; hay que activar `X-Forwarded-For`',
+          'La respuesta no vuelve por el balanceador y sale con la IP real; hay que encaminarla por él o pasar a NAT de origen',
+          'El algoritmo de menos conexiones no admite NAT de destino; hay que pasar a *round robin* para que funcione',
+          'Con NAT de destino los servidores no pueden ver la IP del cliente; hay que activar `X-Forwarded-For`',
           'La VIP debe estar configurada en una *loopback* de cada servidor, como en el retorno directo',
         ],
         answer: 0,
@@ -236,7 +236,7 @@ stream {
       prompt:
         'Un NGINX reparte con `ip_hash` entre tres servidores. Llegan dos clientes, 192.0.2.15 y 192.0.2.200. ¿Qué se puede afirmar según la documentación de NGINX?',
       choices: [
-        'Irán al mismo servidor, porque `ip_hash` usa como clave los tres primeros octetos de la IPv4',
+        'Irán al mismo servidor, porque la clave de `ip_hash` son los tres primeros octetos',
         'Irán a servidores distintos, porque `ip_hash` usa la dirección IPv4 entera',
         'Irán al servidor con menos conexiones activas, porque `ip_hash` lo combina con `least_conn`',
         'Irán al servidor de reserva (`backup`) si los principales están ocupados',
@@ -251,10 +251,10 @@ stream {
       prompt:
         'Según la RFC 2391, ¿qué diferencia hay entre LSNAT y LS-NAPT al repartir sesiones entrantes entre un grupo de servidores?',
       choices: [
-        'LSNAT reparte por *round robin* y LS-NAPT por menos carga',
+        'LSNAT reparte las sesiones por *round robin* y LS-NAPT, por menor carga',
         'LSNAT es un estándar de Internet y LS-NAPT una extensión informativa',
-        'LSNAT traduce también el puerto y LS-NAPT solo la dirección',
-        'LSNAT cambia solo el destino y el servidor ve al cliente; LS-NAPT cambia también el origen y el servidor ve al router',
+        'LSNAT traduce también el puerto y LS-NAPT solo la dirección, como un NAT básico',
+        'LSNAT solo cambia el destino y el servidor ve al cliente; LS-NAPT cambia también el origen',
       ],
       answer: 3,
       explain:
@@ -267,8 +267,8 @@ stream {
         'Tras poner un balanceador en modo proxy completo delante de dos servidores web, el equipo de seguridad ve que en los registros de los servidores todas las peticiones vienen de la misma dirección interna. ¿Cuál es la explicación?',
       choices: [
         'Los clientes salen a Internet con CGNAT y comparten dirección pública',
-        'El balanceador reescribe el origen con una dirección propia, así que el servidor lo ve a él como cliente',
-        'El algoritmo de *hash* de origen agrupa a todos los clientes en la misma dirección',
+        'El balanceador pone como origen una dirección suya, y el servidor lo ve a él como cliente',
+        'El algoritmo de *hash* de origen agrupa a todos los clientes bajo la misma dirección interna',
         'Los servidores responden directamente al cliente y anotan la VIP',
       ],
       answer: 1,
@@ -282,8 +282,8 @@ stream {
         'Por el puerto 443 de 203.0.113.10 el Consorcio publica www.arcedo.example y sede.arcedo.example, que resuelven a esa misma dirección. ¿Por qué un balanceador de capa 4 puro, sin leer nada del contenido, no puede mandar cada nombre a su grupo?',
       choices: [
         'Porque la capa 4 no admite dos grupos detrás de la misma VIP',
-        'Porque el encaminador reenvía el puerto 443 con NAT de origen y borra el nombre',
-        'Porque solo ve direcciones y puertos, idénticos para los dos nombres; el nombre va en el SNI del ClientHello y en `Host`, que viaja dentro del HTTP cifrado',
+        'Porque el encaminador reenvía el puerto 443 con NAT de origen y por el camino borra el nombre del servidor',
+        'Porque solo ve direcciones y puertos, iguales para ambos nombres; el nombre viaja en el SNI y en `Host`',
         'Porque la capa 4 necesita que cada nombre tenga su propio certificado instalado en el balanceador',
       ],
       answer: 2,
@@ -297,9 +297,9 @@ stream {
         'En HAProxy 3.4, un técnico pone `weight 0` a uno de los servidores de un *backend*. ¿Qué ocurre según el manual?',
       choices: [
         'Da un error de configuración, porque el peso mínimo es 1',
-        'El servidor pasa a ser de reserva y solo recibe tráfico si caen los demás',
+        'El servidor pasa a ser de reserva y solo recibe tráfico si caen todos los demás del *backend*',
         'El servidor recibe el mismo reparto que los demás, porque 0 significa «peso por defecto»',
-        'El servidor deja de recibir reparto, pero sigue aceptando las conexiones persistentes que ya le correspondan',
+        'El servidor sale del reparto, pero sigue aceptando las conexiones persistentes',
       ],
       answer: 3,
       explain:
@@ -311,7 +311,7 @@ stream {
       prompt:
         'Una organización reparte un servicio de directorio, con conexiones que duran horas, entre dos servidores con HAProxy en `mode tcp`. Con `roundrobin` uno va saturado y el otro casi vacío. ¿Qué cambio propone la documentación de HAProxy para este tipo de servicio?',
       choices: [
-        'Cambiar a `balance leastconn`, recomendado para sesiones largas como LDAP o SQL',
+        'Cambiar a `balance leastconn`, recomendado para sesiones largas como LDAP',
         'Cambiar a `mode http`, porque `roundrobin` solo equilibra bien en capa 7',
         'Cambiar a `balance static-rr`, para que los pesos no se recalculen',
         'Cambiar a `balance first`, para llenar primero un servidor y luego el otro',
@@ -326,8 +326,8 @@ stream {
       prompt:
         'Un NGINX reparte con `hash $remote_addr` (sin `consistent`) entre cuatro servidores, y se añade un quinto. ¿Qué advierte la documentación sobre los clientes que ya estaban repartidos?',
       choices: [
-        'Ninguno cambia de servidor: el *hash* solo se aplica a los clientes nuevos',
-        'Puede reasignarse la mayoría de las claves; con `consistent` solo cambiarían unas pocas',
+        'Ninguno cambia de servidor: el *hash* solo se aplica a los clientes que lleguen después',
+        'Puede reasignarse la mayoría de las claves; con `consistent`, solo unas pocas',
         'Solo cambian los clientes del servidor que tenga más carga',
         'Todos pasan al servidor nuevo hasta que se iguale la carga',
       ],

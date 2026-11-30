@@ -44,10 +44,10 @@ export const OP4_M4: Module = {
       q: {
         q: 'Una organización publica una aplicación detrás de NGINX en su versión libre, sin directivas especiales. Uno de los servidores se cuelga. ¿Cómo se entera NGINX?',
         choices: [
-          'Por una comprobación activa que envía cada 5 segundos una petición a /',
-          'Por una comprobación ICMP que viene activada por defecto',
-          'No se entera nunca: sin health_check no hay ninguna comprobación',
-          'Cuando una petición real de un cliente falla contra ese servidor: la comprobación pasiva lo aparta durante fail_timeout',
+          'Por una comprobación activa que envía cada 5 segundos una petición a / y espera un 2xx o 3xx',
+          'Por una comprobación ICMP que la versión libre trae activada por defecto',
+          'No se entera nunca: sin health_check no hay ninguna comprobación y le sigue mandando tráfico',
+          'Por la comprobación pasiva: cuando falla una petición real, lo aparta durante fail_timeout',
         ],
         answer: 3,
         explain:
@@ -74,9 +74,9 @@ export const OP4_M4: Module = {
         q: 'En un balanceador, un grupo se comprueba solo con ping. El servicio web de uno de los miembros se detiene, pero el sistema operativo sigue en marcha. ¿Qué pasa?',
         choices: [
           'El balanceador saca al miembro enseguida, porque el ping falla',
-          'El miembro sigue en el reparto: el ping solo demuestra que el equipo responde, no que el servicio funcione',
-          'El balanceador lo saca tras tres ping fallidos, porque fall vale 3',
-          'El miembro sale del reparto porque ICMP comprueba también el puerto 80',
+          'Sigue en el reparto: el ping solo prueba que el equipo responde, no el servicio',
+          'El balanceador lo saca tras tres ping fallidos, porque el umbral fall vale 3 por defecto',
+          'El miembro sale del reparto porque la comprobación ICMP mira también el puerto 80',
         ],
         answer: 1,
         explain:
@@ -170,10 +170,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       q: {
         q: 'En un grupo de HAProxy con persistencia por cookie y sesiones guardadas en la memoria de cada servidor, hay que reiniciar uno de los dos servidores a media mañana sin que nadie pierda lo que está haciendo. ¿Qué secuencia es la correcta?',
         choices: [
-          'Ponerlo en maint, reiniciarlo y ponerlo en ready',
-          'Apagarlo y dejar que la comprobación de salud lo saque tras tres fallos',
-          'Ponerlo en drain, esperar a que sus sesiones terminen, pasarlo a maint, reiniciarlo y devolverlo a ready',
-          'Ponerlo en drain y reiniciarlo enseguida, porque drain ya protege las sesiones',
+          'Ponerlo en maint, reiniciarlo y ponerlo en ready, porque maint ya conserva las sesiones',
+          'Apagarlo y dejar que la comprobación de salud lo saque tras tres fallos, sin tocar su estado',
+          'Ponerlo en drain, esperar a que acaben sus sesiones, pasarlo a maint, reiniciarlo y volver a ready',
+          'Ponerlo en drain y reiniciarlo enseguida, porque drain ya protege las sesiones de sus usuarios',
         ],
         answer: 2,
         explain:
@@ -203,10 +203,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       q: {
         q: 'Un equipo de desarrollo publica un /salud que devuelve siempre «OK» con código 200, sin comprobar nada más. Una noche la aplicación de un servidor pierde la conexión con la base de datos y empieza a dar errores a los usuarios. ¿Qué hace el balanceador, que comprueba GET /salud esperando un 200?',
         choices: [
-          'Lo saca del reparto, porque la comprobación es de capa 7',
-          'Lo deja en el reparto: la comprobación pregunta a una URL que no depende de la base de datos y sigue recibiendo 200',
+          'Lo saca del reparto, porque al ser de capa 7 la comprobación ve la aplicación entera',
+          'Lo deja en el reparto: /salud no mira la base de datos y sigue devolviendo 200',
           'Lo saca, porque las comprobaciones HTTP detectan cualquier error 500 del servidor',
-          'Lo pasa a drain automáticamente hasta que la base de datos vuelve',
+          'Lo pasa a drain automáticamente hasta que la base de datos vuelve a responder',
         ],
         answer: 1,
         explain:
@@ -224,10 +224,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       q: {
         q: 'En el Consorcio, el grupo www se comprueba con una petición HTTP a / que espera exactamente un 200. Se publica en WEB1 y WEB2 una versión nueva de la web en la que / responde con una redirección 301 a /inicio. ¿Qué pasa con el grupo?',
         choices: [
-          'Nada: una redirección es una respuesta correcta y la comprobación la acepta',
-          'Solo cae el servidor en el que se publicó primero la versión nueva',
-          'El ADC pasa a comprobar /inicio automáticamente',
-          'WEB1 y WEB2 suspenden la comprobación y el grupo se queda sin miembros sanos aunque los dos servidores funcionen; lo que ve el usuario depende de cómo trate el ADC un grupo vacío',
+          'Nada: una redirección es una respuesta correcta y la comprobación la acepta como sana',
+          'Solo cae el servidor en el que se publicó primero la versión nueva; el otro sigue en el grupo',
+          'El ADC pasa a comprobar /inicio automáticamente, siguiendo la redirección',
+          'Los dos suspenden la comprobación y el grupo se queda sin miembros sanos, aunque funcionen',
         ],
         answer: 3,
         explain:
@@ -306,10 +306,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       domain: 'Balanceo y alta disponibilidad',
       prompt: 'Todos los miembros de un grupo suspenden a la vez la comprobación de salud y no hay servidores de reserva. ¿Qué hacen HAProxy y el Application Load Balancer de AWS, según su documentación?',
       choices: [
-        'Los dos devuelven 503 Service Unavailable a los clientes',
-        'HAProxy devuelve 503; el ALB «falla abierto» y reparte entre todos los destinos como si estuvieran sanos',
-        'HAProxy reparte entre todos; el ALB devuelve 503',
-        'Los dos devuelven 504 Gateway Timeout hasta que algún miembro vuelve',
+        'Los dos devuelven 503 Service Unavailable a los clientes hasta que vuelva algún miembro',
+        'HAProxy devuelve 503; el ALB «falla abierto» y reparte entre todos como si estuvieran sanos',
+        'HAProxy reparte entre todos los miembros como si estuvieran sanos; el ALB devuelve 503 a los clientes',
+        'Los dos devuelven 504 Gateway Timeout hasta que algún miembro vuelve a estar sano',
       ],
       answer: 1,
       explain:
@@ -321,10 +321,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       prompt:
         'Un grupo de dos servidores web se comprueba solo con una conexión TCP al puerto 80. En uno de ellos, el proceso web sigue escuchando pero la aplicación devuelve 500 a todas las peticiones. ¿Qué ocurre y cómo se corrige?',
       choices: [
-        'El balanceador lo saca enseguida, porque una conexión TCP detecta los errores 500',
+        'El balanceador lo saca enseguida, porque una conexión TCP también detecta los errores 500',
         'El balanceador lo saca tras tres comprobaciones, porque el servidor tarda más en contestar',
-        'Sigue en el reparto, porque la conexión se establece; se corrige con una comprobación HTTP que exija el código esperado (y, si hace falta, un texto del cuerpo)',
-        'Sigue en el reparto; se corrige bajando el intervalo de comprobación a 1 segundo',
+        'Sigue en el reparto, porque conecta; se corrige con una comprobación HTTP que exija el código esperado',
+        'Sigue en el reparto; se corrige bajando el intervalo de comprobación a 1 segundo para detectarlo antes',
       ],
       answer: 2,
       explain:
@@ -336,10 +336,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       prompt:
         'Según la guía de gestión de HAProxy 3.4, ¿en qué se diferencia el estado administrativo drain del estado maint?',
       choices: [
-        'En drain el servidor sale del reparto, se sigue comprobando y acepta conexiones persistentes nuevas; en maint no recibe tráfico ni comprobaciones',
+        'En drain sale del reparto, sigue comprobándose y acepta a sus clientes persistentes; en maint, ni tráfico ni comprobaciones',
         'En drain el servidor no recibe tráfico ni comprobaciones; en maint sigue atendiendo a sus clientes persistentes',
-        'Son el mismo estado con dos nombres; maint es el nombre antiguo',
-        'Drain corta todas las conexiones en curso; maint deja que terminen',
+        'Son el mismo estado con dos nombres; maint es el nombre antiguo que se conserva por compatibilidad',
+        'Drain corta todas las conexiones en curso; maint, en cambio, deja que terminen antes de parar',
       ],
       answer: 0,
       explain:
@@ -354,7 +354,7 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
         'El destino desaparece del grupo al instante y se cortan las peticiones en curso',
         'El destino sigue recibiendo peticiones nuevas durante 300 s y luego sale',
         'El destino queda en mantenimiento indefinido hasta que se borre a mano',
-        'El destino pasa al estado draining durante el retraso de baja, que por defecto es de 300 s',
+        'El destino pasa a draining durante el retraso de baja, 300 s por defecto',
       ],
       answer: 3,
       explain:
@@ -365,10 +365,10 @@ Mientras tanto, las peticiones que el reparto envía al miembro caído fallan.`,
       domain: 'Balanceo y alta disponibilidad',
       prompt: '¿Qué detecta BFD (RFC 5880)?',
       choices: [
-        'Si una aplicación web responde con el código HTTP esperado',
-        'Si un servidor tiene espacio libre para nuevas sesiones',
+        'Si una aplicación web responde con el código HTTP esperado en la ruta comprobada',
+        'Si un servidor tiene espacio libre para nuevas sesiones antes de recibir más reparto',
         'Si un balanceador debe aplicar fail open cuando caen todos los miembros',
-        'Los fallos del camino de reenvío entre dos equipos adyacentes, en poco tiempo y con poca carga',
+        'Los fallos del camino de reenvío entre equipos adyacentes, en poco tiempo',
       ],
       answer: 3,
       explain:

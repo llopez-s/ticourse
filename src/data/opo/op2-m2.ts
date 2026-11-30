@@ -96,9 +96,9 @@ AH en modo túnel (no cifra nada):
       q: {
         q: 'El proveedor del acceso de respaldo de una oficina pone un NAT delante del encaminador. Alguien propone usar AH en lugar de ESP porque solo quiere autenticar. ¿Qué pasa?',
         choices: [
-          'AH falla: su comprobación incluye las direcciones IP, el NAT las cambia y el receptor descarta los paquetes; si solo se quiere autenticar, ESP sin cifrado sí cruza el NAT',
-          'Funciona igual que ESP, porque AH también se encapsula en UDP 4500',
-          'Funciona, pero sin protección contra repetición',
+          'AH falla: el NAT cambia las direcciones IP que AH autentica; para solo autenticar sirve ESP sin cifrado',
+          'Funciona igual que ESP, porque AH también se encapsula en UDP 4500 cuando se detecta NAT',
+          'Funciona, aunque pierde la protección contra repetición, porque el NAT reescribe los números de secuencia',
           'Falla porque AH usa el protocolo IP 50, que los NAT bloquean siempre',
         ],
         answer: 0,
@@ -128,8 +128,8 @@ AH en modo túnel (no cifra nada):
         choices: [
           'Porque el túnel está usando IKEv1, que no necesita CREATE_CHILD_SA',
           'Porque falta la captura del CREATE_CHILD_SA, que siempre es el mensaje 5',
-          'Porque el tráfico va cifrado por la SA de IKE, no por una SA hija',
-          'Porque la primera SA hija se crea dentro de IKE_AUTH (mensajes 3 y 4); CREATE_CHILD_SA solo hace falta para SA hijas adicionales o para reclavar',
+          'Porque el tráfico va cifrado por la SA de IKE, no por una SA hija, hasta la primera reclave',
+          'Porque la primera SA hija ya se crea dentro de IKE_AUTH, en los mensajes 3 y 4',
         ],
         answer: 3,
         explain:
@@ -146,10 +146,10 @@ AH en modo túnel (no cifra nada):
       q: {
         q: 'En el túnel de respaldo con NAT-T, el encaminador de la oficina envía cada 20 segundos un paquete UDP de un solo octeto, 0xFF, cuando no hay tráfico. Un técnico propone usar esos paquetes para saber si la sede sigue viva. ¿Qué dice la norma?',
         choices: [
-          'Que vale: si el 0xFF no recibe respuesta, el par está caído',
-          'Que no: el NAT-keepalive solo mantiene la entrada del NAT y no debe usarse para eso; la comprobación de vida es un INFORMATIONAL vacío, que exige respuesta',
-          'Que no, porque el 0xFF solo se envía por el puerto 500',
-          'Que vale, pero solo si se envía cada 5 segundos',
+          'Que vale: si el 0xFF no recibe respuesta en tres intervalos seguidos, el par está caído',
+          'Que no: el NAT-keepalive solo mantiene la entrada del NAT; para eso está el INFORMATIONAL vacío',
+          'Que no, porque el 0xFF solo se envía por el puerto 500, antes de que se detecte el NAT en IKE_SA_INIT',
+          'Que vale, pero solo si se baja el intervalo a 5 segundos para detectar antes la caída',
         ],
         answer: 1,
         explain:
@@ -207,10 +207,10 @@ AH en modo túnel (no cifra nada):
       q: {
         q: 'Supón que el Consorcio quisiera que OSPF aprendiera las redes de las oficinas a través de túneles de respaldo por política cuyos selectores fueran solo 10.20.8.0/24 ↔ 10.20.72.0/21: así no funciona. ¿Qué opción lo resuelve sin dejar el tráfico en claro?',
         choices: [
-          'Montar GRE entre los dos encaminadores y protegerlo con IPsec, o una interfaz de túnel enrutable (VTI) si el fabricante la ofrece',
-          'Pasar de ESP a AH, que sí lleva multidifusión',
-          'Quitar IPsec y usar solo GRE, que ya cifra',
-          'Ampliar la vida de la SA para que OSPF tenga tiempo de converger',
+          'GRE protegido con IPsec entre los encaminadores, o una VTI del fabricante',
+          'Pasar de ESP a AH, que sí transporta la multidifusión de OSPF por el túnel',
+          'Quitar IPsec y usar solo GRE, que ya cifra por sí mismo el tráfico del túnel',
+          'Ampliar la vida de la SA para que OSPF tenga tiempo de converger antes de cada reclave',
         ],
         answer: 0,
         explain:
@@ -306,10 +306,10 @@ Un puesto que envía un paquete de 1500 con DF activo:
       prompt:
         'En IKE_SA_INIT, el encaminador central recalcula el aviso NAT_DETECTION_DESTINATION_IP que le manda la oficina y el resultado no coincide. ¿Qué concluye y qué debe hacer?',
       choices: [
-        'Que la oficina está detrás de un NAT; debe pasar a AH, que no usa puertos',
+        'Que la oficina está detrás de un NAT; debe pasar a AH, que al no usar puertos no se ve afectado',
         'Que el mensaje es falso; debe descartarlo y cortar la negociación',
         'Que el emisor está detrás de un NAT; debe seguir por UDP 500 con ESP sin encapsular',
-        'Que él mismo está detrás de un NAT; a partir de ahí, IKE y ESP van por UDP 4500, con ESP encapsulado en UDP',
+        'Que él mismo está detrás de un NAT; desde ahí IKE y ESP van por UDP 4500, con ESP encapsulado',
       ],
       answer: 3,
       explain:
@@ -321,8 +321,8 @@ Un puesto que envía un paquete de 1500 con DF activo:
       prompt:
         'Durante un pico de intentos de conexión, el encaminador central responde a IKE_SA_INIT con un aviso COOKIE. ¿Cuántos mensajes tiene entonces el intercambio inicial hasta tener la primera SA hija?',
       choices: [
-        'Seis: el iniciador repite IKE_SA_INIT con la cookie y luego viene IKE_AUTH',
-        'Cuatro, igual que sin cookie',
+        'Seis: IKE_SA_INIT se repite con la cookie y luego viene IKE_AUTH',
+        'Cuatro, igual que sin cookie, porque la cookie viaja dentro de IKE_AUTH',
         'Ocho, porque la cookie obliga a autenticar con EAP',
         'Tres, porque la cookie sustituye a la respuesta de IKE_SA_INIT',
       ],
@@ -337,8 +337,8 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'La política de seguridad del Consorcio exige secreto perfecto hacia delante (PFS) también para las SA hijas que se crean al reclavar. ¿Qué tiene que llevar cada CREATE_CHILD_SA?',
       choices: [
         'Nada especial: derivar de SK_d ya hace que cada SA hija sea independiente de la SA de IKE',
-        'Un nuevo aviso COOKIE',
-        'Un KE, es decir, un Diffie-Hellman nuevo; sin él, la SA hija sale de SK_d y no tiene PFS adicional',
+        'Un nuevo aviso COOKIE en cada petición de reclave',
+        'Un KE con un Diffie-Hellman nuevo; sin él, la SA hija sale de SK_d, sin PFS adicional',
         'Un INFORMATIONAL vacío antes de cada reclave',
       ],
       answer: 2,
@@ -352,9 +352,9 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'El encaminador de una oficina tiene configurada una vida de SA distinta de la del encaminador central, y los dos usan IKEv2. ¿Qué pasa?',
       choices: [
         'El túnel no se levanta, porque las vidas deben coincidir en la negociación',
-        'Nada grave: en IKEv2 las vidas no se negocian, cada extremo aplica la suya y reclava el que la tenga más corta',
-        'Se usa siempre la vida del iniciador',
-        'Se aplica el valor por defecto que fija la RFC 7296',
+        'Nada grave: las vidas no se negocian; cada extremo aplica la suya y reclava el de vida más corta',
+        'Se usa la vida del iniciador, que el respondedor acepta en IKE_SA_INIT',
+        'Se aplica a los dos extremos el valor por defecto de vida que fija la RFC 7296',
       ],
       answer: 1,
       explain:
@@ -391,10 +391,10 @@ Un puesto que envía un paquete de 1500 con DF activo:
       prompt:
         'Para los túneles entre pasarelas, ¿qué recomienda NIST SP 800-77r1 y por qué?',
       choices: [
-        'La VPN por ruta con VTI, porque la VTI está definida en la RFC 4301',
+        'La VPN por ruta con VTI, porque la VTI está definida en la RFC 4301 como interfaz de túnel',
         'La VPN por ruta con una política 0.0.0.0/0, porque simplifica la gestión sin riesgos',
-        'La VPN por política con subredes concretas, porque no depende de cambios en las rutas que podrían dejar tráfico cifrado en un solo sentido o en claro',
-        'GRE sin IPsec, porque GRE ya protege el tráfico',
+        'La VPN por política con subredes concretas, que no depende de que casen las rutas',
+        'GRE sin IPsec entre las pasarelas, porque GRE ya protege el tráfico que encapsula',
       ],
       answer: 2,
       explain:

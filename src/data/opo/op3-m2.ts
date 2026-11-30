@@ -96,7 +96,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         q: 'Para dar de alta DC2 en el DNS, un técnico crea `dc2-alias.ad.arcedo.example` como CNAME de `dc2.ad.arcedo.example` y pone ese alias como destino de los SRV de DC2. ¿Qué está mal?',
         choices: [
           'Nada, un SRV puede apuntar a cualquier nombre que acabe resolviendo en una dirección',
-          'El destino de un SRV no puede ser un alias: debe ser directamente `dc2.ad.arcedo.example`',
+          'Un SRV no puede apuntar a un alias: su destino debe ser `dc2.ad.arcedo.example`',
           'Los SRV solo admiten direcciones IP como destino, no nombres',
           'Un CNAME solo puede apuntar a nombres de otra zona',
         ],
@@ -119,9 +119,9 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       q: {
         q: 'En otra red, un servidor DHCP registra los nombres de los portátiles en un servidor DNS que no es de Active Directory, con actualizaciones firmadas con TSIG y una clave compartida. El servidor DNS rechaza una con el error BADTIME, y la clave es correcta. ¿Qué hay que revisar primero?',
         choices: [
-          'Que la zona esté firmada con DNSSEC',
-          'Que la hora del servidor DHCP y la del servidor DNS no se separen más que el margen permitido (Fudge)',
-          'Que el TTL de los registros del portátil sea mayor de 300 segundos',
+          'Que la zona esté firmada con DNSSEC, que es lo que valida las actualizaciones',
+          'Que los relojes del servidor DHCP y del DNS no se separen más que el margen Fudge',
+          'Que el TTL que el servidor DHCP pone a los registros del portátil supere los 300 segundos',
           'Que la actualización vaya por el puerto TCP 853',
         ],
         answer: 1,
@@ -155,7 +155,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         choices: [
           'Que es buena idea, porque DNSSEC cifra las consultas entre el puesto y el resolutor',
           'Que DNSSEC solo cifra las transferencias de zona, no las consultas',
-          'Que DNSSEC firma pero no cifra: garantiza origen e integridad, y para ocultar las consultas hacen falta DoT o DoH',
+          'Que DNSSEC firma pero no cifra; para ocultar las consultas hacen falta DoT o DoH',
           'Que DNSSEC cifra las respuestas, pero no las preguntas',
         ],
         answer: 2,
@@ -197,7 +197,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         choices: [
           'DoH, porque viaja como tráfico HTTPS y no tiene un puerto propio que filtrar',
           'DoT, porque usa el puerto 53 cifrado',
-          'DNSSEC, porque las respuestas firmadas atraviesan el cortafuegos',
+          'DNSSEC, porque el cortafuegos deja pasar las respuestas firmadas aunque vengan de fuera',
           'DDNS, porque el puesto actualiza su propia zona',
         ],
         answer: 0,
@@ -261,10 +261,10 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       prompt:
         'Un puesto de la VLAN 10 del Consorcio, configurado con DNS `10.20.72.11` y `10.20.72.12`, pregunta por `www.arcedo.example`. DC1 no es autoritativo para `arcedo.example`. ¿Qué hace DC1?',
       choices: [
-        'Responde NXDOMAIN, porque el nombre no está en su zona',
+        'Responde NXDOMAIN, porque el nombre no figura en ninguna de las zonas que DC1 tiene cargadas',
         'Devuelve al puesto una remisión para que pregunte él mismo al proveedor externo',
-        'Pide una transferencia de zona de `arcedo.example` al proveedor y responde desde ella',
-        'Reenvía la consulta, con RD = 1, a los resolutores del operador, que obtienen la respuesta de los servidores del proveedor',
+        'Pide al proveedor una transferencia de zona de `arcedo.example` y responde con la copia que recibe',
+        'La reenvía con RD = 1 a los resolutores del operador, que consiguen la respuesta del proveedor',
       ],
       answer: 3,
       explain:
@@ -277,8 +277,8 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'Un puesto que arranca en el dominio `ad.arcedo.example` necesita encontrar un controlador de dominio que sirva LDAP. ¿Qué consulta hace? (Nombres de Active Directory, según Microsoft.)',
       choices: [
         'Un registro MX de `ad.arcedo.example`',
-        'Un registro SRV de `_ldap._tcp.dc._msdcs.ad.arcedo.example`, que devuelve destino y puerto 389',
-        'Un registro A de `dc.ad.arcedo.example`, que siempre apunta al controlador principal',
+        'Un registro SRV de `_ldap._tcp.dc._msdcs.ad.arcedo.example`, que da destino y puerto 389',
+        'Un registro A de `dc.ad.arcedo.example`, que siempre apunta al controlador de dominio principal',
         'Un registro PTR de `10.20.72.11`',
       ],
       answer: 1,
@@ -304,10 +304,10 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       domain: 'Servicios de red',
       prompt: '¿Qué afirmación sobre TSIG (RFC 8945) es correcta?',
       choices: [
-        'Usa una clave secreta compartida y un meta-registro de tipo 250 que viaja con el mensaje pero no se guarda en la zona',
+        'Usa una clave secreta compartida y un meta-registro (tipo 250) que viaja con el mensaje sin guardarse en la zona',
         'Usa la clave privada de la zona, la misma que firma los registros RRSIG de DNSSEC',
-        'Cifra el contenido de la transferencia de zona para que no se pueda leer',
-        'Está definido en la RFC 2845, que sigue siendo la referencia vigente',
+        'Cifra el contenido de la transferencia de zona para que nadie pueda leerlo por el camino',
+        'Está definido en la RFC 2845, que sigue siendo la referencia vigente para autenticar transferencias',
       ],
       answer: 0,
       explain:

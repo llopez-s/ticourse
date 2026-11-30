@@ -96,14 +96,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   inline checkpoint) rendered by `components/BlockRenderer.tsx`. Quizzes are typed `Question[]`
   tagged by `Domain` (5 GCTI + 5 SY0-701 domains). `sampleExam(track, n, seed)` samples by the
   track's official domain weights (Sec+ 12/22/18/28/20), capped at available questions, skipping
-  empty domains. **Mock exam (2026-11-30):** each domain is filled first from the track's reserved
-  `examBank` (questions that never appear in a lesson quiz; GCTI starts with its placement
-  questions, opo's is still empty) and only then from the lesson quizzes. `ExamPage` passes one
-  seed per attempt, so the choice order changes on every retry (Security+ forms shuffle by attempt
-  id too). `exam.penalty` (opo: 1/3) turns on negative marking and a «Dejar en blanco» button;
-  `ExamResult.pct` is then the net score (`lib/examScore.ts`, floored at 0) and the optional
-  `wrong`/`blank`/`penalty` fields are stored. Banner, history colour and exam XP all read the
-  track's `exam.passPct`. To add/edit course material, edit `src/data/**/*.ts` — don't hardcode content in
+  empty domains. To add/edit course material, edit `src/data/**/*.ts` — don't hardcode content in
   components. **To add a Security+ domain N (recipe used for D2):** write a plan like
   `docs/superpowers/plans/2026-09-04-security-plus-domain2.md` (lesson outlines, labs, card
   list); scaffold `data/secplus/spN-part1..4.ts` (2 lessons each), `spN.ts` aggregator,
@@ -143,6 +136,20 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   Track icons must not reuse the app's `◆`.
 
 ## State & gotchas
+
+- **Security+ final forms A/B/C (2026-11-30).** `src/data/security/exams.ts` builds the three 90-item forms
+  (`/security/assessment/form-A|B|C`) from `exam-seeds-d1.ts`…`d5.ts`: one seed per slot in slot order (11/20/15/22/18,
+  `multi` = select two), and each seed's three cases (A, B, C) carry their **own** four options and Spanish reasons
+  (`ExamCase` in `exam-seed.ts`). Before this, the three forms shared one option set per slot and keyed a different
+  option each, so A + B answered C by elimination. `content.test.ts` now requires, per slot, at most one shared label
+  between any two forms and never one form's key as another form's distractor; closed taxonomies (control types, CIA,
+  AAA, risk responses…) use the bare list in one form only and a different angle in the other two. It also caps the
+  key being the unique shortest option below 25% per form. Item ids are `exam2-<form>-dN-i` (PBQs `exam2-<form>-pbq-N`)
+  and `LEARNING_REVISION` is `sy0-701-learning-2026-11-30-v2`, so attempts on the leaked first revision neither qualify
+  in `preparationEvidence` nor mark the new forms as repeats, and `exhausted` only counts current-revision attempts.
+  Changing an item's options again means bumping both. The tests compare exact labels only: a key reworded as
+  another form's distractor (same concept or scenario) passes them, so content edits need a keyed cross-form read
+  as well as a blind answer pass (both done on 2026-11-30, 258/258 keys matched). Out of scope so far: PBQ drag-and-drop, `why.en` in Spanish.
 
 - **Supuestos prácticos (2026-11-26).** A *supuesto* is a practical case: a dossier of documents plus 4-6
   chained phases of typed tasks, in practice mode (correction per phase, hints) or timed *simulacro*.
@@ -301,9 +308,14 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
 
 - **Glossary acronyms (2026-11-05).** Every acronym used in either track's content has a
   glossary term that spells it (own entry `'SOC (Security Operations Center)'` or appended to
-  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 187 / Security+ 471 entries
+  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 187 / Security+ 796 entries
   (practical and sp7 ones included). `src/data/acronyms.test.ts` pins the list per track and term
   uniqueness: when content introduces a new acronym, add it there and to the glossary.
+  **Official SY0-701 acronym list (2026-11-30):** all 321 acronyms of the Exam Objectives v5.0 appendix
+  (plus OWASP) are pinned in `src/data/secplus-acronyms.ts`; `secplus/acronyms/official.test.ts` requires a
+  glossary entry with acronym **and** expansion per sense and one appearance outside the glossary. The
+  coverage lives in `secplus/acronyms/spN.ts` (append-only lesson blocks via `withAcronymExpansion`, cards
+  `fcpaN##`, optional checks only); map in `docs/superpowers/plans/2026-11-30-secplus-siglas.md`.
   Deliberately left out: campaign codenames, all-caps question words, case/video ids, units
   and brand/cert names (CompTIA, GIAC, SANS).
 - **Practical curriculum (2026-10-19).** Thirteen existing lessons append typed blocks

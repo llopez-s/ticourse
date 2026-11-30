@@ -88,10 +88,10 @@ Obtenida por DORA a las 08:00 · servidor que la concede: DHCP1 10.20.72.21
       q: {
         q: 'Con la concesión de 8 horas de la VLAN 10, DHCP1 lleva caído desde antes de T1. ¿Qué hace el puesto y cuándo puede atenderlo DHCP2?',
         choices: [
-          'A las 4 horas envía un DHCPREQUEST por difusión y DHCP2 lo atiende entonces',
-          'A las 4 horas reintenta en unidifusión con DHCP1; a las 7 horas pasa a REBINDING y envía el DHCPREQUEST por difusión, que DHCP2 puede atender',
+          'A las 4 horas envía un DHCPREQUEST por difusión, en el estado RENEWING, y DHCP2 lo atiende entonces',
+          'A las 4 horas reintenta con DHCP1 en unidifusión; a las 7 pasa a REBINDING y difunde el DHCPREQUEST, que DHCP2 puede atender',
           'A las 7 horas pierde la dirección y empieza de nuevo con un DHCPDISCOVER',
-          'Espera a que expire la concesión, a las 8 horas, y entonces pide la renovación a DHCP2 en unidifusión',
+          'Espera a que expire la concesión, a las 8 horas, y solo entonces pide la renovación a DHCP2 en unidifusión',
         ],
         answer: 1,
         explain:
@@ -179,7 +179,7 @@ SVI
           'Con la dirección IP de origen del cliente, 0.0.0.0',
           'Con el campo giaddr, que el relay ha rellenado con 10.20.10.1',
           'Con la MAC del cliente, que figura en chaddr',
-          'Con el campo ciaddr, que el cliente rellena con su subred',
+          'Con el campo ciaddr, que el cliente rellena con la subred en la que está',
         ],
         answer: 1,
         explain:
@@ -246,7 +246,7 @@ SVI
         q: 'Un encaminador anuncia un Router Advertisement con M = 0 y O = 1, y su prefijo lleva el flag A activo. ¿Cómo se configura un equipo de ese enlace?',
         choices: [
           'Obtiene la dirección por SLAAC y pide por DHCPv6 solo otros datos, como los DNS, con un Information-request',
-          'Obtiene la dirección y los DNS por DHCPv6 con Solicit, Advertise, Request y Reply',
+          'Obtiene la dirección y los DNS por DHCPv6, con el intercambio completo de Solicit, Advertise, Request y Reply',
           'No puede usar DHCPv6, porque M está desactivado',
           'Obtiene la dirección por DHCPv6 y la puerta de enlace por SLAAC',
         ],
@@ -268,7 +268,7 @@ SVI
           'Todos los puertos de la VLAN 10, para que ningún puesto se quede sin dirección',
           'Los puertos de los puestos que tienen una reserva DHCP',
           'Ninguno: el snooping descarta todos los DHCPOFFER',
-          'Solo el enlace troncal hacia los conmutadores de distribución, por donde vuelven las respuestas del relay',
+          'Solo el troncal hacia distribución, por donde llegan las respuestas del relay',
         ],
         answer: 3,
         explain:
@@ -335,8 +335,8 @@ SVI
       choices: [
         'La añade el cliente para indicar en qué puerto está conectado',
         'La añade el servidor para que el relay sepa a qué cliente entregar la respuesta',
-        'La añade el relay y el cliente la recibe en el DHCPACK para guardarla con su concesión',
-        'La añade el relay, el servidor la devuelve tal cual y el relay la quita antes de entregar la respuesta al cliente',
+        'La añade el relay y el cliente la recibe en el DHCPACK para guardarla junto con los datos de su concesión',
+        'La añade el relay, el servidor la devuelve intacta y el relay la retira antes de responder al cliente',
       ],
       answer: 3,
       explain:
@@ -349,7 +349,7 @@ SVI
         'El Consorcio quiere que las impresoras y demás equipos que no son del dominio y toman su configuración por DHCP conozcan sus NTP internos, 10.20.72.41 y 10.20.72.42. ¿Qué opción debe añadir a los ámbitos?',
       choices: [
         'La opción 4, Time Server',
-        'La opción 42, Network Time Protocol Servers',
+        'La opción 42, NTP Servers',
         'La opción 15, Domain Name',
         'La opción 119, Domain Search',
       ],
@@ -378,7 +378,7 @@ SVI
       prompt:
         'Un equipo IPv6 recibe un Router Advertisement con el flag M activo. ¿Qué afirmación sobre DHCPv6 es correcta?',
       choices: [
-        'El cliente obtiene su dirección por DHCPv6, enviando un Solicit a ff02::1:2 desde el puerto UDP 546 al 547',
+        'El cliente pide su dirección por DHCPv6: Solicit a ff02::1:2, del puerto UDP 546 al 547',
         'El cliente envía un DHCPDISCOVER a 255.255.255.255 al puerto UDP 67',
         'El cliente envía el Solicit a la multidifusión de sitio ff05::1:3, desde el puerto UDP 547',
         'La norma vigente es la RFC 8415, y el servidor escucha en el puerto 546',
@@ -394,9 +394,9 @@ SVI
         'En una planta de la sede, varios puestos de la VLAN 10 reciben como puerta de enlace una dirección que no es 10.20.10.1: alguien ha conectado a un puerto de usuario un encaminador doméstico con su servidor DHCP activo. ¿Qué control del conmutador lo evita?',
       choices: [
         'Reducir la concesión del ámbito para que los puestos renueven antes con DHCP1',
-        'Activar la opción 121 en el ámbito, que obliga a ignorar las puertas de enlace de otros servidores',
+        'Activar la opción 121 en el ámbito, que obliga a los clientes a ignorar las puertas de enlace de otros servidores',
         'Configurar el umbral de hops del relay a 4',
-        'DHCP snooping: solo los puertos de confianza (el troncal hacia distribución) pueden originar mensajes de servidor a cliente',
+        'DHCP snooping: solo los puertos de confianza (el troncal hacia distribución) originan mensajes de servidor a cliente',
       ],
       answer: 3,
       explain:
