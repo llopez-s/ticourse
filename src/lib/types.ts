@@ -167,6 +167,8 @@ export interface GlossaryEntry {
   sectionId: string;
   /** Término en catalán (pista «Redes y ENS»: el examen puede ser en catalán). */
   ca?: string;
+  /** Otras formas (p. ej. en español) con las que la prosa de las lecciones nombra el término; las usa el índice impreso. */
+  aliases?: string[];
 }
 
 export interface CardState {

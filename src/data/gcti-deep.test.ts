@@ -4,15 +4,10 @@ import { GCTI_BASE_MODULES, TRACKS } from './tracks';
 import { GCTI_BANK, GCTI_DEEPENED } from './gcti-bank';
 import { GCTI_OBJECTIVES } from './gcti-objectives';
 import { lessonWords } from '../lib/lessonText';
+import { buildIndex } from '../lib/printIndex';
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
-const SECTION_DOMAIN: Record<string, string> = {
-  s1: 'Requirements',
-  s2: 'Intrusion Analysis',
-  s3: 'Collection',
-  s4: 'Analysis',
-  s5: 'Dissemination',
-};
+const SECTION_DOMAIN: Record<string, string> = Object.fromEntries(TRACKS.gcti.sections.map((x) => [x.id, x.domain as string]));
 const objectiveIds = new Set(GCTI_OBJECTIVES.map((o) => o.id));
 
 describe('GCTI depth engine', () => {
@@ -91,14 +86,20 @@ describe('GCTI depth engine', () => {
         }
       });
 
+      it('every glossary term of the section has an index reference inside the section', () => {
+        const mods = TRACKS.gcti.modules.filter((x) => x.sectionId === sid);
+        const indexed = new Set(buildIndex(mods, TRACKS.gcti.glossary).map((e) => e.term));
+        const missing = TRACKS.gcti.glossary.filter((g) => g.sectionId === sid && !indexed.has(g.term)).map((g) => g.term);
+        expect(missing, `terms of ${sid} not found in its lessons`).toEqual([]);
+      });
+
       it('bank has ≥ 40 questions for the section', () => {
         expect(GCTI_BANK.filter((q) => q.id.startsWith(`gb-${sid}-`)).length).toBeGreaterThanOrEqual(40);
       });
     });
   }
 
-  it('when all five sections are deepened, every objective has ≥ 15 bank questions', () => {
-    if (GCTI_DEEPENED.length < 5) return;
+  it.skipIf(GCTI_DEEPENED.length < 5)('when all five sections are deepened, every objective has ≥ 15 bank questions', () => {
     for (const o of GCTI_OBJECTIVES) {
       const n = GCTI_BANK.filter((q) => q.objectiveIds?.includes(o.id)).length;
       expect(n, o.id).toBeGreaterThanOrEqual(15);

@@ -217,7 +217,7 @@ body {
   @page { size: A4; margin: 15mm; }
   .print-page { max-width: none; padding: 0; }
   .print-page .print-lesson { break-before: page; }
-  .print-page .print-lesson:first-of-type { break-before: auto; }
+  .print-page article.print-lesson:first-of-type { break-before: auto; }
   .print-page h2, .print-page h3 { break-after: avoid; }
   .print-page tr { break-inside: avoid; }
 }

@@ -37,10 +37,12 @@ function Toolbar({ back }: { back: string }) {
 }
 
 /** `/print/:sectionId` — one GCTI section as a printable page; `/print/index` — the whole track's term index. */
-export default function PrintSectionPage() {
+export default function PrintSectionPage({ indexOnly = false }: { indexOnly?: boolean }) {
   const { sectionId } = useParams();
-  const isIndex = sectionId === 'index';
-  const section = isIndex ? undefined : sectionById(sectionId ?? '');
+  // The static route `/print/index` has no `:sectionId` param, so it passes `indexOnly`.
+  const isIndex = indexOnly || sectionId === 'index';
+  const found = isIndex ? undefined : sectionById(sectionId ?? '');
+  const section = found?.track === 'gcti' ? found : undefined;
   useSyncTrack(isIndex ? 's1' : section?.id);
 
   const mods = useMemo(
@@ -50,7 +52,7 @@ export default function PrintSectionPage() {
   const labels = useMemo(() => lessonLabels(mods), [mods]);
   const index = useMemo(() => buildIndex(mods, TRACKS.gcti.glossary), [mods]);
 
-  if (!isIndex && (!section || section.track !== 'gcti')) {
+  if (!isIndex && !section) {
     return <p>Sección no encontrada.</p>;
   }
 

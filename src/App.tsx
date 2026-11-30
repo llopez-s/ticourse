@@ -59,7 +59,7 @@ export default function App() {
           <Route path="/placement" element={<PlacementPage />} />
           <Route path="/placement/:blockId" element={<PlacementPage />} />
           <Route path="/cards" element={<CardsPage />} />
-          <Route path="/print/index" element={<PrintSectionPage />} />
+          <Route path="/print/index" element={<PrintSectionPage indexOnly />} />
           <Route path="/print/:sectionId" element={<PrintSectionPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/search" element={<SearchPage />} />
