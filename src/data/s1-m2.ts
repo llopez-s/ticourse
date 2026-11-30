@@ -30,7 +30,7 @@ export const S1M2: Module = {
       items: [
         '**Intent** (intención): el adversario quiere algo que tú tienes o que tú puedes darle. Dinero, propiedad intelectual, acceso a tus clientes, interrumpir tu servicio.',
         '**Capability** (capacidad): los medios para conseguirlo. Herramientas, exploits, infraestructura y gente que sabe usarlos contra un entorno como el tuyo.',
-        '**Opportunity** (oportunidad): un camino real hasta ti y el momento de usarlo. Un sistema expuesto que el actor sabe atacar, personas a las que puede escribir, un proveedor conectado a tu red.',
+        '**Opportunity** (oportunidad): un camino real hasta ti y el momento de usarlo. Un sistema expuesto, personas a las que puede escribir, un proveedor conectado a tu red.',
       ],
     },
     {
@@ -119,7 +119,7 @@ export const S1M2: Module = {
       headers: ['Escenario', 'Intent', 'Capability', 'Opportunity', 'Lectura'],
       rows: [
         ['Meridian: EMBER FOX bombardea a Meridian con spearphishing', 'Sí', 'Sí (correos preparados, adjuntos maliciosos)', 'Sí (buzones que reciben correo de fuera)', 'Amenaza completa'],
-        ['Otro caso: sale un exploit público para un software que la empresa no usa', 'Indiferente', 'Sí', 'No', 'No es una amenaza para esa empresa; lo sería si adoptara ese software'],
+        ['Otro caso: sale un exploit público para un software que la empresa no usa', 'Indiferente', 'No contra esa empresa (no tiene ese software)', 'No', 'No es una amenaza para esa empresa; lo sería si adoptara ese software'],
         ['Otro caso: un grupo proclama en un foro que odia al sector, sin herramientas ni intrusiones conocidas', 'Sí', 'No', 'Indiferente', '*Adversary*, no *threat*'],
         ['Otro caso: un grupo de robo de datos entra en sus víctimas por el portal de un programa de nóminas; la empresa migra sus nóminas a ese programa', 'Sí (ya atacaba al sector)', 'Sí (sin cambios)', 'Aparece', 'Cambia la oportunidad: la empresa ha abierto el camino'],
         ['Otro caso: un grupo de espionaje interesado en los diseños de una empresa estrena un implante para el sistema que antes no sabía atacar', 'Sí (sin cambios)', 'Aparece', 'Sí', 'Cambia la capacidad'],
