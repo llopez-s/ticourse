@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
 import { shuffle } from '../lib/util';
-import { fmtPoints, netScore, penaltyLabel } from '../lib/examScore';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
 import { md } from '../lib/md';
@@ -13,15 +12,9 @@ import { VIDEO_INVENTORY } from '../data/security/video-inventory';
 export interface QuizResult {
   total: number;
   correct: number;
-  /** Net percentage: with a penalty, wrong answers already subtract here. */
   pct: number;
-  wrong: number;
-  blank: number;
-  /** Net points (correct − wrong × penalty, never below 0). */
-  points: number;
   maxCombo: number;
   domains: Record<string, { n: number; c: number }>;
-  /** chosen = -1 for a question left blank or not reached before time ran out. */
   review: { q: Question; chosen: number; ok: boolean }[];
 }
 
@@ -30,15 +23,6 @@ interface Props {
   mode: 'quiz' | 'boss' | 'exam' | 'placement';
   adversary?: string;
   timeLimitSec?: number;
-  /**
-   * Exam mode only. Seeds the choice order, so each attempt shows the options
-   * in a new order; without it the order is fixed per question.
-   */
-  attemptSeed?: string;
-  /** Exam mode only: points lost per wrong answer; enables «Dejar en blanco». */
-  penalty?: number;
-  /** Pass mark for the result banner (default 80, the lesson-quiz target). */
-  passPct?: number;
   onFinish: (r: QuizResult) => void;
   onRetry?: () => void;
   resultExtra?: (r: QuizResult) => ReactNode;
@@ -52,9 +36,6 @@ export default function QuizEngine({
   mode,
   adversary,
   timeLimitSec,
-  attemptSeed,
-  penalty,
-  passPct = 80,
   onFinish,
   onRetry,
   resultExtra,
@@ -81,13 +62,11 @@ export default function QuizEngine({
           q.id,
           shuffle(
             q.choices.map((_, i) => i),
-            mode === 'exam' && attemptSeed
-              ? `${q.id}-${attemptSeed}`
-              : `${q.id}-${questions.length}-${mode}`,
+            `${q.id}-${questions.length}-${mode}`,
           ),
         ]),
       ),
-    [questions, mode, attemptSeed],
+    [questions, mode],
   );
 
   const q = questions[idx];
@@ -103,16 +82,10 @@ export default function QuizEngine({
       if (r.ok) d.c += 1;
     }
     const correct = rev.filter((r) => r.ok).length;
-    const blank = rev.filter((r) => r.chosen < 0).length;
-    const wrong = rev.length - correct - blank;
-    const { points, pct } = netScore(correct, wrong, total, penalty ?? 0);
     return {
       total,
       correct,
-      wrong,
-      blank,
-      points,
-      pct,
+      pct: Math.round((correct / total) * 100),
       maxCombo,
       domains,
       review: rev,
@@ -122,7 +95,7 @@ export default function QuizEngine({
   function finish(rev: QuizResult['review']) {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    // unanswered questions score nothing: blank (no penalty) and not correct
+    // unanswered questions count as wrong
     const answeredIds = new Set(rev.map((r) => r.q.id));
     const full = [
       ...rev,
@@ -160,8 +133,7 @@ export default function QuizEngine({
 
   // ------------------------------------------------------------------ result
   if (result) {
-    const passed = result.pct >= passPct;
-    const penalised = mode === 'exam' && !!penalty;
+    const passed = result.pct >= 80;
     return (
       <div className="animate-pop-in">
         <div
@@ -173,33 +145,18 @@ export default function QuizEngine({
         >
           <div className="text-5xl font-black text-slate-50">{result.pct}%</div>
           <div className="mt-1 text-sm text-slate-300">
-            {penalised ? (
-              <>
-                {result.correct} aciertos · {result.wrong} fallos · {result.blank} en blanco ·{' '}
-                nota neta {fmtPoints(result.points)}/{result.total}
-              </>
-            ) : (
-              <>
-                {result.correct}/{result.total} correctas · combo máx 🔥{result.maxCombo}
-              </>
-            )}
+            {result.correct}/{result.total} correctas · combo máx 🔥{result.maxCombo}
           </div>
-          {penalised && (
-            <div className="mt-1 text-xs text-slate-400">
-              Cada fallo resta {penaltyLabel(penalty!)} de acierto; las preguntas en blanco no suman ni
-              restan.
-            </div>
-          )}
           <div
             className={`mt-2 font-semibold ${passed ? 'text-emerald-300' : 'text-rose-300'}`}
           >
             {mode === 'boss'
               ? passed
                 ? `⚔️ ${adversary ?? 'El adversario'} ha caído`
-                : `${adversary ?? 'El adversario'} resiste — necesitas ≥${passPct}%`
+                : `${adversary ?? 'El adversario'} resiste — necesitas ≥80%`
               : passed
                 ? '¡Superado!'
-                : `Sigue practicando — objetivo ≥${passPct}%`}
+                : 'Sigue practicando — objetivo ≥80%'}
           </div>
         </div>
 
@@ -230,12 +187,12 @@ export default function QuizEngine({
               }`}
             >
               <div className="mb-1 text-sm font-medium text-slate-200">
-                {r.ok ? '✅' : r.chosen < 0 ? '⚪' : '❌'} {md(r.q.prompt)}
+                {r.ok ? '✅' : '❌'} {md(r.q.prompt)}
               </div>
               {!r.ok && (
                 <div className="text-xs text-rose-300">
                   Tu respuesta:{' '}
-                  {r.chosen >= 0 ? md(r.q.choices[r.chosen]) : '(en blanco)'}
+                  {r.chosen >= 0 ? md(r.q.choices[r.chosen]) : '(sin responder)'}
                 </div>
               )}
               <div className="text-xs text-emerald-300">
@@ -283,20 +240,6 @@ export default function QuizEngine({
       }
     } else {
       setSubmitted(true);
-    }
-  };
-
-  // Exam with negative marking: leaving a question blank is a real decision.
-  const leaveBlank = () => {
-    if (submitted || mode !== 'exam') return;
-    const rev = [...review, { q, chosen: -1, ok: false }];
-    setReview(rev);
-    setCombo(0);
-    if (idx + 1 >= total) finish(rev);
-    else {
-      setIdx(idx + 1);
-      setChosen(null);
-      setConf('med');
     }
   };
 
@@ -454,15 +397,7 @@ export default function QuizEngine({
           </div>
         )}
 
-        <div className="mt-5 flex justify-end gap-2">
-          {!submitted && mode === 'exam' && penalty ? (
-            <button
-              onClick={leaveBlank}
-              className="rounded-lg border border-ink-600 px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-ink-800"
-            >
-              Dejar en blanco
-            </button>
-          ) : null}
+        <div className="mt-5 flex justify-end">
           {!submitted ? (
             <button
               onClick={submit}

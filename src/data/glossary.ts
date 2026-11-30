@@ -100,7 +100,6 @@ export const GLOSSARY: GlossaryEntry[] = [
   { sectionId: 's3', term: 'Noisy pivot', def: 'Recurso compartido por miles de inquilinos (shared hosting, CDN, NS genérico, sinkhole): pivotar por él contamina el grafo.' },
   { sectionId: 's3', term: 'CDN (Content Delivery Network)', def: 'Red que sirve contenido de miles de clientes desde las mismas IPs (p. ej., Cloudflare): pivotar por una IP de CDN es un pivote ruidoso.' },
   { sectionId: 's3', term: 'NS (name server)', def: 'Servidor DNS autoritativo de un dominio. La combinación registrar + NS + fecha perfila cómo compra infraestructura el actor; un NS genérico, en cambio, es un pivote ruidoso.' },
-  { sectionId: 's3', term: 'MX (mail exchange record)', def: 'Registro DNS que indica qué servidor recibe el correo de un dominio. Configurarlo en un dominio que aún no sirve contenido puede indicar que se prepara para usarse, por ejemplo en campañas de phishing.' },
   { sectionId: 's3', term: 'TLD (top-level domain)', def: 'Última etiqueta de un dominio (.com, .org…). Compartir TLD no relaciona dos dominios.' },
   { sectionId: 's3', term: 'IANA (Internet Assigned Numbers Authority)', def: 'Organismo que coordina nombres, números y protocolos de Internet. En un WHOIS, el «IANA ID» identifica al registrar.' },
   { sectionId: 's3', term: 'CA (Certificate Authority)', def: 'Entidad que emite certificados TLS. Una CA gratuita y automatizada la usa medio Internet: weak link, aunque cada emisión quede en los CT logs.' },

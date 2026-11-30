@@ -15,7 +15,7 @@ export const S3_MODULES: Module[] = [
     blocks: [
       {
         t: 'p',
-        md: 'Más datos no es mejor inteligencia. El **threat data overload** es el modo de fallo estándar: docenas de feeds, cero preguntas respondidas. La disciplina que lo evita es el **collection management**: saber qué fuentes tienes, qué responde cada una y a qué requirement sirve. Recuerda la escala de S1M1: las fuentes entregan **data** (valores sueltos) o **information** (datos correlacionados); se convierten en **intelligence** solo cuando alguien las analiza contra tus requirements y el resultado sostiene una decisión. Almacenarlas o acumular más no las sube de escalón.',
+        md: 'Más datos no es mejor inteligencia. El **threat data overload** es el modo de fallo estándar: docenas de feeds, cero preguntas respondidas. La disciplina que lo evita es el **collection management**: saber qué fuentes tienes, qué responde cada una y a qué requirement sirve.',
       },
       {
         t: 'p',
@@ -620,7 +620,7 @@ Hosts contactados:
       },
       {
         t: 'p',
-        md: 'Ciclo de vida típico de un dominio malicioso: **registro** (a menudo en lote, con patrones) → **aparcado/dormido** (días o meses para envejecer y evadir reputación por "edad") → **activación** (DNS apunta a infraestructura operativa) → **uso** → **quemado** (detectado/bloqueado) → abandono o reventa. Detectar el patrón de *registro en lote* permite bloquear dominios **antes** de su primer uso. Señales de cada fase: un dominio en los nameservers de parking del registrador que nunca ha resuelto a nada está **durmiente** (puede activarse algún día, pero nada dice cuándo); un registro **MX** configurado o un certificado recién emitido en Certificate Transparency para un nombre que aún no sirve contenido marcan infraestructura que se está **terminando**, a punto de activarse — el momento en que un bloqueo llega antes del primer uso; un dominio **quemado** (retirado y sin resolver desde entonces) ya está abandonado o revendido y no merece capacidad de bloqueo en vivo, como mucho un retro-hunt en tus logs.',
+        md: 'Ciclo de vida típico de un dominio malicioso: **registro** (a menudo en lote, con patrones) → **aparcado/dormido** (días o meses para envejecer y evadir reputación por "edad") → **activación** (DNS apunta a infraestructura operativa) → **uso** → **quemado** (detectado/bloqueado) → abandono o reventa. Detectar el patrón de *registro en lote* permite bloquear dominios **antes** de su primer uso.',
       },
       {
         t: 'check',
@@ -825,14 +825,14 @@ first_seen           last_seen            type  rdata
           ['TLP:AMBER', 'Tu organización y sus clientes con necesidad de saber'],
           ['TLP:AMBER+STRICT', 'Solo tu organización — sin clientes'],
           ['TLP:GREEN', 'La comunidad — peers y organizaciones del sector, no público'],
-          ['TLP:CLEAR', 'Sin restricción — publicable (en TLP 2.0 sustituyó a TLP:WHITE)'],
+          ['TLP:CLEAR', 'Sin restricción — publicable'],
         ],
       },
       {
         t: 'callout',
         kind: 'exam',
         title: 'Nota de examen',
-        md: 'TLP marca **a quién puedes redistribuir**, no la sensibilidad técnica. AMBER+STRICT (introducido en TLP 2.0) corta la cadena en tu organización, y TLP:CLEAR es el nombre que TLP 2.0 dio a la antigua TLP:WHITE. RED limita a *personas*, no a empresas. Violar TLP destruye la confianza que sostiene la compartición.',
+        md: 'TLP marca **a quién puedes redistribuir**, no la sensibilidad técnica. AMBER+STRICT (introducido en TLP 2.0) corta la cadena en tu organización. RED limita a *personas*, no a empresas. Violar TLP destruye la confianza que sostiene la compartición.',
       },
       {
         t: 'callout',

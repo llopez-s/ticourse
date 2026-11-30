@@ -139,10 +139,6 @@ function mergeStreak(
 const examKey = (e: ProgressSnapshot['exams'][number]) =>
   `${e.date}|${e.track}|${e.pct}|${e.correct}|${e.total}`;
 
-/** Content-only order for colliding exams; wrong/blank arrived on 2026-11-30. */
-const examTieBreak = (e: ProgressSnapshot['exams'][number]) =>
-  JSON.stringify(e.domains) + `|${e.wrong ?? ''}|${e.blank ?? ''}|${e.penalty ?? ''}`;
-
 function mergeExams(
   a: ProgressSnapshot,
   b: ProgressSnapshot,
@@ -160,7 +156,7 @@ function mergeExams(
     // exams on the same day both scoring 24/30. The survivor must be decided
     // from the entries' own content, never from which snapshot is `a` vs
     // `b`, or mergeProgress(a, b) and mergeProgress(b, a) could disagree.
-    if (examTieBreak(e) < examTieBreak(existing)) {
+    if (JSON.stringify(e.domains) < JSON.stringify(existing.domains)) {
       byKey.set(key, e);
     }
   }
