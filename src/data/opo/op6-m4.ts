@@ -144,9 +144,9 @@ export const OP6_M4: Module = {
         q: 'Un compañero afirma que «el artículo 32 del RD 311/2022 obliga a hacer el informe del estado de la seguridad cada año». ¿Qué matiz hay que hacerle?',
         choices: [
           'Ninguno: el artículo 32 fija una periodicidad anual',
-          'El artículo 32 fija una periodicidad de dos años, como la auditoría',
-          'El artículo 32 no fija periodicidad: lo anual sale de la medida op.mon.2 y de la ITS de Informe del Estado de la Seguridad',
-          'El informe solo se hace cuando lo requiere el CCN',
+          'El artículo 32 fija una periodicidad de dos años, la misma que la de la auditoría ordinaria',
+          'No fija periodicidad: lo anual sale de la medida op.mon.2 y de la ITS de Informe del Estado',
+          'El informe solo se hace cuando lo requiere expresamente el CCN',
         ],
         answer: 2,
         explain:
@@ -227,10 +227,10 @@ export const OP6_M4: Module = {
       q: {
         q: 'Un informe de incidentes del Consorcio dice que un suceso tuvo impacto «SIN IMPACTO» según la ITS de Notificación. ¿Qué hay de incorrecto?',
         choices: [
-          'Nada: es el nivel inferior de la ITS de Notificación',
-          'La ITS de Notificación solo tiene cinco niveles y el inferior es «Bajo»',
+          'Nada: es el nivel inferior de la escala de impacto de la ITS de Notificación',
+          'La ITS de Notificación solo tiene cinco niveles, y el inferior de su escala de impacto es «Bajo»',
           '«SIN IMPACTO» es el nivel superior de la escala de peligrosidad',
-          'El nivel inferior de la ITS de Notificación se llama «Irrelevante»; «SIN IMPACTO» es el de la escala de impacto del RD 43/2021',
+          'El nivel inferior de la ITS es «Irrelevante»; «SIN IMPACTO» es de la escala de impacto del RD 43/2021',
         ],
         answer: 3,
         explain:
@@ -269,7 +269,7 @@ export const OP6_M4: Module = {
         'Según el artículo 38 del RD 311/2022, ¿cómo se determina la conformidad con el ENS de un sistema de categoría BÁSICA?',
       choices: [
         'Con una auditoría para la certificación cada dos años, igual que los de categoría MEDIA',
-        'Con una autoevaluación para su declaración de la conformidad, aunque también puede certificarse',
+        'Con una autoevaluación para su declaración de la conformidad, aunque puede certificarse',
         'No necesita ningún procedimiento de conformidad por ser la categoría inferior',
         'Con una auditoría realizada directamente por el CCN',
       ],
@@ -299,7 +299,7 @@ export const OP6_M4: Module = {
         'El registro de entrada del Consorcio superó su auditoría ordinaria hace ocho meses. Ahora se integra con una plataforma nueva, lo que supone una modificación sustancial del sistema. ¿Qué corresponde según el artículo 31?',
       choices: [
         'Una auditoría extraordinaria, tras la cual el plazo de dos años vuelve a contarse desde cero',
-        'Esperar a la siguiente auditoría ordinaria, que toca dentro de dieciséis meses',
+        'Esperar a la siguiente auditoría ordinaria, que toca dentro de dieciséis meses, porque el sistema sigue en plazo',
         'Solicitar la prórroga de tres meses y auditar después',
         'Notificarlo al CCN-CERT como incidente de seguridad',
       ],
@@ -329,8 +329,8 @@ export const OP6_M4: Module = {
         'Sobre el informe del estado de la seguridad que recoge el artículo 32 del RD 311/2022, ¿qué afirmación es correcta?',
       choices: [
         'El artículo 32 obliga al responsable del sistema a enviarlo cada dos años con la herramienta LUCIA',
-        'El responsable de la seguridad comunica los datos al menos con carácter anual mediante la herramienta INES, según la ITS de Informe del Estado de la Seguridad',
-        'Lo elabora el CCN-CERT a partir de las notificaciones de incidentes, sin intervención de la entidad',
+        'El responsable de la seguridad comunica los datos, al menos con carácter anual, mediante INES, según su ITS',
+        'Lo elabora el CCN-CERT a partir de las notificaciones de incidentes recibidas, sin intervención de la entidad',
         'Solo se presenta cuando la auditoría ordinaria tiene un dictamen desfavorable',
       ],
       answer: 1,
@@ -350,7 +350,7 @@ export const OP6_M4: Module = {
       ],
       answer: 3,
       explain:
-        'Para una entidad del sector público, el artículo 33.2 y la ITS de Notificación obligan a notificar al CCN «en el momento en que se produzcan» los incidentes de nivel CRÍTICO, MUY ALTO o ALTO. Las 72 horas son el plazo del RGPD para la autoridad de control (y el de NIS2 para la notificación del incidente). Los plazos de 24/48 horas y 20 días son del anexo del RD 43/2021 para el nivel CRÍTICO y obligan a OSE y PSD, no al Consorcio.',
+        'El artículo 33.2 obliga a las entidades del sector público a notificar al CCN los incidentes de impacto significativo «de acuerdo con la correspondiente Instrucción Técnica de Seguridad». La ITS de Notificación (apartado IV) considera significativos los niveles ALTO, MUY ALTO y CRÍTICO y exige notificarlos al CCN «en el momento en que se produzcan». Las 72 horas son el plazo del RGPD para la autoridad de control (y el de NIS2 para la notificación del incidente). Los plazos de 24/48 horas y 20 días son del anexo del RD 43/2021 para el nivel CRÍTICO y obligan a OSE y PSD, no al Consorcio.',
     },
     {
       id: 'op6m4q7',
@@ -374,8 +374,8 @@ export const OP6_M4: Module = {
         'A fecha de 26 de noviembre de 2026, ¿cuál es la situación en España de la Directiva (UE) 2022/2555 (NIS2)?',
       choices: [
         'El RDL 12/2018 la traspuso y sigue siendo la norma de transposición vigente',
-        'Se traspuso en 2025 mediante una ley de ciberseguridad que derogó el RDL 12/2018 y el RD 43/2021',
-        'Está en vigor y el plazo de transposición venció el 17 de octubre de 2024, pero España no la ha traspuesto; siguen aplicándose el RDL 12/2018 y el RD 43/2021',
+        'Se traspuso en 2025 mediante una ley de ciberseguridad aprobada por las Cortes Generales, que derogó a la vez el RDL 12/2018 y el RD 43/2021',
+        'En vigor; el plazo de transposición venció el 17 de octubre de 2024 y España no la ha traspuesto: siguen aplicándose el RDL 12/2018 y el RD 43/2021',
         'No está en vigor porque la Comisión Europea la recurrió ante el TJUE en el asunto C-1080/26',
       ],
       answer: 2,

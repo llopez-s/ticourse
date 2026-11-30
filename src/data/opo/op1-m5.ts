@@ -193,7 +193,7 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         choices: [
           'Cada AP guarda y decide su configuración; el controlador solo recoge estadísticas',
           'CAPWAP viaja sobre TCP y usa el puerto 179',
-          'El AP y el controlador hablan por UDP: puerto 5246 para control, protegido con DTLS, y 5247 para datos',
+          'AP y controlador usan UDP: 5246 para control, protegido con DTLS, y 5247 para datos',
           'CAPWAP sustituye a 802.11 en el enlace de radio entre el AP y las estaciones',
         ],
         answer: 2,
@@ -227,7 +227,7 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
       prompt: '¿Cuál es la estructura de una etiqueta MPLS?',
       choices: [
         '24 bits: 20 de etiqueta, 3 de clase de tráfico y 1 bit de fondo de pila',
-        '32 bits: 12 de etiqueta, 3 de prioridad, 1 bit S y 16 de identificador de protocolo',
+        '32 bits: 12 de etiqueta, 3 de prioridad, 1 bit S de fondo de pila y 16 de identificador de protocolo',
         '32 bits: 20 de etiqueta, 3 de clase de tráfico (TC), 1 bit S de fondo de pila y 8 de TTL',
         '48 bits: 24 de etiqueta y 24 de identificador del operador',
       ],
@@ -242,7 +242,7 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Un organismo con una sede central y doce oficinas quiere que todas se comuniquen entre sí, con telefonía IP y un retardo garantizado por contrato, sin gestionar túneles entre cada pareja de sedes. ¿Qué servicio WAN encaja mejor?',
       choices: [
         'Una VPN de capa 3 sobre MPLS con una clase de servicio para voz',
-        'Accesos a Internet con una malla completa de túneles IPsec',
+        'Accesos a Internet con una malla completa de túneles IPsec entre todas las sedes',
         'Líneas dedicadas punto a punto entre cada pareja de sedes',
         'Fibra oscura con DWDM desde cada oficina hasta la sede',
       ],
@@ -255,10 +255,10 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
       domain: 'Redes de comunicaciones',
       prompt: '¿Por qué las redes 802.11 usan CSMA/CA en lugar de CSMA/CD?',
       choices: [
-        'Porque CSMA/CD está reservado por el IEEE para redes de fibra óptica',
+        'Porque CSMA/CD está reservado por el IEEE para las redes cableadas de fibra óptica',
         'Porque en 802.11 no pueden producirse colisiones',
-        'Porque CSMA/CA no necesita confirmaciones y ahorra tiempo de aire',
-        'Porque una radio no puede escuchar mientras transmite y, por tanto, no puede detectar la colisión',
+        'Porque CSMA/CA no necesita confirmaciones de cada trama y así ahorra tiempo de aire',
+        'Porque una radio no puede oír el canal mientras transmite y no detecta la colisión',
       ],
       answer: 3,
       explain:
@@ -285,10 +285,10 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
       prompt:
         'En la sede, los teléfonos wifi cortan la llamada al caminar de un ala a otra. El estudio de cobertura muestra buena señal en todo el recorrido y los AP comparten SSID y seguridad, pero cada teléfono sigue asociado al AP de origen hasta que casi pierde la señal. ¿Cuál es el diagnóstico más probable y su mejora?',
       choices: [
-        'Falta potencia de PoE; hay que pasar los conmutadores a 802.3bt',
-        'Los AP están en canales distintos; hay que ponerlos todos en el mismo canal',
+        'Falta potencia de PoE; hay que pasar los conmutadores de planta a 802.3bt',
+        'Los AP están en canales distintos; hay que ponerlos todos en el mismo canal para que el teléfono no tenga que explorar',
         'El SSID es demasiado largo; hay que acortarlo por debajo de 16 octetos',
-        'Itinerancia tardía decidida por el cliente; conviene activar 802.11k/v/r y revisar el solapamiento de celdas y las potencias',
+        'Itinerancia tardía decidida por el cliente: activar 802.11k/v/r y revisar solapamiento de celdas y potencias',
       ],
       answer: 3,
       explain:
@@ -299,10 +299,10 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
       domain: 'Redes de comunicaciones',
       prompt: '¿Qué define la RFC 5415?',
       choices: [
-        'CAPWAP, el protocolo entre puntos de acceso y controlador, sobre UDP 5246 (control) y 5247 (datos)',
+        'CAPWAP, el protocolo entre AP y controlador, sobre UDP 5246 (control) y 5247 (datos)',
         'La arquitectura MPLS de conmutación por etiquetas',
         'La alimentación de equipos a través del cable Ethernet',
-        'El mecanismo de itinerancia rápida entre puntos de acceso',
+        'El mecanismo de itinerancia rápida entre los puntos de acceso de una misma WLAN corporativa',
       ],
       answer: 0,
       explain:
@@ -315,9 +315,9 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Se van a instalar puntos de acceso cuyo fabricante indica un consumo máximo de 22 W. Los conmutadores de planta actuales solo cumplen IEEE 802.3af. ¿Qué hay que hacer para alimentarlos a plena potencia por el cable de datos?',
       choices: [
         'Nada: 802.3af entrega hasta 30 W por puerto',
-        'Usar cable de categoría superior para reducir las pérdidas',
+        'Usar cable de categoría superior para reducir las pérdidas y llegar a los 22 W',
         'Pasar a conmutadores (o inyectores) 802.3at, que garantizan 25,5 W en el equipo alimentado',
-        'Pasar obligatoriamente a 802.3bt tipo 4, el único que supera los 20 W',
+        'Pasar obligatoriamente a 802.3bt tipo 4, el único estándar PoE que supera los 20 W',
       ],
       answer: 2,
       explain:

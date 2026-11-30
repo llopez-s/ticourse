@@ -125,8 +125,8 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
       q: {
         q: 'En el registro de entrada del Consorcio hay una aplicación antigua que no admite la medida exigida. El Servicio de Informática propone otra medida que, según su análisis, protege igual el mismo riesgo. ¿Qué hace falta para que valga como medida compensatoria?',
         choices: [
-          'Que la apruebe la jefatura del Servicio de Informática, como responsable del sistema',
-          'Que la autorice el CCN mediante un perfil de cumplimiento específico',
+          'Que la apruebe la jefatura del Servicio de Informática, que como responsable del sistema es quien la va a implantar',
+          'Que la autorice el CCN mediante un perfil de cumplimiento específico para ese tipo de sistema',
           'Nada más: basta con anotarla en el inventario de activos',
           'Justificar documentalmente que protege igual o mejor y que la apruebe formalmente el responsable de la seguridad',
         ],
@@ -200,9 +200,9 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
       q: {
         q: 'Supón que el sistema de gestión de cursos del centro de formación de Valdecierzo tiene confidencialidad, integridad, trazabilidad y autenticidad en nivel BAJO. Parte del personal se conecta a él desde casa. ¿Qué dice la fila de `op.acc.6` para ese nivel?',
         choices: [
-          'Nada: los refuerzos de autenticación solo aparecen desde el nivel MEDIO',
-          'Que basta con una contraseña, porque R1 Contraseñas está entre las opciones',
-          'Uno de R1 a R4 a elegir, y además R8, doble factor desde zonas no controladas, y R9, acceso remoto',
+          'Nada: los refuerzos de autenticación solo aparecen en la tabla a partir del nivel MEDIO',
+          'Que basta con una contraseña, porque R1 Contraseñas está entre las opciones del corchete de esa celda',
+          'Uno de R1 a R4, y además R8, doble factor desde zonas no controladas, y R9, acceso remoto',
           'Solo R5 Registro, porque el acceso remoto se trata en `op.ext.4`',
         ],
         answer: 2,
@@ -267,8 +267,8 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
       choices: [
         'El artículo 2.2, siempre que sean medidas complementarias aprobadas por el CCN',
         'El artículo 13.3, si el responsable del sistema autoriza la sustitución',
-        'El artículo 28.2, que permite al responsable del sistema elegir las medidas de la Declaración de Aplicabilidad',
-        'El artículo 28.3, si se justifica que protegen igual o mejor el riesgo y las aprueba formalmente el responsable de la seguridad',
+        'El artículo 28.2, que permite al responsable del sistema elegir las medidas que figuran en la Declaración de Aplicabilidad',
+        'El artículo 28.3, si se justifica que protegen igual o mejor y las aprueba formalmente el responsable de la seguridad',
       ],
       answer: 3,
       explain:

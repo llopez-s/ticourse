@@ -246,6 +246,51 @@ describe('pista Redes y ENS', () => {
   });
 });
 
+describe('Redes y ENS: la longitud no delata la respuesta', () => {
+  // Choices are shuffled on screen, but length still gave the answer away: the
+  // key was the longest option in 169 of 256 quiz questions (2026-11-30 audit).
+  // Same criterion as «GCTI answer-length cues» in content.test.ts.
+  type Item = { id: string; choices: string[]; answer: number };
+  const quiz: Item[] = opo.modules.flatMap((m) => m.quiz);
+  const checks: Item[] = opo.modules.flatMap((m) =>
+    m.blocks.flatMap((b, i) =>
+      b.t === 'check' && !b.q.optional
+        ? [{ id: `${m.id}#${i}`, choices: b.q.choices, answer: b.q.answer }]
+        : [],
+    ),
+  );
+  const measure = (items: Item[]) => {
+    let longest = 0;
+    let shortest = 0;
+    const standOut: string[] = [];
+    for (const q of items) {
+      const len = q.choices.map((c) => c.length);
+      const key = len[q.answer];
+      const others = len.filter((_, i) => i !== q.answer);
+      if (key > Math.max(...others)) longest++;
+      if (key < Math.min(...others)) shortest++;
+      if (key >= 1.3 * Math.max(...others) || key <= 0.6 * Math.min(...others)) standOut.push(q.id);
+    }
+    return { longest, shortest, standOut, n: items.length };
+  };
+
+  for (const [name, items] of [
+    ['quiz', quiz],
+    ['checkpoints', checks],
+  ] as const) {
+    it(`${name}: the key is not usually the longest or the shortest option`, () => {
+      const r = measure(items);
+      // Chance level with four options is 25 %.
+      expect(r.longest / r.n, `${name} longest`).toBeLessThanOrEqual(0.35);
+      expect(r.shortest / r.n, `${name} shortest`).toBeLessThanOrEqual(0.35);
+    });
+
+    it(`${name}: the key never stands out by length`, () => {
+      expect(measure(items).standOut).toEqual([]);
+    });
+  }
+});
+
 describe('supuestos de la pista Redes y ENS', () => {
   const blockSupuestos = opo.supuestos.filter((m) => !m.integrator);
 

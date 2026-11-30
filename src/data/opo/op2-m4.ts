@@ -56,8 +56,8 @@ export const OP2_M4: Module = {
         q: 'Según sus propios documentos, ¿cuál de estas dos es una red superpuesta (overlay): una VPN de capa 3 sobre MPLS (RFC 4364) o una SD-WAN (MEF 70.2)?',
         choices: [
           'Las dos, porque las dos llevan el tráfico del cliente por encima de la red de un operador',
-          'Solo la SD-WAN: la RFC 4364 dice que su VPN no es un overlay, porque cada CE se empareja con el PE del operador y no con los CE de las otras sedes',
-          'Solo la VPN MPLS: la SD-WAN funciona directamente sobre la capa 2',
+          'Solo la SD-WAN: la RFC 4364 dice que su VPN no es un overlay, porque el CE se empareja con el PE y no con otros CE',
+          'Solo la VPN MPLS: la SD-WAN funciona directamente sobre la capa 2, sin montar túneles entre sedes',
           'Ninguna: overlay es un término de fabricante sin uso en las normas',
         ],
         answer: 1,
@@ -86,7 +86,7 @@ export const OP2_M4: Module = {
         choices: [
           'Que tiene razón: MEF 70.2 define el controlador y el orquestador en su tabla de términos',
           'Que el controlador lo define Mplify 117.1, la norma de SASE',
-          'Que MEF 70.2 solo lo nombra; la definición de controlador, un sistema lógico que gestiona la superposición, está en la RFC 10090',
+          'Que MEF 70.2 solo lo nombra: quien lo define es la RFC 10090',
           'Que no lo define nadie y que es un término exclusivo de fabricante',
         ],
         answer: 2,
@@ -115,9 +115,9 @@ export const OP2_M4: Module = {
         q: 'Una SD-WAN tiene dos subyacentes en una sede: MPLS e Internet. El MPLS sigue arriba, pero empieza a perder paquetes y a variar mucho el retardo. ¿Qué permite hacer la SD-WAN que no permitía el diseño clásico de respaldo?',
         choices: [
           'Nada distinto: mientras el MPLS no caiga del todo, todo el tráfico sigue por él',
-          'Desviar las aplicaciones sensibles, como la voz, al otro camino según la política y las medidas de pérdida, retardo y variación del retardo, aunque el MPLS no haya caído',
-          'Pedir al operador MPLS que reserve más ancho de banda de forma automática',
-          'Cambiar la dirección IP de los equipos de la sede para que usen Internet',
+          'Desviar las aplicaciones sensibles al otro camino según la política y la pérdida y el retardo medidos, aunque el MPLS no haya caído',
+          'Pedir al operador MPLS, de forma automática, que reserve más ancho de banda para la voz mientras dure la degradación',
+          'Cambiar la dirección IP de los equipos de la sede para que salgan por Internet hasta que el MPLS se recupere',
         ],
         answer: 1,
         explain:
@@ -210,8 +210,8 @@ export const OP2_M4: Module = {
       domain: 'Infraestructuras de comunicaciones',
       prompt: 'Una organización une sus sedes con una VPN MPLS y tiene en cada sede una línea de Internet que solo lleva un túnel IPsec cuando cae el MPLS. ¿Qué problema de ese diseño ataca directamente una SD-WAN?',
       choices: [
-        'Que el MPLS no permite direcciones privadas en las sedes',
-        'Que la línea de respaldo está parada casi siempre y que, mientras el MPLS esté vivo, todo va por él aunque esté degradado',
+        'Que el MPLS no permite usar direcciones privadas en las sedes, por lo que hay que traducirlas con NAT',
+        'Que el respaldo está casi siempre parado y, con el MPLS vivo, todo va por él aunque se degrade',
         'Que IPsec no puede atravesar los accesos a Internet',
         'Que la VPN MPLS obliga a cada sede a tener un sistema autónomo propio',
       ],
@@ -238,9 +238,9 @@ export const OP2_M4: Module = {
       domain: 'Infraestructuras de comunicaciones',
       prompt: '¿Por qué la RFC 4364 dice que una VPN de capa 3 sobre MPLS no es un overlay sobre la red del proveedor?',
       choices: [
-        'Porque no usa etiquetas MPLS en la troncal',
+        'Porque no usa etiquetas MPLS en la troncal y reenvía los paquetes solo por su dirección IP',
         'Porque cifra todo el tráfico entre sedes',
-        'Porque cada CE es par de enrutamiento del PE del operador y no de los CE de las otras sedes, así que el cliente no gestiona una troncal virtual propia',
+        'Porque cada CE intercambia rutas con el PE, no con los CE de las otras sedes',
         'Porque solo admite una sede por cliente',
       ],
       answer: 2,
@@ -254,7 +254,7 @@ export const OP2_M4: Module = {
       choices: [
         'MEF 70.2, en su tabla de términos',
         'Mplify 117.1, la norma de servicio SASE',
-        'La RFC 4364, al describir los PE',
+        'La RFC 4364, al describir los PE y su papel en la VPN',
         'La RFC 10090, en su apartado de terminología',
       ],
       answer: 3,
@@ -267,9 +267,9 @@ export const OP2_M4: Module = {
       prompt: '¿Cuáles son las tres métricas de rendimiento que fija MEF 70.2 para un servicio SD-WAN?',
       choices: [
         'Ancho de banda contratado, número de saltos y tiempo de convergencia de BGP',
-        'Retardo medio en un sentido, variación media del retardo en un sentido y proporción de paquetes perdidos en un sentido',
+        'Retardo medio, variación media del retardo y proporción de paquetes perdidos, las tres en un sentido',
         'Tiempo de ida y vuelta, tamaño máximo de paquete y número de túneles activos',
-        'Disponibilidad mensual, tiempo de reparación y tiempo de aprovisionamiento',
+        'Disponibilidad mensual del servicio, tiempo medio de reparación y tiempo de aprovisionamiento de una sede',
       ],
       answer: 1,
       explain:
@@ -280,10 +280,10 @@ export const OP2_M4: Module = {
       domain: 'Infraestructuras de comunicaciones',
       prompt: 'Un fabricante anuncia que su SD-WAN cambia la voz de camino cuando la pérdida supera cierto porcentaje. ¿De dónde sale ese porcentaje?',
       choices: [
-        'De MEF 70.2, que fija los umbrales de cada métrica',
+        'De MEF 70.2, que fija un umbral de pérdida para cada clase de aplicación',
         'De la RFC 10090, que fija los umbrales para BGP',
-        'De la política de la organización y de los valores del fabricante: ni MEF 70.2 ni la RFC 10090 fijan umbrales',
-        'De la RFC 4364, que define la clase de servicio de la voz',
+        'De la política y del fabricante: ni MEF 70.2 ni la RFC 10090 fijan umbrales',
+        'De la RFC 4364, que define la clase de servicio de la voz y la pérdida que tolera',
       ],
       answer: 2,
       explain:
@@ -297,7 +297,7 @@ export const OP2_M4: Module = {
         'Que hace falta otra encapsulación dentro de ESP, como GRE o VXLAN',
         'Que va en el campo SPI de ESP, que identifica el segmento',
         'Que no hace falta: IPsec separa los segmentos por sí solo',
-        'Que obliga a usar AH en lugar de ESP',
+        'Que obliga a usar AH en lugar de ESP para poder leer el identificador',
       ],
       answer: 0,
       explain:
@@ -308,10 +308,10 @@ export const OP2_M4: Module = {
       domain: 'Infraestructuras de comunicaciones',
       prompt: '¿Qué afirmación sobre SASE, ZTNA y SSE se ajusta a las fuentes de esta lección?',
       choices: [
-        'Los tres están definidos por la NIST SP 800-207',
+        'Los tres están definidos por la NIST SP 800-207 como componentes de la confianza cero',
         'SSE es la norma de Mplify que sustituye a MEF 70.2',
-        'ZTNA tiene una única definición, la de Mplify, idéntica a la de Gartner',
-        'Según Mplify 117.1, SASE es un concepto de Gartner que esa norma amplía; ZTNA tiene dos definiciones distintas y SSE no está definido en las fuentes leídas',
+        'ZTNA tiene una única definición, la de Mplify 117.1, que copia sin cambios la de Gartner',
+        'Mplify 117.1 amplía el SASE de Gartner, ZTNA tiene dos definiciones y SSE no se define en las fuentes',
       ],
       answer: 3,
       explain:

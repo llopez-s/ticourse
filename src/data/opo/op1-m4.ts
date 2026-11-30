@@ -69,7 +69,7 @@ destino 10.21.0.5
           'Por core0, porque 10.20.0.0/16 es la ruta que cubre toda la red del Consorcio',
           'Por core1, porque 10.20.12.0/24 es la ruta con menor métrica de OSPF',
           'Por core2, porque 10.20.12.128/25 contiene la dirección',
-          'Por lan3, porque 10.20.12.192/26 es el prefijo más largo que contiene la dirección',
+          'Por lan3, porque 10.20.12.192/26 es el prefijo más largo que la contiene',
         ],
         answer: 3,
         explain:
@@ -212,9 +212,9 @@ destino 10.21.0.5
       prompt:
         'Un encaminador tiene tres rutas: 0.0.0.0/0 estática por wan0; 10.20.0.0/16 aprendida por OSPF por core0; 10.20.40.0/22 estática por core3. ¿Por dónde sale un paquete con destino 10.20.44.1?',
       choices: [
-        'Por core0, porque la dirección queda fuera del /22 y el /16 es el prefijo más largo que la contiene',
+        'Por core0: la dirección queda fuera del /22 y el /16 es el prefijo más largo que la contiene',
         'Por core3, porque 10.20.44.1 pertenece a 10.20.40.0/22',
-        'Por core3, porque una ruta estática tiene menor distancia administrativa que una de OSPF',
+        'Por core3, porque una ruta estática tiene menor distancia administrativa que una aprendida por OSPF',
         'Por wan0, porque ninguna ruta específica contiene la dirección',
       ],
       answer: 0,
@@ -230,7 +230,7 @@ destino 10.21.0.5
         'La de RIP, porque 2 es una métrica menor que 20',
         'La de OSPF, porque su distancia administrativa (110) es menor que la de RIP (120)',
         'Las dos, y reparte el tráfico entre ambas',
-        'Ninguna, hasta que la administradora elimine uno de los dos protocolos',
+        'Ninguna, hasta que la administradora elimine uno de los dos protocolos del encaminador',
       ],
       answer: 1,
       explain:
@@ -301,8 +301,8 @@ destino 10.21.0.5
       prompt:
         'Dos encaminadores forman un encaminador virtual VRRP con los valores por defecto del protocolo, salvo la prioridad: A tiene 120 y B tiene 100. A es el maestro. A se apaga y, unos minutos después, vuelve a arrancar. ¿Qué ocurre?',
       choices: [
-        'B sigue como maestro hasta que falle, porque en VRRP la expropiación está desactivada por defecto',
-        'B asume el papel de maestro mientras A está caído y A lo recupera al volver, porque en VRRP la expropiación está activada por defecto',
+        'B sigue como maestro hasta que falle, porque en VRRP la expropiación está desactivada por defecto y hay que activarla',
+        'B asume el papel de maestro y A lo recupera al volver, porque en VRRP la expropiación está activada por defecto',
         'Los equipos de la subred pierden la conexión hasta que se les cambia la puerta de enlace por la dirección de B',
         'A y B quedan los dos como maestros y se reparten el tráfico',
       ],

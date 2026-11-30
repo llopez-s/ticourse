@@ -155,9 +155,9 @@ Puesto  ->  proxy  (repite la petición)
         q: 'Durante una revisión se propone activar WPAD por DHCP en el Consorcio «porque es una opción DHCP estándar, la 252». ¿Qué es lo correcto?',
         choices: [
           'Es correcto: la opción 252 está asignada por la IANA a WPAD desde la RFC que lo define',
-          'La opción de WPAD es la 252, pero solo funciona con DHCPv6',
-          'WPAD es una RFC, pero su opción DHCP es la 42, la misma que la de los servidores de hora',
-          'WPAD nunca llegó a RFC y la 252 está en el rango 224–254 de uso privado de la IANA, no es una opción asignada',
+          'La opción de WPAD es la 252, pero solo funciona con DHCPv6, no con DHCP para IPv4',
+          'WPAD es una RFC, pero su opción DHCP es la 42, la misma que se usa para anunciar los servidores de hora',
+          'WPAD nunca llegó a RFC y la 252 cae en el rango 224–254 de uso privado: la IANA no la ha asignado',
         ],
         answer: 3,
         explain:
@@ -187,9 +187,9 @@ Puesto  ->  proxy  (repite la petición)
       q: {
         q: 'Un registro del proxy muestra que 10.20.10.143 descargó un archivo sospechoso hace tres días. El ámbito de la VLAN 10 concede direcciones durante 8 horas. ¿Qué aporta una herramienta IPAM en esta investigación?',
         choices: [
-          'Si guarda el historial de concesiones, relacionar la dirección con el equipo que la tenía concedida en ese momento',
-          'Bloquear la dirección en el proxy, porque IPAM sustituye a las reglas del cortafuegos',
-          'Nada: con concesiones de 8 horas la dirección no se puede atribuir a ningún equipo',
+          'Si guarda el historial de concesiones, saber qué equipo tenía concedida la dirección en ese momento',
+          'Bloquear la dirección en el proxy, porque IPAM sustituye a las reglas del cortafuegos del Consorcio',
+          'Nada: con concesiones de 8 horas la dirección no se puede atribuir a ningún equipo pasados tres días',
           'Descifrar el tráfico HTTPS del puesto para ver qué archivo se descargó',
         ],
         answer: 0,
@@ -242,9 +242,9 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       q: {
         q: 'En el despliegue de 802.1X del Consorcio, un puesto se conecta a una toma de la planta, el conmutador le pide su identidad y consulta al servidor RADIUS 10.20.72.60. ¿Qué papel tiene el conmutador?',
         choices: [
-          'Suplicante, porque es el primero que envía una petición de identidad',
-          'Servidor de autenticación, porque decide si el puerto se abre',
-          'Autenticador: exige la autenticación y abre o cierra el puerto según lo que conteste el servidor',
+          'Suplicante, porque es el primero que envía una petición de identidad en el intercambio EAP',
+          'Servidor de autenticación, porque es el conmutador quien decide si el puerto se abre',
+          'Autenticador: exige la autenticación y abre o cierra el puerto según responda el servidor',
           'Peer, que es el nombre que da EAP al equipo de red',
         ],
         answer: 2,
@@ -266,10 +266,10 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       prompt:
         'Según la RFC 9110, ¿qué diferencia a un proxy directo de un proxy inverso?',
       choices: [
-        'El directo lo elige el cliente; el inverso, que la norma llama gateway, se presenta ante el cliente como si fuera el servidor de origen',
+        'El directo lo elige el cliente; el inverso (gateway, en la norma) actúa ante el cliente como el servidor de origen',
         'El directo trabaja con HTTP y el inverso solo con HTTPS',
-        'El directo no lo configura el cliente porque la red desvía el tráfico hacia él; el inverso sí',
-        'Son el mismo intermediario; «inverso» solo indica que está en la DMZ',
+        'El directo no lo configura el cliente, porque es la red la que desvía el tráfico hacia él; el inverso sí se configura',
+        'Son el mismo intermediario; «inverso» solo indica que está en la DMZ y no en la red interna',
       ],
       answer: 0,
       explain:
@@ -281,10 +281,10 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       prompt:
         'Un puesto envía al proxy del Consorcio la línea «GET http://proveedor.example/catalogo HTTP/1.1». ¿Cómo se llama esta forma de escribir el destino y por qué la usa?',
       choices: [
-        'Origin-form, porque así lo exige el servidor de origen',
+        'Origin-form, porque así lo exige el servidor de origen para saber qué recurso tiene que servir',
         'Authority-form, la que se usa con CONNECT',
-        'Absolute-form, porque al hablar con un proxy el cliente debe enviar la URL completa (RFC 9112 §3.2.2)',
-        'Asterisk-form, la que se usa cuando hay un proxy de interceptación',
+        'Absolute-form: con un proxy, el cliente debe enviar la URL completa (RFC 9112 §3.2.2)',
+        'Asterisk-form, la que se usa cuando el puesto pasa por un proxy de interceptación',
       ],
       answer: 2,
       explain:
@@ -312,9 +312,9 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
         'Tras cambiar el proxy del Consorcio de puerto, varias personas preguntan qué número es «el puerto oficial de los proxies». ¿Qué es lo correcto?',
       choices: [
         'El 3128, asignado por la IANA a los proxies web',
-        'El 80, porque los proxies solo pueden escuchar en el puerto de HTTP',
+        'El 80, porque los proxies solo pueden escuchar en el mismo puerto que usa HTTP sin cifrar',
         'El 1812, el mismo que usa RADIUS para la autenticación',
-        'No hay puerto oficial de proxy: la IANA registra el 8080 como http-alt, y el 3128 es costumbre de algunos productos',
+        'Ninguno oficial: la IANA registra el 8080 como http-alt y el 3128 es costumbre de algunos productos',
       ],
       answer: 3,
       explain:
@@ -326,7 +326,7 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       prompt:
         'El archivo PAC del Consorcio devuelve «PROXY 10.20.72.50:8080; DIRECT» para los destinos de Internet. ¿Qué ocurre si el proxy deja de responder?',
       choices: [
-        'El navegador muestra un error, porque solo se usa la primera opción de la lista',
+        'El navegador muestra un error, porque solo se usa la primera opción de la lista que devuelve el PAC',
         'El navegador consulta la opción DHCP 252 para buscar otro proxy',
         'El navegador prueba la siguiente opción y sale directo a Internet, si la red se lo permite',
         'El navegador repite la petición con CONNECT al puerto 8080',
@@ -341,10 +341,10 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       prompt:
         '¿Qué afirmación sobre WPAD es correcta?',
       choices: [
-        'Viene de un borrador IETF de 1999 que caducó sin llegar a RFC; por defecto busca el archivo /wpad.dat en el puerto 80',
-        'Es la RFC que define el formato de los archivos PAC y la función FindProxyForURL',
+        'Viene de un borrador IETF de 1999 que caducó sin ser RFC; por defecto busca /wpad.dat en el puerto 80',
+        'Es la RFC que define el formato de los archivos PAC y la función FindProxyForURL que contienen',
         'Usa la opción DHCP 252, asignada por la IANA, y nunca recurre al DNS',
-        'Solo funciona con proxies de interceptación, porque el cliente no sabe que hay un proxy',
+        'Solo funciona con proxies de interceptación, porque en ese caso el cliente no sabe que hay un proxy delante',
       ],
       answer: 0,
       explain:
@@ -373,7 +373,7 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       choices: [
         'Un Access-Reject con la VLAN 10 en el mensaje de respuesta',
         'Un Access-Accept con Tunnel-Type = VLAN (13), Tunnel-Medium-Type = 802 y Tunnel-Private-Group-ID = 10',
-        'Una opción DHCP 82 con la VLAN 10 en la subopción Agent Circuit ID',
+        'Una opción DHCP 82 con la VLAN 10 en la subopción Agent Circuit ID, que el conmutador aplica al puerto',
         'Un Access-Accept con Tunnel-Type = 802 y Tunnel-Private-Group-ID = 13',
       ],
       answer: 1,

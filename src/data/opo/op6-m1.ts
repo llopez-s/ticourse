@@ -118,7 +118,7 @@ export const OP6_M1: Module = {
           'Nada: el comité es opcional y su composición se decide en un acta aparte',
           'Que la composición del comité se recoge en la Declaración de Aplicabilidad',
           'Que basta con nombrar al presidente del comité en la política',
-          'Que la política debe recoger la estructura y composición del comité o los comités de seguridad',
+          'Que la política debe incluir la estructura y composición del comité',
         ],
         answer: 3,
         explain:
@@ -244,7 +244,7 @@ export const OP6_M1: Module = {
       choices: [
         'El artículo 3, sobre los sistemas que tratan datos personales',
         'El artículo 33, sobre la capacidad de respuesta a incidentes',
-        'El artículo 2, sobre el ámbito de aplicación',
+        'El artículo 2, sobre el ámbito de aplicación del real decreto',
         'El artículo 38, sobre los procedimientos de determinación de la conformidad',
       ],
       answer: 2,
@@ -259,8 +259,8 @@ export const OP6_M1: Module = {
       choices: [
         'No le afecta: el ENS solo obliga al sector público, y a la empresa le basta una certificación ISO/IEC 27001',
         'Le afecta, pero aplica directamente la política de seguridad del Consorcio, sin tener una propia',
-        'Solo le afecta si el sistema trata información clasificada',
-        'Le afecta: aplica el ENS con su propia política de seguridad, aprobada por su órgano de máximas competencias ejecutivas, y los pliegos deben exigirle la conformidad',
+        'Solo le afecta si el sistema que mantiene trata información clasificada',
+        'Le afecta: aplica el ENS con una política de seguridad propia y los pliegos deben exigirle la conformidad',
       ],
       answer: 3,
       explain:
@@ -286,9 +286,9 @@ export const OP6_M1: Module = {
       domain: 'ENS y normativa',
       prompt: '¿Cuántos requisitos mínimos enumera el Real Decreto 311/2022 y dónde se desarrollan?',
       choices: [
-        'Siete, en los artículos 5 a 11',
-        'Quince, enumerados en el artículo 5 y desarrollados en los artículos 6 a 20',
-        'Quince, en las letras a) a ñ) del artículo 12.6, desarrollados uno por artículo en los artículos 13 a 27',
+        'Siete, enumerados en el artículo 5 y desarrollados en los artículos 6 a 11',
+        'Quince, enumerados en el artículo 5 y desarrollados después, uno por artículo, en los artículos 6 a 20',
+        'Quince, letras a) a ñ) del artículo 12.6, desarrollados en los artículos 13 a 27',
         'Setenta y tres, uno por cada medida del anexo II',
       ],
       answer: 2,
@@ -303,8 +303,8 @@ export const OP6_M1: Module = {
       choices: [
         'Se puede, porque el ENS solo exige que sean personas distintas',
         'Se puede si lo aprueba el Comité de Seguridad de la Información',
-        'No se puede, porque el responsable de la seguridad debe depender de la Secretaría General',
-        'No se puede: responsable de la seguridad y responsable del sistema no pueden tener dependencia jerárquica entre ellos',
+        'No se puede, porque el artículo 13.3 exige que el responsable de la seguridad dependa de la Secretaría General',
+        'No se puede: entre el responsable de la seguridad y el del sistema no debe haber dependencia jerárquica',
       ],
       answer: 3,
       explain:

@@ -78,7 +78,7 @@ export const OP5_M3: Module = {
         choices: [
           'Con la clave derivada de la contraseña de Ana',
           'Con la clave de la cuenta de `krbtgt`',
-          'Con la clave de la cuenta del servicio de destino, la que tiene registrado su SPN',
+          'Con la clave de la cuenta que tiene registrado el SPN del servicio',
           'Con ninguna: el ticket va en claro y lo protege solo el autenticador',
         ],
         answer: 2,
@@ -109,9 +109,9 @@ export const OP5_M3: Module = {
         q: 'En la captura del puesto de Ana se ve un `KRB_ERROR` con código 25 justo antes de un `KRB_AS_REP` correcto. ¿Qué ha pasado?',
         choices: [
           'Ana escribió mal la contraseña y el KDC la dejó pasar al segundo intento',
-          'El primer `KRB_AS_REQ` iba sin preautenticación; el KDC la pidió y el cliente repitió con `PA-ENC-TIMESTAMP`',
-          'El reloj del puesto estaba desfasado y el KDC lo corrigió',
-          'La respuesta no cabía en UDP y el cliente pasó a TCP',
+          'El primer `KRB_AS_REQ` iba sin preautenticación; el KDC la pidió y el cliente la añadió',
+          'El reloj del puesto estaba desfasado y el KDC lo corrigió antes del reintento',
+          'La respuesta no cabía en UDP y el cliente repitió la petición por TCP',
         ],
         answer: 1,
         explain:
@@ -163,10 +163,10 @@ export const OP5_M3: Module = {
       q: {
         q: 'Un técnico afirma: «NTLM ya está retirado en Windows Server 2025». ¿Qué corrección es la exacta según Microsoft?',
         choices: [
-          'Lo retirado es NTLMv1; NTLMv2 y LANMAN están en desuso pero funcionan, y deshabilitar NTLM de red por defecto es una fase anunciada, sin fecha',
+          'Solo NTLMv1 está retirado; NTLMv2 y LANMAN, en desuso, aún funcionan, y deshabilitar NTLM de red por defecto es una fase anunciada, sin fecha',
           'Es correcto: Windows Server 2025 ya no acepta ninguna versión de NTLM, ni siquiera para inicio de sesión local o grupos de trabajo',
           'Lo retirado es NTLMv2; NTLMv1 se mantiene por compatibilidad',
-          'Ninguna versión está retirada: lo único que ha cambiado es una auditoría nueva de NTLM, disponible en Windows Server 2025 y Windows 11 24H2',
+          'Ninguna versión está retirada: lo único que ha cambiado es una auditoría nueva de NTLM, disponible ya en Windows Server 2025 y Windows 11 24H2',
         ],
         answer: 0,
         explain:
@@ -254,9 +254,9 @@ export const OP5_M3: Module = {
       q: {
         q: 'Tras un compromiso de un controlador, el equipo decide restablecer la contraseña de `krbtgt`. ¿Qué dice la guía de recuperación del bosque de Microsoft?',
         choices: [
-          'Basta con un cambio, porque el controlador olvida la contraseña anterior al momento',
-          'Dos cambios con 10 horas de espera entre ambos, porque el historial de `krbtgt` guarda 2 contraseñas y la espera cubre la vida máxima de los tickets',
-          'Hay que borrar la cuenta `krbtgt` y crearla de nuevo',
+          'Basta con un cambio, porque el controlador olvida la contraseña anterior al momento y los tickets viejos dejan de valer',
+          'Dos cambios con 10 horas de espera entre ambos, porque el historial de `krbtgt` guarda 2 contraseñas',
+          'Hay que borrar la cuenta `krbtgt` y crearla de nuevo, para que no quede rastro de la clave comprometida',
           'Tres cambios seguidos, sin esperar, para invalidar todos los tickets a la vez',
         ],
         answer: 1,
@@ -293,9 +293,9 @@ export const OP5_M3: Module = {
       prompt:
         'Según la RFC 4120, ¿por qué el campo de preautenticación SHOULD usarse en el `KRB_AS_REQ`?',
       choices: [
-        'Porque sin él el KDC no puede saber en qué puerto responder',
-        'Porque cifra la contraseña para que pueda viajar por la red',
-        'Porque sustituye al autenticador en el intercambio con el servidor',
+        'Porque sin él el KDC no puede saber en qué puerto ni por qué transporte responder',
+        'Porque cifra la contraseña con la clave del KDC para que pueda viajar por la red sin exponerse',
+        'Porque sustituye al autenticador en el intercambio con el servidor, que así no tiene que comprobarlo',
         'Porque, sin él, cualquiera puede pedir respuestas para una cuenta y atacar sin conexión la clave derivada de su contraseña',
       ],
       answer: 3,
@@ -308,10 +308,10 @@ export const OP5_M3: Module = {
       prompt:
         'Supuesto: el dominio `ad.arcedo.example` conserva los valores por defecto de la directiva Kerberos. ¿Qué afirmación sobre la vida de sus tickets es correcta?',
       choices: [
-        '10 horas como máximo y renovable hasta 7 días; la RFC 4120 solo recomienda 1 día y 1 semana',
-        '1 día como máximo, porque la RFC 4120 lo impone',
-        'No caducan: solo los invalida un cambio de contraseña',
-        '5 minutos, igual que la holgura de reloj',
+        '10 horas, renovable hasta 7 días; la RFC 4120 solo recomienda 1 día y 1 semana',
+        '1 día como máximo y renovable hasta 1 semana, porque la RFC 4120 lo impone',
+        'No caducan: solo los invalida un cambio de contraseña de la cuenta o de `krbtgt`',
+        '5 minutos, igual que la holgura de reloj que admite el KDC',
       ],
       answer: 0,
       explain:
@@ -322,10 +322,10 @@ export const OP5_M3: Module = {
       domain: 'Identidad corporativa',
       prompt: '¿Cuál es hoy el estado de RC4-HMAC (tipo 23) en Kerberos según las RFC?',
       choices: [
-        'Es el cifrado obligatorio de la RFC 4120, por compatibilidad con Windows',
+        'Es el cifrado obligatorio de la RFC 4120, por compatibilidad con los dominios de Windows',
         'Sigue recomendado, porque la RFC 4120 §8.1 lo incluye entre los SHOULD',
         'La RFC 8429 lo declara SHOULD NOT y pasa la RFC 4757, que lo definía, a HISTORIC',
-        'Lo retiró la RFC 6649 junto con DES, y la 4757 sigue vigente',
+        'Lo retiró la RFC 6649 junto con DES, y la RFC 4757 que lo definía sigue vigente',
       ],
       answer: 2,
       explain:
@@ -367,7 +367,7 @@ export const OP5_M3: Module = {
       prompt:
         '¿Qué caracteriza a la delegación restringida basada en recursos, según Microsoft?',
       choices: [
-        'La configura el propietario del recurso en la cuenta del servicio de destino (`PrincipalsAllowedToDelegateToAccount`), existe desde Windows Server 2012 y funciona entre dominios',
+        'La configura el propietario del recurso en la cuenta del destino, existe desde Windows Server 2012 y funciona entre dominios',
         'La configura un administrador del dominio en la cuenta del servicio de entrada',
         'Es la que Microsoft llama alternativa insegura, porque no limita a qué servicios de destino puede llegar el servidor en nombre de la persona',
         'Solo se puede usar con cuentas del grupo Protected Users, que es el único cuyos miembros admiten delegación entre dominios',

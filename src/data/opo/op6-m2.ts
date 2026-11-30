@@ -144,9 +144,9 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         q: 'En el ejemplo de la gestión de nóminas, las tablas salariales tienen la integridad en BAJO y los datos de nómina la tienen en MEDIO. ¿Qué nivel de integridad tiene el sistema?',
         choices: [
           'BAJO, porque se toma el menor para no sobredimensionar las medidas',
-          'MEDIO, porque se toma el mayor de los establecidos para cada información y cada servicio',
-          'Un nivel intermedio entre BAJO y MEDIO',
-          'Depende de cuál de las dos informaciones tenga más registros',
+          'MEDIO, el mayor de los establecidos para cada información y cada servicio',
+          'Un nivel intermedio entre BAJO y MEDIO, ponderado por el peso de cada información',
+          'Depende de cuál de las dos informaciones tenga más registros en el sistema',
         ],
         answer: 1,
         explain:
@@ -178,9 +178,9 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         q: 'La jefatura del Servicio de Informática y Comunicaciones propone dejar el sistema de nóminas en BÁSICA para ahorrar costes. Según el artículo 41, ¿a quién corresponde determinar la categoría?',
         choices: [
           'Al responsable del sistema, porque es quien conoce la infraestructura',
-          'Al Comité de Seguridad de la Información, por mayoría',
+          'Al Comité de Seguridad de la Información, por mayoría de sus miembros',
           'A los responsables de la información y del servicio, que son quienes valoran',
-          'Al responsable de la seguridad, con base en las valoraciones de los responsables de la información y del servicio',
+          'Al responsable de la seguridad, con las valoraciones de los responsables',
         ],
         answer: 3,
         explain:
@@ -202,9 +202,9 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         q: 'Para el sistema de nóminas, la Unidad de Seguridad de la Información sustituye una medida del anexo II por otra que protege igual frente al mismo riesgo. ¿Qué exige el artículo 28?',
         choices: [
           'Justificar que protege igual o mejor y respeta los capítulos II y III, anotarlo en la Declaración de Aplicabilidad y que lo apruebe el responsable de la seguridad',
-          'Justificar que protege igual o mejor y pedir al CCN su autorización previa, que se adjunta a la Declaración de Aplicabilidad de la medida sustituida',
+          'Justificar que protege igual o mejor y pedir al CCN su autorización previa, que se adjunta después a la Declaración de Aplicabilidad de la medida que se sustituye',
           'Documentar la medida nueva y que el responsable del sistema, que es quien la implanta, la apruebe y firme la Declaración de Aplicabilidad actualizada',
-          'Ninguna formalidad: las medidas del anexo II son orientativas y cada organización puede sustituirlas si mantiene su categoría de seguridad',
+          'Ninguna formalidad: las medidas del anexo II son solo orientativas y cada organización puede sustituirlas por otras mientras mantenga su categoría de seguridad',
         ],
         answer: 0,
         explain:
@@ -308,9 +308,9 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       domain: 'ENS y normativa',
       prompt: 'Según el anexo I, ¿cuándo debe reevaluarse la categoría de seguridad de un sistema?',
       choices: [
-        'Anualmente, o siempre que se produzcan modificaciones significativas en los criterios que la determinaron',
+        'Anualmente, o siempre que se produzcan modificaciones significativas en los criterios que la determinan',
         'Al menos cada dos años, o cuando haya modificaciones sustanciales en el sistema',
-        'Solo cuando se produzca un incidente de seguridad con impacto significativo',
+        'Solo cuando se produzca un incidente de seguridad con impacto significativo en el sistema',
         'Cada tres años, coincidiendo con la renovación de la certificación',
       ],
       answer: 0,
@@ -323,7 +323,7 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       prompt:
         'El sistema de expedientes del Consorcio trata los expedientes de contratación (C MEDIO, I MEDIO) y el tablón interno de avisos (C sin nivel, I BAJO), y presta el servicio de tramitación (D BAJO). ¿Qué categoría tiene y qué nivel de confidencialidad tiene el sistema?',
       choices: [
-        'Categoría MEDIA; confidencialidad MEDIO',
+        'Categoría MEDIA; confidencialidad MEDIO, porque se toma el mayor nivel',
         'Categoría BÁSICA; confidencialidad BAJO, porque una de las dos informaciones no tiene nivel',
         'Categoría MEDIA; y por ser MEDIA, todas las dimensiones pasan a MEDIO',
         'Categoría ALTA, porque trata varias informaciones y presta un servicio',
@@ -338,10 +338,10 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       prompt:
         'El sistema de nóminas del Consorcio es de categoría MEDIA y tiene la disponibilidad valorada en BAJO. La tabla del anexo II exige el análisis de impacto op.cont.1 por la dimensión D, desde el nivel MEDIO. ¿Se exige esta medida?',
       choices: [
-        'Sí, porque al ser MEDIA el sistema todas sus dimensiones se tratan como MEDIO',
+        'Sí, porque al ser MEDIA el sistema todas sus dimensiones se tratan como si estuvieran en MEDIO',
         'Sí, porque en un sistema MEDIA se aplican todas las medidas del anexo II',
-        'Solo si lo autoriza el responsable del sistema',
-        'No, porque las medidas por dimensión se eligen con el nivel de esa dimensión, que sigue en BAJO',
+        'Solo si lo autoriza el responsable del sistema, que es quien implanta las medidas',
+        'No: las medidas por dimensión se eligen con el nivel de esa dimensión, aquí BAJO',
       ],
       answer: 3,
       explain:
@@ -354,7 +354,7 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         'Según el artículo 30 del Real Decreto 311/2022, ¿quién valida y publica los perfiles de cumplimiento específicos?',
       choices: [
         'La Comisión Sectorial de Administración Electrónica',
-        'El CCN',
+        'El Centro Criptológico Nacional (CCN), en el ejercicio de sus competencias',
         'Cada entidad, mediante su responsable de la seguridad',
         'El INCIBE-CERT, equipo de respuesta a incidentes del Instituto Nacional de Ciberseguridad de España',
       ],

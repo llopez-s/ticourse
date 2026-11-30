@@ -75,10 +75,10 @@ export const OP5_M4: Module = {
       q: {
         q: 'Supuesto: el Consorcio abre un inquilino de Entra ID y alguien propone apuntar `NOM-APP`, que valida a las personas haciendo bind LDAP contra el directorio, «al LDAP de Entra ID». ¿Qué es correcto según la documentación de Microsoft?',
         choices: [
-          'Cada inquilino de Entra ID ofrece un servicio LDAP en el puerto 389, igual que un controlador de dominio',
-          'Entra ID no se presenta con LDAP; para LDAP, Kerberos y directiva de grupo Microsoft documenta Entra Domain Services, que es un servicio aparte, o publicar la aplicación local con application proxy',
-          'Basta con crear en el inquilino una OU `Cuentas de servicio` y mover allí `svc-nominas`',
-          'Entra ID traduce automáticamente cada bind LDAP en una aserción SAML',
+          'Cada inquilino de Entra ID ofrece un servicio LDAP en el puerto 389, igual que un controlador de dominio, y admite bind simple',
+          'Entra ID no ofrece LDAP: Microsoft remite a Entra Domain Services, un servicio aparte, o a publicar la aplicación con application proxy',
+          'Basta con crear en el inquilino una OU `Cuentas de servicio`, mover allí `svc-nominas` y apuntar NOM-APP al inquilino',
+          'Entra ID traduce automáticamente cada bind LDAP en una aserción SAML, así que NOM-APP no necesita cambios',
         ],
         answer: 1,
         explain:
@@ -140,10 +140,10 @@ export const OP5_M4: Module = {
       q: {
         q: 'Con la sincronización de hash de contraseñas (PHS), según la documentación de Microsoft, ¿qué llega a Entra ID?',
         choices: [
-          'El hash MD4 de `unicodePwd` tal cual, cifrado con TLS',
-          'La contraseña en claro, que Entra ID vuelve a cifrar',
-          'Un hash del hash: el MD4 con una sal de 10 bytes por usuario, pasado por PBKDF2 con 1.000 iteraciones de HMAC-SHA256',
-          'Nada: con PHS la contraseña se sigue comprobando en el AD local',
+          'El hash MD4 de `unicodePwd` tal cual, sin transformar, protegido solo por el cifrado TLS del canal',
+          'La contraseña en claro, que Entra ID vuelve a cifrar con su propia clave al recibirla',
+          'El MD4 con una sal de 10 bytes por usuario, pasado por PBKDF2 (1.000 iteraciones de HMAC-SHA256)',
+          'Nada: con PHS la contraseña se sigue comprobando en el AD local a través de un agente',
         ],
         answer: 2,
         explain:
@@ -303,10 +303,10 @@ export const OP5_M4: Module = {
       q: {
         q: 'Supuesto: una empresa ofrece al Consorcio una aplicación móvil (cliente público) que pide usuario y contraseña en su propia pantalla y los manda al servidor de autorización con `grant_type=password`. ¿Qué dice la RFC 9700?',
         choices: [
-          'Que la concesión de contraseña no debe usarse (MUST NOT); un cliente público debe usar el código de autorización con PKCE (MUST), con S256',
-          'Que está permitida si la aplicación es de confianza, porque así lo dice la RFC 6749',
+          'Que no debe usarse (MUST NOT); un cliente público debe usar el código de autorización con PKCE (MUST) y S256',
+          'Que está permitida si la aplicación es de confianza, porque así lo dice la RFC 6749 y la 9700 no la cambia en nada',
           'Que solo está desaconsejada (SHOULD NOT), igual que la implícita',
-          'Que es correcta si la aplicación usa OAuth 2.1, que la vuelve a permitir',
+          'Que es correcta si la aplicación usa OAuth 2.1, que la vuelve a permitir para clientes públicos',
         ],
         answer: 0,
         explain:
@@ -359,9 +359,9 @@ export const OP5_M4: Module = {
       q: {
         q: 'Una aplicación recibe un JWT con `typ` `at+jwt` y `aud` igual al identificador de otra API. ¿Qué debe hacer?',
         choices: [
-          'Aceptarlo como ID Token, porque está firmado',
+          'Aceptarlo como ID Token, porque está firmado y lleva un `typ` válido',
           'Usarlo para saber quién es la persona y abrirle sesión',
-          'Rechazarlo: es un token de acceso y su audiencia no es ella; el servidor de recursos debe rechazar los tokens que no son para él',
+          'Rechazarlo: es un token de acceso y su audiencia no es ella',
           'Aceptarlo si `alg` es `none`, porque así no hay que verificar firmas',
         ],
         answer: 2,
@@ -424,7 +424,7 @@ export const OP5_M4: Module = {
         'Según la documentación de Microsoft, ¿qué servicio ofrece unión a dominio, directiva de grupo, LDAP y autenticación Kerberos/NTLM sin tener que desplegar ni parchear controladores de dominio?',
       choices: [
         'Microsoft Entra ID, en cualquier inquilino',
-        'Microsoft Entra Domain Services, un servicio aparte de Entra ID',
+        'Microsoft Entra Domain Services',
         'Microsoft Entra Connect Sync',
         'Microsoft Entra Cloud Sync',
       ],
@@ -438,7 +438,7 @@ export const OP5_M4: Module = {
       prompt:
         'Supuesto: el Consorcio sincroniza su directorio con un inquilino de Entra ID usando PHS. Una persona cambia su contraseña en el dominio. Según Microsoft, ¿cada cuánto se ejecuta la sincronización de hash de contraseñas?',
       choices: [
-        'Cada 30 minutos, con el ciclo general de Connect Sync',
+        'Cada 30 minutos, junto con el ciclo general de Connect Sync',
         'Una vez al día',
         'Cada 2 minutos, más a menudo que el resto de atributos',
         'Solo cuando un administrador lanza un ciclo manual',
@@ -453,9 +453,9 @@ export const OP5_M4: Module = {
       prompt:
         'Un diseño de identidad híbrida propone un único agente de autenticación de paso a través (PTA) para producción. ¿Qué dice Microsoft?',
       choices: [
-        'Que en producción hacen falta al menos 3 agentes, que el límite es de 40 por inquilino y que sus servidores se tratan como Tier 0',
+        'Que en producción hacen falta al menos 3 agentes, hasta 40 por inquilino, y sus servidores son Tier 0',
         'Que basta uno, porque si falla Entra ID pasa solo a PHS aunque no se hubiera configurado antes',
-        'Que los agentes necesitan el puerto 443 abierto en entrada desde Internet',
+        'Que los agentes necesitan el puerto 443 abierto en entrada desde Internet para recibir las validaciones',
         'Que PTA se configura con Cloud Sync y no admite más de un agente activo',
       ],
       answer: 0,
@@ -468,10 +468,10 @@ export const OP5_M4: Module = {
       prompt:
         'En el perfil Web Browser SSO de SAML 2.0, ¿por qué enlace (binding) puede el IdP enviar la `<Response>` con la aserción?',
       choices: [
-        'Solo por HTTP Redirect, que es el más sencillo',
-        'Por cualquiera de los seis enlaces de la norma',
-        'Solo por SAML SOAP, porque la respuesta no debe pasar por el navegador',
-        'Por HTTP POST o HTTP Artifact; por HTTP Redirect no puede, porque la respuesta no cabe en la URL',
+        'Solo por HTTP Redirect, que es el más sencillo y el que usa también la petición',
+        'Por cualquiera de los seis enlaces de la norma, a elección del IdP',
+        'Solo por SAML SOAP, porque la respuesta no debe pasar por el navegador de la persona',
+        'Por HTTP POST o HTTP Artifact; Redirect no, porque la respuesta no cabe en la URL',
       ],
       answer: 3,
       explain:
@@ -483,10 +483,10 @@ export const OP5_M4: Module = {
       prompt:
         'La documentación de un producto ofrece «SSO iniciado por el IdP». ¿Cómo describe ese caso la norma SAML 2.0?',
       choices: [
-        'Como «IdP-initiated SSO», un perfil propio definido en Core',
-        'Como una `<Response>` no solicitada: el IdP puede empezar el perfil enviando una respuesta sin `InResponseTo`',
-        'Como un `<AuthnRequest>` firmado que el IdP se envía a sí mismo',
-        'Como un artefacto de tipo 0x0004 que el SP resuelve después',
+        'Como «IdP-initiated SSO», un perfil propio que define Core aparte del Web Browser SSO',
+        'Como una `<Response>` no solicitada, sin `InResponseTo`, que inicia el perfil',
+        'Como un `<AuthnRequest>` firmado que el IdP se envía a sí mismo para arrancar el perfil',
+        'Como un artefacto de tipo 0x0004 que el SP resuelve después contra el IdP',
       ],
       answer: 1,
       explain:
@@ -513,10 +513,10 @@ export const OP5_M4: Module = {
       prompt:
         'Un cliente público envía `code_challenge` en la petición de autorización, pero omite `code_challenge_method`. ¿Qué ocurre según la RFC 7636 y qué debería hacer el cliente?',
       choices: [
-        'El método por defecto es `plain`, el desafío es el propio verificador; el cliente debe enviar `S256`, el único método que no expone el verificador',
-        'El servidor asume `S256`, que es el método obligatorio en el servidor',
-        'El servidor debe rechazar siempre la petición, porque el método es obligatorio',
-        'No pasa nada: el método solo importa en los clientes confidenciales',
+        'El método por defecto es `plain` (el desafío es el propio verificador); el cliente debe enviar `S256`',
+        'El servidor asume `S256`, que es el método obligatorio de implementar en el servidor',
+        'El servidor debe rechazar la petición, porque el método es obligatorio desde la RFC 7636',
+        'No pasa nada: el método solo importa en los clientes confidenciales, no en los públicos',
       ],
       answer: 0,
       explain:
@@ -528,10 +528,10 @@ export const OP5_M4: Module = {
       prompt:
         'Una parte que confía (RP) recibe un ID Token de OpenID Connect. ¿Qué es correcto según OpenID Connect Core 1.0?',
       choices: [
-        'Puede ir sin firmar si viaja por TLS',
-        'Su `aud` debe contener la URL del servidor de recursos',
-        'El `scope` `openid` es opcional: basta con `profile`',
-        'Debe ir firmado con JWS, su `aud` debe contener el `client_id` del RP y, si la petición llevaba `nonce`, el RP debe comprobarlo',
+        'Puede ir sin firmar si viaja por TLS, porque el canal ya garantiza quién lo emite',
+        'Su `aud` debe contener la URL del servidor de recursos al que va a llamar el RP',
+        'El `scope` `openid` es opcional: basta con `profile` para recibir el ID Token',
+        'Va firmado con JWS, lleva el `client_id` del RP en `aud` y, si hubo `nonce`, el RP lo comprueba',
       ],
       answer: 3,
       explain:

@@ -48,8 +48,8 @@ export const OP6_M7: Module = {
       q: {
         q: 'Una firma electrónica cumple los cuatro requisitos del artículo 26 del Reglamento eIDAS. ¿Qué le falta para ser cualificada?',
         choices: [
-          'Un sello cualificado de tiempo que fije la hora de la firma',
-          'Haberse creado con un dispositivo cualificado de creación de firma y basarse en un certificado cualificado',
+          'Un sello cualificado de tiempo que fije la fecha y la hora exactas de la firma',
+          'Un dispositivo cualificado de creación de firma y un certificado cualificado',
           'Que el firmante sea una persona jurídica',
           'Nada: toda firma avanzada es cualificada',
         ],
@@ -104,7 +104,7 @@ export const OP6_M7: Module = {
         q: 'El Servicio de Informática y Comunicaciones del Consorcio revisa en 2027 una firma XAdES con perfil del anexo II, creada en marzo de 2026. ¿Qué dice el Reglamento de Ejecución (UE) 2026/248?',
         choices: [
           'Ya no se reconoce, porque el anexo I se aplica desde el 23-2-2027',
-          'Se sigue reconociendo, porque los formatos del anexo II valen para firmas creadas antes del 23-2-2028',
+          'Se reconoce: los formatos del anexo II valen para firmas creadas antes del 23-2-2028',
           'Solo se reconoce si se convierte a JAdES',
           'Se rige por la Decisión 2015/1506, que sigue vigente para las firmas anteriores a 2027',
         ],
@@ -168,7 +168,7 @@ export const OP6_M7: Module = {
       q: {
         q: 'El ayuntamiento de una comarca recibe en papel una resolución del Consorcio emitida con CSV. ¿Cómo comprueba que no se ha alterado?',
         choices: [
-          'Introduciendo el código en la sede electrónica del Consorcio, que permite comprobar la integridad del documento',
+          'Introduciendo el código en la sede electrónica del Consorcio',
           'Pidiendo al Consorcio una copia firmada a mano por la Secretaría General',
           'Consultando la lista de confianza de prestadores cualificados',
           'Comprobando el sello cualificado de tiempo impreso al pie',
@@ -275,7 +275,7 @@ export const OP6_M7: Module = {
         'Según el artículo 38.6 de la Ley 40/2015, ¿cómo se identifica la sede electrónica del Consorcio ante quien la visita?',
       choices: [
         'Con el sello electrónico de órgano del Consorcio',
-        'Con un código seguro de verificación publicado en su portada',
+        'Con un código seguro de verificación que se publica en la portada de la sede para que lo compruebe el visitante',
         'Con certificados reconocidos o cualificados de autenticación de sitio web o medio equivalente',
         'Con la firma cualificada de su responsable',
       ],
@@ -304,10 +304,10 @@ export const OP6_M7: Module = {
       prompt:
         'El Consorcio añade un sello cualificado de tiempo a las actas que publica. ¿Qué presunción le da el Reglamento eIDAS?',
       choices: [
-        'Equivalencia con la firma manuscrita de quien levanta el acta',
-        'Corrección del origen de los datos',
-        'Exactitud de la fecha y la hora que indica y de la integridad de los datos a los que se vincula',
-        'Identidad de la persona física que redactó el acta',
+        'Equivalencia jurídica con la firma manuscrita de la persona que levanta el acta',
+        'Corrección del origen de los datos a los que se vincula el sello',
+        'Exactitud de la fecha y la hora y de la integridad de los datos vinculados',
+        'Identidad de la persona física que redactó y firmó el acta',
       ],
       answer: 2,
       explain:
