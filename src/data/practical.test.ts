@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_MODULES, ALL_PLACEMENT, moduleById, sampleExam } from './course';
 import { TRACKS, TRACK_IDS } from './tracks';
 import { PRACTICAL_EXPANSIONS } from './practical';
+import { PLATFORM_EXPANSIONS } from './practical/platforms';
 import { LABS } from './labs';
 import { S1_MODULES } from './s1';
 import { S2_MODULES } from './s2';
@@ -52,7 +53,10 @@ describe('practical curriculum compatibility', () => {
       for (const block of checks) {
         if (block.t !== 'check') continue;
         // Only the elementary identity distinction and stealer evidence checks are required.
-        if (id !== 'sp4m8' && id !== 'sp2m6') expect(block.q.optional, id).toBe(true);
+        // MISP and Maltego are official GCTI material, so their checks are required too.
+        const platform = PLATFORM_EXPANSIONS[id]?.blocks.includes(block) ?? false;
+        if (platform) expect(block.q.optional, id).toBe(false);
+        else if (id !== 'sp4m8' && id !== 'sp2m6') expect(block.q.optional, id).toBe(true);
         expect(block.q.choices).toHaveLength(4);
         expect(block.q.answer).toBeGreaterThanOrEqual(0);
         expect(block.q.answer).toBeLessThan(4);
@@ -75,7 +79,7 @@ describe('practical curriculum compatibility', () => {
       for (const item of block.items) {
         if (item.href.startsWith('/learn/')) expect(moduleById(item.href.slice(7)), item.href).toBeDefined();
         else if (item.href.startsWith('/lab/')) expect(LABS.some((lab) => lab.id === item.href.slice(5)), item.href).toBe(true);
-        else expect(['learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io', 'www.nvb.nl', 'docs.suricata.io', 'www.rfc-editor.org']).toContain(new URL(item.href).hostname);
+        else expect(['learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io', 'www.nvb.nl', 'docs.suricata.io', 'www.rfc-editor.org', 'www.circl.lu', 'www.misp-project.org', 'docs.maltego.com']).toContain(new URL(item.href).hostname);
       }
     }
   });

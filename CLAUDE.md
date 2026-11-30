@@ -313,9 +313,15 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   app's only lazy chunk; `ChallengeBoundary` in LabPage keeps a failed load inside it.
 
 
+- **MISP and Maltego (2026-11-30).** `data/practical/platforms.ts` appends official (not «complementary») material to
+  s3m3 (Maltego: entity/transform/link/graph/machine, hub nodes, the Basic plan's 24-results cap, time-less links) and
+  s3m4 (MISP: data model, distribution levels 0–4 and how they drop at a sync boundary, TLP tag ≠ distribution, to_ids,
+  warninglists, correlation, feeds, exports). Its 6 checks are **base** (`optional: false`), which `practical.test.ts`
+  allows only for `PLATFORM_EXPANSIONS`; cards `fc-p23..p28`. Sources: circl.lu MISP user guide, misp-project.org
+  features, docs.maltego.com (consulted 2026-11-30; MISP 2.5 production, 3.0 test build).
 - **Glossary acronyms (2026-11-05).** Every acronym used in either track's content has a
   glossary term that spells it (own entry `'SOC (Security Operations Center)'` or appended to
-  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 187 / Security+ 796 entries
+  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 193 / Security+ 796 entries
   (practical and sp7 ones included). `src/data/acronyms.test.ts` pins the list per track and term
   uniqueness: when content introduces a new acronym, add it there and to the glossary.
   **Official SY0-701 acronym list (2026-11-30):** all 321 acronyms of the Exam Objectives v5.0 appendix
@@ -327,8 +333,8 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   and brand/cert names (CompTIA, GIAC, SANS).
 - **Practical curriculum (2026-10-19).** Thirteen existing lessons append typed blocks
   from `data/practical/` through `withPracticalExpansion` in `tracks.ts`. Original
-  block indices and lesson/question/lab IDs stay stable. New totals: GCTI 103 cards /
-  113 glossary entries; Security+ 168 cards / 250 entries, 135 base checkpoints plus
+  block indices and lesson/question/lab IDs stay stable. New totals: GCTI 109 cards /
+  119 glossary entries; Security+ 168 cards / 250 entries, 135 base checkpoints plus
   2 optional. Twenty-one professional checks across tracks use `CheckQ.optional`:
   excluded from lesson completion and XP, never added to exam/placement pools.
   Fundamentals are base; Microsoft-specific and CTI professional practice are
