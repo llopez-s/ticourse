@@ -151,26 +151,16 @@ export function examReadiness(track: TrackId, s: Prog): number {
  * Weighted exam sample: round(n × weight) per domain, capped at the questions
  * available in that domain; any shortfall goes to the domains with the most
  * spare questions. Domains with no questions are skipped. Deterministic per seed.
- *
- * Within a domain the reserved `examBank` comes first: lesson-quiz questions
- * only fill the places the bank cannot, because a learner who did the lessons
- * has already seen them and would be scored on memory.
  */
 export function sampleExam(track: TrackId, n: number, seed: string): Question[] {
   const t = TRACKS[track];
   // Optional sections (the SY0-801 novelties) have their own quizzes but sit
   // outside the exam the track prepares for, so they never reach the mock.
-  const quiz = TRACKS[track].modules
+  const all = TRACKS[track].modules
     .filter((m) => !isOptionalSection(m.sectionId))
     .flatMap((m) => m.quiz);
-  const bank = t.examBank ?? [];
   const pools = t.domains
-    .map((d) => ({
-      d,
-      bank: bank.filter((q) => q.domain === d),
-      quiz: quiz.filter((q) => q.domain === d),
-    }))
-    .map((p) => ({ ...p, qs: [...p.bank, ...p.quiz] }))
+    .map((d) => ({ d, qs: all.filter((q) => q.domain === d) }))
     .filter((p) => p.qs.length > 0);
   if (pools.length === 0) return [];
   const w = (d: string) => t.domainWeights[d] ?? 0;
@@ -201,10 +191,6 @@ export function sampleExam(track: TrackId, n: number, seed: string): Question[] 
     take[best] -= 1;
     assigned -= 1;
   }
-  const picked = pools.flatMap((p, i) => {
-    const fromBank = sample(p.bank, Math.min(take[i], p.bank.length), `${seed}-${p.d}`);
-    const rest = take[i] - fromBank.length;
-    return rest > 0 ? [...fromBank, ...sample(p.quiz, rest, `${seed}-${p.d}-quiz`)] : fromBank;
-  });
+  const picked = pools.flatMap((p, i) => sample(p.qs, take[i], `${seed}-${p.d}`));
   return shuffle(picked, seed);
 }

@@ -94,7 +94,7 @@ export interface LearningSnapshot {
     drafts: Record<string, ItemAnswer>;
 }
 export const LEARNING_KEY = 'alertopolis-security-learning-v1';
-export const LEARNING_REVISION = 'sy0-701-learning-2026-10-28-v1';
+export const LEARNING_REVISION = 'sy0-701-learning-2026-11-30-v2';
 export const freshLearning = (): LearningSnapshot => ({ version: 1, completed: [], attempts: [], seen: [], practice: {}, drafts: {} });
 /** Same-device tabs share provenance. Assistance and exposure must never be lost. */
 export function mergeLocalLearning(current:LearningSnapshot,incoming:LearningSnapshot):LearningSnapshot {
@@ -146,7 +146,7 @@ export function preparationEvidence(s: LearningSnapshot, now = Date.now()) {
         !a.imported && !a.exposedBefore && a.helps.length === 0 && (a.overall ?? 0) >= 85 && (a.practical ?? 0) >= 80 &&
         [1, 2, 3, 4, 5].every(d => (a.domains?.[d] ?? 0) >= 80) && !Object.values(a.scores ?? {}).some(g => g.critical));
     const pair = qualifying.some(a => qualifying.some(b => a.formId !== b.formId && Math.abs(a.startedAt - b.startedAt) >= 7 * day));
-    return { fundamentals, qualifying, ready: fundamentals && pair, exhausted: ['A', 'B', 'C'].every(f => s.attempts.some(a => a.formId === `form-${f}`)) };
+    return { fundamentals, qualifying, ready: fundamentals && pair, exhausted: ['A', 'B', 'C'].every(f => s.attempts.some(a => a.formId === `form-${f}` && a.revision === LEARNING_REVISION)) };
 }
 export function startLearningAttempt(s: LearningSnapshot, form: AssessmentForm, now: number, id: string): LearningSnapshot {
     const active = s.attempts.find(a => a.formId === form.id && a.finishedAt === undefined);

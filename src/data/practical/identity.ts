@@ -79,7 +79,7 @@ export const IDENTITY_EXPANSIONS: Record<string, LessonExpansion> = {
       check('An endpoint alert identifies an infostealer. What can the analyst conclude immediately?', [
         'Every stored token has been used successfully', 'All passwords and sessions are certainly invalid now',
         'The device needs investigation; capability alone does not prove which artifacts were stolen or used', 'Only a password change is required',
-      ], 2, 'The detection justifies investigating and containing the device according to procedure. On its own it does not identify which data was extracted or whether it was used, and it revokes nothing. Changing only the password leaves out the compromised device and the sessions that may have been exposed.', false),
+      ], 2, 'La detección justifica investigar y contener según el procedimiento. No identifica por sí sola los datos extraídos ni su uso, y tampoco revoca nada. Cambiar la contraseña omite el dispositivo comprometido y las sesiones potencialmente expuestas.', false),
       links('Conectar conceptos y respuesta', [
         { label: 'sp4m8 · Tokens, cookies, MFA y ejemplo Graph', href: '/learn/sp4m8' },
         { label: 'sp4m10 · Contención y revocación según el escenario', href: '/learn/sp4m10' },

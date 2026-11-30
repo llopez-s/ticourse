@@ -555,7 +555,7 @@ ACTIONS ON OBJECTIVES
       },
       {
         t: 'p',
-        md: 'Cada evento lleva **meta-features**: timestamp, fase de la kill chain, resultado, dirección, metodología y recursos. Dos ejes atraviesan el diamante: el **eje socio-político** (Adversary↔Victim: por qué *esta* víctima — la relación de necesidad del adversario) y el **eje tecnológico** (Capability↔Infrastructure: cómo se despliega la técnica). La meta-feature de fase es la que encadena eventos: si ordenas en el tiempo los eventos Diamond relacionados de una intrusión según su fase de la kill chain, obtienes un **activity thread** (lo desarrolla S2M4).',
+        md: 'Cada evento lleva **meta-features**: timestamp, fase de la kill chain, resultado, dirección, metodología y recursos. Dos ejes atraviesan el diamante: el **eje socio-político** (Adversary↔Victim: por qué *esta* víctima — la relación de necesidad del adversario) y el **eje tecnológico** (Capability↔Infrastructure: cómo se despliega la técnica).',
       },
       {
         t: 'callout',
@@ -839,7 +839,7 @@ Eje tecnológico    : Capability ↔ Infrastructure
       },
       {
         t: 'p',
-        md: 'El salto analítico llega al comparar **varios threads**: ¿comparten weaponizer? ¿el mismo C2? ¿idéntico patrón de targeting? Los threads con suficientes características comunes se agrupan en un **activity group** — el precursor analítico de lo que públicamente se llama «APT-X» o «intrusion set». Los **activity-attack graphs** superponen los threads observados con los caminos *posibles* del adversario, para anticipar variantes. Y agrupar **no es atribuir**: un enlace fuerte compartido apunta a la misma mano (operator) o a la misma fuente de herramientas, pero quién encarga la operación — el *customer* — es otra pregunta que el código compartido no responde (S4M5). Tampoco esperes infraestructura común: que cada intrusión alquile servidores a proveedores distintos y en países distintos es lo normal y no rompe el grupo.',
+        md: 'El salto analítico llega al comparar **varios threads**: ¿comparten weaponizer? ¿el mismo C2? ¿idéntico patrón de targeting? Los threads con suficientes características comunes se agrupan en un **activity group** — el precursor analítico de lo que públicamente se llama «APT-X» o «intrusion set». Los **activity-attack graphs** superponen los threads observados con los caminos *posibles* del adversario, para anticipar variantes.',
       },
       {
         t: 'callout',

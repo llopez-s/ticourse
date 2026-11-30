@@ -122,7 +122,7 @@ export const PRACTICE_CASES=Array.from({length:6},(_,i)=>[practical(i+1,0,`pract
 const familyUses:Record<number,number>={};
 export const EXAM_PRACTICALS=Object.fromEntries(([['A',[1,2,3,4]],['B',[1,2,5,6]],['C',[3,4,5,6]]] as const).map(([f,families])=>[f,families.map(family=>{
   const variant=2+(familyUses[family]??0);familyUses[family]=(familyUses[family]??0)+1;
-  const item=practical(family,variant,`exam-${f}-pbq-${family}`);
+  const item=practical(family,variant,`exam2-${f}-pbq-${family}`);
   return f==='C'&&family===6?{...item,domain:3,objective:'3.4',remediation:{lessonId:'sp3m7',videoId:'recuperacion-halden',chapter:1}}:item;
 })]));
 export const FOUNDATION_PRACTICES:PracticalCase[]=[

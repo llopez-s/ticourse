@@ -181,7 +181,7 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         ['`op.exp.5`', 'Gestión de cambios', 'Categoría', '«n.a.» en BÁSICA; aplica en MEDIA; + R1 en ALTA'],
         ['`op.exp.6`', 'Protección frente a código dañino', 'Categoría', 'En ALTA + R1 + R2 + R3 + R4; R4 son herramientas EDR (Endpoint Detection and Response)'],
         ['`op.exp.7`', 'Gestión de incidentes', 'Categoría', 'R1 Notificación: «ventanilla única» para notificar al CCN-CERT'],
-        ['`op.exp.8`', 'Registro de la actividad', 'T', 'Va por trazabilidad, no por categoría: con T en BAJO la celda dice «aplica», sin refuerzos; con T en MEDIO, «+ R1 + R2 + R3 + R4», y en ALTO se suma R5. El RD no fija tiempo de retención'],
+        ['`op.exp.8`', 'Registro de la actividad', 'T', 'Va por trazabilidad, no por categoría; el RD no fija tiempo de retención'],
         ['`op.exp.9`', 'Registro de la gestión de incidentes', 'Categoría', 'Aplica en las tres categorías'],
         ['`op.ext.3`', 'Protección de la cadena de suministro', 'Categoría', 'Solo en ALTA'],
         ['`op.cont.1`', 'Análisis de impacto', 'D', 'Desde D MEDIO'],
