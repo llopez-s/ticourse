@@ -57,6 +57,7 @@ import { withPracticalExpansion } from './practical';
 import { PRACTICAL_CARDS, PRACTICAL_GLOSSARY } from './practical/study-aids';
 import { withTrainingReview } from './security/training-review';
 import { withProducedVideos } from './security/produced-video-blocks';
+import { ACRONYM_CARDS, ACRONYM_GLOSSARY, withAcronymExpansion } from './secplus/acronyms';
 
 export type { TrackId };
 
@@ -155,10 +156,10 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
       ...SP5_MODULES,
       ...SP6_MODULES,
       ...SP7_MODULES,
-    ].map(withPracticalExpansion).map(withTrainingReview).map(withProducedVideos),
+    ].map(withPracticalExpansion).map(withTrainingReview).map(withProducedVideos).map(withAcronymExpansion),
     placement: SP_PLACEMENT,
-    flashcards: [...SP_FLASHCARDS, ...PRACTICAL_CARDS.secplus, ...SP7_FLASHCARDS],
-    glossary: [...SP_GLOSSARY, ...PRACTICAL_GLOSSARY.secplus, ...SP7_GLOSSARY],
+    flashcards: [...SP_FLASHCARDS, ...PRACTICAL_CARDS.secplus, ...ACRONYM_CARDS, ...SP7_FLASHCARDS],
+    glossary: [...SP_GLOSSARY, ...PRACTICAL_GLOSSARY.secplus, ...ACRONYM_GLOSSARY, ...SP7_GLOSSARY],
     labs: SP_LABS,
     ranks: SP_RANKS,
     exam: {
