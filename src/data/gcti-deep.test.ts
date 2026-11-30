@@ -38,8 +38,11 @@ describe('GCTI depth engine', () => {
     for (const id of ids) expect(id).toMatch(/^gb-s[1-5]-\d{3}$/);
     expect(new Set(ids).size).toBe(ids.length);
     const quiz = TRACKS.gcti.modules.flatMap((m) => m.quiz);
-    const quizIds = new Set(quiz.map((q) => q.id));
-    const quizPrompts = new Set(quiz.map((q) => norm(q.prompt)));
+    const placement = TRACKS.gcti.placement.flatMap((b) => b.questions);
+    const quizIds = new Set([...quiz, ...placement].map((q) => q.id));
+    const quizPrompts = new Set([...quiz, ...placement].map((q) => norm(q.prompt)));
+    const bankPrompts = GCTI_BANK.map((q) => norm(q.prompt));
+    expect(new Set(bankPrompts).size, 'duplicate prompts inside the bank').toBe(bankPrompts.length);
     for (const q of GCTI_BANK) {
       expect(quizIds.has(q.id), q.id).toBe(false);
       expect(quizPrompts.has(norm(q.prompt)), q.id).toBe(false);
@@ -61,6 +64,14 @@ describe('GCTI depth engine', () => {
     it.skip('per-section depth rules (no section is deepened yet)', () => {});
   } else {
     describe.each(GCTI_DEEPENED)('deepened section %s', (sid) => {
+      it('the section exists and its lessons are found', () => {
+        expect(TRACKS.gcti.modules.some((x) => x.sectionId === sid), sid).toBe(true);
+        expect(GCTI_BASE_MODULES.filter((x) => x.sectionId === sid).length, sid).toBeGreaterThanOrEqual(1);
+        if (/^s[1-5]$/.test(sid)) {
+          expect(GCTI_BASE_MODULES.filter((x) => x.sectionId === sid)).toHaveLength(5);
+        }
+      });
+
       it('every lesson has ≥ 1800 base words', () => {
         for (const m of GCTI_BASE_MODULES.filter((x) => x.sectionId === sid)) {
           expect(lessonWords(m), m.id).toBeGreaterThanOrEqual(1800);
