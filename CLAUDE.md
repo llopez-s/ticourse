@@ -301,9 +301,14 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
 
 - **Glossary acronyms (2026-11-05).** Every acronym used in either track's content has a
   glossary term that spells it (own entry `'SOC (Security Operations Center)'` or appended to
-  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 187 / Security+ 471 entries
+  the concept's term, `'... (PAM)'`). Glossaries now hold GCTI 187 / Security+ 796 entries
   (practical and sp7 ones included). `src/data/acronyms.test.ts` pins the list per track and term
   uniqueness: when content introduces a new acronym, add it there and to the glossary.
+  **Official SY0-701 acronym list (2026-11-30):** all 321 acronyms of the Exam Objectives v5.0 appendix
+  (plus OWASP) are pinned in `src/data/secplus-acronyms.ts`; `secplus/acronyms/official.test.ts` requires a
+  glossary entry with acronym **and** expansion per sense and one appearance outside the glossary. The
+  coverage lives in `secplus/acronyms/spN.ts` (append-only lesson blocks via `withAcronymExpansion`, cards
+  `fcpaN##`, optional checks only); map in `docs/superpowers/plans/2026-11-30-secplus-siglas.md`.
   Deliberately left out: campaign codenames, all-caps question words, case/video ids, units
   and brand/cert names (CompTIA, GIAC, SANS).
 - **Practical curriculum (2026-10-19).** Thirteen existing lessons append typed blocks

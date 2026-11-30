@@ -10,7 +10,8 @@ import type { TrackId } from '../lib/types';
  * añádela aquí y al glosario.
  * Quedan fuera a propósito: nombres en clave de campañas, palabras en mayúsculas de los
  * enunciados (BEST, MOST…), identificadores de casos/vídeos, unidades (MB, GB) y nombres
- * de marcas o certificaciones (CompTIA, GIAC, SANS).
+ * de marcas o certificaciones (CompTIA, GIAC, SANS). La lista oficial completa de siglas del SY0-701 tiene
+ * su propio test: `secplus/acronyms/official.test.ts`.
  */
 const ACRONYMS: Record<TrackId, string> = {
   gcti: `API APT ASCII ASN AV BIA CA CAD CDN CERT CIA CISO CN CoA CRL CSIRT CSV CT CTI CTL CVE
@@ -25,6 +26,7 @@ const ACRONYMS: Record<TrackId, string> = {
     OT OTP PaaS PAN PBKDF2 PBQ PCI PDF PDP PEAP PIN PIR PLC PSK RA RAM RAT RC4 RCA RCE RDP RRSIG RSA RTU
     SaaS SAE SAN SBOM SFTP SGX SHA-1 SHA-2 SHA-256 SHA-3 SHA-512 SIM SMBv1 SMS SMTP SNMPv1 SNMPv2c
     SNMPv3 SOAR SOC SPAN SPN SSD SSH SSID SSL SSRF STIG SWG TAP TCP TDE fTPM TTP TXT UDP UEBA UEFI
+    CTR AES-GCM DER FAT IMAPS POP3 POP3S STARTTLS REST SafeSEH SEHOP FAR CER
     USB VIP VLAN WEP WHOIS WIDS WIPS WMI WPA2 XML ZSK ZTNA`,
   opo: `ABR ACK AP APIPA ARP AS AS_PATH ASBR BDR BGP BPDU BSS BSSID CAPWAP CE CFI CGNAT CIDR CPD CRC
     CSMA/CA CSMA/CD CTS CWDM DEI DF DFS DHCP DHCPv6 DNS DR DSCP DSSS DTLS DWDM EAP EGP ESS EUI-64 EXP
