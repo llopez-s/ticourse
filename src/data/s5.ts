@@ -482,7 +482,7 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
     blocks: [
       {
         t: 'p',
-        md: 'La diseminación táctica tiene su propio oficio. Un dump de 5.000 IOCs sin contexto es trabajo para tu SOC, no inteligencia. Reglas mínimas: **contexto** (actor/campaña/fase/confianza), **fechas** (first/last seen, caducidad sugerida), **formato consumible** (STIX, CSV bien tipado, reglas listas) y **canal pactado** (TIP, TAXII, ticket — no un PDF con tablas).',
+        md: 'La diseminación táctica tiene su propio oficio. Un dump de 5.000 IOCs sin contexto es trabajo para tu SOC, no inteligencia. Reglas mínimas: **contexto** (actor/campaña/fase/confianza), **fechas** (first/last seen, caducidad sugerida), **formato consumible** (STIX, CSV bien tipado, reglas listas) y **canal pactado** (TIP, TAXII, ticket — no un PDF con tablas). El contexto no es adorno: decide si el receptor **bloquea** o **caza**. Un valor de infraestructura compartida (un hosting o CDN que también sirve a terceros, quizá a tus propios receptores) enviado como valor pelado se lee como orden de bloqueo y tumba servicios legítimos el primer día; con actor, fase y una confianza baja se enruta a hunting. La caducidad no lo arregla: limita cuánto vive el indicador, no qué hacer con él mientras es válido.',
       },
       {
         t: 'list',
@@ -568,7 +568,7 @@ level: high`,
           ['Examina', 'Ficheros y memoria (contenido binario)', 'Eventos de log (telemetría)'],
           ['Corre en', 'Scanner, sandbox, EDR, repo de muestras', 'SIEM, tras convertirla al backend'],
           ['Detecta', 'Familias de malware, tooling, documentos armados', 'Comportamiento: procesos, command lines, accesos'],
-          ['Sobrevive a', 'Rotación de infraestructura (C2, dominios)', 'Re-compilación y renombrado de herramientas'],
+          ['Sobrevive a', 'Rotación de infraestructura (C2, dominios) y, si se ancla en artefactos estables del binario (PDB path, estructura de secciones, strings propios), re-compilaciones que sí cambian el hash; no a un cambio de packer ni a reescribir el código', 'Rotación de infraestructura, re-compilación y renombrado de herramientas (mira el comportamiento, no el fichero); no a un cambio de técnica'],
           ['Nivel Pyramid of Pain', 'Tools (artefactos del binario)', 'TTPs (comportamiento observable)'],
         ],
       },
@@ -1137,7 +1137,7 @@ level: high`,
       {
         t: 'list',
         items: [
-          '**Madurez típica**: (1) reactivo — consume feeds, apaga fuegos; (2) en desarrollo — requirements escritos, productos regulares, CMF; (3) maduro — intel integrada en decisiones, métricas de resultado, producción propia que la comunidad consume.',
+          '**Madurez típica**: (1) reactivo — consume feeds, apaga fuegos; (2) en desarrollo — requirements escritos, productos regulares, CMF; (3) maduro — intel integrada en decisiones, métricas de resultado, producción propia que la comunidad consume. La madurez se **demuestra** con decisiones que citan las evaluaciones del equipo como base, comprobables a posteriori; ni los asientos en comités o grupos de compartición ni el volumen o la regularidad de la producción lo prueban por sí solos — estar en la sala sin decisión trazable es participación, y producir sin que ninguna decisión dependa de ello es el estadio 2.',
           'La trampa del estadio 1→2: comprar plataforma antes que proceso. El TIP no sustituye a los requirements.',
         ],
       },

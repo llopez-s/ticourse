@@ -42,7 +42,7 @@ export const S1_MODULES: Module[] = [
         t: 'callout',
         kind: 'exam',
         title: 'Nota de examen',
-        md: 'La distinción **data → information → intelligence** es examinable. Truco: si la frase contiene un *juicio analítico* orientado a decisión («we assess», «likely», recomendación), es intelligence. Si es un hecho verificable aislado, es data o information.',
+        md: 'La distinción **data → information → intelligence** es examinable. Truco: si la frase contiene un *juicio analítico* orientado a decisión («we assess», «likely», recomendación), es intelligence. Si es un hecho verificable aislado, es data o information. Ojo: filtrar, ordenar o seleccionar un feed según el requirement del decisor no lo convierte en intelligence — sigue siendo information, mejor apuntada; el salto lo da el juicio analítico que contesta su pregunta y sostiene su decisión.',
       },
       { t: 'h', text: 'Proceso, producto y profesión' },
       {
@@ -369,7 +369,7 @@ export const S1_MODULES: Module[] = [
     blocks: [
       {
         t: 'p',
-        md: 'No existe «la» inteligencia: existe inteligencia **para alguien**. La audiencia define el nivel, el producto y el horizonte temporal. La taxonomía clásica distingue tres niveles.',
+        md: 'No existe «la» inteligencia: existe inteligencia **para alguien**. Lo que fija el nivel es **la pregunta que se responde y su horizonte temporal**; la audiencia de la tabla es la típica de cada nivel, orientativa, no la regla (un ingeniero de detección también consume inteligencia operational). La taxonomía clásica distingue tres niveles.',
       },
       {
         t: 'table',
@@ -379,14 +379,14 @@ export const S1_MODULES: Module[] = [
             'Tactical',
             'SOC, detección, IR',
             '¿Qué bloqueo/detecto hoy?',
-            'IOCs, reglas (YARA/Sigma/Snort), feeds',
+            'IOCs, reglas sobre indicadores concretos (YARA/Sigma/Snort que disparan con un hash, un dominio o una IP), feeds',
             'Horas–días',
           ],
           [
             'Operational',
             'Threat hunters, IR leads, CTI peers',
             '¿Cómo opera este grupo? ¿Qué campañas hay activas?',
-            'Informes de campaña, análisis de TTPs, mapeos ATT&CK',
+            'Informes de campaña, análisis de TTPs, mapeos ATT&CK; la base para escribir reglas de comportamiento',
             'Semanas–meses',
           ],
           [
@@ -402,7 +402,7 @@ export const S1_MODULES: Module[] = [
         t: 'callout',
         kind: 'warn',
         title: 'El error clásico',
-        md: 'Alimentar al board con listas de IOCs, o al SOC con geopolítica. Cada nivel responde preguntas distintas: **producto correcto para audiencia correcta** es la regla nº 1 de la diseminación (sección 5).',
+        md: 'Alimentar al board con listas de IOCs, o al SOC con geopolítica. Cada nivel responde preguntas distintas: **producto correcto para audiencia correcta** es la regla nº 1 de la diseminación (sección 5). Y no confundas el nivel con el equipo que lo usa: una regla que dispara sobre un IOC es producto tactical y caduca cuando el actor rota su infraestructura; una regla que dispara sobre lo que el grupo *hace* sale de inteligencia operational, porque exige conocer sus TTPs seguidos durante semanas o meses.',
       },
       { t: 'h', text: 'Sliding Scale of Cyber Security' },
       {
@@ -492,7 +492,7 @@ export const S1_MODULES: Module[] = [
         ],
         answer: 1,
         explain:
-          'Tactical intelligence (IOCs, detection rules) feeds day-to-day blocking and alerting — SOC and detection teams.',
+          'Tactical intelligence (IOCs and the indicator-based rules built from them) feeds day-to-day blocking and alerting — typically SOC and detection teams.',
       },
       {
         id: 's1m3q3',

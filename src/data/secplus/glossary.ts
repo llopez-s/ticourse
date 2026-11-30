@@ -16,6 +16,7 @@ export const SP_GLOSSARY: GlossaryEntry[] = [
   { sectionId: 'sp1', term: 'Preventive control', def: 'Control que impide que ocurra un evento, como un firewall que bloquea una conexión no autorizada.' },
   { sectionId: 'sp1', term: 'Deterrent control', def: 'Control que busca disuadir de una acción, como un aviso visible de videovigilancia.' },
   { sectionId: 'sp1', term: 'Detective control', def: 'Control que identifica un evento mientras ocurre o después de que ocurra, como una alerta de IDS.' },
+  { sectionId: 'sp1', term: 'Mandatory vacation / job rotation', def: 'Vacaciones obligatorias de varios días seguidos y rotación de puestos. Otra persona hace el trabajo del titular y destapa el fraude o los descuadres que este ocultaba, por eso son controles detective; la rotación también reduce la dependencia de una sola persona.' },
   { sectionId: 'sp1', term: 'Corrective control', def: 'Control que corrige las consecuencias de un evento o restablece el estado esperado, como restaurar datos de una copia.' },
   { sectionId: 'sp1', term: 'Directive control', def: 'Control que indica la conducta que se debe seguir, como una política de uso aceptable.' },
   { sectionId: 'sp1', term: 'Compensating control', def: 'Control sustitutivo que mitiga el mismo riesgo cuando el control principal no es viable.' },
