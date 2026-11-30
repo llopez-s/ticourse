@@ -155,4 +155,4 @@ Cada una, en su propia rama desde `origin/main` tras el merge anterior, repite T
 | 8 | `s5` | Dissemination | `s5m1`–`s5m5` | ICD 203/208; FIRST TLP 2.0; STIX 2.1; Sigma spec; informes públicos de los casos de `s5m4` | `pl-s5q6`, `pl-s5q7`, `pl-s5q11` |
 | 9 | `s3` | Collection | `s3m1`–`s3m5` + `s3m6` «Pivoting y análisis de enlaces» | OASIS STIX/TAXII 2.1; MISP docs; Maltego docs; RFC 6962/9162 (CT); RDAP RFC 9082/9083; YARA docs | `s3m1q6`, `pl-s3q7`; TLP:CLEAR en `s3m4q2` |
 
-Task 9 cierra el proyecto: con `GCTI_DEEPENED` completo se activa el test «≥ 15 por objetivo»; si falla, añadir preguntas al banco donde falten.
+Task 9 cierra el proyecto: con `GCTI_DEEPENED` completo se activa el test «≥ 15 por objetivo»; si falla, añadir preguntas al banco donde falten. Añade también el test `every GCTI glossary term has at least one index ref` (`buildIndex(GCTI modules, TRACKS.gcti.glossary)` contiene todos los términos) y, si falla, enseña el término en su lección o corrige la entrada del glosario.
