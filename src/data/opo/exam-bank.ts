@@ -43,7 +43,7 @@ export const OP_EXAM_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'El artículo 13 le da la misma eficacia jurídica que al DNI físico a efectos de identificación, y las administraciones tenían doce meses para aceptarlo (DT 3.ª). La firma sigue saliendo de los certificados del chip (art. 11.2.a), no de la versión digital.',
+      'El artículo 13 le da la misma eficacia jurídica que al DNI físico a efectos de identificación, y el sector público y el privado tenían doce meses para preparar su buen funcionamiento (DT 3.ª). La firma sigue saliendo de los certificados del chip (art. 11.2.a), no de la versión digital.',
   },
   {
     id: 'opx6q4',
@@ -66,7 +66,7 @@ export const OP_EXAM_BANK: Question[] = [
     prompt:
       '¿Quién expide el DNI y qué papel tiene en la firma electrónica, según el Real Decreto 255/2025 y la Ley 6/2020?',
     choices: [
-      'La FNMT-RCM, que lo fabrica y actúa como prestador cualificado de sus certificados',
+      'La FNMT-RCM, como prestador cualificado de los certificados del chip',
       'El Ministerio del Interior, por la Dirección General de la Policía, como prestador cualificado',
       'La Secretaría General de Administración Digital, como parte del sistema Cl@ve',
       'La Dirección General de la Policía, pero sus certificados no llegan a ser cualificados',
@@ -88,7 +88,7 @@ export const OP_EXAM_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'El artículo 81 de la Ley 66/1997 faculta a la FNMT-RCM para esos servicios ante la Administración General del Estado y, previo convenio, ante comunidades autónomas y entidades locales. Su condición de prestador cualificado viene de la lista de confianza, no de ese artículo. El art. 4 de la Ley 6/2020 trata de la vigencia de los certificados y el art. 11 del RD 255/2025, del DNI.',
+      'El artículo 81 de la Ley 66/1997 faculta a la FNMT-RCM para esos servicios ante la Administración General del Estado y sus organismos y, previo convenio o acuerdo, ante comunidades autónomas, entidades locales y entidades de Derecho público vinculadas o dependientes de ellas. Su condición de prestador cualificado viene de la lista de confianza, no de ese artículo. El art. 4 de la Ley 6/2020 trata de la vigencia de los certificados y el art. 11 del RD 255/2025, del DNI.',
   },
   {
     id: 'opx6q7',
@@ -111,14 +111,14 @@ export const OP_EXAM_BANK: Question[] = [
     prompt:
       'Un vecino está registrado en Cl@ve con nivel básico. Según el portal oficial de Cl@ve, ¿qué no puede hacer todavía?',
     choices: [
-      'Identificarse en la sede con Cl@ve Móvil',
+      'Confirmar el acceso desde la app Cl@ve',
       'Firmar con Cl@ve Firma en la nube',
       'Recibir un PIN de un solo uso por SMS',
       'Entrar con su DNIe en vez de con Cl@ve',
     ],
     answer: 1,
     explain:
-      'El portal dice que el registro básico no permite Cl@ve Firma, que exige el nivel avanzado y tener activada Cl@ve Permanente. El DNIe no depende del registro en Cl@ve, y la plataforma lo admite como método de identificación.',
+      'El portal dice que el registro básico no permite Cl@ve Firma, que exige el nivel avanzado y tener activada Cl@ve Permanente. El nivel básico sí permite usar la app Cl@ve en los servicios que lo admiten; el DNIe no depende del registro en Cl@ve, y la plataforma lo admite como método de identificación.',
   },
   {
     id: 'opx6q9',
