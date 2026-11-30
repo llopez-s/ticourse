@@ -9,8 +9,9 @@ content/feature doc.
 **Alertópolis** (renamed from IntelForge Academy on 2026-09-26; storage keys keep the old name on purpose) — a gamified, **unofficial** web study companion with **two tracks**
 sharing one engine:
 
-- **`gcti`** — GIAC GCTI (SANS FOR578 Cyber Threat Intelligence). Complete: 27 lessons, 174
-  questions, 12 labs, 80 flashcards, 60 placement questions. Campaign "Operación VELVET CICADA".
+- **`gcti`** — GIAC GCTI (SANS FOR578 Cyber Threat Intelligence). 28 lessons, 251 quiz
+  questions, 12 labs, 133 cards, 248 glossary entries, 60 placement + 44 reserved bank questions
+  (2026-11-30; being deepened section by section, see «GCTI deepening» below). Campaign "Operación VELVET CICADA".
 - **`secplus`** — CompTIA Security+ SY0-701. Skeleton for all 5 domains (`sp1`–`sp5`) + exam
   prep (`sp6`). **COMPLETE — all five domains** (2026-09-05): 41 content lessons + 1 exam-prep,
   308 questions, 133 checkpoints, 15 labs, 155 flashcards, 237 glossary terms.
@@ -313,6 +314,22 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   app's only lazy chunk; `ChallengeBoundary` in LabPage keeps a failed load inside it.
 
 
+- **GCTI deepening (from 2026-11-30).** The learner sits GIAC GCTI (82 q, 3 h, 71 %) *without* the FOR578 books, so
+  the track must be the whole source. Design `docs/superpowers/specs/2026-11-30-gcti-profundizar-design.md`, plan
+  `docs/superpowers/plans/2026-11-30-gcti-profundizar.md`, objective map (GIAC objectives `GCTI-1`…`GCTI-9`, per-lesson
+  outlines, `[H]` = course heuristic that no keyed question may depend on) `…/plans/2026-11-30-gcti-mapa-objetivos.md`,
+  sources `docs/superpowers/sources/2026-11-30-gcti-fuentes.md`. One PR per section, order s1 → s4 → s2 → s5 → s3.
+  Engine: reserved bank `src/data/gcti-bank/sN.ts` (`gb-sN-NNN`, domain = section's), summed into `examBank` after the
+  placement questions; `GCTI_DEEPENED` lists finished sections and `gcti-deep.test.ts` enforces on them ≥ 1,800 base
+  words per lesson (`lessonWords` in `lib/lessonText.ts`: p/h/list/table/callout/quote, before practical expansions),
+  quiz 10–12 with ≥ 60 % `apply`/`analyze` and `objectiveIds`, ≥ 40 bank questions, no bank id/prompt shared with a
+  quiz or placement; once all five are in, ≥ 15 bank questions per objective. Full mock is now 82 q / 180 min.
+  Printable pages `#/print/:sectionId` and `#/print/index` (`PrintSectionPage`, `PrintBlocks`, `lib/printIndex.ts`:
+  glossary terms → lesson + nearest heading; acronyms ≤ 4 chars match case-sensitively), linked from GCTI section pages.
+  **s1 done:** one file per lesson `s1-m1.ts`…`s1-m6.ts` (new `s1m6` «Las fuentes de datos del analista»), 2,700–3,000
+  words each, 71 quiz questions, 44 bank; a blind reader of the lessons alone answered all 158 s1 items right. Lee's
+  Sliding Scale and INSA's levels are followed literally (CISO/CIO = operational audience). Published video G02
+  (`FW0X9_djBv4`, s1m3) contradicts the lesson on three points; a callout under it says the text prevails.
 - **MISP and Maltego (2026-11-30).** `data/practical/platforms.ts` appends official (not «complementary») material to
   s3m3 (Maltego: entity/transform/link/graph/machine, hub nodes, the Basic plan's 24-results cap, time-less links) and
   s3m4 (MISP: data model, distribution levels 0–4 and how they drop at a sync boundary, TLP tag ≠ distribution, to_ids,
@@ -360,8 +377,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   exercises real compilation, controls, missed variants, syntax errors and ZIP
   portability. Map and study route: `docs/practical-curriculum.md`.
 
-- **Complete / functional** product, not a scaffold. GCTI: 27 lessons, 174 quiz questions, 12
-  labs, 80 flashcards, ~95 glossary terms. Security+: all 5 domains (see above). Fresh `dist/`
+- **Complete / functional** product, not a scaffold. GCTI: see the track line at the top. Security+: all 5 domains (see above). Fresh `dist/`
   build present. The weighted 90-question mock samples 11/20/16/25/18 across the five SY0-701
   domains, matching the official 12/22/18/28/20 weights exactly.
 - **Git repo** initialized 2026-09-05, remote `llopez-s/ticourse` (public), default branch `main`.
