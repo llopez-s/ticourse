@@ -1,5 +1,6 @@
 import type { LabMeta } from '../data/labs';
-import type { Block, GlossaryEntry, Module, SectionMeta } from './types';
+import { blockText } from './lessonText';
+import type { GlossaryEntry, Module, SectionMeta } from './types';
 
 export interface SearchScope {
   sections: SectionMeta[];
@@ -28,33 +29,6 @@ const normalize = (value: string) =>
   value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 
 const clean = (value: string) => value.replace(/[*`_]/g, '').replace(/\s+/g, ' ').trim();
-
-function blockText(block: Block): string {
-  switch (block.t) {
-    case 'links':
-      return `${block.title} ${block.items.map((item) => item.label).join(' ')}`;
-    case 'yara-practice':
-      return 'Práctica complementaria de escritura libre YARA con corpus sintético e inerte';
-    case 'suricata-practice':
-      return 'Laboratorio complementario de reglas Suricata: misiones sobre una captura sintética, IDS, IPS, drop, pass y EVE';
-    case 'p':
-    case 'quote':
-    case 'callout':
-      return `${block.t === 'callout' ? block.title ?? '' : ''} ${block.md}`;
-    case 'h':
-      return block.text;
-    case 'list':
-      return block.items.join(' ');
-    case 'table':
-      return [...block.headers, ...block.rows.flat()].join(' ');
-    case 'code':
-      return `${block.title ?? ''} ${block.lang ?? ''} ${block.text}`;
-    case 'video':
-      return block.title;
-    case 'check':
-      return `${block.q.q} ${block.q.explain ?? ''}`;
-  }
-}
 
 function excerpt(value: string, terms: string[]): string {
   const text = clean(value);

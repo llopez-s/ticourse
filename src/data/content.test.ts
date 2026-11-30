@@ -3,6 +3,7 @@ import { ALL_MODULES, ALL_PLACEMENT, ALL_QUESTIONS, contentSections, sectionById
 import { isYouTubeBlock, isYouTubeId } from '../lib/youtube';
 import { CLASSIFY_DATA, LABS, ORDER_DATA, SELECT_DATA } from './labs';
 import { TRACKS } from './tracks';
+import { GCTI_BANK } from './gcti-bank';
 import { PLACEMENT_BLOCK_N } from '../lib/placement';
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
@@ -570,9 +571,11 @@ describe('GCTI answer-length cues', () => {
   for (const [name, items] of [
     ['quiz', quiz],
     ['checkpoints', checks],
+    ['bank', GCTI_BANK.map((q) => ({ id: q.id, choices: q.choices, answer: q.answer }))],
   ] as const) {
     it(`${name}: the key is not usually the longest or the shortest option`, () => {
       const r = measure(items);
+      if (r.n === 0) return; // the GCTI bank is empty until a section is deepened
       // Chance level with four options is 25 %.
       expect(r.longest / r.n, `${name} longest`).toBeLessThanOrEqual(0.35);
       expect(r.shortest / r.n, `${name} shortest`).toBeLessThanOrEqual(0.35);
