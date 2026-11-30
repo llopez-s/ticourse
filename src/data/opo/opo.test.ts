@@ -86,7 +86,7 @@ describe('pista Redes y ENS', () => {
 
   it('block 3 (servicios de red) lessons follow the shape', () => {
     const mods = ALL_MODULES.filter((m) => m.sectionId === 'op3');
-    expect(mods.map((m) => m.id)).toEqual(['op3m1', 'op3m2', 'op3m3', 'op3m4', 'op3m5']);
+    expect(mods.map((m) => m.id)).toEqual(['op3m1', 'op3m2', 'op3m3', 'op3m4', 'op3m5', 'op3m6']);
     for (const m of mods) {
       expect(m.objectives.length, m.id).toBeGreaterThanOrEqual(4);
       expect(m.blocks.filter((b) => b.t === 'check').length, m.id).toBeGreaterThanOrEqual(4);
@@ -102,9 +102,9 @@ describe('pista Redes y ENS', () => {
     expect(order.indexOf('op3')).toBeGreaterThan(order.indexOf('op1'));
     expect(order.indexOf('op3')).toBeLessThan(order.indexOf('op6'));
     const cards = opo.flashcards.filter((c) => c.sectionId === 'op3');
-    expect(cards).toHaveLength(30);
-    expect(cards.map((c) => c.id)).toEqual(Array.from({ length: 30 }, (_, i) => `fco${301 + i}`));
-    expect(opo.glossary.filter((g) => g.sectionId === 'op3')).toHaveLength(67);
+    expect(cards).toHaveLength(36);
+    expect(cards.map((c) => c.id)).toEqual(Array.from({ length: 36 }, (_, i) => `fco${301 + i}`));
+    expect(opo.glossary.filter((g) => g.sectionId === 'op3')).toHaveLength(80);
   });
 
   it('block 4 (balanceo y alta disponibilidad) lessons follow the shape', () => {

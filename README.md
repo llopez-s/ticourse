@@ -9,7 +9,7 @@ redes y normativa para la administración pública, que comparten el mismo motor
 |---|---|---|
 | **CTI · GCTI** | GIAC GCTI (asociada a SANS FOR578: Cyber Threat Intelligence) | Completo: 27 lecciones, 174 preguntas, 12 labs, 102 flashcards, prueba de nivel y ampliaciones prácticas |
 | **Security+** | CompTIA Security+ (SY0-701) | **Completo: los 5 dominios** — 41 lecciones + exam prep, 308 preguntas, 135 checkpoints base + 2 complementarios, 15 labs, 163 flashcards, 246 términos |
-| **Redes y ENS** | Temarios TIC de la administración pública (sin certificación asociada) | **En construcción:** bloques 1 (redes de comunicaciones), 3 (servicios de red) y 6 (ENS y normativa) — 17 lecciones, 136 preguntas, 8 labs, 108 flashcards, 282 términos con el catalán donde está confirmado y 5 supuestos |
+| **Redes y ENS** | Temarios TIC de la administración pública (sin certificación asociada) | Seis bloques: redes de comunicaciones, infraestructuras, servicios de red, balanceo y alta disponibilidad, identidad corporativa, y ENS y normativa — 33 lecciones, 264 preguntas, labs, flashcards, glosario con el catalán donde está confirmado, supuestos prácticos y simulacro con penalización (cada fallo resta un tercio) |
 
 **▶ En vivo: https://llopez-s.github.io/ticourse/** — se despliega solo en cada
 push a `main` (GitHub Actions: tests → build → Pages).
