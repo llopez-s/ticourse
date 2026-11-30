@@ -407,7 +407,7 @@ export const OP5_M4: Module = {
     { t: 'h', text: 'Y en las administraciones: Cl@ve' },
     {
       t: 'p',
-      md: 'Entre administraciones y ciudadanía también hay una plataforma común de identificación. La lección `op6m7` la presenta así: **Cl@ve** es el «sistema de identificación, autenticación y firma electrónica común para todo el Sector Público Administrativo Estatal», aprobado en 2014 y basado en **claves concertadas** con registro previo como usuario; se cita como ejemplo de clave concertada de la Administración General del Estado (AGE). Ni esa lección ni las fuentes de este bloque describen con qué protocolo se integra un servicio con Cl@ve ni sus modalidades actuales, así que aquí no se afirma: la idea que se lleva de esta lección es la general, un proveedor de identidad común en el que confían muchos servicios.',
+      md: 'Entre administraciones y ciudadanía también hay una plataforma común de identificación. La lección `op6m7` la presenta así: **Cl@ve** es el «sistema de identificación, autenticación y firma electrónica común para todo el Sector Público Administrativo Estatal», aprobado en 2014 y basado en **claves concertadas** con registro previo como usuario; se cita como ejemplo de clave concertada de la Administración General del Estado (AGE). Sus modalidades actuales (Cl@ve Móvil, PIN, Permanente y Firma) están en esa misma lección, sacadas del portal oficial; con qué protocolo se integra un servicio con Cl@ve no lo describe ninguna fuente de estos bloques, así que aquí no se afirma: la idea que se lleva de esta lección es la general, un proveedor de identidad común en el que confían muchos servicios.',
     },
     {
       t: 'callout',

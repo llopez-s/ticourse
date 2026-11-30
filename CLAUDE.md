@@ -98,7 +98,8 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   track's official domain weights (Sec+ 12/22/18/28/20), capped at available questions, skipping
   empty domains. **Mock exam (2026-11-30):** each domain is filled first from the track's reserved
   `examBank` (questions that never appear in a lesson quiz; GCTI starts with its placement
-  questions, opo's is still empty) and only then from the lesson quizzes. `ExamPage` passes one
+  questions; opo's lives in `data/opo/exam-bank.ts`, ids `opx<block>q<n>`, and so far holds 9 op6 questions
+  on DNIe/FNMT-RCM/Cl@ve) and only then from the lesson quizzes. `ExamPage` passes one
   seed per attempt, so the choice order changes on every retry (Security+ forms shuffle by attempt
   id too). `exam.penalty` (opo: 1/3) turns on negative marking and a «Dejar en blanco» button;
   `ExamResult.pct` is then the net score (`lib/examScore.ts`, floored at 0) and the optional
@@ -186,9 +187,11 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   block 6: `op6` / `op6m1`–`op6m7` / `op6m1q1` / `fco601`–`fco648` / `opl6a`–`opl6c` / `op6s1`–`op6s2`. Six blocks exist (one per syllabus topic; the track is complete):
   block 1 («Redes de comunicaciones», 5 lessons, 40 questions, 2 labs, 30 cards, 111 glossary terms) and block 6
   («ENS y normativa», 2026-11-26: 7 lessons — ENS framework and roles, categorisation, Annex II measures,
-  conformity/audit/incidents, GDPR/LOPDGDD, security governance, eIDAS e-signature and identification — 56
+  conformity/audit/incidents, GDPR/LOPDGDD, security governance, eIDAS e-signature and identification (since 2026-11-30 also DNIe under **RD 255/2025** — RD
+  1553/2005 is repealed, chip certificates last two years, not 30 months —, FNMT-RCM and Cl@ve's modalities; dossier
+  `docs/superpowers/sources/2026-11-30-op6m7-dnie-fuentes.md`; portal facts are labelled as such) — 56
   questions at article/annex level, 37 checkpoints, 3 classify labs `opl6a` categories / `opl6b` who is notified /
-  `opl6c` Annex II measures, 48 cards, 104 glossary entries of which 20 have `ca`, 2 supuestos «La sede electrónica
+  `opl6c` Annex II measures, 51 cards, 109 glossary entries of which 20 have `ca`, 2 supuestos «La sede electrónica
   del Consorcio» and «El cifrado del registro de entrada», boss PAPEL MOJADO / EL CUMPLIMIENTO DE FACHADA).
   Block 3 («Servicios de red», 2026-11-26, section `op3`, `num: 3`, between op1 and op6 in `OP_SECTIONS`): 5 lessons
   (`op3m1` DNS: cómo funciona; `op3m2` DNS en la organización; `op3m3` DHCP; `op3m4` NTP y la hora; `op3m5` Servicios de
@@ -242,7 +245,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   mandatory model is never «MAC»; Kerberos' PAC is «PAC de Kerberos»; Kerberos' AS only as `AS-REQ`/`AS-REP`; conditional
   access is never abbreviated. In ENS `op.acc.*` the columns are the dimension level (BAJO/MEDIO/ALTO), not the category.
   Design/plan `docs/superpowers/specs|plans/2026-11-29-opo-op5-identidad*`.
-  Track totals: 32 lessons, 256 questions, 17 labs, 200 cards, 488 glossary entries, 11 supuestos. All the regulation in op6 comes from the dossier
+  Track totals: 33 lessons, 264 quiz questions plus 9 in the mock-only bank, 17 labs, 209 cards, 506 glossary entries, 11 supuestos. All the regulation in op6 comes from the dossier
   `docs/superpowers/sources/2026-11-26-op6-fuentes.md` (consolidated BOE and EUR-Lex text, consulted 2026-11-26;
   NIS2 not yet transposed on that date; the CCN-STIC guides 803/804/808/817/824 could not be read, so nothing is
   claimed as their content; ISO 27001/27002 only at the level of what they are). Design
