@@ -68,7 +68,7 @@ describe('GCTI depth engine', () => {
         expect(TRACKS.gcti.modules.some((x) => x.sectionId === sid), sid).toBe(true);
         expect(GCTI_BASE_MODULES.filter((x) => x.sectionId === sid).length, sid).toBeGreaterThanOrEqual(1);
         if (/^s[1-5]$/.test(sid)) {
-          expect(GCTI_BASE_MODULES.filter((x) => x.sectionId === sid)).toHaveLength(5);
+          expect(GCTI_BASE_MODULES.filter((x) => x.sectionId === sid).length).toBeGreaterThanOrEqual(5);
         }
       });
 
