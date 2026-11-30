@@ -103,6 +103,30 @@ describe('sampleExam', () => {
     expect(qs).toHaveLength(50);
   });
 
+  it('draws the reserved bank before the lesson quizzes', () => {
+    const bank = new Set((TRACKS.gcti.examBank ?? []).map((q) => q.id));
+    expect(bank.size).toBeGreaterThan(0);
+    const quizIds = new Set(modulesOfTrack('gcti').flatMap((m) => m.quiz.map((q) => q.id)));
+    // The bank is only worth having if none of it is in a lesson quiz.
+    expect([...bank].filter((id) => quizIds.has(id))).toEqual([]);
+    // 25 questions, 5 per domain: the GCTI bank has more than 5 per domain.
+    const qs = sampleExam('gcti', 25, 'bank');
+    expect(qs.every((q) => bank.has(q.id))).toBe(true);
+    // A full mock tops up from the quizzes once a domain's bank runs out.
+    const big = sampleExam('gcti', 100, 'bank');
+    expect(big).toHaveLength(100);
+    expect(new Set(big.map((q) => q.id)).size).toBe(100);
+    expect(big.some((q) => quizIds.has(q.id))).toBe(true);
+  });
+
+  it('opo: mixes every block and returns unique ids', () => {
+    const t = TRACKS.opo;
+    const qs = sampleExam('opo', t.exam.full.n, 'opo');
+    expect(qs).toHaveLength(t.exam.full.n);
+    expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
+    for (const d of t.domains) expect(qs.some((q) => q.domain === d), d).toBe(true);
+  });
+
   it('is deterministic for a seed', () => {
     expect(sampleExam('gcti', 10, 'x').map((q) => q.id)).toEqual(
       sampleExam('gcti', 10, 'x').map((q) => q.id),

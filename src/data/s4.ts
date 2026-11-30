@@ -407,7 +407,7 @@ export const S4_MODULES: Module[] = [
         t: 'list',
         ordered: true,
         items: [
-          'Genera **todas las hipótesis** plausibles (con el equipo, no en solitario).',
+          'Genera **todas las hipótesis** plausibles (con el equipo, no en solitario), incluidas las benignas o incómodas: actividad interna o autorizada (un pentest, un ejercicio de red team, un administrador). La matriz solo ordena las hipótesis que contiene: si falta la explicación correcta, ninguna puntuación cuidadosa la hará aparecer. Por eso omitir una hipótesis plausible es el fallo más grave del ejercicio — peor que un linchpin o una evidencia mal puntuada, que restan confianza a una conclusión elegida entre los candidatos correctos.',
           'Lista la **evidencia** y los argumentos relevantes.',
           'Construye la **matriz**: evalúa cada evidencia contra cada hipótesis — Consistente (C), Inconsistente (I) o Neutral (N).',
           'Analiza la **diagnosticidad**: la evidencia consistente con TODAS las hipótesis no discrimina nada (vale poco).',
@@ -759,7 +759,7 @@ un weaponizer o cert compartido.`,
       },
       {
         t: 'p',
-        md: 'El veredicto se sostiene sobre qué enlaces **comparten**, no sobre cuántos features tienen. El único solape es una **IP de shared hosting** (300+ dominios de terceros — enlace débil, como enseñó S3M3) y el **mismo sector** (débil: media industria aeroespacial comparte sector; recuerda la lección DNC de S5M4, donde dos grupos distintos golpearon la misma víctima). Los enlaces que *de verdad* pesan — el weaponizer propio, el PDB path, el cert autofirmado reutilizado — **no aparecen en B**. Fusionar aquí importaría en tu cluster limpio un RAT commodity y una victimología distinta: fabricarías un monstruo. Regla: **merge solo con enlaces fuertes en múltiples vértices**; ante la duda, mantener separados y documentar el criterio, que es reversible. Y el nombre de cada cluster es una **etiqueta analítica, no una organización**.',
+        md: 'El veredicto se sostiene sobre qué enlaces **comparten**, no sobre cuántos features tienen. El único solape es una **IP de shared hosting** (300+ dominios de terceros — enlace débil, como enseñó S3M3) y el **mismo sector** (débil: media industria aeroespacial comparte sector, e incluso una misma víctima puede alojar a dos actores sin relación: en la red del DNC, en 2016, se encontraron a la vez dos intrusion sets distintos, cada uno con sus herramientas y su infraestructura — el caso completo está en S5M4). Los enlaces que *de verdad* pesan — el weaponizer propio, el PDB path, el cert autofirmado reutilizado — **no aparecen en B**. Fusionar aquí importaría en tu cluster limpio un RAT commodity y una victimología distinta: fabricarías un monstruo. Regla: **merge solo con enlaces fuertes en múltiples vértices**; ante la duda, mantener separados y documentar el criterio, que es reversible. Y el nombre de cada cluster es una **etiqueta analítica, no una organización**.',
       },
       {
         t: 'check',

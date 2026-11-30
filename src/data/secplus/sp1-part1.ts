@@ -69,7 +69,7 @@ const sp1m1: Module = {
       items: [
         '**Preventive** — impide que el evento ocurra: una regla de firewall, una cerradura, un bollard.',
         '**Deterrent** — desanima al atacante sin impedirlo físicamente: cartel de «zona vigilada», cámara visible, luz de seguridad.',
-        '**Detective** — identifica el evento mientras ocurre o después: IDS, revisión de logs, visionado de CCTV tras un robo.',
+        '**Detective** — identifica el evento mientras ocurre o después: IDS, revisión de logs, visionado de CCTV tras un robo. También entran aquí las **mandatory vacations** (vacaciones obligatorias de varios días seguidos) y la **job rotation** (rotación de puestos): mientras otra persona hace el trabajo del titular, salen a la luz los descuadres o el fraude que este ocultaba. No impiden que alguien lo intente; lo destapan. La rotación, además, reduce la dependencia de una sola persona. Las dos se deciden como política (managerial) y se ejecutan en el día a día (operational).',
         '**Corrective** — restaura la situación tras el incidente: restaurar desde backup, parchear después de un ataque, ejecutar el plan de respuesta.',
         '**Compensating** — alternativa que cubre el riesgo cuando el control principal no es viable: monitorización extra sobre un sistema que no se puede parchear.',
         '**Directive** — indica a las personas cómo deben comportarse: acceptable use policy, señal de «solo personal autorizado», procedimientos escritos.',
@@ -96,7 +96,7 @@ const sp1m1: Module = {
         [
           'Detective',
           'IDS, alertas del SIEM',
-          'Auditorías periódicas planificadas',
+          'Auditorías periódicas planificadas, política de vacaciones obligatorias y de rotación de puestos',
           'Revisión del registro de accesos por un guardia',
           'Sensor de movimiento, revisión de CCTV',
         ],

@@ -16,6 +16,7 @@ import { dayDiff, todayStr } from './util';
 import { exemptionsFor, gradePlacement, revocationsFor } from './placement';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { modulesOf, placementBlockById, trackOf } from '../data/course';
+import { TRACKS } from '../data/tracks';
 import { DAILY_ALL_BONUS, questsForDate } from '../data/quests';
 
 // ---------------------------------------------------------------------------
@@ -411,7 +412,8 @@ export const useStore = create<Store>()(
         const s = get();
         set({ exams: [...s.exams, r] });
         get().addXp(
-          r.pct >= 75 ? XP.examPass : XP.examTry,
+          // Same pass mark as the banner and the history: the track's own.
+          r.pct >= (TRACKS[r.track]?.exam.passPct ?? 75) ? XP.examPass : XP.examTry,
           'Examen de práctica',
         );
       },

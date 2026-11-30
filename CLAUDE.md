@@ -96,7 +96,14 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   inline checkpoint) rendered by `components/BlockRenderer.tsx`. Quizzes are typed `Question[]`
   tagged by `Domain` (5 GCTI + 5 SY0-701 domains). `sampleExam(track, n, seed)` samples by the
   track's official domain weights (Sec+ 12/22/18/28/20), capped at available questions, skipping
-  empty domains. To add/edit course material, edit `src/data/**/*.ts` — don't hardcode content in
+  empty domains. **Mock exam (2026-11-30):** each domain is filled first from the track's reserved
+  `examBank` (questions that never appear in a lesson quiz; GCTI starts with its placement
+  questions, opo's is still empty) and only then from the lesson quizzes. `ExamPage` passes one
+  seed per attempt, so the choice order changes on every retry (Security+ forms shuffle by attempt
+  id too). `exam.penalty` (opo: 1/3) turns on negative marking and a «Dejar en blanco» button;
+  `ExamResult.pct` is then the net score (`lib/examScore.ts`, floored at 0) and the optional
+  `wrong`/`blank`/`penalty` fields are stored. Banner, history colour and exam XP all read the
+  track's `exam.passPct`. To add/edit course material, edit `src/data/**/*.ts` — don't hardcode content in
   components. **To add a Security+ domain N (recipe used for D2):** write a plan like
   `docs/superpowers/plans/2026-09-04-security-plus-domain2.md` (lesson outlines, labs, card
   list); scaffold `data/secplus/spN-part1..4.ts` (2 lessons each), `spN.ts` aggregator,
