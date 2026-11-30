@@ -170,8 +170,8 @@ describe('pista Redes y ENS', () => {
       expect(new Set(m.quiz.map((q) => q.answer)).size, m.id).toBeGreaterThanOrEqual(3);
       expect(m.quiz.filter((q) => /art[íi]culo|anexo/i.test(q.prompt)).length, m.id).toBeGreaterThanOrEqual(2);
     }
-    expect(opo.flashcards.filter((c) => c.sectionId === 'op6')).toHaveLength(48);
-    expect(opo.glossary.filter((g) => g.sectionId === 'op6')).toHaveLength(104);
+    expect(opo.flashcards.filter((c) => c.sectionId === 'op6')).toHaveLength(51);
+    expect(opo.glossary.filter((g) => g.sectionId === 'op6')).toHaveLength(109);
   });
 
   it('block 1 (redes) is complete', () => {
@@ -274,9 +274,11 @@ describe('Redes y ENS: la longitud no delata la respuesta', () => {
     return { longest, shortest, standOut, n: items.length };
   };
 
+  const bank: Item[] = opo.examBank ?? [];
   for (const [name, items] of [
     ['quiz', quiz],
     ['checkpoints', checks],
+    ['banco del simulacro', bank],
   ] as const) {
     it(`${name}: the key is not usually the longest or the shortest option`, () => {
       const r = measure(items);
@@ -362,5 +364,34 @@ describe('supuestos de la pista Redes y ENS', () => {
     for (const a of nets) for (const b of nets) {
       if (a.id !== b.id) expect(a.last < b.base || b.last < a.base, `${a.id}/${b.id}`).toBe(true);
     }
+  });
+});
+
+describe('Redes y ENS: banco reservado del simulacro', () => {
+  const bank = opo.examBank ?? [];
+  const quizIds = new Set(opo.modules.flatMap((m) => m.quiz.map((q) => q.id)));
+  const prompts = new Set(opo.modules.flatMap((m) => m.quiz.map((q) => q.prompt)));
+
+  it('has well-formed questions that never appear in a lesson quiz', () => {
+    expect(bank.length).toBeGreaterThan(0);
+    expect(new Set(bank.map((q) => q.id)).size).toBe(bank.length);
+    for (const q of bank) {
+      expect(q.id, q.id).toMatch(/^opx\dq\d+$/);
+      expect(quizIds.has(q.id), q.id).toBe(false);
+      expect(prompts.has(q.prompt), q.id).toBe(false);
+      expect(q.choices, q.id).toHaveLength(4);
+      expect(q.answer, q.id).toBeGreaterThanOrEqual(0);
+      expect(q.answer, q.id).toBeLessThan(4);
+      expect(opo.domains, q.id).toContain(q.domain);
+      expect(q.explain.length, q.id).toBeGreaterThan(40);
+    }
+  });
+
+  it('is drawn before the lesson quizzes in the mock', () => {
+    const ids = new Set(bank.map((q) => q.id));
+    const perDomain = bank.filter((q) => q.domain === 'ENS y normativa').length;
+    // A full mock asks more questions of each domain than the bank holds.
+    const qs = sampleExam('opo', 40, 'bank').filter((q) => q.domain === 'ENS y normativa');
+    expect(qs.filter((q) => ids.has(q.id))).toHaveLength(Math.min(perDomain, qs.length));
   });
 });

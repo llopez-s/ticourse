@@ -52,6 +52,7 @@ import { OP3_FLASHCARDS, OP3_GLOSSARY } from './opo/op3-cards';
 import { OP4_FLASHCARDS, OP4_GLOSSARY } from './opo/op4-cards';
 import { OP6_FLASHCARDS, OP6_GLOSSARY } from './opo/op6-cards';
 import { OP_LABS } from './opo/labs';
+import { OP_EXAM_BANK } from './opo/exam-bank';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { OP_SUPUESTOS } from './opo/supuestos/meta';
 import { withPracticalExpansion } from './practical';
@@ -206,6 +207,8 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     sections: OP_SECTIONS,
     modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES],
     placement: [],
+    // Mock-only questions (never in a lesson quiz), drawn before the quizzes.
+    examBank: OP_EXAM_BANK,
     flashcards: [...OP1_FLASHCARDS, ...OP2_FLASHCARDS, ...OP3_FLASHCARDS, ...OP4_FLASHCARDS, ...OP5_FLASHCARDS, ...OP6_FLASHCARDS],
     glossary: [...OP1_GLOSSARY, ...OP2_GLOSSARY, ...OP3_GLOSSARY, ...OP4_GLOSSARY, ...OP5_GLOSSARY, ...OP6_GLOSSARY],
     labs: OP_LABS,

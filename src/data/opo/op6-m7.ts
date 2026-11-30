@@ -5,17 +5,21 @@ import type { Module } from '../../lib/types';
 // Fuentes: Reglamento (UE) 910/2014 consolidado (18-10-2024, con el 2024/1183),
 // Reglamento de Ejecución (UE) 2026/248, Ley 6/2020, Leyes 39/2015 y 40/2015,
 // RD 203/2021 y Orden PRE/1838/2014 (Cl@ve). Dossier op6, §7–§12 y §14.
+// DNIe, FNMT-RCM y Cl@ve (2026-11-30): RD 255/2025 (deroga el RD 1553/2005),
+// Ley 66/1997 art. 81, lista de confianza española y portales oficiales.
+// Dossier docs/superpowers/sources/2026-11-30-op6m7-dnie-fuentes.md.
 // ---------------------------------------------------------------------------
 export const OP6_M7: Module = {
   id: 'op6m7',
   sectionId: 'op6',
   title: 'Firma e identificación electrónicas',
-  minutes: 22,
+  minutes: 30,
   objectives: [
     'Distinguir firma electrónica, avanzada y cualificada, y el sello electrónico y el sello de tiempo, con el efecto jurídico que el Reglamento eIDAS da a cada uno',
     'Explicar qué son los prestadores y servicios cualificados, cómo se supervisan y para qué sirven las listas de confianza y la cartera europea de identidad digital',
     'Situar los formatos de firma (CAdES, XAdES, PAdES, ASiC y JAdES) y la política de firma en el calendario del Reglamento de Ejecución (UE) 2026/248',
     'Aplicar la Ley 6/2020 y la Ley 39/2015 a la identificación y la firma de los interesados, incluida la diferencia entre identificarse y firmar',
+    'Describir el DNIe según el RD 255/2025, el certificado de la FNMT-RCM y las modalidades de Cl@ve, separando lo que dice la norma de lo que dice cada portal oficial',
     'Relacionar la sede electrónica, el sello electrónico de órgano y el código seguro de verificación con los artículos 38 a 42 de la Ley 40/2015 y el RD 203/2021',
   ],
   blocks: [
@@ -131,7 +135,65 @@ export const OP6_M7: Module = {
     },
     {
       t: 'p',
-      md: 'Un ejemplo de sistema de la letra c) es **Cl@ve**, el «sistema de identificación, autenticación y firma electrónica común para todo el Sector Público Administrativo Estatal», aprobado en 2014 y basado en **claves concertadas** con registro previo como usuario. Se cita como ejemplo de clave concertada de la Administración General del Estado (AGE), no por su base legal de 2014, que remite a normas ya derogadas.',
+      md: 'Un ejemplo de sistema de la letra c) es **Cl@ve**, el «sistema de identificación, autenticación y firma electrónica común para todo el Sector Público Administrativo Estatal», aprobado en 2014 y basado en **claves concertadas** con registro previo como usuario. Se cita como ejemplo de clave concertada de la Administración General del Estado (AGE), no por su base legal de 2014, que remite a normas ya derogadas. Ni la Ley 39/2015 ni el RD 203/2021 nombran Cl@ve: la ley habla de «clave concertada» y Cl@ve es el caso más conocido.',
+    },
+    { t: 'h', text: 'Lo que lleva el interesado en el bolsillo: DNIe, certificado de la FNMT-RCM y Cl@ve' },
+    {
+      t: 'p',
+      md: 'Los artículos 9 y 10 de la Ley 39/2015 hablan de certificados cualificados y de claves concertadas u otros sistemas en abstracto. En la práctica, quien llega a la sede del Consorcio trae casi siempre uno de estos tres medios. El primero es el **DNI electrónico (DNIe)**. Ojo con la norma: el **Real Decreto 1553/2005 está derogado desde el 2-4-2025**, y hoy rige el **Real Decreto 255/2025, de 1 de abril, por el que se regula el Documento Nacional de Identidad**. Lo expide el **Ministerio del Interior a través de la Dirección General de la Policía** (artículos 2.1 y 5); es el único documento con valor por sí solo para acreditar la identidad y **permite la identificación electrónica y la firma electrónica** (artículo 3.1). Su chip guarda **certificados electrónicos cualificados** que funcionan con un **dispositivo cualificado de creación de firma**, de modo que permiten firma avanzada y cualificada (artículo 11.2.a). Encaja con lo que ya viste de la Ley 6/2020: su **disposición adicional 3.ª** dice que el órgano que expide el DNI cumple las obligaciones de un **prestador que expide certificados cualificados**, y la Dirección General de la Policía figura como prestador cualificado en la lista de confianza española. Su órgano de supervisión, en esto, es el **Ministerio para la Transformación Digital y de la Función Pública**, no Interior (artículo 11.2.a).',
+    },
+    {
+      t: 'table',
+      headers: ['Plazo', 'Cifra', 'Fuente'],
+      rows: [
+        ['Validez del **documento** DNI', '**Dos años** antes de cumplir cinco; **cinco** de 5 a 30 no cumplidos; **diez** de 30 a 70 no cumplidos; desde los 70, «más de diez años», con una fecha en el documento', 'RD 255/2025, art. 7.1'],
+        ['Validez de los **certificados** del chip', '**Dos años**', 'RD 255/2025, art. 11.3'],
+        ['Renovación del documento', 'Dentro de los **últimos 180 días** de su vigencia, con presencia física', 'RD 255/2025, art. 8.2'],
+        ['Tope de **cualquier** certificado cualificado', 'No superior a **cinco años**', 'Ley 6/2020, art. 4'],
+        ['Cifras antiguas que aún circulan', '«Treinta meses» (texto de 2005) y «no superior a cinco años» (reforma de 2015) para los certificados; «permanente» para mayores de setenta años', 'RD 1553/2005, derogado'],
+      ],
+    },
+    {
+      t: 'p',
+      md: 'El resto lo cuenta el **portal oficial del DNIe** (dnielectronico.es), que no es norma y puede cambiar sin pasar por el BOE. El chip lleva **dos certificados**, el **de autenticación** (identificarse en un trámite) y el **de firma** (firmar documentos); el decreto no les pone nombre y solo habla de certificados «para identificación y firma». Las claves privadas están protegidas por un **PIN** que se entrega en sobre ciego. El PIN **no se puede cambiar por Internet**: se cambia en los **Puntos de Actualización del DNI** de las oficinas de expedición, sin cita; si se ha olvidado o se ha bloqueado, la máquina verifica la **huella dactilar** contra la del chip. Allí mismo se **renuevan los certificados**, también de forma presencial: no hay renovación en línea. Se puede leer con un lector de tarjetas con contacto o, en el DNI 3.0 y posteriores, **sin contacto** (**NFC**, comunicación de campo cercano, a menos de 1 cm); en este caso, el **CAN** (número de acceso a la tarjeta) impreso en el documento abre el canal cifrado entre tarjeta y móvil, y el PIN sigue protegiendo las claves. Por último, el **DNI digital** del móvil (artículo 13) tiene la misma eficacia que el físico **a efectos de identificación** ante las administraciones y el sector privado; el artículo no le atribuye firma, que sigue saliendo de los certificados del chip. El sector público y el privado tenían **doce meses** para adoptar las medidas necesarias para su buen funcionamiento (disposición transitoria 3.ª), y el portal oficial avisa de que desde el 2-4-2026 hay que aceptarlo.',
+    },
+    {
+      t: 'check',
+      q: {
+        q: 'A un técnico del Consorcio le caduca el DNI aunque renovó los certificados del chip hace solo seis meses. ¿Qué pasa con esos certificados?',
+        choices: [
+          'Siguen valiendo hasta cumplir los dos años del artículo 11.3 del RD 255/2025',
+          'Caen con el documento: los certificados nunca duran más que la propia tarjeta',
+          'Siguen valiendo hasta el tope de cinco años del artículo 4 de la Ley 6/2020',
+          'Se renuevan solos por Internet cuando el titular renueva el documento en la oficina',
+        ],
+        answer: 1,
+        explain:
+          'El artículo 8.1 del RD 255/2025 dice que el DNI caducado pierde sus efectos, y el portal oficial y la Declaración de Prácticas de la Dirección General de la Policía precisan que con él caen sus certificados, que no pueden superar la vigencia del soporte. Los dos años del artículo 11.3 no sobreviven a la tarjeta; el tope de cinco años de la Ley 6/2020 es para cualquier certificado cualificado; y la renovación de certificados es presencial, nunca por Internet.',
+      },
+    },
+    {
+      t: 'p',
+      md: 'El segundo medio es el **certificado de la FNMT-RCM** (Fábrica Nacional de Moneda y Timbre - Real Casa de la Moneda). Su habilitación para prestar servicios de seguridad en las comunicaciones electrónicas de la administración está en el **artículo 81 de la Ley 66/1997**: la autoriza a prestarlos a la Administración General del Estado y sus organismos y, **previo convenio o acuerdo**, a las comunidades autónomas, las entidades locales y las entidades de Derecho público vinculadas o dependientes de ellas. Que sea prestador **cualificado** no viene de ese artículo, sino de figurar en la **lista de confianza** (artículo 22 del eIDAS), donde aparecen sus autoridades para ciudadanos y para el sector público. Según su sede electrónica, el **certificado de ciudadano** es un certificado cualificado de firma, **gratuito**, para mayores de edad o menores emancipados. Se obtiene por **cuatro vías**: solicitud por Internet y acreditación **presencial** en una oficina (de la Agencia Tributaria o de la Seguridad Social, entre otras), identificación con el **DNIe** o con un certificado previo, **vídeo-identificación** (artículo 7.2 de la Ley 6/2020 y Orden ETD/465/2021) o la aplicación móvil. Se renueva en línea **durante los 60 días previos** a su caducidad, pero si ya se renovó una vez, la siguiente expedición exige volver a acreditar la identidad. En la jerarquía nueva, su política fija una validez **no superior a 4 años**. Para el personal, la FNMT emite **certificados de empleado público** (cualificados, como exige el artículo 22 del RD 203/2021; en la jerarquía nueva, **no superiores a 3 años**), siempre que la administración tenga un acuerdo con la FNMT-RCM.',
+    },
+    {
+      t: 'p',
+      md: 'El tercero es **Cl@ve**, y aquí todo viene del **portal oficial** (clave.gob.es) y de la ficha del Centro de Transferencia de Tecnología, que da como organismo responsable a la **Secretaría General de Administración Digital (SGAD)**. Cl@ve no sustituye al DNIe ni a los certificados, los **complementa**: la plataforma los admite como métodos de identificación junto a los suyos. Sus modalidades son cuatro. **Cl@ve Móvil** es el sistema nuevo: confirma el acceso con la app Cl@ve (escaneando un código QR o aceptando el aviso) o, si no se puede usar la app, con un PIN por SMS, y unifica Cl@ve PIN y Cl@ve Permanente (por ahora conviven los tres). **Cl@ve PIN** da un código de un solo uso que caduca a los pocos minutos. **Cl@ve Permanente** usa el DNI o NIE como usuario y una contraseña, más un código de un solo uso por SMS para los servicios que piden más seguridad. **Cl@ve Firma** firma con **certificados en la nube** emitidos y custodiados por la **Dirección General de la Policía**; la Gerencia de Informática de la Seguridad Social es prestador junto con ella y guarda una copia de seguridad. Para usar Cl@ve hay que registrarse con nivel **básico** (vídeo-identificación automática o carta de invitación) o **avanzado** (vídeo-identificación revisada, por Internet con certificado o DNIe, o presencial en una oficina). El básico vale para muchos servicios, pero no para todos, y **no permite Cl@ve Firma**: hace falta el avanzado, con Cl@ve Permanente activada.',
+    },
+    {
+      t: 'check',
+      q: {
+        q: 'Un vecino registrado en Cl@ve con nivel básico intenta firmar un recurso con Cl@ve Firma y no puede. Según el portal oficial de Cl@ve, ¿qué le falta?',
+        choices: [
+          'Nada en Cl@ve: el recurso solo admite la firma con el certificado del DNI',
+          'Un certificado de ciudadano de la FNMT-RCM instalado en su navegador',
+          'Subir a nivel avanzado en el registro y tener activada Cl@ve Permanente',
+          'Activar el DNI digital en el móvil, que es el que firma por Cl@ve Firma',
+        ],
+        answer: 2,
+        explain:
+          'El portal dice que el registro básico no permite Cl@ve Firma, que exige el nivel avanzado y Cl@ve Permanente activada; el certificado en la nube se genera en la primera firma. La Ley 39/2015 no limita el recurso al DNIe; Cl@ve Firma no firma con un certificado instalado en el navegador, sino con uno en la nube que emite y custodia la Dirección General de la Policía (un certificado sí sirve para subir a nivel avanzado por Internet); y el RD 255/2025 solo da al DNI digital eficacia para identificarse.',
+      },
     },
     {
       t: 'check',
@@ -191,6 +253,8 @@ export const OP6_M7: Module = {
         ['Art. 35 y 41 eIDAS', 'Sello cualificado: integridad y origen; sello cualificado de tiempo: exactitud de fecha y hora (41.2)'],
         ['Anexos I y II del Reglamento de Ejecución (UE) 2026/248', 'Formatos que reconoce el sector público: anexo I desde el 23-2-2027; anexo II para firmas creadas antes del 23-2-2028'],
         ['Art. 4 Ley 6/2020', 'Vigencia de los certificados cualificados: no superior a cinco años'],
+        ['Arts. 3.1, 7.1, 11 y 13 RD 255/2025', 'DNI: identificación y firma electrónica; validez del documento por edad; certificados cualificados del chip (dos años); DNI digital solo para identificarse'],
+        ['Art. 81 Ley 66/1997', 'Habilita a la FNMT-RCM para prestar servicios de seguridad en las comunicaciones electrónicas de la administración (a comunidades autónomas, entidades locales y entidades de Derecho público vinculadas o dependientes, previo convenio o acuerdo)'],
         ['Arts. 9, 10 y 11 Ley 39/2015', 'Identificación y firma de los interesados; cuándo es obligatorio firmar'],
         ['Art. 38.6 Ley 40/2015', 'La sede se identifica con certificados de autenticación de sitio web o medio equivalente'],
         ['Art. 42 Ley 40/2015', 'Firma en la actuación automatizada: sello electrónico de órgano o CSV'],
@@ -209,7 +273,7 @@ export const OP6_M7: Module = {
       t: 'callout',
       kind: 'exam',
       title: 'Lo que se confunde a menudo',
-      md: '**Firma o sello**: la firma es de una persona física; el sello, de una persona jurídica (o de un órgano, en la Ley 40/2015). **Efectos**: equivalencia con la manuscrita solo para la **firma cualificada** (art. 25.2); el **sello cualificado** presume integridad y origen (art. 35); el **sello cualificado de tiempo** presume la exactitud de la fecha y hora (art. 41.2). **Cifras parecidas**: auditoría de prestadores cualificados **cada veinticuatro meses** como mínimo (eIDAS art. 20); certificados cualificados **cinco años** como máximo (Ley 6/2020 art. 4); verificación del CSV **al menos cinco años** en el ámbito estatal (RD 203/2021 art. 21); otros sistemas de identificación eficaces a los **dos meses** de la comunicación (Ley 39/2015 art. 9). **Identificarse no es firmar**: basta identificarse salvo solicitudes, declaraciones responsables o comunicaciones, recursos, desistimientos y renuncias. **Formatos**: la Decisión 2015/1506 está derogada; JAdES solo aparece en el anexo I. Y «firma simple» no es un término del eIDAS.',
+      md: '**Firma o sello**: la firma es de una persona física; el sello, de una persona jurídica (o de un órgano, en la Ley 40/2015). **Efectos**: equivalencia con la manuscrita solo para la **firma cualificada** (art. 25.2); el **sello cualificado** presume integridad y origen (art. 35); el **sello cualificado de tiempo** presume la exactitud de la fecha y hora (art. 41.2). **Cifras parecidas**: auditoría de prestadores cualificados **cada veinticuatro meses** como mínimo (eIDAS art. 20); certificados cualificados **cinco años** como máximo (Ley 6/2020 art. 4); verificación del CSV **al menos cinco años** en el ámbito estatal (RD 203/2021 art. 21); otros sistemas de identificación eficaces a los **dos meses** de la comunicación (Ley 39/2015 art. 9). **Identificarse no es firmar**: basta identificarse salvo solicitudes, declaraciones responsables o comunicaciones, recursos, desistimientos y renuncias. **Formatos**: la Decisión 2015/1506 está derogada; JAdES solo aparece en el anexo I. Y «firma simple» no es un término del eIDAS. **DNIe**: rige el **RD 255/2025** (el 1553/2005 está derogado); certificados del chip, **dos años** (no treinta meses), sin durar más que la tarjeta; el PIN se cambia y los certificados se renuevan **en persona**, nunca por Internet; el RD 255/2025 solo da al DNI digital eficacia para **identificarse**. **FNMT-RCM**: habilitada por el **art. 81 de la Ley 66/1997**, cualificada por la lista de confianza; su certificado de ciudadano se renueva en los **60 días** previos a caducar (el DNI, en los últimos **180 días**). **Cl@ve**: el registro **básico** no da Cl@ve Firma.',
     },
   ],
   quiz: [
