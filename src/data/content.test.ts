@@ -491,6 +491,9 @@ describe('lesson videos', () => {
     // ipsec-arcedo explains SAs, ESP against AH, IKEv2, NAT-T and the MTU/MSS sum of the backup tunnel, after op2m2's
     // last check and before the links
     expect(youtubeVideos.find((v) => v.block.youtube === 'rqEM506Rmms')?.module).toBe('op2m2');
+    // tls-arcedo tells offload, re-encryption and passthrough apart, then SNI/ALPN in the clear and who asks for a client
+    // certificate, after op4m5's last check and before the links
+    expect(youtubeVideos.find((v) => v.block.youtube === 'rekJkKjUyUE')?.module).toBe('op4m5');
   });
 
   it('every video block points at relative public assets that exist', async () => {

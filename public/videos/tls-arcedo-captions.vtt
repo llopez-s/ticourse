@@ -1,0 +1,375 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.733
+Todo lo que llega a las webs
+del Consorcio de Arcedo viene cifrado.
+
+2
+00:00:05.733 --> 00:00:09.833
+Pero la informativa y la sede
+electrónica no lo tratan igual.
+
+3
+00:00:09.833 --> 00:00:12.500
+La diferencia está en el cifrado.
+
+4
+00:00:12.500 --> 00:00:18.000
+Veremos quién lo abre, a qué web va
+cada visita y quién pide identificarse.
+
+5
+00:00:18.900 --> 00:00:24.933
+Las dos webs entran por el balanceador.
+Imagínalo como un intérprete en la puerta.
+
+6
+00:00:24.933 --> 00:00:29.200
+Cada visitante llega hablando
+en clave, y esa clave es el TLS.
+
+7
+00:00:29.200 --> 00:00:32.500
+En abierto, eso sí, dice
+con quién quiere hablar.
+
+8
+00:00:32.500 --> 00:00:35.567
+Y el intérprete puede hacer tres cosas.
+
+9
+00:00:35.567 --> 00:00:41.067
+La primera, entender la clave
+y repetirlo todo dentro, en claro.
+
+10
+00:00:41.067 --> 00:00:48.133
+El servidor recibe la petición sin cifrar.
+Eso es terminar el TLS, o descargarlo.
+
+11
+00:00:48.133 --> 00:00:53.100
+La segunda, entenderlo también
+y repetirlo dentro con otra clave,
+
+12
+00:00:53.100 --> 00:00:59.733
+que comparte con el servidor. Eso es
+recifrar, que termina el TLS y abre otro.
+
+13
+00:00:59.733 --> 00:01:04.200
+Hay cifrado en los dos tramos,
+pero el intérprete lo ha oído todo.
+
+14
+00:01:04.200 --> 00:01:07.200
+Y la tercera, apartarse
+y dejar que hablen ellos.
+
+15
+00:01:07.200 --> 00:01:12.400
+Es el paso directo, y cada servidor
+guarda su clave privada.
+
+16
+00:01:12.633 --> 00:01:17.367
+A cambio, el intérprete no oye
+la petición ni puede poner cookies.
+
+17
+00:01:17.367 --> 00:01:23.033
+En el Consorcio, la web informativa, que
+es pública, se descifra en el balanceador,
+
+18
+00:01:23.033 --> 00:01:27.300
+y sus servidores reciben
+la petición en claro.
+
+19
+00:01:27.300 --> 00:01:31.433
+La sede, con información
+más confidencial, se recifra.
+
+20
+00:01:31.433 --> 00:01:35.300
+Eso lo decide el Consorcio,
+la norma no lo dice.
+
+21
+00:01:36.200 --> 00:01:38.633
+Arrancamos fuera del Consorcio.
+
+22
+00:01:38.633 --> 00:01:41.133
+Otro balanceador trabaja en paso directo,
+
+23
+00:01:41.133 --> 00:01:44.233
+y quieren ponerle un cortafuegos
+de aplicaciones web,
+
+24
+00:01:44.233 --> 00:01:49.200
+de los que revisan cada petición.
+¿Qué tiene que cambiar?
+
+25
+00:01:48.867 --> 00:01:53.867
+A) Que el balanceador lea el nombre que va en claro en el saludo TLS
+B) Que cada servidor guarde la clave privada del certificado
+C) Que el balanceador termine el TLS, con descarga o con recifrado
+D) Que el balanceador negocie con el cliente la versión de HTTP
+
+26
+00:01:54.033 --> 00:01:58.267
+Que el balanceador termine el TLS,
+descargando o recifrando.
+
+27
+00:01:58.267 --> 00:02:01.233
+Si no descifra, no hay
+petición que revisar.
+
+28
+00:02:01.233 --> 00:02:06.000
+El nombre en abierto solo dice
+con quién quiere hablar, no lo que pide.
+
+29
+00:02:06.000 --> 00:02:09.500
+Para leer la petición,
+hay que terminar el TLS.
+
+30
+00:02:11.900 --> 00:02:14.067
+Ahora, el orden de las cosas.
+
+31
+00:02:14.067 --> 00:02:17.233
+El balanceador tiene
+un certificado para cada web,
+
+32
+00:02:17.233 --> 00:02:20.567
+y tiene que enseñar
+uno antes de descifrar nada.
+
+33
+00:02:20.567 --> 00:02:25.200
+Al saludar, el navegador dice en abierto
+el nombre de la web que busca.
+
+34
+00:02:25.200 --> 00:02:27.200
+Ese nombre es el SNI.
+
+35
+00:02:27.200 --> 00:02:30.433
+En el mismo saludo propone
+los protocolos que entiende,
+
+36
+00:02:30.433 --> 00:02:35.100
+como quien acuerda el idioma, y el
+servidor se queda exactamente con uno.
+
+37
+00:02:35.100 --> 00:02:38.933
+Eso es el ALPN, y también va en claro.
+
+38
+00:02:38.933 --> 00:02:42.000
+O sea, una dirección,
+un puerto y dos webs,
+
+39
+00:02:42.000 --> 00:02:46.800
+y el intérprete sabe a cuál va
+cada visitante sin descifrar.
+
+40
+00:02:46.800 --> 00:02:52.067
+Por eso, incluso en paso directo,
+se puede repartir por nombre.
+
+41
+00:02:53.067 --> 00:02:55.233
+Volvemos al Consorcio.
+
+42
+00:02:55.233 --> 00:03:00.500
+El balanceador manda cada petición
+a su grupo según la cabecera Host.
+
+43
+00:03:00.500 --> 00:03:06.800
+Y tiene un certificado para cada web.
+¿Con qué elige cuál enseñar?
+
+44
+00:03:06.233 --> 00:03:11.233
+A) La dirección de origen del navegador
+B) La cabecera Host de la primera petición
+C) La cookie que el balanceador insertó en la visita anterior
+D) El nombre (SNI) que el navegador envía en el saludo TLS
+
+45
+00:03:11.400 --> 00:03:15.233
+El nombre que manda
+el navegador al saludar, el SNI.
+
+46
+00:03:15.233 --> 00:03:18.833
+El certificado se elige
+antes de descifrar nada.
+
+47
+00:03:18.833 --> 00:03:24.000
+La cabecera Host es la que elige
+el grupo, y va dentro de lo cifrado,
+
+48
+00:03:24.000 --> 00:03:30.200
+así que se lee después. El SNI, para el
+certificado, y el Host, para el grupo.
+
+49
+00:03:32.400 --> 00:03:35.600
+Lo normal es que solo
+se identifique el servidor.
+
+50
+00:03:35.600 --> 00:03:40.367
+Pero hay servicios que también piden
+al visitante un certificado suyo.
+
+51
+00:03:40.367 --> 00:03:42.600
+Eso es el TLS mutuo.
+
+52
+00:03:42.600 --> 00:03:47.600
+Y esa prueba la pide quien descifra,
+o sea, quien termina el TLS.
+
+53
+00:03:47.600 --> 00:03:52.333
+Si lo termina el balanceador, el servidor
+de dentro no ve ese certificado.
+
+54
+00:03:52.333 --> 00:03:54.333
+Ni siquiera con recifrado,
+
+55
+00:03:54.333 --> 00:03:59.200
+porque la segunda conexión cifrada
+la abre el balanceador, no el visitante.
+
+56
+00:03:59.200 --> 00:04:01.767
+Así que el balanceador le pasa una nota,
+
+57
+00:04:01.767 --> 00:04:05.033
+una cabecera con el certificado
+que ha comprobado.
+
+58
+00:04:05.033 --> 00:04:09.400
+Y, como pasaba con la dirección
+del cliente en la lección anterior,
+
+59
+00:04:09.400 --> 00:04:14.433
+el servidor solo debe creerse esa
+nota si viene del balanceador.
+
+60
+00:04:14.433 --> 00:04:19.167
+Del Consorcio no sabemos que la sede
+pida certificado al visitante,
+
+61
+00:04:19.167 --> 00:04:22.200
+así que la siguiente la buscamos fuera.
+
+62
+00:04:23.067 --> 00:04:25.667
+Cerramos con la nota del certificado.
+
+63
+00:04:25.667 --> 00:04:28.967
+Un balanceador termina
+el TLS y pide certificado.
+
+64
+00:04:28.967 --> 00:04:33.867
+Una petición le llega con la cabecera
+de la nota ya puesta por el cliente.
+
+65
+00:04:33.867 --> 00:04:35.767
+¿Qué hace con ella?
+
+66
+00:04:35.433 --> 00:04:40.433
+A) Pasarla tal cual, porque llega cifrada dentro del TLS
+B) Añadir la suya detrás, para que el servidor vea las dos
+C) Quitarla y poner la suya, con el certificado que validó él
+D) Pasarla y anotar en Forwarded la dirección del cliente
+
+67
+00:04:40.600 --> 00:04:45.133
+Quitarla y poner la suya,
+con el certificado que ha comprobado él.
+
+68
+00:04:45.133 --> 00:04:48.033
+La del cliente puede decir cualquier cosa.
+
+69
+00:04:48.033 --> 00:04:52.367
+Que llegue cifrada no la hace buena,
+porque el cifrado protege el camino,
+
+70
+00:04:52.367 --> 00:04:58.200
+no dice quién escribió la nota. La nota
+vale si la escribe quien termina el TLS.
+
+71
+00:05:01.033 --> 00:05:03.333
+Lo de hoy, en tres trazos.
+
+72
+00:05:03.333 --> 00:05:07.300
+Descargar deja la petición en claro,
+recifrar la vuelve a cifrar,
+
+73
+00:05:07.300 --> 00:05:09.900
+y el paso directo no la descifra.
+
+74
+00:05:09.900 --> 00:05:14.967
+El nombre va en abierto, en el saludo,
+y con él se elige el certificado.
+
+75
+00:05:14.967 --> 00:05:18.767
+Y al visitante lo identifica
+quien termina el TLS.
+
+76
+00:05:18.767 --> 00:05:23.267
+Delante de cualquier balanceador,
+lo primero es saber dónde se descifra.
+
+77
+00:05:23.267 --> 00:05:28.033
+Y para comprobarlo, la lección
+trae sus propias preguntas.
