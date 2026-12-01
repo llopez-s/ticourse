@@ -15,6 +15,7 @@ import GlossaryPage from './pages/GlossaryPage';
 import AchievementsPage from './pages/AchievementsPage';
 import ProfilePage from './pages/ProfilePage';
 import SearchPage from './pages/SearchPage';
+import PrintSectionPage from './pages/PrintSectionPage';
 import { useSync } from './lib/useSync';
 import SecurityLearningHelpObserver from './components/SecurityLearningHelpObserver';
 import SupuestoBoundary from './components/supuestos/SupuestoBoundary';
@@ -58,6 +59,8 @@ export default function App() {
           <Route path="/placement" element={<PlacementPage />} />
           <Route path="/placement/:blockId" element={<PlacementPage />} />
           <Route path="/cards" element={<CardsPage />} />
+          <Route path="/print/index" element={<PrintSectionPage indexOnly />} />
+          <Route path="/print/:sectionId" element={<PrintSectionPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />

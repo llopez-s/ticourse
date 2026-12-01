@@ -20,6 +20,7 @@ import { S4_MODULES } from './s4';
 import { S5_MODULES } from './s5';
 import { S6_MODULES } from './s6';
 import { GCTI_PLACEMENT } from './placement-gcti';
+import { GCTI_BANK } from './gcti-bank';
 import {
   SP_DOMAIN_WEIGHTS,
   SP_DOMAINS,
@@ -110,6 +111,16 @@ const GCTI_DOMAINS: Domain[] = [
   'Dissemination',
 ];
 
+/** GCTI s1–s6 modules before the practical expansions (for base word counts). */
+export const GCTI_BASE_MODULES: Module[] = [
+  ...S1_MODULES,
+  ...S2_MODULES,
+  ...S3_MODULES,
+  ...S4_MODULES,
+  ...S5_MODULES,
+  ...S6_MODULES,
+];
+
 export const TRACKS: Record<TrackId, TrackMeta> = {
   gcti: {
     id: 'gcti',
@@ -122,18 +133,11 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     domains: GCTI_DOMAINS,
     domainWeights: Object.fromEntries(GCTI_DOMAINS.map((d) => [d, 0.2])),
     sections: GCTI_SECTIONS,
-    modules: [
-      ...S1_MODULES,
-      ...S2_MODULES,
-      ...S3_MODULES,
-      ...S4_MODULES,
-      ...S5_MODULES,
-      ...S6_MODULES,
-    ].map(withPracticalExpansion),
+    modules: GCTI_BASE_MODULES.map(withPracticalExpansion),
     placement: GCTI_PLACEMENT,
-    // The placement questions are written apart from the lesson bank, so they
-    // are the first reserved questions for the mock.
-    examBank: GCTI_PLACEMENT.flatMap((b) => b.questions),
+    // The placement questions and the GCTI bank are written apart from the
+    // lesson quizzes, so they are the reserved questions for the mock.
+    examBank: [...GCTI_PLACEMENT.flatMap((b) => b.questions), ...GCTI_BANK],
     flashcards: [...GCTI_FLASHCARDS, ...PRACTICAL_CARDS.gcti],
     glossary: [...GCTI_GLOSSARY, ...PRACTICAL_GLOSSARY.gcti],
     labs: GCTI_LABS,
@@ -141,10 +145,10 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     exam: {
       name: 'Simulacro GCTI',
       realFormat:
-        'Preguntas muestreadas de los 5 dominios del curso, cronometradas y sin feedback inmediato — como el examen real (82 preguntas, 3 h, open-book; cifras de la página oficial en octubre de 2026).',
+        'Preguntas muestreadas de los 5 dominios del curso, cronometradas y sin feedback inmediato — como el examen real: 82 preguntas en 3 horas, open-book (cifras de giac.org, consultadas el 30 de noviembre de 2026).',
       passPct: 75,
       sprint: { n: 25, minutes: 30 },
-      full: { n: 50, minutes: 60 },
+      full: { n: 82, minutes: 180 },
     },
     campaign: {
       title: 'Operación VELVET CICADA',

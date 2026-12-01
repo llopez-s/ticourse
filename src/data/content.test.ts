@@ -3,6 +3,7 @@ import { ALL_MODULES, ALL_PLACEMENT, ALL_QUESTIONS, contentSections, sectionById
 import { isYouTubeBlock, isYouTubeId } from '../lib/youtube';
 import { CLASSIFY_DATA, LABS, ORDER_DATA, SELECT_DATA } from './labs';
 import { TRACKS } from './tracks';
+import { GCTI_BANK } from './gcti-bank';
 import { PLACEMENT_BLOCK_N } from '../lib/placement';
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
@@ -357,19 +358,19 @@ describe('lesson videos', () => {
     // AP07 compares Bruma, Cobalto and Duna by unit and relevance, after s4m4's dataset table and before the step-by-step resolution
     expect(youtubeVideos.find((v) => v.block.youtube === 'DBcK-Y0WItM')?.module).toBe('s4m4');
     // G02 gives the board and the SOC each its own product and builds the Sliding Scale in order, after s1m3's exam
-    // note on the scale and before the threat-hunting check
+    // note on the scale, followed by the «Si comparas con el vídeo» callout and then the threat-hunting check
     expect(youtubeVideos.find((v) => v.block.youtube === 'FW0X9_djBv4')?.module).toBe('s1m3');
     // G08 reads the five TLP marks, replays the AMBER fumble and closes on reciprocity, after s3m4's paragraph on
     // sharing communities and before the one on vendor reports
     expect(youtubeVideos.find((v) => v.block.youtube === 'mHSJuJ_reKE')?.module).toBe('s3m4');
     // dato-a-juicio climbs from a bare IP to a judgment, then splits threat (intent, capability, opportunity) from risk,
-    // at the end of s1m1 after the intelligence check and before the paragraph that hands over to s1m2
+    // at the end of s1m1 after «Lo esencial» and before the paragraph that hands over to s1m2
     expect(youtubeVideos.find((v) => v.block.youtube === 'qNNJgHIN9KY')?.module).toBe('s1m1');
     // producto-bluf ships the 11:40 UTC flash alert, puts the BLUF first and reads the ICD 203 bands apart from
     // confidence, at the end of s5m1's base blocks after the strategic-assessment check
     expect(youtubeVideos.find((v) => v.block.youtube === 'JAbH56on6CA')?.module).toBe('s5m1');
     // ciclo-pir walks the six phases of the lifecycle and writes the first PIRs for Meridian's CISO, after s1m4's
-    // F3EAD paragraphs and before the second check
+    // F3EAD paragraphs, followed by the «Si comparas con el vídeo» callout and then the second check
     expect(youtubeVideos.find((v) => v.block.youtube === 'rM8Syyp6JlM')?.module).toBe('s1m4');
     // sesgos-analista puts a name to four shortcuts (anchoring, confirmation, availability, mirror imaging), at the
     // end of s4m1 after the exam note and before the six questions
@@ -570,9 +571,11 @@ describe('GCTI answer-length cues', () => {
   for (const [name, items] of [
     ['quiz', quiz],
     ['checkpoints', checks],
+    ['bank', GCTI_BANK.map((q) => ({ id: q.id, choices: q.choices, answer: q.answer }))],
   ] as const) {
     it(`${name}: the key is not usually the longest or the shortest option`, () => {
       const r = measure(items);
+      if (r.n === 0) return; // the GCTI bank is empty until a section is deepened
       // Chance level with four options is 25 %.
       expect(r.longest / r.n, `${name} longest`).toBeLessThanOrEqual(0.35);
       expect(r.shortest / r.n, `${name} shortest`).toBeLessThanOrEqual(0.35);

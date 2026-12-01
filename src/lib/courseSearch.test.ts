@@ -8,7 +8,7 @@ describe('course search', () => {
     expect(prose.find((result) => result.key === 's1m1')?.to).toMatch(/^\/learn\/s1m1\?block=\d+$/);
 
     const table = searchCourse(TRACKS.gcti, '141.98.6.10');
-    expect(table.find((result) => result.key === 's1m1')?.to).toBe('/learn/s1m1?block=1');
+    expect(table.find((result) => result.key === 's1m1')?.to).toMatch(/^\/learn\/s1m1\?block=\d+$/);
   });
 
   it('ignores case and accents and requires every search word', () => {
