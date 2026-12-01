@@ -2421,11 +2421,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "tls-arcedo",
     "track": "opo",
     "lessonId": "op4m5",
-    "title": "descarga de TLS",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/tls-arcedo/video.json",
-    "chapters": []
+    "title": "Descarga de TLS: el intérprete de la puerta",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "rekJkKjUyUE",
+    "poster": "videos/tls-arcedo-poster.png",
+    "transcript": "videos/tls-arcedo-transcript.txt",
+    "captions": "videos/tls-arcedo-captions.vtt",
+    "durationSeconds": 329,
+    "verifiedAgainst": "videos/tls-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "tokens-correo",

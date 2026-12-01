@@ -219,6 +219,13 @@ y una petición HTTP en el puerto 80.`,
       },
     },
     {
+      t: 'video',
+      title: 'Descarga de TLS: el intérprete de la puerta',
+      youtube: 'rekJkKjUyUE',
+      poster: 'videos/tls-arcedo-poster.png',
+      transcript: 'videos/tls-arcedo-transcript.txt',
+    },
+    {
       t: 'links',
       title: 'Lo que ya está explicado en otras lecciones',
       items: [
