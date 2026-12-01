@@ -53,6 +53,7 @@ import { OP3_FLASHCARDS, OP3_GLOSSARY } from './opo/op3-cards';
 import { OP4_FLASHCARDS, OP4_GLOSSARY } from './opo/op4-cards';
 import { OP6_FLASHCARDS, OP6_GLOSSARY } from './opo/op6-cards';
 import { OP_LABS } from './opo/labs';
+import { OPO_BANK } from './opo/bank';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { OP_SUPUESTOS } from './opo/supuestos/meta';
 import { withPracticalExpansion } from './practical';
@@ -220,9 +221,10 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
         'Preguntas muestreadas de todos los bloques, cronometradas y sin feedback hasta el final. Cada fallo resta un tercio de acierto y las preguntas en blanco no puntúan, así que practicas también cuándo dejar una en blanco. El número de preguntas, el tiempo y la nota de corte varían con cada convocatoria: compruébalos en sus bases.',
       passPct: 70,
       penalty: 1 / 3,
-      sprint: { n: 20, minutes: 20 },
-      full: { n: 40, minutes: 45 },
+      sprint: { n: 40, minutes: 45 },
+      full: { n: 100, minutes: 120 },
     },
+    examBank: OPO_BANK,
     campaign: {
       title: 'Operación PLANO EN BLANCO',
       intro:
