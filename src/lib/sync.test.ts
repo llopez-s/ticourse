@@ -147,7 +147,7 @@ describe('mergeProgress — streak, day and exams', () => {
     for (const m of [mergeProgress(laptop, phone), mergeProgress(phone, laptop)]) {
       expect(m.streak.current).toBe(58);
       expect(m.streak.lastDay).toBe('2026-09-05'); // still the live side
-      expect(m.streak.best).toBe(57);
+      expect(m.streak.best).toBe(58);
     }
   });
 
@@ -241,6 +241,13 @@ describe('mergeProgress — flashcard schedules', () => {
     const a = snap({ srs: { x: card({ reps: 3, interval: 10, due: '2026-09-10' }) } });
     const b = snap({ srs: { x: card({ reps: 3, interval: 30, due: '2026-09-30' }) } });
     expect(mergeProgress(a, b).srs.x.interval).toBe(30);
+  });
+
+  it('preserves a later lapse when another device still has the old schedule', () => {
+    const stale = snap({ srs: { x: card({ reps: 6, interval: 45, lapses: 0 }) } });
+    const reset = snap({ srs: { x: card({ reps: 0, interval: 0, lapses: 1 }) } });
+    expect(mergeProgress(stale, reset).srs.x).toEqual(reset.srs.x);
+    expect(mergeProgress(reset, stale).srs.x).toEqual(reset.srs.x);
   });
 
   it('keeps cards that exist on only one side', () => {
@@ -416,14 +423,32 @@ describe('pull — remote blob validation', () => {
 
     respond({ v: SYNC_SCHEMA, data: { ...emptySnapshot(), exams: null } });
     await expect(pull(HASH)).rejects.toThrow('Datos de sincronización incompletos');
+
+    respond({ v: SYNC_SCHEMA, data: { ...emptySnapshot(), totals: {} } });
+    await expect(pull(HASH)).rejects.toThrow('Datos de sincronización incompletos');
+
+    respond({ v: SYNC_SCHEMA, data: { ...emptySnapshot(), day: { ...emptySnapshot().day, xpEarned: null } } });
+    await expect(pull(HASH)).rejects.toThrow('Datos de sincronización incompletos');
   });
 
-  it('fills practical/supuestos when a blob lacks them', async () => {
-    const { practical: _p, supuestos: _s, ...v1 } = emptySnapshot();
-    respond({ v: 1, data: v1 });
+  it('restores a first-generation cloud backup with its exam history', async () => {
+    const { practical: _p, supuestos: _s, exempt: _e, placement: _pl, ...v1 } = emptySnapshot();
+    const exam = { track: 'gcti', date: '2026-09-01', pct: 80, correct: 4, total: 5, domains: { Analysis: { n: 5, c: 4 } } };
+    respond({ v: 1, data: { ...v1, exams: [exam] } });
     const got = await pull(HASH);
+    expect(got?.exams).toEqual([exam]);
+    expect(got?.exempt).toEqual({});
+    expect(got?.placement).toEqual([]);
     expect(got?.practical).toEqual({});
     expect(got?.supuestos).toEqual({});
+  });
+
+  it('rejects unusable track ids and incomplete exam domain rows', async () => {
+    const exam = { track: 'gcti', date: '2026-09-01', pct: 80, correct: 4, total: 5 };
+    respond({ v: 1, data: { ...emptySnapshot(), exams: [{ ...exam, track: null, domains: {} }] } });
+    await expect(pull(HASH)).rejects.toThrow('Datos de sincronización incompletos');
+    respond({ v: 1, data: { ...emptySnapshot(), exams: [{ ...exam, domains: { Analysis: { n: 5 } } }] } });
+    await expect(pull(HASH)).rejects.toThrow('Datos de sincronización incompletos');
   });
 
   it('sanitizes hostile practical/supuestos instead of letting them reach the UI', async () => {
@@ -509,6 +534,13 @@ describe('push — keepalive', () => {
     const fetchMock = stubOk();
     await push(HASH, emptySnapshot(), { keepalive: true });
     expect(fetchMock.mock.calls[0]?.[1]?.keepalive).toBe(true);
+  });
+
+  it('uses a normal request when a background upload exceeds the keepalive limit', async () => {
+    const fetchMock = stubOk();
+    const large = { ...emptySnapshot(), achievements: { ['á'.repeat(33_000)]: '2026-09-01' } };
+    await push(HASH, large, { keepalive: true });
+    expect(fetchMock.mock.calls[0]?.[1]?.keepalive).toBe(false);
   });
 });
 

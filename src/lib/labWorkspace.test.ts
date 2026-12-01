@@ -102,6 +102,7 @@ describe('local lab workbooks', () => {
     const values = new Map<string, string>([
       [LAB_STORAGE_PREFIX + 'lab2a/guided/v1', '{}'],
       [LAB_STORAGE_PREFIX + 'lab3a/challenge/pivot-a/v1', '{}'],
+      [LAB_STORAGE_PREFIX + 'supuesto/caso/practice/v1', 'case draft'],
       ['intelforge-v1', '{"state":{}}'],
     ]);
     const storage = {
@@ -110,7 +111,7 @@ describe('local lab workbooks', () => {
       removeItem: (key: string) => { values.delete(key); },
     };
     expect(clearLabWorkbooks(storage)).toBe(2);
-    expect([...values.keys()]).toEqual(['intelforge-v1']);
+    expect([...values.keys()]).toEqual([LAB_STORAGE_PREFIX + 'supuesto/caso/practice/v1', 'intelforge-v1']);
     expect(clearLabWorkbooks(null)).toBe(0);
   });
   it('keeps the existing completion reward idempotent across retries', () => {

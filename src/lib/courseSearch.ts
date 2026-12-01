@@ -119,7 +119,7 @@ export function searchCourse(scope: SearchScope, query: string): CourseSearchRes
 
   for (const entry of scope.glossary) {
     const fields = [
-      { text: entry.term, weight: 9 },
+      { text: entry.ca ? `${entry.term} ${entry.ca}` : entry.term, weight: 9 },
       { text: entry.def, weight: 3 },
     ];
     const match = matchFields(fields, terms);

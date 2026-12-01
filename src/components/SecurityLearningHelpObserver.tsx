@@ -13,7 +13,9 @@ export default function SecurityLearningHelpObserver() {
         const record=()=>{
         if(document.visibilityState==='hidden')return;
         const current = useSecurityLearning.getState().snapshot;
-        const affected = (a: typeof current.attempts[number]) => a.formId.startsWith('form-') && a.finishedAt === undefined && Date.now() < a.deadline && (reading || otherAssessment && !pathname.endsWith(`/${a.formId}`));
+        const reviewId = new URLSearchParams(search).get('attempt');
+        const readingReview = current.attempts.some(r => r.id === reviewId && r.finishedAt !== undefined && pathname === `/security/assessment/${r.formId}`);
+        const affected = (a: typeof current.attempts[number]) => a.formId.startsWith('form-') && a.finishedAt === undefined && Date.now() < a.deadline && (reading || otherAssessment && (readingReview || !pathname.endsWith(`/${a.formId}`)));
         if (!current.attempts.some(a => affected(a) && !a.helps.includes('study-material')))
             return;
         update(s => ({ ...s, attempts: s.attempts.map(a => affected(a) ? { ...a, helps: [...new Set([...a.helps, 'study-material'])] } : a) }));

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Fragment, lazy, Suspense, useLayoutEffect, type ReactNode } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Toasts from './components/Toasts';
@@ -17,6 +17,7 @@ import ProfilePage from './pages/ProfilePage';
 import SearchPage from './pages/SearchPage';
 import PrintSectionPage from './pages/PrintSectionPage';
 import { useSync } from './lib/useSync';
+import { useStore } from './lib/store';
 import SecurityLearningHelpObserver from './components/SecurityLearningHelpObserver';
 import SupuestoBoundary from './components/supuestos/SupuestoBoundary';
 const SecurityStudyPage = lazy(() => import('./pages/SecurityStudyPage'));
@@ -26,22 +27,26 @@ const SecurityAssessmentPage = lazy(() => import('./pages/SecurityAssessmentPage
 const SupuestoPage = lazy(() => import('./pages/SupuestoPage'));
 const SupuestosPage = lazy(() => import('./pages/SupuestosPage'));
 
-function ScrollToTop() {
+function PageContent({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  useEffect(() => {
+  const resetGeneration = useStore((s) => s.resetGeneration);
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  return null;
+  // A different lesson or assessment starts with its own local state. Query
+  // parameters can still change tabs or video chapters within the same page.
+  const independentWorkbook = pathname.startsWith('/security/') || pathname.startsWith('/supuesto/');
+  return <Fragment key={independentWorkbook ? pathname : pathname + ':' + resetGeneration}>{children}</Fragment>;
 }
 
 export default function App() {
   useSync();
   return (
     <HashRouter>
-      <ScrollToTop />
       <SecurityLearningHelpObserver />
       <Layout>
         <Suspense fallback={<p role="status" className="p-6 text-cyan-200">Cargando recorrido…</p>}>
+        <PageContent>
         <Routes>
           <Route path="/security/study" element={<SecurityStudyPage />} />
           <Route path="/security/foundation/:id" element={<SecurityFoundationPage />} />
@@ -67,6 +72,7 @@ export default function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
+        </PageContent>
         </Suspense>
       </Layout>
       <Toasts />

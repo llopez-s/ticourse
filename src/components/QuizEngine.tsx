@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
@@ -60,6 +60,7 @@ export default function QuizEngine({
   resultExtra,
 }: Props) {
   const recordAnswer = useStore((s) => s.recordAnswer);
+  const [generationAtMount] = useState(() => useStore.getState().resetGeneration);
 
   const [idx, setIdx] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -67,11 +68,35 @@ export default function QuizEngine({
   const [submitted, setSubmitted] = useState(false);
   const [lastDelta, setLastDelta] = useState<number | null>(null);
   const [combo, setCombo] = useState(0);
-  const [maxCombo, setMaxCombo] = useState(0);
   const [review, setReview] = useState<QuizResult['review']>([]);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [timeLeft, setTimeLeft] = useState(timeLimitSec ?? 0);
+  const [deadline] = useState(() => timeLimitSec ? Date.now() + timeLimitSec * 1000 : null);
   const finishedRef = useRef(false);
+  const placement = mode === 'placement';
+  const immediateFeedback = mode === 'quiz' || mode === 'boss';
+  const pendingAnswers = useRef<{ ok: boolean; conf: Conf; combo: number }[]>([]);
+
+  // XP, achievements and the combo counter would reveal correct answers during
+  // a blind assessment. Credit submitted answers when the attempt ends or exits.
+  const creditAnswers = useCallback(() => {
+    if (useStore.getState().resetGeneration !== generationAtMount) {
+      pendingAnswers.current.length = 0;
+      return;
+    }
+    for (const answer of pendingAnswers.current.splice(0)) {
+      recordAnswer(answer.ok, answer.conf, { combo: answer.combo, stakes: false, calibrated: !placement, xp: !placement });
+    }
+  }, [recordAnswer, placement, generationAtMount]);
+
+  useEffect(() => {
+    const onPageHide = (event: PageTransitionEvent) => { if (!event.persisted) creditAnswers(); };
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      creditAnswers();
+    };
+  }, [creditAnswers]);
 
   // stable per-attempt choice shuffles
   const choiceOrders = useMemo(
@@ -97,7 +122,11 @@ export default function QuizEngine({
 
   function buildResult(rev: QuizResult['review']): QuizResult {
     const domains: QuizResult['domains'] = {};
+    let streak = 0;
+    let maxCombo = 0;
     for (const r of rev) {
+      streak = r.ok ? streak + 1 : 0;
+      maxCombo = Math.max(maxCombo, streak);
       const d = (domains[r.q.domain] ??= { n: 0, c: 0 });
       d.n += 1;
       if (r.ok) d.c += 1;
@@ -120,8 +149,9 @@ export default function QuizEngine({
   }
 
   function finish(rev: QuizResult['review']) {
-    if (finishedRef.current) return;
+    if (finishedRef.current || useStore.getState().resetGeneration !== generationAtMount) return;
     finishedRef.current = true;
+    creditAnswers();
     // unanswered questions score nothing: blank (no penalty) and not correct
     const answeredIds = new Set(rev.map((r) => r.q.id));
     const full = [
@@ -137,19 +167,15 @@ export default function QuizEngine({
 
   // countdown timer
   useEffect(() => {
-    if (!timeLimitSec || result) return;
-    const h = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
-          clearInterval(h);
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
-    return () => clearInterval(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeLimitSec, result]);
+    if (deadline === null || result) return;
+    const tick = () => setTimeLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    const h = setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(h);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [deadline, result]);
 
   useEffect(() => {
     if (timeLimitSec && timeLeft === 0 && !result) finish(review);
@@ -255,22 +281,19 @@ export default function QuizEngine({
 
   // ---------------------------------------------------------------- question
   const order = choiceOrders.get(q.id)!;
-  const placement = mode === 'placement';
-  const stakes = mode !== 'exam' && !placement;
+  const expired = () => {
+    if (deadline === null || Date.now() < deadline) return false;
+    finish(review);
+    return true;
+  };
 
   const submit = () => {
-    if (chosen === null || submitted) return;
+    if (chosen === null || submitted || expired()) return;
     const ok = chosen === q.answer;
     const newCombo = ok ? combo + 1 : 0;
     setCombo(newCombo);
-    setMaxCombo((m) => Math.max(m, newCombo));
-    const delta = recordAnswer(ok, conf, {
-      combo: newCombo,
-      stakes,
-      calibrated: !placement,
-      xp: !placement,
-    });
-    setLastDelta(delta);
+    if (immediateFeedback) setLastDelta(recordAnswer(ok, conf, { combo: newCombo }));
+    else pendingAnswers.current.push({ ok, conf, combo: newCombo });
     const rev = [...review, { q, chosen, ok }];
     setReview(rev);
     if (mode === 'exam' || placement) {
@@ -288,7 +311,7 @@ export default function QuizEngine({
 
   // Exam with negative marking: leaving a question blank is a real decision.
   const leaveBlank = () => {
-    if (submitted || mode !== 'exam') return;
+    if (submitted || mode !== 'exam' || expired()) return;
     const rev = [...review, { q, chosen: -1, ok: false }];
     setReview(rev);
     setCombo(0);
@@ -322,7 +345,7 @@ export default function QuizEngine({
         <div className="min-w-24 flex-1">
           <Bar value={(idx / total) * 100} />
         </div>
-        {combo >= 2 && (
+        {immediateFeedback && combo >= 2 && (
           <span className="animate-pop-in rounded-full bg-amber-950 px-2.5 py-1 text-xs font-bold text-amber-300">
             🔥 x{combo}
           </span>
@@ -390,6 +413,7 @@ export default function QuizEngine({
                 key={origIdx}
                 className={cls}
                 disabled={submitted}
+                aria-pressed={chosen === origIdx}
                 onClick={() => setChosen(origIdx)}
               >
                 {md(c)}
@@ -402,12 +426,13 @@ export default function QuizEngine({
         {!submitted && !placement && (
           <div className="mt-5">
             <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {stakes ? '🎲 Apuesta tu confianza' : 'Confianza (calibración)'}
+              {immediateFeedback ? '🎲 Apuesta tu confianza' : 'Confianza (calibración)'}
             </div>
             <div className="flex flex-wrap gap-2">
               {(['low', 'med', 'high'] as Conf[]).map((c) => (
                 <button
                   key={c}
+                  aria-pressed={conf === c}
                   onClick={() => setConf(c)}
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                     conf === c
@@ -420,7 +445,7 @@ export default function QuizEngine({
                   }`}
                 >
                   {CONF_LABEL[c]}
-                  {stakes && (
+                  {immediateFeedback && (
                     <span className="ml-1.5 font-mono opacity-80">
                       +{STAKES[c].win}/−{STAKES[c].lose}
                     </span>

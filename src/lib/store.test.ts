@@ -1,8 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { migrateProgress, useStore } from './store';
+import { migrateProgress, receiveProfileReset, useStore } from './store';
+import { useSyncStore } from './syncStore';
 import { modulesOf } from '../data/course';
 
 const reset = () => useStore.getState().resetAll();
+
+it('discards stale tab state once for each confirmed profile reset', () => {
+  reset();
+  const generation = useStore.getState().resetGeneration;
+  useSyncStore.getState().setCode('fixture');
+  useStore.setState({ xp: 100 });
+  receiveProfileReset(String(generation));
+  expect(useStore.getState().xp).toBe(100);
+  receiveProfileReset(String(generation + 1));
+  expect(useStore.getState().xp).toBe(0);
+  expect(useSyncStore.getState().code).toBe('');
+  useStore.setState({ xp: 25 });
+  receiveProfileReset(String(generation + 1));
+  expect(useStore.getState().xp).toBe(25);
+});
 
 describe('migrateProgress', () => {
   it('v1 → v2 adds track and stamps exams', () => {

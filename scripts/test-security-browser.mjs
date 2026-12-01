@@ -19,7 +19,21 @@ try {
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const go=async path=>{await page.goto(base+'#'+path,{waitUntil:'domcontentloaded',timeout:60000});};
  const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('alertopolis-security-learning-v1')||'{}'));
- await go('/security/study');await page.getByRole('heading',{name:'Tu recorrido, con vídeos',exact:true}).waitFor();
+ await go('/section/s1');
+ await page.getByRole('heading', {level: 1}).waitFor();
+ await page.keyboard.press('Tab');
+ assert.equal(await page.locator(':focus').innerText(), 'Saltar al contenido');
+ await page.keyboard.press('Enter');
+ assert.equal(await page.locator(':focus').getAttribute('id'), 'contenido');
+ await page.getByRole('tab', {name: /GCTI/, selected: true}).focus();
+ await page.keyboard.press('ArrowRight');
+ await page.waitForURL('**/#/');
+ await page.getByRole('tab', {name: /Security\+/, selected: true}).waitFor();
+ await page.setViewportSize({width: 375, height: 800});
+ await page.getByRole('navigation').getByRole('link', {name: 'Recorrido con vídeos', exact: true}).click();
+ await page.getByRole('heading',{name:'Tu recorrido, con vídeos',exact:true}).waitFor();
+ await page.setViewportSize({width: 1440, height: 1000});
+ console.log('PASS skip link, track switching from a section and mobile video navigation');
  await page.waitForFunction(()=>localStorage.getItem('intelforge-v1'));
  await page.getByRole('tab',{name:'🛡️ Security+',exact:true}).first().waitFor();
  assert.equal(await page.getByRole('tab',{name:'🛡️ Security+',exact:true}).first().getAttribute('aria-selected'),'true');
@@ -58,6 +72,11 @@ try {
    const item=form.items[i];
    if(item.kind==='pbq')for(const c of item.criteria)await page.getByLabel(c.label[form.id==='foundation-exit'?'es':'en'],{exact:true}).selectOption(c.accepted.at(-1));
    else for(const id of item.correct)await page.locator(`input[value="${id}"]`).check();
+   if(item.kind==='multiple' && item===form.items.find(q=>q.kind==='multiple')){
+    for(const id of item.correct)await page.locator(`input[value="${id}"]`).uncheck();
+    await page.getByText(`${i}/${form.items.length} con respuesta`,{exact:true}).waitFor();
+    for(const id of item.correct)await page.locator(`input[value="${id}"]`).check();
+   }
    if(i===0){await page.getByRole('button',{name:'Marcar para revisar',exact:true}).click();await page.reload();await page.getByRole('button',{name:'Quitar marca',exact:true}).waitFor();assert.equal((await state()).attempts.at(-1).deadline,deadline);assert.ok((await state()).attempts.at(-1).answers[item.id]);}
    assert.equal(await page.getByRole('region',{name:'Corrección explicada'}).count(),0);
    if(i+1<form.items.length)await page.getByRole('button',{name:'Siguiente',exact:true}).click();
@@ -80,6 +99,11 @@ try {
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('alertopolis-security-learning-v1'));s.attempts.at(-1).deadline=Date.now()+1000;localStorage.setItem('alertopolis-security-learning-v1',JSON.stringify(s));});
  await page.reload();await page.getByRole('button',{name:'Repetir para practicar'}).waitFor();assert.equal((await state()).attempts.at(-1).overall,0);
  console.log('PASS repeat exposure, study help detection, expiry after reload');
+ await go('/security/study?view=exam');
+ const firstFormA=(await state()).attempts.find(a=>a.formId==='form-A');
+ await page.getByRole('link',{name:'form-A',exact:true}).first().click();
+ assert.equal(new URLSearchParams(page.url().split('?').at(-1)).get('attempt'),firstFormA.id);
+ await page.getByText(/100% · primera exposición/).waitFor();
  await go('/security/study?view=workbook');const saved=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar cuaderno JSON',exact:true}).click();const download=await saved;const raw=await readFile(await download.path(),'utf8');assert.equal(JSON.parse(raw).version,1);
  await page.getByLabel('Importar cuaderno',{exact:false}).setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":99}')});await page.getByRole('status').filter({hasText:'Formato de cuaderno no válido.'}).waitFor();
  const other=await browser.newContext();const importedPage=await other.newPage();await importedPage.goto(base+'#/security/study?view=workbook');await importedPage.getByLabel('Importar cuaderno',{exact:false}).setInputFiles({name:'workbook.json',mimeType:'application/json',buffer:Buffer.from(raw)});await importedPage.getByText('Historial importado como práctica.',{exact:true}).waitFor();
@@ -89,5 +113,36 @@ try {
  await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.activeElement!==document.body));
  await go('/security/practice/practice-1-a');await page.getByRole('heading',{name:/Firewall y segmentación/}).first().waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));await page.screenshot({path:out+'/practical-mobile.png',fullPage:false});
  assert.deepEqual(errors,[]);console.log('PASS export/import, legacy progress untouched, mobile and keyboard');
- console.log('Security+ browser verification complete');await context.close();
-} finally {await browser?.close();await new Promise(resolve=>server.httpServer.close(resolve));}
+ await go('/quiz/s1m1');
+ const answerButtons=page.locator('main button[aria-pressed]');
+ await answerButtons.first().click();
+ await page.getByRole('button',{name:'Responder',exact:true}).click();
+ await page.getByRole('button',{name:'Siguiente →',exact:true}).waitFor();
+ await go('/quiz/s1m2');
+ await page.getByRole('button',{name:'Responder',exact:true}).waitFor();
+ assert.ok(await page.getByRole('button',{name:'Responder',exact:true}).isDisabled());
+
+ await go('/exam');
+ await page.getByRole('button',{name:/Sprint/}).click();
+ const progress=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('intelforge-v1')).state);
+ const beforeExam=await progress();
+ await answerButtons.first().click();
+ await page.getByRole('button',{name:'Responder',exact:true}).click();
+ assert.equal((await progress()).totals.questions,beforeExam.totals.questions);
+ await answerButtons.first().click();
+ // Simulate returning to a suspended tab and submitting before its next timer tick.
+ await page.getByRole('button',{name:'Responder',exact:true}).evaluate(button=>{
+  const now=Date.now;
+  try {Date.now=()=>now()+4*60*60*1000;button.click();}
+  finally {Date.now=now;}
+ });
+ await page.getByRole('heading',{name:'Revisión',exact:true}).waitFor();
+ const afterExam=await progress();
+ assert.equal(afterExam.totals.questions,beforeExam.totals.questions+1);
+ const exam=afterExam.exams.at(-1);
+ assert.equal(exam.blank,exam.total-1);
+ assert.equal(afterExam.exams.length,beforeExam.exams.length+1);
+ assert.deepEqual(errors,[]);
+ console.log('PASS quiz navigation, blind answers and elapsed-time expiry');
+ console.log('Assessment browser verification complete');
+} finally {await browser?.close();await server.close();}

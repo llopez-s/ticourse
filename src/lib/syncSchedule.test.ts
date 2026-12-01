@@ -100,4 +100,19 @@ describe('createSyncScheduler', () => {
     vi.advanceTimersByTime(2_000);
     expect(syncs).toBe(1);
   });
+
+  it('a manual sync consumes a pending request and restarts the interval', () => {
+    vi.useFakeTimers();
+    const run = vi.fn();
+    const scheduler = createSyncScheduler(run);
+    scheduler.request();
+    vi.advanceTimersByTime(MIN_SYNC_INTERVAL_MS - 1);
+    scheduler.markSynced();
+    expect(scheduler.isPending()).toBe(false);
+    scheduler.request();
+    vi.advanceTimersByTime(MIN_SYNC_INTERVAL_MS - 1);
+    expect(run).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
 });

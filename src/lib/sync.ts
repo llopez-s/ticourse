@@ -1,3 +1,4 @@
+import { TRACK_IDS } from '../data/tracks';
 import { dayDiff } from './util';
 import type { CardState, Conf, ExemptEntry, PlacementResult, ProgressSnapshot, SupuestoBest } from './types';
 
@@ -110,7 +111,7 @@ function mergeStreak(
   a: ProgressSnapshot,
   b: ProgressSnapshot,
 ): ProgressSnapshot['streak'] {
-  const best = Math.max(a.streak.best, b.streak.best);
+  const best = Math.max(a.streak.best, b.streak.best, a.streak.current, b.streak.current);
   const ka = dayKey(a.streak.lastDay);
   const kb = dayKey(b.streak.lastDay);
   if (ka === kb) {
@@ -132,7 +133,8 @@ function mergeStreak(
   const [live, stale] = ka > kb ? [a.streak, b.streak] : [b.streak, a.streak];
   const gap = stale.lastDay && live.lastDay ? dayDiff(stale.lastDay, live.lastDay) : Infinity;
   const carried = gap === 1 ? stale.current + 1 : 0;
-  return { ...live, best, current: Math.max(live.current, carried) };
+  const current = Math.max(live.current, carried);
+  return { ...live, best: Math.max(best, current), current };
 }
 
 /** Identity of a stored exam attempt; ExamResult has no id field. */
@@ -231,15 +233,16 @@ function mergePlacement(
 }
 
 /**
- * Pick the better-established of two schedules for the same card. The
- * comparison is total and decided purely by content, which is what keeps
- * mergeProgress commutative.
+ * A lapse starts a new review sequence. Within the same sequence, prefer
+ * the more established schedule, with content-based ties in either order.
  */
 function betterCard(x: CardState, y: CardState): CardState {
+  // A lapse resets reps and interval. The pre-lapse schedule on another
+  // device must not undo the learner's subsequent "Again" review.
+  if (x.lapses !== y.lapses) return x.lapses > y.lapses ? x : y;
   if (x.reps !== y.reps) return x.reps > y.reps ? x : y;
   if (x.interval !== y.interval) return x.interval > y.interval ? x : y;
   if (x.due !== y.due) return x.due > y.due ? x : y;
-  if (x.lapses !== y.lapses) return x.lapses < y.lapses ? x : y;
   return x.ease >= y.ease ? x : y;
 }
 
@@ -281,10 +284,8 @@ function mergeDay(
  * Merge two progress snapshots. Commutative and idempotent: merge order never
  * matters and repeating a sync changes nothing.
  *
- * Monotonic for every field but one — no counter decreases and no completed
- * work is lost. The exception is `exempt`, where the most recent decision wins,
- * because a placement exemption can be revoked and that revocation must not be
- * undone by an older grant arriving from another device.
+ * Completion flags and high scores accumulate. Flashcards carry their latest
+ * lapse sequence, and exemptions carry their most recent grant or revocation.
  *
  * That last-write-wins on `exempt` trusts each device's own clock: a device
  * whose clock runs fast stamps a later `at` than reality, so a grant it holds
@@ -445,7 +446,7 @@ const endpoint = (hash: string) => `${SYNC_URL}/p/${hash}`;
 
 /** Fetch the remote snapshot. Returns null when the bucket does not exist yet. */
 export async function pull(hash: string): Promise<ProgressSnapshot | null> {
-  const res = await fetch(endpoint(hash), { headers: { accept: 'application/json' } });
+  const res = await fetch(endpoint(hash), { cache: 'no-store', headers: { accept: 'application/json' } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Sync pull failed (${res.status})`);
   const body = (await res.json()) as { v?: number; data?: ProgressSnapshot };
@@ -462,7 +463,7 @@ export async function pull(hash: string): Promise<ProgressSnapshot | null> {
   // max per key) restores them on the next sync from an updated client.
   // Bumping SYNC_SCHEMA would require deploying the Worker first: it rejects
   // any PUT whose `v` differs from the version it knows.
-  if (typeof body.v !== 'number' || body.v > SYNC_SCHEMA || !body.data) {
+  if (!body || typeof body.v !== 'number' || body.v > SYNC_SCHEMA || !body.data) {
     throw new Error('Datos de sincronización de una versión desconocida');
   }
 
@@ -472,12 +473,14 @@ export async function pull(hash: string): Promise<ProgressSnapshot | null> {
   // local state and persisted. Throwing here leaves local progress untouched
   // (syncNow catches, and neither applies the merge nor pushes).
   const d = body.data as Partial<ProgressSnapshot>;
-  if (typeof d.xp !== 'number' || !d.streak || !d.totals || !d.calibration || !d.day || !Array.isArray(d.exams)) {
+  if (!validProgress(d)) {
     throw new Error('Datos de sincronización incompletos');
   }
   // Blob from an older client: the fields may be missing. Fill them so merge never sees
   // undefined.
   const data = body.data;
+  data.exempt ??= {};
+  data.placement ??= [];
   data.practical = sanitizePractical(data.practical);
   data.supuestos = sanitizeSupuestos(data.supuestos);
   return data;
@@ -486,12 +489,63 @@ export async function pull(hash: string): Promise<ProgressSnapshot | null> {
 const isPlainObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const isFiniteNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isString = (v: unknown) => typeof v === 'string';
+const isFlag = (v: unknown) => typeof v === 'boolean';
+const validKey = (key: string) => !Object.hasOwn(Object.prototype, key);
+
+function hasNumbers(v: unknown, fields: string[]) {
+  return isPlainObject(v) && fields.every((k) => isFiniteNum(v[k]));
+}
+
+function validMap(v: unknown, accepts: (value: unknown) => boolean) {
+  return isPlainObject(v) && Object.entries(v).every(([key, value]) =>
+    validKey(key) && accepts(value));
+}
+
+function validBreakdown(v: unknown) {
+  return hasNumbers(v, ['n', 'c']);
+}
+
+function validExam(e: ProgressSnapshot['exams'][number]) {
+  return !!e && TRACK_IDS.includes(e.track) && isString(e.date)
+    && hasNumbers(e, ['pct', 'correct', 'total']) && validMap(e.domains, validBreakdown)
+    && [e.wrong, e.blank, e.penalty].every((n) => n === undefined || isFiniteNum(n));
+}
+
+function validPlacement(p: PlacementResult) {
+  return !!p && TRACK_IDS.includes(p.track) && [p.date, p.sectionId, p.blockId].every(isString)
+    && hasNumbers(p, ['pct', 'correct', 'total']) && isFlag(p.passed);
+}
+
+function validDay(day: ProgressSnapshot['day'] | undefined) {
+  return !!day && isString(day.date)
+    && hasNumbers(day, ['lessons', 'questions', 'correct', 'cards', 'labs', 'highConfCorrect', 'xpEarned', 'newCards'])
+    && Array.isArray(day.questsAwarded) && day.questsAwarded.every(isString);
+}
+
+function validProgress(d: Partial<ProgressSnapshot>): boolean {
+  const { streak, totals, day, calibration } = d;
+  return !!d.track && TRACK_IDS.includes(d.track) && isFiniteNum(d.xp)
+    && !!streak && hasNumbers(streak, ['current', 'best', 'freezes'])
+    && (streak.lastDay === null || isString(streak.lastDay))
+    && hasNumbers(totals, Object.keys(emptySnapshot().totals))
+    && validDay(day)
+    && !!calibration && [calibration.low, calibration.med, calibration.high].every(validBreakdown)
+    && [d.activity, d.quizBest, d.bosses].every((map) => validMap(map, isFiniteNum))
+    && [d.lessons, d.labs].every((map) => validMap(map, isFlag))
+    && validMap(d.achievements, isString)
+    && validMap(d.srs, (v) => isPlainObject(v) && hasNumbers(v, ['reps', 'interval', 'ease', 'lapses']) && isString(v.due))
+    && Array.isArray(d.exams) && d.exams.every(validExam)
+    && (d.exempt === undefined || validMap(d.exempt, (v) => isPlainObject(v)
+      && (v.status === 'exempt' || v.status === 'revoked') && isString(v.at) && isString(v.via) && isFiniteNum(v.score)))
+    && (d.placement === undefined || (Array.isArray(d.placement) && d.placement.every(validPlacement)));
+}
 
 /** Keep only `practical` entries whose value is a finite number >= 0. */
 function sanitizePractical(v: unknown): Record<string, number> {
   const out: Record<string, number> = {};
   if (!isPlainObject(v)) return out;
-  for (const [k, n] of Object.entries(v)) if (isFiniteNum(n) && n >= 0) out[k] = n;
+  for (const [k, n] of Object.entries(v)) if (validKey(k) && isFiniteNum(n) && n >= 0) out[k] = n;
   return out;
 }
 
@@ -509,7 +563,7 @@ function sanitizeSupuestos(v: unknown): ProgressSnapshot['supuestos'] {
   const out: ProgressSnapshot['supuestos'] = {};
   if (!isPlainObject(v)) return out;
   for (const [id, entry] of Object.entries(v)) {
-    if (!isPlainObject(entry)) continue;
+    if (!validKey(id) || !isPlainObject(entry)) continue;
     const practice = sanitizeBest(entry.practice);
     const exam = sanitizeBest(entry.exam);
     if (!practice && !exam) continue;
@@ -534,11 +588,12 @@ export async function push(
   data: ProgressSnapshot,
   opts: { keepalive?: boolean } = {},
 ): Promise<void> {
+  const body = JSON.stringify({ v: SYNC_SCHEMA, data });
   const res = await fetch(endpoint(hash), {
     method: 'PUT',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ v: SYNC_SCHEMA, data }),
-    keepalive: opts.keepalive ?? false,
+    body,
+    keepalive: !!opts.keepalive && new TextEncoder().encode(body).byteLength <= 64 * 1024,
   });
   if (!res.ok) throw new Error(`Sync push failed (${res.status})`);
 }

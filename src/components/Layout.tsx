@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
@@ -22,13 +22,13 @@ export function useTrack(): TrackMeta {
  * boss/lab from another track switches the active track automatically.
  */
 export function useSyncTrack(sectionId: string | undefined) {
-  const track = useStore((s) => s.track);
   const setTrack = useStore((s) => s.setTrack);
   useEffect(() => {
     if (!sectionId) return;
     const t = trackOf(sectionId);
-    if (t !== track) setTrack(t);
-  }, [sectionId, track, setTrack]);
+    // Sync when entering a section. A manual track switch is already navigating away.
+    if (t !== useStore.getState().track) setTrack(t);
+  }, [sectionId, setTrack]);
 }
 
 function useDueCount(): number {
@@ -65,6 +65,11 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
   const track = useStore((s) => s.track);
   const setTrack = useStore((s) => s.setTrack);
   const navigate = useNavigate();
+  const selectTrack = (id: typeof track) => {
+    if (track === id) return;
+    setTrack(id);
+    navigate('/');
+  };
   return (
     <div
       role="tablist"
@@ -73,16 +78,27 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
         compact ? '' : 'mx-3 mb-2 flex-wrap'
       }`}
     >
-      {TRACK_IDS.map((id) => (
+      {TRACK_IDS.map((id, index) => (
         <button
           key={id}
           role="tab"
           aria-selected={track === id}
-          onClick={() => {
-            if (track !== id) {
-              setTrack(id);
-              navigate('/');
+          aria-controls="track-panel"
+          tabIndex={track === id ? 0 : -1}
+          onClick={() => selectTrack(id)}
+          onKeyDown={(event) => {
+            const count = TRACK_IDS.length;
+            let next: number;
+            switch (event.key) {
+              case 'ArrowLeft': next = (index + count - 1) % count; break;
+              case 'ArrowRight': next = (index + 1) % count; break;
+              case 'Home': next = 0; break;
+              case 'End': next = count - 1; break;
+              default: return;
             }
+            event.preventDefault();
+            event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
+            selectTrack(TRACK_IDS[next]);
           }}
           className={`flex-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
             track === id
@@ -208,6 +224,7 @@ function TopBar() {
         <TrackSwitcher compact />
         {[
           ['/', 'Panel'],
+          ...(track.id === 'secplus' ? [['/security/study', 'Recorrido con vídeos']] : []),
           ...sectionsOf(track.id).map(
             (s) =>
               [
@@ -244,8 +261,19 @@ function TopBar() {
 
 export default function Layout({ children }: { children: ReactNode }) {
   const track = useTrack();
+  const mainRef = useRef<HTMLElement>(null);
   return (
     <div className="min-h-screen">
+      <a
+        href="#contenido"
+        className="no-print sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:not-sr-only focus:rounded-lg focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-cyan-300"
+        onClick={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
+        Saltar al contenido
+      </a>
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-ink-700 bg-ink-900 md:flex">
         <Link to="/" aria-label={`${APP_NAME}: panel de mando`} className="block px-5 pb-4 pt-5">
           <div className="flex items-center gap-2">
@@ -302,8 +330,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <div className="md:pl-64">
         <TopBar />
-        <main className="mx-auto w-full max-w-4xl px-4 py-6 md:px-8">
-          {children}
+        <main id="contenido" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-6 md:px-8">
+          <div id="track-panel" role="tabpanel" aria-label={track.name}>{children}</div>
         </main>
       </div>
     </div>

@@ -9,13 +9,13 @@ import { describe, expect, it, vi } from 'vitest';
 // browser. Runs empty (no saved data), so hydration is a no-op either way.
 vi.hoisted(() => {
   const mem = new Map<string, string>();
-  (globalThis as unknown as { window: unknown }).window = {
+  vi.stubGlobal('window', Object.assign(new EventTarget(), {
     localStorage: {
       getItem: (k: string) => mem.get(k) ?? null,
       setItem: (k: string, v: string) => void mem.set(k, v),
       removeItem: (k: string) => void mem.delete(k),
     },
-  };
+  }));
 });
 
 import { APP_NAME, APP_TAGLINE, APP_WORDMARK, SITE_URL, WORDMARK_PARTS } from './brand';
