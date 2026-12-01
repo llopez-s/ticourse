@@ -32,7 +32,7 @@ export const OP5_BANK: Question[] = [
     choices: [
       'Search con `typesOnly` a TRUE, que responde `success` (0) si el valor está',
       'Compare, que responde `compareTrue` (6) o `compareFalse` (5)',
-      'Extended con un OID propio, que responde `success` (0) o `noSuchObject` (32)',
+      'Extended con un OID propio, que responde `success` (0) o `protocolError` (2)',
       'Compare, que responde `compareTrue` (5) o `compareFalse` (6)',
     ],
     answer: 1,
@@ -53,7 +53,7 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'El 32 es `noSuchObject`: la entrada indicada, aquí la base, no existe en el DIT. En el árbol del Consorcio no hay ninguna `OU=Nominas` bajo `OU=Personal`, solo `OU=Sede` y `OU=Oficinas`. La falta de permisos sería `insufficientAccessRights` (50); superar el límite, `sizeLimitExceeded` (4); y una contraseña que ya no vale daría `invalidCredentials` (49) en el Bind.',
+      'El 32 es `noSuchObject`: la entrada indicada, aquí la base, no existe en el DIT. En el árbol del Consorcio no hay ninguna `OU=Nominas` bajo `OU=Personal`, solo `OU=Sede` y `OU=Oficinas`. Según la RFC, la falta de permisos sería `insufficientAccessRights` (50), aunque un servidor puede sustituir códigos para no revelar información; superar el límite, `sizeLimitExceeded` (4); y una contraseña que ya no vale daría `invalidCredentials` (49) en el Bind.',
   },
   {
     id: 'ob-op5-004',
@@ -111,7 +111,7 @@ export const OP5_BANK: Question[] = [
     choices: [
       'Un `SearchResultDone` con el código `referral` (10) y ninguna entrada',
       'Una notificación de desconexión con la dirección del otro servidor',
-      'Un `SearchResultDone` con `noSuchObject` (32) para la parte que falta',
+      'Un `SearchResultDone` con `unavailable` (52) para la parte que falta',
       'Referencias de continuación (`SearchResultReference`) entre las entradas',
     ],
     answer: 3,

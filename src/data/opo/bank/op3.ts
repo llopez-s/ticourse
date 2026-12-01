@@ -495,7 +495,7 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'understand',
     prompt:
-      'En la cabecera `Forwarded: for=10.20.10.157;by=10.20.72.50;proto=http`, ¿qué indica el parámetro `by`?',
+      'En la cabecera `Forwarded: for=10.20.10.157;by=10.20.72.50`, ¿qué indica el parámetro `by`?',
     choices: [
       'El puesto que hizo la petición al proxy',
       'La interfaz del proxy que recibió la petición',

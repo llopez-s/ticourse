@@ -439,12 +439,12 @@ export const OP1_BANK: Question[] = [
     choices: [
       'Los vecinos no se descubren solos: se configuran de forma explícita',
       'Las sesiones entre vecinos se establecen sobre TCP, en el puerto 179',
-      'El número de sistema autónomo es un campo de 16 bits',
+      'Ante dos caminos, el AS_PATH más corto se evalúa antes que el LOCAL_PREF',
       'Un encaminador que ve su propio AS en el AS_PATH descarta el anuncio',
     ],
     answer: 2,
     explain:
-      'Es falsa la del tamaño: el número de AS tenía 16 bits en origen, pero hoy puede tener 32. Las demás son ciertas: los vecinos BGP se configuran a mano, la sesión va sobre TCP en el puerto 179, lo que le ahorra un mecanismo propio de entrega fiable, y ver el propio número en AS_PATH revela un bucle y hace descartar el anuncio.',
+      'Es falso el orden: LOCAL_PREF, que solo circula dentro del propio AS, se evalúa antes que la longitud del AS_PATH, y gana el más alto. Las demás son ciertas: los vecinos BGP se configuran a mano, la sesión va sobre TCP en el puerto 179, lo que le ahorra un mecanismo propio de entrega fiable, y ver el propio número en AS_PATH revela un bucle y hace descartar el anuncio.',
   },
   {
     id: 'ob-op1-031',

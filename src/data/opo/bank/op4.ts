@@ -332,12 +332,12 @@ export const OP4_BANK: Question[] = [
     choices: [
       'SameSite, que limita su envío entre sitios, es uno de los atributos que define',
       'Sin Expires ni Max-Age, la cookie caduca al terminar la sesión del agente',
-      'Secure limita su envío a canales seguros, normalmente HTTPS',
-      'HttpOnly impide entregarla a interfaces no HTTP, como los scripts',
+      'El servidor la fija con la cabecera de respuesta `Set-Cookie`',
+      'El navegador la devuelve en la cabecera de petición `Cookie`',
     ],
     answer: 0,
     explain:
-      'Es falsa la de SameSite: aparece en documentación de fabricantes y en el borrador 6265bis, pero no en la RFC 6265. Las otras tres sí son de la 6265: sin caducidad la cookie es de sesión, Secure solo viaja por canal seguro y HttpOnly queda fuera del alcance de los scripts.',
+      'Es falsa la de SameSite: aparece en documentación de fabricantes y en el borrador 6265bis, pero no en la RFC 6265. Las otras tres sí son de la 6265: sin caducidad la cookie es de sesión, el servidor la fija con `Set-Cookie` y el navegador la devuelve en `Cookie` (§4.1).',
   },
   {
     id: 'ob-op4-023',

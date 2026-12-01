@@ -256,7 +256,9 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   with equal weights (1/6) in the mock exam, not official ones; the mock is 100 q / 120 min (sprint 40 q / 45 min), drawn only from the reserved bank
   `src/data/opo/bank/opN.ts` (`ob-opN-NNN`, 40 per block, 2026-12-01: ≥ 1/4 «señale la INCORRECTA», no prompt shared with a
   quiz or checkpoint, keys spread, explanations never cite an option by position because the mock shuffles them —
-  `bank/bank.test.ts`; every key was answered blind from the lessons, 240/240); the video engine's `OPO_BLOCKS` is `Redes,
+  `bank/bank.test.ts`; three reviewers answered all 240 blind, two of them searching the lessons rather than reading them whole and one
+  admitting prior networking knowledge; the 33 questions replaced or reworded afterwards got their own blind pass, 33/33,
+  plus a cross-bank check for questions that give away another's key); the video engine's `OPO_BLOCKS` is `Redes,
   Infraestructuras, Servicios de red, Balanceo, Identidad, ENS y normativa`; no placement test and no
   achievements yet (`content.test.ts` now requires a placement test only for GCTI and Security+).
   `GlossaryEntry.ca` is the optional Catalan term, shown and searchable in `GlossaryPage`; set it only when

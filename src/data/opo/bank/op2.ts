@@ -293,16 +293,16 @@ export const OP2_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'apply',
     prompt:
-      'Supuesto: la VPN de administración da acceso a un sistema cuyas dimensiones C, I, T y A están en nivel MEDIO. ¿Qué exige la celda de op.acc.6 para ese nivel?',
+      'Supuesto: la VPN de administración da acceso a un sistema cuyas dimensiones C, I, T y A están en nivel ALTO. ¿Qué exige la celda de op.acc.6 para ese nivel?',
     choices: [
       '+ [R1 o R2 o R3 o R4] + R8 + R9',
-      '+ [R1 o R2 o R3 o R4] + R5 + R6 + R7 + R8 + R9',
       '+ [R1 o R2 o R3 o R4] + R5 + R8 + R9',
-      '+ [R2 o R3 o R4] + R5 + R8',
+      '+ [R1 o R2 o R3 o R4] + R5 + R6 + R7 + R8 + R9',
+      '+ [R2 o R3 o R4] + R6 + R7 + R8 + R9',
     ],
     answer: 2,
     explain:
-      'En nivel MEDIO, op.acc.6 añade R5 Registro a la celda de BAJO: uno de R1 a R4, más R5, R8 y R9. La celda sin R5 es la de BAJO, y la que suma R6 y R7 es la de ALTO. R9 Acceso remoto se aplica en todos los niveles, así que una celda sin R9 no puede ser la correcta.',
+      'En nivel ALTO, op.acc.6 suma R6 y R7 a la celda de MEDIO: uno de R1 a R4, más R5, R6, R7, R8 y R9. Sin R6 ni R7 es la celda de MEDIO, y sin R5 la de BAJO. En op.acc.6 la contraseña sola (R1) sigue en el corchete en todos los niveles, así que una celda sin R1 no es de esta medida.',
   },
   {
     id: 'ob-op2-020',

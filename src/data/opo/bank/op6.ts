@@ -266,12 +266,12 @@ export const OP6_BANK: Question[] = [
     choices: [
       'Uno de R1 a R4, y además R5, R8 y R9',
       'Uno de R1 a R4, y además R8 y R9, sin R5',
-      'Uno de R2 a R4, y además R5, sin R8 ni R9',
+      'Uno de R2 a R4, y además R6, R8 y R9',
       'Uno de R1 a R4, y además R5, R6, R7, R8 y R9',
     ],
     answer: 0,
     explain:
-      'La celda de nivel MEDIO es «+ [R1 o R2 o R3 o R4] + R5 + R8 + R9»: un mecanismo del corchete, más R5 Registro, R8 doble factor desde zonas no controladas y R9 acceso remoto. Sin R5 es la celda de BAJO; con R6 y R7 es la de ALTO. «Uno de R2 a R4 más R5» es el patrón de op.acc.5, usuarios externos.',
+      'La celda de nivel MEDIO es «+ [R1 o R2 o R3 o R4] + R5 + R8 + R9»: un mecanismo del corchete, más R5 Registro, R8 doble factor desde zonas no controladas y R9 acceso remoto. Sin R5 es la celda de BAJO; con R6 y R7 es la de ALTO. En op.acc.6 la contraseña sola (R1) sigue en el corchete en todos los niveles.',
   },
   {
     id: 'ob-op6-018',
@@ -298,7 +298,7 @@ export const OP6_BANK: Question[] = [
       'Según el glosario del anexo IV, ¿quién firma el Distintivo de Certificación de Conformidad, que se emite en formato PDF-A?',
     choices: [
       'La entidad responsable del sistema certificado',
-      'La entidad que ha auditado el sistema y emitido el certificado',
+      'La entidad de certificación que ha certificado el sistema',
       'El responsable de la seguridad de la entidad',
       'El Centro Criptológico Nacional (CCN)',
     ],
