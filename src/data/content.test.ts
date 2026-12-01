@@ -494,6 +494,9 @@ describe('lesson videos', () => {
     // tls-arcedo tells offload, re-encryption and passthrough apart, then SNI/ALPN in the clear and who asks for a client
     // certificate, after op4m5's last check and before the links
     expect(youtubeVideos.find((v) => v.block.youtube === 'rekJkKjUyUE')?.module).toBe('op4m5');
+    // capa7-arcedo reads Host against SNI, tells who the client was (Forwarded, X-Forwarded-For, PROXY protocol) and what
+    // persistence does and does not save, after op4m3's closing Consorcio callout
+    expect(youtubeVideos.find((v) => v.block.youtube === 'OH760euzKNs')?.module).toBe('op4m3');
   });
 
   it('every video block points at relative public assets that exist', async () => {
