@@ -696,6 +696,38 @@ Solo se listan; no se resuelven aquí. «[V3]»/«[V4]» = ese lado está en pan
     (`video/feeds-requisito/video.json:9`); ni la ampliación de s3m4 (`src/data/practical/collection.ts:121-136`) ni la de s4m2
     (`src/data/practical/analysis-yara.ts:67-84`) lo incrustan.
 
+Los puntos 73 a 78 salen del guion de G11 (`video/fuentes-analista`, s1m6), **sin congelar** (§7, G11), del apartado «Contradicciones y
+puntos dudosos» de su ficha (`docs/superpowers/plans/fichas-gcti/G11-fuentes-analista.md:266-281`), en su versión del 2026-12-01 tras la
+segunda revisión de exactitud. Los tres primeros son seguimiento de la lección: quedan **pendientes**, no se tocó `src/` en la rama del
+guion. Ninguno está resuelto.
+
+73. **[G11] «Nunca contenido» frente a «normalmente» (pendiente en la lección).** El resumen de s1m6 dice «Flujos: … nunca contenido»
+    (`src/data/s1-m6.ts:348`), pero el párrafo de IPFIX (`src/data/s1-m6.ts:122`), la tabla de fuentes («Normalmente, contenido, URL y nombre
+    de dominio» en lo que no ve, `src/data/s1-m6.ts:83`) y el dosier dicen que hay elementos opcionales con contenido
+    (`docs/superpowers/sources/2026-11-30-gcti-fuentes.md` [F12], [F23]). G11 dice «Normalmente no lleva ni el contenido…» y «Un flujo
+    normal…» (`video/fuentes-analista/narration.json:125`, `:405`). Propuesta: `:348` → «normalmente sin contenido». La lección op3m6 de la
+    pista de Redes tiene el mismo problema (registro de Arcedo, §9 punto 135).
+74. **[G11] `src/data/s1-m6.ts:25` frente a `:96` (pendiente en la lección).** El callout dice que el EDR registró la cadena del 2 de marzo
+    (`src/data/s1-m6.ts:25`), y el ejemplo de la búsqueda hacia atrás dice que del 27 de febrero al 2 de abril «no queda ninguna fuente
+    interna» (`src/data/s1-m6.ts:96`). Lo que se pierde es la telemetría que se puede buscar, no lo guardado con el incidente. G11 rotula el
+    hueco «sin telemetría retenida», con la nota «lo guardado con el caso del 02-03 va aparte» (`video/fuentes-analista/storyboard.json:157`),
+    y la voz dice «ya no queda telemetría que buscar» (`video/fuentes-analista/narration.json:375`). Propuesta: `:96` → «ninguna fuente
+    interna conserva telemetría de ese periodo».
+75. **[G11] `src/data/s1-m6.ts:287` toma partido en el punto 19, que sigue abierto (pendiente en la lección).** La lección dice que `winhlp.exe` es
+    «el ejecutable que escribió el PowerShell» (`src/data/s1-m6.ts:287`); el punto 19 deja abierto qué proceso lo escribe (el árbol de s2m5
+    incluye `wcssvc.exe`). G11 no lo dice: la cadena de s06 va con «ejecutable escrito en `C:\ProgramData`», sin nombre de fichero, sin hash
+    y sin «el PowerShell lo escribió» (`video/fuentes-analista/storyboard.json:111`). Propuesta para la lección: «el ejecutable escrito en
+    `C:\ProgramData`». El punto 19 no se resuelve aquí.
+76. **[G11] «Proxy / netflow» como una sola fuente.** El CMF tiene una fila «Proxy / netflow · 30 días» (`src/data/s3.ts:69`), mientras que
+    s1m6 enseña el proxy y los flujos como fuentes distintas. G11 rotula «proxy / netflow · 30 días» (`video/fuentes-analista/storyboard.json:157`) y dice «el proxy y los flujos, treinta»
+    (`video/fuentes-analista/narration.json:345`): no contradice.
+77. **[G11] El beacon en los flujos, sin horas.** s1m6 no da horas del beacon (`src/data/s1-m6.ts:128`), así que G11 usa tiempos relativos
+    («+0 s, +61 s, +118 s…») con el rótulo «ejemplo ilustrativo» (`video/fuentes-analista/storyboard.json:82`). No añade ninguna hora absoluta
+    ni fija el intervalo más allá de «un minuto más o menos» (punto 3 sigue abierto).
+78. **[G11] Dos «hoy» para el 2 de julio.** V8 rotula el 02-07 como «hoy» (§7, V8); G11 lo llama «Meses después, el dos de julio»
+    (`video/fuentes-analista/narration.json:363`) y lo rotula «02-07-2026 · meses después» (`video/fuentes-analista/storyboard.json:157`). No
+    chocan mientras las escenas de s09 no pongan «hoy».
+
 ## 6. Nombres libres (relleno neutro ya usado)
 
 - Regla de V4 para el relleno: nombres `*.example` genéricos e IP de documentación (RFC 5737), nunca datos del
@@ -2379,6 +2411,47 @@ Canon nuevo, solo de pantalla y de voz:
   (`src/data/labs.ts:1107-1149`); cualquier informe `MER-…` (§5 punto 17); Stellar Dynamics y lo que «merece compartirse vía ISAC» del Lab 3A (§4;
   `src/data/labs.ts:707`); el dosier de DEEP WELL (`src/data/course-gcti.ts:59`); y lo que Meridian comparte con Orbital (V14). No se culpa a
   nadie: el analista del ejemplo «quiere proteger a todos cuanto antes» (`video/tlp-comunidades/narration.json:108`).
+
+### G11 · `fuentes-analista` · s1m6 · sin YouTube (guion sin congelar)
+
+**Borrador, no publicado.** Guion del 2026-12-01 con las revisiones de exactitud y de naturalidad y la segunda de exactitud aplicadas;
+`video/fuentes-analista/video.json` no lleva `"frozen"`. Ficha `docs/superpowers/plans/fichas-gcti/G11-fuentes-analista.md` (apartados
+«Canon» y «Para el registro», `:223-281`); todas las rutas `video/fuentes-analista/…` son de la rama `video-guiones-op3m6-s1m6`, sin
+mergear. Lo que sigue es **provisional**: al congelar el guion y publicar el vídeo, esta entrada se completa con el id de YouTube y la
+duración, y los tres mensajes pasan a la tabla de mensajes publicados de §3. Principal (`principal-yt`, `video/fuentes-analista/video.json:6`),
+lección `s1m6` (`:9`), sin bloque en la lección todavía (la ficha propone ponerlo tras la nota de examen de volatilidad,
+`src/data/s1-m6.ts:337-341`). Adversario de los interceptados EMBER FOX (`video/fuentes-analista/video.json:8`), con la voz de G01–G03.
+**Sin fecha ni hora**, como G02 y G10: el rótulo de apertura es el de siempre, sin día (`video/fuentes-analista/storyboard.json:35`), y el
+beacon del gancho va en pasado («llamaba a un servidor de fuera cada minuto», `video/fuentes-analista/narration.json:25`). **No añade ningún
+hecho de la intrusión**: `ENG-WS-041`, `update-svc-cdn.com`, `185.220.x.x` (hosting compartido, «miles»; §3 da ~14.000), el correo del 02-03 a
+las 09:41 UTC, la cadena «mismo día» sin zona, las retenciones del CMF (`src/data/s3.ts:68-69`) y la búsqueda del 02-07 (V8) ya están en
+§2, §3 y §7. `canon-check`: 13 nombres, los 13 ya usados. Canon nuevo, solo de pantalla y de voz (provisional):
+
+- **El CISO pregunta «¿Eso cómo lo sabemos?»** (`video/fuentes-analista/narration.json:31`): el CISO de §3, sin nombre, en la tira «CISO ·
+  responsable de seguridad», sin cara (`video/fuentes-analista/storyboard.json:35`); pregunta, no decide.
+- **La imagen: el extracto del banco** (analogía del vídeo, no del caso; queda **ocupada**). «Es como el extracto de tu banco. Pone a quién
+  pagaste, cuándo y cuánto. Lo que compraste no sale.» (`video/fuentes-analista/narration.json:113`); un extracto genérico, sin banco, titular,
+  comercio ni cifras reales (`video/fuentes-analista/storyboard.json:67`). Vuelve en s09 como la web de un banco que no enseña los
+  movimientos de hace años: la retención (`video/fuentes-analista/storyboard.json:157`).
+- **Tres mensajes nuevos de EMBER FOX**, sin fecha, con la ficha de G02 «EMBER FOX · célula de acceso inicial · spearphishing»
+  (`video/fuentes-analista/storyboard.json:67`). Venden atajos de método; no hablan de la intrusión:
+  - «Mira los flujos, que ahí sale hasta la web que visitó. Sin líos.» (`video/fuentes-analista/narration.json:106`, s03-01);
+  - «¿Equipo raro? Apágalo ya y copia el disco con calma. Así de fácil.» (`video/fuentes-analista/narration.json:252`, s07-01);
+  - «Si tu búsqueda no encuentra nada, es que no pasó nada. Y a dormir.» (`video/fuentes-analista/narration.json:338`, s09-01).
+- **«El correo trampa»**: la voz llama así al spearphish del 02-03, sin decir a quién llegó ni quién lo abrió (§5 punto 5)
+  (`video/fuentes-analista/narration.json:301`, s08-03). No da minutos entre el correo y la cadena.
+- **Los flujos del beacon**, con tiempos relativos y el rótulo «ejemplo ilustrativo» (§5 punto 77; `video/fuentes-analista/storyboard.json:82`).
+- **El segundo equipo de s04** («otro ordenador de la casa», sin nombre, `video/fuentes-analista/narration.json:155`) es el supuesto de la
+  pregunta para pensar: no se dice que exista ni que hablara con la IP.
+- **Alguien apaga un equipo** (s07): supuesto sobre «un equipo así», rotulado «ejemplo ilustrativo» (`src/data/s1-m6.ts:334`;
+  `video/fuentes-analista/storyboard.json:127`; `video/fuentes-analista/narration.json:265`). No se dice que pasara en Meridian.
+- **La cadena de `ENG-WS-041` en s06**, como caso de un equipo y nunca como patrón del grupo: «ejecutable escrito en `C:\ProgramData`», sin
+  nombre de fichero (no se rotula `winhlp.exe`), sin hash y sin «el PowerShell lo escribió» (`video/fuentes-analista/storyboard.json:111`; §5
+  puntos 1, 19 y 75).
+- **El 2 de julio, «meses después»** (§5 punto 78).
+- **No se toca:** el dosier de FIRST LIGHT (`src/data/course-gcti.ts:20-21`) ni el de BROKEN CHAIN (`src/data/course-gcti.ts:40`); el valor del
+  hash del loader (§5 punto 1, sale «SHA-256» sin valor); quién abrió el adjunto (§5 punto 5); los 90 s del Lab 2A (§5 punto 3); `vc_pipe`,
+  `UpdSvc\updsvc.exe`, E7 y MER-2026-019.
 
 ### Plantilla para el siguiente
 

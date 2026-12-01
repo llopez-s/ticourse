@@ -82,6 +82,7 @@ section > h2 .n { margin-left: auto; font-variant-numeric: tabular-nums; }
 .tag { font: 500 12px var(--f-mono); padding: 2px 8px; border-radius: 4px; background: var(--bg); color: var(--muted); white-space: nowrap; }
 .tag.gcti { background: var(--cyan-bg); color: var(--cyan); }
 .tag.secplus { background: var(--amber-bg); color: var(--amber); }
+.tag.opo { background: var(--green-bg); color: var(--green); }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 13px; }
 .meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .paths { display: grid; gap: 6px; }
@@ -152,6 +153,7 @@ details .list { display: grid; gap: 6px; margin-top: 12px; }
     <button type="button" data-f="all" aria-pressed="true">Todos</button>
     <button type="button" data-f="secplus" aria-pressed="false">Security+</button>
     <button type="button" data-f="gcti" aria-pressed="false">GCTI</button>
+    <button type="button" data-f="opo" aria-pressed="false">Redes y ENS</button>
     <input id="q" type="search" placeholder="Buscar por título, lección o clave" aria-label="Buscar">
   </div>
   <div id="groups"></div>
@@ -180,6 +182,7 @@ const GROUPS = [
 ];
 const DONE = 'integrado';
 const STATE_LABEL = { 'por-grabar': 'por grabar', grabado: 'grabado', importado: 'en producción', renderizado: 'renderizado', subido: 'subido en privado', publicado: 'publicado', borrador: 'borrador', integrado: 'en la lección' };
+const TRACK_LABEL = { gcti: 'GCTI', secplus: 'Security+', opo: 'Redes y ENS' };
 const state = { track: 'all', q: '' };
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -208,7 +211,7 @@ function pathRow(label, value) {
 function card(i, color) {
   const c = el('article', 'card'); c.style.setProperty('--c', color);
   const top = el('div', 'top');
-  top.append(el('h3', null, i.title), el('span', 'tag ' + i.track, i.track === 'gcti' ? 'GCTI' : 'Security+'), el('span', 'tag', i.lesson));
+  top.append(el('h3', null, i.title), el('span', 'tag ' + i.track, TRACK_LABEL[i.track] ?? i.track), el('span', 'tag', i.lesson));
   const meta = el('div', 'meta');
   const add = (label, value) => { const s = el('span'); s.append(label + ' '); s.append(Object.assign(el('b'), { textContent: value })); meta.append(s); };
   add('Frases', i.segments);

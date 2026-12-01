@@ -1,0 +1,307 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "poll": "ping2",
+    "wrap": "glitch",
+    "down": "alarm",
+    "tls": "lock",
+    "export": "mail"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {cpd}Hay un servidor en el CPD del Consorcio de Arcedo que no atiende a nadie. {listen}Se pasa el día escuchando a la red.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Le llegan tres cosas, y cada una contesta una pregunta distinta. {promise}Cuánto tráfico pasa por cada equipo, qué le ha ocurrido y quién habla con quién.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-contadores",
+      "text": "<clear> {poll}Primero, el tráfico. Cada cinco minutos, el servidor pregunta a los equipos de red cómo están. {roles}Él hace de gestor, y en cada equipo le contesta un agente.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-contadores",
+      "text": "<steady> {snmp}Esa conversación es SNMP. {catalog}Lo que se puede preguntar está en un catálogo, con un número para cada dato.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-contadores",
+      "text": "<warm> {odo}El total de kilómetros de un coche no te dice a qué velocidad vas, sino cuánto llevas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-contadores",
+      "text": "<engaging> {twice}Para saber la velocidad, lo miras dos veces y divides lo recorrido entre el tiempo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-contadores",
+      "text": "<clear> {rate}Con el tráfico, igual. En una interfaz de la sede, dos lecturas separadas cinco minutos dan unos cincuenta megabits por segundo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-contadores",
+      "text": "<thoughtful> {wrap}Y ojo, que un contador corto, al llegar al final, vuelve a empezar.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-contadores",
+      "text": "<confident> {fast}El de treinta y dos bits, a un gigabit, da la vuelta en treinta y cuatro segundos. Y el servidor mira cada cinco minutos.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s02-08",
+      "scene": "s02-contadores",
+      "text": "<firm> {hc}Por eso, en los enlaces rápidos se lee el de sesenta y cuatro.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}A ver qué lees tú. El servidor mira una sola vez el contador de sesenta y cuatro bits de una interfaz, y le sale un número enorme. ¿Qué le falta para saber el tráfico?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Servicios de red",
+        "scenario": "MON1 lee una sola vez ifHCInOctets de una interfaz de DIST1 y obtiene 918 273 645 512.",
+        "q": "¿Qué le falta para saber el tráfico de esa interfaz?",
+        "options": [
+          "Nada, ese número ya es el tráfico actual en octetos por segundo",
+          "Dividirlo por los 300 segundos que separan dos sondeos",
+          "Otra lectura más tarde, y dividir la diferencia por el tiempo",
+          "Pasarlo de centésimas de segundo a segundos, como sysUpTime"
+        ],
+        "answer": 2,
+        "trap": 1,
+        "why": "Un contador acumula: se restan dos lecturas y se divide por el tiempo",
+        "trapWhy": "Ese número viene de mucho antes del último sondeo, no de cinco minutos",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Otra lectura. Con una sola no hay velocidad, solo lo que lleva contado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Dividirlo entre cinco minutos no sirve, porque ese número lleva sumando desde mucho antes. {rule-a}Dos lecturas, la resta y el tiempo.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Un contador no es velocidad: dos lecturas y el tiempo",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-syslog",
+      "text": "<clear> {events}Segundo, lo que pasa. Aquí el servidor no pregunta. Cada equipo cuenta lo suyo en cuanto ocurre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-syslog",
+      "text": "<warm> {logbook}Como el diario de a bordo de un barco, donde cada anotación lleva su hora y su gravedad. {send}Solo que aquí cada línea sale enseguida hacia el servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-syslog",
+      "text": "<steady> {syslog}Ese diario se llama syslog. {scale}La gravedad, que aquí llaman severidad, va del cero al siete.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-syslog",
+      "text": "<firm> {order}Y el orden engaña. El cero es lo peor, una emergencia, y el siete, la depuración.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-syslog",
+      "text": "<engaging> {down}El aviso de una interfaz que pierde el enlace llega aquí como un tres, un error. {login}Un inicio de sesión correcto, como un seis, solo informativo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-syslog",
+      "text": "<thoughtful> {udp}Y el camino importa. Por la vía clásica, que no confirma nada, un aviso se puede perder sin que nadie se entere.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-syslog",
+      "text": "<confident> {tls}Por eso el Consorcio, donde puede, los manda por TLS, con entrega fiable y cifrados.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}Te toca poner el filtro. Supón que el Consorcio quiere enterarse de los errores y de todo lo que sea más grave. ¿Qué severidades deja pasar?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Servicios de red",
+        "scenario": "Supuesto: el Consorcio quiere que MON1 le avise de los mensajes syslog de severidad Error y de todos los más graves.",
+        "q": "¿Qué severidades tiene que dejar pasar el filtro?",
+        "options": [
+          "Las de 0 a 3",
+          "Las de 3 a 7",
+          "Solo la 3, Error",
+          "Las de 16 a 23"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "0 Emergency, 1 Alert, 2 Critical y 3 Error: cuanto más bajo, más grave",
+        "trapWhy": "De 3 a 7 va de Error a Debug, hacia lo menos grave",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Del cero al tres. Lo más grave lleva el número más bajo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Del tres al siete sería lo lógico si más número fuera más grave, pero ahí entra hasta la depuración. {rule-b}Aquí, cuanto más bajo, peor.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Syslog: de 0 Emergency a 7 Debug; más bajo, más grave",
+        "at": "rule-b",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-flujos",
+      "text": "<clear> {who}Tercero, las conversaciones. El contador dice cuánto pasa por una interfaz, pero no de quién a quién.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-flujos",
+      "text": "<warm> {bill}Para eso hay algo parecido a la factura detallada del móvil. Cada llamada, a qué número, cuándo y cuánto duró, {nosay}pero no lo que dijiste.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-flujos",
+      "text": "<steady> {flow}Un flujo es eso. El propio conmutador agrupa los paquetes por direcciones, puertos y protocolo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-flujos",
+      "text": "<engaging> {export}Cuando la conversación acaba o caduca, manda el resumen al servidor, normalmente sin el contenido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-flujos",
+      "text": "<clear> {record}Así aparece, por ejemplo, un puesto de la sede hablando con el proxy. Unos cuarenta y ocho megas, en menos de seis minutos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-flujos",
+      "text": "<thoughtful> {sample}En enlaces muy rápidos, el equipo puede mirar solo uno de cada muchos paquetes y estimar el total. {small}Ahorra trabajo, pero tiene su precio.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}Cambio de escenario. En otra red, con enlaces mucho más rápidos, el encaminador mira solo uno de cada mil paquetes para sus flujos. ¿Qué se pierde?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "En otra red, un encaminador exporta flujos mirando solo uno de cada mil paquetes.",
+        "q": "¿Qué se pierde con ese muestreo?",
+        "options": [
+          "Los totales del enlace, que ya no se pueden estimar",
+          "Las conversaciones cortas, de pocos paquetes",
+          "Los paquetes que no mira, que el encaminador no reenvía",
+          "Las direcciones y los puertos de cada conversación"
+        ],
+        "answer": 1,
+        "trap": 2,
+        "why": "Se extrapola el total, pero un flujo de pocos paquetes puede no caer en la muestra",
+        "trapWhy": "El muestreo decide qué paquetes se cuentan; el tráfico pasa entero",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Las conversaciones cortas. Si ningún paquete suyo cae en la muestra, en los flujos no existen.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Perder paquetes, no. Mirar no es tocar, y el tráfico pasa entero. {rule-c}El total se estima, y las pequeñas se escapan.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Muestreo 1 de N: se escapan los flujos pequeños",
+        "at": "rule-c",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-cierre",
+      "text": "<cheerful> {recap}Un servidor, tres preguntas. {rule-1}El contador dice cuánto, y se lee dos veces.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-cierre",
+      "text": "<clear> {rule-2}Syslog dice qué pasó, y el cero es lo peor. {rule-3}Y el flujo dice quién habló con quién, aunque con muestreo se escapan los pequeños.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-cierre",
+      "text": "<engaging> {phrase}Cuando la red va rara, pregunta a los tres antes de fiarte de uno. {next}Lo que te queda por vigilar está en {endcard}las preguntas de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

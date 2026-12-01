@@ -13,6 +13,7 @@ Informes: `docs/reviews/2026-10-23-guiones-gcti/` (cuatro de la primera pasada y
 | G05 | `producto-bluf` | s5m1 + s5m2 | principal-yt | 8:58 | 7 | 4 | 2 |
 | G06 | `casos-espejo` | s5m4 | principal-yt | 9:12 | 7 | 3 | 2 |
 | G07 | `examen-indice` | s6m1 + s6m2 | principal-yt | 8:40 | 6 | 4 | 2 |
+| G11 | `fuentes-analista` | s1m6 · **borrador, sin congelar** (2026-12-01; ficha `G11-fuentes-analista.md`) | principal-yt | 9:26 | 5 | 3 | 2 |
 
 Con tu lectura habitual (85–93 % del estimado) los principales quedan entre 7:30 y 8:30.
 
