@@ -1,0 +1,198 @@
+{
+  "title": "Las fuentes de datos del analista: qué ve cada una y qué se le escapa",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 472,
+  "notice": "Simulación educativa con datos ficticios · Alertópolis — material independiente, no afiliado a SANS/GIAC",
+  "chapters": [
+    {
+      "n": 1,
+      "title": "De dónde sale lo que sabes"
+    },
+    {
+      "n": 2,
+      "title": "La red: quién habló con quién"
+    },
+    {
+      "n": 3,
+      "title": "El equipo: quién lo hizo"
+    },
+    {
+      "n": 4,
+      "title": "Juntar las fuentes"
+    },
+    {
+      "n": 5,
+      "title": "Para el examen"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "¿Eso cómo lo sabemos?",
+      "goal": "Rótulo de siempre, «Meridian Dynamics · aeroespacial · tú, su analista de inteligencia», sin fecha ni hora (`meridian`). Una estación rotulada `ENG-WS-041` (la voz dice «una estación de ingeniería») con una línea punteada (la voz la llama beacon) que salía hacia un servidor de fuera y un pulso cada minuto (en pasado: rótulo «lo que ya sabes»; el pDNS del dominio acaba el 07-03, canon §2), sin dominio ni IP todavía. Título «Las fuentes de datos del analista» con «qué ve cada una y qué se le escapa» debajo, antes de los 12 s (`title`). Tira «CISO · responsable de seguridad», sin nombre ni cara (como V23 y G03), con la pregunta tecleada «¿Eso cómo lo sabemos?» (`ask`, efecto `mail`): pregunta, no decide. Dos piezas que encajan como un puzle incompleto (`pieces`): «EDR del equipo · la cadena de procesos del 02-03» y «SOC · después, el beacon HTTPS a `update-svc-cdn.com`» (s1-m6.ts:25; sin hora, sin hash, sin E7 ni MER-2026-019); un hueco del puzle se queda vacío. Promesa en tres chips (`promise`): «qué pregunta contesta cada fuente · qué no ve · cómo se escribe lo que no se pudo ver». Nada de la intrusión más allá de esas dos piezas",
+      "targetSec": 32,
+      "wordBudget": 86,
+      "requiredCues": [
+        "meridian",
+        "title",
+        "ask",
+        "pieces",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-indicadores",
+      "chapter": 1,
+      "title": "Tres clases de indicador",
+      "goal": "Cabecera «indicador = información que describe objetivamente una intrusión · comprobable, no una opinión» (`paper`), con la fuente pequeña en pantalla: «Hutchins, Cloppert y Amin · Lockheed Martin · el artículo de la Intrusion Kill Chain» (la voz no dice autores ni empresa). Tres columnas que se encienden por turno. ATOMIC (`atomic`): «no se puede partir sin perder el sentido» con tres chips de la tabla de la lección, «IP del C2 · `185.220.x.x`», «dirección de correo», «CVE». COMPUTED (`computed`): «se calcula a partir de los datos» con «hash del loader · SHA-256» (sin valor: canon §5 punto 1 sigue abierto) y, al llegar `regex`, una ficha «expresión regular de las peticiones del beacon» que primero se desliza hacia BEHAVIORAL con el rótulo «¿patrón = comportamiento?», se para, recibe una cruz y vuelve a COMPUTED con «la regex es computed, como el hash» (s1-m6.ts:56). BEHAVIORAL (`behavioral`): «varios hechos unidos con lógica» y el ejemplo de la lección en tres cajas enlazadas, «ejecutable nuevo en `C:\\ProgramData`», «crea una tarea programada», «conecta al 443 cada minuto» (s1-m6.ts:50; sin nombre de fichero ni de tarea). Sin tarjeta aquí. Ciclo (`cycle`): un anillo de tres pasos, «revealed · al reconstruir la intrusión», «matured · como consulta en el EDR», «utilized · al buscarla en el resto de equipos», que vuelve a empezar con «aparecen intrusiones relacionadas». Aviso pequeño: «no es el ciclo de envejecimiento de S3» (s1-m6.ts:44). Cierre (`wrap-i`): «el tipo: cómo se obtiene · el ciclo: en qué punto está», y la tarjeta de examen «Ciclo del indicador: revealed, matured, utilized». Sin hosts ni horas",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "requiredCues": [
+        "paper",
+        "atomic",
+        "computed",
+        "regex",
+        "behavioral",
+        "cycle",
+        "wrap-i"
+      ]
+    },
+    {
+      "id": "s03-flujos",
+      "chapter": 2,
+      "title": "Un extracto sin la compra",
+      "goal": "Mensaje interceptado (`reply-i`) con la ficha de G01–G03, una cabeza de zorro en facetas rosa y «EMBER FOX · célula de acceso inicial · spearphishing» (course-gcti.ts:17-19; ni plantillas ni lista de objetivos ni «VC»). Imagen del vídeo, que vuelve en s09 (`statement`): un extracto bancario genérico, sin banco, sin titular ni cifras reales, con columnas «a quién · cuándo · cuánto» y una columna tachada «qué compraste». El extracto se transforma en un registro de flujo (`fields`) con las mismas columnas en su versión de red: «IP origen · IP destino · puerto · protocolo · bytes · inicio y fin», y tres casillas vacías con «normalmente no: contenido · URL · nombre de dominio». Nota pequeña, literal de la lección: «IPFIX tiene elementos opcionales que pueden llevar más; se usan poco» (s1-m6.ts:122). Sin tarjeta (la regla del flujo es clave de `s1m6q5`). Esquema de red (`everyone`): un punto de observación (una interfaz de router) que ve pasar a todos los equipos, con y sin agente, y el rótulo «barato de guardar». Al final (`names`), dos fichas lado a lado: «NetFlow v9 · RFC 3954 · Informational · de un fabricante (Cisco)» e «IPFIX · RFC 7011 · estándar del IETF · STD 77», con un «≠» dibujado como dos barras que no se tocan (no como carácter) y, más pequeño, «Observation Point · Flow Keys · Exporter · Collector» (s1-m6.ts:108-118). Nombres de fabricante y organismo solo en pantalla",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "requiredCues": [
+        "reply-i",
+        "statement",
+        "fields",
+        "everyone",
+        "names"
+      ]
+    },
+    {
+      "id": "s04-ritmo",
+      "chapter": 2,
+      "title": "Un ritmo que llama la atención",
+      "goal": "El ejemplo resuelto de la lección (s1-m6.ts:128). Una tabla de flujos (`beacon`) con filas `ENG-WS-041 → 185.220.x.x · 443 · TCP · bytes parecidos`, rotulada «flujos · un minuto aprox., con jitter», sin horas absolutas ni fecha (las marcas son relativas, «+0 s, +61 s, +118 s…», y se rotulan «ejemplo ilustrativo»). Al llegar `rhythm` (efecto `ping2`) las filas se alinean sobre un eje de tiempo y se ve el pulso regular: «la regularidad justifica investigar». Tres casillas apagadas: «dominio · URL · qué datos salieron». Pregunta para pensar: aparece un segundo equipo sin nombre («otro equipo de Meridian», sin hostname) con una flecha hacia la misma IP. Respuesta (`shared`): la IP se abre como un edificio de muchos buzones, «hosting compartido · miles de dominios de terceros» (canon §3, «~14.000» de V3 y V4: aquí se escribe «miles», como la lección), y una sola de las ventanas es «el C2»; el flujo solo llega a la puerta del edificio. Rótulo «otro equipo que hable con esa IP no tiene por qué hablar con el C2». Tarjeta de examen «IP compartida: hablar con ella no prueba hablar con el C2» al acabar la frase de `shared`. Cierre (`wrap-ii`): «el flujo te dice dónde mirar · no qué se dijo ni a qué dominio». El título no da la respuesta",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "requiredCues": [
+        "beacon",
+        "rhythm",
+        "shared",
+        "wrap-ii"
+      ]
+    },
+    {
+      "id": "s05-nombre",
+      "chapter": 2,
+      "title": "Del nombre al proceso",
+      "goal": "Un proxy en medio (`proxy`): equipo → proxy → servidor como dos tramos separados, «dos conexiones» (s1-m6.ts:150). Su log (`url`), con la línea de ejemplo de la lección en formato de Squid, rotulada «ejemplo ilustrativo · otro caso» y con los campos resaltados por turno (`time`, `remotehost`, `URL`): `1731398440.512 245 10.1.20.15 TCP_MISS/200 48213 GET http://descargas.example/manual.zip …` (s1-m6.ts:164-165); un camino que rodea al proxy queda en gris: «lo que no pasa por él, no lo ve». Con candado (`tls`): la misma petición cifrada deja en el log solo `CONNECT dominio:443`, «nombre y puerto, no la ruta», salvo que el proxy inspeccione TLS (s1-m6.ts:154). DNS (`dns`): un resolutor y un `dns.log` de Zeek con `query`, `qtype_name`, `rcode_name`, `answers` (los campos, sin valores del caso; si se pone una fila, la de la lección, `descargas.example`, «otro caso»), con la etiqueta «qué equipo resolvió qué · no qué proceso». Bajada al equipo (`match`, efecto `check`): un evento «Sysmon 22 · DNSEvent» que une la consulta con un proceso; en el ejemplo de la lección es `FIN-WS-07`, «ejemplo ilustrativo, otro caso» (s1-m6.ts:175), sin proceso inventado: el campo del proceso se ve como «Image: …» sin nombre. Sin tarjeta: todas las reglas de la escena son clave de algún ítem. Si se descodifican en pantalla las marcas Unix de Squid y Zeek de la lección, son del 12 de noviembre de 2024 (UTC), no de 2026",
+      "targetSec": 49,
+      "wordBudget": 132,
+      "requiredCues": [
+        "proxy",
+        "url",
+        "tls",
+        "dns",
+        "match"
+      ]
+    },
+    {
+      "id": "s06-equipo",
+      "chapter": 3,
+      "title": "Lo que solo ve el equipo",
+      "goal": "La red se aparta y se abre el interior de una estación (`inside`): «red · conversaciones» frente a «equipo · quién las empezó». EDR (`edr`, que llega con la vuelta al «software de seguridad» del gancho), con la definición genérica en pantalla, «recoge de forma continua de todos los endpoints: procesos, cambios de configuración, conexiones, descargas, comportamiento · busca indicadores de compromiso y de ataque» y la fuente pequeña «descripción genérica de un fabricante (IBM)» y debajo, pequeño, «solo donde está instalado el agente» (s1-m6.ts:281); ningún producto. El caso (`only-host`): a la izquierda, lo que habrían visto los flujos de `ENG-WS-041` el 02-03, una sola línea «→ 185.220.x.x · 443»; a la derecha, la cadena que solo tiene el EDR, como la enseñó V13 y sin horas: «acceso directo (LNK) · PowerShell oculto · ejecutable escrito en `C:\\ProgramData` · tarea programada · primer beacon» (s1-m6.ts:287), como caso de este equipo y nunca como patrón del grupo: sin nombre de fichero (no se rotula `winhlp.exe`), sin hash y sin rótulos como «patrón», «TTP del grupo» o «como siempre»; nunca «el PowerShell lo escribió». Sysmon (`sysmon`): «Microsoft Sysinternals · servicio y controlador de Windows · hora UTC · no analiza ni se oculta» y una tabla corta, «1 creación de proceso (línea de comandos y hash) · 3 conexión ligada al proceso · 11 fichero creado · 22 consulta DNS con proceso» (s1-m6.ts:291-302). Al llegar `defaults`, la fila 3 se apaga con «desactivado por defecto». Al llegar `cmdline`, una ficha «Windows 4688 · A new process has been created» con el campo «Process Command Line» vacío y la nota «solo se rellena si se activa la política «Include command line in process creation events»» (s1-m6.ts:306). Sin productos de EDR concretos",
+      "targetSec": 51,
+      "wordBudget": 138,
+      "requiredCues": [
+        "inside",
+        "edr",
+        "only-host",
+        "sysmon",
+        "defaults",
+        "cmdline"
+      ]
+    },
+    {
+      "id": "s07-volatil",
+      "chapter": 3,
+      "title": "Antes de pulsar el botón",
+      "goal": "Mensaje interceptado (`reply-ii`) con la misma ficha de EMBER FOX. Una estación «como `ENG-WS-041`», rotulada «ejemplo ilustrativo» (s1-m6.ts:334), con dos capas: arriba, «volátil · memoria · conexiones activas · procesos en ejecución»; abajo, «disco · ejecutable · tarea programada». `live`: la capa volátil se ilumina como una foto instantánea, «lo que pasa ahora · no queda en el disco». Sin analogía nueva. Al llegar `off` (efecto `error`), alguien apaga el equipo: la capa volátil se funde a negro (el proceso en memoria y la conexión al C2), con el rótulo «se pierde al apagar». `disk`: la capa del disco sigue ahí, «sigue en disco · sin la foto de lo que pasaba». `volatile`: una regla, «equipo encendido · volátil antes que no volátil», con la fuente pequeña «NIST SP 800-86». Sin tarjeta (la regla es clave de `s1m6q12`). Sin hora, sin fecha y sin decir que nadie apagara de verdad la estación de Meridian: es un supuesto",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "requiredCues": [
+        "reply-ii",
+        "live",
+        "off",
+        "disk",
+        "volatile"
+      ]
+    },
+    {
+      "id": "s08-juntar",
+      "chapter": 4,
+      "title": "Dos horas que no cuadran",
+      "goal": "SIEM (`siem`): las fuentes de las escenas anteriores (flujos, proxy, DNS, EDR) entran en un embudo con tres pasos rotulados «filtrar · agregar · normalizar» y una nota «con agente o sin agente» (s1-m6.ts:244), y la tarjeta de examen «SIEM: filtrar, agregar y normalizar a un formato común». Relojes (`clocks`): dos eventos en una línea de tiempo, A y B, sin datos del caso, que primero salen en un orden («A parece 45 s antes») y luego, con los relojes corregidos, en el otro («A ocurrió 2 min después»), con la fuente pequeña «ejemplo de NIST SP 800-92» (s1-m6.ts:248). Vuelta a Meridian (`mail`): dos tiras, «correo · 02-03 · 09:41 UTC» (canon §2; cabecera `+0000` de V13) y «cadena del EDR · ENG-WS-041 · mismo día · sin zona»; si Lidia lo aprueba, con las horas de V13 rotuladas «sin zona» (pregunta abierta de la ficha). Pregunta para pensar. Respuesta (`answer`): un signo de interrogación entre las dos tiras y «primero: zona de cada fuente · relojes en hora», y dentro de cada tira un orden que sí vale, «orden dentro de cada fuente» (s1-m6.ts:254). **Nunca** se escribe ni se dice un número de minutos entre el correo y la cadena (canon §7, V13). Cierre (`utc`): relojes comprobados · todo a «UTC». Sin tarjeta aquí (la regla es clave de `s1m6q10`). El título no da la respuesta",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "requiredCues": [
+        "siem",
+        "clocks",
+        "mail",
+        "answer",
+        "utc"
+      ]
+    },
+    {
+      "id": "s09-retencion",
+      "chapter": 4,
+      "title": "Hasta dónde llega la búsqueda",
+      "goal": "Mensaje interceptado (`reply-iii`) con la misma ficha. `keep`: las retenciones del CMF de Meridian, «EDR · 90 días» y «proxy / netflow · 30 días» (s1-m6.ts:25; CMF de s3m1, `src/data/s3.ts:68-69`), con la tarjeta de examen «Retención en Meridian: EDR 90 días · proxy y flujos, 30»; en la frase siguiente, el extracto vuelve como la web de un banco genérico que no enseña movimientos de hace años. El ejemplo resuelto de la lección (s1-m6.ts:96), con la misma pantalla que ya publicó V8 (canon §7, V8): un calendario de febrero a julio, «02-07-2026 · meses después» (`july`; V8 lo rotuló «hoy» porque era el presente de s3m5), un aviso «ISAC aeroespacial · `cdn-sync-status.example` · registrado el 27-02» y la búsqueda hacia atrás. `reach`: dos barras, «EDR · 90 días · desde el 03-04» y «proxy y netflow · 30 días · desde el 02-06» (fechas comprobadas con `node -e`, ver ficha). `gap` (efecto `block`): el tramo «27-02 → 02-04» se rellena de rayado con «sin telemetría retenida» y una nota pequeña «lo guardado con el caso del 02-03 va aparte». `limit`: dos sellos, «no hubo actividad» tachado y «no hay datos de ese periodo · limitación del informe». Sin tarjeta aquí. Sin resultados de la búsqueda (V8 tampoco los da), sin decir si el dominio llegó a contactarse",
+      "targetSec": 51,
+      "wordBudget": 138,
+      "requiredCues": [
+        "reply-iii",
+        "keep",
+        "july",
+        "reach",
+        "gap",
+        "limit"
+      ]
+    },
+    {
+      "id": "s10-examen",
+      "chapter": 5,
+      "title": "Qué te están preguntando",
+      "goal": "Una tabla compacta, la de la lección (s1-m6.ts:80-90), que se enciende por columnas: fuente · qué pregunta responde · qué no ve. Primero se enciende «red: flujos, proxy, DNS, Zeek, captura · qué equipos» y, al llegar `split`, el segundo grupo; quedan dos: «red: flujos, proxy, DNS, Zeek, captura · qué equipos» y «equipo: EDR, Sysmon, eventos de Windows · qué proceso y quién lo lanzó». Tarjeta de examen «Cada fuente registra una parte: elígela por la pregunta» (s1-m6.ts:19). `distractor`: la fila de flujos parpadea con «URL · dominio · contenido: normalmente no» (sin «nunca»). Sin preguntas del cuestionario en pantalla: solo la tabla",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "requiredCues": [
+        "split",
+        "distractor"
+      ]
+    },
+    {
+      "id": "s11-cierre",
+      "chapter": 5,
+      "title": "Tres reglas",
+      "goal": "Tres tarjetas de regla con su viñeta (`recap`, `rule-1`, `rule-2`, `rule-3`): «Cada fuente, su pregunta» (pide la que toca); «Relojes y zonas antes de ordenar» (todo en UTC); «Lo que no se vio es un límite» (no un «no pasó nada»). Tarea (`next`): «Tu turno: las preguntas de la lección · s1m6 · 12 preguntas», sin laboratorio. Tarjeta final Alertópolis (`endcard`): «Las fuentes de datos del analista», «GIAC GCTI · Requirements» y el descargo de no afiliación",
+      "targetSec": 27,
+      "wordBudget": 73,
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

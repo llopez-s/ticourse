@@ -1,0 +1,433 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "recording": {
+    "maxPauseMs": 250
+  },
+  "examTiming": "sentence-end",
+  "adversaryVoice": {
+    "voice": "sapi/Microsoft Pablo",
+    "rate": 0,
+    "fx": "machine"
+  },
+  "sfx": {
+    "ask": "mail",
+    "rhythm": "ping2",
+    "match": "check",
+    "off": "error",
+    "gap": "block"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {meridian}En Meridian, una estación de ingeniería llamaba a un servidor de fuera cada minuto, más o menos. Era un beacon.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<thoughtful> {title}Y el CISO te hace la pregunta buena. {ask}¿Eso cómo lo sabemos?",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s01-03",
+      "scene": "s01-hook",
+      "text": "<calm> {pieces}Pues lo sabes a trozos. El software de seguridad de la propia estación apuntó lo que pasó dentro, y el SOC vio después las llamadas hacia fuera.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s01-04",
+      "scene": "s01-hook",
+      "text": "<engaging> {promise}Hoy ves qué pregunta contesta cada fuente de datos y qué se le escapa. Y cómo se dice en un informe lo que no se pudo ver.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-indicadores",
+      "text": "<focused> {paper}Antes de las fuentes, mira qué sacas de ellas. Un dato objetivo de la intrusión, que se puede comprobar y no es una opinión, es un indicador.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-indicadores",
+      "text": "<clear> El artículo que presentó la Kill Chain los reparte en tres tipos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-indicadores",
+      "text": "<steady> {atomic}Los primeros no se pueden partir sin que pierdan el sentido, como la IP del servidor o una dirección de correo. Son los atomic.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-indicadores",
+      "text": "<focused> {computed}Los segundos se calculan a partir de los datos, como el hash del programa. Son los computed.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-indicadores",
+      "text": "<mischievously> {regex}Y aquí está la trampa. Una expresión regular, un patrón de texto que reconoce las peticiones del beacon, parece describir un comportamiento. Pues no, es computed.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-indicadores",
+      "text": "<confident> {behavioral}Los behavioral juntan varios hechos con lógica. Un ejecutable recién escrito que crea una tarea programada y luego llama fuera cada minuto.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-indicadores",
+      "text": "<warm> {cycle}Y cada indicador tiene su vida. Se revela al reconstruir la intrusión. Madura cuando lo guardas como búsqueda. Y se utiliza al lanzarlo contra otros equipos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-08",
+      "scene": "s02-indicadores",
+      "text": "<satisfied> {wrap-i}En inglés, revealed, matured y utilized. O sea, que el tipo dice cómo se obtiene el indicador, y el ciclo, en qué punto está.",
+      "pauseAfterMs": 650,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Ciclo del indicador: revealed, matured, utilized",
+        "at": "wrap-i",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-flujos",
+      "text": "<sarcastic> {reply-i}Ojalá, EMBER FOX. Pero un flujo no guarda la conversación, solo la resume.",
+      "pauseAfterMs": 400,
+      "intercept": {
+        "text": "Mira los flujos, que ahí sale hasta la web que visitó. Sin líos.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-flujos",
+      "text": "<calm> {statement}Es como el extracto de tu banco. Pone a quién pagaste, cuándo y cuánto. Lo que compraste no sale.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-flujos",
+      "text": "<focused> {fields}Un registro de flujo es igual. Apunta quién habló con quién, cuándo, por qué puerto y cuántos datos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-flujos",
+      "text": "<serious> Normalmente no lleva ni el contenido, ni la dirección web, ni el nombre del dominio.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-flujos",
+      "text": "<engaging> {everyone}A cambio, sale barato de guardar. Y ve a todos los equipos que pasan por el punto de la red donde se recoge, tengan algo instalado o no.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-06",
+      "scene": "s03-flujos",
+      "text": "<steady> {names}Los nombres que vas a leer son NetFlow, el formato de un fabricante, e IPFIX, el estándar de internet.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-ritmo",
+      "text": "<curious> {beacon}Mira cómo se ve el beacon en los flujos. Salen registros de la estación hacia la IP del servidor, por el puerto [443|cuatro cuatro tres] y de tamaño parecido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-ritmo",
+      "text": "<firm> {rhythm}Y llegan cada minuto, más o menos. Esa regularidad ya justifica investigar, aunque no sepas el dominio ni qué datos salieron.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-ritmo",
+      "text": "<engaging> Ahora resulta que otro ordenador de la casa también conecta con esa misma IP. ¿Está hablando con el atacante?",
+      "pauseAfterMs": 300,
+      "think": {
+        "q": "Otro equipo habla con esa IP. ¿Con el atacante?",
+        "holdMs": 4500
+      }
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-ritmo",
+      "text": "<clear> {shared}No tiene por qué. Esa IP es un hosting compartido, con miles de dominios de otra gente.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "IP compartida: hablar con ella no prueba hablar con el C2",
+        "at": "shared",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-ritmo",
+      "text": "<satisfied> {wrap-ii}O sea, que el flujo te dice dónde mirar, pero no qué se dijo ni a qué dominio se llamó.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-nombre",
+      "text": "<focused> {proxy}Si quieres la dirección web, pregúntale al proxy. Hace las peticiones en nombre del equipo, así que hay dos conexiones, una hasta el proxy y otra hasta el servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-nombre",
+      "text": "<steady> {url}Suele apuntar cada dirección completa que pide cada equipo. Eso sí, lo que sale a internet sin pasar por él, no lo ve.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-nombre",
+      "text": "<warning> {tls}Y ojo con el tráfico cifrado. Si el proxy no lo descifra, solo ve el nombre del servidor y el puerto, no el resto de la dirección.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-nombre",
+      "text": "<clear> {dns}Luego está el DNS, la agenda que traduce nombres a direcciones. Su registro te dice qué equipo buscó un nombre, pero no qué programa lo pidió.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-nombre",
+      "text": "<confident> {match}Para eso hay que bajar al equipo. Allí, una herramienta para Windows llamada Sysmon puede apuntar cada consulta junto al proceso que la hizo. Es su evento veintidós.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-equipo",
+      "text": "<serious> {inside}Las fuentes de red ven conversaciones. Las del equipo ven quién las empezó ahí dentro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-equipo",
+      "text": "<steady> ¿Te acuerdas del software de seguridad del principio? Apunta sin parar los procesos y las conexiones de cada equipo donde está instalado. {edr}Se llama EDR.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-equipo",
+      "text": "<thoughtful> {only-host}Los flujos de la estación solo habrían visto la conexión al [443|cuatro cuatro tres]. Qué programa la abrió, y tras qué cadena de procesos, solo lo cuenta el equipo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-equipo",
+      "text": "<clear> {sysmon}Sysmon es más modesto. No analiza nada, solo apunta lo que su configuración le pide. Y siempre en hora UTC.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-equipo",
+      "text": "<warning> {defaults}Eso sí, hay cosas que vienen apagadas. Las conexiones de red de cada proceso, por ejemplo, no las apunta si no se lo pides.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-equipo",
+      "text": "<firm> {cmdline}Y a Windows le pasa algo parecido. Cuando apunta un proceso nuevo, deja vacía la línea de comandos, salvo que actives la política que la incluye.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-volatil",
+      "text": "<concerned> {reply-ii}Apagar a la primera es perder justo lo mejor. Lo que hay en memoria y las conexiones abiertas solo existen mientras el equipo está encendido.",
+      "pauseAfterMs": 400,
+      "intercept": {
+        "text": "¿Equipo raro? Apágalo ya y copia el disco con calma. Así de fácil.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-volatil",
+      "text": "<calm> {live}Es la foto de lo que pasa en ese momento, y no queda escrita en el disco.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-volatil",
+      "text": "<serious> {off}Si alguien apaga un equipo así antes de recoger nada, el proceso en memoria y la conexión con el servidor desaparecen.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-volatil",
+      "text": "<steady> {disk}El ejecutable y la tarea siguen en el disco, sí. Pero ya sin la foto de lo que estaba pasando.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-volatil",
+      "text": "<firm> {volatile}Eso que se pierde al apagar es lo volátil. En un equipo encendido suele recogerse primero, memoria, conexiones y procesos. Y el disco, después.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-juntar",
+      "text": "<engaging> Ninguna fuente lo ve todo, así que se juntan. {siem}Las junta el SIEM, que recibe sus registros y los pasa a un formato común.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Requirements",
+        "text": "SIEM: filtrar, agregar y normalizar a un formato común",
+        "at": "siem",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-juntar",
+      "text": "<warning> {clocks}Pero si los relojes no están en hora, el orden miente. Un evento puede parecer anterior a otro y haber pasado después.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-juntar",
+      "text": "<curious> {mail}Vuelve a Meridian. El correo trampa llegó a las [09:41|nueve y cuarenta y uno], hora UTC. La cadena de procesos que vio el EDR es del mismo día, pero sin zona horaria.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-juntar",
+      "text": "<engaging> Así que, ¿cuánto tiempo pasó entre el correo y lo que hizo el equipo?",
+      "pauseAfterMs": 300,
+      "think": {
+        "q": "Correo en UTC, EDR sin zona. ¿Cuántos minutos?",
+        "holdMs": 4500
+      }
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-juntar",
+      "text": "<firm> {answer}Todavía no lo sabes. Antes hay que ver en qué zona apunta cada fuente y si sus relojes iban en hora.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-juntar",
+      "text": "<steady> Hasta entonces, solo vale el orden de los hechos dentro de cada fuente.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s08-07",
+      "scene": "s08-juntar",
+      "text": "<confident> {utc}O sea, que antes de montar una línea de tiempo, compruebas los relojes y lo pasas todo a UTC.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-retencion",
+      "text": "<serious> {reply-iii}Que no salga nada no siempre quiere decir eso. A veces es que ya no quedan datos.",
+      "pauseAfterMs": 400,
+      "intercept": {
+        "text": "Si tu búsqueda no encuentra nada, es que no pasó nada. Y a dormir.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-retencion",
+      "text": "<steady> Cada fuente guarda sus datos un tiempo. {keep}En Meridian, el EDR guarda noventa días, y el proxy y los flujos, treinta.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Retención en Meridian: EDR 90 días · proxy y flujos, 30",
+        "at": "keep",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-retencion",
+      "text": "<calm> Como la web del banco, que no te enseña los movimientos de hace años. Ese plazo es la retención.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-retencion",
+      "text": "<curious> {july}Meses después, el dos de julio, llega un aviso sobre un dominio registrado a finales de febrero, y lo buscas hacia atrás.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-retencion",
+      "text": "<clear> {reach}El EDR llega hasta el tres de abril. El proxy y los flujos, solo hasta el dos de junio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-retencion",
+      "text": "<serious> {gap}Del final de febrero al dos de abril, ya no queda telemetría que buscar.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s09-07",
+      "scene": "s09-retencion",
+      "text": "<firm> {limit}Así que la conclusión no es que no hubo actividad. Es que no hay datos de ese tramo, y el informe lo dice como limitación.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-examen",
+      "text": "<engaging> En el examen, fíjate en lo que te preguntan. Si es qué equipos hablaron con algo, tira de las fuentes de red.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-examen",
+      "text": "<confident> {split}Y si es qué programa lo hizo y quién lo lanzó, eso solo lo sabe el propio equipo.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Cada fuente registra una parte: elígela por la pregunta",
+        "at": "split",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-examen",
+      "text": "<clear> {distractor}El distractor de siempre es el flujo. Un flujo normal no te da la dirección web ni el nombre del dominio.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<calm> {recap}Quédate con tres reglas. {rule-1}La primera, cada fuente contesta a su pregunta, así que pregúntale a la que toca.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<confident> {rule-2}La segunda, antes de ordenar hechos de fuentes distintas, mira los relojes y las zonas.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<warm> {rule-3}Y la tercera, lo que no se pudo ver va al informe como límite, nunca como que no pasó nada.",
+      "pauseAfterMs": 450
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {next}Ahora te tocan las doce preguntas de la lección. {endcard}Y antes de buscar nada, pregúntate quién pudo verlo.",
+      "pauseAfterMs": 700
+    }
+  ]
+}
