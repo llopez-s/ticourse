@@ -570,7 +570,7 @@ Active Directory y Entra ID es comportamiento del fabricante y va rotulado «val
 - Historia: «Un jueves» nadie puede entrar en la aplicación de nóminas y «una cuenta de servicio se bloquea una y otra vez», como en `op5s2`; a la vez, la Gerencia «estudia» llevar el correo a la nube «sin que cambie nada para nadie», como en el supuesto `op5s1` (`src/data/opo/sections.ts:128`). Antes decía «un lunes» y «el directorio se llena de cuentas bloqueadas» (§9, punto 99, resuelto).
 - Al cerrar: NOM-APP consulta el directorio cifrado y con una cuenta de solo lectura, la contraseña de servicio cambia con un procedimiento, cada persona que administra entra con su cuenta `adm` y su segundo factor; en la revisión de accesos, «svc-antiguo-registro: último uso, hace catorce meses» (`src/data/opo/sections.ts:130`). `svc-antiguo-registro` es una cuenta nueva, solo aquí (§9, punto 100).
 
-## 8. Datos que añaden los guiones de vídeo (borradores sin congelar, 2026-11-28 y 2026-11-29)
+## 8. Datos que añaden los guiones de vídeo (borradores sin congelar, 2026-11-28, 2026-11-29 y 2026-12-01)
 
 Lo que cada guion pone en pantalla o en una pregunta y ninguna lección fija. Comprobado contra los JSON de cada
 carpeta; la fuente es una escena de `storyboard.json` (`s04-arp`) o un segmento de `narration.json` (`s04-01`).
@@ -579,7 +579,9 @@ con lección `op2m*`, `op3m*`, `op4m*` y `op6m*`), el 2026-11-28, a partir del a
 ficha (`docs/superpowers/plans/fichas-redes/R06-…` a `R27-…`) corregido con sus «Revisiones aplicadas» y «Segunda
 revisión» y, donde no coincidían, con el `narration.json` y el `storyboard.json` de ese día (la ficha se cita como
 `R06`, `R07`…). Los cinco del bloque op5 (`video/*-arcedo` con lección `op5m*`), el 2026-11-29, del mismo modo a partir de
-`R28` a `R32`; en ellos la fuente lleva además la línea del JSON (`narration.json:72`, `s03-01`). El estado de las
+`R28` a `R32`; en ellos la fuente lleva además la línea del JSON (`narration.json:72`, `s03-01`). El de `op3m6`
+(`video/gestion-arcedo`), el 2026-12-01, del mismo modo a partir de `R33` (`docs/superpowers/plans/fichas-redes/R33-op3m6.md`),
+también con la línea del JSON. El estado de las
 preguntas sale del `tag` y del escenario del JSON; cuando la ficha dice otra cosa, la fila lo indica.
 El estado sale del rótulo que lleva la escena: sin rótulo de ejemplo, el vídeo lo da como **hecho del Consorcio**;
 con «ejemplo», «supuesto», «montaje de ejemplo» o «diseño de ejemplo», es **supuesto o ejemplo rotulado**; con
@@ -749,6 +751,27 @@ el `Access-Accept` hacia la VLAN 10 ya están en §7c.
 | Un portátil traído de casa, sin cliente 802.1X, se enchufa en una toma de una planta de la sede y no obtiene ni dirección | Gancho; supone que esa toma tiene 802.1X (§7c solo dice «en los puestos de la VLAN 10») | Supuesto o ejemplo rotulado («supuesto de ejemplo») | R15; `video/proxy-arcedo/storyboard.json` `s01-hook`; `narration.json` `s01-01` |
 | La sede electrónica se publica detrás de un equipo del Consorcio que recibe cada petición y elige servidor; el vídeo lo llama *gateway* (RFC 9110) o proxy inverso | Pregunta 2; es la pareja de ADC de §7d, que `op3m5` solo da como «Ejemplo» (`src/data/opo/op3-m5.ts:29`; §9, punto 87) | Hecho del Consorcio en el vídeo (tag «pregunta tipo test · ejemplo», sin rótulo de supuesto) | R15; `video/proxy-arcedo/narration.json` `s05-01`, `s05-02` |
 | Red con WPAD por DNS y el nombre `wpad` desviado a un servidor ajeno | Pregunta 3 | Otra red, no el Consorcio | R15; `video/proxy-arcedo/narration.json` `s07-01` |
+
+### `video/gestion-arcedo` (op3m6)
+
+**Guion sin congelar** (borrador del 2026-12-01, ficha `R33`, con las revisiones de exactitud y de naturalidad y la segunda
+de exactitud aplicadas; `video/gestion-arcedo/video.json` sin `"frozen"`). Ningún hecho nuevo del Consorcio: MON1
+`10.20.72.65` en el CPD, el sondeo cada 5 minutos, la VLAN 99 Gestión con DIST1 `10.20.99.2` y DIST2 `10.20.99.3`, SNMPv3
+authPriv con HMAC-SHA-256 y AES-128 y usuario de solo lectura, v1 y v2c desactivados, syslog por TLS en el 6514 donde se
+admite y UDP 514 en el resto, e IPFIX de DIST1 y DIST2 a MON1 en el 4739 ya están en §7c («Gestión y monitorización de
+red»). Las dos lecturas de `ifHCInOctets.10`, el mensaje `<187>1 … LINKDOWN` de DIST1 y el registro IPFIX del puesto
+`10.20.10.143` con el proxy `10.20.72.50:8080` son los de la lección (`src/data/opo/op3-m6.ts:47-63`, `:164`, `:231-245`) y
+van solo en pantalla; la pregunta 1 (una sola lectura de `ifHCInOctets` de «una interfaz de DIST1», tag «pregunta tipo test ·
+ejemplo», `video/gestion-arcedo/narration.json:87`, `:89`, `s03-01`) usa la primera de esas lecturas. El vídeo no da sentido
+al flujo del registro IPFIX («un puesto de la sede hablando con el proxy», `narration.json:236`, `s06-05`; punto 134; `10.20.10.143` es una dirección de ejercicio, punto 29) ni
+velocidad a la interfaz (punto 137). Las tres imágenes (el total de kilómetros de un coche, el diario de a bordo y la factura
+detallada del móvil) van rotuladas «imagen · no es el Consorcio» y no se listan. `canon-check`: 6 identificadores, los 6 ya
+usados, ninguno nuevo.
+
+| Dato | Qué es | Estado en el vídeo | Fuente |
+|---|---|---|---|
+| El Consorcio quiere que MON1 le avise de los mensajes syslog de severidad Error y de todos los más graves | Pregunta 2; la lección no fija ningún filtro ni ninguna alerta de MON1 | Supuesto o ejemplo rotulado (tag «… · supuesto», escenario «Supuesto:») | R33; `video/gestion-arcedo/narration.json:172`, `:174` (`s05-01`) |
+| Un encaminador que exporta flujos mirando solo uno de cada mil paquetes | Pregunta 3; la lección no dice que DIST1 ni DIST2 muestreen | Otra red, no el Consorcio (tag «… · otra red, no el Consorcio») | R33; `video/gestion-arcedo/narration.json:251`, `:253` (`s07-01`) |
 
 ### `video/nueves-arcedo` (op4m1)
 
@@ -1034,6 +1057,18 @@ Añadidos el 2026-11-28 con las fichas de los cinco vídeos de op3 (R11–R15). 
 86. **Qué tomas tienen 802.1X.** §7c dice «en los puestos de la VLAN 10»; no se fija si lo tienen todas las tomas de las plantas, ni si hay VLAN de invitados o autenticación por MAC para equipos sin cliente (la lección dice que algunos productos lo ofrecen, `src/data/opo/op3-m5.ts:203`), ni el método EAP de los puestos. `video/proxy-arcedo` lo resuelve con un gancho rotulado «supuesto de ejemplo» y sin VLAN de invitados (R15).
 87. **El proxy inverso del Consorcio.** `op3m5` lo da como «Ejemplo: un proxy inverso delante de una aplicación del CPD publicada en Internet» (`src/data/opo/op3-m5.ts:29`), mientras que op4 fija la pareja de ADC como lo único que se ve desde Internet y la trata como *gateway* de la RFC 9110 (`src/data/opo/op4-m2.ts:21`, `src/data/opo/op4-m5.ts:36`, §7d). `video/proxy-arcedo` ya la presenta como el equipo del Consorcio que publica la sede. No chocan. Propuesta: en `op3-m5.ts:29`, «Los balanceadores del CPD que publican la web y la sede electrónica (lección op4m2)» (R15).
    - **Resuelto (2026-11-28):** la fila de `op3-m5.ts:29` dice ahora «Los balanceadores del CPD que publican la web y la sede electrónica (lección `op4m2`)».
+
+Los puntos 134 a 139 salen del guion `video/gestion-arcedo` (op3m6, §8), del apartado «Para el registro §9» de su ficha
+`R33` (`docs/superpowers/plans/fichas-redes/R33-op3m6.md`) en su versión del 2026-12-01, tras la segunda revisión de exactitud.
+El guion sigue sin congelar. Los puntos 134, 135, 138 y 139 son erratas de la lección: por decisión del coordinador quedan
+**pendientes** y no se tocó `src/` en la rama del guion. Ninguno está resuelto.
+
+134. **Errata pendiente: sentido del flujo del ejemplo IPFIX.** La lección lee el registro como «el puesto 10.20.10.143 descargó unos 48 MB a través del proxy 10.20.72.50:8080» (`src/data/opo/op3-m6.ts:243`), pero el registro tiene `sourceIPv4Address 10.20.10.143`, `destinationIPv4Address 10.20.72.50` y puerto de destino 8080 (`src/data/opo/op3-m6.ts:233`–`236`). Con la clave de flujo de la propia lección, que distingue origen y destino (`src/data/opo/op3-m6.ts:221`), esos 48 211 337 octetos van **del puesto al proxy**, que parece una subida y no una descarga (para NetFlow v9 la RFC 3954 define el flujo como «unidirectional», `docs/superpowers/sources/2026-11-30-gcti-fuentes.md` [F11]; para la RFC 7011 el dosier no recoge esa palabra). Puede que la lección pensara en un registro bidireccional, pero no lo dice. `video/gestion-arcedo` no da sentido («un puesto de la sede hablando con el proxy», `video/gestion-arcedo/narration.json:236`, `s06-05`) y el `goal` de `s06-flujos` pide no dibujar la flecha de descarga. Propuesta: en `:243`, «el puesto 10.20.10.143 envió unos 48 MB hacia el proxy…», o invertir origen y destino en `:233`–`236` (origen `10.20.72.50`, puerto de origen 8080) si se quiere una descarga.
+135. **Errata pendiente: «ningún flujo trae contenido».** La lección lo afirma sin matiz: «Lo que ningún flujo trae es el **contenido**: solo cabeceras y contadores» (`src/data/opo/op3-m6.ts:225`); lo repiten la tarjeta `fco336` («No llevan contenido», `src/data/opo/op3-cards.ts:51`) y la explicación de q8 (`src/data/opo/op3-m6.ts:407`–`408`). El dosier de GCTI dice que eso no se puede afirmar con la RFC 7011 y que el registro de la IANA tiene elementos opcionales con contenido, `ipPayloadPacketSection` (IE 314) y `dataLinkFrameSection` (IE 315) (`docs/superpowers/sources/2026-11-30-gcti-fuentes.md` [F12], [F23]). La lección s1m6 de GCTI dice «Normalmente» en su tabla y, en su párrafo de IPFIX, que hay elementos opcionales que pueden llevar trozos del paquete, pero «nunca contenido» en su resumen (registro de VELVET CICADA, §5 punto 73). El vídeo dice «normalmente sin el contenido» (`video/gestion-arcedo/narration.json:230`, `s06-04`) y ninguna pregunta depende de ello. Propuesta: «normalmente» en `:225`, `fco336` y q8.
+136. **Las fuentes de op3m6, sin dosier.** El dosier de op3 (`docs/superpowers/sources/2026-11-26-op3-fuentes.md`, 2026-11-26) es anterior a la lección y no tiene entradas de SNMP, syslog ni flujos (cero coincidencias de «snmp», «syslog», «ipfix» y «netflow»); la lección cita las RFC (2578, 2863, 3411–3418, 3826, 5424–5426, 6353, 7011, 7860) sin un dosier que las respalde. Las dos revisiones de exactitud de `video/gestion-arcedo` (2026-12-01) contrastaron el guion con las RFC y de ahí salen los puntos 138 y 139; sigue abierto que el bloque no tiene dosier para estos temas.
+137. **Qué interfaz es cuál en DIST1.** La lección usa `ifInOctets.10` / `ifHCInOctets.10` (ifIndex 10, unos 50 Mbit/s, `src/data/opo/op3-m6.ts:47`–`63`), «el enlace de 1 Gbit/s de DIST1 hacia el CPD» (check, `src/data/opo/op3-m6.ts:70`) y la «Interfaz 1/0/24» del aviso syslog (`src/data/opo/op3-m6.ts:164`), sin decir si alguna es la misma ni qué velocidad tiene la 10. §7e («Sede, CPD y gestión») no fija cómo se une el CPD con DIST1 y DIST2 (`src/data/opo/op2-m1.ts:48`). `video/gestion-arcedo` no los une: dice «una interfaz de la sede», sin velocidad. Sin fijar.
+138. **Errata pendiente: umbral de los contadores de 64 bits.** La lección dice que son obligatorios «por encima de **20 Mbit/s**, los de octetos» (`src/data/opo/op3-m6.ts:42`) y la tarjeta `fco332` lo repite (`src/data/opo/op3-cards.ts:47`); en la RFC 2863 el umbral es la velocidad de la **interfaz** (ifSpeed), no el tráfico, y lo obligatorio es que el agente implemente el contador (hallazgo 2 de la revisión de exactitud de `R33`). Propuesta: «en interfaces de más de 20 Mbit/s, los de octetos; desde 650 Mbit/s, también los de paquetes». El rótulo `hc` de `video/gestion-arcedo` ya lo dice así.
+139. **Errata pendiente: valor inicial de un contador.** La lección dice que un contador dice «cuánto se ha contado desde que se reinició» (`src/data/opo/op3-m6.ts:42`); la RFC 2578 §7.1.6 (y §7.1.10 para Counter64), consultada por el revisor en rfc-editor.org, dice «Counters have no defined "initial" value» (hallazgo 3 de la revisión de exactitud de `R33`). Ni el `trapWhy` de la pregunta 1 ni la voz de `s03-03` lo afirman ya («ese número lleva sumando desde mucho antes»). Propuesta opcional para `:42`: «cuánto se ha contado desde un origen cualquiera, normalmente el reinicio».
 
 ### Bloque op4 (balanceo y alta disponibilidad)
 
