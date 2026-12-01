@@ -1,0 +1,379 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.667
+Por la única dirección pública
+del Consorcio entran dos webs,
+
+2
+00:00:05.667 --> 00:00:10.700
+la informativa y la sede electrónica.
+Y alguien tiene que separarlas.
+
+3
+00:00:10.700 --> 00:00:13.600
+Eso lo hace un balanceador de capa siete.
+
+4
+00:00:13.600 --> 00:00:16.433
+Vamos a ver qué lee en cada petición,
+
+5
+00:00:16.433 --> 00:00:21.633
+cómo sabe el servidor quién era
+el cliente y qué salva la persistencia.
+
+6
+00:00:22.533 --> 00:00:25.833
+Un balanceador de capa cuatro
+mira direcciones y puertos,
+
+7
+00:00:25.833 --> 00:00:30.867
+y decide una vez por conexión.
+El de capa siete lee más.
+
+8
+00:00:30.867 --> 00:00:34.300
+Imagínate un restaurante
+con una puerta y dos cocinas.
+
+9
+00:00:34.300 --> 00:00:39.100
+El portero te deja pasar por tu reserva,
+pero no sabe qué vas a pedir.
+
+10
+00:00:39.100 --> 00:00:43.800
+El camarero sí, porque lee
+cada comanda y la lleva a su cocina.
+
+11
+00:00:43.800 --> 00:00:47.467
+Eso es la capa siete,
+que decide en cada petición.
+
+12
+00:00:47.467 --> 00:00:49.667
+Para eso tiene que verla en claro.
+
+13
+00:00:49.667 --> 00:00:54.000
+Con HTTPS, eso pide tener
+el certificado y descifrar,
+
+14
+00:00:54.000 --> 00:00:56.733
+lo que se llama terminar el TLS.
+
+15
+00:00:56.733 --> 00:01:00.967
+Sin descifrar, solo ve el saludo
+del principio, con el nombre de la web.
+
+16
+00:01:00.967 --> 00:01:04.300
+Ni la ruta, ni las cabeceras,
+ni una cookie.
+
+17
+00:01:04.300 --> 00:01:05.900
+El del Consorcio descifra,
+
+18
+00:01:05.900 --> 00:01:09.833
+y elige el grupo con la cabecera
+Host de cada petición.
+
+19
+00:01:10.667 --> 00:01:12.700
+Vamos con una de nombres.
+
+20
+00:01:12.700 --> 00:01:15.967
+Un certificado vale para dos
+webs, citas y pagos,
+
+21
+00:01:15.967 --> 00:01:20.133
+y el balanceador elige grupo
+solo por el nombre del saludo.
+
+22
+00:01:20.133 --> 00:01:25.167
+Un navegador entra en citas y usa
+la misma conexión para pagos.
+
+23
+00:01:25.167 --> 00:01:27.500
+¿Adónde va esa petición?
+
+24
+00:01:27.067 --> 00:01:32.067
+A) Al grupo de pagos, porque cada petición trae su propio SNI
+B) Al grupo de citas, el que se eligió en el saludo de la conexión
+C) Al grupo que tenga menos conexiones en ese momento
+D) A los dos grupos a la vez, uno por cada nombre
+
+25
+00:01:32.500 --> 00:01:37.033
+Al grupo de citas, porque
+el grupo se eligió en el saludo,
+
+26
+00:01:37.033 --> 00:01:39.300
+y saludo solo hubo uno.
+
+27
+00:01:39.300 --> 00:01:42.100
+El nombre del saludo
+no viaja en cada petición.
+
+28
+00:01:42.100 --> 00:01:47.300
+Va una sola vez, al abrir la conexión.
+Por eso se reparte por Host.
+
+29
+00:01:49.467 --> 00:01:53.067
+Segunda cosa. La cocina ve
+al camarero, no al cliente.
+
+30
+00:01:53.067 --> 00:01:56.467
+Y el servidor ve
+la dirección del balanceador,
+
+31
+00:01:56.467 --> 00:01:58.833
+que es quien abre la conexión.
+
+32
+00:01:58.833 --> 00:02:02.700
+Así que el balanceador
+le apunta quién era el cliente.
+
+33
+00:02:02.700 --> 00:02:08.333
+La cabecera estándar es Forwarded,
+y hay otra, muy usada, que no lo es.
+
+34
+00:02:08.333 --> 00:02:12.067
+Ojo, que estas cabeceras
+las puede escribir cualquiera,
+
+35
+00:02:12.067 --> 00:02:18.667
+también el propio cliente. El servidor
+solo cree lo que añade su balanceador.
+
+36
+00:02:18.667 --> 00:02:25.667
+Si el balanceador deja pasar el TLS sin
+abrirlo, no puede escribir en la comanda,
+
+37
+00:02:25.667 --> 00:02:27.267
+porque va cerrada.
+
+38
+00:02:27.267 --> 00:02:31.533
+Entonces pega una etiqueta
+al principio de cada conexión,
+
+39
+00:02:31.533 --> 00:02:33.867
+con la dirección del cliente.
+
+40
+00:02:33.867 --> 00:02:39.633
+Es el protocolo PROXY, y no es una norma,
+lo publicó un fabricante.
+
+41
+00:02:39.633 --> 00:02:42.833
+Y el servidor solo debe
+aceptarlo de quien conoce,
+
+42
+00:02:42.833 --> 00:02:45.767
+o cualquiera se inventaría su origen.
+
+43
+00:02:46.533 --> 00:02:48.100
+Cambiamos de red.
+
+44
+00:02:48.100 --> 00:02:51.500
+Un balanceador de capa cuatro
+empieza a mandar esa etiqueta,
+
+45
+00:02:51.500 --> 00:02:57.567
+pero en los servidores nadie la ha
+activado. ¿Qué pasa con las conexiones?
+
+46
+00:02:57.233 --> 00:03:02.233
+A) El servidor detecta la cabecera y ya ve la IP del cliente
+B) El servidor la reconoce, la salta y sigue con la IP del balanceador
+C) El servidor la lee como parte de los datos, que dejan de tener sentido
+D) El balanceador la convierte en una cabecera Forwarded
+
+47
+00:03:02.400 --> 00:03:06.767
+El servidor recibe, al principio
+de cada conexión, algo que no espera,
+
+48
+00:03:06.767 --> 00:03:08.933
+y lo toma por basura.
+
+49
+00:03:08.933 --> 00:03:13.033
+Saltarla no puede, porque le llega
+pegada delante de los datos.
+
+50
+00:03:13.033 --> 00:03:17.467
+Los dos extremos tienen que estar
+de acuerdo, y el servidor no adivina.
+
+51
+00:03:19.633 --> 00:03:20.800
+Y la tercera.
+
+52
+00:03:20.800 --> 00:03:25.900
+La sede guarda cada trámite a medias
+en la memoria del servidor que lo empezó.
+
+53
+00:03:25.900 --> 00:03:29.367
+Como un plato a medio hacer
+en el fogón de un cocinero.
+
+54
+00:03:29.367 --> 00:03:34.100
+Si la siguiente comanda va a otro,
+el ciudadano vuelve a identificarse.
+
+55
+00:03:34.100 --> 00:03:39.100
+Por eso el balanceador manda al mismo
+cliente siempre al mismo servidor.
+
+56
+00:03:39.100 --> 00:03:41.200
+Eso es la persistencia.
+
+57
+00:03:41.200 --> 00:03:44.433
+¿Cómo lo reconoce?
+Por la dirección no sirve.
+
+58
+00:03:44.433 --> 00:03:47.967
+Detrás de un NAT, un ayuntamiento
+entero sale por la misma,
+
+59
+00:03:47.967 --> 00:03:51.200
+y todos caerían en un solo servidor.
+
+60
+00:03:51.200 --> 00:03:56.667
+La sede usa una cookie del balanceador,
+que reconoce a cada navegador.
+
+61
+00:03:56.667 --> 00:03:59.833
+Pero esa cookie solo
+dice a qué servidor ir.
+
+62
+00:03:59.833 --> 00:04:05.133
+Si el servidor cae, el trámite se va
+con él, sea cual sea el método.
+
+63
+00:04:05.133 --> 00:04:11.267
+Lo que sí salva es guardar las sesiones
+fuera, en un almacén común,
+
+64
+00:04:11.267 --> 00:04:14.033
+como una pizarra que ven
+todos los cocineros.
+
+65
+00:04:14.033 --> 00:04:18.933
+Y ese almacén también
+necesita alta disponibilidad.
+
+66
+00:04:19.900 --> 00:04:23.233
+Y la de cierre va de sesiones,
+en otro servicio.
+
+67
+00:04:23.233 --> 00:04:28.100
+Su balanceador elige servidor con una
+cuenta sobre la dirección del cliente,
+
+68
+00:04:28.100 --> 00:04:33.800
+y los dos servidores guardan la sesión
+en memoria. Añaden un tercero.
+
+69
+00:04:33.800 --> 00:04:37.233
+¿Qué les pasa a los que tenían
+un trámite abierto?
+
+70
+00:04:36.800 --> 00:04:41.800
+A) Siguen en su servidor; el nuevo solo recibe clientes nuevos
+B) Muchos cambian de servidor y tienen que volver a identificarse
+C) Cambian de servidor, pero la persistencia les lleva la sesión
+D) El balanceador no admite el tercero mientras haya sesiones
+
+71
+00:04:41.967 --> 00:04:48.633
+Muchos cambian de servidor y, como allí no
+está su sesión, vuelven a identificarse.
+
+72
+00:04:48.633 --> 00:04:53.400
+Que el nuevo solo reciba clientes
+nuevos no pasa con esta cuenta,
+
+73
+00:04:53.400 --> 00:04:58.867
+que es la de la lección anterior. Cambias
+el número de servidores, y se remezclan.
+
+74
+00:05:01.700 --> 00:05:07.500
+Recapitulamos. La capa siete lee cada
+petición, y para eso tiene que descifrar.
+
+75
+00:05:07.500 --> 00:05:12.067
+El servidor sabe quién era el cliente
+porque se lo cuenta su balanceador.
+
+76
+00:05:12.067 --> 00:05:16.867
+Y la persistencia elige servidor,
+pero no salva la sesión.
+
+77
+00:05:16.867 --> 00:05:21.167
+Si un trámite se corta,
+pregúntate dónde vivía la sesión.
+
+78
+00:05:21.167 --> 00:05:24.200
+Te espera la lección, con más preguntas.

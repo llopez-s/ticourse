@@ -383,11 +383,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "capa7-arcedo",
     "track": "opo",
     "lessonId": "op4m3",
-    "title": "balanceador",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/capa7-arcedo/video.json",
-    "chapters": []
+    "title": "Balanceo en capa 7: una puerta, dos cocinas y una pizarra",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "OH760euzKNs",
+    "poster": "videos/capa7-arcedo-poster.png",
+    "transcript": "videos/capa7-arcedo-transcript.txt",
+    "captions": "videos/capa7-arcedo-captions.vtt",
+    "durationSeconds": 325,
+    "verifiedAgainst": "videos/capa7-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "capas-halden",
