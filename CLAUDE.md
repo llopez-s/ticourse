@@ -99,7 +99,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   track's official domain weights (Sec+ 12/22/18/28/20), capped at available questions, skipping
   empty domains. **Mock exam (2026-11-30):** each domain is filled first from the track's reserved
   `examBank` (questions that never appear in a lesson quiz; GCTI starts with its placement
-  questions, opo's is still empty) and only then from the lesson quizzes. `ExamPage` passes one
+  questions; opo's is `OPO_BANK`, 40 per block) and only then from the lesson quizzes. `ExamPage` passes one
   seed per attempt, so the choice order changes on every retry (Security+ forms shuffle by attempt
   id too). `exam.penalty` (opo: 1/3) turns on negative marking and a «Dejar en blanco» button;
   `ExamResult.pct` is then the net score (`lib/examScore.ts`, floored at 0) and the optional
@@ -253,7 +253,12 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   Spanish, questions included** (the real exams are not in English); six `Domain` values in Spanish, in syllabus
   order (`Redes de comunicaciones`, `Infraestructuras de comunicaciones`, `Servicios de red`, `Balanceo y alta
   disponibilidad`, `Identidad corporativa`, `ENS y normativa`; the old `Servicios de red y balanceo` was split in two),
-  with equal weights (1/6) in the mock exam, not official ones; the video engine's `OPO_BLOCKS` is `Redes,
+  with equal weights (1/6) in the mock exam, not official ones; the mock is 100 q / 120 min (sprint 40 q / 45 min), drawn only from the reserved bank
+  `src/data/opo/bank/opN.ts` (`ob-opN-NNN`, 40 per block, 2026-12-01: ≥ 1/4 «señale la INCORRECTA», no prompt shared with a
+  quiz or checkpoint, keys spread, explanations never cite an option by position because the mock shuffles them —
+  `bank/bank.test.ts`; three reviewers answered all 240 blind, two of them searching the lessons rather than reading them whole and one
+  admitting prior networking knowledge; the 33 questions replaced or reworded afterwards got their own blind pass, 33/33,
+  plus a cross-bank check for questions that give away another's key); the video engine's `OPO_BLOCKS` is `Redes,
   Infraestructuras, Servicios de red, Balanceo, Identidad, ENS y normativa`; no placement test and no
   achievements yet (`content.test.ts` now requires a placement test only for GCTI and Security+).
   `GlossaryEntry.ca` is the optional Catalan term, shown and searchable in `GlossaryPage`; set it only when
