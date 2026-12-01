@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
+import { useSyncStore } from '../lib/syncStore';
 import { levelInfo, nextRank, practicalTotal, rankFor, STAKES, CONF_LABEL } from '../lib/xp';
 import { lastNDays } from '../lib/util';
 import {
@@ -12,7 +13,6 @@ import {
   sectionsOf,
 } from '../data/course';
 import { sectionExempt } from '../lib/placement';
-import { clearLabWorkbooks } from '../lib/labWorkspace';
 import { useTrack } from '../components/Layout';
 import type { Conf } from '../lib/types';
 import { Bar, PageTitle, Panel, StatBox } from '../components/Bits';
@@ -107,6 +107,7 @@ export default function ProfilePage() {
   const s = useStore();
   const track = useTrack();
   const resetAll = useStore((st) => st.resetAll);
+  const syncCode = useSyncStore((st) => st.code);
   const [confirmReset, setConfirmReset] = useState(false);
   const { level, into, need } = levelInfo(s.xp);
   const rank = rankFor(level, track.ranks);
@@ -290,10 +291,23 @@ export default function ProfilePage() {
       <Panel className="border-rose-900/50">
         <h2 className="mb-2 font-bold text-rose-300">⚠️ Zona de peligro</h2>
         <p className="mb-3 text-xs text-slate-400">
-          Borra todo el progreso (XP, racha, SRS, logros, exámenes) y los
-          cuadernos de los labs guardados en este navegador. No hay vuelta
-          atrás.
+          Se borrarán de este navegador el progreso del perfil en las tres pistas
+          (XP, racha, tarjetas, logros y exámenes) y los cuadernos de los laboratorios.
+          Conservarás el cuaderno del recorrido Security+ y los cuadernos de los
+          supuestos prácticos.
         </p>
+        {syncCode && (
+          <div className="mb-3 text-xs text-slate-400">
+            Se desconectará este navegador. Podrás recuperar el progreso de la
+            copia sincronizada si vuelves a conectar con el mismo código.
+            {confirmReset && (
+              <details className="mt-2">
+                <summary className="cursor-pointer text-cyan-300">Ver mi código para guardarlo</summary>
+                <code className="break-all text-slate-200">{syncCode}</code>
+              </details>
+            )}
+          </div>
+        )}
         {!confirmReset ? (
           <button
             onClick={() => setConfirmReset(true)}
@@ -306,12 +320,11 @@ export default function ProfilePage() {
             <button
               onClick={() => {
                 resetAll();
-                clearLabWorkbooks();
                 setConfirmReset(false);
               }}
               className="rounded-lg bg-rose-500 px-4 py-2 text-sm font-bold text-ink-950 hover:bg-rose-400"
             >
-              Sí, borrar todo
+              Sí, borrar el progreso local
             </button>
             <button
               onClick={() => setConfirmReset(false)}

@@ -6,6 +6,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const base = process.env.LAB_TEST_URL || 'http://127.0.0.1:5174/ticourse/';
+const navigationTimeout = Number(process.env.LAB_TEST_NAV_TIMEOUT_MS || 60_000);
 let server;
 if (!process.env.LAB_TEST_URL) {
   const { createServer } = await import('vite');
@@ -17,6 +18,7 @@ let browser;
 try { browser = await chromium.launch({ channel: 'chrome', headless: true }); }
 catch (error) { await server?.close(); throw error; }
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 1000 } });
+context.setDefaultNavigationTimeout(navigationTimeout);
 // Fonts and video embeds are not part of this local workbook story.
 await context.route('**/*', (route) => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
 const page = await context.newPage();
@@ -26,7 +28,7 @@ const audit = process.env.LAB_TEST_ARTIFACTS || 'node_modules/.cache/lab-browser
 await mkdir(audit, { recursive: true });
 const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const navigate = async (id, suffix = '') => {
-  await page.goto(`${base}#/lab/${id}${suffix}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto(`${base}#/lab/${id}${suffix}`, { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: /Qué vas a practicar/ }).waitFor();
 };
 const profile = () => page.evaluate(async (base) => {
@@ -250,7 +252,7 @@ try {
 
   // Supuesto práctico op1s1: practice with every answer correct, then a simulacro that survives a reload and expires.
   const sup = await page.evaluate(async (base) => (await import(`${base}src/data/opo/supuestos/op1s1.ts`)).default, base);
-  await page.goto(supuestoUrl('practice'), { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto(supuestoUrl('practice'), { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Empezar', exact: true }).click();
   for (const [pi, phase] of sup.phases.entries()) {
     await page.getByRole('heading', { name: phase.title, exact: true }).waitFor();
@@ -270,7 +272,7 @@ try {
   assert.equal(done.practical['op1s1:practice'], 60);
   console.log('PASS supuesto practice: every answer correct gives 10,0 and 60 practical XP');
 
-  await page.goto(supuestoUrl('exam'), { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto(supuestoUrl('exam'), { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Empezar', exact: true }).click();
   await page.getByText('Simulacro · tiempo restante', { exact: false }).waitFor();
   await answerTask(sup.phases[0].tasks[0], 0, sup.dossier);
@@ -309,7 +311,40 @@ try {
   await page.screenshot({ path: `${audit}/mobile-logs.png`, fullPage: true });
   console.log('PASS mobile layout and keyboard focus');
 
+  // Keep a draft open in one tab while resetting the same local profile in another.
+  await navigate('lab3a', '?mode=challenge&case=pivot-b');
+  const conclusion = page.getByRole('textbox', { name: /^Conclusión y evidencia/ });
+  const draftKey = 'alertopolis-labs-v1:lab3a/challenge/pivot-b/v1';
+  await conclusion.fill('Borrador antes del reinicio');
+  await page.waitForFunction(key => localStorage.getItem(key)?.includes('Borrador antes del reinicio'), draftKey);
+  assert.ok((await profile()).xp > 0);
+
+  const resetTab = await context.newPage();
+  await resetTab.goto(`${base}#/security/foundation/f06`, { waitUntil: 'domcontentloaded' });
+  await resetTab.getByRole('button', { name: 'Marcar lectura estudiada' }).click();
+  await resetTab.getByRole('button', { name: '✓ Lectura estudiada' }).waitFor();
+  const preservedKeys = [storageKey, 'alertopolis-security-learning-v1'];
+  const readNotebooks = () => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), preservedKeys);
+  const beforeReset = await readNotebooks();
+  assert.ok(beforeReset.every(Boolean));
+
+  await resetTab.goto(`${base}#/profile`, { waitUntil: 'domcontentloaded' });
+  await resetTab.getByRole('button', { name: 'Resetear progreso…' }).click();
+  await resetTab.getByRole('button', { name: 'Sí, borrar el progreso local' }).click();
+  await page.waitForFunction(async base => (await import(`${base}src/lib/store.ts`)).useStore.getState().xp === 0, base);
+  assert.deepEqual((await profile()).labs, {});
+  assert.equal(await conclusion.inputValue(), '');
+  await conclusion.fill('Borrador después del reinicio');
+  await page.waitForFunction(key => localStorage.getItem(key)?.includes('Borrador después del reinicio'), draftKey);
+  const freshWorkbook = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), draftKey);
+  assert.equal(freshWorkbook.current.draft.answer.text.conclusion, 'Borrador después del reinicio');
+  assert.deepEqual(freshWorkbook.history, []);
+  assert.deepEqual(await readNotebooks(), beforeReset);
+  await resetTab.close();
+  console.log('PASS cross-tab profile reset, fresh lab draft and preserved independent notebooks');
+
   const blocked = await browser.newContext();
+  blocked.setDefaultNavigationTimeout(navigationTimeout);
   await blocked.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('quota exceeded', 'QuotaExceededError'); }; });
   const blockedPage = await blocked.newPage();
   await blockedPage.goto(`${base}#/lab/lab1a`, { waitUntil: 'domcontentloaded' });

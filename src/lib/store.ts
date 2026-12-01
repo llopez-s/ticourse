@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useSyncStore } from './syncStore';
+import { clearLabWorkbooks } from './labWorkspace';
 import type {
   Conf,
   DayState,
@@ -121,6 +123,8 @@ function initialState(): ProgressSnapshot {
 }
 
 export interface Store extends ProgressSnapshot {
+  /** Local reset marker shared by tabs, excluded from cloud snapshots. */
+  resetGeneration: number;
   /** Switch the active study track (content scope); XP/streak are shared. */
   setTrack: (t: TrackId) => void;
   /** Add (or subtract) XP. label: undefined = plain toast, null = silent, string = toast subtitle. */
@@ -193,10 +197,13 @@ export function migrateProgress(
   return p;
 }
 
+const RESET_NOTICE = 'intelforge-profile-reset';
+
 export const useStore = create<Store>()(
   persist(
     (set, get) => ({
       ...initialState(),
+      resetGeneration: 0,
 
       setTrack: (t) => set({ track: t }),
 
@@ -503,7 +510,16 @@ export const useStore = create<Store>()(
         get().addXp(XP.card, null);
       },
 
-      resetAll: () => set({ ...initialState(), track: get().track }),
+      resetAll: () => {
+        const sync = useSyncStore.getState();
+        if (sync.code) sync.disconnect();
+        clearLabWorkbooks();
+        const resetGeneration = Math.max(Date.now(), get().resetGeneration + 1);
+        set({ ...initialState(), track: get().track, resetGeneration });
+        try {
+          if (typeof window !== 'undefined') window.localStorage.setItem(RESET_NOTICE, String(resetGeneration));
+        } catch { /* The in-memory profile was reset even if storage is unavailable. */ }
+      },
 
       _check: () => {
         // --- daily quests ---
@@ -576,6 +592,7 @@ export const useStore = create<Store>()(
       migrate: (persisted, version) =>
         migrateProgress(persisted, version) as Store,
       partialize: (s) => ({
+        resetGeneration: s.resetGeneration,
         track: s.track,
         xp: s.xp,
         streak: s.streak,
@@ -598,3 +615,28 @@ export const useStore = create<Store>()(
     },
   ),
 );
+
+/** Rehydrate the current local save when another tab confirms a profile reset. */
+export function receiveProfileReset(notice: string | null) {
+  const generation = Number(notice);
+  if (!Number.isSafeInteger(generation) || generation <= useStore.getState().resetGeneration) return;
+  // Read the latest state. New study or a reconnection may follow the reset
+  // before a suspended tab receives its notification.
+  void useSyncStore.persist?.rehydrate();
+  void useStore.persist?.rehydrate();
+  if (useStore.getState().resetGeneration < generation) {
+    // A stale tab wrote back its pre-reset copy or storage is unavailable.
+    useSyncStore.getState().disconnect();
+    useStore.setState({ ...initialState(), track: useStore.getState().track, resetGeneration: generation });
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === RESET_NOTICE) receiveProfileReset(event.newValue);
+  });
+  window.addEventListener('pageshow', () => {
+    try { receiveProfileReset(window.localStorage.getItem(RESET_NOTICE)); }
+    catch { /* Storage can be disabled. */ }
+  });
+}

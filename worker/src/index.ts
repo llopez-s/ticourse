@@ -36,7 +36,7 @@ function corsHeaders(origin: string | null): Record<string, string> {
 const json = (body: unknown, status: number, cors: Record<string, string>) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json', ...cors },
+    headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors },
   });
 
 export default {
@@ -73,9 +73,7 @@ export default {
     }
 
     if (request.method === 'PUT') {
-      // Fast path: reject on the declared Content-Length before buffering the
-      // body at all. This can be absent or wrong, so it's a supplement to —
-      // not a replacement for — the post-read length check below.
+      // Check the header first, then count actual bytes as chunks arrive.
       const contentLength = request.headers.get('content-length');
       if (contentLength !== null) {
         const declaredLength = Number(contentLength);
@@ -83,13 +81,30 @@ export default {
           return json({ error: 'too large' }, 413, cors);
         }
       }
-      const raw = await request.text();
-      if (raw.length > MAX_BODY_BYTES) {
-        return json({ error: 'too large' }, 413, cors);
+      let raw = '';
+      let received = 0;
+      const reader = request.body?.getReader();
+      if (reader) {
+        const decoder = new TextDecoder();
+        try {
+          while (true) {
+            const chunk = await reader.read();
+            if (chunk.done) break;
+            received += chunk.value.byteLength;
+            if (received > MAX_BODY_BYTES) {
+              await reader.cancel();
+              return json({ error: 'too large' }, 413, cors);
+            }
+            raw += decoder.decode(chunk.value, { stream: true });
+          }
+          raw += decoder.decode();
+        } finally {
+          reader.releaseLock();
+        }
       }
-      let parsed: { v?: number; data?: unknown };
+      let parsed: { v?: number; data?: unknown } | null;
       try {
-        parsed = JSON.parse(raw) as { v?: number; data?: unknown };
+        parsed = JSON.parse(raw);
       } catch {
         return json({ error: 'invalid json' }, 400, cors);
       }
@@ -97,7 +112,7 @@ export default {
       // client store an envelope every reader rejects as "from the future",
       // permanently bricking that bucket with no way to overwrite it.
       if (
-        parsed.v !== SCHEMA_VERSION ||
+        parsed?.v !== SCHEMA_VERSION ||
         typeof parsed.data !== 'object' ||
         parsed.data === null ||
         Array.isArray(parsed.data)

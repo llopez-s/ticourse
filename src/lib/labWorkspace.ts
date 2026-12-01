@@ -78,7 +78,8 @@ export function clearLabWorkbooks(storage: ClearableStorage | null = browserLabS
   if (!storage) return 0;
   try {
     const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i))
-      .filter((key): key is string => !!key?.startsWith(LAB_STORAGE_PREFIX));
+      .filter((key): key is string => !!key?.startsWith(LAB_STORAGE_PREFIX)
+        && !key.startsWith(LAB_STORAGE_PREFIX + 'supuesto/'));
     keys.forEach((key) => storage.removeItem(key));
     return keys.length;
   } catch { return 0; }

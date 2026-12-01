@@ -23,4 +23,12 @@ describe('course search', () => {
     expect(results.every((result) => !result.key.startsWith('s1m'))).toBe(true);
     expect(results.some((result) => result.kind === 'glossary')).toBe(true);
   });
+
+  it('finds Catalan glossary terms and links to their entry', () => {
+    const results = searchCourse(TRACKS.opo, 'commutador');
+    expect(results).toContainEqual(expect.objectContaining({
+      kind: 'glossary', title: 'Conmutador (switch)',
+      to: '/glossary?q=Conmutador%20(switch)',
+    }));
+  });
 });

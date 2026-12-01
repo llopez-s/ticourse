@@ -60,6 +60,8 @@ export function createSyncScheduler(
   let lastSyncAt = now();
 
   const markSynced = () => {
+    clearTimeout(timer);
+    timer = undefined;
     lastSyncAt = now();
   };
 

@@ -32,69 +32,56 @@ export function snapshot(): ProgressSnapshot {
 
 export const syncEnabled = () => SYNC_URL !== '';
 
-/**
- * Digest of the code, cached the first time syncNow computes it. hashCode is
- * async, and the tab-hide path has no time to await it — see onHide below.
- */
-let cachedHash: string | null = null;
+interface SyncRequest {
+  code: string;
+  generation: number;
+  done?: Promise<void>;
+}
 
-/**
- * `stableStringify` of the snapshot the bucket is believed to hold, or null
- * when that is unknown. The tab-hide path uses it to skip a KV write when
- * nothing has changed since the last one.
- */
-let lastPushed: string | null = null;
-
-/** The scheduler owned by the mounted hook, so syncNow can stamp its floor. */
+let active: SyncRequest | null = null;
+let lastSynced: { code: string; text: string } | null = null;
 let scheduler: SyncScheduler | null = null;
 
-/**
- * One full sync: pull the remote snapshot, merge it into the local one, apply
- * the result locally, then push it back. Idempotent — running it twice in a
- * row changes nothing.
- */
-export async function syncNow(): Promise<void> {
-  const { code, _set } = useSyncStore.getState();
-  if (!code || !syncEnabled()) return;
-  // Every sync counts against the interval floor, including the one the
-  // "Sincronizar ahora" button fires, or the scheduler would queue another
-  // immediately behind a manual one.
+async function syncProgress(request: SyncRequest, keepalive: boolean) {
+  const { _set } = useSyncStore.getState();
+  const isCurrent = () => active === request && useSyncStore.getState().code === request.code
+    && request.generation === useStore.getState().resetGeneration;
   scheduler?.markSynced();
   _set({ status: 'syncing', error: null });
   try {
-    const hash = await hashCode(code);
-    cachedHash = hash;
+    const hash = await hashCode(request.code);
+    if (!isCurrent()) return;
     const remote = await pull(hash);
+    if (!isCurrent()) return;
+    // Read local progress after the pull so it includes work done while waiting.
     const local = snapshot();
-    // A missing bucket is not an error: this is the first sync for this code.
     const merged = remote ? mergeProgress(local, remote) : local;
-    // Comparisons go through stableStringify, never JSON.stringify: two
-    // devices build the same maps in different key orders, so raw stringify
-    // reports a difference on every sync and defeats both guards below.
-    const mergedText = stableStringify(merged);
-    // Only write when the merge actually changed something. Writing
-    // unconditionally would notify the store subscriber in useSync, which
-    // would schedule another sync, which would write again.
-    if (mergedText !== stableStringify(local)) {
-      useStore.setState(merged);
-    }
-    // Skip the KV write when the bucket already holds exactly this snapshot.
-    // Cloudflare's free tier allows 1,000 KV writes a day against 100,000
-    // reads, so a needless write costs a hundred times what a needless read
-    // does. A null `remote` is the bucket-creating first push and must never
-    // be skipped.
-    if (!remote || mergedText !== stableStringify(remote)) {
-      await push(hash, merged);
-    }
-    lastPushed = mergedText;
+    const text = stableStringify(merged);
+    if (text !== stableStringify(local)) useStore.setState(merged);
+    if (!remote || text !== stableStringify(remote)) await push(hash, merged, { keepalive });
+    if (!isCurrent()) return;
+    lastSynced = { code: request.code, text };
     _set({ status: 'ok', lastSyncedAt: new Date().toISOString(), error: null });
+    if (text !== stableStringify(snapshot())) scheduler?.request();
   } catch (e) {
-    // The bucket's contents are now unknown — the pull may have failed, or the
-    // push may have half-happened. Forget the cache so the tab-hide path does
-    // not skip a write it actually owes.
-    lastPushed = null;
+    if (!isCurrent()) return;
+    lastSynced = null;
     _set({ status: 'error', error: e instanceof Error ? e.message : 'Error de sincronización' });
+  } finally {
+    if (active === request) active = null;
   }
+}
+
+/** Manual, scheduled and tab-hide syncs share one pull/merge/write per connection. */
+export function syncNow(keepalive = false): Promise<void> {
+  const { code } = useSyncStore.getState();
+  if (!code || !syncEnabled()) return Promise.resolve();
+  const generation = useStore.getState().resetGeneration;
+  if (active?.code === code && active.generation === generation && active.done) return active.done;
+  const request: SyncRequest = { code, generation };
+  active = request;
+  request.done = syncProgress(request, keepalive);
+  return request.done;
 }
 
 /** Mount once, at the app root. Wires the sync triggers. */
@@ -102,60 +89,25 @@ export function useSync(): void {
   const code = useSyncStore((s) => s.code);
 
   useEffect(() => {
-    // A new code is a different bucket, so everything cached about the last
-    // one is wrong. Pushing to a stale hash would write this device's progress
-    // into the bucket the learner just disconnected from.
-    cachedHash = null;
-    lastPushed = null;
     if (!code || !syncEnabled()) return;
-
     const own = createSyncScheduler(() => void syncNow());
     scheduler = own;
-
     void syncNow();
 
     const unsubscribe = useStore.subscribe(() => own.request());
-
     const onHide = () => {
-      if (document.visibilityState !== 'hidden') return;
-      own.cancel();
-      if (!cachedHash) {
-        // No digest yet: the first syncNow has not resolved, so there is
-        // nothing to push to. Fall back to the full path.
-        void syncNow();
-        return;
-      }
-      const current = snapshot();
-      const currentText = stableStringify(current);
-      // The bucket already holds exactly this. visibilitychange fires on every
-      // tab switch, window blur and screen lock — dozens of times an hour on a
-      // phone — and the unconditional push this replaces spent a KV write on
-      // each one, whether or not the learner had done anything.
-      if (currentText === lastPushed) return;
-      lastPushed = currentText;
-      own.markSynced();
-      // Push straight from local state with no pull. syncNow() awaits a pull
-      // round trip first, and on a real tab close the document is torn down
-      // long before that resolves, so nothing would ever be pushed —
-      // `keepalive` only protects a request that is already in flight.
-      //
-      // Tradeoff, stated plainly: skipping the pull means skipping the merge,
-      // so remote-only changes another device made since our last pull are
-      // overwritten in the bucket. This is self-healing — that device still
-      // holds those changes in its own localStorage and re-pushes them on its
-      // next sync, where the monotonic merge folds them back in — so the
-      // window is temporary and nothing is lost permanently.
-      void push(cachedHash, current, { keepalive: true }).catch(() => {
-        // The tab is going away and there is no UI left to show an error in.
-        // Forget what the bucket was believed to hold so the next sync retries.
-        lastPushed = null;
-      });
+      if (document.visibilityState !== 'hidden' || useSyncStore.getState().code !== code) return;
+      if (lastSynced?.code === code && lastSynced.text === stableStringify(snapshot())) return;
+      // Local storage survives a tab closing mid-request. A blind upload here
+      // could permanently replace a second device's newer backup.
+      void syncNow(true);
     };
     document.addEventListener('visibilitychange', onHide);
-
     return () => {
       own.cancel();
-      if (scheduler === own) scheduler = null;
+      active = null;
+      lastSynced = null;
+      scheduler = null;
       unsubscribe();
       document.removeEventListener('visibilitychange', onHide);
     };
