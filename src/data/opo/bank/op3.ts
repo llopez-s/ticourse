@@ -85,7 +85,7 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'iodef no autoriza ni prohíbe: indica dónde avisar de una solicitud que viola la política. Las etiquetas que restringen son issue e issuewild, y un CAA que solo contiene iodef no limita nada. La primera opción tienta porque parece lógico que la falta de issue cierre la puerta, pero sin issue ni issuewild no hay restricción que aplicar.',
+      'iodef no autoriza ni prohíbe: indica dónde avisar de una solicitud que viola la política. Las etiquetas que restringen son issue e issuewild, y un CAA que solo contiene iodef no limita nada. Que la falta de issue cierre la puerta tienta porque parece lógico, pero sin issue ni issuewild no hay restricción que aplicar.',
   },
   {
     id: 'ob-op3-006',
@@ -133,7 +133,7 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Lo falso es la última: los registros NS y de pegamento que la zona padre tiene de una delegación no se firman. Las firmas RRSIG sí llevan inicio y caducidad (por eso un reloj mal puesto rompe la validación), NSEC encadena los nombres existentes y permite enumerarlos, y el ancla de confianza se configura fuera del DNS.',
+      'Lo falso es que vayan firmados: los registros NS y de pegamento que la zona padre tiene de una delegación no se firman. Las firmas RRSIG sí llevan inicio y caducidad (por eso un reloj mal puesto rompe la validación), NSEC encadena los nombres existentes y permite enumerarlos, y el ancla de confianza se configura fuera del DNS.',
   },
   {
     id: 'ob-op3-009',
@@ -247,7 +247,7 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'apply',
     prompt:
-      'Supuesto: un servidor DHCPv6 entrega una dirección con una vida preferida de 3600 s. Con las fracciones que recomienda la norma vigente de DHCPv6, ¿cuánto valen T1 y T2?',
+      'Supuesto: un servidor DHCPv6 entrega una dirección con una vida preferida de 3600 s. Con las fracciones que recomienda la RFC 9915, ¿cuánto valen T1 y T2?',
     choices: [
       'T1 = 1800 s y T2 = 3150 s',
       'T1 = 1800 s y T2 = 2880 s',
@@ -309,7 +309,7 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'analyze',
     prompt:
-      'En una revisión se descubre que el encaminador de una oficina comarcal reenvía las peticiones DHCP solo a `10.20.72.21`. DHCP1 y DHCP2 están en conmutación por error. ¿Qué ocurre si cae DHCP1?',
+      'Supuesto: en una revisión se descubre que el encaminador de una oficina comarcal reenvía las peticiones DHCP solo a `10.20.72.21`. DHCP1 y DHCP2 están en conmutación por error. ¿Qué ocurre si cae DHCP1?',
     choices: [
       'Nada: DHCP2 recibe las peticiones de DHCP1 por la conexión TCP 647 entre ambos',
       'Los equipos nuevos difunden su DHCPDISCOVER, que cruza el encaminador hasta DHCP2',
@@ -325,12 +325,7 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'understand',
     prompt: 'En DHCPv6, ¿qué estructura transporta los prefijos que el servidor delega en un cliente?',
-    choices: [
-      'IA_NA (Identity Association for Non-temporary Addresses)',
-      'DUID (DHCP Unique Identifier)',
-      'IA_PD (Identity Association for Prefix Delegation)',
-      'RDNSS (Recursive DNS Server)',
-    ],
+    choices: ['IA_NA', 'DUID', 'IA_PD', 'RDNSS'],
     answer: 2,
     explain:
       'En DHCPv6 las direcciones van en una IA_NA y los prefijos delegados en una IA_PD. La IA_NA tienta porque es la estructura hermana, pero transporta direcciones, no prefijos. El DUID identifica a cliente y servidor, como la MAC y la opción 61 en DHCPv4, y la RDNSS es una opción del Router Advertisement que anuncia los DNS.',
@@ -453,16 +448,16 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'apply',
     prompt:
-      'Los puestos del Consorcio navegan por el proxy `10.20.72.50:8080`. El servidor de un proveedor deja de contestar y, pasado un tiempo, el proxy devuelve un error al navegador. ¿Qué código es?',
+      'El proxy `10.20.72.50:8080` del Consorcio exige credenciales antes de dejar salir al navegador. ¿Qué código devuelve?',
     choices: [
-      '502 Bad Gateway',
-      '407 Proxy Authentication Required',
       '401 Unauthorized',
+      '502 Bad Gateway',
       '504 Gateway Timeout',
+      '407 Proxy Authentication Required',
     ],
     answer: 3,
     explain:
-      'El 504 lo devuelve el intermediario cuando no recibe respuesta a tiempo del servidor al que reenvía. El 502 tienta porque también es de gateway, pero significa que la respuesta llegó y no era válida. El 407 lo usa el proxy para pedir credenciales, y el 401 es el servidor de origen pidiéndolas.',
+      'El 407 lo devuelve el proxy cuando exige credenciales, con la cabecera Proxy-Authenticate, y el navegador repite la petición con Proxy-Authorization. El 401 tienta porque también pide credenciales, pero lo envía el servidor de origen. El 502 y el 504 son fallos del servidor de detrás: una respuesta no válida o ninguna respuesta a tiempo.',
   },
   {
     id: 'ob-op3-030',
@@ -477,7 +472,7 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Lo incorrecto es el azar: las opciones separadas por punto y coma se prueban en orden, la primera y, si falla, la siguiente. Que el archivo defina `FindProxyForURL(url, host)`, el tipo MIME `application/x-ns-proxy-autoconfig` y las respuestas DIRECT, PROXY y SOCKS son correctos; el formato lo creó Netscape y no tiene norma IETF.',
+      'Lo incorrecto es el azar: las opciones separadas por punto y coma se prueban en orden y, si una falla, se pasa a la siguiente. Que el archivo defina `FindProxyForURL(url, host)`, el tipo MIME `application/x-ns-proxy-autoconfig` y las respuestas DIRECT, PROXY y SOCKS son correctos; el formato lo creó Netscape y no tiene norma IETF.',
   },
   {
     id: 'ob-op3-031',
@@ -525,7 +520,7 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Mientras el suplicante no se autentica, el puerto solo deja pasar EAPOL, así que el DHCPDISCOVER no llega al relay. La segunda opción tienta porque el conmutador sí habla con el RADIUS, pero por RADIUS, no reenviando el tráfico del puesto. Las VLAN de invitados o la autenticación por MAC son excepciones de producto, no el comportamiento básico.',
+      'Mientras el suplicante no se autentica, el puerto solo deja pasar EAPOL, así que el DHCPDISCOVER no llega al relay. Entregarlo al RADIUS tienta porque el conmutador sí habla con él, pero por RADIUS, no reenviando el tráfico del puesto. Las VLAN de invitados o la autenticación por MAC son excepciones de producto, no el comportamiento básico.',
   },
   {
     id: 'ob-op3-034',
@@ -557,18 +552,18 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'PRI = facilidad × 8 + severidad: 98 = 12 × 8 + 2, facilidad 12 (subsistema NTP) y severidad 2, Critical. La segunda opción acierta los números pero no el nombre: Alert es la 1. Una severidad 8 no existe, porque la escala va de 0 (Emergency) a 7 (Debug), y la facilidad 6 sale de dividir por 16 en lugar de por 8.',
+      'PRI = facilidad × 8 + severidad: 98 = 12 × 8 + 2, facilidad 12 (subsistema NTP) y severidad 2, Critical. Llamar Alert a la severidad 2 es un error de nombre: Alert es la 1. Una severidad 8 no existe, porque la escala va de 0 (Emergency) a 7 (Debug), y la facilidad 6 sale de dividir por 16 en lugar de por 8.',
   },
   {
     id: 'ob-op3-036',
     domain: 'Servicios de red',
     cognitiveLevel: 'apply',
     prompt:
-      'MON1 lee `ifHCInOctets` de una interfaz dos veces, con 60 s de diferencia: 1 000 000 000 y 1 750 000 000. ¿Cuál es el tráfico medio de entrada?',
-    choices: ['12,5 Mbit/s', '100 Mbit/s', '750 Mbit/s', '6000 Mbit/s'],
+      'MON1 lee `ifHCInOctets` de una interfaz en dos sondeos seguidos, con 300 s de diferencia: 1 000 000 000 y 4 750 000 000. ¿Cuál es el tráfico medio de entrada?',
+    choices: ['12,5 Mbit/s', '100 Mbit/s', '500 Mbit/s', '30 000 Mbit/s'],
     answer: 1,
     explain:
-      'La diferencia es de 750 000 000 octetos en 60 s: 750 000 000 × 8 / 60 = 100 000 000 bit/s, es decir, 100 Mbit/s. Los 12,5 salen de olvidar que un octeto son 8 bits, y los 6000 de no dividir por el tiempo. Al ser un Counter64, la vuelta del contador no es un problema entre las dos lecturas.',
+      'La diferencia es de 3 750 000 000 octetos en 300 s: 3 750 000 000 × 8 / 300 = 100 000 000 bit/s, es decir, 100 Mbit/s. Los 12,5 salen de olvidar que un octeto son 8 bits, los 500 de dividir por 60 en vez de por 300 y los 30 000 de no dividir por el tiempo. Con un Counter64 no hay vuelta del contador.',
   },
   {
     id: 'ob-op3-037',
@@ -593,7 +588,7 @@ export const OP3_BANK: Question[] = [
     choices: ['1.3.6.1.2.1', '1.3.6.1.2.1.1', '1.3.6.1.1.2', '1.3.6.1.4.1'],
     answer: 0,
     explain:
-      'La rama es iso(1).org(3).dod(6).internet(1).mgmt(2).mib-2(1), es decir, 1.3.6.1.2.1 (RFC 2578). 1.3.6.1.2.1.1 tienta porque empieza igual, pero es el grupo `system`, ya dentro de mib-2, donde está sysUpTime. Las otras dos cambian ramas del árbol por debajo de internet.',
+      'La rama es iso(1).org(3).dod(6).internet(1).mgmt(2).mib-2(1), es decir, 1.3.6.1.2.1 (RFC 2578). 1.3.6.1.2.1.1 tienta porque empieza igual, pero es el grupo `system`, ya dentro de mib-2, donde está sysUpTime. 1.3.6.1.1.2 y 1.3.6.1.4.1 cambian ramas del árbol por debajo de internet.',
   },
   {
     id: 'ob-op3-039',
@@ -624,6 +619,6 @@ export const OP3_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'El elemento timeQuality de la RFC 5424 dice si el emisor conoce su zona horaria (tzKnown) y si su reloj está sincronizado (isSynced): aquí la zona sí y la sincronización no, así que su hora no debería mezclarse sin más con la del resto. La segunda opción invierte los dos campos. Los datos estructurados son del formato de la RFC 5424, no del BSD.',
+      'El elemento timeQuality de la RFC 5424 dice si el emisor conoce su zona horaria (tzKnown) y si su reloj está sincronizado (isSynced): aquí la zona sí y la sincronización no, así que su hora no debería mezclarse sin más con la del resto. Leer reloj sincronizado sin zona conocida invierte los dos campos. Los datos estructurados son del formato de la RFC 5424, no del BSD.',
   },
 ];

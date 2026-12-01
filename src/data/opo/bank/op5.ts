@@ -21,7 +21,7 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'Es falsa la primera: la RFC 4511 §4.9 exige que el nuevo superior (`newSuperior`) de un ModifyDN exista. Las otras tres son ciertas: Modify aplica `add`, `delete` y `replace` en orden y de forma atómica (§4.6), Abandon no tiene respuesta ni admite esas operaciones (§4.11) y un Bind nuevo reemplaza la identidad de la sesión (§4.2).',
+      'Es falso que el nuevo superior pueda no existir: la RFC 4511 §4.9 exige que el nuevo superior (`newSuperior`) de un ModifyDN exista. Las otras tres son ciertas: Modify aplica `add`, `delete` y `replace` en orden y de forma atómica (§4.6), Abandon no tiene respuesta ni admite esas operaciones (§4.11) y un Bind nuevo reemplaza la identidad de la sesión (§4.2).',
   },
   {
     id: 'ob-op5-002',
@@ -37,16 +37,16 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'La RFC 4511 §4.10 define Compare: comprueba si un atributo tiene un valor y responde `compareTrue` (6) o `compareFalse` (5), dos de los tres códigos que indican que la operación salió bien. Algunos directorios la usan para comprobar `userPassword` sin dejarlo leer. La última opción invierte los números, y `typesOnly` solo devuelve nombres de atributos, sin valores.',
+      'La RFC 4511 §4.10 define Compare: comprueba si un atributo tiene un valor y responde `compareTrue` (6) o `compareFalse` (5), dos de los tres códigos que indican que la operación salió bien. Algunos directorios la usan para comprobar `userPassword` sin dejarlo leer. La variante con 5 para `compareTrue` y 6 para `compareFalse` invierte los números, y `typesOnly` solo devuelve nombres de atributos, sin valores.',
   },
   {
     id: 'ob-op5-003',
     domain: 'Identidad corporativa',
     cognitiveLevel: 'apply',
     prompt:
-      'Supuesto: NOM-APP, tras el Bind de `svc-nominas`, lanza una búsqueda con base `OU=Nominas,OU=Personal,DC=ad,DC=arcedo,DC=example` y el `SearchResultDone` llega con el código 32. ¿Qué indica?',
+      'Supuesto: NOM-APP, tras el Bind de `svc-nominas`, lanza una búsqueda con base `OU=Nominas,OU=Personal,DC=ad,DC=arcedo,DC=example` y el `SearchResultDone` llega con el código 32. Según la definición de ese código en la RFC 4511, ¿qué indica?',
     choices: [
-      'Que `svc-nominas` no tiene permisos para buscar en esa rama del árbol',
+      'Que `svc-nominas` no tiene derecho de lectura sobre los atributos pedidos',
       'Que la búsqueda encontró más entradas que el `sizeLimit` que pidió',
       'Que la base no existe en el DIT: esa OU no está en el árbol del dominio',
       'Que la contraseña de `svc-nominas` ha cambiado en el directorio',
@@ -68,7 +68,7 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Lo falso es el número: `confidentialityRequired` es el 13; el 8 es `strongerAuthRequired`, que pide una autenticación más fuerte. Las otras tres son ciertas según la RFC 4511 (apéndice A) y la RFC 4513: 53 para rechazar por defecto el bind no autenticado, 68 para un Add duplicado y 48 para SASL EXTERNAL sin credenciales de la capa inferior.',
+      'Lo falso es el número: `confidentialityRequired` es el 13; el 8 es `strongerAuthRequired`, que pide una autenticación más fuerte. Las otras tres son ciertas según el apéndice A de la RFC 4511 y la RFC 4513: 53 para rechazar por defecto el bind no autenticado, 68 para un Add duplicado y 48 para SASL EXTERNAL sin credenciales de la capa inferior.',
   },
   {
     id: 'ob-op5-005',
@@ -166,23 +166,23 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la última: el filtrado de seguridad (por grupos, usuarios o equipos) actúa siempre sobre la GPO entera; para ajustes distintos hacen falta GPO distintas. Las otras tres son reglas que documenta Microsoft: prevalece el orden de vínculo más bajo, el ajuste de equipo gana al de usuario y hay un filtro WMI por GPO, evaluado en el destino (valor del fabricante).',
+      'Es falso lo de aplicar solo parte de una GPO: el filtrado de seguridad (por grupos, usuarios o equipos) actúa siempre sobre la GPO entera; para ajustes distintos hacen falta GPO distintas. Las otras tres son reglas que documenta Microsoft: prevalece el orden de vínculo más bajo, el ajuste de equipo gana al de usuario y hay un filtro WMI por GPO, evaluado en el destino (valor del fabricante).',
   },
   {
     id: 'ob-op5-011',
     domain: 'Identidad corporativa',
     cognitiveLevel: 'understand',
     prompt:
-      'Según las fichas archivadas de Microsoft, señale la respuesta INCORRECTA sobre los valores por defecto de la Default Domain Policy.',
+      'En una petición Search de LDAPv3, ¿qué significa poner `sizeLimit` a 0?',
     choices: [
-      'Longitud mínima de la contraseña: 8 caracteres',
-      'Historial de contraseñas: 24 contraseñas recordadas',
-      'Vigencia máxima de la contraseña: 42 días',
-      'Requisitos de complejidad: habilitados',
+      'Que el cliente no pide límite, aunque el servidor puede imponer el suyo',
+      'Que el servidor no devuelve entradas, solo el `SearchResultDone`',
+      'Que el servidor devuelve solo la primera entrada que encuentre',
+      'Que se aplica el límite por defecto de 1.000 entradas de la norma',
     ],
     answer: 0,
     explain:
-      'El valor por defecto de la longitud mínima es 7 caracteres; 8 o más es lo que Microsoft recomienda, no lo que trae la directiva. El historial de 24, la vigencia máxima de 42 días y la complejidad habilitada sí son valores por defecto (valor del fabricante, documentación archivada). La directiva propia del Consorcio exige 12.',
+      'La RFC 4511 §4.5.1.4–5 dice que, tanto en `sizeLimit` como en `timeLimit` (este en segundos), 0 significa que el cliente no pide límite, aunque el servidor puede aplicar los suyos. Para recibir solo una entrada habría que pedir 1, y la norma no fija ningún límite por defecto de entradas. Si se supera el límite pedido, el resultado es `sizeLimitExceeded` (4).',
   },
   {
     id: 'ob-op5-012',
@@ -214,7 +214,7 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la última: un universal admite cuentas, grupos globales y universales de cualquier dominio del bosque, y da permisos en cualquier dominio del bosque y en bosques que confían. Limitarse a su mismo dominio es lo que hace el global. Las otras tres frases son ciertas (valor del fabricante: Microsoft).',
+      'Es falso lo del universal: admite cuentas, grupos globales y universales de cualquier dominio del bosque, y da permisos en cualquier dominio del bosque y en bosques que confían. Limitarse a su mismo dominio es lo que hace el global. Las otras tres frases son ciertas (valor del fabricante: Microsoft).',
   },
   {
     id: 'ob-op5-014',
@@ -235,18 +235,18 @@ export const OP5_BANK: Question[] = [
   {
     id: 'ob-op5-015',
     domain: 'Identidad corporativa',
-    cognitiveLevel: 'apply',
+    cognitiveLevel: 'understand',
     prompt:
-      'Según la documentación actual de Microsoft sobre niveles funcionales, ¿cuál de estas combinaciones es posible?',
+      '¿Qué aporta FAST (Flexible Authentication Secure Tunneling) a la preautenticación de Kerberos?',
     choices: [
-      'Dominio con nivel Windows Server 2016 en un bosque de nivel 2025',
-      'Dominio con nivel Windows Server 2025 en un bosque de nivel 2016',
-      'Dominio con nivel Windows Server 2022 en un bosque de nivel 2016',
-      'Dominio con nivel 2025 y un controlador con Windows Server 2022',
+      'Preautenticación con criptografía de clave pública y certificados',
+      'Un canal protegido entre el cliente y el KDC para la preautenticación',
+      'La marca de tiempo cifrada con la clave del cliente, como padata 2',
+      'El cifrado AES obligatorio en todos los tickets de servicio',
     ],
     answer: 1,
     explain:
-      'El nivel de dominio puede ser más alto que el de bosque, nunca más bajo, así que un dominio 2025 cabe en un bosque 2016. Windows Server 2022 no tiene nivel propio (usa el de 2016), y el nivel 2025 solo admite controladores con Windows Server 2025. Valor del fabricante: Microsoft.',
+      'La RFC 6113 recuerda que `PA-ENC-TIMESTAMP` solo mitiga los ataques de diccionario fuera de línea y define FAST, un canal protegido entre cliente y KDC para la preautenticación. La preautenticación con clave pública es PKINIT (RFC 4556), la marca de tiempo cifrada es el propio `PA-ENC-TIMESTAMP` (padata 2) y el cifrado obligatorio lo fija la RFC 4120.',
   },
   {
     id: 'ob-op5-016',
@@ -358,7 +358,7 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Los miembros de Protected Users no pueden usar NTLM, ni DES o RC4 en la preautenticación, no se delegan y su TGT no se renueva más allá de 4 horas (valor del fabricante: Microsoft). Un equipo que solo habla NTLM los deja fuera. La tercera opción tienta porque mezcla dos restricciones ciertas del grupo con un acceso que no llega a producirse.',
+      'Los miembros de Protected Users no pueden usar NTLM, ni DES o RC4 en la preautenticación, no se delegan y su TGT no se renueva más allá de 4 horas (valor del fabricante: Microsoft). Un equipo que solo habla NTLM los deja fuera. «Sin delegación y con un TGT de 4 horas» tienta: mezcla dos restricciones ciertas con un acceso que no llega a producirse.',
   },
   {
     id: 'ob-op5-023',
@@ -461,16 +461,16 @@ export const OP5_BANK: Question[] = [
     domain: 'Identidad corporativa',
     cognitiveLevel: 'apply',
     prompt:
-      'Supuesto: con su umbral de bloqueo de 10 intentos en el dominio, el Consorcio elige la autenticación de paso a través (PTA) para un inquilino de Entra ID. Según la regla de Microsoft para el bloqueo inteligente con PTA, ¿qué umbral de Entra encaja?',
+      'Una organización quiere llegar a AAL2 combinando dos autenticadores de un solo factor. Según la NIST SP 800-63B-4, ¿qué combinación vale?',
     choices: [
-      '10, el valor por defecto, igual que el umbral del dominio',
-      '20, el doble que el dominio, para que la nube bloquee después',
-      '15, para que coincida con los 15 minutos del bloqueo del dominio',
-      '5 o menos, porque el del dominio debe ser dos o tres veces mayor',
+      'Una contraseña y un biométrico, sin ningún elemento físico',
+      'Dos contraseñas distintas, una de 15 y otra de 8 caracteres',
+      'Un biométrico de huella dactilar por sí solo',
+      'Una contraseña y un OTP generado en un dispositivo físico',
     ],
     answer: 3,
     explain:
-      'Con PTA la contraseña se comprueba en el AD, y Microsoft pide que el umbral de Entra sea menor que el de AD DS, con el de AD DS al menos dos o tres veces mayor: con 10 en el dominio, 5 o menos. El 10 por defecto no lo cumple. Además, el bloqueo de Entra debería durar más que el del dominio. Con PHS la regla no se aplica.',
+      'La 63B-4 §2.2.1 dice que, si se combinan dos autenticadores de un solo factor, uno debe ser físico, algo que se tiene (un OTP, un fuera de banda, un secreto de consulta o un criptográfico), y el otro una contraseña o un biométrico. Contraseña más biométrico no tiene nada físico, dos contraseñas son el mismo factor y un biométrico nunca es un autenticador por sí solo.',
   },
   {
     id: 'ob-op5-030',
@@ -589,16 +589,16 @@ export const OP5_BANK: Question[] = [
     domain: 'Identidad corporativa',
     cognitiveLevel: 'apply',
     prompt:
-      'Supón un sistema del Consorcio cuyas dimensiones C, I, T y A están en nivel ALTO. Respecto al nivel MEDIO, ¿qué refuerzos añade op.acc.6 para el personal de la organización?',
+      'A diferencia de op.acc.6, ¿qué ocurre en op.acc.5 (usuarios externos) al pasar del nivel BAJO al MEDIO en las dimensiones C, I, T y A?',
     choices: [
-      'R6, limitación de la ventana de acceso, y R7, suspensión por no utilización',
-      'R5, registro, y R8, doble factor para acceso desde o a través de zonas no controladas',
-      'R9, acceso remoto, que solo se exige a partir del nivel ALTO',
-      'Ninguno: en ALTO solo sale R1 del corchete, como en op.acc.5',
+      'R1 sale del corchete: ya no bastan las contraseñas, y se añade R5',
+      'Se añaden R8 y R9, como en la medida de usuarios de la organización',
+      'Se añaden R6, limitación de la ventana de acceso, y R7, suspensión',
+      'Nada: op.acc.5 exige en MEDIO lo mismo que en el nivel BAJO',
     ],
     answer: 0,
     explain:
-      'La celda MEDIO de op.acc.6 es «+ [R1 o R2 o R3 o R4] + R5 + R8 + R9» y la de ALTO añade R6 y R7. R5 ya está en MEDIO, y R8 y R9 se exigen desde BAJO. La salida de R1 del corchete ocurre en op.acc.5, la medida de usuarios externos, a partir de MEDIO, no en op.acc.6.',
+      'La celda BAJO de op.acc.5 es «+ [R1 o R2 o R3 o R4]» y la de MEDIO, «+ [R2 o R3 o R4] + R5»: la contraseña sola (R1) desaparece y se añade el registro. En op.acc.6, en cambio, R1 sigue en el corchete en todos los niveles. R8 y R9 solo existen en op.acc.6, y R6 y R7 aparecen allí en el nivel ALTO.',
   },
   {
     id: 'ob-op5-038',
@@ -645,6 +645,6 @@ export const OP5_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Con CAE, servicios como Exchange Online, SharePoint Online y Teams reciben casi en tiempo real eventos críticos, entre ellos una cuenta deshabilitada; por eso Microsoft permite que esos tokens duren hasta 28 horas. La primera opción olvida que esa vida larga solo es posible gracias a los eventos. Sin CAE, el token duraría una hora por defecto (valor del fabricante: Microsoft).',
+      'Con CAE, servicios como Exchange Online, SharePoint Online y Teams reciben casi en tiempo real eventos críticos, entre ellos una cuenta deshabilitada; por eso Microsoft permite que esos tokens duren hasta 28 horas. Pensar que nada cambia hasta las 28 horas olvida que esa vida larga solo es posible gracias a los eventos. Sin CAE, el token duraría una hora por defecto (valor del fabricante: Microsoft).',
   },
 ];

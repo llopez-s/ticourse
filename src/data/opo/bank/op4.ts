@@ -33,7 +33,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'Antes: 1998 / 2000 = 0,999. Después: 1998 / 1999 ≈ 0,9995, cerca del 99,95 %. Pensar que no cambia porque el equipo se rompe igual de a menudo es el error típico: acortar la recuperación es la segunda palanca de la disponibilidad. El 99,99 % exigiría un MTBF unas diez veces mayor.',
+      'Antes: 1998 / 2000 = 0,999. Después: 1998 / 1999 ≈ 0,9995, cerca del 99,95 %. Pensar que no cambia porque el equipo se rompe igual de a menudo es el error típico: acortar la recuperación es la segunda palanca de la disponibilidad. Con MTTR de 1 h, el 99,99 % exigiría un MTBF de unas 10 000 h, unas cinco veces 1998.',
   },
   {
     id: 'ob-op4-003',
@@ -52,14 +52,14 @@ export const OP4_BANK: Question[] = [
     cognitiveLevel: 'understand',
     prompt: 'Sobre el cálculo de la disponibilidad de un servicio, señale la respuesta INCORRECTA.',
     choices: [
-      'En serie, el conjunto queda siempre por debajo de su pieza más débil',
+      'En serie, el conjunto nunca supera a su pieza más débil',
       'En paralelo se multiplican las indisponibilidades, no las disponibilidades',
       'Cada nueve de más divide entre diez la parada permitida en el periodo',
       'El cálculo en paralelo vale igual aunque las piezas compartan sala y línea',
     ],
     answer: 3,
     explain:
-      'Es falsa la última: el cálculo en paralelo supone que las piezas fallan de forma independiente, y compartir sala, alimentación o línea rompe esa hipótesis, así que la cifra real es menor. Las otras tres son correctas: la serie multiplica disponibilidades y baja, el paralelo multiplica indisponibilidades y cada nueve divide la parada entre diez.',
+      'Es falso que el cálculo en paralelo valga igual con sala y línea compartidas: supone que las piezas fallan de forma independiente, y compartir sala, alimentación o línea rompe esa hipótesis, así que la cifra real es menor. Las otras tres afirmaciones son correctas: la serie multiplica disponibilidades y baja, el paralelo multiplica indisponibilidades y cada nueve divide la parada entre diez.',
   },
   {
     id: 'ob-op4-005',
@@ -101,7 +101,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'El ENS no fija porcentajes de disponibilidad. Sus medidas op.cont.1 a op.cont.4 se aplican según el nivel de la dimensión de disponibilidad, y op.cont.4 pide fijar un tiempo máximo para que entren los medios alternativos sin dar ninguna cifra. La tercera opción tienta porque mezcla algo cierto, que las medidas dependen de la dimensión D, con unos nueves que no existen.',
+      'El ENS no fija porcentajes de disponibilidad. Sus medidas op.cont.1 a op.cont.4 se aplican según el nivel de la dimensión de disponibilidad, y op.cont.4 pide fijar un tiempo máximo para que entren los medios alternativos sin dar ninguna cifra. Fijar los nueves según el nivel de la dimensión tienta porque mezcla algo cierto, que las medidas dependen de la dimensión D, con unos nueves que no existen.',
   },
   {
     id: 'ob-op4-008',
@@ -117,7 +117,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'El clúster solo sigue en línea con más de la mitad de los votos: tres de cinco la tienen, dos no. Así, tras la partición solo un trozo funciona y se evita el cerebro dividido, que es justo lo que describe la primera opción. La mayoría no exige todos los votos, y quién tenga el recurso no cuenta.',
+      'El clúster solo sigue en línea con más de la mitad de los votos: tres de cinco la tienen, dos no. Así, tras la partición solo un trozo funciona y se evita el cerebro dividido, que es lo que pasaría si siguieran los dos grupos. La mayoría no exige todos los votos, y quién tenga el recurso no cuenta.',
   },
 
   // ── op4m2 · Balanceo en capa 4 ───────────────────────────────────────────
@@ -194,7 +194,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'Es falsa la segunda: en capa 4 se decide una vez, al abrir la conexión, y todas las peticiones que viajen por ella van al mismo miembro; repartir petición a petición exige capa 7. Contar conexiones y hacer un hash de la IP de origen solo necesitan las cabeceras IP y TCP, y algunos productos leen el SNI sin descifrar.',
+      'Es falso que reparta por separado cada petición de una conexión reutilizada: en capa 4 se decide una vez, al abrir la conexión, y todas las peticiones que viajen por ella van al mismo miembro; repartir petición a petición exige capa 7. Contar conexiones y hacer un hash de la IP de origen solo necesitan las cabeceras IP y TCP, y algunos productos leen el SNI sin descifrar.',
   },
   {
     id: 'ob-op4-014',
@@ -217,7 +217,7 @@ export const OP4_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'apply',
     prompt:
-      'Un grupo tiene dos servidores normales y uno marcado como reserva (backup). Cae uno de los normales y el otro sigue sano. ¿Qué tráfico nuevo recibe el servidor de reserva?',
+      'En HAProxy (valor del fabricante), un grupo tiene dos servidores normales y uno marcado como reserva (backup). Cae uno de los normales y el otro sigue sano. ¿Qué tráfico nuevo recibe el servidor de reserva?',
     choices: [
       'La mitad del reparto nuevo, en sustitución exacta del servidor que ha caído',
       'Las conexiones persistentes que tenía asignadas el servidor que ha caído',
@@ -233,16 +233,16 @@ export const OP4_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'understand',
     prompt:
-      '¿Qué categoría tienen la RFC 2391 (LSNAT) y la RFC 3022 (NAT tradicional) en los metadatos del RFC Editor?',
+      '¿Qué valor normativo tienen la RFC 2391 (LSNAT) y la RFC 3022 (NAT tradicional) para quien diseña un balanceo?',
     choices: [
-      'Proposed Standard las dos',
-      'Best Current Practice las dos',
-      'Informativas las dos',
-      'Internet Standard las dos',
+      'Obligan a usar LSNAT en los balanceadores de capa 4',
+      'Son BCP que fijan los algoritmos de reparto',
+      'Son informativas: describen, no obligan',
+      'Son estándares que fijan pesos y valores por defecto',
     ],
     answer: 2,
     explain:
-      'Las dos son informativas: describen cómo se hace el reparto por NAT y el NAT tradicional, pero no fijan obligaciones. Pensar en un estándar es tentador porque son la base de casi todo el reparto en capa 4, pero el balanceo apenas está normalizado: algoritmos, pesos y valores por defecto los pone cada fabricante.',
+      'Las dos son informativas: describen cómo se hace el reparto por NAT y el NAT tradicional, pero no fijan obligaciones ni valores. Pensar en un estándar es tentador porque son la base de casi todo el reparto en capa 4, pero el balanceo apenas está normalizado: algoritmos, pesos y valores por defecto los pone cada fabricante.',
   },
 
   // ── op4m3 · Capa 7 y persistencia ────────────────────────────────────────
@@ -250,16 +250,16 @@ export const OP4_BANK: Question[] = [
     id: 'ob-op4-017',
     domain: D,
     cognitiveLevel: 'understand',
-    prompt: 'Sobre los parámetros de la cabecera Forwarded, señale la respuesta INCORRECTA.',
+    prompt: 'Sobre la cabecera Forwarded y sus parámetros, señale la respuesta INCORRECTA.',
     choices: [
       'proto lleva la versión de TLS negociada con el cliente, por ejemplo TLSv1.3',
       'for identifica al cliente que inició la petición y, luego, a los proxies siguientes',
-      'by identifica la interfaz por la que la petición entró en el proxy',
+      'Es la cabecera estándar; X-Forwarded-For, en cambio, no es norma',
       'host conserva el valor original de Host, por si el proxy lo reescribe',
     ],
     answer: 0,
     explain:
-      'Es falsa la de proto: lleva el protocolo que usó el cliente, típicamente http o https, y sirve cuando el proxy inverso ha descifrado; la versión de TLS no es uno de los parámetros. Las otras tres son correctas según la RFC 7239: for es el cliente (y los proxies siguientes), by la interfaz de entrada y host el Host original.',
+      'Es falsa la de proto: lleva el protocolo que usó el cliente, típicamente http o https, y sirve cuando el proxy inverso ha descifrado; la versión de TLS no es uno de los parámetros. Las otras tres son correctas según la RFC 7239: Forwarded es la estándar y X-Forwarded-For no, for es el cliente (y los proxies siguientes) y host el Host original.',
   },
   {
     id: 'ob-op4-018',
@@ -280,17 +280,18 @@ export const OP4_BANK: Question[] = [
   {
     id: 'ob-op4-019',
     domain: D,
-    cognitiveLevel: 'understand',
-    prompt: 'Sobre la cabecera Forwarded de la RFC 7239, señale la afirmación FALSA.',
+    cognitiveLevel: 'analyze',
+    prompt:
+      'ADC1, el balanceador activo del Consorcio, se avería y ADC2, con la misma configuración, toma la VIP. Sin configurar nada más, ¿qué tipo de persistencia es razonable esperar que siga funcionando?',
     choices: [
-      'Es opcional, solo va en peticiones y se aconseja desactivarla por defecto',
-      'Por defecto propone identificadores ofuscados, que empiezan por un guion bajo',
-      'El primer elemento de la lista es el que añadió el último proxy del camino',
-      'Lo anterior al primer proxy de confianza no merece ninguna confianza',
+      'La de IP de origen guardada en una tabla, porque ADC2 la copia al tomar la VIP',
+      'La de identificador de sesión TLS, porque los tickets de TLS 1.3 sobreviven al relevo',
+      'La de cookie insertada: el dato va en el navegador y el valor, en la configuración',
+      'Ninguna: cualquier persistencia se pierde cuando el balanceador activo cambia',
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: cada proxy añade su elemento al final y el primero de la lista es el del primer proxy. Por eso, al leerla, hay que quedarse con lo que añadió el proxy de confianza y desconfiar de lo anterior, que pudo escribir el propio cliente. Las demás son correctas: opcional, solo en peticiones, desactivada por defecto e identificadores ofuscados con «_».',
+      'Con la cookie insertada, el navegador trae el identificador del servidor y ADC2 sabe qué significa porque tiene la misma configuración; es una deducción razonable, no un comportamiento documentado. Una tabla de persistencia por IP vive en la memoria del balanceador y se pierde salvo que se sincronice entre los dos. El identificador de sesión depende de campos de TLS 1.2, obsoletos en TLS 1.3.',
   },
   {
     id: 'ob-op4-020',
@@ -305,23 +306,23 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la última, que invierte las versiones: la v1 es una línea de texto US-ASCII de como máximo 107 caracteres y la v2 es binaria, con una firma fija de 12 bytes. Las otras tres son correctas: es una especificación de un fabricante, el receptor no autodetecta la cabecera y solo la acepta de fuentes conocidas.',
+      'Es falso que la v1 sea binaria y la v2 de texto, porque invierte las versiones: la v1 es una línea de texto US-ASCII de como máximo 107 caracteres y la v2 es binaria, con una firma fija de 12 bytes. Las otras tres son correctas: es una especificación de un fabricante, el receptor no autodetecta la cabecera y solo la acepta de fuentes conocidas.',
   },
   {
     id: 'ob-op4-021',
     domain: D,
     cognitiveLevel: 'apply',
     prompt:
-      'Una respuesta incluye una cookie con el atributo Expires fijado a una fecha de dentro de un año y, además, Max-Age=3600. Según la RFC 6265, ¿cuándo caduca?',
+      'La cookie de persistencia que el ADC inserta para la sede electrónica solo debe viajar por HTTPS, y ningún script del navegador la necesita. ¿Qué atributos de la RFC 6265 le corresponden?',
     choices: [
-      'Dentro de un año, porque Expires tiene prioridad sobre Max-Age',
-      'Dentro de una hora, porque con los dos atributos gana Max-Age',
-      'Al cerrar el navegador, porque con dos atributos queda como cookie de sesión',
-      'Cuando venza el último de los dos, para no cortar la sesión antes de tiempo',
+      'Domain y HttpOnly',
+      'Secure y HttpOnly',
+      'Path y Secure',
+      'Expires y Max-Age',
     ],
     answer: 1,
     explain:
-      'Si una cookie trae Max-Age y Expires, gana Max-Age: 3600 segundos, una hora. La primera opción invierte la prioridad, que es la confusión más habitual. Una cookie solo es de sesión cuando no lleva ninguno de los dos atributos, y la norma no elige el plazo más largo.',
+      'Secure limita la cookie a canales seguros y HttpOnly la deja fuera del alcance de los scripts: justo las dos condiciones del enunciado, como hace el Consorcio. Path y Secure tienta porque acierta a medias, pero Path solo limita por ruta. Expires y Max-Age fijan la caducidad, no por dónde viaja ni quién la lee.',
   },
   {
     id: 'ob-op4-022',
@@ -336,7 +337,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'Es falsa la de SameSite: aparece en documentación de fabricantes y en el borrador 6265bis, que aún no tiene número de RFC, pero no en la RFC 6265. Las otras tres sí son de la 6265: sin caducidad la cookie es de sesión, Secure solo viaja por canal seguro y HttpOnly queda fuera del alcance de los scripts.',
+      'Es falsa la de SameSite: aparece en documentación de fabricantes y en el borrador 6265bis, pero no en la RFC 6265. Las otras tres sí son de la 6265: sin caducidad la cookie es de sesión, Secure solo viaja por canal seguro y HttpOnly queda fuera del alcance de los scripts.',
   },
   {
     id: 'ob-op4-023',
@@ -386,7 +387,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'Para salir cuenta el umbral de bajada: 3 × 10 s = 30 s. Para volver, el de subida: 5 × 10 s = 50 s. La segunda opción intercambia los umbrales, que es el error más frecuente. Salir al primer fallo, en 10 s, sería un umbral de bajada de 1, y es justo lo que el umbral de 3 evita.',
+      'Para salir cuenta el umbral de bajada: 3 × 10 s = 30 s. Para volver, el de subida: 5 × 10 s = 50 s. Dar 50 s para salir y 30 s para volver intercambia los umbrales, que es el error más frecuente. Salir al primer fallo, en 10 s, sería un umbral de bajada de 1, y es justo lo que el umbral de 3 evita.',
   },
   {
     id: 'ob-op4-026',
@@ -413,12 +414,12 @@ export const OP4_BANK: Question[] = [
     choices: [
       'Solo suspende el miembro que esté atendiendo más sesiones en ese momento',
       'Nada: /salud sigue dando 200, porque el servidor web sigue en marcha',
-      'Los dos miembros suspenden a la vez y el grupo se queda sin miembros sanos',
+      'Los dos miembros quedan fuera del reparto a la vez y el grupo se queda sin miembros sanos',
       'El ADC pasa los dos miembros a drain para que terminen sus sesiones',
     ],
     answer: 2,
     explain:
-      'Si el punto de salud comprueba algo común a todos los miembros, la caída de ese algo los suspende a todos a la vez y el grupo se vacía; lo que pase entonces depende del balanceador. La segunda opción describe un /salud que no mira nada, no este. Y drain es un estado que pone el administrador, no la comprobación.',
+      'Si el punto de salud comprueba algo común a todos los miembros, la caída de ese algo los suspende a todos a la vez y el grupo se vacía; lo que pase entonces depende del balanceador. Seguir dando 200 sería lo propio de un /salud que no mira nada, no de este. Y drain es un estado que pone el administrador, no la comprobación.',
   },
   {
     id: 'ob-op4-028',
@@ -455,7 +456,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'Es falsa la primera: eso es lo propio de la activa, que pregunta a cada miembro aunque no haya clientes. La pasiva detecta el fallo precisamente porque le ha llegado tráfico real, así que algún usuario recibe el error; a cambio ve lo mismo que los clientes y no añade peticiones de prueba.',
+      'Es falso que la pasiva detecte al miembro roto antes de que le llegue ningún usuario: eso es lo propio de la activa, que pregunta a cada miembro aunque no haya clientes. La pasiva detecta el fallo precisamente porque le ha llegado tráfico real, así que algún usuario recibe el error; a cambio ve lo mismo que los clientes y no añade peticiones de prueba.',
   },
   {
     id: 'ob-op4-031',
@@ -470,7 +471,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la última: una comprobación de capa 7 solo ve lo que toca la petición que hace; si la URL no usa la base de datos, su caída pasa inadvertida. Las otras son correctas: ICMP solo prueba que el equipo responde, TCP que hay un proceso escuchando y HTTP permite exigir código o contenido.',
+      'Es falso que una comprobación HTTP detecte cualquier dependencia: en capa 7 solo se ve lo que toca la petición que hace; si la URL no usa la base de datos, su caída pasa inadvertida. Las otras son correctas: ICMP solo prueba que el equipo responde, TCP que hay un proceso escuchando y HTTP permite exigir código o contenido.',
   },
   {
     id: 'ob-op4-032',
@@ -503,7 +504,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'Es falsa la primera: en la terminación quien presenta el certificado al cliente es el balanceador, así que la clave está en él y los servidores solo hablan HTTP. Las claves en cada servidor son lo propio del paso directo. También son ciertas las otras dos: tramo interno en claro con descarga y petición visible en el balanceador con recifrado.',
+      'Es falso que en la terminación la clave deba estar en cada servidor: quien presenta el certificado al cliente es el balanceador, así que la clave está en él y los servidores solo hablan HTTP. Las claves en cada servidor son lo propio del paso directo. También son ciertas las otras dos: tramo interno en claro con descarga y petición visible en el balanceador con recifrado.',
   },
   {
     id: 'ob-op4-034',
@@ -519,7 +520,7 @@ export const OP4_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'Con ECH el cliente debería poner en el SNI del ClientHello exterior el public_name, el nombre del servidor que da la cara, y el nombre real va cifrado dentro. Un equipo que reparte por SNI sin descifrar ya no ve el nombre real. La tercera opción tienta, pero el ClientHello exterior sigue llevando server_name; y ECH protege la lista ALPN, no la expone.',
+      'Con ECH el cliente debería poner en el SNI del ClientHello exterior el public_name, el nombre del servidor que da la cara, y el nombre real va cifrado dentro. Un equipo que reparte por SNI sin descifrar ya no ve el nombre real. Pensar que desaparece server_name tienta, pero el ClientHello exterior sigue llevando server_name; y ECH protege la lista ALPN, no la expone.',
   },
   {
     id: 'ob-op4-035',
@@ -537,11 +538,11 @@ export const OP4_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'understand',
     prompt:
-      'Un servidor TLS 1.3 se configura para exigir la extensión server_name, y un cliente se conecta sin enviarla. ¿Con qué alerta puede cerrar el servidor la conexión?',
+      'Un servidor TLS 1.3 se configura para exigir la extensión server_name, y un cliente se conecta sin enviarla. ¿Con qué alerta indica la RFC de TLS 1.3 que puede cerrar el servidor la conexión?',
     choices: [
       'unrecognized_name',
       'no_application_protocol',
-      'handshake_failure',
+      'illegal_parameter',
       'missing_extension',
     ],
     answer: 3,
@@ -569,16 +570,16 @@ export const OP4_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'understand',
     prompt:
-      'En TLS 1.3, ¿cuál es la vida máxima que un servidor puede anunciar en ticket_lifetime para un ticket de reanudación?',
+      'Con TLS 1.3, ¿con qué mecanismo se reanuda una sesión sin repetir el saludo completo?',
     choices: [
-      '604 800 s (7 días)',
-      '86 400 s (1 día)',
-      '1 209 600 s (14 días)',
-      '3600 s (1 hora)',
+      'Con una clave precompartida (PSK)',
+      'Con el identificador de sesión (session ID)',
+      'Con un session ticket de los de TLS 1.2',
+      'Con el SNI enviado en el primer saludo',
     ],
     answer: 0,
     explain:
-      'La especificación de TLS 1.3 prohíbe a los servidores anunciar más de 604 800 segundos, siete días, y los clientes no deben usar un ticket más tiempo. Un día o una hora son valores que un servidor puede elegir, pero no el máximo. Los 14 días superan el límite de la norma.',
+      'La RFC 9846 §2.2 da por obsoletos en TLS 1.3 los session IDs y los session tickets de TLS 1.2: la reanudación se hace con una clave precompartida. Por eso una persistencia que lea el identificador de sesión en el saludo deja de servir. El SNI solo indica el nombre al que se conecta el cliente, no reanuda nada.',
   },
   {
     id: 'ob-op4-039',
@@ -589,12 +590,12 @@ export const OP4_BANK: Question[] = [
     choices: [
       'Reenviar el puerto 8443 de la dirección pública directamente a uno de los servidores',
       'Reenviar otra vez el 443 a los servidores nuevos, sin pasar por la pareja de ADC',
-      'Pedir a los usuarios que entren por la IP pública, sin nombre, para no depender del SNI',
+      'Crear en el ADC una segunda VIP para el registro y reenviarle también el 443 público',
       'Añadirla al ADC: certificado elegido por SNI y un grupo nuevo elegido por Host',
     ],
     answer: 3,
     explain:
-      'El ADC es el único punto expuesto y distingue las aplicaciones por nombre: SNI para el certificado y Host para el grupo, igual que con www y sede. Abrir un puerto hacia un servidor rompe ese diseño y lo deja sin reparto. El 443 ya va a la VIP, y sin nombre no hay SNI para elegir certificado.',
+      'El ADC es el único punto expuesto y distingue las aplicaciones por nombre: SNI para el certificado y Host para el grupo, igual que con www y sede. Abrir un puerto hacia un servidor rompe ese diseño y lo deja sin reparto. Y el 443 de la única dirección pública ya va a la VIP actual: no se puede reenviar también a otra.',
   },
   {
     id: 'ob-op4-040',

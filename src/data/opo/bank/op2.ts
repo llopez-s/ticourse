@@ -19,11 +19,11 @@ export const OP2_BANK: Question[] = [
       'El acceso conecta usuarios y equipos, y en él viven la seguridad y la resiliencia de la conexión',
       'El núcleo une las distribuciones en una LAN grande y, según la guía, es solo de capa 3',
       'En un núcleo colapsado, la distribución puede albergar también la conexión WAN y la salida a Internet',
-      'Un edificio aislado necesita siempre las tres capas para que el diseño sea válido',
+      'Para un solo edificio, la guía pide las tres capas: acceso, distribución y núcleo',
     ],
     answer: 3,
     explain:
-      'Es falsa la última: la guía admite que un edificio se apañe con acceso y distribución, y reserva las tres capas para campus de varios edificios. Las otras tres recogen la guía: el acceso conecta y protege la conexión, el núcleo es solo capa 3 y el núcleo colapsado puede albergar WAN, salida a Internet y controladoras inalámbricas.',
+      'Es falsa la que exige las tres capas en un solo edificio: la guía admite que un edificio se apañe con acceso y distribución, y reserva las tres capas para campus de varios edificios. Las otras tres recogen la guía: el acceso conecta y protege la conexión, el núcleo es solo capa 3 y el núcleo colapsado puede albergar WAN, salida a Internet y controladoras inalámbricas.',
   },
   {
     id: 'ob-op2-002',
@@ -91,7 +91,7 @@ export const OP2_BANK: Question[] = [
     prompt:
       'Supuesto: en una reforma de la sede, DIST1 y DIST2 se instalan en el mismo armario y se alimentan de la misma regleta. ¿Qué afirmación describe mejor la situación?',
     choices: [
-      'Comparten dominio de fallo físico: una avería del armario o de la regleta tumba a los dos',
+      'Comparten dominio de fallo físico, aunque sean dos equipos redundantes',
       'No hay riesgo nuevo: al ser dos equipos, ya no existe ningún punto único de fallo',
       'El riesgo es solo de capa 2 y lo resuelve el árbol de expansión con prioridad 4096',
       'El riesgo desaparece si se agrupan con LACP los enlaces entre los dos equipos',
@@ -302,7 +302,7 @@ export const OP2_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'En nivel MEDIO, op.acc.6 añade R5 Registro a la celda de BAJO: uno de R1 a R4, más R5, R8 y R9. La primera opción es la celda de BAJO, y la que suma R6 y R7 es la de ALTO. R9 Acceso remoto se aplica en todos los niveles, así que una celda sin R9 no puede ser la correcta.',
+      'En nivel MEDIO, op.acc.6 añade R5 Registro a la celda de BAJO: uno de R1 a R4, más R5, R8 y R9. La celda sin R5 es la de BAJO, y la que suma R6 y R7 es la de ALTO. R9 Acceso remoto se aplica en todos los niveles, así que una celda sin R9 no puede ser la correcta.',
   },
   {
     id: 'ob-op2-020',
@@ -357,30 +357,30 @@ export const OP2_BANK: Question[] = [
     cognitiveLevel: 'understand',
     prompt: 'Sobre el escritorio remoto, señale la afirmación FALSA.',
     choices: [
-      'Según Microsoft, RDP escucha por defecto en el puerto 3389 del equipo',
-      'Según Microsoft, la pasarela de Escritorio remoto acepta TCP 443 y UDP 3391',
+      'Muchos cortafuegos y NAT impiden el escritorio remoto directo',
+      'Los métodos de acceso sin criptografía aprobada deben ir dentro de una VPN o sobre TLS',
       'En el modelo directo, un servidor intermedio autentica y ve el tráfico',
       'Con cifrado de extremo a extremo, los cortafuegos no ven el contenido',
     ],
     answer: 2,
     explain:
-      'Es falsa: el servidor intermedio que autentica y ve el tráfico es el del modelo indirecto de la SP 800-46r2 §2.2.3; en el directo, el cliente se conecta al equipo interno, algo que muchos cortafuegos y NAT impiden. Los puertos 3389, 443 y 3391 son valores del fabricante, y la falta de visibilidad del perímetro también la señala la guía.',
+      'Es falsa: el servidor intermedio que autentica y ve el tráfico es el del modelo indirecto de la SP 800-46r2 §2.2.3; en el directo, el cliente se conecta al equipo interno, algo que muchos cortafuegos y NAT impiden. La guía pide además llevar dentro de una VPN o sobre TLS los métodos sin criptografía aprobada, y advierte que el perímetro no ve el contenido cifrado.',
   },
   {
     id: 'ob-op2-024',
     domain: D,
     cognitiveLevel: 'understand',
     prompt:
-      '¿Qué cifras de reautenticación aparecen en la guía de teletrabajo de NIST al hablar de la autenticación en el acceso remoto?',
+      'En una VPN de cliente con WireGuard, cada par tiene una clave pública y una lista AllowedIPs. ¿Qué papel cumple esa lista?',
     choices: [
-      'Tras 15 minutos de inactividad y, como práctica, cada 12 horas',
-      'Tras 30 minutos de inactividad y, como práctica, cada 8 horas',
-      'Tras 8 horas de inactividad y, como práctica, cada 30 días',
-      'Tras 30 minutos de inactividad y, como práctica, cada 24 horas',
+      'Enumera las direcciones públicas desde las que se acepta el saludo del par',
+      'Al enviar hace de tabla de rutas y al recibir, de lista de control de acceso',
+      'Fija los algoritmos de cifrado que el par puede negociar en cada saludo',
+      'Reserva las direcciones internas que la pasarela reparte por DHCP',
     ],
     answer: 1,
     explain:
-      'La SP 800-46r2 §3.3.1 cita una exigencia federal de Estados Unidos: doble factor, con uno en un dispositivo separado, y reautenticar tras 30 minutos de inactividad; como ejemplo de práctica, reautenticar cada 8 horas. La opción de 30 minutos y 24 horas tienta porque acierta la primera cifra. Ninguna fuente del bloque da 15 minutos ni 12 horas.',
+      'Es el Cryptokey Routing de WireGuard: al enviar, AllowedIPs decide a qué par va cada paquete, como una tabla de rutas; al recibir, solo acepta del par los paquetes con origen en esa lista. No limita desde dónde llega el par (su extremo se aprende del último paquete autenticado), y WireGuard no negocia algoritmos: los tiene fijos.',
   },
 
   // ── op2m4 · SD-WAN ──────────────────────────────────────────────────────
@@ -405,16 +405,16 @@ export const OP2_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'understand',
     prompt:
-      '¿Cómo se llama el rasgo de una SD-WAN que consiste en salir a Internet desde la propia sede, sin pasar por la central?',
+      'En la RFC 10090, ¿qué describe el rasgo *Transport Augmentation* de una SD-WAN?',
     choices: [
-      'Transport Augmentation',
-      'Policy-Based Traffic Steering',
-      'Direct Internet Breakout',
-      'Performance-Based Forwarding',
+      'Salir a Internet desde la sede sin pasar por la central',
+      'Llevar cada aplicación por el camino que fija la política',
+      'Usar a la vez varios subyacentes, privados o públicos',
+      'Cambiar de camino según el retardo, la pérdida y el jitter',
     ],
     answer: 2,
     explain:
-      'La RFC 10090 §1 enumera cuatro rasgos: Transport Augmentation (varios subyacentes a la vez), Direct Internet Breakout (salida local a Internet), Policy-Based Traffic Steering (cada aplicación por el camino de la política) y Performance-Based Forwarding (según retardo, pérdida y jitter). En la WAN clásica, la sede pequeña sale a Internet a través de la central.',
+      'La RFC 10090 §1 llama Transport Augmentation a usar a la vez varios tipos de subyacente, privados o públicos, con lo que el respaldo deja de estar parado. Salir a Internet desde la sede es Direct Internet Breakout; llevar cada aplicación por el camino de la política, Policy-Based Traffic Steering; y elegir según retardo, pérdida y jitter, Performance-Based Forwarding.',
   },
   {
     id: 'ob-op2-027',
@@ -472,11 +472,11 @@ export const OP2_BANK: Question[] = [
       'Que el canal entre el Edge y el controlador sea seguro',
       'Que la configuración llegue solo por el MPLS, nunca por Internet',
       'Que el Edge pida la configuración por DHCP con una opción normalizada',
-      'Que un técnico de redes valide en persona el primer arranque',
+      'Que todo el tráfico de datos del Edge vaya cifrado en IPsec',
     ],
     answer: 0,
     explain:
-      'La RFC 10090 define el ZTP como aprovisionar y configurar equipos remotos sin intervención manual, y exige que el canal entre controlador y Edge, por donde llega esa configuración, sea seguro. Cómo se identifica el equipo o de dónde saca su primera dirección es cosa de cada fabricante. Exigir un técnico en persona contradice la idea misma de ZTP.',
+      'La RFC 10090 define el ZTP como aprovisionar y configurar equipos remotos sin intervención manual, y exige que el canal entre controlador y Edge, por donde llega esa configuración, sea seguro. Eso vale se cifre o no el tráfico de datos: cifrarlo todo en IPsec es la SD-WAN cifrada homogénea, una opción distinta. Cómo se identifica el equipo es cosa del fabricante.',
   },
   {
     id: 'ob-op2-031',
@@ -519,13 +519,13 @@ export const OP2_BANK: Question[] = [
     prompt: 'Sobre el formato del RD (Route Distinguisher), señale la afirmación FALSA.',
     choices: [
       'En el tipo 0, el administrador es un ASN de 2 bytes seguido de un número de 4',
-      'En el tipo 1, el administrador es un ASN de 4 bytes seguido de un número de 2',
+      'En el tipo 1, el administrador es una dirección IPv4 de 4 bytes seguida de un número de 4',
       'En el tipo 2, el administrador es un ASN de 4 bytes seguido de un número de 2',
       'Lleva un campo Type de 2 bytes y un campo Value de 6 bytes',
     ],
     answer: 1,
     explain:
-      'Es falsa: en el tipo 1 el administrador es una dirección IPv4 de 4 bytes seguida de un número de 2; el ASN de 4 bytes con un número de 2 es el tipo 2 (RFC 4364 §4.2). Lo demás es cierto: el tipo 0 combina un ASN de 2 bytes y un número de 4, y el RD tiene un Type de 2 bytes y un Value de 6.',
+      'Es falsa: en el tipo 1 la dirección IPv4 de 4 bytes va seguida de un número de 2, no de 4, porque el Value solo tiene 6 bytes (RFC 4364 §4.2). Lo demás es cierto: tipo 0, ASN de 2 bytes y número de 4; tipo 2, ASN de 4 bytes y número de 2; y Type de 2 bytes más Value de 6.',
   },
   {
     id: 'ob-op2-034',
@@ -580,30 +580,30 @@ export const OP2_BANK: Question[] = [
     cognitiveLevel: 'understand',
     prompt: 'Sobre la Red SARA y la conexión a ella, señale la afirmación FALSA.',
     choices: [
-      'Según el Portal, ofrece 100 Mbps en los ministerios y 10 Gbps en las comunidades',
+      'El subsistema interno del área de conexión es el que levanta la VPN con las demás sedes',
       'El área de conexión tiene estructura de DMZ, entre un subsistema externo y otro interno',
       'El área de conexión alberga DNS, correo, NTP, proxy y proxy inverso',
-      'Son Proveedores de Acceso los ministerios, las comunidades autónomas y los órganos constitucionales',
+      'Son Proveedores de Acceso los ministerios, las comunidades y ciudades autónomas y los órganos constitucionales',
     ],
     answer: 0,
     explain:
-      'Es falsa porque invierte las cifras: según la ficha del Portal de Administración Electrónica, son 10 Gbps en los ministerios y 100 Mbps en las comunidades autónomas. Lo demás sale de la NTI de 2011: el área de conexión es una DMZ entre dos subsistemas de seguridad con DNS, correo, NTP, proxy y proxy inverso, y esos son PAS, junto con las ciudades autónomas.',
+      'Es falsa: según la NTI de 2011 (§III.1), la VPN con las demás sedes la levanta el subsistema de seguridad externo, de modo que todo el tráfico que pasa por el operador va cifrado en túneles. Lo demás es cierto: el área de conexión es una DMZ entre un subsistema externo y otro interno, alberga los servicios básicos y esos son los PAS (§II.3).',
   },
   {
     id: 'ob-op2-038',
     domain: D,
     cognitiveLevel: 'analyze',
     prompt:
-      'Un informe afirma que «la red sTESTA fue sustituida por TESTA-ng». ¿Qué permiten decir las fuentes leídas?',
+      'Según la normativa española de la Red SARA, ¿qué es sTESTA?',
     choices: [
-      'Que es cierto: la NTI de requisitos de conexión de 2011 lo recoge',
-      'Que es cierto: la Comisión Europea dice que TESTA-ng sustituye a sTESTA',
-      'Que no: sTESTA es el nombre que recibe la Red SARA fuera de España',
-      'Nada: el BOE dice sTESTA, la Comisión dice TESTA y ninguna los relaciona',
+      'El nombre de la Red SARA en sus enlaces con otros Estados miembros',
+      'El subsistema de seguridad externo del área de conexión de un PAS',
+      'La red del operador que presta el transporte cifrado entre las sedes',
+      'Un tipo de punto de presencia, con conexión directa a la Red SARA',
     ],
     answer: 3,
     explain:
-      'El RD 4/2010 y la NTI de 2011 hablan de la red transeuropea sTESTA; la página de la Comisión describe TESTA y su nueva generación sin mencionar sTESTA. Ninguna fuente leída relaciona los dos nombres, así que no puede afirmarse que uno sustituya al otro. Tampoco es sTESTA otro nombre de la Red SARA: la NTI la cuenta como un punto de presencia distinto.',
+      'La NTI de requisitos de conexión (§II.1) cuenta la red sTESTA entre los tipos de punto de presencia, sedes con conexión directa a la Red SARA, junto a los PAS y el CPD de SARA; el ENI la cita como «la red transeuropea sTESTA». No es otro nombre de la Red SARA, y el subsistema externo es una pieza del área de conexión.',
   },
   {
     id: 'ob-op2-039',

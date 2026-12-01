@@ -35,7 +35,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la cuarta: el artículo 3 dice que, si el análisis de riesgos del artículo 24 del RGPD o la EIPD piden medidas más exigentes que el ENS, prevalecen esas. Las demás son ciertas: base legal en el artículo 156.2 de la Ley 40/2015 con derogación del RD 3/2010, Real Decreto-ley 7/2022 para el 5G (art. 2.4) y cadena de suministro según el análisis de riesgos (art. 2.3).',
+      'Lo falso: el artículo 3 dice que, si el análisis de riesgos del artículo 24 del RGPD o la EIPD piden medidas más exigentes que el ENS, prevalecen esas. Las demás son ciertas: base legal en el artículo 156.2 de la Ley 40/2015 con derogación del RD 3/2010, Real Decreto-ley 7/2022 para el 5G (art. 2.4) y cadena de suministro según el análisis de riesgos (art. 2.3).',
   },
   {
     id: 'ob-op6-003',
@@ -61,7 +61,7 @@ export const OP6_BANK: Question[] = [
       'Cuando un servicio sujeto al ENS está externalizado, ¿qué debe designar la organización que lo presta, salvo causa justificada y documentada?',
     choices: [
       'Un responsable del sistema propio, que sustituye al de la entidad contratante',
-      'Un POC, punto o persona de contacto, para la seguridad',
+      'Un POC, punto o persona de contacto para la seguridad del servicio que presta',
       'Un delegado de protección de datos dedicado en exclusiva a ese contrato',
       'Un comité de seguridad paritario con representantes de la entidad contratante',
     ],
@@ -94,7 +94,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: las líneas de defensa, con medidas «de naturaleza organizativa, física y lógica», son el artículo 9; el 8 desarrolla la prevención, detección, respuesta y conservación. Las demás son ciertas: el 6 descarta la «actuación puntual o tratamiento coyuntural», el 7 habla de una «actividad continua y permanentemente actualizada» y el 10 junta dos principios.',
+      'Lo falso: las líneas de defensa, con medidas «de naturaleza organizativa, física y lógica», son el artículo 9; el 8 desarrolla la prevención, detección, respuesta y conservación. Las demás son ciertas: el 6 descarta la «actuación puntual o tratamiento coyuntural», el 7 habla de una «actividad continua y permanentemente actualizada» y el 10 junta dos principios.',
   },
 
   // ── op6m2 · Categorizar un sistema ───────────────────────────────────────
@@ -112,7 +112,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 0,
     explain:
-      'En cada dimensión se toma el mayor nivel de las informaciones y servicios: C MEDIO por los datos del alumnado e I MEDIO por las actas. Con alguna dimensión en MEDIO y ninguna en ALTO, la categoría es MEDIA. La disponibilidad sigue en BAJO, porque la categoría no altera las dimensiones que no influyeron (anexo I, 4.2). Quedarse con el menor nivel es el error de la tercera opción.',
+      'En cada dimensión se toma el mayor nivel de las informaciones y servicios: C MEDIO por los datos del alumnado e I MEDIO por las actas. Con alguna dimensión en MEDIO y ninguna en ALTO, la categoría es MEDIA. La disponibilidad sigue en BAJO, porque la categoría no altera las dimensiones que no influyeron (anexo I, 4.2). Tomar el menor nivel lleva, por error, a BÁSICA.',
   },
   {
     id: 'ob-op6-008',
@@ -143,7 +143,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: el «daño significativo» en los activos es un rasgo del nivel MEDIO; el ALTO exige un daño «muy grave, e incluso irreparable». Las demás son ciertas: BAJO es «perjuicio limitado», el incumplimiento formal «subsanable» es BAJO y el anexo I fundamenta la categoría en el impacto sobre objetivos, activos y conformidad con el ordenamiento jurídico.',
+      'Lo falso: el «daño significativo» en los activos es un rasgo del nivel MEDIO; el ALTO exige un daño «muy grave, e incluso irreparable». Las demás son ciertas: BAJO es «perjuicio limitado», el incumplimiento formal «subsanable» es BAJO y el anexo I fundamenta la categoría en el impacto sobre objetivos, activos y conformidad con el ordenamiento jurídico.',
   },
   {
     id: 'ob-op6-010',
@@ -223,7 +223,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la cuarta: op.exp.5, Gestión de cambios, va por categoría y figura como «n.a.» en BÁSICA; aplica en MEDIA y suma R1 en ALTA. Las demás son ciertas: mp.eq.2 se rige por la dimensión A y empieza en MEDIO, op.ext.3 solo aplica en ALTA y op.pl.5 empieza en MEDIA.',
+      'Lo falso: op.exp.5, Gestión de cambios, va por categoría y figura como «n.a.» en BÁSICA; aplica en MEDIA y suma R1 en ALTA. Las demás son ciertas: mp.eq.2 se rige por la dimensión A y empieza en MEDIO, op.ext.3 solo aplica en ALTA y op.pl.5 empieza en MEDIA.',
   },
   {
     id: 'ob-op6-015',
@@ -239,7 +239,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'Las dos medidas se exigen por la dimensión D, no por la categoría. mp.if.5, Protección frente a incendios, aplica en todos los niveles; mp.if.6, Protección frente a inundaciones, es «n.a.» en BAJO y aplica desde MEDIO. La primera opción tienta porque el sistema es MEDIA, pero la categoría no cambia el nivel de una dimensión que no influyó en ella.',
+      'Las dos medidas se exigen por la dimensión D, no por la categoría. mp.if.5, Protección frente a incendios, aplica en todos los niveles; mp.if.6, Protección frente a inundaciones, es «n.a.» en BAJO y aplica desde MEDIO. Que las dos apliquen tienta porque el sistema es MEDIA, pero la categoría no cambia el nivel de una dimensión que no influyó en ella.',
   },
   {
     id: 'ob-op6-016',
@@ -255,7 +255,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'El R2 de mp.info.6 pide que al menos una copia esté «en lugar diferente», y se suma a R1, las pruebas de recuperación, cuando D es ALTO; por eso la primera opción tienta, pero es el otro refuerzo. La periodicidad y la retención las fija la normativa interna, no el anexo, y los algoritmos autorizados por el CCN son un refuerzo de mp.info.3, Firma electrónica.',
+      'El R2 de mp.info.6 pide que al menos una copia esté «en lugar diferente», y se suma a R1, las pruebas de recuperación, cuando D es ALTO; por eso las pruebas de recuperación tientan, pero son el otro refuerzo. La periodicidad y la retención las fija la normativa interna, no el anexo, y los algoritmos autorizados por el CCN son un refuerzo de mp.info.3, Firma electrónica.',
   },
   {
     id: 'ob-op6-017',
@@ -281,12 +281,12 @@ export const OP6_BANK: Question[] = [
     choices: [
       'Las compensatorias sustituyen a una medida del anexo II y las aprueba el responsable de la seguridad',
       'Los refuerzos opcionales se aplican como medidas adicionales si el análisis de riesgos lo recomienda',
-      'Las complementarias son las que el responsable de la seguridad añade a cualquier sistema del ENS',
+      'Las complementarias son las que el art. 28.3 permite aprobar en sustitución de una medida del anexo II',
       'Las medidas del anexo II son mínimos exigibles que el responsable de la seguridad puede ampliar',
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: «medidas complementarias de seguridad» solo aparece en el artículo 2.2, para los sistemas que tratan información clasificada. Lo que el responsable de la seguridad añade a lo mínimo son medidas adicionales (art. 28.2), igual que los refuerzos opcionales del apartado 2.6.e. Las compensatorias sustituyen a una medida y las aprueba el responsable de la seguridad (art. 28.3).',
+      'Lo falso es lo que se dice de las complementarias: el artículo 28.3 regula las compensatorias, que sustituyen a una medida del anexo II con aprobación del responsable de la seguridad. «Medidas complementarias de seguridad» solo aparece en el artículo 2.2, para los sistemas con información clasificada. Lo demás es cierto: adicionales por el artículo 28.2 y el apartado 2.6.e, y medidas del anexo II como mínimos ampliables.',
   },
 
   // ── op6m4 · Conformidad, auditoría e incidentes ──────────────────────────
@@ -298,13 +298,13 @@ export const OP6_BANK: Question[] = [
       'Según el glosario del anexo IV, ¿quién firma el Distintivo de Certificación de Conformidad, que se emite en formato PDF-A?',
     choices: [
       'La entidad responsable del sistema certificado',
-      'La entidad de certificación',
+      'La entidad que ha auditado el sistema y emitido el certificado',
       'El responsable de la seguridad de la entidad',
       'El Centro Criptológico Nacional (CCN)',
     ],
     answer: 1,
     explain:
-      'El anexo IV define dos distintivos en formato PDF-A: el de Certificación de Conformidad, firmado por la entidad de certificación, y el de Declaración de Conformidad, firmado o sellado por la entidad responsable del sistema. La primera opción tienta porque corresponde al distintivo de la autoevaluación de los sistemas de categoría BÁSICA. Ninguno de los dos lo firma el CCN.',
+      'El anexo IV define dos distintivos en formato PDF-A: el de Certificación de Conformidad, firmado por la entidad de certificación, y el de Declaración de Conformidad, firmado o sellado por la entidad responsable del sistema. La entidad responsable del sistema tienta, pero firma el distintivo de la autoevaluación de los sistemas de categoría BÁSICA. Ninguno de los dos lo firma el CCN.',
   },
   {
     id: 'ob-op6-020',
@@ -319,7 +319,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: el plazo para cerrar las no conformidades mayores de un sistema ya certificado es de «seis meses»; si no se cierran, el certificado se revoca y se retira el distintivo. Tres meses es la prórroga por fuerza mayor de la auditoría ordinaria (art. 31). Las demás son ciertas: tres tipos de hallazgo, certificado en suspenso y extraordinaria «en un plazo no superior a seis meses».',
+      'Lo falso: el plazo para cerrar las no conformidades mayores de un sistema ya certificado es de «seis meses»; si no se cierran, el certificado se revoca y se retira el distintivo. Tres meses es la prórroga por fuerza mayor de la auditoría ordinaria (art. 31). Las demás son ciertas: tres tipos de hallazgo, certificado en suspenso y extraordinaria «en un plazo no superior a seis meses».',
   },
   {
     id: 'ob-op6-021',
@@ -335,7 +335,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'El anexo III (2.1) dice que la BÁSICA no necesita auditoría: basta una autoevaluación documentada del personal que administra el sistema, o en quien se delegue, que analiza el responsable de la seguridad (en el Consorcio, la Unidad) y que eleva sus conclusiones al responsable del sistema. Invertir los papeles es la primera trampa; la entidad de certificación es propia de MEDIA y ALTA.',
+      'El anexo III (2.1) dice que la BÁSICA no necesita auditoría: basta una autoevaluación documentada del personal que administra el sistema, o en quien se delegue, que analiza el responsable de la seguridad (en el Consorcio, la Unidad) y que eleva sus conclusiones al responsable del sistema. Invertir los papeles es la trampa más tentadora; la entidad de certificación es propia de MEDIA y ALTA.',
   },
   {
     id: 'ob-op6-022',
@@ -382,7 +382,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la cuarta: en la tabla del anexo del RD 43/2021, la notificación final de un MUY ALTO es a los 40 días, con intermedia a las 72 horas; los 20 días son del nivel CRÍTICO. Las demás son ciertas: ESPDEF-CERT para Defensa (art. 11 del RDL), resolución sin multa para las administraciones (art. 40) y plataforma disponible «todas las horas del día y todos los días del año».',
+      'Lo falso: en la tabla del anexo del RD 43/2021, la notificación final de un MUY ALTO es a los 40 días, con intermedia a las 72 horas; los 20 días son del nivel CRÍTICO. Las demás son ciertas: ESPDEF-CERT para Defensa (art. 11 del RDL), resolución sin multa para las administraciones (art. 40) y plataforma disponible «todas las horas del día y todos los días del año».',
   },
 
   // ── op6m5 · Protección de datos en la administración ─────────────────────
@@ -430,7 +430,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: según el artículo 64 de la LOPDGDD, el procedimiento sancionador se resuelve en «doce meses» desde el acuerdo de inicio; los «seis meses» son del procedimiento por derechos no atendidos. Las demás son ciertas: consulta previa en ocho semanas más seis (art. 36 del RGPD) y reclamación previa ante el DPD en dos meses, o en uno si la remite la autoridad (art. 37 LOPDGDD).',
+      'Lo falso: según el artículo 64 de la LOPDGDD, el procedimiento sancionador se resuelve en «doce meses» desde el acuerdo de inicio; los «seis meses» son del procedimiento por derechos no atendidos. Las demás son ciertas: consulta previa en ocho semanas más seis (art. 36 del RGPD) y reclamación previa ante el DPD en dos meses, o en uno si la remite la autoridad (art. 37 LOPDGDD).',
   },
   {
     id: 'ob-op6-028',
@@ -446,7 +446,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'El artículo 33.5 de la LOPDGDD permite atribuir el encargo mediante una norma reguladora con el contenido del 28.3 del RGPD, pero solo a órganos de la AGE, de una comunidad autónoma o de una entidad local, o a organismos vinculados o dependientes. Con una empresa privada, el encargo va por contrato. La primera opción tienta porque acierta el contenido, pero no el destinatario.',
+      'El artículo 33.5 de la LOPDGDD permite atribuir el encargo mediante una norma reguladora con el contenido del 28.3 del RGPD, pero solo a órganos de la AGE, de una comunidad autónoma o de una entidad local, o a organismos vinculados o dependientes. Con una empresa privada, el encargo va por contrato. La norma con el contenido del 28.3 tienta porque acierta el contenido, pero no el destinatario.',
   },
   {
     id: 'ob-op6-029',
@@ -478,7 +478,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Es falsa la tercera: el artículo 37.7 del RGPD obliga a publicar los datos de contacto del DPD y, además, a comunicarlos a la autoridad de control. Las demás son ciertas: un DPD único para varias autoridades u organismos (art. 37.3), de plantilla o por contrato de servicios (art. 37.6) y rendición de cuentas «al más alto nivel jerárquico» (art. 38).',
+      'Lo falso: el artículo 37.7 del RGPD obliga a publicar los datos de contacto del DPD y, además, a comunicarlos a la autoridad de control. Las demás son ciertas: un DPD único para varias autoridades u organismos (art. 37.3), de plantilla o por contrato de servicios (art. 37.6) y rendición de cuentas «al más alto nivel jerárquico» (art. 38).',
   },
 
   // ── op6m6 · Gobierno de la seguridad ─────────────────────────────────────
@@ -507,7 +507,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la cuarta: org.1 a org.4 aplican en las tres categorías, también en BÁSICA. Las demás son ciertas: op.pl.2 suma en ALTA el R2, un SGSI con actualización y aprobación periódica; el R2 de op.mon.2 mide la eficiencia «en términos de horas y presupuesto»; y el R1 de org.3 es la validación de los procedimientos por la autoridad correspondiente.',
+      'Lo falso: org.1 a org.4 aplican en las tres categorías, también en BÁSICA. Las demás son ciertas: op.pl.2 suma en ALTA el R2, un SGSI con actualización y aprobación periódica; el R2 de op.mon.2 mide la eficiencia «en términos de horas y presupuesto»; y el R1 de org.3 es la validación de los procedimientos por la autoridad correspondiente.',
   },
   {
     id: 'ob-op6-033',
@@ -572,7 +572,7 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 1,
     explain:
-      'Es falsa la segunda: el artículo 5 bis exige que la cartera europea de identidad digital tenga nivel de seguridad «alto», no sustancial. Las demás son ciertas: el artículo 8 fija los niveles bajo, sustancial y alto; cada Estado debe proporcionar «al menos una» cartera; y el artículo 45 obliga a los navegadores a reconocer los certificados cualificados de autenticación de sitios web.',
+      'Lo falso: el artículo 5 bis exige que la cartera europea de identidad digital tenga nivel de seguridad «alto», no sustancial. Las demás son ciertas: el artículo 8 fija los niveles bajo, sustancial y alto; cada Estado debe proporcionar «al menos una» cartera; y el artículo 45 obliga a los navegadores a reconocer los certificados cualificados de autenticación de sitios web.',
   },
   {
     id: 'ob-op6-037',
@@ -581,13 +581,13 @@ export const OP6_BANK: Question[] = [
     prompt: '¿Qué norma derogó la Ley 6/2020, de servicios electrónicos de confianza?',
     choices: [
       'La Ley 59/2003, de firma electrónica',
-      'La Ley 11/2007, de acceso electrónico de los ciudadanos a los servicios públicos',
-      'La Ley Orgánica 15/1999, de protección de datos de carácter personal',
+      'La Ley 11/2007, de acceso electrónico de los ciudadanos',
+      'La Ley Orgánica 15/1999, de protección de datos',
       'El Real Decreto 3/2010, que regulaba el anterior Esquema Nacional de Seguridad',
     ],
     answer: 0,
     explain:
-      'La Ley 6/2020, en vigor desde el 13-11-2020, derogó la Ley 59/2003, de firma electrónica, y completa el Reglamento eIDAS sin repetirlo. Las otras normas también están derogadas, pero no por ella: el RD 3/2010 lo derogó el Real Decreto 311/2022, y la Ley 11/2007 y la Ley Orgánica 15/1999 fueron sustituidas por leyes posteriores de procedimiento y de protección de datos.',
+      'La Ley 6/2020, en vigor desde el 13-11-2020, derogó la Ley 59/2003, de firma electrónica, y completa el Reglamento eIDAS sin repetirlo. El RD 3/2010 lo derogó el Real Decreto 311/2022, y la Ley 11/2007 y la Ley Orgánica 15/1999 también están derogadas, pero las derogaron normas posteriores, no la Ley 6/2020.',
   },
   {
     id: 'ob-op6-038',
@@ -629,6 +629,6 @@ export const OP6_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Es falsa la cuarta: el artículo 21 del RD 203/2021 dice que la verificación del CSV en la sede es «directo y gratuito». Las demás son ciertas: el DNI electrónico acredita la identidad y permite firmar (disposición adicional tercera de la Ley 6/2020), los certificados de empleado público «serán cualificados» (art. 22 del RD 203/2021) y el artículo 27.3.c de la Ley 39/2015 prevé ese código.',
+      'Lo falso: el artículo 21 del RD 203/2021 dice que la verificación del CSV en la sede es «directo y gratuito». Las demás son ciertas: el DNI electrónico acredita la identidad y permite firmar (disposición adicional tercera de la Ley 6/2020), los certificados de empleado público «serán cualificados» (art. 22 del RD 203/2021) y el artículo 27.3.c de la Ley 39/2015 prevé ese código.',
   },
 ];

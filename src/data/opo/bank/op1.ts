@@ -232,7 +232,7 @@ export const OP1_BANK: Question[] = [
     ],
     answer: 3,
     explain:
-      'Se parte la MAC en dos mitades (00:00:5e y 00:53:10), se insertan los bytes ff:fe entre ellas y se invierte el séptimo bit del primer byte, que pasa de 00 a 02: 0200:5eff:fe00:5310. La primera opción olvida invertir ese bit, que es el fallo más habitual; las otras colocan ff:fe en otro sitio o en otro orden.',
+      'Se parte la MAC en dos mitades (00:00:5e y 00:53:10), se insertan los bytes ff:fe entre ellas y se invierte el séptimo bit del primer byte, que pasa de 00 a 02: 0200:5eff:fe00:5310. 0000:5eff:fe00:5310 olvida invertir ese bit, que es el fallo más habitual; las otras colocan ff:fe en otro sitio o en otro orden.',
   },
 
   // ── op1m3 · Conmutación, STP, VLAN y 802.1Q ──────────────────────────────
@@ -265,7 +265,7 @@ export const OP1_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'Con hello de 2 s, forward delay de 15 s y max age de 20 s, el STP original tarda entre 30 y 50 segundos en volver a reenviar tras un cambio. Converger en pocos segundos o menos es justo la mejora de RSTP (802.1w), gracias a la negociación directa entre vecinos y a los puertos de borde, y por eso tienta la primera opción.',
+      'Con hello de 2 s, forward delay de 15 s y max age de 20 s, el STP original tarda entre 30 y 50 segundos en volver a reenviar tras un cambio. Converger en pocos segundos o menos es justo la mejora de RSTP (802.1w), gracias a la negociación directa entre vecinos y a los puertos de borde, y por eso tientan los 2 a 6 segundos.',
   },
   {
     id: 'ob-op1-019',
@@ -348,18 +348,17 @@ export const OP1_BANK: Question[] = [
   {
     id: 'ob-op1-024',
     domain: D,
-    cognitiveLevel: 'apply',
-    prompt:
-      'El CPD de otra organización sigue un diseño spine-leaf con cuatro conmutadores spine. ¿Qué se cumple entre dos servidores conectados a hojas distintas?',
+    cognitiveLevel: 'understand',
+    prompt: '¿Por qué se prefiere el diseño spine-leaf en el CPD?',
     choices: [
-      'Hay un único camino activo, porque el árbol de expansión bloquea los demás',
-      'Hay cuatro caminos de igual coste, y todos pasan por hoja, spine y hoja',
-      'Hay cuatro caminos, pero el número de saltos depende de qué hojas sean',
-      'Hay dos caminos, porque cada hoja se conecta solo a dos de los cuatro spines',
+      'Porque es el estándar IEEE que sustituye al modelo jerárquico de tres capas',
+      'Porque domina el tráfico entre servidores y todos quedan a la misma distancia',
+      'Porque concentra todo el tráfico en un único núcleo que aplica el filtrado',
+      'Porque elimina el encaminamiento entre los servidores del centro de datos',
     ],
     answer: 1,
     explain:
-      'En spine-leaf cada hoja se conecta a todos los spines y no hay enlaces hoja-hoja ni spine-spine, así que entre dos hojas hay tantos caminos de igual coste como spines, cuatro, y todos tienen la misma longitud: hoja, spine, hoja. La opción de los saltos variables describe una red sin ese patrón; conectar cada hoja a solo dos spines rompe el diseño.',
+      'En un CPD el tráfico dominante es el que va de servidor a servidor, y en spine-leaf cada hoja se une a todas las espinas: dos servidores cualesquiera quedan a la misma distancia, con tantos caminos de igual coste como espinas. Lo del estándar IEEE tienta, pero spine-leaf es un patrón de diseño, no un estándar, y no tiene un núcleo único que filtre.',
   },
 
   // ── op1m4 · Encaminamiento: estático, OSPF, BGP, VRRP ────────────────────
@@ -410,11 +409,11 @@ export const OP1_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'apply',
     prompt:
-      'El encaminador central del Consorcio tiene estas rutas: `0.0.0.0/0` por wan0; `10.20.0.0/16` por core0; `10.20.12.0/24` por core1; `10.20.12.128/25` por core2; `10.20.12.192/26` por lan3; `10.20.40.0/22` por core3. ¿Por dónde sale un paquete con destino `10.20.13.5`?',
-    choices: ['Por core0', 'Por core1', 'Por core3', 'Por wan0'],
+      'Supuesto: un encaminador tiene estas rutas: `0.0.0.0/0` por wan0; `10.20.0.0/16` por core0; `10.20.72.0/21` por cpd0; `10.20.76.0/22` por cpd1; `10.20.78.0/24` por cpd2. ¿Por dónde sale un paquete con destino `10.20.79.10`?',
+    choices: ['Por cpd1', 'Por cpd0', 'Por cpd2', 'Por core0'],
     answer: 0,
     explain:
-      '10.20.13.5 no pertenece a 10.20.12.0/24, que acaba en 10.20.12.255, ni a sus subredes /25 y /26, ni a 10.20.40.0/22. Solo la contienen 10.20.0.0/16 y la ruta por defecto, y gana el /16 por ser más largo: sale por core0. core1 tienta por el parecido del tercer octeto; wan0 solo se usa fuera de 10.20.0.0/16.',
+      '10.20.79.10 está en 10.20.0.0/16, en 10.20.72.0/21 (de .72.0 a .79.255) y en 10.20.76.0/22 (de .76.0 a .79.255), pero no en 10.20.78.0/24, que acaba en 10.20.78.255. Gana el /22, el prefijo más largo que la contiene: sale por cpd1. cpd2 tienta por ser el más específico de la tabla, pero no contiene la dirección.',
   },
   {
     id: 'ob-op1-029',
@@ -424,7 +423,7 @@ export const OP1_BANK: Question[] = [
       'Supuesto: en el encaminador de la sede que da salida a Internet se introduce en OSPF la ruta por defecto estática hacia el operador, para que la aprendan los demás encaminadores. ¿Qué papel adquiere en OSPF y con qué tipo de LSA anuncia esa ruta?',
     choices: [
       'ABR, con un LSA tipo 5 externo',
-      'ABR, con un LSA tipo 4 de resumen de ASBR',
+      'ABR, con un LSA tipo 3 de resumen',
       'ASBR, con un LSA tipo 3 de resumen',
       'ASBR, con un LSA tipo 5 externo',
     ],
@@ -440,7 +439,7 @@ export const OP1_BANK: Question[] = [
     choices: [
       'Los vecinos no se descubren solos: se configuran de forma explícita',
       'Las sesiones entre vecinos se establecen sobre TCP, en el puerto 179',
-      'El número de sistema autónomo tiene siempre 16 bits',
+      'El número de sistema autónomo es un campo de 16 bits',
       'Un encaminador que ve su propio AS en el AS_PATH descarta el anuncio',
     ],
     answer: 2,
@@ -520,7 +519,7 @@ export const OP1_BANK: Question[] = [
     ],
     answer: 2,
     explain:
-      'La rejilla de frecuencias de DWDM, la variante densa con la que se ilumina la fibra oscura, está en la UIT-T G.694.1; la de CWDM, con canales separados 20 nm, en la G.694.2. La primera opción invierte los números y es la confusión más habitual. Son dos recomendaciones hermanas, no una sola con dos separaciones.',
+      'La rejilla de frecuencias de DWDM, la variante densa con la que se ilumina la fibra oscura, está en la UIT-T G.694.1; la de CWDM, con canales separados 20 nm, en la G.694.2. Asignar la G.694.2 a DWDM invierte los números y es la confusión más habitual. Son dos recomendaciones hermanas, no una sola con dos separaciones.',
   },
   {
     id: 'ob-op1-036',

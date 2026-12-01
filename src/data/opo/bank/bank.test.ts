@@ -85,6 +85,15 @@ describe('opo exam bank', () => {
     expect(longest, `${b} key is the unique longest option`).toBeLessThanOrEqual(Math.floor(mine.length * 0.25));
   });
 
+  it('never refers to an option by its position (the mock shuffles them)', () => {
+    const POSITIONAL =
+      /\b(primera|segunda|tercera|cuarta|última|ultima)s?\s+(opci[oó]n|respuesta|alternativa)|\bopci[oó]n\s+[A-D]\b|\b(la|las)\s+(dos|tres)\s+primeras\b|\bes\s+falsa\s+la\s+(primera|segunda|tercera|cuarta|última)\b|\(\s*[A-D]\s*\)|\b[A-D]\)/;
+    for (const q of OPO_BANK) {
+      expect(POSITIONAL.test(q.explain), `${q.id} explain: ${q.explain}`).toBe(false);
+      expect(POSITIONAL.test(q.prompt), `${q.id} prompt`).toBe(false);
+    }
+  });
+
   it('a full mock is drawn only from the reserved bank', () => {
     for (const seed of ['a', 'b', 'c']) {
       const qs = sampleExam('opo', opo.exam.full.n, seed);
