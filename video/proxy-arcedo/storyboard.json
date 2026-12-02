@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 302,
+  "targetTotalSec": 496,
   "chapters": [
     {
       "n": 1,
@@ -15,6 +15,10 @@
     },
     {
       "n": 3,
+      "title": "Cómo se habla con el proxy"
+    },
+    {
+      "n": 4,
       "title": "Por dónde salir"
     }
   ],
@@ -37,9 +41,9 @@
       "id": "s02-toma",
       "chapter": 1,
       "title": "El telefonillo",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "La toma con un candado y el rótulo «puerto sin autorizar» (`closed`). Por el cable solo cruzan unas tramas pequeñas rotuladas «EAPOL · EAP sobre LAN»; el resto (una petición «DHCPDISCOVER») rebota en el conmutador (`talk`). Rótulo «IEEE 802.1X (edición 2020) · control de acceso a la red basado en puerto» (`std`). La imagen, rotulada «imagen · no es el Consorcio»: el portal de un edificio con telefonillo; desde la calle solo sale la voz por la rejilla (`intercom`) y la puerta, cerrada, espera la señal de arriba (`door`). Encima del portal y del esquema de red, tres rótulos que entran uno a uno: «suplicante (supplicant; peer en EAP) · el puesto» (`supp`), «autenticador · el conmutador de acceso de la planta» (`auth`) y «servidor de autenticación · servidor RADIUS del CPD · 10.20.72.60» (`server`); entre el puesto y el conmutador, «EAPOL»; entre el conmutador y el servidor, «RADIUS». Llega «Access-Accept» y el candado se abre: «puerto autorizado» (`open`). El conmutador recibe además «VLAN 10 Usuarios» y la toma queda en ella; nota pequeña «con Access-Reject, el puerto sigue sin dar acceso» (`vlan`). Rótulo final: «el autenticador no decide: pasa la pregunta y aplica la respuesta» (`sum`)",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "La toma con un candado y el rótulo «puerto sin autorizar» (`closed`). Por el cable solo cruzan unas tramas pequeñas rotuladas «EAPOL · EAP sobre LAN»; el resto (una petición «DHCPDISCOVER») rebota en el conmutador (`talk`). Rótulo «IEEE 802.1X (edición 2020) · control de acceso a la red basado en puerto» (`std`). La imagen, rotulada «imagen · no es el Consorcio»: el portal de un edificio con telefonillo; desde la calle solo sale la voz por la rejilla (`intercom`) y la puerta, cerrada, espera la señal de arriba (`door`). Encima del portal y del esquema de red, tres rótulos que entran uno a uno: «suplicante (supplicant; peer en EAP) · el puesto» (`supp`), «autenticador · el conmutador de acceso de la planta» (`auth`) y «servidor de autenticación · servidor RADIUS del CPD · 10.20.72.60» (`server`); entre el puesto y el conmutador, «EAPOL»; entre el conmutador y el servidor, «RADIUS · UDP · 1812 autenticación · 1813 contabilidad» (`ports`). Llega «Access-Accept» y el candado se abre: «puerto autorizado» (`open`). El conmutador recibe además «VLAN 10 Usuarios» y la toma queda en ella; nota pequeña «con Access-Reject, el puerto sigue sin dar acceso» (`vlan`). El «Access-Accept» se abre y enseña tres renglones, sin valores: «Tunnel-Type · es una VLAN», «Tunnel-Medium-Type · en qué medio» y «Tunnel-Private-Group-ID · cuál», con «RFC 3580 §3.31» (`attrs`). Rótulo final: «el autenticador no decide: pasa la pregunta y aplica la respuesta» (`sum`)",
       "requiredCues": [
         "closed",
         "talk",
@@ -49,18 +53,20 @@
         "supp",
         "auth",
         "server",
+        "ports",
         "open",
         "vlan",
+        "attrs",
         "sum"
       ]
     },
     {
       "id": "s03-p1",
       "chapter": 1,
-      "title": "Antes de identificarse",
+      "title": "Dos tramos",
       "targetSec": 37,
       "wordBudget": 78,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo» (campo `tag`): el panel de pregunta tapa la escena, así que el fondo se queda quieto (la toma con su candado, a media luz, sin texto). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (solo EAPOL) y en `trap-1` la trampa (la petición DHCP). Vuelve la toma cerrada con las tramas EAPOL cruzando y la petición de dirección esperando fuera: «primero la autenticación, después el DHCP» (`rule-a`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo» (campo `tag`): el panel de pregunta tapa la escena, así que el fondo se queda quieto (la toma con su candado, a media luz, sin texto). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (EAPOL y después RADIUS) y en `trap-1` la trampa (RADIUS en los dos). Vuelve el esquema de s02 con el puesto, el conmutador y el servidor, y cada tramo con su rótulo, «EAPOL» y «RADIUS» (`rule-a`), y entra la tarjeta",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -104,18 +110,83 @@
       ]
     },
     {
-      "id": "s06-pac",
+      "id": "s06-habla",
       "chapter": 3,
+      "title": "Qué se le dice al recadero",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "Vuelve el recadero de s04, con «proxy directo» debajo (`back`), y un bocadillo vacío que la persona tiene que rellenar (`say`). La imagen, rotulada «imagen · no es el Consorcio»: la persona dentro de una papelería, con el bocadillo «un cuaderno» (`shop`); al lado, la misma persona con el recadero y el bocadillo «un cuaderno, de la papelería de la plaza» (`errand`). Debajo, dos líneas de petición, rotuladas «web sin cifrar (HTTP) · ejemplo»: hablando con el servidor, «GET /horarios HTTP/1.1», con la ruta resaltada (`path`); hablando con el proxy, «GET http://biblioteca.example/horarios HTTP/1.1», con la URL entera resaltada; bajo cada una, en gris, «Host: biblioteca.example»; y el rótulo «absolute-form · RFC 9112 §3.2.2 · con HTTPS, CONNECT servidor:puerto» (`absolute`), y entra la tarjeta. El recadero, antes de salir, levanta la mano: «¿quién me manda?» (`who-sends`); del proxy al navegador, «407 Proxy Authentication Required · Proxy-Authenticate», con la nota «si el proxy exige credenciales» (`code`). La petición sale otra vez con «Proxy-Authorization», que se queda en el proxy (`repeat`). Más allá del proxy, el servidor web: «401 · Authorization» (`origin`). Las dos parejas quedan en dos columnas, «pregunta el proxy» y «pregunta el servidor web» (`ask`)",
+      "requiredCues": [
+        "back",
+        "say",
+        "shop",
+        "errand",
+        "path",
+        "absolute",
+        "who-sends",
+        "code",
+        "repeat",
+        "origin",
+        "ask"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "Dos números seguidos",
+      "targetSec": 40,
+      "wordBudget": 87,
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio»: el fondo se queda quieto (navegador, proxy y servidor en fila, a media luz, sin texto). Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el proxy ha aceptado la credencial y ahora la pide el servidor web) y en `trap-3` la trampa (el proxy la ha rechazado). Vuelven las dos columnas de s06, y cada número sale de quien lo envía: «el número dice quién pregunta» (`rule-c`), y entra la tarjeta",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s08-pac",
+      "chapter": 4,
       "title": "La lista de encargos",
-      "targetSec": 52,
-      "wordBudget": 140,
-      "goal": "Un navegador con una URL a medio escribir y dos caminos, «directo» y «por el proxy» (`how`). Un archivo rotulado «proxy.pac · JavaScript · FindProxyForURL(url, host)» que se consulta antes de cada petición (`pac`); su contenido simplificado, del archivo del Consorcio: nombres sin dominio, «.ad.arcedo.example» y «10.20.*» devuelven «DIRECT», y lo demás, «PROXY 10.20.72.50:8080» (`rules`). La imagen, rotulada «imagen · no es el Consorcio»: una lista de encargos en un corcho, con marcas de «lo hago yo» y «al recadero» (`list`). Rótulo «archivo PAC (Proxy Auto-Config) · sin norma IETF: lo creó Netscape · en el Consorcio, cada navegador recibe la URL concreta, servidor interno del Servicio de Informática y Comunicaciones» (`name`). Después, un navegador que busca solo (`wpad`): «1 · DHCP, opción 252 · 2 · SLP · 3 · DNS», y en DNS los nombres que se acortan, «wpad.development.foo.com · wpad.foo.com» (ejemplo del borrador), con un ping en cada intento (`ping`). Rótulo «WPAD · draft-ietf-wrec-wpad-01 · julio de 1999 · caducó en enero de 2000 sin llegar a RFC · 252, en el rango de uso privado de la IANA» (`draft`). La imagen de la lista vuelve: alguien desconocido entrega otra lista (`risk`) y todas las flechas de navegación se tuercen hacia su equipo, «quien controla el PAC decide por dónde sale toda la navegación (§9 del borrador)» (`fake`). En el Consorcio: «wpad.ad.arcedo.example» y, al no encontrarlo, «wpad.arcedo.example», marcado «zona pública · proveedor de DNS externo»; sello «Consorcio: sin WPAD · PAC con URL concreta» (`arcedo`)",
+      "targetSec": 50,
+      "wordBudget": 135,
+      "goal": "Un navegador con una URL a medio escribir y dos caminos, «directo» y «por el proxy» (`how`). Un archivo rotulado «proxy.pac · JavaScript · FindProxyForURL(url, host)» que se consulta antes de cada petición (`pac`); su contenido simplificado, del archivo del Consorcio: nombres sin dominio, «.ad.arcedo.example» y «10.20.*» devuelven «DIRECT», y lo demás, «PROXY 10.20.72.50:8080» (`rules`). La imagen, rotulada «imagen · no es el Consorcio»: una lista de encargos en un corcho, con marcas de «lo hago yo» y «al recadero» (`list`). Rótulo «archivo PAC (Proxy Auto-Config) · sin norma IETF: lo creó Netscape · en el Consorcio, cada navegador recibe la URL concreta, servidor interno del Servicio de Informática y Comunicaciones» (`name`). En el corcho, un encargo gana tres salidas numeradas (`order`); se enciende la 1 y, al tacharse, la 2, con el rótulo «separadas por punto y coma · se usa la primera y, si falla, la siguiente» (`first`). La imagen, rotulada «imagen · no es el Consorcio»: el recadero, después un compañero suyo (`mate`) y, en el tercer renglón, la propia persona, «DIRECT · sin proxy» (`self`). Una balanza con «DIRECT al final: más disponibilidad, menos control» (`tradeoff`). Vuelve el archivo del Consorcio con su última línea resaltada, «PROXY 10.20.72.50:8080», y la nota «una sola salida para Internet» (`single`)",
       "requiredCues": [
         "how",
         "pac",
         "rules",
         "list",
         "name",
+        "order",
+        "first",
+        "mate",
+        "self",
+        "tradeoff",
+        "single"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Escribe tú la lista",
+      "targetSec": 41,
+      "wordBudget": 87,
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio»: el fondo se queda quieto (el corcho con la lista en blanco, a media luz). Cuenta atrás de 6 s, porque las opciones son líneas de código. En `ok-4` se marca la correcta (los dos proxies, sin DIRECT) y en `trap-4` la trampa (los dos proxies y DIRECT al final). La lista del corcho queda con dos salidas escritas y la tercera tachada: «lo último también cuenta» (`rule-d`), y entra la tarjeta",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-wpad",
+      "chapter": 4,
+      "title": "Una lista por descubrir",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Un navegador que busca solo (`wpad`): «1 · DHCP, opción 252 · 2 · SLP · 3 · DNS», y en DNS los nombres que se acortan, «wpad.development.foo.com · wpad.foo.com» (ejemplo del borrador), con un ping en cada intento y la nota «por defecto, puerto 80 y /wpad.dat» (`ping`). Rótulo «WPAD · draft-ietf-wrec-wpad-01 · julio de 1999 · caducó en enero de 2000 sin llegar a RFC · 252, en el rango de uso privado de la IANA» (`draft`). La imagen de la lista vuelve: alguien desconocido entrega otra lista (`risk`) y todas las flechas de navegación se tuercen hacia su equipo, «quien controla el PAC decide por dónde sale toda la navegación (§9 del borrador)» (`fake`). En el Consorcio: «wpad.ad.arcedo.example» y, al no encontrarlo, «wpad.arcedo.example», marcado «zona pública · proveedor de DNS externo»; sello «Consorcio: sin WPAD · PAC con URL concreta» (`arcedo`)",
+      "requiredCues": [
         "wpad",
         "ping",
         "draft",
@@ -125,30 +196,31 @@
       ]
     },
     {
-      "id": "s07-p3",
-      "chapter": 3,
+      "id": "s11-p5",
+      "chapter": 4,
       "title": "Otra lista",
       "targetSec": 34,
       "wordBudget": 70,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio»: el fondo se queda quieto (el corcho con la lista, a media luz, sin texto). Cuenta atrás de 5 s. En `ok-3` se marca la correcta (decidir por dónde sale la navegación) y en `trap-3` la trampa (leer lo que va por HTTPS). Vuelve la caja precintada de s04 cruzando el proxy sin abrirse, y las flechas de navegación torcidas hacia el servidor ajeno: «lo que gana es el camino» (`rule-c`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio»: el fondo se queda quieto (el corcho con la lista, a media luz, sin texto). Cuenta atrás de 5 s. En `ok-5` se marca la correcta (decidir por dónde sale la navegación) y en `trap-5` la trampa (leer lo que va por HTTPS). Vuelve la caja precintada de s04 cruzando el proxy sin abrirse, y las flechas de navegación torcidas hacia el servidor ajeno: «lo que gana es el camino» (`rule-e`), y entra la tarjeta",
       "requiredCues": [
-        "q3",
-        "ok-3",
-        "trap-3",
-        "rule-c"
+        "q5",
+        "ok-5",
+        "trap-5",
+        "rule-e"
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
+      "id": "s12-cierre",
+      "chapter": 4,
       "title": "Tres paradas",
-      "targetSec": 23,
-      "wordBudget": 62,
-      "goal": "El camino del puesto en una línea, de la toma a la web, con tres paradas que se encienden (`recap`): «la toma · el conmutador pregunta, el servidor RADIUS decide» (`rule-1`), «en medio · directo: lo eliges tú · inverso: lo pone el servicio» (`rule-2`) y «la ruta · un PAC conocido, no WPAD» (`rule-3`). Rótulo de diagnóstico: «¿no abre una web? la toma, la lista, el proxy» (`phrase`). Pantalla final con «las preguntas de la lección op3m5» (`next`, `endcard`)",
+      "targetSec": 30,
+      "wordBudget": 81,
+      "goal": "El camino del puesto en una línea, de la toma a la web, con tres paradas que se encienden (`recap`): «la toma · el conmutador pregunta, el servidor RADIUS decide» (`rule-1`), «en medio · directo: lo eliges tú · inverso: lo pone el servicio» (`rule-2`), con un segundo renglón, «al proxy: con HTTP, la URL entera · y su credencial, si la pide» (`rule-2b`), y «la ruta · salidas en orden · un PAC conocido, no WPAD» (`rule-3`). Rótulo de diagnóstico: «¿no abre una web? la toma, la lista, el proxy» (`phrase`). Pantalla final con «las preguntas de la lección op3m5» (`next`, `endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
+        "rule-2b",
         "rule-3",
         "phrase",
         "next",

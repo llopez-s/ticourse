@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 307,
+  "targetTotalSec": 545,
   "chapters": [
     {
       "n": 1,
@@ -11,11 +11,19 @@
     },
     {
       "n": 2,
-      "title": "Hablar en clave"
+      "title": "Texto, no órdenes"
     },
     {
       "n": 3,
+      "title": "Hablar en clave"
+    },
+    {
+      "n": 4,
       "title": "Dos pasos y una trampa"
+    },
+    {
+      "n": 5,
+      "title": "Una identidad cada vez"
     }
   ],
   "scenes": [
@@ -23,9 +31,9 @@
       "id": "s01-hook",
       "chapter": 1,
       "title": "No guarda contraseñas",
-      "targetSec": 20,
-      "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. En el CPD, el servidor rotulado «NOM-APP · aplicación de nóminas · 10.20.72.14 · CPD», con su pantalla de inicio de sesión (usuario y contraseña); a su lado, un cajón vacío rotulado «contraseñas de las personas: no las guarda» (`app`). De NOM-APP sale una pregunta hacia «directorio · ad.arcedo.example · DC1 10.20.72.11 · DC2 10.20.72.12» (`ask`). Título «Directorios y LDAP» (`title`, antes de los 12 s) y la promesa en tres chips, «cómo se nombra a alguien · cómo se protege la conversación · cómo se comprueba una contraseña», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Identidad». No se dice nada de cómo está configurada hoy NOM-APP (eso es el supuesto op5s2)",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. En el CPD, el servidor rotulado «NOM-APP · aplicación de nóminas · 10.20.72.14 · CPD», con su pantalla de inicio de sesión (usuario y contraseña); a su lado, un cajón vacío rotulado «contraseñas de las personas: no las guarda» (`app`). De NOM-APP sale una pregunta hacia «directorio · ad.arcedo.example · DC1 10.20.72.11 · DC2 10.20.72.12» (`ask`). Título «Directorios y LDAP» (`title`, antes de los 12 s) y la promesa en tres chips, «cómo se nombra y se busca a alguien · cómo se protege la conversación · cómo se comprueba una contraseña», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Identidad». No se dice nada de cómo está configurada hoy NOM-APP (eso es el supuesto op5s2)",
       "requiredCues": [
         "app",
         "ask",
@@ -37,9 +45,9 @@
       "id": "s02-arbol",
       "chapter": 1,
       "title": "Butaca doce, fila ocho",
-      "targetSec": 52,
-      "wordBudget": 140,
-      "goal": "El árbol de unidades organizativas del canon, de arriba abajo: «DC=ad,DC=arcedo,DC=example · DN base» y, colgando, OU=Personal (con OU=Sede y OU=Oficinas), OU=Equipos (con OU=Puestos y OU=Servidores), OU=Cuentas de servicio, OU=Administracion y OU=Grupos, con el rótulo «OU · unidad organizativa» sobre los cajones (`tree`). Una hoja bajo OU=Sede, «CN=Ana Ruiz · persona de ejercicio», rotulada «entrada» (`entry`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: una localidad de teatro leída de lo concreto a lo general, «butaca 12 · fila 8 · platea · teatro», cada trozo de un color (`seat`). Debajo se escribe el DN de Ana trozo a trozo, con los mismos colores y en el mismo orden: «CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example», rótulo «DN · nombre distinguido · de la hoja a la raíz, separado por comas (RFC 4514)» (`dn`). Se resalta el primer trozo, «RDN · nombre distinguido relativo · único entre sus hermanas (RFC 4512 §2.3.1)», junto a la butaca 12; en la fila de al lado hay otra butaca 12 (`rdn`). En pequeño, abajo: «DC= es un componente de dominio (atributo dc), no DC1 ni DC2». Una lupa se posa en un cajón: «base · desde dónde se busca» (`base`), y tres franjas de profundidad: «baseObject (0) · solo la base» · «singleLevel (1) · sus hijos, sin la base» · «wholeSubtree (2) · la base y todo lo que cuelga» (`scope`). Por último, la búsqueda del ejemplo de la lección, rotulada «ejemplo de la lección»: base OU=Personal y wholeSubtree; se encienden Sede, Oficinas y sus personas, y Equipos y Cuentas de servicio se quedan apagados (`personal`)",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "goal": "El árbol de unidades organizativas del canon, de arriba abajo: «DC=ad,DC=arcedo,DC=example · DN base» y, colgando, OU=Personal (con OU=Sede y OU=Oficinas), OU=Equipos (con OU=Puestos y OU=Servidores), OU=Cuentas de servicio, OU=Administracion y OU=Grupos, con el rótulo «OU · unidad organizativa» sobre los cajones (`tree`). Una hoja bajo OU=Sede, «CN=Ana Ruiz · persona de ejercicio», rotulada «entrada» (`entry`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: una localidad de teatro leída de lo concreto a lo general, «butaca 12 · fila 8 · platea · teatro», cada trozo de un color (`seat`). Debajo se escribe el DN de Ana trozo a trozo, con los mismos colores y en el mismo orden: «CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example», rótulo «DN · nombre distinguido · de la hoja a la raíz, separado por comas (RFC 4514)» (`dn`). Se resalta el primer trozo, «RDN · nombre distinguido relativo · único entre sus hermanas (RFC 4512 §2.3.1)», junto a la butaca 12; en la fila de al lado hay otra butaca 12 (`rdn`). En pequeño, abajo: «DC= es un componente de dominio (atributo dc), no DC1 ni DC2». Una lupa se posa en un cajón: «base · desde dónde se busca» (`base`), y tres franjas de profundidad: «baseObject (0) · solo la base» · «singleLevel (1) · sus hijos, sin la base» · «wholeSubtree (2) · la base y todo lo que cuelga» (`scope`). Después, la búsqueda del ejemplo de la lección, rotulada «ejemplo de la lección»: base OU=Personal y wholeSubtree; se encienden Sede, Oficinas y sus personas, y Equipos y Cuentas de servicio se quedan apagados (`personal`). Por último, la lupa sale del árbol y se posa en el propio servidor, rotulado «DSE raíz (root DSE) · base vacía, ámbito baseObject · describe al servidor (RFC 4512 §5.1)», con dos fichas, «namingContexts · sus ramas» y «supportedSASLMechanisms · cómo se puede entrar por SASL»; sin valores concretos, porque los de DC1 no están en las fuentes (`dse`)",
       "requiredCues": [
         "tree",
         "entry",
@@ -48,7 +56,8 @@
         "rdn",
         "base",
         "scope",
-        "personal"
+        "personal",
+        "dse"
       ]
     },
     {
@@ -66,14 +75,48 @@
       ]
     },
     {
-      "id": "s04-canal",
+      "id": "s04-escape",
       "chapter": 2,
+      "title": "La palabra o el signo",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "goal": "Un buscador de personas genérico, sin logotipo, y debajo un filtro a medio montar: «(cn= · lo tecleado · )», con el rótulo «filtro · la condición de la búsqueda (RFC 4515)»; toda la escena va rotulada «otra organización, no el Consorcio», y no salen NOM-APP ni su pantalla de inicio de sesión (`filter`). En el campo se teclea un único asterisco, que cae en el hueco: «(cn=*)», con la nota «si no se escapa lo tecleado» (`star`); rótulo «atributo=* · comprobación de presencia (RFC 4515 §3)» y en un árbol sin nombres se encienden todas las hojas (`flood`). La imagen, rotulada «imagen · no es el Consorcio»: un móvil que recibe un mensaje dictado; del micrófono sale «punto» y hay dos resultados posibles, la palabra «punto» y el signo «.», con una interrogación (`dictate`). De vuelta al filtro, el asterisco queda envuelto en una etiqueta «texto» (`escape`), se apagan las hojas y entra el rótulo «escapar: el signo deja de mandar y es un carácter del valor» (`escaped`); aquí no se escribe ningún código. En ese mismo árbol, un cajón «Cultura, Deportes» y su RDN sin escapar, «OU=Cultura, Deportes», con un corte rojo en la coma (`comma`). Entran dos columnas, una detrás de otra, cada una con su lista entera (la voz no la recita) y su forma. Primero, «DN (RFC 4514 §2.4) · , + \" ; < > \\ · espacio o # al principio · espacio al final · carácter nulo», con «\\ delante del signo · OU=Cultura\\, Deportes» y, en pequeño, «también vale \\ y el código; el nulo, solo así (\\00)» (`lists`). Después, «valor de un filtro (RFC 4515 §3) · * ( ) \\ · carácter nulo», con «\\ y el código hexadecimal, en lugar del signo · ( es \\28 · ) es \\29» (`forms`). No aparecen los casos del cuestionario (la persona con coma en el nombre ni «ana» con asterisco)",
+      "requiredCues": [
+        "filter",
+        "star",
+        "flood",
+        "dictate",
+        "escape",
+        "escaped",
+        "comma",
+        "lists",
+        "forms"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Un grupo con paréntesis",
+      "targetSec": 40,
+      "wordBudget": 86,
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo · otra organización, no el Consorcio» en el `tag`. Fondo quieto: una lupa sobre un grupo sin nombre, a media luz, sin más texto (las dos listas de la escena anterior no se ven). Cuenta atrás de 5 s. En `ok-2` se marca la correcta (solo los dos paréntesis) y en `trap-2` la trampa (la coma y los dos paréntesis). En `rule-b`, el mismo nombre en sus dos sitios: «en un filtro · (cn=Guardias \\28verano\\29, sede)» y «en un DN · CN=Guardias (verano)\\, sede», con lo escapado en color. Entra la tarjeta",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-canal",
+      "chapter": 3,
       "title": "A partir de ahora, en clave",
-      "targetSec": 55,
-      "wordBudget": 148,
-      "goal": "NOM-APP y DC1 unidos por un cable. En `bind`, `plain` y `sniff`, el rótulo fijo es «si no se protege el canal · ejemplo de riesgo, no la configuración actual de NOM-APP». NOM-APP enseña una tarjeta «Bind · nombre + contraseña» (`bind`). Rótulo «bind simple · la contraseña viaja en claro (RFC 4511 §6)» (`plain`) y, en el cable, alguien que escucha y copia una contraseña legible (`sniff`). La imagen, rotulada «imagen · no es el Consorcio»: una cafetería; una persona dice en voz alta «a partir de ahora, en clave», la mesa de al lado lo oye, y lo que sigue sale en bocadillos ilegibles (`cafe`). De vuelta al cable: «TCP 389 · StartTLS, una operación extendida (RFC 4511 §4.14)»; la primera petición pasa en claro y, desde ahí, el cable se vuelve opaco, con un candado (`starttls`); desde aquí y hasta el final de la escena, el rótulo fijo pasa a «ejemplo de cómo debe hacerse (lección op5m1) · no es la configuración actual de NOM-APP»; debajo, «primero StartTLS, después el bind (RFC 4513 §3.1.1)». Una segunda puerta: «TCP 636 · LDAPS · TLS desde el primer byte» (`ldaps`), con dos notas, «IANA: ldaps, ‹ldap protocol over TLS/SSL (was sldap)› · ninguna RFC de LDAPv3 lo define» y «‹LDAP SSL›, TCP 636 · valor del fabricante: Microsoft» (`iana`); en pequeño, «DC1 y DC2 tienen certificado de la CA interna del Consorcio y aceptan LDAPS». Dos iconos: un mensaje con sello y legible, «firma · integridad, no confidencialidad», y un mensaje opaco, «cifrado · confidencialidad» (`sign`); rótulo «firma LDAP: solo sesiones SASL sin TLS en el 389 · no protege los binds simples · valor del fabricante: Microsoft» y la regla «bind simple, solo dentro de TLS» (`simple`). No se nombran los eventos ni las directivas de Windows (eso es op5m3)",
+      "targetSec": 64,
+      "wordBudget": 173,
+      "goal": "NOM-APP y DC1 unidos por un cable. En `bind`, `version`, `plain` y `sniff`, el rótulo fijo es «si no se protege el canal · ejemplo de riesgo, no la configuración actual de NOM-APP». NOM-APP enseña una tarjeta «Bind · nombre + contraseña» (`bind`); en la tarjeta se enciende una línea más, «versión del protocolo · va en el Bind (RFC 4511 §4.2)», y al lado, «si no se admite · error de protocolo», sin número de versión ni código (`version`). Rótulo «bind simple · la contraseña viaja en claro (RFC 4511 §6)» (`plain`) y, en el cable, alguien que escucha y copia una contraseña legible (`sniff`). La imagen, rotulada «imagen · no es el Consorcio»: una cafetería; una persona dice en voz alta «a partir de ahora, en clave», la mesa de al lado lo oye, y lo que sigue sale en bocadillos ilegibles (`cafe`). De vuelta al cable: «TCP 389 · StartTLS, una operación extendida (RFC 4511 §4.14)»; la primera petición pasa en claro y, desde ahí, el cable se vuelve opaco, con un candado (`starttls`); desde aquí y hasta el final de la escena, el rótulo fijo pasa a «ejemplo de cómo debe hacerse (lección op5m1) · no es la configuración actual de NOM-APP»; debajo, «primero StartTLS, después el bind (RFC 4513 §3.1.1)». Una segunda puerta: «TCP 636 · LDAPS · TLS desde el primer byte» (`ldaps`), con dos notas, «IANA: ldaps, ‹ldap protocol over TLS/SSL (was sldap)› · ninguna RFC de LDAPv3 lo define» y «‹LDAP SSL›, TCP 636 · valor del fabricante: Microsoft» (`iana`); en pequeño, «DC1 y DC2 tienen certificado de la CA interna del Consorcio y aceptan LDAPS». Dos iconos: un mensaje con sello y legible, «firma · integridad, no confidencialidad», y un mensaje opaco, «cifrado · confidencialidad» (`sign`); rótulo «firma LDAP: solo sesiones SASL sin TLS en el 389 · no protege los binds simples · valor del fabricante: Microsoft» y la regla «bind simple, solo dentro de TLS» (`simple`). No se nombran los eventos ni las directivas de Windows (eso es op5m3)",
       "requiredCues": [
         "bind",
+        "version",
         "plain",
         "sniff",
         "cafe",
@@ -85,26 +128,26 @@
       ]
     },
     {
-      "id": "s05-p2",
-      "chapter": 2,
+      "id": "s07-p3",
+      "chapter": 3,
       "title": "Quien escucha",
       "targetSec": 38,
       "wordBudget": 81,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo» en el `tag`. Fondo quieto: un cable rotulado solo «TCP 389», a media luz, con una grabadora enganchada; sin más texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (solo la petición de StartTLS y su respuesta) y en `trap-2` la trampa (todos, porque el 389 sería el puerto sin cifrar). En `rule-b`, la sesión en tres líneas: «1 · ExtendedRequest StartTLS y su respuesta · en claro» · «2 · negociación TLS» · «3 · Bind, Search, Unbind · cifrados». Entra la tarjeta",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo» en el `tag`. Fondo quieto: un cable rotulado solo «TCP 389», a media luz, con una grabadora enganchada; sin más texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (solo la petición de StartTLS y su respuesta) y en `trap-3` la trampa (todos, porque el 389 sería el puerto sin cifrar). En `rule-c`, la sesión en tres líneas: «1 · ExtendedRequest StartTLS y su respuesta · en claro» · «2 · negociación TLS» · «3 · Bind, Search, Unbind · cifrados». Entra la tarjeta",
       "requiredCues": [
-        "q2",
-        "ok-2",
-        "trap-2",
-        "rule-b"
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
       ]
     },
     {
-      "id": "s06-binds",
-      "chapter": 3,
+      "id": "s08-binds",
+      "chapter": 4,
       "title": "Dos pasos",
       "targetSec": 44,
       "wordBudget": 119,
-      "goal": "Vuelve la pantalla de inicio de sesión del gancho, con «ana.ruiz» y una contraseña tapada (`who`). La secuencia de la lección, con el rótulo «ejemplo de cómo debe hacerse (lección op5m1) · no es la configuración actual» y el candado de StartTLS ya puesto en el cable, con «1 · StartTLS (hecho)» en pequeño a su lado (la numeración de la secuencia de la lección, `op5-m1.ts:369-385`): «2 · Bind · CN=svc-nominas,OU=Cuentas de servicio,DC=ad,DC=arcedo,DC=example · cuenta de consulta» y «3 · Search · base OU=Personal · wholeSubtree · sizeLimit 2 · (userPrincipalName=ana.ruiz@arcedo.example)», con la nota «userPrincipalName: valor del fabricante: Microsoft» (`svc`); vuelve «SearchResultEntry · CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example» (`found`). «4 · Bind · CN=Ana Ruiz,… · la contraseña tecleada» (`second`) y dos salidas: «success (0): entra» · «invalidCredentials (49): no entra» (`yes`). Cambia a un esquema genérico, sin el Consorcio, rotulado «un servidor que lo admite»: el campo de contraseña vacío (`empty`); «bind no autenticado · DN + contraseña vacía · estado anónimo · el DN solo queda para las trazas (RFC 4513 §5.1.2)», con el DN en gris (`anon`); la aplicación dice «Bienvenida» con una interrogación roja, «la aplicación cree que ha autenticado a alguien (RFC 4513 §6.3.1)» (`fooled`). Ningún código de Active Directory para cuentas bloqueadas ni para binds sin cifrar: la lección dice que no está en las fuentes",
+      "goal": "Vuelve la pantalla de inicio de sesión del gancho, con «ana.ruiz» y una contraseña tapada (`who`). La secuencia de la lección, con el rótulo «ejemplo de cómo debe hacerse (lección op5m1) · no es la configuración actual» y el candado de StartTLS ya puesto en el cable, con «1 · StartTLS (hecho)» en pequeño a su lado (la numeración de la secuencia de la lección, `op5-m1.ts:369-385`): «2 · Bind · CN=svc-nominas,OU=Cuentas de servicio,DC=ad,DC=arcedo,DC=example · cuenta de consulta» y «3 · Search · base OU=Personal · wholeSubtree · sizeLimit 2 · (userPrincipalName=ana.ruiz@arcedo.example) · valor escapado», con la nota «userPrincipalName: valor del fabricante: Microsoft» (`svc`); vuelve «SearchResultEntry · CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example» (`found`). «4 · Bind · CN=Ana Ruiz,… · la contraseña tecleada» (`second`) y dos salidas: «success (0): entra» · «invalidCredentials (49): no entra» (`yes`). Cambia a un esquema genérico, sin el Consorcio, rotulado «un servidor que lo admite»: el campo de contraseña vacío (`empty`); «bind no autenticado · DN + contraseña vacía · estado anónimo · el DN solo queda para las trazas (RFC 4513 §5.1.2)», con el DN en gris (`anon`); la aplicación dice «Bienvenida» con una interrogación roja, «la aplicación cree que ha autenticado a alguien (RFC 4513 §6.3.1)» (`fooled`). Ningún código de Active Directory para cuentas bloqueadas ni para binds sin cifrar: la lección dice que no está en las fuentes",
       "requiredCues": [
         "who",
         "svc",
@@ -117,31 +160,65 @@
       ]
     },
     {
-      "id": "s07-p3",
-      "chapter": 3,
+      "id": "s09-p4",
+      "chapter": 4,
       "title": "Una puerta mal cerrada",
       "targetSec": 36,
       "wordBudget": 76,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · otra organización, no el Consorcio» en el `tag`. Fondo quieto: una puerta entornada y un formulario con usuario y la contraseña vacía, sin logotipos ni nombres. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (rechazar la contraseña vacía antes del segundo bind) y en `trap-3` la trampa (conectar por el 636). En `rule-c`, las dos defensas de la RFC 4513 §5.1.2 en dos líneas: «el cliente · impedir la contraseña vacía» · «el servidor · rechazar ese bind por defecto con unwillingToPerform (53)», y vuelve la línea 4 de la secuencia con «la contraseña tecleada, comprobada no vacía» (`op5-m1.ts:382`). Entra la tarjeta",
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · otra organización, no el Consorcio» en el `tag`. Fondo quieto: una puerta entornada y un formulario con usuario y la contraseña vacía, sin logotipos ni nombres. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (rechazar la contraseña vacía antes del segundo bind) y en `trap-4` la trampa (conectar por el 636). En `rule-d`, las dos defensas de la RFC 4513 §5.1.2 en dos líneas: «el cliente · impedir la contraseña vacía» · «el servidor · rechazar ese bind por defecto con unwillingToPerform (53)», y vuelve la línea 4 de la secuencia con «la contraseña tecleada, comprobada no vacía» (`op5-m1.ts:382`). Entra la tarjeta",
       "requiredCues": [
-        "q3",
-        "ok-3",
-        "trap-3",
-        "rule-c"
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
+      "id": "s10-sesion",
+      "chapter": 5,
+      "title": "Un perfil cada vez",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "goal": "Un servidor genérico, rotulado «un servidor LDAP, según la norma · no es DC1 ni DC2» durante toda la escena. Una tarjeta de bind con los dos campos vacíos y, al lado, la sesión con una silueta gris, «bind anónimo · nombre vacío y contraseña vacía (RFC 4513 §5.1.1)» (`nobody`). Se coloca debajo la tarjeta del capítulo anterior, «bind no autenticado · un DN y contraseña vacía (§5.1.2)» (`compare`), y de las dos sale una flecha a la misma silueta gris, «estado anónimo»; en pequeño, «los dos son del método simple, no SASL» (`same`). Una sola etiqueta de identidad sobre el cable: «sesión · 1 identidad» (`one`). La imagen, rotulada «imagen · no es el Consorcio»: una tele con dos perfiles sin nombre; se enciende uno, luego el otro, y el primero se apaga (`profile`); alguien vuelve a elegir el primero (`back`). De vuelta al cable, sale la etiqueta «identidad A» y entra «identidad B», nunca las dos, «un Bind nuevo sustituye al anterior (RFC 4511 §4.2.1)» (`replace`); es un esquema con A y B, sin svc-nominas, sin Ana Ruiz y sin una segunda búsqueda. Por último, «Unbind · cierra la sesión, no deshace el bind (RFC 4511 §4.3)», y el cable se apaga (`unbind`). No se dice nada de cómo queda la sesión si el bind falla: no está en la lección",
+      "requiredCues": [
+        "nobody",
+        "compare",
+        "same",
+        "one",
+        "profile",
+        "back",
+        "replace",
+        "unbind"
+      ]
+    },
+    {
+      "id": "s11-p5",
+      "chapter": 5,
+      "title": "Una despedida rara",
+      "targetSec": 42,
+      "wordBudget": 92,
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · otra organización, no el Consorcio» en el `tag`. Fondo quieto: un cable con una etiqueta de identidad en blanco, a media luz, sin más texto. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (anónima) y en `trap-5` la trampa (la cuenta de consulta). En `rule-e`, la sesión en tres líneas: «1 · Bind de la cuenta de consulta · la sesión es suya» · «2 · Bind con nombre y contraseña vacíos · la sesión es anónima» · «para salir: Unbind». Entra la tarjeta",
+      "requiredCues": [
+        "q5",
+        "ok-5",
+        "trap-5",
+        "rule-e"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 5,
       "title": "Para llevarte",
-      "targetSec": 26,
-      "wordBudget": 70,
-      "goal": "«Cerramos la conversación» con el icono de la operación de salir, «Unbind (RFC 4511 §4.3)» (`recap`). Tres ideas, numeradas solo en pantalla (la voz no dice ordinales), cada una con su icono: la butaca (`rule-1`), la frase de la cafetería con candado (`rule-2`) y un «sí» tachado sobre una contraseña vacía (`rule-3`). La frase final: «Cada vez que alguien entra, la aplicación se presenta dos veces ante el directorio» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "«Cerramos la conversación» con el icono de la operación de salir, «Unbind (RFC 4511 §4.3)» (`recap`). Cinco ideas, numeradas solo en pantalla (la voz no dice ordinales), cada una con su icono: la butaca (`rule-1`), un asterisco con la etiqueta «texto» (`rule-2`), la frase de la cafetería con candado (`rule-3`), un «sí» tachado sobre una contraseña vacía (`rule-4`) y la tele con un solo perfil encendido (`rule-5`). La frase final: «Cada vez que alguien entra, la aplicación se presenta dos veces ante el directorio» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
+        "rule-4",
+        "rule-5",
         "phrase",
         "next",
         "endcard"

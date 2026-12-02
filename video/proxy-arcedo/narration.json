@@ -11,9 +11,14 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "closed": "lock",
     "open": "ding",
     "mail": "mail",
+    "code": "error",
     "ping": "ping2",
     "fake": "glitch"
   },
@@ -57,35 +62,47 @@
     {
       "id": "s02-05",
       "scene": "s02-toma",
-      "text": "<thoughtful> {server}Arriba está el servidor de autenticación, un servidor RADIUS del CPD. {open}Si contesta que sí, la toma se abre.",
+      "text": "<thoughtful> {server}Arriba está el servidor de autenticación, un servidor RADIUS del CPD.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
       "scene": "s02-toma",
-      "text": "<calm> {vlan}Y puede decir a qué piso subir, o sea, en qué VLAN queda. {sum}El conmutador pregunta, pero decide el servidor.",
+      "text": "<steady> {ports}El conmutador le habla por UDP, y para autenticar va al puerto [1812|mil ochocientos doce]. La contabilidad va aparte, al [1813|mil ochocientos trece].",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-toma",
+      "text": "<engaging> {open}Si contesta que sí, la toma se abre. {vlan}Y puede decir a qué piso subir, o sea, en qué VLAN queda.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-08",
+      "scene": "s02-toma",
+      "text": "<calm> {attrs}Va dentro de ese mismo sí, en tres datos. Dicen que es una VLAN, en qué medio y cuál. {sum}El conmutador pregunta, pero decide el servidor.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Vamos a comprobarlo. Un puesto del Consorcio, que sí sabe identificarse, se acaba de enchufar y aún no ha terminado de hacerlo. Sin extras del fabricante, ¿qué deja pasar la toma?",
+      "text": "<intrigued> {q1}Vamos a comprobarlo. Mientras un puesto del Consorcio se identifica, miras dos cables. El que va del puesto al conmutador, y el que va del conmutador al CPD. ¿Qué pasa por cada uno?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "Un puesto del Consorcio, con su cliente 802.1X, se acaba de enchufar a una toma de la planta y aún no ha terminado de autenticarse.",
-        "q": "Con el comportamiento básico de 802.1X, ¿qué deja pasar el puerto?",
+        "scenario": "Un puesto del Consorcio se está autenticando por 802.1X. Miras el tramo del puesto al conmutador y el del conmutador al servidor del CPD.",
+        "q": "¿Con qué viaja la autenticación en cada tramo?",
         "options": [
-          "Todo, hasta que el servidor lo rechace",
-          "Su petición DHCP, para que tenga dirección",
-          "Solo las tramas de autenticación, EAPOL",
-          "Sus mensajes RADIUS hacia el servidor del CPD"
+          "RADIUS en los dos tramos, del puesto al servidor",
+          "EAPOL en los dos tramos, del puesto al servidor",
+          "EAPOL hasta el conmutador y RADIUS desde él al servidor",
+          "RADIUS hasta el conmutador y EAPOL desde él al servidor"
         ],
         "answer": 2,
-        "trap": 1,
-        "why": "Hasta que se autentica, el puerto solo deja pasar EAPOL",
-        "trapWhy": "El DHCPDISCOVER no pasa hasta que el puerto queda autorizado",
+        "trap": 0,
+        "why": "El conmutador habla EAPOL con el puesto y RADIUS con el servidor",
+        "trapWhy": "El puesto no habla RADIUS: quien pregunta al servidor es el conmutador",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -94,17 +111,17 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Solo las tramas de autenticación. Todo lo demás espera fuera.",
+      "text": "<confident> {ok-1}Hasta el conmutador, las tramas de autenticación. Y de ahí al servidor, RADIUS.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Sin dirección no hay red, eso es verdad. Pero primero va la identificación. {rule-a}Toma cerrada, solo se habla con el portal.",
+      "text": "<firm> {trap-1}RADIUS está en esta historia, sí, pero el puesto no lo habla. Él habla con el portal, y es el portal quien llama arriba. {rule-a}Cada tramo tiene su idioma.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
-        "text": "Antes de autenticarse, por el puerto solo pasa EAPOL",
+        "text": "Puesto y conmutador, EAPOL. Conmutador y servidor, RADIUS",
         "at": "rule-a",
         "holdSec": 4
       }
@@ -208,50 +225,208 @@
     },
     {
       "id": "s06-01",
-      "scene": "s06-pac",
-      "text": "<clear> {how}¿Y cómo sabe el navegador qué va por el proxy?",
+      "scene": "s06-habla",
+      "text": "<curious> {back}Volvamos al recadero, el que eliges tú. {say}¿Qué tienes que decirle para que te haga el encargo?",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
-      "scene": "s06-pac",
-      "text": "<steady> {pac}Se lo dice un archivo, un pequeño programa que consulta antes de cada petición. {rules}Lo interno, directo, y lo demás, por el proxy.",
+      "scene": "s06-habla",
+      "text": "<warm> {shop}Si entras tú en la papelería, pides un cuaderno y ya está. {errand}A él le tienes que decir también a qué papelería va.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
-      "scene": "s06-pac",
-      "text": "<warm> {list}Es tu lista de encargos, la que dice cuáles le das al recadero. {name}Se llama archivo PAC, y en el Consorcio cada navegador sabe dónde está.",
+      "scene": "s06-habla",
+      "text": "<clear> {path}Con una web sin cifrar es igual. Al servidor le basta con la ruta de la página, porque ya estás hablando con él.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
-      "scene": "s06-pac",
-      "text": "<engaging> {wpad}O se deja que el navegador busque la lista solo. {ping}Pregunta al servidor de direcciones y, más tarde, prueba nombres de su dominio, cada vez más cortos.",
-      "pauseAfterMs": 300
+      "scene": "s06-habla",
+      "text": "<thoughtful> {absolute}Al proxy le mandas la dirección web entera, para que sepa a quién llevársela. Quédate con el nombre que sale en pantalla, que es el de la norma.",
+      "pauseAfterMs": 1200,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "HTTP por el proxy: URL entera (absolute-form), no la ruta",
+        "at": "absolute",
+        "holdSec": 4
+      }
     },
     {
       "id": "s06-05",
-      "scene": "s06-pac",
-      "text": "<thoughtful> {draft}Eso es WPAD, un borrador de mil novecientos noventa y nueve que nunca llegó a norma.",
+      "scene": "s06-habla",
+      "text": "<engaging> {who-sends}Y puede que, antes de salir, el recadero quiera saber quién lo manda. {code}Entonces te contesta con un [407|cuatrocientos siete].",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-06",
-      "scene": "s06-pac",
-      "text": "<firm> {risk}El peligro es quién contesta. {fake}Si te da la lista quien no debe, decide él por dónde sale toda tu navegación.",
+      "scene": "s06-habla",
+      "text": "<steady> {repeat}El navegador repite el encargo con la credencial, en una cabecera que es solo para el proxy.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-07",
-      "scene": "s06-pac",
-      "text": "<calm> {arcedo}El Consorcio no lo usa: por DNS acabaría preguntando por un nombre de su zona pública, alojada fuera.",
+      "scene": "s06-habla",
+      "text": "<firm> {origin}Si quien te la pide es la propia web, el número es otro, el [401|cuatrocientos uno], y la cabecera también. {ask}Fíjate siempre en quién pregunta.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}La tercera pasa en otra red, donde los navegadores buscan solos su lista. Alguien consigue que el nombre que buscan apunte a un servidor suyo. ¿Qué gana?",
+      "text": "<intrigued> {q3}Esta va de credenciales, fuera del Consorcio. Un navegador recibe un [407|cuatrocientos siete], manda su credencial y lo siguiente que le llega es un [401|cuatrocientos uno]. ¿Qué ha pasado?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "En otra red, un navegador abre una web sin cifrar por el proxy. Recibe un 407, repite la petición con su credencial y le llega un 401.",
+        "q": "¿Qué ha pasado?",
+        "options": [
+          "El proxy ha rechazado la credencial y la vuelve a pedir",
+          "El proxy la ha aceptado, y ahora el servidor web pide la suya",
+          "El proxy ha abierto el túnel, y con el 401 avisa de que está listo",
+          "La toma se ha cerrado, y el conmutador pide identificarse otra vez"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "El 407 lo envía el proxy; el 401, el servidor de origen",
+        "trapWhy": "Si el proxy siguiera pidiendo credenciales, contestaría con otro 407",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}El proxy ya está conforme y ha llevado el encargo. Ahora pregunta la web, que quiere la suya.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Un proxy puede rechazar una credencial, claro, pero te lo diría con otro [407|cuatrocientos siete]. {rule-c}El número te dice quién pregunta.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "407: credenciales para el proxy. 401: para el servidor web",
+        "at": "rule-c",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-pac",
+      "text": "<clear> {how}¿Y cómo sabe el navegador qué va por el proxy?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-pac",
+      "text": "<steady> {pac}Se lo dice un archivo, un pequeño programa que consulta antes de cada petición. {rules}Lo interno, directo, y lo demás, por el proxy.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-pac",
+      "text": "<warm> {list}Es tu lista de encargos, la que dice cuáles le das al recadero. {name}Se llama archivo PAC, y en el Consorcio cada navegador sabe dónde está.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-pac",
+      "text": "<engaging> {order}Además, para un mismo encargo la lista puede apuntar varias salidas, y el orden manda. {first}Se usa la primera, y solo si falla, la siguiente.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-pac",
+      "text": "<thoughtful> {mate}Que vaya el recadero, y si no está, su compañero. {self}Y si lo último que pone es directo, vas tú, siempre que la red te deje.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-pac",
+      "text": "<firm> {tradeoff}Así es más fácil que la web siga abriendo, pero pierdes control. {single}En el Consorcio, para salir a Internet, en la lista solo está el proxy.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<curious> {q4}Ahora escribes tú la lista, la de una red con dos proxies. Si cae el primero, se usa el segundo. Y a Internet, la lista no manda a nadie sin proxy. ¿Qué pones?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Otra red tiene dos proxies, p1 y p2. Quiere usar p2 solo si falla p1, y que la lista no mande nunca a nadie a Internet sin proxy.",
+        "q": "¿Qué debe devolver su archivo PAC para los destinos de Internet?",
+        "options": [
+          "PROXY p1:8080; PROXY p2:8080",
+          "PROXY p1:8080; DIRECT",
+          "PROXY p1:8080; PROXY p2:8080; DIRECT",
+          "PROXY p2:8080; PROXY p1:8080"
+        ],
+        "answer": 0,
+        "trap": 2,
+        "why": "Se prueban en orden: p1, luego p2 si p1 falla, y ninguna es DIRECT",
+        "trapWhy": "Con DIRECT al final, si fallan los dos, el navegador intenta salir sin proxy",
+        "countdownMs": 6000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}Un proxy, después el otro, y ahí se acaba la lista.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}Poner directo al final sirve para no quedarse sin web. Pero si caen los dos, la lista te manda sin proxy, justo lo que no querían. {rule-d}Lo último que apuntas también cuenta.",
+      "pauseAfterMs": 2300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "PAC: salidas en orden; la siguiente, si falla la anterior",
+        "at": "rule-d",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-wpad",
+      "text": "<clear> {wpad}Hay redes donde nadie le dice al navegador dónde está la lista, y la busca él solo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-wpad",
+      "text": "<engaging> {ping}Pregunta al servidor de direcciones y, más tarde, prueba nombres de su dominio, cada vez más cortos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-wpad",
+      "text": "<thoughtful> {draft}Eso es WPAD, un borrador de mil novecientos noventa y nueve que nunca llegó a norma.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-wpad",
+      "text": "<firm> {risk}El peligro es quién contesta. {fake}Si te da la lista quien no debe, decide él por dónde sale toda tu navegación.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-05",
+      "scene": "s10-wpad",
+      "text": "<calm> {arcedo}El Consorcio no lo usa: por DNS acabaría preguntando por un nombre de su zona pública, alojada fuera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-p5",
+      "text": "<intrigued> {q5}Vamos con un cambiazo, en otra red donde los navegadores buscan solos su lista. Alguien consigue que el nombre que buscan apunte a un servidor suyo. ¿Qué gana?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -269,43 +444,49 @@
         "why": "Quien controla el PAC decide por dónde sale toda la navegación del equipo",
         "trapWhy": "Lo cifrado cruza el proxy en túnel, de extremo a extremo, y el proxy no lo abre",
         "countdownMs": 5000,
-        "revealAt": "ok-3",
-        "trapAt": "trap-3"
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Decidir por dónde sale su navegación, porque la lista ahora es suya.",
+      "id": "s11-02",
+      "scene": "s11-p5",
+      "text": "<confident> {ok-5}Decidir por dónde sale su navegación, porque la lista ahora es suya.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}Leer lo cifrado da miedo, pero acuérdate del túnel, que el proxy no abre. {rule-c}Lo que gana es el camino, y no es poco.",
+      "id": "s11-03",
+      "scene": "s11-p5",
+      "text": "<firm> {trap-5}Leer lo cifrado da miedo, pero acuérdate del túnel, que el proxy no abre. {rule-e}Lo que gana es el camino, y no es poco.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Servicios de red",
         "text": "Quien controla el PAC decide por dónde sale la navegación",
-        "at": "rule-c",
+        "at": "rule-e",
         "holdSec": 5
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
+      "id": "s12-01",
+      "scene": "s12-cierre",
       "text": "<cheerful> {recap}De la toma a la web, tres paradas. {rule-1}En la toma, el conmutador pregunta y el servidor decide.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}En medio, el directo lo eliges tú y el inverso lo pone el servicio. {rule-3}Y la lista, mejor conocida que preguntando por ahí.",
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-2}En medio, el directo lo eliges tú y el inverso lo pone el servicio. {rule-2b}Al proxy, si la web no va cifrada, le das la dirección entera. Y si te pide credencial, la suya.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<confident> {rule-3}La lista se lee en orden, y mejor dársela al navegador que dejar que la busque.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-cierre",
       "text": "<engaging> {phrase}Y una web que no abre se repasa igual, parada por parada. {next}Ahora enchúfate tú {endcard}a las preguntas de la lección.",
       "pauseAfterMs": 250
     }

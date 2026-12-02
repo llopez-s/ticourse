@@ -11,7 +11,12 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "ask": "ping2",
+    "star": "typing",
     "sniff": "alarm",
     "starttls": "lock",
     "found": "ding",
@@ -27,7 +32,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Porque se lo pregunta al directorio, en su idioma, LDAP. {promise}Aquí verás cómo se nombra a alguien, cómo se protege la conversación y cómo se comprueba una contraseña.",
+      "text": "<confident> {title}Porque se lo pregunta al directorio, en su idioma, LDAP. {promise}Aquí verás cómo se nombra y se busca a alguien. Y después, cómo se protege la conversación y cómo se comprueba una contraseña.",
       "pauseAfterMs": 400
     },
     {
@@ -64,6 +69,12 @@
       "id": "s02-06",
       "scene": "s02-arbol",
       "text": "<firm> {personal}Conviene empezar en Personal y bajar hasta el fondo. Así salen las personas, y ningún equipo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-arbol",
+      "text": "<curious> {dse}Y con la base vacía, sin bajar nada, el directorio habla de sí mismo. Cuenta qué ramas sirve y algunas formas de entrar que admite.",
       "pauseAfterMs": 400
     },
     {
@@ -111,31 +122,122 @@
     },
     {
       "id": "s04-01",
-      "scene": "s04-canal",
-      "text": "<clear> {bind}Pasamos a la conversación. Antes de preguntar, la aplicación se presenta con nombre y contraseña. Eso es el bind.",
+      "scene": "s04-escape",
+      "text": "<clear> {filter}A la búsqueda le falta decir a quién. Esa condición es el filtro, y una aplicación lo monta con lo que alguien teclea.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
-      "scene": "s04-canal",
-      "text": "<serious> {plain}En el bind simple, la contraseña va tal cual. {sniff}Si nadie protege el camino, quien escuche el cable se la lleva.",
-      "pauseAfterMs": 300
+      "scene": "s04-escape",
+      "text": "<serious> {star}Pues imagina que teclea solo un asterisco. Para el filtro, eso es cualquiera que tenga nombre. {flood}Se pedía una persona, y encajan todas.",
+      "pauseAfterMs": 350
     },
     {
       "id": "s04-03",
-      "scene": "s04-canal",
-      "text": "<warm> {cafe}En una cafetería, alguien dice en voz alta «a partir de ahora, en clave». Esa frase la oye la mesa de al lado. Lo demás, ya no.",
+      "scene": "s04-escape",
+      "text": "<warm> {dictate}Es como dictar un mensaje al móvil. Dices «punto», y el móvil no sabe si quieres la palabra o el signo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
-      "scene": "s04-canal",
-      "text": "<engaging> {starttls}Eso hace StartTLS. Entras por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que pides es el cifrado. Antes de cualquier contraseña.",
+      "scene": "s04-escape",
+      "text": "<engaging> {escape}Al directorio hay que aclarárselo. Esto es texto, no una orden. {escaped}Eso es escapar, y el asterisco se queda en un carácter más.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
-      "scene": "s04-canal",
+      "scene": "s04-escape",
+      "text": "<curious> {comma}Con los nombres distinguidos pasa igual. Si un cajón se llama «Cultura, Deportes», esa coma parece partir el nombre en dos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-escape",
+      "text": "<steady> {lists}Eso sí, cada sitio tiene sus signos. En el nombre distinguido está la coma, y se marca con una barra delante.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-escape",
+      "text": "<thoughtful> {forms}En el filtro están el asterisco y los paréntesis, y ahí la barra no basta. Detrás, en vez del signo, va su código.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<intrigued> {q2}Cambia de organización y ponte a buscar un grupo. Su nombre lleva una coma y unos paréntesis, y lo buscas con un filtro. ¿Qué tienes que escapar?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "objective": "Identidad",
+        "scenario": "En otra organización hay un grupo llamado «Guardias (verano), sede». Una aplicación lo busca por su nombre común, con un filtro (cn=…).",
+        "q": "¿Qué es obligatorio escapar en ese valor?",
+        "options": [
+          "Solo la coma",
+          "Nada, porque el filtro ya va entre paréntesis",
+          "La coma y los dos paréntesis",
+          "Solo los dos paréntesis"
+        ],
+        "answer": 3,
+        "trap": 2,
+        "why": "En un filtro se escapan el asterisco, los paréntesis, la barra invertida y el nulo",
+        "trapWhy": "La coma se escapa en un DN. En el valor de un filtro es un carácter más",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Los paréntesis, y nada más. Con ellos se construye el filtro, así que los del nombre lo liarían.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}La coma separa en un nombre distinguido, pero en un filtro no separa nada. {rule-b}Antes de escapar, mira dónde va a caer el texto.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "En un DN, barra y signo. En un filtro, barra y código",
+        "at": "rule-b",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-canal",
+      "text": "<clear> {bind}Pasamos a la conversación. Antes de preguntar, la aplicación se presenta con nombre y contraseña. Eso es el bind.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-canal",
+      "text": "<steady> {version}Ahí dice también qué versión habla, y no hay regateo. Si el directorio no la admite, contesta con un error de protocolo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-canal",
+      "text": "<serious> {plain}En el bind simple, la contraseña va tal cual. {sniff}Si nadie protege el camino, quien escuche el cable se la lleva.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-canal",
+      "text": "<warm> {cafe}En una cafetería, alguien dice en voz alta «a partir de ahora, en clave». Esa frase la oye la mesa de al lado. Lo demás, ya no.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-canal",
+      "text": "<engaging> {starttls}Eso hace StartTLS. Entras por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que pides es el cifrado. Antes de cualquier contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-canal",
       "text": "<steady> {ldaps}La otra puerta es el seiscientos treinta y seis, cifrado desde el principio. {iana}Ninguna norma de LDAP lo define. Lo recoge el registro de puertos.",
       "pauseAfterMs": 300,
       "exam": {
@@ -146,15 +248,15 @@
       }
     },
     {
-      "id": "s04-06",
-      "scene": "s04-canal",
+      "id": "s06-07",
+      "scene": "s06-canal",
       "text": "<thoughtful> {sign}Y firmar no es cifrar. La firma avisa si alguien toca el mensaje, pero deja leerlo. {simple}Así que un bind simple, solo dentro del cifrado.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<curious> {q2}Ponte en el lugar de quien escucha. Una aplicación entra por el trescientos ochenta y nueve, pide el cifrado, se lo dan y se presenta. Tú lo grabas todo. ¿Qué puedes leer?",
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<curious> {q3}Ponte en el lugar de quien escucha. Una aplicación entra por el trescientos ochenta y nueve, pide el cifrado, se lo dan y se presenta. Tú lo grabas todo. ¿Qué puedes leer?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -172,68 +274,68 @@
         "why": "TLS empieza tras la operación StartTLS. Solo esa petición y su respuesta van en claro",
         "trapWhy": "El 389 empieza en claro, pero con StartTLS la misma sesión pasa a TLS",
         "countdownMs": 5000,
-        "revealAt": "ok-2",
-        "trapAt": "trap-2"
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}Solo la petición de cifrado y su respuesta, la frase en voz alta. Lo demás ya va en clave.",
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Solo la petición de cifrado y su respuesta, la frase en voz alta. Lo demás ya va en clave.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<firm> {trap-2}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto el directorio dice que sí. {rule-b}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto el directorio dice que sí. {rule-c}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
         "text": "Primero StartTLS, después el bind",
-        "at": "rule-b",
+        "at": "rule-c",
         "holdSec": 4
       }
     },
     {
-      "id": "s06-01",
-      "scene": "s06-binds",
+      "id": "s08-01",
+      "scene": "s08-binds",
       "text": "<thoughtful> {who}¿Cómo comprueba la aplicación una contraseña que no guarda? En dos pasos.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-02",
-      "scene": "s06-binds",
+      "id": "s08-02",
+      "scene": "s08-binds",
       "text": "<clear> {svc}Primero se presenta con su propia cuenta, de consulta, y busca a la persona por su usuario. {found}Así obtiene su nombre distinguido.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-03",
-      "scene": "s06-binds",
+      "id": "s08-03",
+      "scene": "s08-binds",
       "text": "<engaging> {second}Después se presenta otra vez, con ese nombre y la contraseña tecleada. {yes}Si el directorio acepta, entra. Si no, se queda fuera.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-04",
-      "scene": "s06-binds",
+      "id": "s08-04",
+      "scene": "s08-binds",
       "text": "<curious> {empty}Pero ojo con la contraseña en blanco. Con un usuario bueno y sin contraseña, un directorio que lo permita contesta que sí.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-05",
-      "scene": "s06-binds",
+      "id": "s08-05",
+      "scene": "s08-binds",
       "text": "<serious> {anon}Y ese sí no autentica a nadie. La sesión queda anónima. Es el bind no autenticado.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-06",
-      "scene": "s06-binds",
+      "id": "s08-06",
+      "scene": "s08-binds",
       "text": "<firm> {fooled}Si la aplicación solo mira el sí, cree que ha entrado esa persona.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Te dejo una puerta mal cerrada, fuera del Consorcio. Alguien pone el usuario de una compañera, deja la contraseña vacía y entra como ella. ¿Qué cambio en la aplicación lo evita?",
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<intrigued> {q4}Te dejo una puerta mal cerrada, fuera del Consorcio. Alguien pone el usuario de una compañera, deja la contraseña vacía y entra como ella. ¿Qué cambio en la aplicación lo evita?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
@@ -251,43 +353,134 @@
         "why": "Con DN y contraseña vacía el bind no autentica. El cliente debería impedirlo",
         "trapWhy": "TLS protege el camino, pero no comprueba qué contraseña llega",
         "countdownMs": 5000,
-        "revealAt": "ok-3",
-        "trapAt": "trap-3"
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Rechazar la contraseña vacía antes del segundo paso. Y el directorio, por su parte, debería negarse a ese bind.",
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}Rechazar la contraseña vacía antes del segundo paso. Y el directorio, por su parte, debería negarse a ese bind.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<calm> {trap-3}El seiscientos treinta y seis cifra el camino, pero no mira qué contraseña llega. {rule-c}Vacía y cifrada, sigue vacía.",
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<calm> {trap-4}El seiscientos treinta y seis cifra el camino, pero no mira qué contraseña llega. {rule-d}Vacía y cifrada, sigue vacía.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Identidad",
         "text": "DN y contraseña vacía: bind no autenticado, sesión anónima",
-        "at": "rule-c",
+        "at": "rule-d",
         "holdSec": 5
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
+      "id": "s10-01",
+      "scene": "s10-sesion",
+      "text": "<clear> {nobody}A esa sesión anónima también se llega a propósito. No das nombre ni contraseña, y listo. Es el bind anónimo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-sesion",
+      "text": "<thoughtful> {compare}El de la contraseña vacía sí daba un nombre, pero no lo probaba. {same}Para el directorio, los dos son un desconocido.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-sesion",
+      "text": "<curious> {one}Y otra cosa. En cada momento, una sesión tiene una sola identidad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-sesion",
+      "text": "<warm> {profile}Es como la tele de casa, con un perfil para cada uno. Alguien pone el suyo, y el tuyo ya no cuenta. {back}Si lo quieres, lo eliges otra vez.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-05",
+      "scene": "s10-sesion",
+      "text": "<engaging> {replace}Con el bind pasa lo mismo. Cada bind nuevo sustituye al anterior, no se añade a él.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-06",
+      "scene": "s10-sesion",
+      "text": "<steady> {unbind}Y despedirse no te devuelve a la identidad de antes. Cierra la sesión entera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-p5",
+      "text": "<intrigued> {q5}En otra organización, una aplicación se despide raro. Entró con su cuenta de consulta y, al acabar, en vez de cerrar, manda un bind sin nombre ni contraseña. ¿De quién es ahora la sesión?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "objective": "Identidad",
+        "scenario": "En otra organización, una aplicación entra con su cuenta de consulta. Al acabar manda, en la misma sesión, un bind sin nombre ni contraseña, y se lo aceptan.",
+        "q": "¿Con qué identidad queda la sesión?",
+        "options": [
+          "Anónima, porque ese bind sustituye al anterior",
+          "La cuenta de consulta, porque un bind vacío no cambia nada",
+          "Ninguna, porque un bind vacío cierra la sesión",
+          "La cuenta de consulta y la anónima, con permisos sumados"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Un bind nuevo sustituye la identidad. Sin nombre ni contraseña, es anónimo",
+        "trapWhy": "Vacío también es un bind, y la sesión no guarda la identidad de antes",
+        "countdownMs": 5000,
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
+      }
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-p5",
+      "text": "<confident> {ok-5}Anónima. Ese bind no traía nombre ni contraseña, y ha sustituido al anterior.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-p5",
+      "text": "<firm> {trap-5}Un bind vacío también cambia la sesión, y la cuenta de consulta ya no está ahí. {rule-e}Para volver a ella, la aplicación tendría que presentarse otra vez.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Un bind no se suma al anterior, lo sustituye",
+        "at": "rule-e",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-cierre",
       "text": "<cheerful> {recap}Y cerramos la conversación. {rule-1}A cada persona se la nombra por su camino, como a una butaca.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Primero el cifrado y luego la contraseña. {rule-3}Y un sí a una contraseña vacía no autentica a nadie.",
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<steady> {rule-2}Lo que alguien teclea se busca como texto, con sus signos escapados.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-3}Primero el cifrado y luego la contraseña. {rule-4}Un sí a una contraseña vacía no autentica a nadie.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-cierre",
+      "text": "<warm> {rule-5}Y cada sesión tiene una sola identidad, igual que la tele, un solo perfil a la vez.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
+      "id": "s12-05",
+      "scene": "s12-cierre",
       "text": "<engaging> {phrase}Cada vez que alguien entra, la aplicación se presenta dos veces ante el directorio. Que no lo oiga la mesa de al lado. {next}Y la conversación sigue {endcard}en las preguntas de la lección.",
       "pauseAfterMs": 250
     }

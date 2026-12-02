@@ -11,9 +11,14 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "desk": "mail",
     "mp": "lock",
     "column": "ping2",
+    "bracket": "typing",
     "swap": "whoosh"
   },
   "segments": [
@@ -26,7 +31,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Son las medidas del anexo dos. {promise}Vas a ver sus tres bloques, cómo se elige cada una y tres apellidos que se confunden.",
+      "text": "<confident> {title}Son las medidas del anexo dos. {promise}Vas a ver cómo se lee la tabla, cuánta madurez se pide y tres apellidos que se confunden.",
       "pauseAfterMs": 400
     },
     {
@@ -195,19 +200,195 @@
     },
     {
       "id": "s06-01",
-      "scene": "s06-apellidos",
-      "text": "<clear> {apart}Y luego está lo que se sale de la tabla, con tres apellidos que se parecen mucho.",
+      "scene": "s06-celda",
+      "text": "<clear> {cell}Ya sabes qué columna mirar. Ahora toca entender la celda.",
       "pauseAfterMs": 250
     },
     {
       "id": "s06-02",
-      "scene": "s06-apellidos",
-      "text": "<steady> {swap}El primero, cuando una medida de la tabla se cambia por otra que proteja igual o mejor. Eso es una medida compensatoria.",
+      "scene": "s06-celda",
+      "text": "<steady> {applies}Si pone «aplica», la medida va tal cual, sin refuerzos. {copies}Así están las copias de seguridad en nóminas, porque van por disponibilidad, y la tiene en bajo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
-      "scene": "s06-apellidos",
+      "scene": "s06-celda",
+      "text": "<firm> {nextcell}En la celda de al lado sí hay refuerzo, pero para quien tenga la disponibilidad en medio. Aquí la categoría media no cuenta. {log}Con el registro de la actividad pasa igual, pero por trazabilidad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-celda",
+      "text": "<thoughtful> {na}Otras celdas dicen que no aplica. {impact}Mira la continuidad. El análisis de impacto se pide ya con la disponibilidad en medio. {plan}El plan, sus pruebas y los medios alternativos esperan hasta el alto.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Análisis de impacto, desde D MEDIO. Plan, solo D ALTO",
+        "at": "plan",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-celda",
+      "text": "<engaging> {enrol}Y a veces hay que elegir. Es como la matrícula de un curso. De las optativas coges una, y la obligatoria va siempre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-celda",
+      "text": "<steady> {bracket}Las optativas son los refuerzos que van entre corchetes. {web}En sus servicios web, la sede electrónica, que es de categoría media, elige uno de dos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-07",
+      "scene": "s06-celda",
+      "text": "<confident> {outside}Y la obligatoria es lo que va fuera del corchete, con un más delante. Eso se suma siempre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-08",
+      "scene": "s06-celda",
+      "text": "<calm> {notinc}Ojo con los números. Un refuerzo más alto no siempre incluye a los de antes. O sea, pones lo que dice la celda.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<curious> {q3}Ahí tienes una celda entera. Pongamos un sistema de categoría alta, que no es el de nóminas. Para separar su red ya tiene el refuerzo tres. ¿Qué le falta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: un sistema de categoría ALTA cumple la base de mp.com.4 y ya tiene R3. Su celda lleva R2 o R3 entre corchetes y, fuera, + R4.",
+        "q": "¿Qué refuerzos le faltan para cumplir esa celda?",
+        "options": [
+          "Ninguno, con R3 le basta",
+          "R2 y R4",
+          "R1, R2 y R4",
+          "Solo R4"
+        ],
+        "answer": 3,
+        "trap": 1,
+        "why": "Del corchete se elige uno, y R3 ya lo es. R4 va fuera, con un más, y se suma",
+        "trapWhy": "R2 y R3 son alternativas: la celda pide uno de los dos, no la pareja",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Solo el cuatro. El tres ya es su elección dentro del corchete, y el cuatro va fuera, así que se suma.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Pedirle también el dos es matricularlo en las dos optativas. {rule-c}Dentro del corchete se elige, y lo de fuera va siempre.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Corchete, eliges uno. Lo de fuera, con +, se suma",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-madurez",
+      "text": "<clear> {mature}Pues ya tienes la lista de medidas. Pero el anexo también mira cómo de asentadas están.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-madurez",
+      "text": "<warm> {omelette}Piensa en tu primera tortilla. Salió como salió. {byeye}Luego repites y te queda bien, pero a ojo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-madurez",
+      "text": "<engaging> {recipe}Un día fijas la receta y la sigues siempre. {measure}Y más adelante, mides. Cuánto tarda, cuánto pesa y cuántas salen buenas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-madurez",
+      "text": "<thoughtful> {scale}Eso es el nivel de madurez, que va del cero al cinco. {names}A ojo estarías en un dos. Con receta, en un tres. Y midiendo, en un cuatro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-madurez",
+      "text": "<firm> {minimum}A un sistema de categoría básica se le pide, como mínimo, un dos. Al de media, un tres. Y al de alta, un cuatro.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Madurez mínima: BÁSICA L2, MEDIA L3, ALTA L4",
+        "at": "minimum",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-madurez",
+      "text": "<calm> {five}El cinco existe, pero no se lo exigen a nadie. {bycategory}O sea, que el mínimo de madurez lo marca la categoría del sistema.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<intrigued> {q4}Volvemos a las nóminas, con un supuesto. La concienciación está en un dos, la gestión de incidentes, en un tres, y el inventario, en un cuatro. ¿Alguna se queda corta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: en nóminas, de categoría MEDIA, la concienciación está en L2; la gestión de incidentes, en L3, y el inventario de activos, en L4.",
+        "q": "¿Qué medidas no llegan a la madurez mínima que pide el anexo II?",
+        "options": [
+          "Solo la concienciación",
+          "La concienciación y la gestión de incidentes",
+          "Las tres medidas",
+          "Ninguna de las tres"
+        ],
+        "answer": 0,
+        "trap": 3,
+        "why": "A un sistema de categoría MEDIA se le pide al menos L3, Proceso definido",
+        "trapWhy": "L2 es el mínimo de la categoría BÁSICA, y nóminas es MEDIA",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}Solo la concienciación. La categoría es media, así que el mínimo es un tres. La gestión de incidentes llega justa, y el inventario va sobrado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}Darlas todas por buenas sería medir las nóminas como si fueran de categoría básica. {rule-d}Ahí sí vale un dos. Aquí hace falta la receta.",
+      "pauseAfterMs": 1700
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-apellidos",
+      "text": "<clear> {apart}A veces, lo que pones no es lo que dice la tabla. Y para eso hay tres apellidos que se parecen mucho.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-apellidos",
+      "text": "<steady> {swap}El primero, cuando una medida de la tabla se cambia por otra que proteja igual o mejor. Eso es una medida compensatoria.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-apellidos",
       "text": "<engaging> {sign}Hay que justificarlo por escrito, y la aprueba formalmente el responsable de la seguridad. En el Consorcio, la Unidad de Seguridad.",
       "pauseAfterMs": 300,
       "exam": {
@@ -218,27 +399,27 @@
       }
     },
     {
-      "id": "s06-04",
-      "scene": "s06-apellidos",
+      "id": "s10-04",
+      "scene": "s10-apellidos",
       "text": "<warm> {plus}El segundo, cuando se pone más de lo que pide la tabla, porque los riesgos lo aconsejan. Son las medidas adicionales.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-05",
-      "scene": "s06-apellidos",
+      "id": "s10-05",
+      "scene": "s10-apellidos",
       "text": "<thoughtful> {classified}Y el tercero, complementarias. Suena a lo mismo, pero el real decreto solo lo usa para sistemas con información clasificada.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-06",
-      "scene": "s06-apellidos",
+      "id": "s10-06",
+      "scene": "s10-apellidos",
       "text": "<firm> {mnemo}O sea, compensar es cambiar, añadir es sumar, y lo complementario se queda en lo clasificado.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}La última es de vocabulario. Supón que la Unidad de Seguridad, tras su análisis de riesgos, aplica en nóminas un refuerzo que la tabla no le exige. ¿Cómo lo llama el Esquema?",
+      "id": "s11-01",
+      "scene": "s11-p5",
+      "text": "<intrigued> {q5}La última es de vocabulario. Supón que la Unidad de Seguridad, tras su análisis de riesgos, aplica en nóminas un refuerzo que la tabla no le exige. ¿Cómo lo llama el Esquema?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -256,20 +437,20 @@
         "why": "Se suma a lo exigido sin sustituir nada: artículo 28.2 y anexo II, apartado 2.6.e",
         "trapWhy": "Suena a añadir, pero el ENS solo la usa para información clasificada (art. 2.2)",
         "countdownMs": 5000,
-        "revealAt": "ok-3",
-        "trapAt": "trap-3"
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Una medida adicional, porque suma por encima del mínimo y no sustituye nada.",
+      "id": "s11-02",
+      "scene": "s11-p5",
+      "text": "<confident> {ok-5}Una medida adicional, porque suma por encima del mínimo y no sustituye nada.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}La complementaria tienta, porque complementar suena a añadir. {label}Pero ese nombre solo sale con la información clasificada.",
+      "id": "s11-03",
+      "scene": "s11-p5",
+      "text": "<firm> {trap-5}La complementaria tienta, porque complementar suena a añadir. {label}Pero ese nombre solo sale con la información clasificada.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
@@ -279,20 +460,26 @@
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Así que, de la tabla, tres cosas. {rule-1}Tres bloques, organizativo, operacional y de protección, y el código te dice cuál.",
+      "id": "s12-01",
+      "scene": "s12-cierre",
+      "text": "<cheerful> {recap}Así que, de las medidas, cinco cosas. {rule-1}Tres bloques, organizativo, operacional y de protección, y el código te dice cuál.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}La tercera columna decide si manda la categoría o una dimensión. {rule-3}Y compensar es cambiar, y añadir, sumar.",
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-2}La tercera columna decide si manda la categoría o una dimensión. {rule-3}En la celda, del corchete eliges uno, y lo de fuera se suma.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<steady> {rule-4}De madurez, como mínimo, un dos en básica, un tres en media y un cuatro en alta. {rule-5}Y compensar es cambiar, y añadir, sumar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-cierre",
       "text": "<engaging> {phrase}Antes de mirar el nivel, mira la tercera columna. {next}El resto está en la lección, {endcard}con sus preguntas.",
       "pauseAfterMs": 250
     }

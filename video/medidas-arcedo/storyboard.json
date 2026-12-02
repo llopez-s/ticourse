@@ -1,9 +1,9 @@
 {
-  "title": "Las medidas del anexo II: bloques, columnas y apellidos",
+  "title": "Las medidas del anexo II: tabla, celdas, madurez y apellidos",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 305,
+  "targetTotalSec": 534,
   "chapters": [
     {
       "n": 1,
@@ -15,6 +15,14 @@
     },
     {
       "n": 3,
+      "title": "Lo que pone en la celda"
+    },
+    {
+      "n": 4,
+      "title": "Cómo de asentadas están"
+    },
+    {
+      "n": 5,
       "title": "Cuando la tabla no basta"
     }
   ],
@@ -25,7 +33,7 @@
       "title": "Setenta y tres medidas",
       "targetSec": 20,
       "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una mesa con un rótulo en la puerta, «Unidad de Seguridad de la Información · responsable de la seguridad», y encima una tabla larga de filas con códigos, rotulada «anexo II · 73 medidas» (`desk`). Junto a la tabla, una carpeta «Sistema de gestión de nóminas · categoría MEDIA · Declaración de Aplicabilidad · borrador» (`nominas`). Título «Las medidas del anexo II» (`title`, antes de los 12 s) y la promesa en tres chips: «tres bloques · cómo se elige cada una · tres apellidos que se confunden», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una mesa con un rótulo en la puerta, «Unidad de Seguridad de la Información · responsable de la seguridad», y encima una tabla larga de filas con códigos, rotulada «anexo II · 73 medidas» (`desk`). Junto a la tabla, una carpeta «Sistema de gestión de nóminas · categoría MEDIA · Declaración de Aplicabilidad · borrador» (`nominas`). Título «Las medidas del anexo II» (`title`, antes de los 12 s) y la promesa en tres chips: «cómo se lee la tabla · cuánta madurez se pide · tres apellidos que se confunden», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
       "requiredCues": [
         "desk",
         "nominas",
@@ -98,8 +106,79 @@
       ]
     },
     {
-      "id": "s06-apellidos",
+      "id": "s06-celda",
       "chapter": 3,
+      "title": "Aplica, corchete y más",
+      "targetSec": 78,
+      "wordBudget": 211,
+      "goal": "La tabla de cerca, con una celda que crece hasta ocupar el centro y el rótulo «anexo II · apartado 2.5 · cómo se leen las celdas» (`cell`). «aplica = la medida, tal cual, sin refuerzos» (`applies`) y la fila «mp.info.6 Copias de seguridad · D · aplica / + R1 / + R1 + R2», con «aplica» rodeado en BAJO y el rótulo «nóminas: D BAJO» (`copies`). La celda central se ilumina un momento con sus dos lecturas, «columna central: MEDIA si la fila va por Categoría · MEDIO si va por dimensión», y se apaga, porque nóminas no está ahí (`nextcell`). Al lado, en pequeño, «op.exp.8 Registro de la actividad · se exige por T», sin sus celdas (`log`). «n.a. = no aplica» (`na`) y las cuatro filas de continuidad, todas por D, en columnas BAJO / MEDIO / ALTO: «op.cont.1 Análisis de impacto · D · n.a. / aplica / aplica» (`impact`); «op.cont.2 Plan de continuidad · D · n.a. / n.a. / aplica», «op.cont.3 Pruebas periódicas · D · n.a. / n.a. / aplica» y «op.cont.4 Medios alternativos · D · n.a. / n.a. / aplica» (`plan`), y entra la tarjeta. La imagen, rotulada «imagen · no es el Consorcio»: un impreso de matrícula con una lista de optativas («marca una») y una obligatoria ya marcada (`enrol`). La lista de optativas se convierte en un corchete, «[Rn o Rm] = elegir uno» (`bracket`), y aparece la fila «mp.s.2 Protección de servicios y aplicaciones web · Categoría · + [R1 o R2] / + [R1 o R2] / + R2 + R3», con la celda de MEDIA rodeada y el rótulo «sede electrónica · categoría MEDIA» (`web`). La obligatoria se convierte en «+ Rn = se suma siempre», fuera del corchete (`outside`). Cierre: rótulo «no siempre son incrementales entre sí» y vuelve la fila de antes, «mp.info.6 Copias de seguridad · D · aplica / + R1 / + R1 + R2», con la celda de ALTO rodeada y la nota «R2 no trae dentro R1: la celda pide los dos» (`notinc`). Ningún rótulo dice qué pide por dentro cada refuerzo",
+      "requiredCues": [
+        "cell",
+        "applies",
+        "copies",
+        "nextcell",
+        "log",
+        "na",
+        "impact",
+        "plan",
+        "enrol",
+        "bracket",
+        "web",
+        "outside",
+        "notinc"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "Una celda entera",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · supuesto» en el `tag`: fondo quieto (el impreso de matrícula a media luz, sin texto). El validador no admite corchetes en el texto del panel, así que el enunciado los dice con palabras; la celda escrita como en el anexo sale en `rule-c`. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (solo R4) y en `trap-3` la trampa (R2 y R4). Al quitarse el panel, la celda de categoría ALTA de «mp.com.4 Separación de flujos de información en la red · Categoría», «+ [R2 o R3] + R4», partida en dos piezas: el corchete, con R3 marcado y R2 en gris, «elegir uno», y fuera «+ R4», «se suma» (`rule-c`); entra la tarjeta. No se enseñan las celdas de BÁSICA ni de MEDIA de esa fila",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s08-madurez",
+      "chapter": 4,
+      "title": "Una tortilla a ojo",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "La lista de medidas de nóminas con sus marcas de «puesta» y, al lado, una segunda columna vacía, «¿cómo de asentada?» (`mature`). La imagen, rotulada «imagen · no es el Consorcio»: una sartén y una tortilla torcida (`omelette`), otra bien hecha, sin receta a la vista (`byeye`), una receta pegada en la pared (`recipe`) y una báscula con un reloj y una libreta de resultados (`measure`). Encima se dibuja la escala, rotulada «anexo II · apartado 6 · niveles de madurez», con los seis nombres literales: «L0 Inexistente · L1 Inicial/Ad hoc · L2 Reproducible pero intuitivo · L3 Proceso definido · L4 Gestionado y medible · L5 Optimizado» (`scale`); los dibujos de la tortilla se colocan bajo L2, L3 y L4 (`names`). Tres marcas de mínimo: «BÁSICA: L2 · MEDIA: L3 · ALTA: L4» (`minimum`), y entra la tarjeta. L5 queda sin marca, «ninguna categoría lo exige» (`five`), y el rótulo «el mínimo va por la categoría del sistema, para cada medida que le aplique» (`bycategory`)",
+      "requiredCues": [
+        "mature",
+        "omelette",
+        "byeye",
+        "recipe",
+        "measure",
+        "scale",
+        "names",
+        "minimum",
+        "five",
+        "bycategory"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Tres medidas de nóminas",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · supuesto» en el `tag`: fondo quieto (la escala a media luz, sin texto). Cuenta atrás de 5 s. En `ok-4` se marca la correcta (solo la concienciación) y en `trap-4` la trampa (ninguna de las tres). Al quitarse el panel, la escala con una raya en L3, «mínimo de MEDIA», y tres fichas, rotuladas «supuesto»: «mp.per.3 Concienciación, en L2» por debajo, «op.exp.7 Gestión de incidentes, en L3» en la raya y «op.exp.1 Inventario de activos, en L4» por encima (`rule-d`). Sin tarjeta de examen",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-apellidos",
+      "chapter": 5,
       "title": "Compensar, añadir, complementar",
       "targetSec": 46,
       "wordBudget": 124,
@@ -114,31 +193,33 @@
       ]
     },
     {
-      "id": "s07-p3",
-      "chapter": 3,
+      "id": "s11-p5",
+      "chapter": 5,
       "title": "Un refuerzo de más",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo» en el `tag`: fondo quieto (las tres etiquetas a media luz). Cuenta atrás de 5 s. En `ok-3` se marca la correcta (medida adicional) y en `trap-3` la trampa (complementaria). Al quitarse el panel, la carpeta de «información clasificada» con el rótulo «art. 2.2» y, al lado, la carpeta de nóminas, sin esa marca (`label`); entra la tarjeta",
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · supuesto» en el `tag`: fondo quieto (las tres etiquetas a media luz). Cuenta atrás de 5 s. En `ok-5` se marca la correcta (medida adicional) y en `trap-5` la trampa (complementaria). Al quitarse el panel, la carpeta de «información clasificada» con el rótulo «art. 2.2» y, al lado, la carpeta de nóminas, sin esa marca (`label`); entra la tarjeta",
       "requiredCues": [
-        "q3",
-        "ok-3",
-        "trap-3",
+        "q5",
+        "ok-5",
+        "trap-5",
         "label"
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
+      "id": "s12-cierre",
+      "chapter": 5,
       "title": "Para la próxima tabla",
-      "targetSec": 21,
-      "wordBudget": 57,
-      "goal": "Tres ideas, cada una con su icono (la casa de tres capas · la tercera columna iluminada · las dos etiquetas «cambiar» y «sumar») (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Antes de mirar el nivel, mira la tercera columna» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "targetSec": 36,
+      "wordBudget": 97,
+      "goal": "Cinco ideas, cada una con su icono (la casa de tres capas · la tercera columna iluminada · el corchete con un más fuera · la escala con sus tres mínimos, «BÁSICA L2 · MEDIA L3 · ALTA L4» · las dos etiquetas «cambiar» y «sumar») (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Antes de mirar el nivel, mira la tercera columna» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
+        "rule-4",
+        "rule-5",
         "phrase",
         "next",
         "endcard"

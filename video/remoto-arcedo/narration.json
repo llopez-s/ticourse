@@ -11,7 +11,12 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "key": "glitch",
+    "cert": "ding",
     "bridge": "whoosh",
     "badge": "ping2",
     "pbx": "mail",
@@ -27,49 +32,213 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Hablemos de acceso remoto, más allá del segundo factor. {promise}Qué tráfico va por el túnel, quién decide cada acceso y por dónde se entra a administrar.",
+      "text": "<confident> {title}Hablemos de acceso remoto, más allá del segundo factor. {promise}Hasta dónde protege el túnel y qué lleva dentro, quién decide cada acceso y por dónde se entra a administrar.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
-      "scene": "s02-tunel",
-      "text": "<clear> {laptop}Primero, un portátil en teletrabajo, con la VPN levantada. ¿Qué tráfico mete en el túnel?",
+      "scene": "s02-alcance",
+      "text": "<clear> {laptop}Un portátil levanta la VPN desde casa, y al otro lado le atiende una pasarela, {vpngw}la entrada de la organización.",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-02",
-      "scene": "s02-tunel",
-      "text": "<warm> {doors}Es como un despacho con dos puertas. Una da al pasillo de la organización, y la otra, directa a la calle.",
+      "scene": "s02-alcance",
+      "text": "<warm> {taxi}Se parece a ir en taxi al trabajo. Vas a cubierto, pero te bajas en la entrada, y hasta tu mesa vas a pie.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
-      "scene": "s02-tunel",
-      "text": "<steady> {full}Si todo va por el pasillo, y por el cortafuegos de la organización, es el túnel completo. {split}Si por el pasillo solo va lo de la organización, es el túnel dividido.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-04",
-      "scene": "s02-tunel",
-      "text": "<thoughtful> {street}El problema es la puerta de la calle. Quien entre por ella tiene el pasillo al lado, {bridge}y el portátil hace de puente. {radio}Y la wifi o los datos móviles pueden abrir otra puerta.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-05",
-      "scene": "s02-tunel",
-      "text": "<engaging> {guides}Ojo, que las guías de referencia no coinciden. {g1}La de VPN lo desaconseja con fuerza. {g2}La de teletrabajo pide plantearse quitarlo en redes no fiables, como una wifi pública.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s02-06",
-      "scene": "s02-tunel",
-      "text": "<firm> {g3}Y la de confianza cero ni lo nombra, pero empuja al revés. Quiere que llegues a lo que usas sin pasar por la sede. {attrib}O sea, di siempre qué guía lo dice.",
+      "scene": "s02-alcance",
+      "text": "<steady> {reach}El cifrado hace lo mismo. Va del portátil a la pasarela, {inner}y ahí se acaba. Lo que sigue hacia los servidores ya no va en esa VPN.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Pongamos un caso. Una organización prohíbe el túnel dividido, pero un portátil con la VPN sigue con los datos móviles activos. ¿Qué propone la guía de VPN para cerrar esa otra puerta?",
+      "text": "<curious> {q1}Estás en una wifi pública. Abres, por la VPN, una web interna que no cifra nada. Hay dos capturas, en la wifi y junto al servidor. ¿En cuál se lee la página?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Infraestructuras",
+        "scenario": "Desde una wifi pública, por la VPN de cliente, alguien abre una web interna sin HTTPS. Se captura en esa wifi y en el cable del servidor.",
+        "q": "¿En cuál de las dos capturas se puede leer la página?",
+        "options": [
+          "En las dos, porque la web no usa HTTPS",
+          "Solo en la de la wifi pública",
+          "Solo en la del cable del servidor",
+          "En ninguna, porque la conexión va por VPN"
+        ],
+        "answer": 2,
+        "trap": 3,
+        "why": "En la wifi va dentro del túnel; al servidor llega ya fuera de él, y la web no cifra",
+        "trapWhy": "El túnel termina en la pasarela: al otro lado, la página viaja tal como la manda la web",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Solo en la del servidor. En la wifi, la página va dentro del túnel.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Que haya VPN no lo tapa todo. Junto al servidor, el taxi ya se ha ido. {rule-a}De la pasarela hacia dentro, solo va cifrado lo que cifre la propia web.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "VPN de cliente: su cifrado acaba en la pasarela",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-persona",
+      "text": "<clear> {ways}Vamos a ver tres maneras de hacer ese túnel. {ike}La primera es IPsec con IKE, como entre dos sedes, pero con una diferencia.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-persona",
+      "text": "<engaging> {person}Entre sedes se autentican dos equipos. Aquí se autentica una persona, y para eso IKE deja meter dentro otro diálogo. {eap}Se llama EAP.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-persona",
+      "text": "<steady> {cert}La pasarela también demuestra quién es, con su certificado, y antes de que tú le des nada. {rounds}Con EAP dentro, de cuatro mensajes se pasa, como poco, a ocho.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-persona",
+      "text": "<firm> {mfa}Y la contraseña sola se queda corta. Si se entra desde una zona no controlada, el Esquema Nacional de Seguridad pide doble factor, {low}ya en el nivel bajo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-tls",
+      "text": "<clear> {tls}La segunda manera de hacer el túnel es con TLS, el de las webs seguras. Necesita un transporte fiable, como TCP.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-tls",
+      "text": "<thoughtful> {dtls}Para ir por UDP hay una versión adaptada, DTLS. Protege casi igual, pero no garantiza el orden. {port}Y el puerto lo pone cada fabricante, porque la norma no da ninguno.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "DTLS: TLS para datagramas, sobre UDP. No hay DTLS 1.1",
+        "at": "dtls",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-tls",
+      "text": "<engaging> {wg}La tercera es WireGuard. También va por UDP, pero no es un estándar de Internet.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-tls",
+      "text": "<warm> {trip}En las otras dos, los extremos acuerdan los algoritmos al empezar, como dos amigos que preparan juntos un viaje. {fixed}WireGuard es un viaje organizado. Viene todo decidido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-tls",
+      "text": "<calm> {timers}Lo que sí cambia, cada pocos minutos, son las claves.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<intrigued> {q2}Te paso otra captura, del arranque de una VPN. Va por UDP, y no hay rastro de IPsec. Los dos extremos negocian los algoritmos. ¿Con qué está hecha?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Infraestructuras",
+        "scenario": "Captura del arranque de una VPN de cliente: todo va por UDP, no hay IKE ni ESP, y los dos extremos negocian los algoritmos.",
+        "q": "¿Con qué está construida esa VPN?",
+        "options": [
+          "Con WireGuard",
+          "Con DTLS",
+          "Con TLS sobre TCP",
+          "Con IPsec e IKEv2"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Va por UDP, no es IPsec y negocia los algoritmos: de las cuatro, solo encaja DTLS",
+        "trapWhy": "También va por UDP, pero sus algoritmos son fijos: no negocia ninguno",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Con DTLS. Va por UDP, y los dos extremos acuerdan los algoritmos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}WireGuard también va por UDP, pero lo trae todo decidido. {rule-b}Si los algoritmos se negocian, no es WireGuard.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "WireGuard: algoritmos fijos, sin negociación",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-tunel",
+      "text": "<clear> {choice}Volvemos al portátil, con la VPN levantada. ¿Qué tráfico mete en el túnel?",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-tunel",
+      "text": "<warm> {doors}Es como un despacho con dos puertas. Una da al pasillo de la organización, y la otra, directa a la calle.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-tunel",
+      "text": "<steady> {full}Si todo va por el pasillo, y por el cortafuegos de la organización, es el túnel completo. {split}Si por el pasillo solo va lo de la organización, es el túnel dividido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-tunel",
+      "text": "<thoughtful> {street}El problema es la puerta de la calle. Quien entre por ella tiene el pasillo al lado, {bridge}y el portátil hace de puente. {radio}Y la wifi o los datos móviles pueden abrir otra puerta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-tunel",
+      "text": "<engaging> {guides}Ojo, que las guías de referencia no coinciden. {g1}La de VPN lo desaconseja con fuerza. {g2}La de teletrabajo pide plantearse quitarlo en redes no fiables, como una wifi pública.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-tunel",
+      "text": "<firm> {g3}Y la de confianza cero ni lo nombra, pero empuja al revés. Quiere que llegues a lo que usas sin pasar por la sede. {attrib}O sea, di siempre qué guía lo dice.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Pongamos un caso. Una organización prohíbe el túnel dividido, pero un portátil con la VPN sigue con los datos móviles activos. ¿Qué propone la guía de VPN para cerrar esa otra puerta?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -87,61 +256,61 @@
         "why": "Aun sin túnel dividido, otra interfaz activa puede saltárselo: se deja solo la del túnel",
         "trapWhy": "La 800-77r1 recomienda MOBIKE para no perder el túnel; no cierra la otra interfaz",
         "countdownMs": 5000,
-        "revealAt": "ok-1",
-        "trapAt": "trap-1"
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
       }
     },
     {
-      "id": "s03-02",
-      "scene": "s03-p1",
-      "text": "<confident> {ok-1}Dejar activa solo la interfaz del túnel, o poner un cortafuegos personal.",
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Dejar activa solo la interfaz del túnel, o poner un cortafuegos personal.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s03-03",
-      "scene": "s03-p1",
-      "text": "<firm> {trap-1}Mantener el túnel al cambiar de red es otra cosa, y no cierra nada. {rule-a}Prohibir el dividido no basta si queda otra salida.",
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Mantener el túnel al cambiar de red es otra cosa, y no cierra nada. {rule-c}Prohibir el dividido no basta si queda otra salida.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
         "text": "Aun sin túnel dividido, otra interfaz puede saltárselo",
-        "at": "rule-a",
+        "at": "rule-c",
         "holdSec": 4
       }
     },
     {
-      "id": "s04-01",
-      "scene": "s04-cero",
+      "id": "s09-01",
+      "scene": "s09-cero",
       "text": "<clear> {inside}Y una vez dentro, ¿qué? Una VPN que te comprueba en la entrada deja luego el equipo en la red.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s04-02",
-      "scene": "s04-cero",
+      "id": "s09-02",
+      "scene": "s09-cero",
       "text": "<steady> {zone}La confianza cero le da la vuelta. Estar dentro no te hace de fiar, y la zona donde todo se da por bueno tiene que ser mínima.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-03",
-      "scene": "s04-cero",
+      "id": "s09-03",
+      "scene": "s09-cero",
       "text": "<warm> {building}Imagina un edificio donde tu tarjeta no lo abre todo. {badge}Cada puerta pregunta a la central, y el permiso vale solo para esa vez.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-04",
-      "scene": "s04-cero",
+      "id": "s09-04",
+      "scene": "s09-cero",
       "text": "<engaging> {pdp}La central es el punto de decisión, y tiene dos mitades. El motor de políticas decide y lo apunta. {pa}El administrador de políticas lo ejecuta y prepara las credenciales de la sesión.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-05",
-      "scene": "s04-cero",
+      "id": "s09-05",
+      "scene": "s09-cero",
       "text": "<clear> {pep}El lector de la puerta es el punto de aplicación. No decide, solo abre, vigila y corta.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-06",
-      "scene": "s04-cero",
+      "id": "s09-06",
+      "scene": "s09-cero",
       "text": "<thoughtful> {posture}¿Qué mira la central? No solo quién eres, también desde qué equipo y en qué estado. {name}Eso es la postura del equipo. {revoke}Si cambia, el permiso se puede retirar.",
       "pauseAfterMs": 300,
       "exam": {
@@ -152,9 +321,15 @@
       }
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<curious> {q2}Vamos con la central. El motor acaba de decidir retirar un acceso, porque el equipo ya no cumple. ¿Cómo se corta esa conexión?",
+      "id": "s09-07",
+      "scene": "s09-cero",
+      "text": "<calm> {ztna}A este acceso le han puesto además otro nombre, el que ves en pantalla. La guía de confianza cero no lo usa. {market}Viene del mercado, y no todos lo definen igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Vamos con la central. El motor acaba de decidir retirar un acceso, porque el equipo ya no cumple. ¿Cómo se corta esa conexión?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -172,68 +347,68 @@
         "why": "El motor decide; el administrador da la orden al PEP, y el PEP termina la conexión",
         "trapWhy": "El motor decide y deja constancia, pero no ejecuta: eso pasa por el administrador y el PEP",
         "countdownMs": 5000,
-        "revealAt": "ok-2",
-        "trapAt": "trap-2"
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}La corta el lector de la puerta, por orden del administrador de políticas.",
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}La corta el lector de la puerta, por orden del administrador de políticas.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<engaging> {trap-2}El motor ya hizo su parte, que es decidir y apuntarlo. Cortar les toca a los otros dos. {rule-b}Uno decide, otro da la orden y la puerta aplica.",
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<engaging> {trap-4}El motor ya hizo su parte, que es decidir y apuntarlo. Cortar les toca a los otros dos. {rule-d}Uno decide, otro da la orden y la puerta aplica.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
         "text": "PDP: decide y ordena. PEP: abre, vigila y corta",
-        "at": "rule-b",
+        "at": "rule-d",
         "holdSec": 4
       }
     },
     {
-      "id": "s06-01",
-      "scene": "s06-escritorio",
+      "id": "s11-01",
+      "scene": "s11-escritorio",
       "text": "<clear> {admin}Queda la administración. A eso servía la VPN de aquella madrugada.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s06-02",
-      "scene": "s06-escritorio",
+      "id": "s11-02",
+      "scene": "s11-escritorio",
       "text": "<steady> {desk}A veces basta con manejar un equipo de dentro, por escritorio remoto.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-03",
-      "scene": "s06-escritorio",
+      "id": "s11-03",
+      "scene": "s11-escritorio",
       "text": "<warm> {direct}Puede ser directo, del cliente al equipo, cosa que muchos cortafuegos impiden. {pbx}O indirecto, como una centralita, que te identifica y te pasa con el equipo.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-04",
-      "scene": "s06-escritorio",
+      "id": "s11-04",
+      "scene": "s11-escritorio",
       "text": "<thoughtful> {critical}Esa centralita lo oye todo, así que su seguridad es crítica. {gateway}La pasarela de escritorio remoto va así. Lo que se abre hacia fuera es ella, no el puerto de cada equipo.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-05",
-      "scene": "s06-escritorio",
+      "id": "s11-05",
+      "scene": "s11-escritorio",
       "text": "<engaging> {jump}Para administrar es igual. Entras en un único equipo muy vigilado, y de ahí saltas a los servidores. {bastion}Es el bastión, o equipo de salto.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-06",
-      "scene": "s06-escritorio",
+      "id": "s11-06",
+      "scene": "s11-escritorio",
       "text": "<calm> {design}Es una idea de diseño, {vlan99}y en el Consorcio no consta ninguno.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}La última es de otra organización. Sus administradores entran desde fuera, por escritorio remoto, en treinta servidores, uno a uno. ¿Qué cambiarías en el diseño?",
+      "id": "s12-01",
+      "scene": "s12-p5",
+      "text": "<intrigued> {q5}La última es de otra organización. Sus administradores entran desde fuera, por escritorio remoto, en treinta servidores, uno a uno. ¿Qué cambiarías en el diseño?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -251,20 +426,20 @@
         "why": "El bastión junta la entrada en un solo equipo, que autentica y ve todo lo que pasa",
         "trapWhy": "443 y 3391 son de la pasarela; abiertos en cada servidor, siguen siendo treinta puertas",
         "countdownMs": 5000,
-        "revealAt": "ok-3",
-        "trapAt": "trap-3"
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Pasar por un equipo de salto. Una sola entrada, y esa sí, bien vigilada.",
+      "id": "s12-02",
+      "scene": "s12-p5",
+      "text": "<confident> {ok-5}Pasar por un equipo de salto. Una sola entrada, y esa sí, bien vigilada.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}Esos dos puertos son los de la pasarela. Abiertos en cada servidor, siguen siendo treinta entradas. {door}El bastión junta la entrada en un solo sitio.",
+      "id": "s12-03",
+      "scene": "s12-p5",
+      "text": "<firm> {trap-5}Esos dos puertos son los de la pasarela de escritorio remoto. Abiertos en cada servidor, siguen siendo treinta entradas. {door}El bastión junta la entrada en un solo sitio.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Infraestructuras",
@@ -274,20 +449,26 @@
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
-      "text": "<cheerful> {recap}En tres ideas. {rule-1}Primera, con el túnel, mira qué guía habla y no dejes otra salida abierta.",
+      "id": "s13-01",
+      "scene": "s13-cierre",
+      "text": "<cheerful> {recap}Vamos del portátil al servidor. {rule-1}El túnel de la VPN acaba en la pasarela. {rule-2}IPsec, TLS y DTLS negocian los algoritmos, y WireGuard no.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Segunda, en confianza cero uno decide, otro ejecuta y la puerta aplica. {rule-3}Y tercera, para administrar, una sola entrada muy vigilada.",
+      "id": "s13-02",
+      "scene": "s13-cierre",
+      "text": "<clear> {rule-3}Con el túnel dividido, mira qué guía habla y no dejes otra salida abierta.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
+      "id": "s13-03",
+      "scene": "s13-cierre",
+      "text": "<steady> {rule-4}En confianza cero uno decide, otro ejecuta y la puerta aplica. {rule-5}Y para administrar, una sola entrada muy vigilada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-04",
+      "scene": "s13-cierre",
       "text": "<engaging> {phrase}Con una contraseña robada, la pregunta es hasta dónde llega. {next}Lo que queda, las preguntas de la lección. {endcard}Ahí se ve si ha calado.",
       "pauseAfterMs": 250
     }
