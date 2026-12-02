@@ -1,0 +1,633 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.200
+Un portátil se enciende en la
+sede del Consorcio de Arcedo.
+
+2
+00:00:05.200 --> 00:00:10.533
+En unos segundos ya tiene dirección,
+puerta de enlace y servidores de nombres.
+
+3
+00:00:10.533 --> 00:00:15.533
+Todo eso se lo ha dado DHCP,
+desde un servidor a varios saltos.
+
+4
+00:00:15.533 --> 00:00:20.333
+Te enseño cómo lo pide, cuánto
+le dura y quién puede contestar.
+
+5
+00:00:21.100 --> 00:00:26.200
+Al encenderse, ese portátil no tiene
+dirección, ni sabe dónde está el servidor.
+
+6
+00:00:26.200 --> 00:00:32.300
+Así que pregunta a todos a la vez, con una
+difusión, y como origen pone todo ceros.
+
+7
+00:00:32.300 --> 00:00:34.867
+Es el mensaje de descubrimiento.
+
+8
+00:00:34.867 --> 00:00:38.900
+En una plaza con terrazas,
+preguntas en voz alta si hay mesa,
+
+9
+00:00:38.900 --> 00:00:41.600
+y te la ofrece un camarero, o dos.
+
+10
+00:00:41.600 --> 00:00:46.800
+Con DHCP, cada servidor que puede
+atenderte te manda una oferta.
+
+11
+00:00:46.800 --> 00:00:52.633
+Tú pides una, nombrando a quien la hizo, y
+con esa misma petición rechazas las demás.
+
+12
+00:00:52.633 --> 00:00:57.000
+Al final, el elegido confirma
+la dirección y los datos.
+
+13
+00:00:57.000 --> 00:01:00.067
+Descubrir, ofrecer, pedir y confirmar.
+
+14
+00:01:00.067 --> 00:01:06.067
+Con las iniciales en inglés sale DORA, un
+truco para recordarlo que la norma no usa.
+
+15
+00:01:07.033 --> 00:01:09.133
+Primer reto, en otra red.
+
+16
+00:01:09.133 --> 00:01:12.000
+Dos servidores de la misma
+subred contestan a un puesto,
+
+17
+00:01:12.000 --> 00:01:18.733
+y el puesto se queda con la oferta del B.
+¿Cómo se entera el A de que la suya sobra?
+
+18
+00:01:18.267 --> 00:01:23.267
+A) Por un DHCPDECLINE que el puesto envía a A
+B) Por el DHCPREQUEST del puesto, que nombra a B
+C) Por un DHCPRELEASE que el puesto envía a A
+D) Por un DHCPNAK que B le envía a A
+
+19
+00:01:23.433 --> 00:01:24.600
+Por la petición del puesto.
+
+20
+00:01:24.600 --> 00:01:30.633
+Pide la oferta del B, nombrándolo, y con
+eso el A sabe que la suya queda libre.
+
+21
+00:01:30.633 --> 00:01:34.133
+El aviso de declinar no sirve
+para descartar ofertas.
+
+22
+00:01:34.133 --> 00:01:38.567
+Lo manda el puesto cuando ve
+que su dirección ya la usa otro equipo.
+
+23
+00:01:38.567 --> 00:01:43.000
+O sea, pedir una oferta
+es rechazar las demás.
+
+24
+00:01:45.300 --> 00:01:49.667
+Esa dirección es prestada,
+y el préstamo se llama concesión.
+
+25
+00:01:49.667 --> 00:01:53.267
+En la VLAN diez de la
+sede dura ocho horas.
+
+26
+00:01:53.267 --> 00:01:58.200
+Es como un libro de la biblioteca.
+A mitad de plazo lo renuevas en la tuya.
+
+27
+00:01:58.200 --> 00:02:01.800
+Si está cerrada, casi al final,
+en cualquiera de la red.
+
+28
+00:02:01.800 --> 00:02:04.033
+Con DHCP pasa igual.
+
+29
+00:02:04.033 --> 00:02:06.533
+A la mitad salta el primer reloj, el T1,
+
+30
+00:02:06.533 --> 00:02:10.400
+y el puesto pide la renovación
+solo al servidor que se la dio.
+
+31
+00:02:10.400 --> 00:02:15.567
+Si ese servidor calla, a los siete octavos
+salta el T2, y la pide por difusión,
+
+32
+00:02:15.567 --> 00:02:17.200
+a cualquiera.
+
+33
+00:02:17.200 --> 00:02:20.933
+Con ocho horas, eso cae
+a las cuatro horas y a las siete.
+
+34
+00:02:20.933 --> 00:02:23.433
+Si a las ocho horas nadie contesta,
+
+35
+00:02:23.433 --> 00:02:26.733
+el puesto suelta la dirección
+y vuelve a empezar.
+
+36
+00:02:26.733 --> 00:02:29.200
+Esos son los tiempos por defecto.
+
+37
+00:02:29.200 --> 00:02:34.900
+El servidor puede mandar otros, en dos
+opciones que viajan con la concesión.
+
+38
+00:02:35.733 --> 00:02:37.033
+Saca el reloj.
+
+39
+00:02:37.033 --> 00:02:42.767
+Supón una concesión de ocho horas en la
+que el servidor manda sus propios tiempos,
+
+40
+00:02:42.767 --> 00:02:44.267
+tres y seis horas.
+
+41
+00:02:44.267 --> 00:02:49.433
+Un puesto la recibe a las ocho
+de la mañana, y su servidor no contesta.
+
+42
+00:02:49.433 --> 00:02:52.333
+¿Cuándo pide la renovación a todos?
+
+43
+00:02:51.967 --> 00:02:56.967
+A) A las 11:00
+B) A las 14:00
+C) A las 15:00
+D) A las 16:00
+
+44
+00:02:57.133 --> 00:02:59.200
+A las dos de la tarde.
+
+45
+00:02:59.200 --> 00:03:02.267
+El segundo de esos tiempos
+pone el T2 a las seis horas,
+
+46
+00:03:02.267 --> 00:03:05.667
+y seis horas después
+de las ocho son las dos.
+
+47
+00:03:05.667 --> 00:03:09.567
+Las tres son la cuenta de siempre,
+siete octavos de ocho horas.
+
+48
+00:03:09.567 --> 00:03:13.100
+Pero si el servidor manda
+sus tiempos, valen los suyos.
+
+49
+00:03:13.100 --> 00:03:17.533
+Primero a tu biblioteca, y luego
+a cualquiera, cuando diga el servidor.
+
+50
+00:03:19.700 --> 00:03:22.333
+Ahora, un problema de distancia.
+
+51
+00:03:22.333 --> 00:03:27.633
+Los servidores están en el CPD,
+y una difusión no cruza un encaminador.
+
+52
+00:03:27.633 --> 00:03:32.967
+Por eso la puerta de enlace de la VLAN
+hace de intermediaria, de agente relay.
+
+53
+00:03:32.967 --> 00:03:37.433
+Recoge la difusión y se la manda
+directamente a los servidores.
+
+54
+00:03:37.433 --> 00:03:39.733
+Como el conserje de un edificio.
+
+55
+00:03:39.733 --> 00:03:45.733
+Llamas en el portal, y él telefonea a la
+oficina diciendo desde qué portal llamas.
+
+56
+00:03:45.733 --> 00:03:49.067
+Ese «desde qué portal» va
+en un campo del mensaje,
+
+57
+00:03:49.067 --> 00:03:51.967
+donde el relay escribe su dirección.
+
+58
+00:03:51.967 --> 00:03:57.433
+Con ella, el servidor sabe de qué subred
+viene y de qué reserva de direcciones,
+
+59
+00:03:57.433 --> 00:03:59.233
+el ámbito, sacarla.
+
+60
+00:03:59.233 --> 00:04:03.167
+Y le responde al relay,
+que se la pasa al puesto.
+
+61
+00:04:04.033 --> 00:04:07.933
+En el Consorcio hay dos servidores,
+y si uno cae, el otro sigue.
+
+62
+00:04:07.933 --> 00:04:10.500
+Eso es la conmutación por error.
+
+63
+00:04:10.500 --> 00:04:13.633
+Para no pisarse,
+se reparten a los clientes.
+
+64
+00:04:13.633 --> 00:04:17.367
+Del identificador de cada uno sacan
+un número del cero al doscientos
+
+65
+00:04:17.367 --> 00:04:21.733
+cincuenta y cinco. Cada servidor
+atiende la mitad de los números.
+
+66
+00:04:21.733 --> 00:04:23.200
+Como las mesas electorales,
+
+67
+00:04:23.200 --> 00:04:27.233
+que se reparten a los votantes
+por la inicial del apellido.
+
+68
+00:04:27.233 --> 00:04:33.867
+Ojo, ese reparto sí es un estándar,
+pero la conmutación por error de IPv4 no.
+
+69
+00:04:33.867 --> 00:04:37.567
+Se quedó en un borrador
+que caducó en dos mil tres.
+
+70
+00:04:37.567 --> 00:04:42.133
+Los modos y los valores, como el cincuenta
+y cincuenta, los pone el fabricante.
+
+71
+00:04:42.133 --> 00:04:45.067
+Y cada relay tiene que apuntar a los dos.
+
+72
+00:04:45.067 --> 00:04:50.300
+Si solo apunta a uno y ese cae, los
+puestos nuevos se quedan sin dirección.
+
+73
+00:04:51.233 --> 00:04:52.800
+Volvemos a la sede.
+
+74
+00:04:52.800 --> 00:04:57.300
+El relay de la VLAN diez manda
+cada descubrimiento a los dos servidores,
+
+75
+00:04:57.300 --> 00:05:02.300
+que se reparten la carga a medias
+sin problemas. Llega un portátil nuevo.
+
+76
+00:05:02.300 --> 00:05:04.100
+¿Quién le contesta?
+
+77
+00:05:03.700 --> 00:05:08.700
+A) Los dos, y el portátil se queda con la oferta que llega antes
+B) El que le asigna el hash de su identificador de cliente
+C) Siempre DHCP1, el primer destino configurado en el relay
+D) El que tenga más direcciones libres en ese momento
+
+78
+00:05:08.867 --> 00:05:15.300
+El que le toque por el reparto. Su número
+es de uno de los dos, y solo ese contesta.
+
+79
+00:05:15.300 --> 00:05:19.733
+Los dos reciben la petición,
+pero la mesa ya estaba decidida.
+
+80
+00:05:19.733 --> 00:05:22.567
+Les llega a los dos, y contesta uno.
+
+81
+00:05:23.600 --> 00:05:24.967
+Cambiamos de familia.
+
+82
+00:05:24.967 --> 00:05:30.367
+El Consorcio no tiene prefijo IPv6,
+así que esto pasa en otra red.
+
+83
+00:05:30.367 --> 00:05:34.100
+Ahí un equipo puede montarse
+la dirección él solo,
+
+84
+00:05:34.100 --> 00:05:36.800
+con el prefijo que anuncia el encaminador.
+
+85
+00:05:36.800 --> 00:05:40.800
+Es la autoconfiguración sin estado, SLAAC.
+
+86
+00:05:40.800 --> 00:05:47.733
+Y ese anuncio decide si además hace falta
+servidor, con dos casillas, la M y la O.
+
+87
+00:05:47.733 --> 00:05:51.433
+Como en un comedor.
+Con la M, te sirven el plato.
+
+88
+00:05:51.433 --> 00:05:57.967
+Con solo la O, el plato lo coges tú
+del bufé, y te dan el pan y los cubiertos.
+
+89
+00:05:57.967 --> 00:06:03.933
+Pues la M dice que la dirección
+se pide al DHCP de IPv6.
+
+90
+00:06:03.933 --> 00:06:09.300
+Con solo la O, el servidor no da
+la dirección, pero sí otros datos.
+
+91
+00:06:09.300 --> 00:06:12.867
+Y sin ninguna casilla,
+el servidor no da nada.
+
+92
+00:06:12.867 --> 00:06:17.367
+La puerta de enlace, en cambio, llega
+en el propio anuncio del encaminador.
+
+93
+00:06:18.233 --> 00:06:19.767
+Seguimos en esa red.
+
+94
+00:06:19.767 --> 00:06:24.267
+El encaminador anuncia un prefijo
+que vale para montarse la dirección,
+
+95
+00:06:24.267 --> 00:06:29.400
+con las dos casillas apagadas.
+¿Qué consigue un equipo, y de quién?
+
+96
+00:06:29.067 --> 00:06:34.067
+A) La dirección, por SLAAC; DHCPv6 no le da nada
+B) La dirección, por SLAAC; los DNS, por DHCPv6 sin estado
+C) La dirección, por DHCPv6, porque ningún flag lo impide
+D) Solo la de enlace local; DHCPv6 le da el resto
+
+97
+00:06:34.233 --> 00:06:38.267
+La dirección se la monta él,
+y el servidor no le da nada.
+
+98
+00:06:38.267 --> 00:06:41.100
+Sin ninguna casilla,
+no hay nada que pedir.
+
+99
+00:06:41.100 --> 00:06:47.700
+Los servidores de nombres por DHCP
+de IPv6 son lo que indica la O encendida.
+
+100
+00:06:47.700 --> 00:06:51.767
+Sin ella, si los necesita,
+pueden venir en el propio anuncio.
+
+101
+00:06:51.767 --> 00:06:57.467
+La M, dirección. Solo la O,
+otros datos. Ninguna, nada.
+
+102
+00:06:59.800 --> 00:07:02.233
+Último capítulo, de vuelta en la sede.
+
+103
+00:07:02.233 --> 00:07:08.500
+Alguien deja en su mesa un equipo
+de pruebas con un servidor DHCP encendido.
+
+104
+00:07:08.500 --> 00:07:10.600
+Si contesta antes que los buenos,
+
+105
+00:07:10.600 --> 00:07:13.733
+reparte una puerta de enlace
+que no es la del Consorcio.
+
+106
+00:07:13.733 --> 00:07:16.133
+Es como la megafonía de una estación.
+
+107
+00:07:16.133 --> 00:07:20.433
+Solo habla la cabina oficial, y si alguien
+anuncia vías falsas desde el andén,
+
+108
+00:07:20.433 --> 00:07:22.000
+lo cortan.
+
+109
+00:07:22.000 --> 00:07:25.733
+Eso hace el conmutador
+con el DHCP snooping.
+
+110
+00:07:25.733 --> 00:07:30.433
+Solo los puertos de confianza, los que
+llevan hacia el servidor o el relay,
+
+111
+00:07:30.433 --> 00:07:32.800
+pueden mandar mensajes de servidor.
+
+112
+00:07:32.800 --> 00:07:36.467
+Si una oferta entra por la boca
+de un puesto, se tira.
+
+113
+00:07:36.467 --> 00:07:41.067
+Y no es un estándar,
+es una función de los conmutadores.
+
+114
+00:07:42.133 --> 00:07:44.667
+Y para acabar, con el snooping activo,
+
+115
+00:07:44.667 --> 00:07:47.967
+por la boca de un puesto normal
+entra un mensaje de DHCP.
+
+116
+00:07:47.967 --> 00:07:51.167
+¿Cuál de estos deja pasar?
+
+117
+00:07:50.767 --> 00:07:55.767
+A) Un DHCPDISCOVER
+B) Un DHCPOFFER
+C) Un DHCPACK
+D) Un DHCPNAK
+
+118
+00:07:55.933 --> 00:07:57.567
+El de descubrimiento.
+
+119
+00:07:57.567 --> 00:08:01.567
+Va de cliente a servidor, lo manda
+cualquier puesto para buscar servidor,
+
+120
+00:08:01.567 --> 00:08:03.567
+y no se corta.
+
+121
+00:08:03.567 --> 00:08:08.200
+La negativa del servidor no reparte
+nada, pero es un mensaje de servidor.
+
+122
+00:08:08.200 --> 00:08:11.933
+Decir que no también
+es hablar por megafonía.
+
+123
+00:08:11.933 --> 00:08:15.267
+Por la boca de un puesto,
+ningún mensaje de servidor.
+
+124
+00:08:17.467 --> 00:08:20.767
+Repasamos antes de que
+caduque la concesión.
+
+125
+00:08:20.767 --> 00:08:23.467
+Pedir una oferta es rechazar las demás.
+
+126
+00:08:23.467 --> 00:08:28.667
+En el T1 se renueva con el mismo
+servidor, y en el T2, con cualquiera.
+
+127
+00:08:28.667 --> 00:08:33.633
+El relay pone su dirección en el mensaje
+y apunta a los dos servidores.
+
+128
+00:08:33.633 --> 00:08:39.067
+En IPv6, la M es dirección,
+y solo la O, otros datos.
+
+129
+00:08:39.067 --> 00:08:43.033
+Y mensajes de servidor,
+solo por puertos de confianza.
+
+130
+00:08:43.033 --> 00:08:46.900
+Si un puesto no recibe dirección,
+sigue el camino de su pregunta,
+
+131
+00:08:46.900 --> 00:08:50.567
+del puesto al relay
+y del relay al servidor.
+
+132
+00:08:50.567 --> 00:08:54.267
+Lo siguiente,
+el cuestionario de la lección.

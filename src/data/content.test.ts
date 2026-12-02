@@ -497,6 +497,9 @@ describe('lesson videos', () => {
     // capa7-arcedo reads Host against SNI, tells who the client was (Forwarded, X-Forwarded-For, PROXY protocol) and what
     // persistence does and does not save, after op4m3's closing Consorcio callout
     expect(youtubeVideos.find((v) => v.block.youtube === 'OH760euzKNs')?.module).toBe('op4m3');
+    // dhcp-arcedo goes from DORA to T1/T2, the relay and failover, then the DHCPv6 M and O flags and DHCP snooping, after
+    // op3m3's closing «Lo que más se confunde» callout
+    expect(youtubeVideos.find((v) => v.block.youtube === 'X5GBa3UTuWg')?.module).toBe('op3m3');
   });
 
   it('every video block points at relative public assets that exist', async () => {
