@@ -4,7 +4,7 @@ Una revisión comparó cada quiz con su vídeo: en estos siete guiones, sin grab
 la lección explica y el quiz pregunta. Como están al tope de la cápsula (~330 s), **pasan de `caso-yt` a
 `caso-principal-yt`** (420–600 s, 4–5 preguntas, 5–8 tarjetas `exam`, máx. 5 capítulos).
 
-Copia de trabajo: `C:/Users/lidie/AppData/Local/Temp/claude/0c51414631e0e4dd/c9011dbb-c2b6-4963-b324-cee524a624f8/scratchpad/wt`
+Copia de trabajo: un worktree de la rama `video-opo-guiones-ampliados`
 (rama `video-opo-guiones-ampliados`). Donde otros briefs digan otra ruta, usa esta.
 
 ## Reglas
