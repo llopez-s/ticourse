@@ -813,11 +813,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "dhcp-arcedo",
     "track": "opo",
     "lessonId": "op3m3",
-    "title": "DORA",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/dhcp-arcedo/video.json",
-    "chapters": []
+    "title": "DHCP: una terraza, una biblioteca y un conserje",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "X5GBa3UTuWg",
+    "poster": "videos/dhcp-arcedo-poster.png",
+    "transcript": "videos/dhcp-arcedo-transcript.txt",
+    "captions": "videos/dhcp-arcedo-captions.vtt",
+    "durationSeconds": 535,
+    "verifiedAgainst": "videos/dhcp-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "diamond-e7",
@@ -1166,6 +1176,26 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 484
       }
     ]
+  },
+  {
+    "id": "fuentes-analista",
+    "track": "gcti",
+    "lessonId": "s1m6",
+    "title": "indicadores atomic computed behavioral",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/fuentes-analista/video.json",
+    "chapters": []
+  },
+  {
+    "id": "gestion-arcedo",
+    "track": "opo",
+    "lessonId": "op3m6",
+    "title": "gestión de red",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/gestion-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "gobierno-arcedo",

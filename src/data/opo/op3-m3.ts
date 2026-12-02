@@ -281,6 +281,13 @@ SVI
       title: 'Lo que más se confunde',
       md: '**Puertos:** DHCPv4, servidor **67** y cliente **68** (UDP); DHCPv6, cliente **546** y servidor/relay **547**. **Opción 53:** 1 DISCOVER, 2 OFFER, 3 REQUEST, **4 DECLINE**, **5 ACK**, 6 NAK, 7 RELEASE, 8 INFORM; el ACK no es el 4. **DORA** es una regla mnemotécnica, no un término de la RFC. **Renovar no es reasociar:** en **T1 = 0,5** (RENEWING) la petición va en **unidifusión al mismo servidor**; en **T2 = 0,875** (REBINDING), por **difusión a cualquiera**. En DHCPv6, 0,5 y **0,8**. **Opción 4 frente a 42:** NTP es la **42**; la 4 es el protocolo de hora de la RFC 868. **Opción 3 y 121:** si llegan las dos, se ignora la 3. **Ámbito, exclusión y reserva** son términos de producto; la norma habla de subred, `giaddr` y asignación manual. **Opción 82:** la pone el relay, el servidor la devuelve tal cual y el relay la quita; el cliente nunca la ve. **hops:** descarte por encima de 16. **Conmutación por error DHCPv4:** borrador caducado en 2003, no RFC; 50:50, 5 % y TCP 647 son de Microsoft; la RFC 3074 es solo el reparto por *hash* (0–255) y la 8156 es solo DHCPv6. **DHCPv6:** cita la **RFC 9915**, no la 8415. **M y O:** M = direcciones por DHCPv6; solo O = otros datos (DHCPv6 sin estado); ninguno = nada por DHCPv6. **DHCP snooping** no es una RFC; su equivalente es SAVI-DHCP (RFC 7513).',
     },
+    {
+      t: 'video',
+      title: 'DHCP: una terraza, una biblioteca y un conserje',
+      youtube: 'X5GBa3UTuWg',
+      poster: 'videos/dhcp-arcedo-poster.png',
+      transcript: 'videos/dhcp-arcedo-transcript.txt',
+    },
   ],
   quiz: [
     {
