@@ -324,7 +324,7 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       id: 'op3m5q5',
       domain: 'Servicios de red',
       prompt:
-        'El archivo PAC del Consorcio devuelve «PROXY 10.20.72.50:8080; DIRECT» para los destinos de Internet. ¿Qué ocurre si el proxy deja de responder?',
+        'Supón que el archivo PAC del Consorcio se cambia y pasa a devolver «PROXY 10.20.72.50:8080; DIRECT» para los destinos de Internet. ¿Qué ocurre si el proxy deja de responder?',
       choices: [
         'El navegador muestra un error, porque solo se usa la primera opción de la lista que devuelve el PAC',
         'El navegador consulta la opción DHCP 252 para buscar otro proxy',
@@ -333,7 +333,7 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       ],
       answer: 2,
       explain:
-        'FindProxyForURL puede devolver varias opciones separadas por punto y coma: se usa la primera y, si falla, la siguiente, aquí DIRECT. Que el navegador consiga salir depende de que el cortafuegos deje pasar la navegación directa. La opción DHCP 252 es de WPAD, que sirve para encontrar el PAC, no para elegir entre las opciones que devuelve.',
+        'FindProxyForURL puede devolver varias opciones separadas por punto y coma: se usa la primera y, si falla, la siguiente, aquí DIRECT. Que el navegador consiga salir depende de que el cortafuegos deje pasar la navegación directa. El PAC real del Consorcio devuelve solo el proxy, sin esa alternativa. La opción DHCP 252 es de WPAD, que sirve para encontrar el PAC, no para elegir entre las opciones que devuelve.',
     },
     {
       id: 'op3m5q6',

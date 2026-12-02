@@ -229,7 +229,7 @@ export const OP3_CLASSIFY_DATA: Record<string, ClassifyData> = {
         why: 'NTPv4 viaja en datagramas UDP al puerto 123 (RFC 5905). Si se cortan, los relojes de la oficina derivan y, tarde o temprano, fallan Kerberos y la correlación de registros.',
       },
       {
-        text: 'Cualquier web externa devuelve un código 407 a la usuaria de un puesto nuevo, mientras la intranet abre sin problemas',
+        text: 'En la red de otra entidad, cualquier web externa devuelve un código 407 a la usuaria de un puesto nuevo, mientras la intranet abre sin problemas',
         answer: 'proxy',
         why: '407 «Proxy Authentication Required»: lo devuelve el proxy, no el servidor web (que usaría 401). El proxy envía Proxy-Authenticate y el navegador tiene que repetir la petición con Proxy-Authorization (RFC 9110).',
       },
