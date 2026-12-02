@@ -448,7 +448,7 @@ export const OP3_BANK: Question[] = [
     domain: 'Servicios de red',
     cognitiveLevel: 'apply',
     prompt:
-      'El proxy `10.20.72.50:8080` del Consorcio exige credenciales antes de dejar salir al navegador. ¿Qué código devuelve?',
+      'El proxy corporativo de una entidad exige credenciales antes de dejar salir al navegador. ¿Qué código devuelve?',
     choices: [
       '401 Unauthorized',
       '502 Bad Gateway',

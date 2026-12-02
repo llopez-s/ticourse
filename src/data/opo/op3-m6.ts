@@ -39,7 +39,7 @@ export const OP3_M6: Module = {
     },
     {
       t: 'p',
-      md: 'Los contadores no dicen «cuánto tráfico hay», sino «cuánto se ha contado desde que se reinició»: el gestor tiene que leerlos dos veces y dividir la diferencia por el tiempo transcurrido. Ahí aparece el problema de la **vuelta del contador** (*counter wrap*). **ifInOctets** es un Counter32, y la RFC 2863 calcula que a 10 Mbit/s da la vuelta en algo más de **57 minutos**, a 100 Mbit/s en **5,7 minutos** y a 1 Gbit/s en solo **34 segundos**: con un sondeo cada 5 minutos, una interfaz de 1 Gbit/s puede dar varias vueltas entre dos lecturas y la cuenta sale mal sin que nada avise. Por eso la misma RFC añade contadores de **64 bits** en la tabla `ifXTable`, como **ifHCInOctets** (*high capacity*), y fija cuándo son obligatorios: por encima de **20 Mbit/s**, los de octetos; desde **650 Mbit/s**, también los de paquetes.',
+      md: 'Los contadores no dicen «cuánto tráfico hay», sino «cuánto llevo contado», y la norma no les fija un valor inicial (RFC 2578 §7.1.6): un número suelto no dice nada, y el gestor tiene que leerlos dos veces y dividir la diferencia por el tiempo transcurrido. Ahí aparece el problema de la **vuelta del contador** (*counter wrap*). **ifInOctets** es un Counter32, y la RFC 2863 calcula que a 10 Mbit/s da la vuelta en algo más de **57 minutos**, a 100 Mbit/s en **5,7 minutos** y a 1 Gbit/s en solo **34 segundos**: con un sondeo cada 5 minutos, una interfaz de 1 Gbit/s puede dar varias vueltas entre dos lecturas y la cuenta sale mal sin que nada avise. Por eso la misma RFC añade contadores de **64 bits** en la tabla `ifXTable`, como **ifHCInOctets** (*high capacity*), y fija cuándo son obligatorios según la velocidad de la **interfaz**, no según el tráfico que lleve: en las de más de **20 Mbit/s**, los de octetos; desde **650 Mbit/s**, también los de paquetes.',
     },
     {
       t: 'code',
@@ -222,7 +222,7 @@ en 300 s, varias vueltas que la resta no ve.`,
     },
     {
       t: 'p',
-      md: 'Las versiones conviene tenerlas claras. **NetFlow v5** es un formato de Cisco de campos **fijos** y solo IPv4, sin RFC. **NetFlow v9** (RFC 3954, de 2004, **informativa**) introdujo las **plantillas** (*templates*): el exportador describe primero qué campos manda, lo que permite IPv6 y campos nuevos; viaja normalmente por **UDP** y la RFC no fija ningún puerto. **IPFIX** (*IP Flow Information Export*, RFC 7011, **STD 77**) es el estándar del IETF que nace de v9: su cabecera lleva el número de versión **10**, sus campos son «elementos de información» registrados en la IANA y su transporte obligatorio de implementar es **SCTP** con la extensión parcialmente fiable (PR-SCTP); **UDP y TCP son opcionales** (MAY). El colector escucha por defecto en el **4739** y, con TLS o DTLS, en el **4740**. Lo que ningún flujo trae es el **contenido**: solo cabeceras y contadores.',
+      md: 'Las versiones conviene tenerlas claras. **NetFlow v5** es un formato de Cisco de campos **fijos** y solo IPv4, sin RFC. **NetFlow v9** (RFC 3954, de 2004, **informativa**) introdujo las **plantillas** (*templates*): el exportador describe primero qué campos manda, lo que permite IPv6 y campos nuevos; viaja normalmente por **UDP** y la RFC no fija ningún puerto. **IPFIX** (*IP Flow Information Export*, RFC 7011, **STD 77**) es el estándar del IETF que nace de v9: su cabecera lleva el número de versión **10**, sus campos son «elementos de información» registrados en la IANA y su transporte obligatorio de implementar es **SCTP** con la extensión parcialmente fiable (PR-SCTP); **UDP y TCP son opcionales** (MAY). El colector escucha por defecto en el **4739** y, con TLS o DTLS, en el **4740**. Lo que un flujo normalmente **no** trae es el **contenido**: lleva datos de las cabeceras y contadores. El registro de la IANA tiene elementos opcionales para exportar trozos del paquete, como `ipPayloadPacketSection` (314), pero no es lo habitual.',
     },
     {
       t: 'code',
@@ -240,9 +240,9 @@ Plantilla 256 ->
   flowStartMilliseconds     (152)  2026-11-30 09:02:11.480
   flowEndMilliseconds       (153)  2026-11-30 09:07:56.902
 
-Lectura: el puesto 10.20.10.143 descargó unos 48 MB a través del proxy 10.20.72.50:8080
-en algo menos de 6 minutos. El contador SNMP de la interfaz solo habría mostrado
-que subió el tráfico; el flujo dice quién, hacia dónde y por qué puerto.
+Lectura: el puesto 10.20.10.143 envió unos 48 MB al proxy 10.20.72.50:8080 en algo
+menos de 6 minutos; la respuesta del proxy va en otro registro. El contador SNMP solo
+habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y por qué puerto.
 (Entre paréntesis, el número del elemento de información en el registro de la IANA.)`,
     },
     {
@@ -405,7 +405,7 @@ que subió el tráfico; el flujo dice quién, hacia dónde y por qué puerto.
       ],
       answer: 0,
       explain:
-        'Los contadores de SNMP dan totales por interfaz; los flujos los reparten por conversación según su clave (direcciones, puertos, protocolo), con octetos, paquetes y tiempos. La segunda opción es la confusión habitual: un flujo no trae contenido, solo cabeceras y contadores. Los flujos pueden muestrearse, lo que los hace menos exactos en el total, y el estado del hardware sí se lee por SNMP.',
+        'Los contadores de SNMP dan totales por interfaz; los flujos los reparten por conversación según su clave (direcciones, puertos, protocolo), con octetos, paquetes y tiempos. La segunda opción es la confusión habitual: un flujo normalmente no trae contenido, solo datos de las cabeceras y contadores. Los flujos pueden muestrearse, lo que los hace menos exactos en el total, y el estado del hardware sí se lee por SNMP.',
     },
   ],
 };

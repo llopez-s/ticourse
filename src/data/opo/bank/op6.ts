@@ -230,16 +230,16 @@ export const OP6_BANK: Question[] = [
     domain: D,
     cognitiveLevel: 'apply',
     prompt:
-      'El sistema de nóminas del Consorcio, de categoría MEDIA, tiene la disponibilidad en BAJO. Si solo se tiene en cuenta este sistema, ¿qué dice el anexo II de mp.if.5 (incendios) y mp.if.6 (inundaciones)?',
+      'Un sistema es de categoría ALTA porque su confidencialidad está en ALTO; la trazabilidad está en MEDIO. ¿Qué dice el anexo II de mp.info.2 (calificación de la información) y mp.info.4 (sellos de tiempo)?',
     choices: [
-      'Las dos aplican, porque el sistema es de categoría MEDIA',
-      'mp.if.5 aplica y mp.if.6 figura como «n.a.» con D en BAJO',
-      'Ninguna aplica, porque las dos se exigen desde D en MEDIO',
-      'Las dos aplican con el refuerzo R1, porque van por categoría',
+      'Las dos aplican, porque el sistema es de categoría ALTA',
+      'mp.info.2 aplica y mp.info.4 figura como «n.a.» con T en MEDIO',
+      'Ninguna aplica, porque las dos se exigen solo con T en ALTO',
+      'mp.info.4 aplica y mp.info.2 figura como «n.a.» con C en ALTO',
     ],
     answer: 1,
     explain:
-      'Las dos medidas se exigen por la dimensión D, no por la categoría. mp.if.5, Protección frente a incendios, aplica en todos los niveles; mp.if.6, Protección frente a inundaciones, es «n.a.» en BAJO y aplica desde MEDIO. Que las dos apliquen tienta porque el sistema es MEDIA, pero la categoría no cambia el nivel de una dimensión que no influyó en ella.',
+      'Cada medida mira su dimensión, no la categoría. mp.info.2, Calificación de la información, va por confidencialidad y aplica desde MEDIO, así que con C en ALTO se exige. mp.info.4, Sellos de tiempo, va por trazabilidad y solo aplica en ALTO. Que las dos apliquen tienta porque el sistema es de categoría ALTA, pero la categoría no cambia el nivel de una dimensión que no influyó en ella.',
   },
   {
     id: 'ob-op6-016',
