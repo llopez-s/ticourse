@@ -1168,6 +1168,26 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "fuentes-analista",
+    "track": "gcti",
+    "lessonId": "s1m6",
+    "title": "indicadores atomic computed behavioral",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/fuentes-analista/video.json",
+    "chapters": []
+  },
+  {
+    "id": "gestion-arcedo",
+    "track": "opo",
+    "lessonId": "op3m6",
+    "title": "gestión de red",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/gestion-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "gobierno-arcedo",
     "track": "opo",
     "lessonId": "op6m6",

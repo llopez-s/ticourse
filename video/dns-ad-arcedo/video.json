@@ -3,29 +3,30 @@
   "output": "dns-ad-arcedo",
   "composition": "DnsAdArcedo",
   "poster": "DnsAdArcedoPoster",
-  "profile": "caso-yt",
+  "profile": "caso-principal-yt",
   "track": "opo",
   "lesson": "op3m2",
   "music": "Go On Going - Stayloose.mp3",
   "credits": [
     "Ilustraciones generadas con IA."
   ],
-  "youtubeTitle": "DNS en la organización: horizonte dividido, registros SRV y DNSSEC",
+  "youtubeTitle": "DNS en la organización: registros SRV, TSIG, DNSSEC y DNS cifrado",
   "tags": [
     "DNS",
     "DNS interno",
-    "DNS externo",
     "horizonte dividido",
     "split DNS",
     "reenviador DNS",
     "registro SRV",
     "controlador de dominio",
     "Active Directory",
+    "DNS dinámico",
+    "TSIG",
     "DNSSEC",
+    "registro DS",
+    "cadena de confianza",
     "DNS sobre TLS",
-    "DoT",
     "DNS sobre HTTPS",
-    "DoH",
     "servicios de red"
   ]
 }

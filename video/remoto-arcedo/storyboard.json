@@ -3,18 +3,26 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 304,
+  "targetTotalSec": 553,
   "chapters": [
     {
       "n": 1,
-      "title": "Qué va por el túnel"
+      "title": "Hasta dónde protege el túnel"
     },
     {
       "n": 2,
-      "title": "Quién decide cada acceso"
+      "title": "Con qué se construye"
     },
     {
       "n": 3,
+      "title": "Qué va por el túnel"
+    },
+    {
+      "n": 4,
+      "title": "Quién decide cada acceso"
+    },
+    {
+      "n": 5,
       "title": "Por dónde se administra"
     }
   ],
@@ -23,9 +31,9 @@
       "id": "s01-hook",
       "chapter": 1,
       "title": "Una contraseña buena",
-      "targetSec": 20,
-      "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. De noche, la sede vista desde fuera; una línea de registro que se escribe sola, rotulada «el lunes del registro · supuesto de ejemplo»: «01:58 · VPN de administración · usuario adm-reg · desde 198.51.100.77» (`night`). Junto a ella, una llave con la etiqueta «contraseña válida · robada el jueves con un correo de suplantación (análisis preliminar)» (`key`). Título «Acceso remoto» (`title`, antes de los 12 s), con una nota pequeña «más allá del segundo factor · MFA y ENS (op.acc.6): en la lección», y la promesa en tres chips: «qué va por el túnel · quién decide cada acceso · por dónde se administra», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Infraestructuras». No se dice ni se rotula qué pedía esa VPN además de la contraseña: el supuesto no lo dice",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. De noche, la sede vista desde fuera; una línea de registro que se escribe sola, rotulada «el lunes del registro · supuesto de ejemplo»: «01:58 · VPN de administración · usuario adm-reg · desde 198.51.100.77» (`night`). Junto a ella, una llave con la etiqueta «contraseña válida · robada el jueves con un correo de suplantación (análisis preliminar)» (`key`). Título «Acceso remoto» (`title`, antes de los 12 s), con una nota pequeña «más allá del segundo factor · los demás refuerzos de op.acc.6 (ENS), en la lección», y la promesa en tres chips: «el túnel: hasta dónde protege y qué lleva · quién decide cada acceso · por dónde se administra», lo mismo que dice la voz (`promise`). Plaquita «REDES Y ENS · Infraestructuras». No se dice ni se rotula qué pedía esa VPN además de la contraseña: el supuesto no lo dice",
       "requiredCues": [
         "night",
         "key",
@@ -34,14 +42,92 @@
       ]
     },
     {
-      "id": "s02-tunel",
+      "id": "s02-alcance",
       "chapter": 1,
-      "title": "Un despacho con dos puertas",
-      "targetSec": 52,
-      "wordBudget": 140,
-      "goal": "Un portátil en una mesa de casa, rotulado «teletrabajo · VPN de cliente levantada» (`laptop`). La imagen, rotulada «imagen · no es el Consorcio»: un despacho con dos puertas, una al pasillo de la organización y otra a la calle (`doors`). Todo el tráfico sale por el pasillo y cruza un cortafuegos: «túnel completo (full tunnel) · todo por la VPN» (`full`); después, solo lo de la organización por el pasillo y lo demás por la calle: «túnel dividido (split tunneling) · solo lo de la organización por la VPN» (`split`). Alguien entra por la puerta de la calle (`street`) y se asoma al pasillo: rótulo «el equipo hace de puente entre una red de confianza y otra que no lo es (SP 800-46r2 §3.3.3)» (`bridge`). Por la ventana del despacho entra una antena rotulada «wifi · datos móviles: otra salida, aunque el túnel dividido esté prohibido (SP 800-77r1 §7.2.1.2)» (`radio`). Tres fichas, una por guía, que entran una a una (`guides`): «NIST SP 800-77r1 §7.2.1.2 (VPN IPsec) · strongly discouraged: desaconsejado con fuerza» (`g1`) · «NIST SP 800-46r2 §3.3.3 (teletrabajo) · should consider disabling, en redes no fiables como una wifi pública» (`g2`) · «NIST SP 800-207 §3.4.1 (confianza cero) · no habla de túnel dividido, pero empuja al revés: llegar a los recursos sin pasar antes por la red corporativa» (`g3`). Rótulo final: «grados distintos: atribuye la postura a su guía» (`attrib`)",
+      "title": "Un taxi hasta la entrada",
+      "targetSec": 32,
+      "wordBudget": 86,
+      "goal": "Un portátil en una mesa de casa, rotulado «teletrabajo · VPN de cliente» (`laptop`); al otro lado, «pasarela VPN · autentica a la persona, ella misma o con un servidor de autenticación (SP 800-77r1 §2.4.2)», sin nombre ni dirección: no es un equipo del Consorcio (`vpngw`). La imagen, rotulada «imagen · no es el Consorcio»: un taxi que va de una casa a la entrada de un edificio y deja allí a la persona, que sigue a pie (`taxi`). Encima, el esquema «equipo · pasarela · servidores interiores»: el tramo equipo–pasarela se cubre de cian, «cifrado por la VPN» (`reach`); el tramo pasarela–servidores queda sin cubrir, «fuera de esta VPN» (`inner`). No se dibuja dónde termina ninguna VPN del Consorcio",
       "requiredCues": [
         "laptop",
+        "vpngw",
+        "taxi",
+        "reach",
+        "inner"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Dos capturas",
+      "targetSec": 38,
+      "wordBudget": 81,
+      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: la wifi pública y el servidor a media luz, con una lupa en cada sitio, sin colorear los tramos (para no dar la respuesta). Cuenta atrás de 5 s. En `ok-1` se marca la correcta (solo en la del cable del servidor) y en `trap-1` la trampa (en ninguna, porque hay VPN). La regla en una línea, sobre el esquema de tres puntos con el cian parado en la pasarela (`rule-a`), y entra la tarjeta",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-persona",
+      "chapter": 2,
+      "title": "Identificar a una persona",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "Tres huecos, uno por familia: «IPsec con IKEv2 · TLS o DTLS · WireGuard» (`ways`). Se ilumina el primero: «IPsec con IKEv2 · RFC 7296 · UDP 500 y 4500» (`ike`). Dos encaminadores, «entre sedes: dos equipos», y al lado una persona con su portátil, «acceso remoto: una persona» (`person`); dentro del diálogo de IKE se abre otro: «EAP (Extensible Authentication Protocol) · dentro de IKE_AUTH · RFC 7296 §2.16» (`eap`). La pasarela enseña su certificado antes de recibir nada: «firma de clave pública de la pasarela: obligatoria con EAP» (`cert`). Una escalera de mensajes crece: «sin EAP: 4 mensajes · ejemplo mínimo con EAP: 8» (`rounds`). Una llave cualquiera, que no es la del gancho, y a su lado un segundo factor: «ENS · op.acc.6 · R8: doble factor para acceso desde o a través de zonas no controladas» (`mfa`) y tres escalones, BAJO, MEDIO y ALTO, encendidos desde el primero, con «nivel de las dimensiones C, I, T y A, no categoría del sistema» (`low`). No se dice qué pedía la VPN de administración del Consorcio ni qué método EAP usaría",
+      "requiredCues": [
+        "ways",
+        "ike",
+        "person",
+        "eap",
+        "cert",
+        "rounds",
+        "mfa",
+        "low"
+      ]
+    },
+    {
+      "id": "s05-tls",
+      "chapter": 2,
+      "title": "Un viaje entre dos y un viaje organizado",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Se ilumina el segundo hueco: «TLS · sobre TCP» (`tls`) y a su lado «DTLS 1.3 · RFC 9147 · TLS para datagramas, sobre UDP», con una glosa pequeña «sin protección de orden ni antirrepetición · no existe DTLS 1.1: se saltó el número para igualarlo con TLS» (`dtls`); «puerto: valor del fabricante» (`port`). Tercer hueco: «WireGuard · sobre UDP · documentación oficial del proyecto, no es una RFC» (`wg`). La imagen, rotulada «imagen · no es el Consorcio»: dos personas con un mapa y varias opciones por marcar, «algoritmos negociados» (`trip`), y un folleto de viaje con el itinerario impreso, «algoritmos fijos, sin agilidad» (`fixed`). Un reloj junto a una llave que se renueva: «Rekey-After-Time 120 s · Reject-After-Time 180 s (documento técnico, §6.1)» (`timers`). Las tres familias quedan en una tabla de tres filas: transporte, quién la define, algoritmos",
+      "requiredCues": [
+        "tls",
+        "dtls",
+        "port",
+        "wg",
+        "trip",
+        "fixed",
+        "timers"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Qué VPN es esta",
+      "targetSec": 34,
+      "wordBudget": 70,
+      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: una captura borrosa, sin nombres de protocolo, y la tabla de las tres familias fuera de la vista. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (DTLS) y en `trap-2` la trampa (WireGuard, con el folleto del viaje cerrado). La regla en una línea, «si se negocian los algoritmos, no es WireGuard» (`rule-b`), y entra la tarjeta",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-tunel",
+      "chapter": 3,
+      "title": "Un despacho con dos puertas",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "goal": "Vuelve el portátil de `s02-alcance`, rotulado «teletrabajo · VPN de cliente levantada» (`choice`). La imagen, rotulada «imagen · no es el Consorcio»: un despacho con dos puertas, una al pasillo de la organización y otra a la calle (`doors`). Todo el tráfico sale por el pasillo y cruza un cortafuegos: «túnel completo (full tunnel) · todo por la VPN» (`full`); después, solo lo de la organización por el pasillo y lo demás por la calle: «túnel dividido (split tunneling) · solo lo de la organización por la VPN» (`split`). Alguien entra por la puerta de la calle (`street`) y se asoma al pasillo: rótulo «el equipo hace de puente entre una red de confianza y otra que no lo es (SP 800-46r2 §3.3.3)» (`bridge`). Por la ventana del despacho entra una antena rotulada «wifi · datos móviles: otra salida, aunque el túnel dividido esté prohibido (SP 800-77r1 §7.2.1.2)» (`radio`). Tres fichas, una por guía, que entran una a una (`guides`): «NIST SP 800-77r1 §7.2.1.2 (VPN IPsec) · strongly discouraged: desaconsejado con fuerza» (`g1`) · «NIST SP 800-46r2 §3.3.3 (teletrabajo) · should consider disabling, en redes no fiables como una wifi pública» (`g2`) · «NIST SP 800-207 §3.4.1 (confianza cero) · no habla de túnel dividido, pero empuja al revés: llegar a los recursos sin pasar antes por la red corporativa» (`g3`). Rótulo final: «grados distintos: atribuye la postura a su guía» (`attrib`)",
+      "requiredCues": [
+        "choice",
         "doors",
         "full",
         "split",
@@ -56,26 +142,26 @@
       ]
     },
     {
-      "id": "s03-p1",
-      "chapter": 1,
+      "id": "s08-p3",
+      "chapter": 3,
       "title": "La otra puerta",
       "targetSec": 38,
       "wordBudget": 81,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo»: el panel tapa la escena, así que el fondo se queda quieto (el despacho a media luz, con la puerta de la calle cerrada y una ventana abierta rotulada «datos móviles»). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (solo la interfaz del túnel activa, o un cortafuegos personal: la ventana se cierra) y en `trap-1` la trampa (MOBIKE, con la glosa «mantiene la SA de IKE cuando cambia la dirección del equipo · RFC 4555»). La regla en una línea, «aun sin túnel dividido, otra interfaz puede saltárselo» (`rule-a`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo»: el panel tapa la escena, así que el fondo se queda quieto (el despacho a media luz, con la puerta de la calle cerrada y una ventana abierta rotulada «datos móviles»). Cuenta atrás de 5 s con «pausa si quieres». En `ok-3` se marca la correcta (solo la interfaz del túnel activa, o un cortafuegos personal: la ventana se cierra) y en `trap-3` la trampa (MOBIKE, con la glosa «mantiene la SA de IKE cuando cambia la dirección del equipo · RFC 4555»). La regla en una línea, «aun sin túnel dividido, otra interfaz puede saltárselo» (`rule-c`), y entra la tarjeta",
       "requiredCues": [
-        "q1",
-        "ok-1",
-        "trap-1",
-        "rule-a"
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
       ]
     },
     {
-      "id": "s04-cero",
-      "chapter": 2,
+      "id": "s09-cero",
+      "chapter": 4,
       "title": "Una tarjeta en cada puerta",
-      "targetSec": 54,
-      "wordBudget": 146,
-      "goal": "Una VPN que comprueba en la entrada y deja el equipo dentro de una red grande y clara (`inside`), rotulada «una VPN que autentica en la entrada y luego deja el equipo en la red · lectura de la lección, no frase de la guía». La zona clara se encoge hasta rodear solo un recurso: «zona de confianza implícita · lo más pequeña posible (SP 800-207 §2)» y «estar en la red no da confianza (principio 2)» (`zone`). La imagen, rotulada «imagen · no es el Consorcio»: un edificio de oficinas con un lector de tarjetas en cada puerta (`building`); una tarjeta se acerca, el lector consulta a una central y la puerta se abre una vez: «acceso por sesión (principio 3)» (`badge`). La central se abre en dos mitades, bajo el rótulo «PDP (Policy Decision Point) = motor + administrador de políticas»: «motor de políticas (Policy Engine): concede, deniega o revoca, y lo registra» (`pdp`) · «administrador de políticas (Policy Administrator): abre o cierra el camino y genera las credenciales de la sesión» (`pa`). El lector: «PEP (Policy Enforcement Point): habilita, vigila y termina la conexión» (`pep`), y debajo, sin voz, «puede partirse: agente en el equipo + pasarela delante del recurso»; una línea separa «plano de control» y «plano de datos». La central mira la tarjeta y también el equipo que la trae: «identidad · aplicación · estado del equipo · comportamiento · entorno (política dinámica, principio 4)» (`posture`) y el rótulo «postura del equipo: su estado de seguridad al acceder · qué se comprueba depende del producto» (`name`). Un equipo cambia de estado y la central retira el permiso: «revocar · reevaluación continua (principio 6)» (`revoke`)",
+      "targetSec": 74,
+      "wordBudget": 200,
+      "goal": "Una VPN que comprueba en la entrada y deja el equipo dentro de una red grande y clara (`inside`), rotulada «una VPN que autentica en la entrada y luego deja el equipo en la red · lectura de la lección, no frase de la guía». La zona clara se encoge hasta rodear solo un recurso: «zona de confianza implícita · lo más pequeña posible (SP 800-207 §2)» y «estar en la red no da confianza (principio 2)» (`zone`). La imagen, rotulada «imagen · no es el Consorcio»: un edificio de oficinas con un lector de tarjetas en cada puerta (`building`); una tarjeta se acerca, el lector consulta a una central y la puerta se abre una vez: «acceso por sesión (principio 3)» (`badge`). La central se abre en dos mitades, bajo el rótulo «PDP (Policy Decision Point) = motor + administrador de políticas»: «motor de políticas (Policy Engine): concede, deniega o revoca, y lo registra» (`pdp`) · «administrador de políticas (Policy Administrator): abre o cierra el camino y genera las credenciales de la sesión» (`pa`). El lector: «PEP (Policy Enforcement Point): habilita, vigila y termina la conexión» (`pep`), y debajo, sin voz, «puede partirse: agente en el equipo + pasarela delante del recurso»; una línea separa «plano de control» y «plano de datos». La central mira la tarjeta y también el equipo que la trae: «identidad · aplicación · estado del equipo · comportamiento · entorno (política dinámica, principio 4)» (`posture`) y el rótulo «postura del equipo: su estado de seguridad al acceder · qué se comprueba depende del producto» (`name`). Un equipo cambia de estado y la central retira el permiso: «revocar · reevaluación continua (principio 6)» (`revoke`). Para acabar, una ficha con las siglas «ZTNA (Zero Trust Network Access)» y el rótulo «no aparece en la SP 800-207» (`ztna`); debajo, dos lecturas: «Mplify 117.1: ningún acceso sin política explícita, en cualquier lugar, también dentro de la red» y «Gartner, citado por Mplify: perímetro por identidad y contexto alrededor de un usuario y unas aplicaciones» (`market`)",
       "requiredCues": [
         "inside",
         "zone",
@@ -86,26 +172,28 @@
         "pep",
         "posture",
         "name",
-        "revoke"
+        "revoke",
+        "ztna",
+        "market"
       ]
     },
     {
-      "id": "s05-p2",
-      "chapter": 2,
+      "id": "s10-p4",
+      "chapter": 4,
       "title": "Quién ejecuta",
       "targetSec": 34,
       "wordBudget": 70,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: la central y el lector a media luz, sin rótulos de función (para no dar la respuesta). Cuenta atrás de 5 s. Un equipo junto a la central pasa a rojo, rotulado «revocar». En `ok-2` se marca la correcta (la termina el PEP, por orden del administrador de políticas) y en `trap-2` la trampa (la corta el propio motor). La regla en una línea, con tres iconos (cerebro · mano · puerta): «uno decide, otro da la orden, la puerta aplica» (`rule-b`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: la central y el lector a media luz, sin rótulos de función (para no dar la respuesta). Cuenta atrás de 5 s. Un equipo junto a la central pasa a rojo, rotulado «revocar». En `ok-4` se marca la correcta (la termina el PEP, por orden del administrador de políticas) y en `trap-4` la trampa (la corta el propio motor). La regla en una línea, con tres iconos (cerebro · mano · puerta): «uno decide, otro da la orden, la puerta aplica» (`rule-d`), y entra la tarjeta",
       "requiredCues": [
-        "q2",
-        "ok-2",
-        "trap-2",
-        "rule-b"
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
       ]
     },
     {
-      "id": "s06-escritorio",
-      "chapter": 3,
+      "id": "s11-escritorio",
+      "chapter": 5,
       "title": "La centralita y el bastión",
       "targetSec": 48,
       "wordBudget": 130,
@@ -124,31 +212,33 @@
       ]
     },
     {
-      "id": "s07-p3",
-      "chapter": 3,
+      "id": "s12-p5",
+      "chapter": 5,
       "title": "Treinta puertas",
-      "targetSec": 36,
-      "wordBudget": 76,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: treinta servidores a media luz, cada uno con su puerta abierta hacia fuera. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (un único equipo intermedio, el de salto: las treinta entradas se cierran y queda una) y en `trap-3` la trampa (abrir TCP 443 y UDP 3391 en cada servidor). Vuelve el escudo del bastión en una línea (`door`) y entra la tarjeta",
+      "targetSec": 37,
+      "wordBudget": 78,
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto: treinta servidores a media luz, cada uno con su puerta abierta hacia fuera. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (un único equipo intermedio, el de salto: las treinta entradas se cierran y queda una) y en `trap-5` la trampa (abrir TCP 443 y UDP 3391 en cada servidor). Vuelve el escudo del bastión en una línea (`door`) y entra la tarjeta",
       "requiredCues": [
-        "q3",
-        "ok-3",
-        "trap-3",
+        "q5",
+        "ok-5",
+        "trap-5",
         "door"
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
+      "id": "s13-cierre",
+      "chapter": 5,
       "title": "Para el camino",
-      "targetSec": 22,
-      "wordBudget": 59,
-      "goal": "Tres ideas, cada una con su icono (las dos puertas · la central y el lector · el escudo del bastión) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final sobre la línea del lunes: «Con una contraseña robada, la pregunta es hasta dónde llega» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Cinco ideas, cada una con su icono (el taxi en la entrada · las tres familias de VPN · las dos puertas · la central y el lector · el escudo del bastión) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final sobre la línea del lunes: «Con una contraseña robada, la pregunta es hasta dónde llega» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
+        "rule-4",
+        "rule-5",
         "phrase",
         "next",
         "endcard"

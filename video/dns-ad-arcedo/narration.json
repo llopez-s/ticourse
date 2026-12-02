@@ -11,9 +11,14 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "outside": "error",
     "mail": "mail",
     "found": "ping2",
+    "update": "typing",
     "seal": "ding",
     "envelope": "lock"
   },
@@ -27,7 +32,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Es la otra cara del DNS. {promise}Toca ver qué nombres se ven desde fuera, cómo encuentra un puesto a su servidor y por qué firmar no es cifrar.",
+      "text": "<confident> {title}Es la otra cara del DNS. {promise}Toca ver qué nombres se ven desde fuera y cómo encuentra un puesto a su servidor. Y luego, cómo se protege, que firmar no es cifrar.",
       "pauseAfterMs": 400
     },
     {
@@ -63,13 +68,19 @@
     {
       "id": "s02-06",
       "scene": "s02-dentro-fuera",
-      "text": "<calm> {forward}Lo que no es suyo, esos dos servidores no lo buscan por Internet. {mail}Se lo pasan a los resolutores del operador y esperan la respuesta. Eso es reenviar.",
+      "text": "<steady> {forward}Lo que no es suyo, esos dos servidores no lo buscan por Internet. {mail}Se lo pasan a los resolutores del operador y esperan la respuesta. Eso es reenviar.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-07",
       "scene": "s02-dentro-fuera",
-      "text": "<firm> {sumup}O sea, que el listín está a la vista, y la agenda interna no sale de casa.",
+      "text": "<firm> {open}Y solo contestan a los de casa. Un resolutor abierto a cualquiera sirve para atacar. {amp}Alguien hace una pregunta corta con la dirección de otro, y a ese otro le cae una respuesta enorme.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-08",
+      "scene": "s02-dentro-fuera",
+      "text": "<calm> {sumup}O sea, que el listín está a la vista, y la agenda interna no sale de casa.",
       "pauseAfterMs": 400
     },
     {
@@ -196,25 +207,110 @@
     },
     {
       "id": "s06-01",
-      "scene": "s06-firma-cifra",
-      "text": "<clear> {fake}Y ahora, la firma y el cifrado. Imagina que alguien cuela una respuesta falsa en el resolutor. Todos los que le preguntan acabarían en un servidor ajeno.",
+      "scene": "s06-cambios",
+      "text": "<clear> {moves}Más trabajo para la agenda. Los puestos cambian de dirección, y apuntarlo a mano no se acaba nunca.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
-      "scene": "s06-firma-cifra",
-      "text": "<steady> {dnssec}Para eso, la zona firma sus registros. El resolutor que valida comprueba que vienen de su dueño y que nadie los ha tocado. Eso es DNSSEC.",
+      "scene": "s06-cambios",
+      "text": "<steady> {update}Así que el puesto, o el servidor que le da la dirección, manda un mensaje al DNS que añade o borra registros. Es la actualización dinámica.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
-      "scene": "s06-firma-cifra",
+      "scene": "s06-cambios",
+      "text": "<engaging> {notify}No lo confundas con el aviso que se mandan los servidores, que solo dice que algo ha cambiado. {change}La actualización hace el cambio.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "UPDATE cambia la zona. NOTIFY solo avisa",
+        "at": "change",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-cambios",
+      "text": "<thoughtful> {anyone}Pero si una agenda admite cambios de cualquiera, cualquiera puede falsearla. {key}Una solución es firmar cada mensaje con una clave secreta, la misma en los dos extremos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-cambios",
+      "text": "<warm> {dni}¿Te suena la letra del DNI? Sale de los números, y si cambias uno, ya no cuadra. {secret}Solo que aquí, para echar esa cuenta, hace falta la clave.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-cambios",
+      "text": "<calm> {travel}El resultado viaja pegado al mensaje, y en la zona no se guarda. {tsig}Eso es TSIG. {plain}Y ojo, no tapa nada, el mensaje se lee igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}Aquí hay un robo, y es en otra red. Un servidor de archivos actualiza él mismo su nombre en el DNS, con TSIG. Alguien copia la clave, pero del servidor DNS. ¿Qué puede hacer con ella?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Un servidor de archivos actualiza su nombre en el DNS con mensajes firmados con TSIG. Alguien roba la clave, pero la copia del servidor DNS.",
+        "q": "¿Qué puede hacer con esa clave?",
+        "options": [
+          "Mandar cambios que parezcan del servidor de archivos",
+          "Leer las actualizaciones, que viajaban cifradas con ella",
+          "Solo comprobar firmas, porque es la copia de quien recibe",
+          "Nada, porque cada actualización lleva una clave distinta"
+        ],
+        "answer": 0,
+        "trap": 2,
+        "why": "La clave es la misma en los dos extremos: con la copia de uno se imita al otro",
+        "trapWhy": "No hay una clave para comprobar y otra para firmar: las dos copias valen",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Hacerse pasar por el servidor de archivos. La clave es la misma en los dos lados, así que da igual dónde la robes.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Aquí no hay una clave para comprobar y otra para firmar. {rule-c}Con un secreto compartido, quien puede comprobar también puede firmar.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "TSIG: una clave para los dos. Quien comprueba puede firmar",
+        "at": "rule-c",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-firma",
+      "text": "<clear> {fake}Hasta aquí, los cambios. Ahora, las respuestas. Imagina que alguien cuela una respuesta falsa en el resolutor. Todos los que le preguntan acabarían en un servidor ajeno.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-firma",
+      "text": "<steady> {dnssec}Para eso, la zona firma sus registros. El resolutor que valida comprueba que vienen de su dueño y que nadie los ha tocado. Eso es DNSSEC.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-firma",
       "text": "<warm> {notice}Es como un bando en el tablón, firmado. {seal}Si alguien cambia una línea, se nota. Pero lo lee cualquiera que pase.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-04",
-      "scene": "s06-firma-cifra",
+      "id": "s08-04",
+      "scene": "s08-firma",
       "text": "<firm> {noconf}O sea, DNSSEC firma, pero no cifra. Y es a propósito, no un olvido.",
       "pauseAfterMs": 400,
       "exam": {
@@ -225,21 +321,100 @@
       }
     },
     {
-      "id": "s06-05",
-      "scene": "s06-firma-cifra",
-      "text": "<engaging> {encrypt}Para que nadie lea qué preguntas, hace falta cifrar. {dot}DNS sobre TLS tiene su propio puerto. {doh}DNS sobre HTTPS va dentro del tráfico web.",
+      "id": "s09-01",
+      "scene": "s09-cadena",
+      "text": "<curious> {who}Claro que un bando firmado lo puede colgar cualquiera. {whose}¿Cómo sabes que esa firma es la del ayuntamiento?",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-06",
-      "scene": "s06-firma-cifra",
+      "id": "s09-02",
+      "scene": "s09-cadena",
+      "text": "<warm> {upper}Imagina que la provincia tiene otro tablón, que enseña cómo firma cada ayuntamiento. {uppersig}Y que ese tablón también va firmado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-cadena",
+      "text": "<clear> {keys}En DNSSEC no hay un secreto compartido. Cada zona firma con una clave privada, que no enseña, y deja a la vista su pareja, la pública.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-cadena",
+      "text": "<steady> {ds}Y la zona de arriba, la zona padre, guarda y firma un resumen de esa clave. {dsname}Ese resumen es el registro DS.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-cadena",
+      "text": "<calm> {climb}Y así, de padre en padre, hasta la de más arriba, la raíz. {anchor}Su clave ya está puesta en el resolutor, y no por DNS. Es el ancla de confianza.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-cadena",
+      "text": "<firm> {chain}Esa es la cadena de confianza. De cada zona responde la de arriba.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<engaging> {q4}Ahora el impostor eres tú. Falsificas una respuesta de una zona firmada, encadenada hasta la raíz. La firmas con una clave tuya, y mandas también esa clave. ¿Qué te delata?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Servicios de red",
+        "scenario": "A un resolutor que valida le llega una respuesta falsa de una zona con cadena hasta la raíz. El atacante la firma con su clave y adjunta esa clave.",
+        "q": "¿Qué delata el engaño?",
+        "options": [
+          "Que el resolutor no puede descifrar la respuesta",
+          "Nada: la firma cuadra con la clave que la acompaña",
+          "Que al mensaje le falta la clave compartida de TSIG",
+          "Que el resumen de la zona padre no es el de esa clave"
+        ],
+        "answer": 3,
+        "trap": 1,
+        "why": "La zona padre solo responde por la clave buena, y la del atacante no es esa",
+        "trapWhy": "Que firma y clave cuadren solo dice que son pareja, no de quién son",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}El tablón de arriba. La zona padre guarda el resumen de la clave buena, y el de la tuya no coincide.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Tu firma cuadra con tu clave, claro, si las has hecho tú. {rule-d}De quién son, lo dice la zona de arriba.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "DS: la zona padre responde por la clave de su hija",
+        "at": "rule-d",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cifrado",
+      "text": "<engaging> {encrypt}Y para que nadie lea qué preguntas, hace falta cifrar. {dot}DNS sobre TLS va por TCP, con puerto propio, el ochocientos cincuenta y tres. {doh}DNS sobre HTTPS va dentro del tráfico web.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cifrado",
       "text": "<thoughtful> {envelope}Aquí la consulta viaja en un sobre cerrado. {hop}Pero ese sobre solo cubre el tramo entre el puesto y su resolutor.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Y la última, con sobre. Imagina que los puestos ya preguntan a su servidor con DNS sobre TLS, y que él sigue reenviando al operador como siempre. ¿Dónde se pueden leer aún las consultas?",
+      "id": "s12-01",
+      "scene": "s12-p5",
+      "text": "<intrigued> {q5}Y la última, con sobre. Imagina que los puestos ya preguntan a su servidor con DNS sobre TLS, y que él sigue reenviando al operador como siempre. ¿Dónde se pueden leer aún las consultas?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
@@ -257,20 +432,20 @@
         "why": "DoT cifra del puesto a DC1. El reenvío de DC1 al operador es otro tramo, sin cifrar",
         "trapWhy": "DoT cifra el tramo hasta el primer resolutor, no toda la resolución",
         "countdownMs": 5000,
-        "revealAt": "ok-3",
-        "trapAt": "trap-3"
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Entre su servidor y el del operador. Ese tramo sigue yendo como siempre, a la vista.",
+      "id": "s12-02",
+      "scene": "s12-p5",
+      "text": "<confident> {ok-5}Entre su servidor y el del operador. Ese tramo sigue yendo como siempre, a la vista.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}De principio a fin, no. El sobre de DNS sobre TLS se abre en el primer resolutor. {hop2}Lo que ese servidor reenvía después ya es otro tramo.",
+      "id": "s12-03",
+      "scene": "s12-p5",
+      "text": "<firm> {trap-5}De principio a fin, no. El sobre de DNS sobre TLS se abre en el primer resolutor. {hop2}Lo que ese servidor reenvía después ya es otro tramo.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "Servicios de red",
@@ -280,20 +455,26 @@
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
+      "id": "s13-01",
+      "scene": "s13-cierre",
       "text": "<cheerful> {recap}Cerramos la agenda. {rule-1}Lo de dentro, en el DNS de dentro. Lo demás, se reenvía.",
       "pauseAfterMs": 250
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}El controlador se encuentra con registros SRV, y manda la prioridad más baja. {rule-3}Y DNSSEC firma, pero los que cifran son DNS sobre TLS y sobre HTTPS.",
+      "id": "s13-02",
+      "scene": "s13-cierre",
+      "text": "<clear> {rule-2}El controlador se encuentra con registros SRV, y manda la prioridad más baja. {rule-3}Un cambio se puede firmar con TSIG, un secreto entre dos.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
+      "id": "s13-03",
+      "scene": "s13-cierre",
+      "text": "<steady> {rule-4}DNSSEC firma las respuestas, y de cada zona responde la de arriba. {rule-5}Y los que cifran son DNS sobre TLS y sobre HTTPS.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-04",
+      "scene": "s13-cierre",
       "text": "<engaging> {phrase}Toda protección del DNS responde a una duda. ¿Evita que lo cambien, o que lo lean? {next}La práctica sigue {endcard}en las preguntas de la lección.",
       "pauseAfterMs": 250
     }

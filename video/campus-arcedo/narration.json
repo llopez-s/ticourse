@@ -11,10 +11,16 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "ok-5": "check",
+    "trap-5": "block",
     "isolated": "error",
     "storm": "alarm",
     "contain": "lock",
-    "down": "glitch"
+    "down": "glitch",
+    "vrf": "lock",
+    "noroute": "error"
   },
   "segments": [
     {
@@ -26,7 +32,7 @@
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Depende del diseño. {promise}Vamos a ver quién hace qué en la red, qué cae con cada avería y cuánto cabe hacia arriba.",
+      "text": "<confident> {title}Depende del diseño. {promise}Vamos a ver quién hace qué y qué cae con cada avería. Después, cuánto cabe, también en un CPD grande, y cómo se separan dos redes.",
       "pauseAfterMs": 400
     },
     {
@@ -274,19 +280,201 @@
     },
     {
       "id": "s08-01",
-      "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Recapitulando. {rule-1}El acceso conecta, la distribución es la frontera de capa tres, y el núcleo une distribuciones. Con un solo bloque, basta el núcleo colapsado.",
-      "pauseAfterMs": 250
+      "scene": "s08-espina",
+      "text": "<clear> {east}En un CPD grande pesa mucho el tráfico entre servidores. {arcedo}El de Arcedo son solo dos conmutadores, así que nos vamos a otra red.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}La frontera de capa tres, cuanto más abajo, mejor. {rule-3}Y la sobresuscripción, también con un enlace caído.",
+      "scene": "s08-espina",
+      "text": "<warm> {park}Piensa en un polígono industrial donde cada calle tiene salida a todas las rotondas. Para ir de una calle a otra cruzas una sola rotonda, y te vale cualquiera.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
-      "scene": "s08-cierre",
+      "scene": "s08-espina",
+      "text": "<steady> {leaf}Las calles son las hojas, los conmutadores con los servidores. {spine}Las rotondas son las espinas, y cada hoja sube a todas. Es una red en hoja y espina.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-espina",
+      "text": "<engaging> {ecmp}Todos esos caminos cuestan igual, así que el tráfico se reparte entre ellos.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-espina",
+      "text": "<firm> {nm}Pero repartir no ensancha nada, y la cuenta es la de antes. Con treinta y dos puertos hacia los servidores y dieciséis hacia las espinas, igual de rápidos, sale dos a uno.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-espina",
+      "text": "<thoughtful> {block}Solo si la hoja sube al menos tanto como baja, se dice que no tiene bloqueo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-07",
+      "scene": "s08-espina",
+      "text": "<curious> {igp}¿Y quién reparte las rutas? En el Consorcio, por dentro, un protocolo interior. Aquí, no. {bgp}El documento que describe estos CPD usa solo BGP externo, el que sueles ver hacia el operador. {asn}Eso sí, con números de sistema autónomo privados.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "RFC 7938, hoja y espina: solo EBGP (BGP externo)",
+        "at": "bgp",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<intrigued> {q4}En un CPD así, cada hoja sube con un enlace a cada espina. Entre servidores de hojas distintas falta capacidad. ¿Qué la aumenta para todas las hojas a la vez?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "Otra red: un CPD en hoja y espina, con un enlace de cada hoja a cada espina. Falta capacidad entre servidores de hojas distintas.",
+        "q": "¿Qué la aumenta para todas las hojas a la vez?",
+        "options": [
+          "Añadir una hoja y unirla a todas las espinas",
+          "Unir con un cable directo las dos hojas más cargadas",
+          "Cambiar BGP por un protocolo interior como OSPF",
+          "Añadir una espina y unirla a todas las hojas"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Cada hoja gana un enlace de subida, y entre dos hojas hay un camino más",
+        "trapWhy": "Da puertos para más servidores, pero las demás hojas siguen con las mismas subidas",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}Otra espina. Cada hoja estrena una subida, y entre dos hojas cualesquiera hay un camino más.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}Una hoja nueva es otra calle. Caben más servidores, pero las demás siguen con las mismas salidas. {rule-d}Si falta paso, otra rotonda.",
+      "pauseAfterMs": 900
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-vrf",
+      "text": "<clear> {vlan}Toca separar dos redes. En la sede, los puestos y los servidores van en VLAN distintas, y sus difusiones no se mezclan.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-vrf",
+      "text": "<thoughtful> {table}Pero en la distribución comparten la tabla de rutas. Si nadie pone un filtro, de una VLAN se pasa a la otra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-vrf",
+      "text": "<warm> {signs}Esa tabla son los carteles de la ciudad. Si todos leen los mismos, cualquiera puede llegar a cualquier sitio.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-vrf",
+      "text": "<engaging> {own}¿Y si una red no debe llegar nunca a las demás? Le pones sus propios carteles, donde esos destinos no salen. {vrf}Eso es una VRF, una tabla de rutas aparte dentro del mismo aparato.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "VLAN: separa la difusión. VRF: separa las rutas",
+        "at": "vrf",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s10-05",
+      "scene": "s10-vrf",
+      "text": "<steady> {physical}Y si ni el aparato quieres compartir, equipos y cables aparte. Es lo que más separa, y lo más caro.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-p5",
+      "text": "<curious> {q5}Parece que se han roto unas cámaras. En otra red, ellas y su grabador están en dos VLAN del mismo conmutador de capa tres, y se hablan bien. Pasas solo la de las cámaras a una VRF nueva, y al grabador ya no le llega nada. ¿Por qué?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "Otra red: cámaras y grabador, en dos VLAN del mismo conmutador de capa 3, se hablaban bien. Solo la VLAN de las cámaras pasa a una VRF nueva.",
+        "q": "¿Por qué las cámaras ya no llegan al grabador?",
+        "options": [
+          "Porque su nueva tabla no tiene ruta hacia el grabador",
+          "Porque una VRF necesita un conmutador para ella sola",
+          "Porque están en VLAN distintas, y entre VLAN no se pasa",
+          "Porque la VRF junta las difusiones de las dos VLAN"
+        ],
+        "answer": 0,
+        "trap": 2,
+        "why": "La VRF nueva tiene su propia tabla, y la red del grabador se quedó en la otra",
+        "trapWhy": "Ya estaban en VLAN distintas y se hablaban, porque el conmutador encaminaba entre ellas",
+        "countdownMs": 5000,
+        "revealAt": "ok-5",
+        "trapAt": "trap-5"
+      }
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-p5",
+      "text": "<confident> {ok-5}Porque en su tabla nueva no está la ruta al grabador. {noroute}La calle sigue ahí, pero en sus carteles ya no sale.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-p5",
+      "text": "<firm> {trap-5}En VLAN distintas ya estaban antes, y el conmutador las comunicaba. {rule-e}Una VRF corta también lo que sí querías que se hablara.",
+      "pauseAfterMs": 900
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-ens",
+      "text": "<clear> {ens}Separar, además, te lo pueden exigir. El Esquema Nacional de Seguridad tiene una medida, la separación de flujos de información. {category}Y va por la categoría del sistema.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-ens",
+      "text": "<steady> {basic}En básica no se pide. {medium}En media ya sí, y le sumas un refuerzo, un extra que eliges de tres. {high}En alta eliges de dos, y hay otro que va siempre.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Separar flujos: en básica, no; en media, ya se exige",
+        "at": "high",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s13-01",
+      "scene": "s13-cierre",
+      "text": "<cheerful> {recap}Recapitulando. {rule-1}El acceso conecta, la distribución es la frontera de capa tres, y el núcleo une distribuciones. Con un solo bloque, basta el núcleo colapsado.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s13-02",
+      "scene": "s13-cierre",
+      "text": "<clear> {rule-2}La frontera de capa tres, cuanto más abajo, mejor. {rule-3}Y la sobresuscripción, también con un enlace caído.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-03",
+      "scene": "s13-cierre",
+      "text": "<calm> {rule-4}En hoja y espina, otra espina es otro camino. {rule-5}La VLAN separa las difusiones, y la VRF, las rutas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s13-04",
+      "scene": "s13-cierre",
       "text": "<engaging> {phrase}O sea, una buena red no es la que nunca falla, sino la que falla en pequeño. {next}A practicar. {endcard}La lección tiene sus propias preguntas esperándote.",
       "pauseAfterMs": 250
     }

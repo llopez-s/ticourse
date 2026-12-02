@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 310,
+  "targetTotalSec": 540,
   "chapters": [
     {
       "n": 1,
@@ -16,6 +16,14 @@
     {
       "n": 3,
       "title": "Cuánto cabe hacia arriba"
+    },
+    {
+      "n": 4,
+      "title": "Un CPD en hoja y espina"
+    },
+    {
+      "n": 5,
+      "title": "Separar de verdad"
     }
   ],
   "scenes": [
@@ -25,7 +33,7 @@
       "title": "Bajo el mismo techo",
       "targetSec": 20,
       "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. La sede en corte, sin número fijo de plantas (al menos dos): un conmutador por planta con sus puestos y, en una sala del mismo edificio, el CPD, rotulado «CPD · 10.20.72.0/21» y «200 puestos · 10.20.10.0/24» (`building`). Un enlace parpadea en rojo con un interrogante encima: ¿qué cae con él? (`hold`). Título «Redes de campus: diseño» (`title`, antes de los 12 s) y la promesa en tres chips: «quién hace qué · qué cae con una avería · cuánto cabe hacia arriba», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Infraestructuras». No se dibuja cómo se une el CPD con la distribución: no está fijado",
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. La sede en corte, sin número fijo de plantas (al menos dos): un conmutador por planta con sus puestos y, en una sala del mismo edificio, el CPD, rotulado «CPD · 10.20.72.0/21» y «200 puestos · 10.20.10.0/24» (`building`). Un enlace parpadea en rojo con un interrogante encima: ¿qué cae con él? (`hold`). Título «Redes de campus: diseño» (`title`, antes de los 12 s) y la promesa en tres chips: «quién hace qué y qué cae · cuánto cabe, también en un CPD grande · cómo se separan dos redes», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Infraestructuras». No se dibuja cómo se une el CPD con la distribución: no está fijado",
       "requiredCues": [
         "building",
         "hold",
@@ -128,17 +136,100 @@
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
+      "id": "s08-espina",
+      "chapter": 4,
+      "title": "Todas las calles, a todas las rotondas",
+      "targetSec": 70,
+      "wordBudget": 189,
+      "goal": "A la izquierda, un campus con flechas arriba y abajo, «norte-sur · usuario con servidor o con fuera»; a la derecha, un CPD con flechas entre bastidores, «este-oeste · servidor con servidor» (`east`). El CPD de Arcedo en pequeño, dos conmutadores unidos, «CPD del Consorcio · 2 conmutadores · no es hoja-espina», y se aparta; desde aquí todo va rotulado «otra red, no el Consorcio» (`arcedo`). La imagen, rotulada «imagen · no es el Consorcio»: un polígono con cuatro calles y tres rotondas, cada calle con salida a las tres; una furgoneta va de una calle a otra por una rotonda y luego por otra (`park`). Encima, el esquema: cuatro conmutadores abajo con servidores, «hojas (leaf) · Tier 2» (`leaf`), y tres arriba, «espinas (spine) · Tier 1», con una línea de cada hoja a cada espina y el nombre «hoja-espina (leaf and spine) · Clos plegado de 3 etapas»; no se dibujan enlaces entre hojas ni entre espinas (`spine`). El tráfico entre dos servidores de hojas distintas se reparte por las tres espinas, «ECMP · varios caminos de igual coste» (`ecmp`). Otra hoja, de frente, ya sin el esquema de las tres espinas, rotulada «otro ejemplo · cifras del ejercicio, no del Consorcio»: «N = 32 puertos de bajada · M = 16 de subida · misma velocidad · N/M = 32/16 = 2:1» (`nm`); debajo, «M ≥ N: sin bloqueo» frente a «M < N: sobresuscrita N/M» (`block`). Dos columnas: «campus · protocolo interior · en el Consorcio, OSPF» (`igp`) y «CPD grande · EBGP (BGP externo) como único protocolo», con «RFC 7938 · informativa: describe una práctica, no obliga» (`bgp`), y entra la tarjeta. Al final, «ASN privados · 64512–65534 · si no bastan, de 4 bytes (RFC 6793)» (`asn`)",
+      "requiredCues": [
+        "east",
+        "arcedo",
+        "park",
+        "leaf",
+        "spine",
+        "ecmp",
+        "nm",
+        "block",
+        "igp",
+        "bgp",
+        "asn"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Falta paso entre hojas",
+      "targetSec": 36,
+      "wordBudget": 97,
+      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto a media luz: el esquema de hojas y espinas, sin números ni texto, con los enlaces de subida muy llenos. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (otra espina), aparece una espina más y cada hoja tiende una línea hacia ella; en `trap-4` la trampa (otra hoja): aparece una hoja con sus propias líneas y las demás no cambian. La regla en una línea, «más paso entre hojas: otra espina» (`rule-d`). Sin tarjeta de examen",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-vrf",
+      "chapter": 5,
+      "title": "Cada red, sus carteles",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "La sede: «VLAN 10 · Usuarios · 10.20.10.0/24» y «VLAN 20 · Servidores · 10.20.20.0/24», cada una con su color y su difusión encerrada (`vlan`). Se abre la distribución, «DIST1 y DIST2 · una SVI por VLAN · misma tabla de rutas», y un paquete pasa de una VLAN a la otra, «sin filtro, se encamina» (`table`). La imagen, «imagen · no es el Consorcio»: la ciudad, con un poste de carteles que leen dos coches de redes distintas (`signs`). El segundo coche pasa a leer otro poste, más corto, en la misma ciudad (`own`). El esquema, rotulado «esquema genérico · el Consorcio no tiene ninguna VRF fijada»: un conmutador de capa 3 con dos tablas de rutas que no se tocan, «VRF · tabla de rutas y de reenvío propia · cada interfaz se asocia a una por configuración» y, al pie, «la idea viene de los operadores (RFC 4364) · dentro de una red propia es práctica, no norma» (`vrf`), y entra la tarjeta. Tres filas, de menos a más separación: «VLAN · comparte la tabla de rutas», «VRF · comparte el equipo» y «separación física · no comparte nada, salvo donde se una a propósito» (`physical`)",
+      "requiredCues": [
+        "vlan",
+        "table",
+        "signs",
+        "own",
+        "vrf",
+        "physical"
+      ]
+    },
+    {
+      "id": "s11-p5",
+      "chapter": 5,
+      "title": "Las cámaras y el grabador",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · otra red, no el Consorcio». Fondo quieto a media luz: un conmutador de capa 3 con cámaras a un lado y un grabador al otro, sin texto ni tablas. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (la tabla nueva no tiene ruta); aparecen las dos tablas, y en la de las cámaras falta la red del grabador (`noroute`). En `trap-5` la trampa (están en VLAN distintas), con «antes: dos VLAN, una tabla, se hablaban». La regla en una línea, «la VRF corta también lo que hacía falta» (`rule-e`). Sin tarjeta de examen",
+      "requiredCues": [
+        "q5",
+        "ok-5",
+        "noroute",
+        "trap-5",
+        "rule-e"
+      ]
+    },
+    {
+      "id": "s12-ens",
+      "chapter": 5,
+      "title": "Cuando separar es obligatorio",
+      "targetSec": 24,
+      "wordBudget": 65,
+      "goal": "Ficha de la medida, «Esquema Nacional de Seguridad · Real Decreto 311/2022 · anexo II · mp.com.4 · Separación de flujos de información en la red» (`ens`); «se valora por la categoría» se ilumina (`category`). Se encienden las tres celdas: «BÁSICA · n.a.» (`basic`), «MEDIA · + [R1 o R2 o R3]» (`medium`) y «ALTA · + [R2 o R3] + R4» (`high`), y entra la tarjeta. No se dice en qué consiste cada refuerzo ni que una VLAN o una VRF cumplan la medida.",
+      "requiredCues": [
+        "ens",
+        "category",
+        "basic",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "id": "s13-cierre",
+      "chapter": 5,
       "title": "Fallar en pequeño",
-      "targetSec": 26,
-      "wordBudget": 70,
-      "goal": "Tres ideas, cada una con su icono (la ciudad en tres capas · el tabique de la planta · la avenida con un carril cortado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Una buena red no es la que nunca falla, sino la que falla en pequeño» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "targetSec": 36,
+      "wordBudget": 97,
+      "goal": "Cinco ideas, cada una con su icono (la ciudad en tres capas · el tabique de la planta · la avenida con un carril cortado · el polígono con sus rotondas · los dos postes de carteles) (`recap`, `rule-1`, `rule-2`, `rule-3`, `rule-4`, `rule-5`), y la frase final: «Una buena red no es la que nunca falla, sino la que falla en pequeño» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
+        "rule-4",
+        "rule-5",
         "phrase",
         "next",
         "endcard"
