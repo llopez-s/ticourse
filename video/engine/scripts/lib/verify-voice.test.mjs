@@ -158,3 +158,20 @@ test('repeatedPhrases: «50.000 € al año … 20.000 € al año» is the scri
   const heard = 'La ale son 50.000 euros al año y el control cuesta 20.000 euros al año.';
   assert.deepEqual(repeatedPhrases(script, heard), []);
 });
+
+test('clipFindings: rutas-arcedo s12-03, Whisper starts a spelled acronym late: its first letters are not a leftover take', () => {
+  const script = 'HSRP suena igual de bien, pero es de Cisco y no es un estándar. Y OSPF aquí no ayuda, porque los puestos no participan en él.';
+  const heard = 'HSRP suena igual de bien, pero es de CISCO y no es un estándar. IOSEPF aquí no ayuda porque los puestos no participan en él.';
+  const words = [
+    { text: 'IOSEPF', start: 6.3, end: 6.7 }, // «Y o ese pe efe» starts at 5.28 s
+    { text: 'aquí', start: 6.7, end: 7.1 },
+  ];
+  const f = clipFindings({ id: 's12-03', script, heard, ...ok, words, unheard: [[5.28, 0.86]], gaps: [] });
+  assert.deepEqual(f.errors, []);
+  assert.equal(f.warnings.filter((w) => /right before «IOSEPF»/.test(w)).length, 1);
+  // before an ordinary word, or longer than its letters could take, it still blocks
+  const ordinary = clipFindings({ id: 's12-03', script, heard, ...ok, words: [{ text: 'aquí', start: 6.3, end: 6.7 }], unheard: [[5.28, 0.86]], gaps: [] });
+  assert.equal(ordinary.errors.length, 1);
+  const long = clipFindings({ id: 's12-03', script, heard, ...ok, words, unheard: [[4.0, 2.14]], gaps: [] });
+  assert.equal(long.errors.length, 1);
+});

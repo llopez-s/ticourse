@@ -693,7 +693,8 @@ otra vez con faster-whisper (`verify_voice.py`, en el venv de Chatterbox) y mide
 Son **errores** un clip que empieza o acaba dentro de una palabra (energía de borde > 0,35 del RMS del clip), voz
 justo después de la parte que se reproduce (> 0,15) y una frase de tres palabras que se oye más veces de las que
 dice el guion (una toma que se coló); es un **aviso** una similitud con el guion por debajo de 0,75 (escúchalo,
-muchas veces es solo el reconocimiento). Escribe `out/verify-voice.md` y `out/verify-voice.json` (con el
+muchas veces es solo el reconocimiento). También es solo un aviso la voz sin transcribir que queda justo antes de una
+sigla deletreada («OSPF»), si cabe en lo que se tarda en decir sus letras: Whisper las empieza tarde. Escribe `out/verify-voice.md` y `out/verify-voice.json` (con el
 `sourceHash` del timeline). **`render.mjs` se niega a renderizar una grabación sin un informe al día y sin
 errores**; `--skip-voice-check` lo salta a sabiendas.
 
