@@ -1,18 +1,5 @@
 import { create } from 'zustand';
-import { freshLearning, importLearning, mergeLocalLearning, LEARNING_KEY, type LearningSnapshot } from './securityLearning';
-function restore(): LearningSnapshot {
-    try {
-        const raw = localStorage.getItem(LEARNING_KEY);
-        if (!raw)
-            return freshLearning();
-        const parsed = JSON.parse(raw) as LearningSnapshot;
-        importLearning(freshLearning(), parsed); // Validate structure without changing local provenance.
-        return { ...freshLearning(), ...parsed };
-    }
-    catch {
-        return freshLearning();
-    }
-}
+import { freshLearning, importLearning, mergeLocalLearning, restoreLearning, LEARNING_KEY, type LearningSnapshot } from './securityLearning';
 interface LearningStore {
     snapshot: LearningSnapshot;
     error: string;
@@ -20,9 +7,9 @@ interface LearningStore {
     importFile: (raw: unknown) => void;
 }
 export const useSecurityLearning = create<LearningStore>((set, get) => ({
-    snapshot: restore(), error: '',
+    snapshot: restoreLearning(), error: '',
     update: (fn) => {
-        const snapshot = fn(mergeLocalLearning(get().snapshot,restore()));
+        const snapshot = fn(mergeLocalLearning(get().snapshot, restoreLearning()));
         let error = '';
         try {
             localStorage.setItem(LEARNING_KEY, JSON.stringify(snapshot));

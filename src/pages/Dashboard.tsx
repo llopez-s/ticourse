@@ -10,7 +10,7 @@ import {
   sectionMastery,
   sectionsOf,
 } from '../data/courseProgress';
-import { questsForDate, DAILY_ALL_BONUS } from '../data/quests';
+import { questsForDate, DAILY_ALL_BONUS, QUEST_POOL } from '../data/quests';
 import { useTrackCatalog } from '../components/Layout';
 import { todayStr } from '../lib/util';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
@@ -19,10 +19,10 @@ import { Bar, Panel, Ring } from '../components/Bits';
 import { Skyline } from '../components/Skyline';
 import { SecurityEvidencePanel } from '../components/SecurityEvidencePanel';
 
-function QuestsPanel() {
+function QuestsPanel({ prerender }: { prerender: boolean }) {
   const day = useStore((s) => s.day);
   const today = todayStr();
-  const quests = questsForDate(today);
+  const quests = prerender ? QUEST_POOL : questsForDate(today);
   const live = day.date === today;
   const allDone = live && day.questsAwarded.includes('daily-all');
 
@@ -34,12 +34,12 @@ function QuestsPanel() {
           {allDone ? `Bonus +${DAILY_ALL_BONUS} XP conseguido ✓` : `Las 3 = +${DAILY_ALL_BONUS} XP extra`}
         </span>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-3" data-startup-quests={prerender || undefined}>
         {quests.map((q) => {
           const prog = live ? Math.min(day[q.counter], q.target) : 0;
           const done = live && day.questsAwarded.includes(q.id);
           return (
-            <div key={q.id} className="flex items-center gap-3">
+            <div key={q.id} data-quest={prerender ? q.id : undefined} className="flex items-center gap-3">
               <span className="text-xl">{q.icon}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
@@ -191,7 +191,7 @@ function OptionalSections() {
   );
 }
 
-export default function Dashboard() {
+export default function Dashboard({ prerender = false }: { prerender?: boolean }) {
   const s = useStore();
   const track = useTrackCatalog();
   const { level } = levelInfo(s.xp);
@@ -298,7 +298,7 @@ export default function Dashboard() {
       </div>
 
       <div className="mb-5 grid gap-4 md:grid-cols-2">
-        <QuestsPanel />
+        <QuestsPanel prerender={prerender} />
         <CampaignPanel />
       </div>
 

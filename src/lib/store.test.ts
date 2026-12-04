@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { migrateProgress, receiveProfileReset, useStore } from './store';
+import { describe, expect, it, vi } from 'vitest';
+import { migrateProgress, receiveProfileReset, reconcilePersistedReset, useStore } from './store';
+import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
+import { withStartupProfile } from '../startupProfile';
 import { useSyncStore } from './syncStore';
 import { modulesOf } from '../data/course';
 
@@ -18,6 +20,27 @@ it('discards stale tab state once for each confirmed profile reset', () => {
   useStore.setState({ xp: 25 });
   receiveProfileReset(String(generation + 1));
   expect(useStore.getState().xp).toBe(25);
+});
+
+it('hides stale startup progress and reconciles a reset before mounting the app', () => {
+  reset();
+  const generation = useStore.getState().resetGeneration;
+  useStore.setState({ xp: 100 });
+  const stale = JSON.stringify({ state: { xp: 100, resetGeneration: generation }, version: 4 });
+  const render = vi.fn(() => 'dashboard');
+  const getItem = vi.fn(() => String(generation + 1));
+  vi.stubGlobal('window', { localStorage: { getItem } });
+  try {
+    expect(withStartupProfile(stale, render)).toBeUndefined();
+    expect(render).not.toHaveBeenCalled();
+    reconcilePersistedReset();
+    expect(getItem).toHaveBeenCalledWith(PROFILE_RESET_STORAGE_KEY);
+    expect(useStore.getState()).toMatchObject({ xp: 0, resetGeneration: generation + 1 });
+    const current = JSON.stringify({ state: { resetGeneration: generation + 1 }, version: 4 });
+    expect(withStartupProfile(current, render)).toBe('dashboard');
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 describe('migrateProgress', () => {

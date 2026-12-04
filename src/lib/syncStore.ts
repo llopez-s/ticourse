@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { SYNC_STORAGE_KEY } from './storageKeys';
 
 export type SyncStatus = 'off' | 'syncing' | 'ok' | 'error';
 
@@ -27,7 +28,7 @@ export const useSyncStore = create<SyncState>()(
       _set: (p) => set(p),
     }),
     {
-      name: 'intelforge-sync',
+      name: SYNC_STORAGE_KEY,
       // status/error are runtime-only; only the code and the timestamp persist
       partialize: (s) => ({ code: s.code, lastSyncedAt: s.lastSyncedAt }),
     },

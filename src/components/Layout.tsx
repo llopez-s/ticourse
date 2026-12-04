@@ -8,7 +8,7 @@ import { todayStr } from '../lib/util';
 import { isDone } from '../lib/placement';
 import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/courseProgress';
 import { COURSE_CATALOG } from '../data/courseCatalog';
-import { TRACK_IDS } from '../data/trackIds';
+import { TRACK_IDS, trackByKey } from '../data/trackIds';
 import { Bar } from './Bits';
 import { BrandMark, Wordmark } from './Brand';
 
@@ -79,27 +79,21 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
         compact ? '' : 'mx-3 mb-2 flex-wrap'
       }`}
     >
-      {TRACK_IDS.map((id, index) => (
+      {TRACK_IDS.map((id) => (
         <button
           key={id}
           role="tab"
+          data-track={id}
           aria-selected={track === id}
           aria-controls="track-panel"
           tabIndex={track === id ? 0 : -1}
           onClick={() => selectTrack(id)}
           onKeyDown={(event) => {
-            const count = TRACK_IDS.length;
-            let next: number;
-            switch (event.key) {
-              case 'ArrowLeft': next = (index + count - 1) % count; break;
-              case 'ArrowRight': next = (index + 1) % count; break;
-              case 'Home': next = 0; break;
-              case 'End': next = count - 1; break;
-              default: return;
-            }
+            const next = trackByKey(id, event.key);
+            if (!next) return;
             event.preventDefault();
-            event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
-            selectTrack(TRACK_IDS[next]);
+            event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-track="' + next + '"]')?.focus();
+            selectTrack(next);
           }}
           className={`flex-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
             track === id

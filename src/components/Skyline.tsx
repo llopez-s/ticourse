@@ -106,6 +106,7 @@ export function Skyline({ className = '' }: { className?: string }) {
     <svg
       viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
       preserveAspectRatio="xMaxYMax slice"
+      data-dashboard-skyline=""
       className={className}
       aria-hidden="true"
       focusable="false"
