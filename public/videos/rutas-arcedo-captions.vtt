@@ -1,0 +1,640 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.267
+El encaminador central del Consorcio
+de Arcedo hace una sola
+
+2
+00:00:05.267 --> 00:00:10.567
+cosa con cada paquete. Mira adónde
+va y decide por dónde sacarlo.
+
+3
+00:00:10.567 --> 00:00:12.900
+Lo decide con su tabla de rutas.
+
+4
+00:00:12.900 --> 00:00:15.067
+Hoy aprendes cómo elige una ruta,
+
+5
+00:00:15.067 --> 00:00:19.567
+quién rellena esa tabla y qué
+pasa cuando algo se cae.
+
+6
+00:00:20.367 --> 00:00:22.033
+Esta es su tabla.
+
+7
+00:00:22.033 --> 00:00:28.267
+Cada fila dice que, para llegar a una red,
+el paquete sale por una interfaz concreta.
+
+8
+00:00:28.267 --> 00:00:30.233
+Ahora llega un paquete para tu equipo.
+
+9
+00:00:30.233 --> 00:00:35.033
+Y resulta que su dirección
+encaja con tres filas a la vez.
+
+10
+00:00:35.033 --> 00:00:37.833
+Piensa en los carteles de una carretera.
+
+11
+00:00:37.833 --> 00:00:42.233
+Uno pone todas las direcciones,
+otro el nombre de tu ciudad y otro,
+
+12
+00:00:42.233 --> 00:00:43.567
+el de tu calle.
+
+13
+00:00:43.567 --> 00:00:47.333
+Tú sigues el más concreto,
+y el encaminador también.
+
+14
+00:00:47.333 --> 00:00:52.367
+Gana la fila con más bits de red,
+o sea, la del prefijo más largo.
+
+15
+00:00:52.367 --> 00:00:57.300
+Aquí es la barra veinticuatro.
+Y da igual quién le haya contado esa ruta.
+
+16
+00:00:57.300 --> 00:01:01.467
+El cartel de todas las direcciones
+es la ruta por defecto.
+
+17
+00:01:01.467 --> 00:01:07.300
+Encaja con todo, así que se usa
+solo cuando ninguna otra fila sirve.
+
+18
+00:01:08.167 --> 00:01:09.833
+Primera decisión.
+
+19
+00:01:09.833 --> 00:01:14.833
+Otro encaminador solo tiene dos rutas,
+la de las oficinas y la del CPD,
+
+20
+00:01:14.833 --> 00:01:17.700
+y no tiene ruta por defecto.
+
+21
+00:01:17.733 --> 00:01:23.800
+Le llega un paquete para la dirección
+que ves en pantalla. ¿Qué hace con él?
+
+22
+00:01:23.267 --> 00:01:28.267
+A) Lo envía por core1, la ruta más parecida al destino
+B) Lo envía por core2, la ruta que cubre más direcciones
+C) Lo saca por todas sus interfaces, como una difusión
+D) Lo descarta, porque ninguna ruta contiene el destino
+
+23
+00:01:28.433 --> 00:01:29.867
+Lo descarta.
+
+24
+00:01:29.867 --> 00:01:33.233
+El rango de las oficinas empieza
+justo después de esa dirección,
+
+25
+00:01:33.233 --> 00:01:36.333
+así que ninguna fila la contiene.
+
+26
+00:01:36.333 --> 00:01:40.900
+Mandarlo por la ruta más parecida
+tienta, pero aquí no hay parecidos.
+
+27
+00:01:40.900 --> 00:01:44.600
+O el prefijo contiene el destino,
+o esa fila no cuenta.
+
+28
+00:01:46.867 --> 00:01:52.300
+Ya sabes cómo se elige una fila. Falta
+saber cómo llega cada fila a la tabla.
+
+29
+00:01:52.300 --> 00:01:56.333
+Unas rutas las escribe el administrador
+a mano, y son las estáticas.
+
+30
+00:01:56.333 --> 00:02:03.467
+Otras las aprende él, hablando con otros
+encaminadores por un protocolo como OSPF.
+
+31
+00:02:03.467 --> 00:02:06.500
+¿Y si la ruta a mano y el protocolo
+le ofrecen la misma red,
+
+32
+00:02:06.500 --> 00:02:11.467
+con la misma máscara? Solo entra
+una, la de quien más se fía.
+
+33
+00:02:11.467 --> 00:02:14.533
+Es como preguntar
+una dirección por la calle.
+
+34
+00:02:14.533 --> 00:02:18.233
+Si te contestan dos, haces caso
+al que te parece más de fiar.
+
+35
+00:02:18.233 --> 00:02:23.100
+Esa confianza es un número, la distancia
+administrativa, y gana el más bajo.
+
+36
+00:02:23.100 --> 00:02:29.067
+Ojo, que los valores que suelen citarse
+son los de Cisco, no los de un estándar.
+
+37
+00:02:29.067 --> 00:02:34.000
+Y si las dos rutas vienen del mismo
+protocolo, decide la métrica.
+
+38
+00:02:34.267 --> 00:02:39.767
+En OSPF es el coste, y en RIP,
+otro más antiguo, los saltos.
+
+39
+00:02:39.767 --> 00:02:42.500
+Al reenviar manda el prefijo más largo.
+
+40
+00:02:42.500 --> 00:02:45.333
+Si el prefijo es el mismo,
+desempata la distancia.
+
+41
+00:02:45.333 --> 00:02:49.167
+Y si además el protocolo
+es el mismo, la métrica.
+
+42
+00:02:50.100 --> 00:02:51.033
+Vamos con otra.
+
+43
+00:02:51.033 --> 00:02:56.100
+Con los valores de Cisco, a un encaminador
+le ofrecen rutas de dos en dos.
+
+44
+00:02:56.100 --> 00:03:01.867
+¿En cuál de estas cuatro parejas decide
+la métrica qué ruta entra en la tabla?
+
+45
+00:03:01.367 --> 00:03:06.367
+A) Una de RIP a 3 saltos y una estática, las dos al mismo prefijo
+B) Dos de OSPF, con costes 40 y 90, las dos al mismo prefijo
+C) Una de OSPF con coste 40 y una estática, las dos al mismo prefijo
+D) Dos de OSPF, con costes 40 y 90, cada una a un prefijo distinto
+
+46
+00:03:06.533 --> 00:03:10.933
+En la de las dos rutas
+de OSPF al mismo prefijo.
+
+47
+00:03:10.933 --> 00:03:15.433
+Solo ahí la métrica tiene
+con qué medirse, coste con coste.
+
+48
+00:03:15.433 --> 00:03:21.300
+La de los prefijos distintos llama
+mucho, porque son dos costes de OSPF.
+
+49
+00:03:21.300 --> 00:03:23.900
+Pero no compiten, entran las dos.
+
+50
+00:03:23.900 --> 00:03:28.900
+La métrica solo desempata con el mismo
+protocolo y el mismo prefijo.
+
+51
+00:03:31.100 --> 00:03:34.667
+Y esa distancia tiene un uso muy práctico.
+
+52
+00:03:34.667 --> 00:03:41.133
+La red del centro de Valdecierzo llega
+a la sede por una fibra, con OSPF.
+
+53
+00:03:41.133 --> 00:03:46.100
+Por si la fibra cae, la administradora
+escribe una ruta estática a la misma red,
+
+54
+00:03:46.100 --> 00:03:48.767
+por un enlace de respaldo.
+
+55
+00:03:48.767 --> 00:03:51.000
+Pero le sube la distancia
+a ciento treinta,
+
+56
+00:03:51.000 --> 00:03:56.533
+por encima del ciento diez
+que tiene OSPF en equipos Cisco.
+
+57
+00:03:56.533 --> 00:03:59.667
+Mientras la fibra funciona, gana OSPF,
+
+58
+00:03:59.667 --> 00:04:02.767
+y la estática ni siquiera
+aparece en la tabla.
+
+59
+00:04:02.767 --> 00:04:08.067
+Es la rueda de repuesto, que va en el
+maletero y no se ve hasta que pinchas.
+
+60
+00:04:08.233 --> 00:04:12.433
+Si la fibra se corta,
+la ruta de OSPF desaparece,
+
+61
+00:04:12.433 --> 00:04:19.100
+y la estática sube ella sola a la tabla.
+Por eso se llama ruta estática flotante.
+
+62
+00:04:20.033 --> 00:04:21.367
+Otra más.
+
+63
+00:04:21.367 --> 00:04:25.233
+Imagina que a esa estática de respaldo
+le hubieran puesto distancia cincuenta.
+
+64
+00:04:25.233 --> 00:04:31.533
+OSPF sigue con su ciento diez de Cisco,
+y los dos enlaces funcionan.
+
+65
+00:04:31.533 --> 00:04:33.600
+¿Por dónde va el tráfico?
+
+66
+00:04:33.033 --> 00:04:38.033
+A) Por la fibra, porque OSPF se adapta él solo a los cambios
+B) Por la fibra, porque su ruta tiene menor coste
+C) Por el respaldo, porque 50 es menor que 110
+D) Por los dos enlaces, repartiendo el tráfico
+
+67
+00:04:38.200 --> 00:04:40.333
+Va siempre por el respaldo.
+
+68
+00:04:40.333 --> 00:04:44.367
+Es el mismo prefijo con dos fuentes,
+así que entra la de menor distancia,
+
+69
+00:04:44.367 --> 00:04:45.733
+la estática.
+
+70
+00:04:45.733 --> 00:04:51.967
+Ojo con pensar en el coste, que es cosa
+de OSPF y aquí hay dos fuentes.
+
+71
+00:04:51.967 --> 00:04:57.300
+Una flotante necesita una distancia mayor
+que la del protocolo al que respalda.
+
+72
+00:04:59.467 --> 00:05:01.967
+Vamos ya con OSPF.
+
+73
+00:05:01.967 --> 00:05:03.967
+Una ruta estática no se entera de nada,
+
+74
+00:05:03.967 --> 00:05:08.400
+y un protocolo dinámico
+se adapta él solo a los cambios.
+
+75
+00:05:08.400 --> 00:05:12.033
+En OSPF, cada encaminador
+cuenta cómo están sus enlaces.
+
+76
+00:05:12.033 --> 00:05:18.067
+Con eso, todos montan el mismo mapa
+y calculan sus caminos más cortos.
+
+77
+00:05:18.067 --> 00:05:20.300
+A eso se le llama estado de enlace.
+
+78
+00:05:20.300 --> 00:05:24.200
+Y su métrica es el coste,
+que se suma enlace a enlace.
+
+79
+00:05:24.200 --> 00:05:26.333
+Es el callejero de tu ciudad.
+
+80
+00:05:26.333 --> 00:05:31.933
+Lo comparten todos los conductores,
+y cada uno busca en él su camino.
+
+81
+00:05:31.933 --> 00:05:36.233
+Para que ese mapa no crezca sin control,
+la red se parte en áreas.
+
+82
+00:05:36.233 --> 00:05:42.667
+Y todas tienen que conectarse a una, el
+área cero, que hace de columna vertebral.
+
+83
+00:05:43.533 --> 00:05:46.867
+Pero el callejero se acaba
+donde acaba la ciudad.
+
+84
+00:05:46.867 --> 00:05:49.533
+Las redes que lleva
+una misma administración,
+
+85
+00:05:49.533 --> 00:05:53.767
+con una sola política de rutas,
+forman un sistema autónomo,
+
+86
+00:05:53.767 --> 00:05:57.100
+y OSPF trabaja dentro de él.
+
+87
+00:05:57.100 --> 00:06:01.467
+Entre sistemas autónomos
+manda otro protocolo, BGP.
+
+88
+00:06:01.467 --> 00:06:04.967
+Es el que usaría el Consorcio
+para hablar con su operador.
+
+89
+00:06:04.967 --> 00:06:07.267
+BGP no lleva un callejero.
+
+90
+00:06:07.267 --> 00:06:11.333
+Con cada red anuncia la lista
+de sistemas autónomos que hay que cruzar,
+
+91
+00:06:11.333 --> 00:06:13.933
+como las provincias de un viaje largo.
+
+92
+00:06:13.933 --> 00:06:18.300
+Los vecinos se configuran
+a mano, y hablan por TCP,
+
+93
+00:06:18.300 --> 00:06:20.867
+en el puerto ciento setenta y nueve.
+
+94
+00:06:20.867 --> 00:06:27.367
+O sea, OSPF para dentro de casa,
+y BGP para tratar con los de fuera.
+
+95
+00:06:28.633 --> 00:06:31.500
+Salimos un momento del Consorcio.
+
+96
+00:06:31.500 --> 00:06:35.433
+Una empresa reparte su red
+de OSPF en cuatro áreas,
+
+97
+00:06:35.433 --> 00:06:42.867
+y toda sigue bajo la misma administración.
+¿Cuántos sistemas autónomos forma esa red?
+
+98
+00:06:42.367 --> 00:06:47.367
+A) Uno, porque la administración es una sola
+B) Cuatro, uno por cada área
+C) Dos, el área 0 y las demás
+D) Cinco, uno por área y otro que las une
+
+99
+00:06:47.533 --> 00:06:48.933
+Uno solo.
+
+100
+00:06:48.933 --> 00:06:54.933
+Las áreas son un reparto interno de OSPF,
+y la administración sigue siendo la misma.
+
+101
+00:06:54.933 --> 00:06:58.900
+Uno por área, casi.
+Pero un área no separa organizaciones.
+
+102
+00:06:58.900 --> 00:07:05.300
+Dentro de un sistema autónomo, OSPF.
+Y entre sistemas autónomos, BGP.
+
+103
+00:07:07.567 --> 00:07:09.400
+Falta un cabo por atar.
+
+104
+00:07:09.400 --> 00:07:14.233
+Un servidor no habla OSPF ni BGP,
+
+105
+00:07:14.233 --> 00:07:17.167
+y para salir de su subred solo
+conoce su puerta de enlace.
+
+106
+00:07:17.167 --> 00:07:21.833
+Si el equipo que hace de puerta se apaga,
+la subred entera queda aislada,
+
+107
+00:07:21.833 --> 00:07:24.100
+aunque haya otro encaminador al lado.
+
+108
+00:07:24.100 --> 00:07:28.333
+El arreglo es que los dos
+compartan una dirección IP virtual,
+
+109
+00:07:28.333 --> 00:07:30.233
+con su propia MAC virtual.
+
+110
+00:07:30.233 --> 00:07:34.200
+Los servidores apuntan a ella
+y no saben quién la atiende.
+
+111
+00:07:34.200 --> 00:07:36.800
+Es el teléfono de guardia.
+
+112
+00:07:36.800 --> 00:07:41.100
+El número es siempre el mismo,
+y contesta quien esté de turno.
+
+113
+00:07:41.100 --> 00:07:44.233
+Uno atiende y el otro
+escucha sus anuncios.
+
+114
+00:07:44.233 --> 00:07:48.533
+Si deja de oírlos, toma el relevo,
+y los servidores ni se enteran.
+
+115
+00:07:48.533 --> 00:07:52.933
+Esto lo hace VRRP,
+que es un estándar abierto.
+
+116
+00:07:52.933 --> 00:07:58.833
+Cisco tiene el suyo, HSRP, que hace
+lo mismo pero no es un estándar.
+
+117
+00:07:59.600 --> 00:08:05.033
+Y la última. En una subred hay dos
+encaminadores de fabricantes distintos.
+
+118
+00:08:05.033 --> 00:08:07.700
+Los puestos solo conocen
+una puerta de enlace,
+
+119
+00:08:07.700 --> 00:08:12.100
+y no deben notar nada
+si uno de los dos se apaga.
+
+120
+00:08:12.100 --> 00:08:15.433
+¿Qué se configura en esos
+dos encaminadores?
+
+121
+00:08:15.200 --> 00:08:20.200
+A) OSPF entre los dos, para que los puestos aprendan otra ruta
+B) VRRP, con una IP virtual como puerta de enlace
+C) HSRP, con una IP virtual como puerta de enlace
+D) Una ruta estática flotante hacia la subred de los puestos
+
+122
+00:08:20.633 --> 00:08:23.267
+VRRP, porque es el estándar abierto,
+
+123
+00:08:23.267 --> 00:08:27.233
+y lo pueden hablar equipos
+de fabricantes distintos.
+
+124
+00:08:27.367 --> 00:08:32.567
+HSRP suena igual de bien,
+pero es de Cisco y no es un estándar.
+
+125
+00:08:33.267 --> 00:08:38.167
+Y OSPF aquí no ayuda, porque
+los puestos no participan en él.
+
+126
+00:08:40.867 --> 00:08:43.967
+Si solo recuerdas cuatro
+cosas, que sean estas.
+
+127
+00:08:43.967 --> 00:08:47.733
+Una, al reenviar gana
+el prefijo más largo.
+
+128
+00:08:47.733 --> 00:08:51.333
+Dos, con el mismo prefijo
+desempata la distancia,
+
+129
+00:08:51.333 --> 00:08:54.767
+y si además coincide
+el protocolo, la métrica.
+
+130
+00:08:54.767 --> 00:08:59.667
+Tres, OSPF dentro del sistema
+autónomo y BGP entre ellos.
+
+131
+00:08:59.667 --> 00:09:06.667
+Y cuatro, VRRP para que la puerta
+de enlace no dependa de un solo equipo.
+
+132
+00:09:06.667 --> 00:09:12.533
+Ante una pregunta de rutas, mira si el
+prefijo es el mismo, y luego el protocolo.
+
+133
+00:09:12.533 --> 00:09:16.433
+Ahora te toca a ti,
+con las preguntas de la lección.

@@ -500,6 +500,9 @@ describe('lesson videos', () => {
     // dhcp-arcedo goes from DORA to T1/T2, the relay and failover, then the DHCPv6 M and O flags and DHCP snooping, after
     // op3m3's closing «Lo que más se confunde» callout
     expect(youtubeVideos.find((v) => v.block.youtube === 'X5GBa3UTuWg')?.module).toBe('op3m3');
+    // rutas-arcedo goes from longest prefix to administrative distance, the floating static, OSPF, BGP and VRRP, after op1m4's
+    // closing «Cómo cae en un examen» callout
+    expect(youtubeVideos.find((v) => v.block.youtube === 'AB0EQZzYFew')?.module).toBe('op1m4');
   });
 
   it('every video block points at relative public assets that exist', async () => {
