@@ -194,6 +194,13 @@ destino 10.21.0.5
       title: 'Cómo cae en un examen',
       md: '**Orden de decisión**: primero el **prefijo más largo**; la **distancia administrativa** solo desempata entre fuentes distintas del **mismo prefijo**; la **métrica**, entre rutas del **mismo protocolo**. La trampa clásica pone una ruta estática /16 frente a una de OSPF /24 y espera que elijas la estática «porque tiene distancia 1». **Números que se piden**: conectada 0, estática 1, eBGP 20, OSPF 110, RIP 120, iBGP 200 —y son **valores de Cisco**, no de un estándar—. **RIP**: saltos, máximo 15, 16 es inalcanzable, UDP 520. **OSPF**: estado de enlace, Dijkstra, coste, área 0 obligatoria, **protocolo IP 89** (no usa TCP ni UDP), DR/BDR en redes multiacceso como Ethernet (no en enlaces punto a punto), prioridad 0 no participa. **BGP**: **TCP 179**, vector de rutas, eBGP entre sistemas autónomos distintos e iBGP dentro del mismo; AS_PATH evita bucles y se prefiere el más corto; LOCAL_PREF, el más alto, y va antes. **VRRP** es estándar (RFC 9568, antes RFC 5798; protocolo IP 112) y **HSRP** es de Cisco. Si el enunciado dice «varios fabricantes» o «estándar abierto», la respuesta es OSPF frente a un protocolo propietario y VRRP frente a HSRP. Si dice «dos operadores», «sistema autónomo propio» o «política de salida», es BGP.',
     },
+    {
+      t: 'video',
+      title: 'Encaminamiento: carteles, una rueda de repuesto y un teléfono de guardia',
+      youtube: 'AB0EQZzYFew',
+      poster: 'videos/rutas-arcedo-poster.png',
+      transcript: 'videos/rutas-arcedo-transcript.txt',
+    },
   ],
   quiz: [
     {

@@ -2168,11 +2168,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "rutas-arcedo",
     "track": "opo",
     "lessonId": "op1m4",
-    "title": "tabla de rutas",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/rutas-arcedo/video.json",
-    "chapters": []
+    "title": "Encaminamiento: carteles, una rueda de repuesto y un teléfono de guardia",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "AB0EQZzYFew",
+    "poster": "videos/rutas-arcedo-poster.png",
+    "transcript": "videos/rutas-arcedo-transcript.txt",
+    "captions": "videos/rutas-arcedo-captions.vtt",
+    "durationSeconds": 557,
+    "verifiedAgainst": "videos/rutas-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "salud-arcedo",
