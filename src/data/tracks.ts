@@ -234,4 +234,4 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
   },
 };
 
-export const TRACK_IDS: TrackId[] = ['gcti', 'secplus', 'opo'];
+export { TRACK_IDS } from './trackIds';

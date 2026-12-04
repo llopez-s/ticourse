@@ -1,7 +1,7 @@
 import type { AchievementDef, ProgressSnapshot, TrackId } from '../lib/types';
 import { isMature } from '../lib/srs';
-import { contentSections, moduleById, modulesOfTrack, trackOf } from './course';
-import { TRACKS } from './tracks';
+import { COURSE_CATALOG } from './courseCatalog';
+import { contentSections, moduleById, trackOf } from './courseProgress';
 
 const count = (r: Record<string, unknown>) => Object.keys(r).length;
 const bossesBeaten = (s: ProgressSnapshot) =>
@@ -14,7 +14,7 @@ const lessonsIn = (s: ProgressSnapshot, t: TrackId) =>
     return m !== undefined && trackOf(m.sectionId) === t;
   }).length;
 const labsIn = (s: ProgressSnapshot, t: TrackId) =>
-  Object.keys(s.labs).filter((id) => TRACKS[t].labs.some((l) => l.id === id))
+  Object.keys(s.labs).filter((id) => COURSE_CATALOG[t].labs.some((l) => l.id === id))
     .length;
 const bossesBeatenIn = (s: ProgressSnapshot, t: TrackId) =>
   contentSections(t).filter((sec) => (s.bosses[sec.id] ?? 0) >= 80).length;
@@ -48,17 +48,17 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     id: 'bookworm',
     icon: '🎓',
     title: 'Teoría dominada',
-    desc: `Completa las ${modulesOfTrack('gcti').length} lecciones del curso GCTI`,
+    desc: `Completa las ${COURSE_CATALOG.gcti.modules.length} lecciones del curso GCTI`,
     xp: 150,
-    test: (s) => lessonsIn(s, 'gcti') >= modulesOfTrack('gcti').length,
+    test: (s) => lessonsIn(s, 'gcti') >= COURSE_CATALOG.gcti.modules.length,
   },
   {
     id: 'all-labs',
     icon: '🔬',
     title: 'Operadora de campo',
-    desc: `Completa los ${TRACKS.gcti.labs.length} labs del curso GCTI`,
+    desc: `Completa los ${COURSE_CATALOG.gcti.labs.length} labs del curso GCTI`,
     xp: 150,
-    test: (s) => labsIn(s, 'gcti') >= TRACKS.gcti.labs.length,
+    test: (s) => labsIn(s, 'gcti') >= COURSE_CATALOG.gcti.labs.length,
   },
   {
     id: 'sharpshooter',

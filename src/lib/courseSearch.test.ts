@@ -1,8 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { TRACKS } from '../data/tracks';
-import { searchCourse } from './courseSearch';
+import { createCourseSearch, searchCourse } from './courseSearch';
 
 describe('course search', () => {
+  it('reuses the index while matching across fields and preserving the first tied block', () => {
+    const search = createCourseSearch({
+      sections: [], labs: [], glossary: [],
+      modules: [{
+        id: 'networks', sectionId: 's1', title: 'Networks', minutes: 5, quiz: [],
+        objectives: ['Routing'],
+        blocks: [{ t: 'p', md: 'The first switch.' }, { t: 'p', md: 'The second switch.' }],
+      }],
+    });
+
+    expect(search('routing switch')).toEqual([expect.objectContaining({
+      to: '/learn/networks', excerpt: 'Routing', score: 5,
+    })]);
+    expect(search('switch')).toEqual([expect.objectContaining({
+      to: '/learn/networks?block=0', excerpt: 'The first switch.', score: 3,
+    })]);
+    expect(search('routingswitch')).toEqual([]);
+  });
+
   it('finds lesson prose and tables, linking to the matching block', () => {
     const prose = searchCourse(TRACKS.gcti, 'Sherman Kent');
     expect(prose.find((result) => result.key === 's1m1')?.to).toMatch(/^\/learn\/s1m1\?block=\d+$/);

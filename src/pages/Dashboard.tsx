@@ -7,18 +7,17 @@ import {
   labsOf,
   modulesOf,
   nextModule,
-  placementBlocks,
   sectionMastery,
   sectionsOf,
-} from '../data/course';
+} from '../data/courseProgress';
 import { questsForDate, DAILY_ALL_BONUS } from '../data/quests';
-import { useTrack } from '../components/Layout';
+import { useTrackCatalog } from '../components/Layout';
 import { todayStr } from '../lib/util';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
 import { isDone } from '../lib/placement';
 import { Bar, Panel, Ring } from '../components/Bits';
 import { Skyline } from '../components/Skyline';
-import { SecurityEvidencePanel } from '../components/SecurityLearning';
+import { SecurityEvidencePanel } from '../components/SecurityEvidencePanel';
 
 function QuestsPanel() {
   const day = useStore((s) => s.day);
@@ -71,7 +70,7 @@ function QuestsPanel() {
 function CampaignPanel() {
   const labs = useStore((s) => s.labs);
   const bosses = useStore((s) => s.bosses);
-  const track = useTrack();
+  const track = useTrackCatalog();
   const missions = track.labs
     .filter((l) => l.mission)
     .sort((a, b) => a.mission!.n - b.mission!.n);
@@ -152,7 +151,7 @@ function CampaignPanel() {
 /** Optional sections (SY0-801 novelties): outside the exam path, so a card of their own below the grid. */
 function OptionalSections() {
   const s = useStore();
-  const track = useTrack();
+  const track = useTrackCatalog();
   const secs = sectionsOf(track.id).filter((sec) => isOptionalSection(sec.id));
   if (secs.length === 0) return null;
   return (
@@ -194,7 +193,7 @@ function OptionalSections() {
 
 export default function Dashboard() {
   const s = useStore();
-  const track = useTrack();
+  const track = useTrackCatalog();
   const { level } = levelInfo(s.xp);
   const rank = rankFor(level, track.ranks);
   const readiness = examReadiness(track.id, s);
@@ -237,7 +236,7 @@ export default function Dashboard() {
         </Link>
       )}
 
-      {placementBlocks(track.id).length > 0 &&
+      {track.placement.length > 0 &&
         (s.placement.some((p) => p.track === track.id) ? (
           <Link
             to="/placement"

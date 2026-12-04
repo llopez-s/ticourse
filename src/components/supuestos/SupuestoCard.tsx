@@ -6,7 +6,7 @@ import type { SupuestoMeta } from '../../lib/supuesto';
 /** Nota con coma decimal: 7,2. */
 export const formatGrade = (n: number) => n.toFixed(1).replace('.', ',');
 
-export default function SupuestoCard({ meta }: { meta: SupuestoMeta }) {
+export default function SupuestoCard({ meta }: { meta: Pick<SupuestoMeta, 'id' | 'title' | 'minutes' | 'integrator'> }) {
   const best = useStore((s) => s.supuestos[meta.id]);
   const practical = useStore((s) => s.practical);
   const earned = (['practice', 'exam'] as const).reduce(

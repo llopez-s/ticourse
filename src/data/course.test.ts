@@ -4,6 +4,8 @@ import {
   ALL_QUESTIONS,
   SECTIONS,
   examReadiness,
+  labsOf,
+  modulesOf,
   modulesOfTrack,
   nextModule,
   placementBlockById,
@@ -11,8 +13,11 @@ import {
   sampleExam,
   sectionMastery,
   sectionsOf,
+  supuestosOf,
   trackOf,
 } from './course';
+import { COURSE_CATALOG } from './courseCatalog';
+import * as catalog from './courseProgress';
 import { LABS } from './labs';
 import { TRACKS, TRACK_IDS } from './tracks';
 
@@ -27,6 +32,35 @@ describe('ids', () => {
     expect(
       unique(TRACK_IDS.flatMap((t) => TRACKS[t].flashcards.map((c) => c.id))),
     ).toBe(true);
+  });
+});
+
+describe('course catalog', () => {
+  it('preserves the data and ordering used by overview routes', () => {
+    for (const track of TRACK_IDS) {
+      expect(catalog.sectionsOf(track)).toEqual(sectionsOf(track));
+      expect(COURSE_CATALOG[track].placement.map(({ id }) => id))
+        .toEqual(placementBlocks(track).map(({ id }) => id));
+
+      for (const section of sectionsOf(track)) {
+        expect(catalog.sectionById(section.id)).toEqual(section);
+        expect(catalog.modulesOf(section.id)).toEqual(modulesOf(section.id).map(
+          ({ id, sectionId, title, minutes, quiz }) => ({ id, sectionId, title, minutes, hasQuiz: quiz.length > 0 }),
+        ));
+        expect(catalog.labsOf(section.id)).toEqual(labsOf(section.id).map(
+          ({ id, sectionId, title, icon, minutes, xp, mission }) => ({
+            id, sectionId, title, icon, minutes, xp, ...(mission && { mission: { n: mission.n } }),
+          }),
+        ));
+        expect(catalog.supuestosOf(section.id)).toEqual(supuestosOf(section.id).map(
+          ({ id, sectionIds, title, minutes, integrator }) => ({ id, sectionIds, title, minutes, integrator }),
+        ));
+      }
+    }
+
+    expect(catalog.sectionById('missing-section')).toBeUndefined();
+    expect(catalog.modulesOf('missing-section')).toEqual([]);
+    expect(catalog.labsOf('missing-section')).toEqual([]);
   });
 });
 

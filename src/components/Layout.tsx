@@ -6,15 +6,16 @@ import { levelInfo, nextRank, rankFor } from '../lib/xp';
 import { buildQueue, NEW_PER_DAY } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import { isDone } from '../lib/placement';
-import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/course';
-import { TRACKS, TRACK_IDS, type TrackMeta } from '../data/tracks';
+import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/courseProgress';
+import { COURSE_CATALOG } from '../data/courseCatalog';
+import { TRACK_IDS } from '../data/trackIds';
 import { Bar } from './Bits';
 import { BrandMark, Wordmark } from './Brand';
 
-/** The active study track (content scope). */
-export function useTrack(): TrackMeta {
+/** The active study track for the dashboard and navigation. */
+export function useTrackCatalog() {
   const id = useStore((s) => s.track);
-  return TRACKS[id];
+  return COURSE_CATALOG[id];
 }
 
 /**
@@ -34,12 +35,12 @@ export function useSyncTrack(sectionId: string | undefined) {
 function useDueCount(): number {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
-  const track = useTrack();
+  const track = useTrackCatalog();
   const today = todayStr();
   const newUsed = day.date === today ? day.newCards : 0;
   const q = buildQueue(
     srs,
-    track.flashcards.map((c) => c.id),
+    track.flashcardIds,
     today,
     NEW_PER_DAY - newUsed,
   );
@@ -106,7 +107,7 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          {TRACKS[id].icon} {TRACKS[id].name}
+          {COURSE_CATALOG[id].icon} {COURSE_CATALOG[id].name}
         </button>
       ))}
     </div>
@@ -122,7 +123,7 @@ function SectionLinks({ optional = false }: { optional?: boolean }) {
   const lessons = useStore((s) => s.lessons);
   const exempt = useStore((s) => s.exempt);
   const bosses = useStore((s) => s.bosses);
-  const track = useTrack();
+  const track = useTrackCatalog();
   const secs = sectionsOf(track.id).filter(
     (sec) => isOptionalSection(sec.id) === optional,
   );
@@ -156,7 +157,7 @@ function SectionLinks({ optional = false }: { optional?: boolean }) {
 function TopBar() {
   const xp = useStore((s) => s.xp);
   const streak = useStore((s) => s.streak);
-  const track = useTrack();
+  const track = useTrackCatalog();
   const due = useDueCount();
   const { level, into, need } = levelInfo(xp);
   const rank = rankFor(level, track.ranks);
@@ -260,7 +261,7 @@ function TopBar() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const track = useTrack();
+  const track = useTrackCatalog();
   const mainRef = useRef<HTMLElement>(null);
   return (
     <div className="min-h-screen">

@@ -93,6 +93,32 @@ describe('term index: qualifiers, lists and aliases', () => {
     const [e] = buildIndex([m], [{ ...g("Defender's advantage"), aliases: ['ventaja del defensor'] }]);
     expect(e.refs[0].moduleId).toBe('s1m1');
   });
+  it('keeps Unicode case folding and whole-word boundaries through the anchor scan', () => {
+    const m = mod('s1m1', [
+      { t: 'h', text: 'Substring' },
+      { t: 'p', md: 'ékey, ſcalex, and αδέλτα.' },
+      { t: 'h', text: 'Whole term' },
+      { t: 'p', md: 'Key, ſcale, and ΔΈΛΤΑ.' },
+    ]);
+    const index = buildIndex([m], [g('key'), g('scale'), g('δέλτα')]);
+    expect(index).toHaveLength(3);
+    expect(index.map((entry) => entry.refs[0].heading)).toEqual([
+      'Whole term', 'Whole term', 'Whole term',
+    ]);
+  });
+  it('prefers a single alias even when a grouped term appears under an earlier heading', () => {
+    const m = mod('s1m1', [
+      { t: 'h', text: 'First' },
+      { t: 'p', md: 'Start with data.' },
+      { t: 'h', text: 'Second' },
+      { t: 'p', md: 'Use it to produce insight.' },
+      { t: 'h', text: 'Third' },
+      { t: 'p', md: 'Document the evidence.' },
+    ]);
+    const term = g('Data / insight');
+    expect(buildIndex([m], [term])[0].refs[0].heading).toBe('First');
+    expect(buildIndex([m], [{ ...term, aliases: ['Evidence'] }])[0].refs[0].heading).toBe('Third');
+  });
 });
 
 describe('/print/index route', () => {

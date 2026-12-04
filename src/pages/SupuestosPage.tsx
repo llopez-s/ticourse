@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { useTrack } from '../components/Layout';
+import { useTrackCatalog } from '../components/Layout';
 import { PageTitle } from '../components/Bits';
 import SupuestoCard from '../components/supuestos/SupuestoCard';
-import { sectionsOf, supuestosOf } from '../data/course';
+import { sectionsOf, supuestosOf } from '../data/courseProgress';
 
 export default function SupuestosPage() {
-  const track = useTrack();
+  const track = useTrackCatalog();
   const groups = sectionsOf(track.id)
     .map((sec) => ({ sec, items: supuestosOf(sec.id) }))
     .filter((g) => g.items.length > 0);

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageTitle } from '../components/Bits';
-import { useTrack } from '../components/Layout';
-import { searchCourse, type CourseSearchResult } from '../lib/courseSearch';
+import { useTrack } from '../lib/useTrack';
+import { createCourseSearch, type CourseSearchResult } from '../lib/courseSearch';
 
 type Kind = CourseSearchResult['kind'];
 const kinds: { id: Kind | 'all'; label: string }[] = [
@@ -25,9 +25,10 @@ export default function SearchPage() {
   const [kind, setKind] = useState<Kind | 'all'>('all');
   const query = params.get('q') ?? '';
   const ready = query.trim().length >= 2;
+  const search = useMemo(() => createCourseSearch(track), [track]);
   const results = useMemo(
-    () => ready ? searchCourse(track, query) : [],
-    [track, query, ready],
+    () => ready ? search(query) : [],
+    [search, query, ready],
   );
   const visible = kind === 'all' ? results : results.filter((result) => result.kind === kind);
 

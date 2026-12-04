@@ -7,13 +7,12 @@ import { lastNDays } from '../lib/util';
 import {
   contentSections,
   modulesOf,
-  placementBlocks,
   sectionById,
   sectionMastery,
   sectionsOf,
-} from '../data/course';
+} from '../data/courseProgress';
 import { sectionExempt } from '../lib/placement';
-import { useTrack } from '../components/Layout';
+import { useTrackCatalog } from '../components/Layout';
 import type { Conf } from '../lib/types';
 import { Bar, PageTitle, Panel, StatBox } from '../components/Bits';
 import SyncPanel from '../components/SyncPanel';
@@ -105,7 +104,7 @@ function Calibration() {
 
 export default function ProfilePage() {
   const s = useStore();
-  const track = useTrack();
+  const track = useTrackCatalog();
   const resetAll = useStore((st) => st.resetAll);
   const syncCode = useSyncStore((st) => st.code);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -130,7 +129,7 @@ export default function ProfilePage() {
   const exemptSections = sectionsOf(track.id).filter((sec) =>
     sectionExempt({ exempt }, modulesOf(sec.id).map((m) => m.id)),
   );
-  const hasPlacement = placementBlocks(track.id).length > 0;
+  const hasPlacement = track.placement.length > 0;
 
   return (
     <div>

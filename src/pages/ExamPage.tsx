@@ -6,7 +6,7 @@ import QuizEngine, { type QuizResult } from '../components/QuizEngine';
 import { todayStr } from '../lib/util';
 import { penaltyLabel } from '../lib/examScore';
 import { Bar, PageTitle, Panel } from '../components/Bits';
-import { useTrack } from '../components/Layout';
+import { useTrack } from '../lib/useTrack';
 
 type Config = { n: number; minutes: number };
 

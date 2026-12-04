@@ -9,46 +9,58 @@ import {
   VIEW,
   WIN,
   type Building,
-  type WindowTone,
 } from '../lib/skyline';
 
 /** Same meanings as the videos: dim = routine, cyan = data, amber = warning. */
-const WINDOW_FILL: Record<WindowTone, string | null> = {
-  off: null,
+const WINDOW_FILL = {
   dim: 'fill-slate-500/35',
   data: 'fill-cyan-400/80',
   warn: 'fill-amber-400/90',
 };
+const WINDOW_RADIUS = 0.8;
+const WINDOW_WIDTH = WIN.w - 2 * WINDOW_RADIUS;
+const WINDOW_HEIGHT = WIN.h - 2 * WINDOW_RADIUS;
 
-function BuildingShape({ b }: { b: Building }) {
-  const front = b.layer === 1;
+function rectanglePath(x: number, y: number, width: number, height: number): string {
+  return `M${x},${y}h${width}v${height}h${-width}Z`;
+}
+
+function windowPath(x: number, y: number): string {
+  const r = WINDOW_RADIUS;
+  const arc = `a${r},${r} 0 0 1`;
+  return `M${x + r},${y}h${WINDOW_WIDTH}${arc} ${r},${r}v${WINDOW_HEIGHT}${arc} ${-r},${r}h${-WINDOW_WIDTH}${arc} ${-r},${-r}v${-WINDOW_HEIGHT}${arc} ${r},${-r}Z`;
+}
+
+// Buildings in each row are disjoint. Combine shapes of the same colour into
+// one path to mount the same skyline with a fixed number of SVG nodes.
+function rowPaths(buildings: Building[]) {
+  let bodies = '';
+  let roofs = '';
+  const windows = { dim: '', data: '', warn: '' };
+  for (const building of buildings) {
+    const { x, top, width } = building;
+    bodies += rectanglePath(x, top, width, GROUND_Y - top + 1);
+    roofs += rectanglePath(x, top, width, 1);
+    for (const window of building.windows) {
+      if (window.tone !== 'off') windows[window.tone] += windowPath(window.x, window.y);
+    }
+  }
+  return { bodies, roofs, windows };
+}
+
+const BACK_PATHS = rowPaths(BACK_ROW);
+const FRONT_PATHS = rowPaths(FRONT_ROW);
+
+function BuildingRow({ paths, front }: { paths: typeof FRONT_PATHS; front: boolean }) {
   return (
     <g>
-      <rect
-        x={b.x}
-        y={b.top}
-        width={b.width}
-        height={GROUND_Y - b.top + 1}
-        className={front ? 'fill-ink-900' : 'fill-ink-850'}
-        opacity={front ? 1 : 0.9}
-      />
-      <rect x={b.x} y={b.top} width={b.width} height={1} className={front ? 'fill-ink-600' : 'fill-ink-700'} />
-      {b.windows.map((w, i) => {
-        const fill = WINDOW_FILL[w.tone];
-        if (!fill) return null;
-        return (
-          <rect
-            key={i}
-            x={w.x}
-            y={w.y}
-            width={WIN.w}
-            height={WIN.h}
-            rx={0.8}
-            className={fill}
-            opacity={front ? 1 : 0.45}
-          />
-        );
-      })}
+      <path d={paths.bodies} className={front ? 'fill-ink-900' : 'fill-ink-850'} opacity={front ? 1 : 0.9} />
+      <path d={paths.roofs} className={front ? 'fill-ink-600' : 'fill-ink-700'} />
+      <g opacity={front ? 1 : 0.45}>
+        <path d={paths.windows.dim} className={WINDOW_FILL.dim} />
+        <path d={paths.windows.data} className={WINDOW_FILL.data} />
+        <path d={paths.windows.warn} className={WINDOW_FILL.warn} />
+      </g>
     </g>
   );
 }
@@ -111,12 +123,8 @@ export function Skyline({ className = '' }: { className?: string }) {
       {STARS.map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} className="fill-slate-200" opacity={s.o} />
       ))}
-      {BACK_ROW.map((b, i) => (
-        <BuildingShape key={`b${i}`} b={b} />
-      ))}
-      {FRONT_ROW.map((b, i) => (
-        <BuildingShape key={`f${i}`} b={b} />
-      ))}
+      <BuildingRow paths={BACK_PATHS} front={false} />
+      <BuildingRow paths={FRONT_PATHS} front />
       <rect x={0} y={GROUND_Y} width={VIEW.width} height={VIEW.height - GROUND_Y} className="fill-ink-950" />
       <rect x={0} y={GROUND_Y + 1} width={VIEW.width} height={VIEW.height - GROUND_Y} fill={`url(#${streetId})`} />
       <rect x={0} y={GROUND_Y - 0.5} width={VIEW.width} height={1.5} className="fill-cyan-400/55" />

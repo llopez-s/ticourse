@@ -5,7 +5,7 @@ import { todayStr } from '../lib/util';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/course';
 import { PageTitle, Panel, StatBox } from '../components/Bits';
-import { useTrack } from '../components/Layout';
+import { useTrack } from '../lib/useTrack';
 
 const GRADE_BTNS: { g: Grade; label: string; hint: string; cls: string }[] = [
   { g: 0, label: 'Otra vez', hint: 'hoy', cls: 'border-rose-500/50 text-rose-300 hover:bg-rose-950/40' },

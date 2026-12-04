@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '../lib/store';
 import {
   isOptionalSection,
@@ -7,7 +8,7 @@ import {
   sectionById,
   sectionMastery,
   supuestosOf,
-} from '../data/course';
+} from '../data/courseProgress';
 import { exemptActive, sectionExempt, sectionExemptScore } from '../lib/placement';
 import { Bar, PageTitle, Panel, Ring } from '../components/Bits';
 import { useSyncTrack } from '../components/Layout';
@@ -15,7 +16,9 @@ import SupuestoCard from '../components/supuestos/SupuestoCard';
 
 export default function SectionPage() {
   const { id } = useParams();
-  const s = useStore();
+  const s = useStore(useShallow(({ lessons, quizBest, labs, bosses, exempt }) => ({
+    lessons, quizBest, labs, bosses, exempt,
+  })));
   const revokeExemption = useStore((st) => st.revokeExemption);
   const section = sectionById(id ?? '');
   useSyncTrack(section?.id);
@@ -134,7 +137,7 @@ export default function SectionPage() {
               >
                 {done || conv ? 'Repasar' : 'Estudiar'}
               </Link>
-              {m.quiz.length > 0 && (
+              {m.hasQuiz && (
                 <Link
                   to={`/quiz/${m.id}`}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${

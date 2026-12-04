@@ -1,0 +1,32 @@
+import type { CourseTrackCatalog } from './courseCatalog';
+import { TRACK_IDS } from './trackIds';
+import { TRACKS, type TrackId, type TrackMeta } from './tracks';
+
+function projectTrack(track: TrackMeta): CourseTrackCatalog {
+  return {
+    id: track.id,
+    name: track.name,
+    icon: track.icon,
+    tagline: track.tagline,
+    disclaimer: track.disclaimer,
+    campaign: track.campaign,
+    ranks: track.ranks,
+    sections: track.sections,
+    modules: track.modules.map(({ id, sectionId, title, minutes, quiz }) => ({
+      id, sectionId, title, minutes, hasQuiz: quiz.length > 0,
+    })),
+    labs: track.labs.map(({ id, sectionId, title, icon, minutes, xp, mission }) => ({
+      id, sectionId, title, icon, minutes, xp, ...(mission && { mission: { n: mission.n } }),
+    })),
+    placement: track.placement.map(({ id, sectionId }) => ({ id, sectionId })),
+    flashcardIds: track.flashcards.map(({ id }) => id),
+    supuestos: track.supuestos.map(({ id, sectionIds, title, minutes, integrator }) => ({
+      id, sectionIds, title, minutes, integrator,
+    })),
+    exam: { passPct: track.exam.passPct },
+  };
+}
+
+export default Object.fromEntries(
+  TRACK_IDS.map((id) => [id, projectTrack(TRACKS[id])]),
+) as Record<TrackId, CourseTrackCatalog>;

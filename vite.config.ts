@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { courseCatalogPlugin } from './scripts/lib/course-catalog-plugin.mjs';
 
 // Deployed to GitHub Pages at https://llopez-s.github.io/ticourse/ , so assets
 // must resolve under that sub-path. Override with BASE_PATH=/ when serving from
@@ -11,5 +12,5 @@ export default defineConfig({
   base,
   // Only the course is a Vite app; local browser/video caches contain unrelated HTML.
   optimizeDeps: { entries: ['index.html'] },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), courseCatalogPlugin()],
 });

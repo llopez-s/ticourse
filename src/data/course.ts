@@ -6,11 +6,12 @@ import type {
   SectionMeta,
   TrackId,
 } from '../lib/types';
-import { exemptScore, isDone } from '../lib/placement';
-import { pct, sample, shuffle } from '../lib/util';
+import { sample, shuffle } from '../lib/util';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { LABS } from './labs';
 import { TRACKS, TRACK_IDS } from './tracks';
+import { findNextModule, isOptionalSection } from './courseProgress';
+export { examReadiness, isOptionalSection, OPTIONAL_SECTIONS, sectionMastery } from './courseProgress';
 
 /** All sections / modules / questions across every track (ids are unique). */
 export const SECTIONS: SectionMeta[] = TRACK_IDS.flatMap((t) => TRACKS[t].sections);
@@ -51,14 +52,6 @@ export const placementBlocks = (track: TrackId) => TRACKS[track].placement;
 export const questionsOfTrack = (track: TrackId): Question[] =>
   TRACKS[track].modules.flatMap((m) => m.quiz);
 /**
- * Sections outside the exam path: never suggested as "next lesson" and never
- * counted in readiness; their quizzes never enter the mock exam. Today only
- * the SY0-801 novelties (sp7).
- */
-export const OPTIONAL_SECTIONS: readonly string[] = ['sp7'];
-export const isOptionalSection = (sectionId: string): boolean =>
-  OPTIONAL_SECTIONS.includes(sectionId);
-/**
  * The lesson that follows `mod` in its track. Inside an optional section it
  * only follows that section's own lessons; elsewhere it skips optional
  * sections, so the exam path never leads into them.
@@ -79,73 +72,7 @@ export const nextModule = (
   track: TrackId,
   s: Pick<ProgressSnapshot, 'lessons' | 'exempt'>,
 ) =>
-  TRACKS[track].modules.find(
-    (m) => !isOptionalSection(m.sectionId) && !isDone(s, m.id),
-  );
-
-type Prog = Pick<
-  ProgressSnapshot,
-  'lessons' | 'quizBest' | 'labs' | 'bosses' | 'exempt'
->;
-
-/**
- * Section mastery 0-100: lessons 40%, best quiz scores 30%, labs 15%, boss 15%.
- * Sections without boss/labs redistribute weight onto lessons+quizzes.
- */
-export function sectionMastery(
-  sectionId: string,
-  s: Prog,
-): number {
-  const mods = modulesOf(sectionId);
-  const labs = labsOf(sectionId);
-  const section = sectionById(sectionId);
-  if (mods.length === 0) return 0;
-
-  const lessonPct = pct(mods.filter((m) => isDone(s, m.id)).length, mods.length);
-  const quizMods = mods.filter((m) => m.quiz.length > 0);
-  const quizPct =
-    quizMods.length === 0
-      ? null
-      : Math.round(
-          quizMods.reduce(
-            (acc, m) =>
-              acc + Math.max(s.quizBest[m.id] ?? 0, exemptScore(s, m.id) ?? 0),
-            0,
-          ) / quizMods.length,
-        );
-  const labPct =
-    labs.length === 0
-      ? null
-      : pct(labs.filter((l) => s.labs[l.id]).length, labs.length);
-  const bossPct = section?.boss
-    ? Math.min(100, ((s.bosses[sectionId] ?? 0) / 80) * 100)
-    : null;
-
-  let total = 0;
-  let weight = 0;
-  const add = (v: number | null, w: number) => {
-    if (v !== null) {
-      total += v * w;
-      weight += w;
-    }
-  };
-  add(lessonPct, 0.4);
-  add(quizPct, 0.3);
-  add(labPct, 0.15);
-  add(bossPct, 0.15);
-  return weight === 0 ? 0 : Math.round(total / weight);
-}
-
-/** Overall readiness: mean mastery of the track's content sections that have modules. */
-export function examReadiness(track: TrackId, s: Prog): number {
-  const ids = contentSections(track)
-    .filter((sec) => modulesOf(sec.id).length > 0)
-    .map((sec) => sec.id);
-  if (ids.length === 0) return 0;
-  return Math.round(
-    ids.reduce((acc, id) => acc + sectionMastery(id, s), 0) / ids.length,
-  );
-}
+  findNextModule(TRACKS[track].modules, s);
 
 /**
  * Weighted exam sample: round(n × weight) per domain, capped at the questions

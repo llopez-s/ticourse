@@ -1,4 +1,4 @@
-import { TRACK_IDS } from '../data/tracks';
+import { TRACK_IDS } from '../data/trackIds';
 import { dayDiff } from './util';
 import type { CardState, Conf, ExemptEntry, PlacementResult, ProgressSnapshot, SupuestoBest } from './types';
 

@@ -7,7 +7,7 @@ import { FOUNDATIONS } from '../data/security/foundations';
 import { SecurityVideoCatalogue } from '../components/SecurityVideoCatalogue';
 import { SECURITY_OBJECTIVES, OBJECTIVE_SOURCE, STUDY_WEEKS } from '../data/security/objectives';
 import { PRACTICE_CASES, PRACTICAL_FAMILIES, FOUNDATION_PRACTICES } from '../data/security/practicals';
-import { modulesOf } from '../data/course';
+import { modulesOf } from '../data/courseProgress';
 import { PageTitle, Panel } from '../components/Bits';
 import { SecurityEvidencePanel, learningButton } from '../components/SecurityLearning';
 const tabs = [['route', 'Recorrido'], ['foundations', 'Fundamentos'], ['videos', 'Videoteca'], ['practice', 'Práctica'], ['coverage', 'Objetivos'], ['exam', 'Simulacros'], ['workbook', 'Mi cuaderno']] as const;
@@ -29,7 +29,10 @@ export default function SecurityStudyPage() {
       <div className="grid gap-3 sm:grid-cols-2">{STUDY_WEEKS.map(w => {
                 const peers = STUDY_WEEKS.filter(x => x.section === w.section);
                 const index = peers.findIndex(x => x.week === w.week);
-                const lessons = w.section === 'foundation' ? FOUNDATIONS.slice(index * 3, index * 3 + 3).map(f => ({ id: f.id, title: f.title })) : w.section.startsWith('sp') ? modulesOf(w.section).filter((_, i) => Math.floor(i * peers.length / modulesOf(w.section).length) === index) : [];
+                const modules = modulesOf(w.section);
+                const lessons = w.section === 'foundation'
+                    ? FOUNDATIONS.slice(index * 3, index * 3 + 3)
+                    : modules.filter((_, i) => Math.floor(i * peers.length / modules.length) === index);
                 return <Panel key={w.week}><div className="font-mono text-xs text-cyan-400">SEMANA {String(w.week).padStart(2, '0')} · {w.hours} h</div><h2 className="mt-2 font-bold text-slate-100">{w.phase}</h2><p className="my-2 text-xs text-slate-400">{w.language === 'es' ? 'Español' : w.language === 'bilingual' ? 'Práctica bilingüe' : w.language === 'english-help' ? 'Inglés con ayuda española' : 'Inglés · revisión posterior en español'}</p>
           <ul className="space-y-2 text-sm">{lessons.map(m => <li key={m.id}><Link className="text-cyan-200 underline" to={m.id.startsWith('f') ? `/security/foundation/${m.id}` : `/learn/${m.id}`}>{snapshot.completed.includes(m.id) ? '✓ ' : ''}{m.title}</Link></li>)}</ul>
           {w.section === 'foundation' ? <Link className="mt-3 inline-block text-xs text-cyan-300 underline" to="/security/study?view=practice&foundation=1">Practicar los fundamentos</Link> : null}

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { isOptionalSection, sectionById, sectionsOf } from '../data/course';
 import { PageTitle } from '../components/Bits';
-import { useTrack } from '../components/Layout';
+import { useTrack } from '../lib/useTrack';
 import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
