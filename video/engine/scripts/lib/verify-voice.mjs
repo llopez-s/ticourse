@@ -14,6 +14,7 @@ export const LIMITS = Object.freeze({
   unheardS: 0.4, // voice, longer than this, that no word of the transcript covers
   figureGapS: 0.3, // …unless it starts this close to the end of a number written in figures
   figureDigitS: 0.25, // …and lasts no longer than this per digit of that figure
+  acronymLetterS: 0.25, // a spelled acronym (the voice nobody transcribed just before it plus its own word) lasts no longer than this per letter
   percentS: 0.7, // …plus this when the figure is followed by «%» («por ciento» is spoken after it)
   gapS: 0.6, // a silence this long inside a sentence: a pause that was not cut, or two takes
 });
@@ -115,6 +116,14 @@ export function clipFindings({ id, script, heard, head, tail, dropped, words = [
     const digits = figure ? (/^%/.test(figure.text) ? words[at_ - 1]?.text ?? '' : figure.text).replace(/\D/g, '').length : 0;
     if (figure && len <= digits * limits.figureDigitS + extra(figure)) {
       warnings.push(`${id}: ${len.toFixed(1)} s of voice right after «${figure.text.replace(/[¿?¡!«»".,;:]/g, '')}» at ${at.toFixed(1)} s: Whisper times figures short, so it is probably the number itself (listen if in doubt)`);
+      continue;
+    }
+    // The same with a spelled acronym, the other way round: Whisper starts «OSPF» («o ese pe efe») late, so its first
+    // letters look like voice nobody transcribed (rutas-arcedo s12-03, «Y OSPF» heard as «IOSEPF»).
+    const next = words.find((w) => w.start >= at + len && w.start - (at + len) <= limits.figureGapS);
+    const letters = next ? next.text.replace(/[^A-Za-zÑñ]/g, '') : '';
+    if (/^[A-ZÑ]{3,}$/.test(letters) && /[A-ZÑ]{3,}/.test(script ?? '') && next.end - at <= letters.length * limits.acronymLetterS) {
+      warnings.push(`${id}: ${len.toFixed(1)} s of voice right before «${letters}» at ${at.toFixed(1)} s: Whisper starts spelled acronyms late, so it is probably its first letters (listen if in doubt)`);
       continue;
     }
     errors.push(`${id}: ${len.toFixed(1)} s of voice at ${at.toFixed(1)} s that the transcript does not cover (a leftover take or a stray remark)`);
