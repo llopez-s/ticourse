@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build && node video/edr/prune-build-audio.mjs",
     "preview": "vite preview",
     "test": "vitest run",
+    "check": "npm test && npm run build",
     "video:audio": "node video/edr/generate-audio.mjs",
     "video:audio:prepare": "node video/edr/prepare-local-audio.mjs",
     "video:audio:elevenlabs": "node video/edr/generate-elevenlabs.mjs",

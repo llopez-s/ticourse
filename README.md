@@ -39,7 +39,12 @@ npm run dev      # → http://localhost:5173
 
 Producción: `npm run build` (salida estática en `dist/`). Se publica en **GitHub
 Pages** desde `.github/workflows/deploy.yml`: cada push a `main` ejecuta los
-tests, construye y despliega. El HashRouter evita reglas de reescritura en el
+tests, construye y despliega. Ejecuta `npm run check` antes de hacer commit si
+quieres pasar los mismos tests y generar el build en local. El flujo de Pages
+solo descarga los archivos que necesitan los tests y el build. Si añades una
+dependencia de otra ruta del repositorio, inclúyela en `sparse-checkout`.
+
+El HashRouter evita reglas de reescritura en el
 servidor. El build asume la ruta `/ticourse/`; para servir desde la raíz de un
 dominio, usa `BASE_PATH=/ npm run build`.
 
