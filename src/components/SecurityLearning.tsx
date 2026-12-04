@@ -1,15 +1,28 @@
-import { useState, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { gradeItem, type AssessmentItem, type ItemAnswer, type LearningLanguage } from '../lib/securityLearning';
 import { useSecurityLearning } from '../lib/useSecurityLearning';
-import { VIDEO_INVENTORY } from '../data/security/video-inventory';
-import { VIDEO_LEARNING } from '../data/security/video-learning';
-import { OBJECTIVE_PRACTICE } from '../data/security/objective-practice';
-import { objectiveForLesson } from '../data/security/objectives';
+import { remediationVideoFor, type LessonPracticeItem, type LessonVideoLink, type LessonVideoStudy } from '../data/lessonStudy';
 import { Panel } from './Bits';
 import { shuffle } from '../lib/util';
 import { learningButton } from './SecurityEvidencePanel';
 export { learningButton, SecurityEvidencePanel } from './SecurityEvidencePanel';
+
+type PracticeItem = AssessmentItem & { remediationVideo?: LessonVideoLink | null };
+
+const CourseRemediationVideo = lazy(async () => {
+    const { VIDEO_INVENTORY } = await import('../data/security/video-inventory');
+    return {
+        default: function CourseRemediationVideo({ item }: { item: AssessmentItem }) {
+            return <RemediationVideo video={remediationVideoFor(item.remediation, VIDEO_INVENTORY)} />;
+        },
+    };
+});
+
+function RemediationVideo({ video }: { video: LessonVideoLink | null }) {
+    return video ? <Link className="text-cyan-300 underline" to={video.href}>Volver al vídeo: {video.title}</Link> : null;
+}
+
 export function LearningItemInput({ item, answer, onChange, language = 'es', disabled = false, shuffleSeed }: {
     item: AssessmentItem;
     answer?: ItemAnswer;
@@ -39,7 +52,7 @@ export function LearningItemInput({ item, answer, onChange, language = 'es', dis
   </fieldset>;
 }
 export function LearningFeedback({ item, answer }: {
-    item: AssessmentItem;
+    item: PracticeItem;
     answer?: ItemAnswer;
 }) {
     const grade = gradeItem(item, answer);
@@ -50,17 +63,18 @@ export function LearningFeedback({ item, answer }: {
   </div>;
 }
 export function RemediationLink({ item }: {
-    item: AssessmentItem;
+    item: PracticeItem;
 }) {
     const r = item.remediation;
-    const video = VIDEO_INVENTORY.find(v => v.id === r.videoId) || VIDEO_INVENTORY.find(v => v.lessonId === r.lessonId && v.status === 'integrated');
     const destination = r.lessonId.startsWith('f') ? `/security/foundation/${r.lessonId}` : `/learn/${r.lessonId}`;
     return <div className="mt-3 flex flex-wrap gap-3 text-xs"><Link className="text-cyan-300 underline" to={destination}>Repasar {r.lessonId} · objetivo {item.objective}</Link>
-    {video ? <Link className="text-cyan-300 underline" to={`/learn/${video.lessonId}?video=${video.id}&start=${video.chapters[r.chapter ?? 0]?.start ?? 0}`}>Volver al vídeo: {video.chapters[r.chapter ?? 0]?.title ?? video.title}</Link> : null}
+    {item.remediationVideo === undefined
+        ? <Suspense fallback={null}><CourseRemediationVideo item={item} /></Suspense>
+        : <RemediationVideo video={item.remediationVideo} />}
     <Link className="text-cyan-300 underline" to="/cards">Repaso espaciado</Link></div>;
 }
 export function LearningPractice({ item }: {
-    item: AssessmentItem;
+    item: PracticeItem;
 }) {
     const answer = useSecurityLearning(s => s.snapshot.drafts[item.id]);
     const previous = useSecurityLearning(s => s.snapshot.practice[item.id]);
@@ -78,30 +92,26 @@ export function LearningPractice({ item }: {
     {checked ? <LearningFeedback item={item} answer={answer}/> : null}
   </Panel>;
 }
-export function SecurityVideoStudy({ videoId, children }: {
-    videoId: string;
+export function SecurityVideoStudy({ study, children }: {
+    study?: LessonVideoStudy;
     children: ReactNode;
 }) {
-    const data = VIDEO_LEARNING.find(v => v.videoId === videoId);
-    const video = VIDEO_INVENTORY.find(v => v.id === videoId);
-    if (!data || !video)
-        return <>{children}</>;
-    return <section className="my-6 scroll-mt-24 rounded-xl border border-cyan-500/30 bg-ink-900/50 p-4" aria-label={`Aprender con ${video.title}`}>
+    if (!study) return <>{children}</>;
+    const { id, title, lessonId, chapters, guidingQuestion, objectives, prerequisites, activities, practiceHref } = study;
+    return <section className="my-6 scroll-mt-24 rounded-xl border border-cyan-500/30 bg-ink-900/50 p-4" aria-label={`Aprender con ${title}`}>
     <div className="font-mono text-xs uppercase tracking-widest text-cyan-400">Mira · decide · aplica</div>
-    <p className="mt-3 text-sm leading-relaxed text-slate-200">{data.guidingQuestion}</p>
-    <p className="mt-2 text-xs text-slate-400">Objetivos: {data.objectives.length ? data.objectives.join(', ') : 'Preparación final · estrategia del curso'}. Antes de empezar: {data.prerequisites.map((id, i) => <span key={id}>{i ? ', ' : ''}<Link className="text-cyan-300 underline" to={`/security/foundation/${id}`}>{id}</Link></span>)}.</p>
+    <p className="mt-3 text-sm leading-relaxed text-slate-200">{guidingQuestion}</p>
+    <p className="mt-2 text-xs text-slate-400">Objetivos: {objectives.length ? objectives.join(', ') : 'Preparación final · estrategia del curso'}. Antes de empezar: {prerequisites.map((id, i) => <span key={id}>{i ? ', ' : ''}<Link className="text-cyan-300 underline" to={`/security/foundation/${id}`}>{id}</Link></span>)}.</p>
     {children}
-    <nav aria-label={`Capítulos de ${video.title}`} className="my-4 flex flex-wrap gap-2">{video.chapters.map(c => <Link key={c.start} className="rounded border border-ink-600 px-3 py-2 text-xs text-cyan-200 hover:bg-ink-800" to={`/learn/${video.lessonId}?video=${video.id}&start=${c.start}`}>{Math.floor(c.start / 60)}:{String(c.start % 60).padStart(2, '0')} · {c.title}</Link>)}</nav>
+    <nav aria-label={`Capítulos de ${title}`} className="my-4 flex flex-wrap gap-2">{chapters.map(c => <Link key={c.start} className="rounded border border-ink-600 px-3 py-2 text-xs text-cyan-200 hover:bg-ink-800" to={`/learn/${lessonId}?video=${id}&start=${c.start}`}>{Math.floor(c.start / 60)}:{String(c.start % 60).padStart(2, '0')} · {c.title}</Link>)}</nav>
     <p className="text-xs text-slate-400">Puedes usar el vídeo o su transcripción. Comprueba después lo aprendido en un contexto distinto.</p>
-    {data.activities.map(q => <LearningPractice key={q.id} item={q}/>)}
-    <Link className={learningButton} to={!data.objectives.length ? '/security/study?view=exam' : objectiveForLesson(video.lessonId).some(o => o.family) ? `/security/practice/practice-${objectiveForLesson(video.lessonId).find(o => o.family)!.family}-a` : `/security/practice/objective-practice-${data.objectives[0]}`}>Aplicar en una práctica autónoma</Link>
+    {activities.map(q => <LearningPractice key={q.id} item={q}/>)}
+    <Link className={learningButton} to={practiceHref}>Aplicar en una práctica autónoma</Link>
   </section>;
 }
-export function SecurityLessonApplication({ lessonId }: {
-    lessonId: string;
+export function SecurityLessonApplication({ items }: {
+    items?: LessonPracticeItem[];
 }) {
-    if (!lessonId.startsWith('sp') || lessonId.startsWith('sp6'))
-        return null;
-    const objectives = objectiveForLesson(lessonId);
-    return <section className="my-7" aria-label="Aplicar sin ayuda"><h2 className="text-lg font-bold text-slate-100">Aplica lo aprendido a otra situación</h2><p className="mt-2 text-sm text-slate-400">Resuelve antes de consultar la corrección. Estas actividades son entrenamiento y no forman parte de los simulacros.</p>{objectives.map(o => { const q = OBJECTIVE_PRACTICE.find(q => q.objective === o.id); return q ? <LearningPractice key={q.id} item={q}/> : null; })}</section>;
+    if (!items) return null;
+    return <section className="my-7" aria-label="Aplicar sin ayuda"><h2 className="text-lg font-bold text-slate-100">Aplica lo aprendido a otra situación</h2><p className="mt-2 text-sm text-slate-400">Resuelve antes de consultar la corrección. Estas actividades son entrenamiento y no forman parte de los simulacros.</p>{items.map(item => <LearningPractice key={item.id} item={item} />)}</section>;
 }

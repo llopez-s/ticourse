@@ -1,12 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import type { Module } from '../lib/types';
-import {
-  moduleById,
-  nextLessonAfter,
-  sectionById,
-  trackOf,
-} from '../data/course';
+import { Link, useSearchParams } from 'react-router-dom';
+import type { CatalogModule } from '../data/courseCatalog';
+import type { CourseLesson } from '../data/courseLesson';
+import { nextLessonAfter, sectionById, trackOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
 import { exemptActive } from '../lib/placement';
 import BlockRenderer from '../components/BlockRenderer';
@@ -14,7 +10,7 @@ import { Panel } from '../components/Bits';
 import { useSyncTrack } from '../components/Layout';
 import { SecurityLessonApplication } from '../components/SecurityLearning';
 
-function LessonView({ mod }: { mod: Module }) {
+export default function ModulePage({ mod, content }: { mod: CatalogModule; content: CourseLesson }) {
   const [params] = useSearchParams();
   const blockParam = params.get('block');
   const focusedBlock = blockParam !== null && /^\d+$/.test(blockParam) ? Number(blockParam) : null;
@@ -25,8 +21,8 @@ function LessonView({ mod }: { mod: Module }) {
   useSyncTrack(mod.sectionId);
 
   const totalChecks = useMemo(
-    () => mod.blocks.filter((b) => b.t === 'check' && !b.q.optional).length,
-    [mod],
+    () => content.blocks.filter((b) => b.t === 'check' && !b.q.optional).length,
+    [content],
   );
 
   const section = sectionById(mod.sectionId);
@@ -62,7 +58,7 @@ function LessonView({ mod }: { mod: Module }) {
           🎯 Objetivos
         </div>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300 marker:text-cyan-400">
-          {mod.objectives.map((o, i) => (
+          {content.objectives.map((o, i) => (
             <li key={i}>{o}</li>
           ))}
         </ul>
@@ -76,13 +72,14 @@ function LessonView({ mod }: { mod: Module }) {
       )}
 
       <BlockRenderer
-        blocks={mod.blocks}
+        blocks={content.blocks}
+        lessonVideos={content.study?.videos}
         focusedBlock={focusedBlock}
         rewardEnabled={!completed}
         onCheckAnswered={() => setAnswered((a) => a + 1)}
       />
 
-      <SecurityLessonApplication lessonId={mod.id} />
+      <SecurityLessonApplication items={content.study?.application} />
       <div className="mt-8 rounded-2xl border border-ink-700 bg-ink-900 p-5">
         {!completed ? (
           <>
@@ -105,7 +102,7 @@ function LessonView({ mod }: { mod: Module }) {
               ✓ Lección completada
             </span>
             <div className="ml-auto flex flex-wrap gap-2">
-              {mod.quiz.length > 0 && (
+              {mod.hasQuiz && (
                 <Link
                   to={`/quiz/${mod.id}`}
                   className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-bold text-ink-950 hover:bg-cyan-400"
@@ -127,12 +124,4 @@ function LessonView({ mod }: { mod: Module }) {
       </div>
     </div>
   );
-}
-
-export default function ModulePage() {
-  const { moduleId } = useParams();
-  const mod = moduleById(moduleId ?? '');
-  if (!mod) return <p className="text-slate-400">Lección no encontrada.</p>;
-  // key forces a clean remount (checkpoint + progress state) per lesson
-  return <LessonView key={mod.id} mod={mod} />;
 }

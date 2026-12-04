@@ -1,14 +1,16 @@
 /// <reference types="vite/client" />
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import YaraPractice from './YaraPractice';
-import SuricataPractice from './SuricataPractice';
+import { lessonVideoId, type LessonStudy } from '../data/lessonStudy';
 import type { Block, CheckQ, VideoFileBlock, YouTubeVideoBlock } from '../lib/types';
 import { isYouTubeBlock, youtubeEmbedUrl, youtubeWatchUrl } from '../lib/youtube';
 import { md } from '../lib/md';
 import { shuffle } from '../lib/util';
 import { useStore } from '../lib/store';
 import { SecurityVideoStudy } from './SecurityLearning';
+
+const YaraPractice = lazy(() => import('./YaraPractice'));
+const SuricataPractice = lazy(() => import('./SuricataPractice'));
 
 const CALLOUT_STYLE: Record<
   string,
@@ -314,11 +316,13 @@ function CheckBlock({
 export default function BlockRenderer({
   blocks,
   focusedBlock,
+  lessonVideos,
   rewardEnabled,
   onCheckAnswered,
 }: {
   blocks: Block[];
   focusedBlock?: number | null;
+  lessonVideos?: LessonStudy['videos'];
   rewardEnabled: boolean;
   onCheckAnswered: () => void;
 }) {
@@ -349,9 +353,16 @@ export default function BlockRenderer({
       {blocks.map((b, i) => {
         switch (b.t) {
           case 'yara-practice':
-            return <YaraPractice key={i} />;
-          case 'suricata-practice':
-            return <SuricataPractice key={i} />;
+          case 'suricata-practice': {
+            const Practice = b.t === 'yara-practice' ? YaraPractice : SuricataPractice;
+            return (
+              <div key={i}>
+                <Suspense fallback={<p role="status" className="my-4 text-slate-400">Cargando la práctica…</p>}>
+                  <Practice />
+                </Suspense>
+              </div>
+            );
+          }
           case 'links':
             return (
               <nav key={i} aria-label={b.title} className="my-5 rounded-xl border border-ink-700 p-4">
@@ -472,10 +483,13 @@ export default function BlockRenderer({
             );
           case 'video':
           {
-            const videoId = b.transcript.split('/').at(-1)!.replace('-transcript.txt', '');
+            const videoId = lessonVideoId(b.transcript);
             const rawStart = Number(videoParams.get('start') ?? 0);
             const startSeconds = videoParams.get('video') === videoId && Number.isFinite(rawStart) && rawStart >= 0 ? Math.floor(rawStart) : 0;
-            return <SecurityVideoStudy key={i} videoId={videoId}>{isYouTubeBlock(b) ? <YouTubeBlock block={b} startSeconds={startSeconds} /> : <VideoBlock block={b} startSeconds={startSeconds} />}</SecurityVideoStudy>;
+            const player = isYouTubeBlock(b)
+              ? <YouTubeBlock block={b} startSeconds={startSeconds} />
+              : <VideoBlock block={b} startSeconds={startSeconds} />;
+            return <SecurityVideoStudy key={i} study={lessonVideos?.[videoId]}>{player}</SecurityVideoStudy>;
           }
           case 'callout': {
             const s = CALLOUT_STYLE[b.kind];

@@ -56,6 +56,21 @@ export const nextModule = (
   s: Pick<ProgressSnapshot, 'lessons' | 'exempt'>,
 ) => findNextModule(COURSE_CATALOG[track].modules, s);
 
+/** Find the next lesson in track order, skipping optional sections on the exam path. */
+export function findNextLessonAfter<T extends Pick<Module, 'id' | 'sectionId'>>(
+  candidates: readonly T[],
+  current: Pick<Module, 'id' | 'sectionId'>,
+): T | undefined {
+  const optional = isOptionalSection(current.sectionId);
+  const index = candidates.findIndex((mod) => mod.id === current.id);
+  return candidates.slice(index + 1).find((mod) =>
+    optional ? mod.sectionId === current.sectionId : !isOptionalSection(mod.sectionId),
+  );
+}
+
+export const nextLessonAfter = (track: TrackId, mod: CatalogModule) =>
+  findNextLessonAfter(COURSE_CATALOG[track].modules, mod);
+
 type Prog = Pick<
   ProgressSnapshot,
   'lessons' | 'quizBest' | 'labs' | 'bosses' | 'exempt'

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import lessonLoaders from 'virtual:course-lesson-loaders';
 import {
   ALL_MODULES,
   ALL_QUESTIONS,
@@ -7,6 +8,7 @@ import {
   labsOf,
   modulesOf,
   modulesOfTrack,
+  nextLessonAfter,
   nextModule,
   placementBlockById,
   placementBlocks,
@@ -61,6 +63,37 @@ describe('course catalog', () => {
     expect(catalog.sectionById('missing-section')).toBeUndefined();
     expect(catalog.modulesOf('missing-section')).toEqual([]);
     expect(catalog.labsOf('missing-section')).toEqual([]);
+  });
+});
+
+describe('lesson chunks', () => {
+  it('provides a loader for every catalog lesson', () => {
+    expect(Object.keys(lessonLoaders)).toEqual(ALL_MODULES.map((mod) => mod.id));
+  });
+
+  it.each(['s1m1', 'sp1m1', 'op1m1', 'sp7m1'])('preserves the projected content of %s', async (id) => {
+    const mod = ALL_MODULES.find((lesson) => lesson.id === id)!;
+    const { default: content } = await lessonLoaders[id]();
+    expect(content.objectives).toEqual(mod.objectives);
+    expect(content.blocks).toEqual(mod.blocks);
+    expect(content).not.toHaveProperty('quiz');
+    if (id === 'sp1m1') {
+      expect(content.study?.application?.length).toBeGreaterThan(0);
+      expect(Object.keys(content.study?.videos ?? {})).not.toHaveLength(0);
+    } else if (id === 'sp7m1') {
+      expect(content.study?.application).toEqual([]);
+    } else {
+      expect(content.study).toBeUndefined();
+    }
+  });
+
+  it('preserves lesson order and optional-section navigation', () => {
+    for (const track of TRACK_IDS) {
+      for (const mod of modulesOfTrack(track)) {
+        const metadata = catalog.moduleById(mod.id)!;
+        expect(catalog.nextLessonAfter(track, metadata)?.id).toBe(nextLessonAfter(track, mod)?.id);
+      }
+    }
   });
 });
 

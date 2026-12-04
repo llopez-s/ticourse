@@ -10,7 +10,7 @@ import { sample, shuffle } from '../lib/util';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { LABS } from './labs';
 import { TRACKS, TRACK_IDS } from './tracks';
-import { findNextModule, isOptionalSection } from './courseProgress';
+import { findNextLessonAfter, findNextModule, isOptionalSection } from './courseProgress';
 export { examReadiness, isOptionalSection, OPTIONAL_SECTIONS, sectionMastery } from './courseProgress';
 
 /** All sections / modules / questions across every track (ids are unique). */
@@ -56,18 +56,8 @@ export const questionsOfTrack = (track: TrackId): Question[] =>
  * only follows that section's own lessons; elsewhere it skips optional
  * sections, so the exam path never leads into them.
  */
-export const nextLessonAfter = (track: TrackId, mod: Module): Module | undefined => {
-  const mods = modulesOfTrack(track);
-  const idx = mods.findIndex((m) => m.id === mod.id);
-  const optional = isOptionalSection(mod.sectionId);
-  return mods
-    .slice(idx + 1)
-    .find((m) =>
-      optional
-        ? m.sectionId === mod.sectionId
-        : !isOptionalSection(m.sectionId),
-    );
-};
+export const nextLessonAfter = (track: TrackId, mod: Module): Module | undefined =>
+  findNextLessonAfter(modulesOfTrack(track), mod);
 export const nextModule = (
   track: TrackId,
   s: Pick<ProgressSnapshot, 'lessons' | 'exempt'>,

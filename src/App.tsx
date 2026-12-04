@@ -3,12 +3,12 @@ import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Toasts from './components/Toasts';
 import Dashboard from './pages/Dashboard';
+import LessonRoute from './pages/LessonRoute';
 import { useSync } from './lib/useSync';
 import { useStore } from './lib/store';
 import SecurityLearningHelpObserver from './components/SecurityLearningHelpObserver';
-import SupuestoBoundary from './components/supuestos/SupuestoBoundary';
+import RouteLoadBoundary from './components/RouteLoadBoundary';
 const SectionPage = lazy(() => import('./pages/SectionPage'));
-const ModulePage = lazy(() => import('./pages/ModulePage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const LabPage = lazy(() => import('./pages/LabPage'));
 const BossPage = lazy(() => import('./pages/BossPage'));
@@ -54,11 +54,11 @@ export default function App() {
           <Route path="/security/assessment/:id" element={<SecurityAssessmentPage />} />
           <Route path="/" element={<Dashboard />} />
           <Route path="/section/:id" element={<SectionPage />} />
-          <Route path="/learn/:moduleId" element={<ModulePage />} />
+          <Route path="/learn/:moduleId" element={<RouteLoadBoundary page="la lección"><LessonRoute /></RouteLoadBoundary>} />
           <Route path="/quiz/:moduleId" element={<QuizPage />} />
           <Route path="/lab/:labId" element={<LabPage />} />
           <Route path="/supuestos" element={<SupuestosPage />} />
-          <Route path="/supuesto/:id" element={<SupuestoBoundary><SupuestoPage /></SupuestoBoundary>} />
+          <Route path="/supuesto/:id" element={<RouteLoadBoundary page="el supuesto"><SupuestoPage /></RouteLoadBoundary>} />
           <Route path="/boss/:sectionId" element={<BossPage />} />
           <Route path="/exam" element={<ExamPage />} />
           <Route path="/placement" element={<PlacementPage />} />

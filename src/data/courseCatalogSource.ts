@@ -1,4 +1,6 @@
 import type { CourseTrackCatalog } from './courseCatalog';
+import type { CourseLesson } from './courseLesson';
+import { projectLessonStudy } from './lessonStudySource';
 import { TRACK_IDS } from './trackIds';
 import { TRACKS, type TrackId, type TrackMeta } from './tracks';
 
@@ -27,6 +29,14 @@ function projectTrack(track: TrackMeta): CourseTrackCatalog {
   };
 }
 
-export default Object.fromEntries(
+const catalog = Object.fromEntries(
   TRACK_IDS.map((id) => [id, projectTrack(TRACKS[id])]),
 ) as Record<TrackId, CourseTrackCatalog>;
+
+const lessons: Record<string, CourseLesson> = Object.fromEntries(
+  TRACK_IDS.flatMap((id) => TRACKS[id].modules.map((mod) => [
+    mod.id, { objectives: mod.objectives, blocks: mod.blocks, study: projectLessonStudy(mod) },
+  ])),
+);
+
+export default { catalog, lessons };

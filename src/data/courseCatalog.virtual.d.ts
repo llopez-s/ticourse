@@ -5,3 +5,8 @@ declare module 'virtual:course-catalog' {
   >;
   export default catalog;
 }
+
+declare module 'virtual:course-lesson-loaders' {
+  const loaders: Record<string, () => Promise<{ default: import('./courseLesson').CourseLesson }>>;
+  export default loaders;
+}
