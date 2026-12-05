@@ -869,11 +869,21 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "dns-ad-arcedo",
     "track": "opo",
     "lessonId": "op3m2",
-    "title": "DNS interno",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/dns-ad-arcedo/video.json",
-    "chapters": []
+    "title": "DNS en la organización: dentro, fuera y quién atiende",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "u_-C-o05vu8",
+    "poster": "videos/dns-ad-arcedo-poster.png",
+    "transcript": "videos/dns-ad-arcedo-transcript.txt",
+    "captions": "videos/dns-ad-arcedo-captions.vtt",
+    "durationSeconds": 524,
+    "verifiedAgainst": "videos/dns-ad-arcedo-captions.vtt",
+    "chapters": [
+      {
+        "title": "Caso completo",
+        "start": 0
+      }
+    ]
   },
   {
     "id": "dns-arcedo",

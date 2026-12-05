@@ -1,0 +1,602 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.967
+En el Consorcio de Arcedo hay nombres
+que cualquiera encuentra desde Internet.
+
+2
+00:00:05.967 --> 00:00:11.467
+Y otros que fuera ni existen,
+aunque los puestos los usan cada mañana.
+
+3
+00:00:11.467 --> 00:00:13.400
+Es la otra cara del DNS.
+
+4
+00:00:13.400 --> 00:00:18.467
+Toca ver qué nombres se ven desde fuera
+y cómo encuentra un puesto a su servidor.
+
+5
+00:00:18.467 --> 00:00:22.733
+Y luego, cómo se protege,
+que firmar no es cifrar.
+
+6
+00:00:23.600 --> 00:00:29.600
+Empecemos por los nombres. El Consorcio
+tiene dos espacios, cada uno en un sitio.
+
+7
+00:00:29.600 --> 00:00:32.533
+El público lo sirve
+un proveedor de DNS externo,
+
+8
+00:00:32.533 --> 00:00:35.333
+y lo consulta cualquiera en Internet.
+
+9
+00:00:35.333 --> 00:00:37.500
+Ese es el listín de teléfonos.
+
+10
+00:00:37.500 --> 00:00:42.733
+El otro es la agenda interna de la casa,
+y solo la tienen dos servidores del CPD.
+
+11
+00:00:42.733 --> 00:00:46.133
+Así que un nombre de dentro,
+preguntado desde casa, no existe.
+
+12
+00:00:46.133 --> 00:00:48.567
+Y desde la oficina, sí.
+
+13
+00:00:48.567 --> 00:00:53.367
+Misma pregunta, y respuesta
+distinta según desde dónde se haga.
+
+14
+00:00:53.367 --> 00:00:55.833
+Eso se llama horizonte dividido.
+
+15
+00:00:55.833 --> 00:00:59.967
+Lo que no es suyo, esos dos
+servidores no lo buscan por Internet.
+
+16
+00:00:59.967 --> 00:01:06.400
+Se lo pasan a los resolutores del operador
+y esperan la respuesta. Eso es reenviar.
+
+17
+00:01:06.400 --> 00:01:08.633
+Y solo contestan a los de casa.
+
+18
+00:01:08.633 --> 00:01:12.233
+Un resolutor abierto
+a cualquiera sirve para atacar.
+
+19
+00:01:12.233 --> 00:01:14.733
+Alguien hace una pregunta
+corta con la dirección de otro,
+
+20
+00:01:14.733 --> 00:01:19.033
+y a ese otro le cae una respuesta enorme.
+
+21
+00:01:19.033 --> 00:01:24.233
+O sea, que el listín está a la vista,
+y la agenda interna no sale de casa.
+
+22
+00:01:25.233 --> 00:01:26.500
+Mira este atajo.
+
+23
+00:01:26.500 --> 00:01:30.400
+Con prisas, un técnico apunta
+el servidor de expedientes en el listín,
+
+24
+00:01:30.400 --> 00:01:35.167
+la zona pública, con su dirección
+interna. Desde la sede funciona.
+
+25
+00:01:35.200 --> 00:01:37.333
+¿Qué problema ha creado?
+
+26
+00:01:36.800 --> 00:01:41.800
+A) Que desde Internet ya se puede conectar al servidor de expedientes
+B) Que toda la zona interna queda publicada en Internet
+C) Que desde Internet se ven un nombre y una dirección internos
+D) Que DC1 y DC2 dejan de reenviar al operador lo que no es suyo
+
+27
+00:01:41.967 --> 00:01:46.000
+Que cualquiera, desde Internet,
+ve un nombre y una dirección de dentro.
+
+28
+00:01:46.000 --> 00:01:48.667
+La agenda interna
+se ha colado en el listín.
+
+29
+00:01:48.667 --> 00:01:50.667
+Conectarse desde fuera no se puede,
+
+30
+00:01:50.667 --> 00:01:56.233
+porque una dirección privada no se alcanza
+desde Internet. No se llega, pero se ve.
+
+31
+00:01:58.733 --> 00:02:00.433
+Ahora, los puestos.
+
+32
+00:02:00.433 --> 00:02:04.033
+Al arrancar, cada uno busca
+el servidor que sirve el directorio
+
+33
+00:02:04.033 --> 00:02:08.833
+y valida los inicios de sesión.
+Es el controlador de dominio.
+
+34
+00:02:08.833 --> 00:02:10.700
+Y no sabe dónde está.
+
+35
+00:02:10.700 --> 00:02:15.467
+Lo que le pregunta al DNS es quién da
+el servicio de directorio en su dominio.
+
+36
+00:02:15.467 --> 00:02:18.933
+La respuesta es un registro SRV.
+
+37
+00:02:18.933 --> 00:02:23.233
+Dice qué equipo da ese servicio,
+en qué puerto, y lleva dos números más.
+
+38
+00:02:23.233 --> 00:02:25.200
+Pasa como en un súper.
+
+39
+00:02:25.200 --> 00:02:29.633
+Las de reserva esperan apagadas
+mientras haya principales abiertas.
+
+40
+00:02:29.633 --> 00:02:33.033
+Eso es la prioridad,
+y gana el número más bajo.
+
+41
+00:02:33.033 --> 00:02:35.967
+El peso reparte la cola
+entre las abiertas.
+
+42
+00:02:35.967 --> 00:02:39.633
+En la lección, los dos
+controladores empatan en todo.
+
+43
+00:02:39.633 --> 00:02:42.600
+Así que los puestos
+se reparten entre ellos.
+
+44
+00:02:42.600 --> 00:02:47.433
+O sea, que el puesto no busca
+un nombre, decide quién atiende.
+
+45
+00:02:48.333 --> 00:02:50.500
+Ahora, toca mover un número.
+
+46
+00:02:50.500 --> 00:02:53.633
+Supón que suben a diez la prioridad
+del segundo controlador,
+
+47
+00:02:53.633 --> 00:02:58.833
+y el primero sigue en cero.
+Los dos pesan igual y funcionan.
+
+48
+00:02:58.833 --> 00:03:00.967
+¿Adónde van los puestos?
+
+49
+00:03:00.567 --> 00:03:05.567
+A) A los dos por igual, porque pesan lo mismo
+B) Sobre todo a DC2, porque su número es mayor
+C) A DC1, y a DC2 solo si DC1 no contesta
+D) Al primero de la lista que devuelva el DNS
+
+50
+00:03:05.733 --> 00:03:08.900
+Al primero, el de prioridad cero.
+
+51
+00:03:08.900 --> 00:03:12.333
+Al segundo solo llegan
+si el primero no contesta.
+
+52
+00:03:12.333 --> 00:03:17.767
+El peso solo reparte entre los que empatan
+en prioridad, y aquí no empatan.
+
+53
+00:03:17.767 --> 00:03:21.900
+Primero manda la prioridad,
+y después el peso.
+
+54
+00:03:24.067 --> 00:03:26.167
+Más trabajo para la agenda.
+
+55
+00:03:26.167 --> 00:03:30.400
+Los puestos cambian de dirección,
+y apuntarlo a mano no se acaba nunca.
+
+56
+00:03:30.400 --> 00:03:34.067
+Así que el puesto, o el servidor
+que le da la dirección,
+
+57
+00:03:34.067 --> 00:03:40.400
+manda un mensaje al DNS que añade o borra
+registros. Es la actualización dinámica.
+
+58
+00:03:40.400 --> 00:03:43.867
+No lo confundas con el aviso
+que se mandan los servidores,
+
+59
+00:03:43.867 --> 00:03:48.533
+que solo dice que algo ha cambiado.
+La actualización hace el cambio.
+
+60
+00:03:48.533 --> 00:03:53.300
+Pero si una agenda admite cambios
+de cualquiera, cualquiera puede falsearla.
+
+61
+00:03:53.300 --> 00:03:57.100
+Una solución es firmar
+cada mensaje con una clave secreta,
+
+62
+00:03:57.100 --> 00:03:59.467
+la misma en los dos extremos.
+
+63
+00:03:59.467 --> 00:04:05.433
+¿Te suena la letra del DNI? Sale de los
+números, y si cambias uno, ya no cuadra.
+
+64
+00:04:05.433 --> 00:04:09.500
+Solo que aquí, para echar esa
+cuenta, hace falta la clave.
+
+65
+00:04:09.500 --> 00:04:16.633
+El resultado viaja pegado al mensaje,
+y en la zona no se guarda. Eso es TSIG.
+
+66
+00:04:16.633 --> 00:04:20.567
+Y ojo, no tapa nada,
+el mensaje se lee igual.
+
+67
+00:04:21.467 --> 00:04:24.233
+Aquí hay un robo, y es en otra red.
+
+68
+00:04:24.233 --> 00:04:30.633
+Un servidor de archivos actualiza él
+mismo su nombre en el DNS, con TSIG.
+
+69
+00:04:30.700 --> 00:04:36.633
+Alguien copia la clave, pero del servidor
+DNS. ¿Qué puede hacer con ella?
+
+70
+00:04:36.233 --> 00:04:41.233
+A) Mandar cambios que parezcan del servidor de archivos
+B) Leer las actualizaciones, que viajaban cifradas con ella
+C) Solo comprobar firmas, porque es la copia de quien recibe
+D) Nada, porque cada actualización lleva una clave distinta
+
+71
+00:04:41.400 --> 00:04:44.267
+Hacerse pasar por el servidor de archivos.
+
+72
+00:04:44.267 --> 00:04:48.933
+La clave es la misma en los dos lados,
+así que da igual dónde la robes.
+
+73
+00:04:48.933 --> 00:04:52.000
+Aquí no hay una clave
+para comprobar y otra para firmar.
+
+74
+00:04:52.000 --> 00:04:57.167
+Con un secreto compartido, quien
+puede comprobar también puede firmar.
+
+75
+00:04:59.333 --> 00:05:02.800
+Hasta aquí, los cambios.
+Ahora, las respuestas.
+
+76
+00:05:02.800 --> 00:05:06.433
+Imagina que alguien cuela
+una respuesta falsa en el resolutor.
+
+77
+00:05:06.433 --> 00:05:10.067
+Todos los que le preguntan
+acabarían en un servidor ajeno.
+
+78
+00:05:10.067 --> 00:05:12.233
+Para eso, la zona firma sus registros.
+
+79
+00:05:12.233 --> 00:05:15.167
+El resolutor que valida
+comprueba que vienen
+
+80
+00:05:15.167 --> 00:05:20.400
+de su dueño y que nadie
+los ha tocado. Eso es DNSSEC.
+
+81
+00:05:20.400 --> 00:05:25.433
+Es como un bando en el tablón, firmado.
+Si alguien cambia una línea, se nota.
+
+82
+00:05:25.433 --> 00:05:28.000
+Pero lo lee cualquiera que pase.
+
+83
+00:05:28.000 --> 00:05:34.133
+O sea, DNSSEC firma, pero no cifra.
+Y es a propósito, no un olvido.
+
+84
+00:05:35.000 --> 00:05:38.467
+Claro que un bando firmado
+lo puede colgar cualquiera.
+
+85
+00:05:38.467 --> 00:05:41.967
+¿Cómo sabes que esa firma
+es la del ayuntamiento?
+
+86
+00:05:41.967 --> 00:05:44.433
+Imagina que la provincia
+tiene otro tablón,
+
+87
+00:05:44.433 --> 00:05:50.200
+que enseña cómo firma cada ayuntamiento.
+Y que ese tablón también va firmado.
+
+88
+00:05:50.200 --> 00:05:53.700
+En DNSSEC no hay un secreto compartido.
+
+89
+00:05:53.700 --> 00:05:59.200
+Cada zona firma con una clave privada, que
+no enseña, y deja a la vista su pareja,
+
+90
+00:05:59.200 --> 00:06:00.333
+la pública.
+
+91
+00:06:00.333 --> 00:06:05.367
+Y la zona de arriba, la zona padre,
+guarda y firma un resumen de esa clave.
+
+92
+00:06:05.367 --> 00:06:08.267
+Ese resumen es el registro DS.
+
+93
+00:06:08.267 --> 00:06:12.767
+Y así, de padre en padre,
+hasta la de más arriba, la raíz.
+
+94
+00:06:12.767 --> 00:06:18.900
+Su clave ya está puesta en el resolutor,
+y no por DNS. Es el ancla de confianza.
+
+95
+00:06:18.900 --> 00:06:23.733
+Esa es la cadena de confianza.
+De cada zona responde la de arriba.
+
+96
+00:06:24.700 --> 00:06:27.100
+Ahora el impostor eres tú.
+
+97
+00:06:27.100 --> 00:06:32.167
+Falsificas una respuesta de una zona
+firmada, encadenada hasta la raíz.
+
+98
+00:06:32.167 --> 00:06:38.367
+La firmas con una clave tuya, y mandas
+también esa clave. ¿Qué te delata?
+
+99
+00:06:37.967 --> 00:06:42.967
+A) Que el resolutor no puede descifrar la respuesta
+B) Nada: la firma cuadra con la clave que la acompaña
+C) Que al mensaje le falta la clave compartida de TSIG
+D) Que el resumen de la zona padre no es el de esa clave
+
+100
+00:06:43.133 --> 00:06:44.667
+El tablón de arriba.
+
+101
+00:06:44.667 --> 00:06:49.733
+La zona padre guarda el resumen de la
+clave buena, y el de la tuya no coincide.
+
+102
+00:06:49.733 --> 00:06:53.200
+Tu firma cuadra con tu clave,
+claro, si las has hecho tú.
+
+103
+00:06:53.200 --> 00:06:56.467
+De quién son, lo dice la zona de arriba.
+
+104
+00:06:58.667 --> 00:07:03.233
+Y para que nadie lea qué
+preguntas, hace falta cifrar.
+
+105
+00:07:03.233 --> 00:07:11.100
+DNS sobre TLS va por TCP, con puerto
+propio, el ochocientos cincuenta y tres.
+
+106
+00:07:11.100 --> 00:07:15.000
+DNS sobre HTTPS va dentro del tráfico web.
+
+107
+00:07:15.000 --> 00:07:18.100
+Aquí la consulta viaja
+en un sobre cerrado.
+
+108
+00:07:18.100 --> 00:07:22.867
+Pero ese sobre solo cubre el tramo
+entre el puesto y su resolutor.
+
+109
+00:07:23.733 --> 00:07:25.667
+Y la última, con sobre.
+
+110
+00:07:25.667 --> 00:07:30.667
+Imagina que los puestos ya preguntan
+a su servidor con DNS sobre TLS,
+
+111
+00:07:30.667 --> 00:07:35.333
+y que él sigue reenviando
+al operador como siempre.
+
+112
+00:07:35.700 --> 00:07:39.067
+¿Dónde se pueden leer aún las consultas?
+
+113
+00:07:38.567 --> 00:07:43.567
+A) En ninguno: DoT las cifra de principio a fin
+B) Entre el puesto y DC1, dentro de la sede
+C) Entre DC1 y el resolutor del operador
+D) En ninguno, si la zona además está firmada con DNSSEC
+
+114
+00:07:43.733 --> 00:07:46.200
+Entre su servidor y el del operador.
+
+115
+00:07:46.200 --> 00:07:49.900
+Ese tramo sigue yendo
+como siempre, a la vista.
+
+116
+00:07:49.900 --> 00:07:56.333
+De principio a fin, no. El sobre de DNS
+sobre TLS se abre en el primer resolutor.
+
+117
+00:07:56.333 --> 00:08:00.000
+Lo que ese servidor reenvía
+después ya es otro tramo.
+
+118
+00:08:02.800 --> 00:08:08.233
+Cerramos la agenda. Lo de dentro,
+en el DNS de dentro. Lo demás, se reenvía.
+
+119
+00:08:08.233 --> 00:08:14.467
+El controlador se encuentra con registros
+SRV, y manda la prioridad más baja.
+
+120
+00:08:14.467 --> 00:08:19.333
+Un cambio se puede firmar
+con TSIG, un secreto entre dos.
+
+121
+00:08:19.333 --> 00:08:26.833
+DNSSEC firma las respuestas,
+y de cada zona responde la de arriba.
+
+122
+00:08:26.833 --> 00:08:32.567
+Y los que cifran son DNS
+sobre TLS y sobre HTTPS.
+
+123
+00:08:32.567 --> 00:08:36.433
+Toda protección del DNS
+responde a una duda.
+
+124
+00:08:36.433 --> 00:08:39.233
+¿Evita que lo cambien, o que lo lean?
+
+125
+00:08:39.233 --> 00:08:43.067
+La práctica sigue en las
+preguntas de la lección.

@@ -225,6 +225,13 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       title: 'Lo que más se confunde',
       md: '**Horizonte dividido:** misma pregunta, respuesta distinta según el origen; la RFC 9499 lo nombra sin definirlo formalmente, y las «vistas» son configuración de producto. **Reenviador:** reenvía la consulta **con RD = 1** y espera la respuesta, no una remisión. **SRV de Active Directory:** `_ldap._tcp.dc._msdcs.<dominio>` (389) y `_kerberos._tcp.dc._msdcs.<dominio>` (88); `_msdcs` es de Microsoft, el formato SRV es de la RFC 2782; prioridad más baja primero; el destino nunca es un alias. **DDNS:** RFC 2136, código de operación **UPDATE (5)**, no confundir con **NOTIFY (4)**, que avisa a los secundarios de un cambio. **TSIG:** RFC **8945** (la 2845 está obsoleta), tipo **250**, clave compartida, Fudge recomendado **300 s**, **BADTIME (18)** si los relojes se separan. **DNSSEC:** origen, integridad y negación autenticada; **no cifra**, no frena la denegación de servicio y no protege transferencias ni actualizaciones (eso es TSIG). DNSKEY 48, RRSIG 46, NSEC 47 y **DS 43, que está en la zona padre**. **DoT:** **853/tcp**, nunca 53; el 853/udp es para DTLS o QUIC. **DoH:** RFC 8484, `application/dns-message`, sin puerto propio: el de HTTPS.',
     },
+    {
+      t: 'video',
+      title: 'DNS en la organización: dentro, fuera y quién atiende',
+      youtube: 'u_-C-o05vu8',
+      poster: 'videos/dns-ad-arcedo-poster.png',
+      transcript: 'videos/dns-ad-arcedo-transcript.txt',
+    },
   ],
   quiz: [
     {
