@@ -503,6 +503,9 @@ describe('lesson videos', () => {
     // rutas-arcedo goes from longest prefix to administrative distance, the floating static, OSPF, BGP and VRRP, after op1m4's
     // closing «Cómo cae en un examen» callout
     expect(youtubeVideos.find((v) => v.block.youtube === 'AB0EQZzYFew')?.module).toBe('op1m4');
+    // dns-ad-arcedo goes from split horizon and forwarders to the SRV records, dynamic update and TSIG, DNSSEC's chain of trust
+    // and DoT/DoH, after op3m2's closing «Lo que más se confunde» callout
+    expect(youtubeVideos.find((v) => v.block.youtube === 'u_-C-o05vu8')?.module).toBe('op3m2');
   });
 
   it('every video block points at relative public assets that exist', async () => {
