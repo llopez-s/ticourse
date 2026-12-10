@@ -187,6 +187,13 @@ export const nodeFs = {
       return [];
     }
   },
+  readText: (p) => {
+    try {
+      return readFileSync(p, 'utf8');
+    } catch {
+      return null;
+    }
+  },
 };
 
 /** GIT_CONFIG_* para que `git check-ignore` de render.mjs no falle por «dubious ownership» en un worktree. */
@@ -222,6 +229,17 @@ export function resolveTools({ repoRoot, mainRoot = repoRoot, manifest, options,
   const has = (...ids) => ids.some((id) => selected.includes(id));
   const needsMaster = has('master1', 'master2', 'render');
   const needsRemotion = has('program', 'frames', 'render');
+
+  // La .cache del motor (modelos de Whisper): en un worktree sin su unión, el paso audio (verify-voice) descarga en
+  // silencio ~480 MB y parece colgado diez minutos. Pasó el 2026-11-01 y el 2026-12-05 (la limpieza de worktrees viejos
+  // se lleva las uniones a mitad de tanda).
+  if (has('audio') && repoRoot !== mainRoot) {
+    const cache = path.join(repoRoot, 'video', 'engine', '.cache');
+    const mainCache = path.join(mainRoot, 'video', 'engine', '.cache');
+    if (!fs.exists(cache) && fs.exists(mainCache)) {
+      errors.push(`falta ${cache} (la unión a la .cache del checkout principal): sin ella Whisper descarga el modelo otra vez. En PowerShell: New-Item -ItemType Junction -Path "${cache}" -Target "${mainCache}" (o repite prepare-voice-worktree.mjs, que la crea)`);
+    }
+  }
 
   // node_modules del repo actual: un worktree sin `npm ci` ni enlace no renderiza nada.
   if (needsRemotion || needsMaster) {
@@ -413,6 +431,22 @@ export function checkPreconditions({ repoRoot, slug, manifest, options, selected
     if (report?.errors?.length) warnings.push(`el out/verify-voice.json anterior tenía ${report.errors.length} error(es); el paso audio lo vuelve a generar y se para si siguen`);
   }
 
+  // 4a. Escenas provisionales: renderizar «Renderiza Vnn» en vez de la escena es una hora de render tirada.
+  if (has('frames', 'render')) {
+    const placeholders = placeholderScenes(path.join(p.dir, 'src', 'scenes'), fs);
+    if (placeholders.length) {
+      errors.push(`${placeholders.length} escena(s) siguen siendo la provisional (<Placeholder>): ${placeholders.join(', ')}. Construye las escenas (scene-brief.mjs y constructores) antes de renderizar`);
+    }
+  }
+
+  // 4b. Palabras sin duración dentro de un clip: no se oyen en el vídeo (vlan-arcedo perdió «VLAN» en s08-03).
+  if (recording && needsClips) {
+    const silent = zeroLengthWords(p.ttsDir, fs);
+    if (silent.length) {
+      warnings.push(`${silent.length} palabra(s) con 0 ms dentro de un clip (puede que no se oigan): ${silent.slice(0, 8).map((w) => `${w.id} «${w.text}»`).join(', ')}${silent.length > 8 ? ', …' : ''}. Escucha esos clips antes de subir`);
+    }
+  }
+
   // 4. Ficheros que cada paso necesita y que no crea un paso anterior de esta misma tanda.
   const produced = new Set();
   for (const step of steps ?? []) {
@@ -425,6 +459,29 @@ export function checkPreconditions({ repoRoot, slug, manifest, options, selected
     for (const out of step.expects ?? []) produced.add(out);
   }
   return { errors, warnings };
+}
+
+/** Escenas de src/scenes cuyo componente aún pinta <Placeholder> (la escena provisional de la fase 1). */
+export function placeholderScenes(scenesDir, fs = nodeFs) {
+  return fs
+    .readdir(scenesDir)
+    .filter((f) => /\.tsx$/.test(f) && f !== 'Placeholder.tsx' && f !== 'index.tsx')
+    .filter((f) => /<Placeholder\b/.test(fs.readText?.(path.join(scenesDir, f)) ?? ''))
+    .sort();
+}
+
+/** Palabras de tts/<id>.json con durationMs 0 entre otras que sí suenan (no las de los bordes: esas las recorta el importador). */
+export function zeroLengthWords(ttsDir, fs = nodeFs) {
+  const out = [];
+  for (const f of fs.readdir(ttsDir).filter((n) => n.endsWith('.json') && !n.endsWith('-intercept.json')).sort()) {
+    const words = fs.readJson(path.join(ttsDir, f))?.words;
+    if (!Array.isArray(words) || words.length < 3) continue;
+    for (let i = 1; i < words.length - 1; i++) {
+      const w = words[i];
+      if (Number(w?.durationMs) <= 0 && /\p{L}/u.test(String(w?.text ?? ''))) out.push({ id: f.replace(/\.json$/, ''), text: w.text });
+    }
+  }
+  return out;
 }
 
 /** Paso que normalmente crea un fichero (para el mensaje de «retoma desde»). */

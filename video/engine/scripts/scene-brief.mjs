@@ -13,7 +13,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadSources, parseJsonText } from './lib/narration.mjs';
 import { MANIFEST, PATHS, REPO_ROOT, VIDEO, VIDEOS_DIR, isMainModule } from './lib/paths.mjs';
-import { CATALOG_REL, TODO_MARK, readTemplate, sceneBrief, writeDecision } from './lib/scene-brief.mjs';
+import { CATALOG_REL, TODO_MARK, fichaCanonExcerpt, findFicha, readTemplate, sceneBrief, writeDecision } from './lib/scene-brief.mjs';
 
 /** Finds the lesson module (e.g. "s3m3") under src/data: file, first line, and the line before the next module. */
 export function locateLesson(lesson, dataDir = path.join(REPO_ROOT, 'src', 'data')) {
@@ -58,6 +58,22 @@ function workspace() {
   return { root: REPO_ROOT, branch, worktree };
 }
 
+/** The ficha this video was scripted from, with its canon excerpt (null when none names the slug). */
+function locateFicha(slug, plansDir = path.join(REPO_ROOT, 'docs', 'superpowers', 'plans')) {
+  if (!existsSync(plansDir)) return null;
+  const files = [];
+  for (const dir of readdirSync(plansDir).filter((d) => d.startsWith('fichas-'))) {
+    const full = path.join(plansDir, dir);
+    if (!statSync(full).isDirectory()) continue;
+    for (const name of readdirSync(full).filter((n) => n.endsWith('.md'))) {
+      const file = path.join(full, name);
+      files.push({ file: path.relative(REPO_ROOT, file).replaceAll('\\', '/'), text: readFileSync(file, 'utf8') });
+    }
+  }
+  const hit = findFicha(slug, files);
+  return hit ? { file: hit.file, excerpt: fichaCanonExcerpt(hit.text) } : null;
+}
+
 function main() {
   const { values } = parseArgs({
     options: { video: { type: 'string' }, out: { type: 'string' }, force: { type: 'boolean', default: false } },
@@ -75,6 +91,7 @@ function main() {
   const catalog = existsSync(catalogFile) ? readFileSync(catalogFile, 'utf8') : null;
   const timelineMode = existsSync(PATHS.timeline) ? parseJsonText(readFileSync(PATHS.timeline, 'utf8'), PATHS.timeline).mode ?? null : null;
 
+  const ficha = locateFicha(VIDEO);
   const md = sceneBrief({
     slug: VIDEO,
     manifest: MANIFEST,
@@ -87,11 +104,13 @@ function main() {
     lessonSource: locateLesson(MANIFEST.lesson),
     references: referenceVideos(VIDEO),
     timelineMode,
+    ficha,
   });
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, md, 'utf8');
   const scenes = sources.storyboard.scenes.length;
   console.log(`${decision.action === 'overwrite' ? 'overwrote' : 'wrote'} ${path.relative(process.cwd(), out) || out} (${scenes} scenes)`);
+  console.log(ficha ? `  canon: copied from ${ficha.file} (check it)` : '  canon: no ficha names this video (Carpeta line) — fill it by hand');
   console.log(`  next: fill the «Canon» block (${TODO_MARK})${catalog ? '' : `; ${CATALOG_REL} is missing, the brief links to it`}.`);
 }
 

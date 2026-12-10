@@ -12,6 +12,7 @@ import {
   formatCommand,
   gitSafeDirEnv,
   outPaths,
+  placeholderScenes,
   parseProduceArgs,
   planSteps,
   resolveTools,
@@ -20,6 +21,7 @@ import {
   summarizeMaster,
   summarizeRender,
   tailLines,
+  zeroLengthWords,
 } from './produce.mjs';
 
 const REPO = path.resolve('/work/repo');
@@ -38,6 +40,7 @@ function fakeFs(files) {
     exists: (p) => map.has(p) || [...map.keys()].some((k) => k.startsWith(p + path.sep)),
     readJson: (p) => (map.has(p) && typeof map.get(p) === 'object' ? map.get(p) : null),
     readdir: (dir) => [...new Set([...map.keys()].filter((k) => k.startsWith(dir + path.sep)).map((k) => k.slice(dir.length + 1).split(path.sep)[0]))],
+    readText: (p) => (map.has(p) && typeof map.get(p) === 'string' ? map.get(p) : null),
   };
 }
 
@@ -388,4 +391,46 @@ test('checkDuration: tolerancia de 0,2 s contra el timeline', () => {
   assert.equal(checkDuration(264.2, tl).ok, true);
   assert.equal(checkDuration(265.0, tl).ok, false);
   assert.equal(checkDuration(NaN, tl).ok, false);
+});
+
+// --- guardias añadidas el 2026-12-10 (donde-corre) ----------------------------------------------------------------
+
+const SCENES = path.join(P.dir, 'src', 'scenes');
+
+test('escenas provisionales: frames no arranca si alguna escena aún pinta <Placeholder>', () => {
+  const files = healthyFiles({
+    extra: {
+      [path.join(SCENES, 'Placeholder.tsx')]: 'export function Placeholder() { return <div />; }',
+      [path.join(SCENES, 'index.tsx')]: "import { S01Hook } from './S01Hook';",
+      [path.join(SCENES, 'S01Hook.tsx')]: 'export function S01Hook() { return <Stage />; }',
+      [path.join(SCENES, 'S02Piezas.tsx')]: "return <Placeholder id=\"s02-piezas\" props={props} />;",
+    },
+  });
+  assert.deepEqual(placeholderScenes(SCENES, fakeFs(files)), ['S02Piezas.tsx']);
+  assert.ok(check(files).errors.some((e) => /provisional/.test(e) && /S02Piezas/.test(e)));
+  assert.deepEqual(check(files, { only: 'audio' }).errors.filter((e) => /provisional/.test(e)), []);
+});
+
+test('palabras de 0 ms dentro de un clip avisan; las de los bordes y los números sueltos no', () => {
+  const words = (list) => ({ key: 'k', words: list.map(([text, durationMs]) => ({ text, offsetMs: 0, durationMs })) });
+  const files = healthyFiles({
+    extra: {
+      [path.join(P.ttsDir, 's01-01.json')]: words([['la', 100], ['misma', 200], ['VLAN', 0], ['de', 90]]),
+      [path.join(P.ttsDir, 's01-02.json')]: words([['Hola', 0], ['que', 100], ['tal', 0]]),
+    },
+  });
+  assert.deepEqual(zeroLengthWords(P.ttsDir, fakeFs(files)), [{ id: 's01-01', text: 'VLAN' }]);
+  const r = check(files);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /0 ms/.test(w) && /s01-01 «VLAN»/.test(w)));
+});
+
+test('unión .cache: en un worktree sin ella el paso audio no arranca y dice cómo crearla', () => {
+  const mainCache = path.join(MAIN, 'video', 'engine', '.cache', 'huggingface', 'x');
+  const r = resolve({ ...healthyFiles(), [mainCache]: 'x' });
+  assert.ok(r.errors.some((e) => /\.cache/.test(e) && /New-Item -ItemType Junction/.test(e)));
+  const ok = resolve({ ...healthyFiles(), [mainCache]: 'x', [path.join(REPO, 'video', 'engine', '.cache', 'huggingface', 'x')]: 'x' });
+  assert.deepEqual(ok.errors.filter((e) => /\.cache/.test(e)), []);
+  const later = resolve({ ...healthyFiles(), [mainCache]: 'x' }, { from: 'program' });
+  assert.deepEqual(later.errors.filter((e) => /\.cache/.test(e)), []);
 });

@@ -138,12 +138,13 @@ function trackLine(manifest) {
   return `${t.label}, profile \`${manifest.profile}\`${bits.length ? ` (${bits.join('; ')})` : ''}.`;
 }
 
-function lessonLine(manifest, lessonSource) {
+function lessonLine(manifest, lessonSource, ficha = null) {
   if (lessonSource?.file) {
     const lines = lessonSource.from ? ` (~lines ${lessonSource.from}${lessonSource.to ? `–${lessonSource.to}` : ''})` : '';
     return `\`${lessonSource.file}\`, module ${manifest.lesson}${lines}. Add any related module or lab the scenes draw from.`;
   }
   if (manifest.lesson) return `module \`${manifest.lesson}\` (not found under \`src/data/\` — TODO: locate it).`;
+  if (ficha?.file) return `TODO — video.json has no "lesson"; the ficha \`${ficha.file}\` names the lessons it teaches (prerequisites, «Dónde va»).`;
   return 'TODO — video.json has no "lesson"; name the module the video teaches.';
 }
 
@@ -338,7 +339,7 @@ export function identifierCandidates(storyboard, byScene) {
   return [...found].map(([text, scenes]) => ({ text, scenes: [...scenes] }));
 }
 
-function canonBlock(candidates) {
+function canonBlock(candidates, ficha = null) {
   const out = [
     '## Canon (fictional data — keep exactly)',
     '',
@@ -354,6 +355,14 @@ function canonBlock(candidates) {
     '  readable new ones.',
     '- TODO video-specific colour meanings, and the exam terms kept in English on screen.',
   ];
+  if (ficha?.excerpt) {
+    out.push(
+      '',
+      `### From the ficha \`${ficha.file}\` (copied by scene-brief.mjs — check it, keep what the scenes need, add the rest)`,
+      '',
+      demoteHeadings(ficha.excerpt, 1),
+    );
+  }
   out.push('');
   if (candidates.length) {
     out.push('Identifier-like strings found in this video\'s storyboard goals and narration — a starting point: decide which are');
@@ -410,6 +419,7 @@ export function sceneBrief({
   lessonSource = null,
   references = [],
   timelineMode = null,
+  ficha = null,
 }) {
   if (!Array.isArray(storyboard?.scenes) || !storyboard.scenes.length) throw new Error('storyboard.json has no scenes');
   const byScene = parseSegments(narration, lexicon);
@@ -433,11 +443,11 @@ export function sceneBrief({
     fps: storyboard.fps ?? 30,
     trackLine: trackLine(manifest),
     timelineLine: timelineLine(slug, timelineMode, narration),
-    lessonLine: lessonLine(manifest, lessonSource),
+    lessonLine: lessonLine(manifest, lessonSource, ficha),
     references: refs.length ? refs.map((r) => `\`video/${r}/src/scenes/*.tsx\``).join(', ') : '(none yet — this is the first video on the engine)',
     exampleComponent: componentName(storyboard.scenes[0].id),
     keepClear: keepClearLines(segments),
-    canon: canonBlock(identifierCandidates(storyboard, byScene)),
+    canon: canonBlock(identifierCandidates(storyboard, byScene), ficha),
     scenes: scenesBlock(ctx, storyboard, byScene),
     catalog: catalogBlock(catalog),
   };
@@ -450,4 +460,56 @@ export function sceneBrief({
     '',
   ].join('\n');
   return `${header}\n${fillTemplate(template, vars).trimEnd()}\n`;
+}
+
+// --- ficha: the design document a video was scripted from (docs/superpowers/plans/fichas-*/) --------------------
+
+/** Headings and bold bullet labels in a ficha that hold canon: the case, the images, what is on screen, the canon itself. */
+export const FICHA_CANON_RE = /\b(canon|el caso|historia e imagen|im[aá]gen(es)?|hilo visual|datos en pantalla|lo que se lee|sello)\b/i;
+export const FICHA_EXCERPT_MAX_LINES = 160;
+
+/**
+ * The ficha of a video: the Markdown file under a plans/fichas-* folder whose «Carpeta» line names the slug
+ * (`video/<slug>/` or `<slug>` in backticks). Files under a revisiones/ folder are reviews, not fichas.
+ * @param {string} slug
+ * @param {{file: string, text: string}[]} files  candidate files (path relative to the repo, contents)
+ */
+export function findFicha(slug, files) {
+  const named = new RegExp(`\\*\\*Carpeta:?\\*\\*:?[^\\n]*\`(video/)?${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?\``);
+  const hit = files.find((f) => !/[\\/]revisiones[\\/]/.test(f.file) && named.test(f.text));
+  return hit ?? null;
+}
+
+/**
+ * The canon-bearing parts of a ficha: every section whose heading matches FICHA_CANON_RE (down to the next heading
+ * of the same or a higher level) and every top-level «- **Label**» bullet whose label matches, with its
+ * continuation lines. Capped at FICHA_EXCERPT_MAX_LINES lines.
+ */
+export function fichaCanonExcerpt(md) {
+  const lines = String(md ?? '').split(/\r?\n/);
+  const keep = new Array(lines.length).fill(false);
+  const level = (l) => (/^(#{1,6})\s/.exec(l)?.[1].length ?? 0);
+  for (let i = 0; i < lines.length; i++) {
+    const h = level(lines[i]);
+    if (h && FICHA_CANON_RE.test(lines[i])) {
+      let j = i;
+      do keep[j++] = true;
+      while (j < lines.length && !(level(lines[j]) && level(lines[j]) <= h));
+      continue;
+    }
+    const bullet = /^- \*\*([^*]+)\*\*/.exec(lines[i]);
+    if (bullet && FICHA_CANON_RE.test(bullet[1])) {
+      let j = i;
+      do keep[j++] = true;
+      while (j < lines.length && /^\s{2,}\S/.test(lines[j]));
+    }
+  }
+  const out = [];
+  lines.forEach((l, i) => {
+    if (keep[i]) out.push(l);
+    else if (keep[i - 1] && out.length && out[out.length - 1] !== '') out.push('');
+  });
+  while (out.length && out[out.length - 1] === '') out.pop();
+  if (out.length > FICHA_EXCERPT_MAX_LINES) return [...out.slice(0, FICHA_EXCERPT_MAX_LINES), '', '[… cut: read the rest in the ficha]'].join('\n');
+  return out.join('\n');
 }

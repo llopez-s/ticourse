@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { parseJsonText } from './lib/narration.mjs';
-import { acquireHeavyLock } from './lib/heavy-lock.mjs';
+import { QA_LOCK_FILE, acquireHeavyLock } from './lib/heavy-lock.mjs';
 import { COMPOSITION, PATHS, REPO_ROOT, SCRIPTS_DIR, VIDEO, isMainModule } from './lib/paths.mjs';
 import { assertCliFlags, bundleVideo, runRemotion } from './lib/remotion.mjs';
 import { VENV_PYTHON } from './tts-chatterbox.mjs';
@@ -142,8 +142,9 @@ async function main() {
   const started = Date.now();
   const produced = new Map(); // frame -> file path
 
-  // One heavy job at a time on this machine (lib/heavy-lock.mjs): parallel renders only slow each other down.
-  const releaseLock = acquireHeavyLock(`qa-frames ${VIDEO}${values.scene ? ` ${values.scene}` : ''}`);
+  // Stills have their own lane (lib/heavy-lock.mjs, QA_LOCK_FILE): one batch at a time, but never behind Whisper or a
+  // full render, which hold the heavy lock for half an hour.
+  const releaseLock = acquireHeavyLock(`qa-frames ${VIDEO}${values.scene ? ` ${values.scene}` : ''}`, { file: QA_LOCK_FILE });
   // Bundle once, then render from the finished bundle (see bundleVideo in lib/remotion.mjs).
   const bundle = bundleVideo(values['no-bundle-cache'] ? { cache: false } : {});
   try {

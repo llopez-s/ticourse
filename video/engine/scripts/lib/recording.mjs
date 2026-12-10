@@ -702,7 +702,12 @@ export function stretchedWords(located, words, silences, { maxMs = MAX_WORD_MS, 
         // between the word and the next one (abrir-web s08-06: «la» 477.9–479.3, pause to 481.15, «red» at 481.8).
         const next = words[k + 1];
         const after = next ? silences.filter((s) => s.endMs - s.startMs >= minPauseMs && s.startMs > w.endMs - 1 && s.endMs < next.startMs + 1) : [];
-        const last = inside.length ? inside[inside.length - 1] : after.length ? after[after.length - 1] : null;
+        // Trimmed to the START of the retake instead (donde-corre s02-07: «al» 138.5–139.9 after «O sea, que antes de
+        // echarle la culpa» was heard once, in the half-said take): the clean take starts where the last pause before the
+        // word ends (137.63), not at the word — starting there lost «O sea,». Only a pause inside this clip's words counts.
+        const clipStart = words[p.first]?.startMs ?? w.startMs;
+        const before = silences.filter((s) => s.endMs - s.startMs >= minPauseMs && s.endMs <= w.startMs + 1 && s.startMs >= clipStart - 1);
+        const last = inside.length ? inside[inside.length - 1] : after.length ? after[after.length - 1] : before.length ? before[before.length - 1] : null;
         out.push({ id: f.id, text: w.text.replace(/[¿?¡!«»".,;:]/g, ''), startMs: w.startMs, endMs: w.endMs, retakeMs: last ? last.endMs : null });
       }
     }

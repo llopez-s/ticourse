@@ -120,3 +120,22 @@ test('recutPath numbers a second round; recutArgs and reimportArgs build the com
   const re = reimportArgs('scripts', { slug: 'abrir-web', file: 'o.wav', name: 'lidia', ids: ['s07-05', 's12-05'] });
   assert.deepEqual(re.slice(1), ['--video', 'abrir-web', '--file', 'o.wav', '--name', 'lidia', '--only', 's07-05,s12-05', '--reuse-gain']);
 });
+
+test('stretchedWords: donde-corre s02-07 — a word trimmed to the start of the retake points at the pause before it', () => {
+  // half-said «O sea, que antes de echarle la culpa» (133.3–135.0), pause, retake from 137.63; Whisper glued the
+  // retake's first words to «al», which the importer trimmed to 138.5–139.9
+  const words = [
+    { text: 'O', startMs: 133300, endMs: 133400 },
+    { text: 'culpa', startMs: 134600, endMs: 135000 },
+    { text: 'al', startMs: 138500, endMs: 139900 },
+    { text: 'servidor,', startMs: 139900, endMs: 140400 },
+    { text: 'señal.', startMs: 142200, endMs: 142700 },
+  ];
+  const silences = [{ startMs: 130200, endMs: 133300 }, { startMs: 135200, endMs: 137630 }, { startMs: 142700, endMs: 144000 }];
+  const out = stretchedWords([{ id: 's02-07', found: true, first: 0, last: 4 }], words, silences);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].retakeMs, 137630);
+  // a pause before the clip's own first word is the previous sentence's, never the retake
+  const alone = stretchedWords([{ id: 's02-07', found: true, first: 2, last: 4 }], words, silences);
+  assert.equal(alone[0].retakeMs, null);
+});
