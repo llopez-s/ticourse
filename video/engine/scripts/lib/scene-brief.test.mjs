@@ -15,6 +15,8 @@ import {
   identifierCandidates,
   readTemplate,
   sceneBrief,
+  fichaCanonExcerpt,
+  findFicha,
   writeDecision,
 } from './scene-brief.mjs';
 
@@ -237,4 +239,50 @@ test('canon candidates also come from the explanations of an exam question', () 
 
 test('the scene-brief copy of the question countdown default matches narration.mjs', () => {
   assert.equal(QUESTION_COUNTDOWN_DEFAULT_MS, NARRATION_COUNTDOWN_DEFAULT_MS);
+});
+
+test('findFicha: the file whose «Carpeta» line names the slug, never a review', () => {
+  const files = [
+    { file: 'docs/superpowers/plans/fichas-redes/revisiones/op3.md', text: '- **Carpeta:** `mini` (revisión)' },
+    { file: 'docs/superpowers/plans/fichas-redes/R01.md', text: '- **Carpeta:** `mini-otra` · perfil' },
+    { file: 'docs/superpowers/plans/fichas-redes/R02.md', text: 'Habla de `mini` sin ser su carpeta.' },
+    { file: 'docs/superpowers/plans/fichas-fundamentos/F9.md', text: '- **Carpeta** `video/mini/` · perfil `principal-yt`' },
+  ];
+  assert.equal(findFicha('mini', files)?.file, 'docs/superpowers/plans/fichas-fundamentos/F9.md');
+  assert.equal(findFicha('mini-otra', files)?.file, 'docs/superpowers/plans/fichas-redes/R01.md');
+  assert.equal(findFicha('nada', files), null);
+});
+
+test('fichaCanonExcerpt: canon sections to the next heading of their level, and canon bullets with their continuation', () => {
+  const md = [
+    '## A. Ficha',
+    '### El caso (fijo)',
+    '| Elemento | Datos |',
+    '|---|---|',
+    '| host | `hv-01` |',
+    '#### Detalle del caso',
+    'sigue dentro',
+    '### Prerrequisitos',
+    'fuera',
+    '- **Carpeta** `video/mini/`',
+    '- **Imágenes** (una por concepto): la regleta,',
+    '  y el llavero.',
+    '- **Efectos:** fuera',
+    '#### Canon',
+    '- **Ningún dato nuevo.**',
+  ].join('\n');
+  const ex = fichaCanonExcerpt(md);
+  for (const keep of ['### El caso (fijo)', '`hv-01`', 'sigue dentro', '- **Imágenes**', '  y el llavero.', '#### Canon', 'Ningún dato nuevo']) assert.ok(ex.includes(keep), keep);
+  for (const drop of ['Prerrequisitos', 'fuera', 'Carpeta', 'Efectos']) assert.ok(!ex.includes(drop), drop);
+});
+
+test('the brief copies the ficha under the canon TODO block and points the lesson line at it', () => {
+  const ficha = { file: 'docs/superpowers/plans/fichas-fundamentos/F9.md', excerpt: '### El caso (fijo)\n\n| host | `hv-01` |' };
+  const md = brief({ manifest: { ...manifest, lesson: undefined }, lessonSource: null, ficha });
+  const canon = md.slice(md.indexOf('## Canon'), md.indexOf('## Text rules'));
+  assert.ok(canon.includes('### From the ficha `docs/superpowers/plans/fichas-fundamentos/F9.md`'));
+  assert.ok(canon.includes('#### El caso (fijo)'));
+  assert.ok(canon.includes('`hv-01`'));
+  assert.ok(canon.includes('TODO canon strings'), 'the author still checks it');
+  assert.ok(md.includes('the ficha `docs/superpowers/plans/fichas-fundamentos/F9.md` names the lessons'));
 });

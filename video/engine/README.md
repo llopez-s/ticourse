@@ -879,6 +879,10 @@ node video/engine/scripts/produce.mjs --video <slug> --upload [--concurrency N] 
 #     Sin --concurrency el render va a 6 con ≥12 hilos y ≥4,5 GB libres, y a 4 si no.
 #     Guardias: "music" en video.json y el archivo en music/library/, Python del venv principal, node_modules, clips
 #     importados, timeline fuera de estimate. master_mix va siempre aparte del render (--master-in-render lo junta).
+#     Desde 2026-12-10 también: ninguna escena con <Placeholder> si hay frames/render (una hora de render de
+#     «escena provisional» tirada), la unión video/engine/.cache en un worktree si hay paso audio (sin ella Whisper
+#     vuelve a bajar ~480 MB y parece colgado; la limpieza de worktrees viejos se lleva las uniones) y un aviso por
+#     cada palabra de 0 ms dentro de un clip (vlan-arcedo perdió «VLAN» en s08-03): escúchala antes de subir.
 
 # 7. Perfiles -yt: metadatos y archivos listos para subir a YouTube (después de renderizar)
 node video/engine/scripts/youtube-meta.mjs --video <slug>

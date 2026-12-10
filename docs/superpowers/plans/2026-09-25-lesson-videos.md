@@ -6240,7 +6240,10 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
      (`mono`); las escenas de pregunta lo usan apagado y quieto.
    - **Al subir:** `video.json` → `"credits": ["Ilustraciones generadas con IA."]`, que `youtube-meta` pone en la
      descripción.
-5. **Escenas mientras se graba.** Las piezas comunes y las escenas se montan sobre la línea de tiempo estimada, que ya
+5. **Escenas mientras se graba.** `scene-brief.mjs` copia en el bloque «Canon» del encargo lo que la ficha del vídeo
+   (la de `fichas-*/` cuya línea «Carpeta» nombra la carpeta) dice del caso, las imágenes, el sello y los datos en
+   pantalla (desde el 2026-12-10, F5 `donde-corre`): el autor lo revisa y añade colores y anti-spoilers, ya no lo
+   copia a mano. Y en cuanto empieza la importación de la voz se lanzan los constructores, sin esperarla: Las piezas comunes y las escenas se montan sobre la línea de tiempo estimada, que ya
    tiene todas las marcas, mientras Lidia graba; con la voz real basta un repaso de fotogramas. Los trabajos pesados
    (render, `qa-frames`, la transcripción de Whisper, `verify-voice`) hacen cola solos (`lib/heavy-lock.mjs`, un
    candado en la carpeta temporal compartido por todas las copias del repo; `RENDER_LOCK=0` lo salta).
@@ -6275,6 +6278,8 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
 7. **Render, YouTube y lección.** Desde el 2026-10-26 los pasos 6–7 hasta el MP4 masterizado son un solo comando,
    `node video/engine/scripts/produce.mjs --video <slug>` (audio → WAV del programa → master 1 → fotogramas → master 2 →
    resumen), que se para en el primer error y dice con qué `--from` retomar; `--upload` añade metadatos y subida privada.
+   `produce.mjs` se niega a renderizar escenas que aún pintan `<Placeholder>`, a pasar por audio en un worktree
+   sin la unión `.cache` y avisa de las palabras de 0 ms dentro de un clip (2026-12-10).
    Antes de renderizar, `video.json` lleva `"music": "Go On Going - Stayloose.mp3"`
    (desde el 2026-10-22 `render.mjs --master` se para sin ella: el ambiente generado sonaba a ruido y bajaba la voz
    a −18 LUFS en V47 y AP01–AP04; README del motor, «Masterización»). El registro tiene que decir `bed (music)` y el
