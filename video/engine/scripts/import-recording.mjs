@@ -452,8 +452,8 @@ export function importRecording({ file, name, only = null, ttsDir = PATHS.ttsDir
   // A half-said sentence glued to its retake shows as one word stretched over the dropped words.
   for (const sw of stretchedWords(located, timed, silences).filter((x) => mine(x.id))) {
     const cut = cutOf.get(sw.id);
-    // The clean take starts where the voice resumes after the silence inside the word, or at the word itself when
-    // the repair already moved its start past that silence.
+    // The clean take starts where the voice resumes after the silence inside the word, after it, or (a word trimmed to
+    // the start of the retake) before it; at the word itself only when there is no such pause.
     const retake = sw.retakeMs ?? sw.startMs;
     const gap = { ids: [sw.id], startMs: Math.max(0, retake - 500), endMs: cut.endMs + 300 };
     log.warn(
