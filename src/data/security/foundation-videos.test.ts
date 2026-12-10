@@ -20,6 +20,8 @@ describe('fundamentals videos', () => {
     expect(FOUNDATION_VIDEOS.f12?.youtube).toBe('69BGahUytbg');
     // F2 opens a web page step by step (DHCP, DNS, TCP, TLS, HTTP) and reads the certificate, in f10
     expect(FOUNDATION_VIDEOS.f10?.youtube).toBe('FLqDKhuswfs');
+    // F5 goes down from the service to the server, hypervisor and VM (f01 + f02), in f02
+    expect(FOUNDATION_VIDEOS.f02?.youtube).toBe('99b3mWTfxro');
   });
 
   it('belong to a fundamentals lesson that exists', () => {
