@@ -9,6 +9,12 @@ import path from 'node:path';
 import { pidAlive } from './bundle-cache.mjs';
 
 export const HEAVY_LOCK_FILE = path.join(os.tmpdir(), 'alertopolis-heavy-job.lock');
+/**
+ * qa-frames has its own lane (2026-12-10, donde-corre): a batch of stills is a few frames, not a full render, and the
+ * scene builders' checks waited 40 min behind verify-voice's Whisper on the heavy lock. Stills still queue among
+ * themselves (four builders at once would each start Chrome), but no longer behind Whisper or a full render.
+ */
+export const QA_LOCK_FILE = path.join(os.tmpdir(), 'alertopolis-qa-frames.lock');
 
 /** A lock file this young that cannot be parsed is still being written by its owner: wait, do not steal it. */
 const WRITING_GRACE_MS = 5000;

@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { acquireHeavyLock } from './heavy-lock.mjs';
+import { HEAVY_LOCK_FILE, QA_LOCK_FILE, acquireHeavyLock } from './heavy-lock.mjs';
 
 const tmp = () => path.join(mkdtempSync(path.join(os.tmpdir(), 'heavy-lock-')), 'heavy.lock');
 const quiet = { log: () => {} };
@@ -61,4 +61,19 @@ test('acquireHeavyLock: RENDER_LOCK=0 skips the queue', () => {
   const release = acquireHeavyLock('x', { file, env: { RENDER_LOCK: '0' }, log: quiet });
   assert.equal(existsSync(file), false);
   release();
+});
+
+test('qa-frames has its own lane: a still batch never waits for Whisper or a render on the heavy lock', () => {
+  assert.notEqual(QA_LOCK_FILE, HEAVY_LOCK_FILE);
+  assert.equal(path.dirname(QA_LOCK_FILE), path.dirname(HEAVY_LOCK_FILE), 'both in the shared temp folder');
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'heavy-lock-'));
+  const heavy = path.join(dir, 'heavy.lock');
+  const qa = path.join(dir, 'qa.lock');
+  writeFileSync(heavy, JSON.stringify({ pid: 404, what: 'produce audio donde-corre', since: 'now' }));
+  let waits = 0;
+  const release = acquireHeavyLock('qa-frames donde-corre', { file: qa, pid: 505, alive: () => true, sleep: () => (waits += 1), log: quiet });
+  assert.equal(waits, 0);
+  assert.equal(JSON.parse(readFileSync(qa, 'utf8')).pid, 505);
+  release();
+  assert.equal(existsSync(heavy), true, 'the heavy lock is untouched');
 });

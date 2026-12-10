@@ -901,6 +901,9 @@ Notas:
   copia principal y todos los worktrees) y esperan su turno, diciendo una vez a quién esperan. En V5, tres agentes
   renderizando a la vez que Whisper transcribía lo hicieron todo 2–3 veces más lento. Un candado de un proceso
   muerto se toma sin esperar; `RENDER_LOCK=0` salta la cola.
+  Desde el 2026-12-10 `qa-frames.mjs` va por su propio carril (`QA_LOCK_FILE`, `alertopolis-qa-frames.lock`): las tandas de
+  fotogramas hacen cola entre ellas, pero ya no detrás de Whisper ni de un render completo (en donde-corre los
+  constructores esperaron 40 min a `verify-voice`).
 - **Recortar frases de una grabación** (`scripts/recut_recording.py`, venv de Chatterbox): cuando `verify-voice`
   marca una frase y la grabación tiene una toma limpia (un arranque en falso pegado a la buena, palabras perdidas en
   una pausa larga, algo dicho tras la última), `--map "<wav>@<a>-<b>"` enseña voz y silencios (un carácter cada
