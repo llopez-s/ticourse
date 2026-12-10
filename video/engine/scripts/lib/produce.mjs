@@ -437,6 +437,10 @@ export function checkPreconditions({ repoRoot, slug, manifest, options, selected
     if (placeholders.length) {
       errors.push(`${placeholders.length} escena(s) siguen siendo la provisional (<Placeholder>): ${placeholders.join(', ')}. Construye las escenas (scene-brief.mjs y constructores) antes de renderizar`);
     }
+    // El póster es también la miniatura de YouTube: el provisional sale transparente (donde-corre se subió así).
+    if (placeholderPoster(path.join(p.dir, 'src'), fs)) {
+      errors.push('src/Poster.tsx sigue siendo el provisional (un <AbsoluteFill /> vacío): la miniatura saldría transparente. Constrúyelo (título en dos líneas + el hilo visual, como abrir-web) antes de renderizar');
+    }
   }
 
   // 4b. Palabras sin duración dentro de un clip: no se oyen en el vídeo (vlan-arcedo perdió «VLAN» en s08-03).
@@ -468,6 +472,15 @@ export function placeholderScenes(scenesDir, fs = nodeFs) {
     .filter((f) => /\.tsx$/.test(f) && f !== 'Placeholder.tsx' && f !== 'index.tsx')
     .filter((f) => /<Placeholder\b/.test(fs.readText?.(path.join(scenesDir, f)) ?? ''))
     .sort();
+}
+
+/** Poster.tsx del andamio: no pinta nada más que un <AbsoluteFill /> vacío (o lo dice su comentario). */
+export function placeholderPoster(srcDir, fs = nodeFs) {
+  const text = fs.readText?.(path.join(srcDir, 'Poster.tsx'));
+  if (!text) return false;
+  if (/Provisional poster/i.test(text)) return true;
+  const body = text.match(/return\s*\(?\s*([\s\S]*?)\)?\s*;?\s*}\s*$/)?.[1]?.trim() ?? '';
+  return /^<AbsoluteFill\s*\/>$/.test(body) || /^<AbsoluteFill[^>]*>\s*<\/AbsoluteFill>$/.test(body);
 }
 
 /** Palabras de tts/<id>.json con durationMs 0 entre otras que sí suenan (no las de los bordes: esas las recorta el importador). */

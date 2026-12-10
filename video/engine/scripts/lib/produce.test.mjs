@@ -12,6 +12,7 @@ import {
   formatCommand,
   gitSafeDirEnv,
   outPaths,
+  placeholderPoster,
   placeholderScenes,
   parseProduceArgs,
   planSteps,
@@ -409,6 +410,19 @@ test('escenas provisionales: frames no arranca si alguna escena aún pinta <Plac
   assert.deepEqual(placeholderScenes(SCENES, fakeFs(files)), ['S02Piezas.tsx']);
   assert.ok(check(files).errors.some((e) => /provisional/.test(e) && /S02Piezas/.test(e)));
   assert.deepEqual(check(files, { only: 'audio' }).errors.filter((e) => /provisional/.test(e)), []);
+});
+
+test('póster provisional: frames no arranca con el <AbsoluteFill /> vacío del andamio (la miniatura salía transparente)', () => {
+  const SRC = path.join(P.dir, 'src');
+  const scaffold = "import { AbsoluteFill } from 'remotion';\n\nexport function Poster() {\n  return <AbsoluteFill />;\n}\n";
+  const real = "export function Poster() {\n  return (\n    <AbsoluteFill>\n      <Backdrop />\n    </AbsoluteFill>\n  );\n}\n";
+  assert.equal(placeholderPoster(SRC, fakeFs({ [path.join(SRC, 'Poster.tsx')]: scaffold })), true);
+  assert.equal(placeholderPoster(SRC, fakeFs({ [path.join(SRC, 'Poster.tsx')]: '/** Provisional poster */\n' + real })), true);
+  assert.equal(placeholderPoster(SRC, fakeFs({ [path.join(SRC, 'Poster.tsx')]: real })), false);
+  assert.equal(placeholderPoster(SRC, fakeFs({})), false);
+  const files = healthyFiles({ extra: { [path.join(SRC, 'Poster.tsx')]: scaffold } });
+  assert.ok(check(files).errors.some((e) => /Poster\.tsx/.test(e) && /transparente/.test(e)));
+  assert.deepEqual(check(files, { only: 'audio' }).errors.filter((e) => /Poster/.test(e)), []);
 });
 
 test('palabras de 0 ms dentro de un clip avisan; las de los bordes y los números sueltos no', () => {
