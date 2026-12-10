@@ -6,6 +6,14 @@ import type { YouTubeVideoBlock } from '../../lib/types';
  * two tracks, so the pending-scripts page finds them as «integrado» from the poster path.
  */
 export const FOUNDATION_VIDEOS: Record<string, YouTubeVideoBlock> = {
+  // F5 follows one service down to the server, the hypervisor and the VM, the subjects of f01 and f02
+  f02: {
+    t: 'video',
+    title: 'Dónde corre de verdad un servicio: servidor, máquina virtual y copias',
+    youtube: '99b3mWTfxro',
+    poster: 'videos/donde-corre-poster.png',
+    transcript: 'videos/donde-corre-transcript.txt',
+  },
   // F1 puts f05–f08 together in one round trip, so it closes the network block, in f08
   f08: {
     t: 'video',
