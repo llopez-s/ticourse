@@ -1,10 +1,10 @@
 import { useCurrentFrame, useVideoConfig } from 'remotion';
-import { useTimeline } from '../timeline/context';
+import { useClarity, useTimeline } from '../timeline/context';
 import type { QuestionCue } from '../timeline/types';
 import { EASE, progress } from '../theme/motion';
 import { ACCENT, C, FONT, LAYOUT, RADIUS, STAGE, alpha } from '../theme/tokens';
 import { Icon } from '../ui/Icon';
-import { twoLines, useFontsReady } from './Captions';
+import { textWidth, twoLines, useFontsReady } from './Captions';
 import { trapRowDim } from './question-dim';
 import { CountdownRing } from './ThinkPrompt';
 
@@ -98,20 +98,42 @@ function lineBox(f: Fitted, lineHeight: number): number {
 }
 
 /** Every measured piece of one card plus its final (fully revealed) height. */
-function cardLayout(cue: QuestionCue, fontsReady: boolean) {
-  const scenario = fit(cue.scenario, SCENARIO, fontsReady, HEADER_MAX);
-  const question = fit(cue.q, QUESTION, fontsReady, HEADER_MAX);
-  const options = cue.options.map((o) => fit(o, OPTION, fontsReady, OPTION_MAX));
-  const why = fit(cue.why, WHY, fontsReady, WHY_MAX);
-  const trapWhy = fit(cue.trapWhy, WHY, fontsReady, WHY_MAX);
+function measureCard(cue: QuestionCue, fontsReady: boolean, clarity: boolean, shrink: number) {
+  const headerMax = HEADER_MAX + (clarity ? 50 : 0);
+  const sizes = clarity ? { scenario: 36 - shrink, question: 44 - shrink, option: 38 - shrink, why: Math.max(32, 35 - shrink) } : null;
+  const scenario = fit(cue.scenario, { ...SCENARIO, size: sizes?.scenario ?? SCENARIO.size }, fontsReady, headerMax);
+  const question = fit(cue.q, { ...QUESTION, size: sizes?.question ?? QUESTION.size }, fontsReady, headerMax);
+  const options = cue.options.map((o) => fit(o, { ...OPTION, size: sizes?.option ?? OPTION.size }, fontsReady, OPTION_MAX));
+  const whyStyle = { ...WHY, size: sizes?.why ?? WHY.size };
+  const why = fit(cue.why, whyStyle, fontsReady, WHY_MAX);
+  const trapWhy = fit(cue.trapWhy, whyStyle, fontsReady, WHY_MAX);
   const left = BADGE_H + BADGE_GAP + lineBox(scenario, SCENARIO.lineHeight) + SCENARIO_GAP + lineBox(question, QUESTION.lineHeight);
   const header = Math.max(left, SIDE_H);
   const optionBox = options.map((o) => Math.max(CHIP, lineBox(o, OPTION.lineHeight)));
   const whyH = WHY_TOP + lineBox(why, WHY.lineHeight);
   const trapH = WHY_TOP + lineBox(trapWhy, WHY.lineHeight);
-  const rows = optionBox.reduce((sum, h) => sum + h + 2 * ROW_PAD_Y + 2 * BORDER, 0) + 3 * ROW_GAP + whyH + trapH;
+  const compact = shrink === 4;
+  const padY = compact ? 2 : clarity ? 5 : ROW_PAD_Y;
+  const rowGap = compact ? 4 : ROW_GAP;
+  const rows = optionBox.reduce((sum, h) => sum + h + 2 * padY + 2 * BORDER, 0) + 3 * rowGap + whyH + trapH;
   const height = 2 * BORDER + PAD_TOP + header + HEADER_GAP + rows + PAD_BOTTOM;
-  return { scenario, question, options, optionBox, why, trapWhy, whyH, trapH, header, height };
+  return { scenario, question, options, optionBox, why, trapWhy, whyH, trapH, header, height, padY, rowGap, headerMax };
+}
+
+// Reserve space for both explanations before the reveal. Check the real font during scene QA.
+function cardLayout(cue: QuestionCue, fontsReady: boolean, clarity: boolean) {
+  let card = measureCard(cue, fontsReady, clarity, 0);
+  if (!clarity) return card;
+  for (const shrink of [2, 4]) {
+    if (ZONE_TOP + card.height <= LAYOUT.captions.top) break;
+    card = measureCard(cue, fontsReady, clarity, shrink);
+  }
+  if (fontsReady && (ZONE_TOP + card.height > LAYOUT.captions.top ||
+      card.scenario.width > card.headerMax || card.question.width > card.headerMax ||
+      card.options.some((o) => o.width > OPTION_MAX) || card.why.width > WHY_MAX || card.trapWhy.width > WHY_MAX)) {
+    throw new Error(`Question ${cue.objective} exceeds the reading area. Shorten the on-screen text before recording.`);
+  }
+  return card;
 }
 
 function Lines({ f, lineHeight, color, weight, letterSpacing = 0 }: { f: Fitted; lineHeight: number; color: string; weight: number; letterSpacing?: number }) {
@@ -159,6 +181,7 @@ function OptionRow({
   index,
   f,
   box,
+  padY,
   enter,
   dim,
   mark,
@@ -170,6 +193,7 @@ function OptionRow({
   index: number;
   f: Fitted;
   box: number;
+  padY: number;
   enter: number;
   dim: number;
   /** 0–1: how marked this row is (answer at the reveal, trap at the trap frame). */
@@ -185,7 +209,7 @@ function OptionRow({
     <div
       style={{
         position: 'relative',
-        padding: `${ROW_PAD_Y}px ${ROW_PAD_X}px`,
+        padding: `${padY}px ${ROW_PAD_X}px`,
         borderRadius: RADIUS.md,
         border: `${BORDER}px solid ${C.ink700}`,
         background: C.ink850,
@@ -257,7 +281,9 @@ function OptionRow({
 /** The panel at `frame` (absolute). Mounted only while its cue is on screen, so hooks stay unconditional. */
 function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; fps: number }) {
   const fontsReady = useFontsReady();
-  const layout = cardLayout(cue, fontsReady);
+  const clarity = useClarity();
+  const dimmed = clarity ? 0.68 : DIMMED;
+  const layout = cardLayout(cue, fontsReady, clarity);
   const end = cue.from + cue.durationInFrames;
   const pin = progress(frame, cue.from, ENTER, EASE.out);
   const pout = progress(frame, end - EXIT, EXIT, EASE.inOut);
@@ -274,10 +300,16 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
   // between the two marks (see trapRowDim), so with equal frames it never dips.
   const reveal = progress(frame, cue.revealFrame, MARK_IN, EASE.out);
   const trapMark = progress(frame, cue.trapFrame, MARK_IN, EASE.out);
-  const base = 1 - (1 - DIMMED) * reveal;
+  const base = 1 - (1 - dimmed) * reveal;
 
   const top = Math.max(ZONE_TOP, Math.round(STAGE.top + (STAGE.height - layout.height) / 2));
   const badge = `EXAMEN · ${cue.badge ?? 'SY0-701'} · ${cue.objective}`;
+  const inlineTag = clarity && cue.tag &&
+    textWidth(badge, { size: 30, weight: 800, letterSpacing: 2 }, fontsReady) +
+    textWidth(`· ${cue.tag}`, { size: 30, weight: 650 }, fontsReady) + 100 <= layout.headerMax;
+  if (clarity && fontsReady && cue.tag && !inlineTag) {
+    throw new Error(`Question ${cue.objective} needs a shorter tag to keep captions clear.`);
+  }
 
   return (
     <>
@@ -285,7 +317,7 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
         style={{
           position: 'absolute',
           inset: 0,
-          background: `linear-gradient(to bottom, ${alpha(C.ink950, 0.4)} 0px, ${alpha(C.ink950, 0.86)} ${STAGE.top}px, ${alpha(C.ink950, 0.86)} 100%)`,
+          background: `linear-gradient(to bottom, ${alpha(C.ink950, clarity ? 0.06 : 0.4)} ${clarity ? 130 : 0}px, ${alpha(C.ink950, 0.86)} ${STAGE.top}px, ${alpha(C.ink950, 0.86)} 100%)`,
           opacity,
         }}
       />
@@ -307,7 +339,7 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: SIDE_GAP, height: layout.header }}>
-          <div style={{ width: HEADER_MAX, flexShrink: 0 }}>
+          <div style={{ width: layout.headerMax, flexShrink: 0 }}>
             <div
               style={{
                 display: 'inline-flex',
@@ -323,9 +355,10 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
             >
               <Icon name="mortarboard" size={32} color={C.violet} strokeWidth={2} />
               <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: 2, lineHeight: 1, color: C.violet, whiteSpace: 'nowrap' }}>{badge}</span>
+              {inlineTag ? <span style={{ fontSize: 30, fontWeight: 650, color: C.textStrong, whiteSpace: 'nowrap' }}>· {cue.tag}</span> : null}
             </div>
             <div style={{ marginTop: BADGE_GAP }}>
-              <Lines f={layout.scenario} lineHeight={SCENARIO.lineHeight} color={C.muted} weight={SCENARIO.weight} />
+              <Lines f={layout.scenario} lineHeight={SCENARIO.lineHeight} color={clarity ? '#bdcee4' : C.muted} weight={SCENARIO.weight} />
             </div>
             <div style={{ marginTop: SCENARIO_GAP }}>
               <Lines f={layout.question} lineHeight={QUESTION.lineHeight} color={C.textStrong} weight={QUESTION.weight} letterSpacing={QUESTION.letterSpacing} />
@@ -333,7 +366,7 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
           </div>
           <div
             style={{
-              width: SIDE_W,
+              width: INNER - layout.headerMax - SIDE_GAP,
               flexShrink: 0,
               display: 'flex',
               flexDirection: 'column',
@@ -350,12 +383,12 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
             ) : null}
           </div>
         </div>
-        <div style={{ marginTop: HEADER_GAP, display: 'flex', flexDirection: 'column', gap: ROW_GAP }}>
+        <div style={{ marginTop: HEADER_GAP, display: 'flex', flexDirection: 'column', gap: layout.rowGap }}>
           {layout.options.map((f, i) => {
             const isAnswer = i === cue.answer;
             const isTrap = i === cue.trap;
             const enter = progress(frame, cue.from + OPTION_DELAY + i * OPTION_STEP, OPTION_IN, EASE.out);
-            const dim = isAnswer ? 1 : isTrap ? trapRowDim(reveal, trapMark, DIMMED) : base;
+            const dim = isAnswer ? 1 : isTrap ? trapRowDim(reveal, trapMark, dimmed) : base;
             const markKind = isAnswer ? 'answer' : isTrap ? 'trap' : null;
             const mark = isAnswer ? reveal : isTrap ? trapMark : 0;
             const markFrom = isAnswer ? cue.revealFrame : cue.trapFrame;
@@ -365,6 +398,7 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
                 index={i}
                 f={f}
                 box={layout.optionBox[i]}
+                padY={layout.padY}
                 enter={enter}
                 dim={dim}
                 mark={mark}
@@ -377,7 +411,7 @@ function QuestionPanel({ cue, frame, fps }: { cue: QuestionCue; frame: number; f
           })}
         </div>
       </div>
-      {cue.tag ? (
+      {cue.tag && !inlineTag ? (
         <div style={{ position: 'absolute', left: 0, right: 0, top: Math.min(STAGE.top + STAGE.height + 8, 1080 - 150), display: 'flex', justifyContent: 'center', opacity }}>
           <div
             style={{

@@ -37,14 +37,15 @@ Remotion 4 + React 19 + TypeScript. {{width}}×{{height}}, {{fps}} fps. {{trackL
 
 ## Layout rules
 - Draw ONLY inside the stage (y 190–850; use `<Stage>`; stage-local 1728×660). The top band belongs to the
-  chapter rail / exam card; captions own y 872–1046 in the videos
-  that burn them in; YouTube (-yt) videos have none on screen (YouTube shows the VTT, over the bottom of the
-  frame when the viewer turns it on), so that band is free, but keep essential text above y ≈ 900.
+  chapter rail and exam card. Reserve y 872–1046 for captions on every profile, including YouTube with VTT on.
 - The top-centre of the stage (stage-local y ≈ 0–230, x ≈ 400–1330) is where the **think prompt** and the
   **intercepted-message card** appear. Keep that area free of essential text during:
 {{keepClear}}
   E.g. keep a diagram low or small, or delay a reveal until the card has gone.
-- Text the narration points at must be ≥ 32 px (TYPE.label); pure texture (log lines) may be 22–26 px.
+- Text the narration points at must be ≥ 32 px at 1080p **after** scaling the SVG or component. Keep previously
+  revealed steps readable. Use 22–26 px only for decoration that the viewer never has to read.
+- Replace miniature panels with a short list or show one detail at a time. For code and demos, zoom at capture,
+  use short lines and show the relevant action and result together. Keep the pointer clear of the text.
 - Colour semantics: cyan = defender/system/victim, rose = attacker/critical, amber = noise/warning,
   emerald = OK/validated/«oro», sky = infrastructure, violet = exam. Video-specific meanings are in «Canon».
 - Motion: things appear on their cue, ease with EASE/progress, nothing jitters; no text overflow; everything
@@ -73,7 +74,8 @@ Remotion 4 + React 19 + TypeScript. {{width}}×{{height}}, {{fps}} fps. {{trackL
    `video/{{slug}}/out/qa/<scene-id>/`). Other agents render in parallel, so the CPU is busy: run it in the
    background if it's slow, and if Chrome times out, retry once. Open several stills with the Read tool (start,
    each cue, think/intercept moments, end) and fix overflow, overlap, unreadable text, empty frames. Iterate
-   until clean.
+   until clean. Check the densest still at 800 and 480 px wide. Check the question before and after the
+   answer and trap appear, with the caption band visible. Recompose anything that requires pausing to zoom.
 3. Report: which stills you checked, what you fixed, anything you could not solve.
 
 {{catalog}}

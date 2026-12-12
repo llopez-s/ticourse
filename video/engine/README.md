@@ -13,6 +13,69 @@ Plan de contenidos: `docs/superpowers/plans/2026-09-25-lesson-videos.md`.
 
 El vídeo del EDR (`video/edr/`) es una tubería anterior e independiente; se retira cuando se rehaga (V1).
 
+## Voz y lectura
+
+**Para todos los vídeos pendientes de grabar.** Al preparar el guion, añade `"clarity": true` al nivel
+superior de `video/<slug>/video.json`. Conserva `"music"` con la pista de biblioteca. Empieza sin `"mix"`,
+aunque uses como plantilla una ficha antigua. Los vídeos que ya tienen grabación conservan su manifiesto,
+sus archivos y su mezcla. No se vuelven a producir.
+
+### Antes de grabar
+
+1. Diseña a 1920 × 1080 y 30 fps. Comprueba el tamaño **después** de escalar componentes y SVG.
+   El texto que hay que leer debe tener al menos 32 px. Mantén visibles los pasos anteriores y reserva
+   la franja vertical de 872 a 1046 px para los subtítulos, también en YouTube.
+2. Cambia las miniaturas densas por una lista o una ampliación por pasos. En código y demos, amplía el
+   editor antes de capturar, acorta las líneas y deja a la vista tanto la acción como su resultado.
+   Comprueba que el puntero y las tarjetas no cubran datos. Ajusta el contraste de la zona que lo necesite.
+3. Revisa las escenas con `node video/engine/scripts/qa-frames.mjs --video <slug> --scene <id>`.
+   Mira el fotograma más denso a 800 y 480 px de ancho. En las preguntas comprueba la cuenta atrás,
+   las cuatro opciones y las dos explicaciones. Si la tarjeta no cabe, abrevia el texto en pantalla
+   antes de cerrar el guion. El motor avisa si el rótulo o la tarjeta invaden el espacio disponible.
+4. Escucha una toma corta con auriculares. Corrige el ruido en origen y mantén estable la distancia al
+   micrófono. Conserva el WAV original. Aplica la cadena de voz de «Masterización» una sola vez, importa
+   la grabación y corrige cortes, repeticiones y palabras perdidas antes de equilibrar los clips.
+
+### Producción
+
+Desde la raíz, con el entorno de audio activo y los clips ya corregidos, ejecuta en este orden
+
+```sh
+python video/engine/scripts/balance_voice.py --video <slug> --dry-run
+python video/engine/scripts/balance_voice.py --video <slug>
+node video/engine/scripts/produce.mjs --video <slug> --dry-run
+node video/engine/scripts/produce.mjs --video <slug>
+```
+
+El nivelador parte de las copias de `out/voice-raw/`. Al cambiar la voz, los efectos o `clarity`,
+reconstruye el timeline con la cadena completa. La última orden genera la entrega local. El flujo
+de subida privada con `--upload` sigue disponible cuando corresponda.
+
+| Ajuste aprobado | Valor inicial y revisión |
+| --- | --- |
+| Voz y entrega | Objetivo de −16 LUFS y techo de −1,5 dBTP en el MP4 decodificado. AAC a 256 kb/s. Revisa si se desvía más de 1 LU o si supera el techo. |
+| Música | −3 dB sobre la base de biblioteca. Durante cada frase baja otros 8 a 14 dB según la relación entre programa y música, con entradas y salidas suaves. Comprueba que el registro diga `bed (music)`. |
+| Efectos | −2,2 dB respecto a la biblioteca. Escucha las transiciones y los avisos que coinciden con la voz. |
+| Imagen final de YouTube | Fotogramas PNG y H.264 con CRF 15. Los borradores conservan su compresión rápida. |
+
+`produce.mjs` y `render.mjs --master` leen los mismos ajustes con `clarity`. Si una escena requiere un
+ajuste de mezcla, escucha de nuevo el episodio entero tras modificar `mix.bedDb` o `mix.sfxDb`.
+Cada valor sustituye el predeterminado en dB. Al indicar `mix.duckDb` la bajada durante la voz pasa a
+ser fija. Omite esa clave para mantener el ajuste por frase.
+
+### Antes de publicar
+
+- Compara los mismos segundos de la toma, el programa sin música (`out/<output>-premaster.mp4` en la ruta
+  por etapas) y el MP4 final, igualando a oído el volumen de la voz. Incluye la frase más baja, la más
+  fuerte, un silencio, una transición y el cierre. Escucha consonantes, respiraciones y posibles cambios
+  bruscos de música. Si se perdió una palabra o la toma satura, recupera el original o vuelve a grabar.
+- Reproduce inicio, centro y final. Contrasta los fotogramas de prueba con el vídeo, especialmente el código
+  pequeño, las demostraciones y las respuestas. Si faltan detalles, recupera la diapositiva o repite la
+  captura con más zoom. Comprueba la sincronía de voz, gestos y rótulos, la duración y las marcas del VTT
+  con los subtítulos activados. En YouTube el VTT se entrega aparte.
+- Anota los tiempos revisados, LUFS y pico real del MP4, cualquier excepción y su motivo. Resuelve los
+  avisos y repite la comprobación de los tramos afectados antes de publicar.
+
 ## Qué pone cada vídeo
 
 ```
@@ -238,7 +301,7 @@ con los términos del examen en inglés; el motor no traduce nada. Diseño:
   | `countdownMs` | el silencio tras el audio del segmento, entre 4000 y 7000 (5000 si falta) |
   | `revealAt` | cue (`{reveal-1}`) de un segmento **posterior de la misma escena**: ahí se marca la correcta |
   | `trapAt` | opcional; cue posterior donde se marca la trampa. Por defecto, `revealAt`; nunca antes de `revealAt` |
-| `tag` | opcional; rótulo que el motor dibuja bajo el panel, **por encima del velo** (p. ej. «pregunta tipo test · ejemplo» en «Redes y ENS»). Un rótulo dibujado por la escena queda apagado por el velo: se pone aquí |
+| `tag` | opcional; rótulo que con `clarity` va junto al objetivo y en el formato anterior bajo el panel, **por encima del velo** (p. ej. «pregunta tipo test · ejemplo» en «Redes y ENS»). Un rótulo dibujado por la escena queda apagado por el velo: se pone aquí |
 
   Los textos pasan el mismo filtro de símbolos prohibidos que las tarjetas de examen (sin flechas ni emoji).
 - **Reglas de `analyzeNarration`:**
@@ -729,13 +792,11 @@ Dos pasos opcionales, en Python (venv de Chatterbox con `pip install pedalboard 
   pasó de 3,3 a 0,3 LU entre frases. Guarda los clips del importador en `out/voice-raw/` y siempre parte de ellos
   (se puede repetir; un clip reimportado después con `--only` se toma como nuevo). Mantiene la alineación (quita el
   retardo de LAME, 1105 muestras) y actualiza `bytes` en `tts/<id>.json`.
-- **`video.json` → `"mix"`** (opcional): `bedDb` sube la música sobre su nivel por defecto, `duckDb` es cuánto baja
-  mientras se habla (por defecto 6) y `sfxDb` sube todos los efectos (los aplica `build-timeline`). Lidia oyó la voz
-  «muy por encima de música y efectos» en vlan-arcedo; trama-arcedo usa `{ "bedDb": 2, "duckDb": 3, "sfxDb": 4 }`.
-- **`scripts/master_mix.py`**, sobre el MP4 ya renderizado: añade un **ambiente** generado aquí, lleva el programa a
-  **−14 LUFS** (YouTube) y limita el pico real a **−1 dBTP** (detección 4× sin latencia). El vídeo se copia tal cual;
-  el audio sale en AAC 192 kbps. Lo que cuenta es el archivo entregado: **mide el MP4 ya codificado** (el AAC puede
-  subir el pico por encima del PCM) y, si pasa de −1 dBTP, vuelve a limitar con el techo más bajo lo que se pasó,
+- **`scripts/master_mix.py`** usa los valores de [Voz y lectura](#voz-y-lectura) con `--clarity` en ambas
+  etapas. En proyectos anteriores sin esa opción, los valores por defecto son −14 LUFS, −1 dBTP, AAC a
+  192 kb/s y 6 dB de atenuación durante la voz. Se conserva la imagen del render en el MP4 final.
+  El motor mide el MP4 ya codificado porque el AAC puede subir el pico por encima del PCM. Si supera
+  el techo del perfil, vuelve a limitar reduciendo el techo tanto como se pasó,
   más 0,1 dB (`next_ceiling`, hasta 3 pasadas).
 
   **En paralelo con el render:** `render.mjs --video <slug> --master [--bed-db <n>]` saca primero la mezcla de audio
@@ -869,6 +930,10 @@ node video/engine/scripts/fix-recording.mjs --video <slug> [--kinds safe|all|lat
 #     que conserva la parte buena es una conjetura: se escuchan; --kinds all los arregla igualmente). Cada clip se
 #     intenta una vez (fixes-applied.json). Lo que NO hace:
 #     palabras dichas en otro orden que el guion (se edita el texto de narration.json: manda lo grabado) ni pausas largas.
+
+# 6a. En vídeos nuevos con clarity, después de corregir las tomas y antes de producir
+python video/engine/scripts/balance_voice.py --video <slug> --dry-run
+python video/engine/scripts/balance_voice.py --video <slug>
 
 # 6b. Con la voz ya importada, la cadena entera en un solo comando (para en el primer error y dice cómo retomar):
 #     audio (timeline + verify-voice) → program (WAV del programa) → master1 → frames → master2 → report

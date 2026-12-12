@@ -85,17 +85,39 @@ def chapter_starts(timeline):
     return starts
 
 
-def speech_mask(timeline, n):
-    """1 where the narrator or the adversary speaks (with 150 ms margins), 0 elsewhere."""
-    fps = timeline["fps"]
-    mask = np.zeros(n)
+def speech_spans(timeline):
     spans = [(seg["from"], seg["from"] + seg.get("audioFrames", seg["durationInFrames"])) for seg in timeline["segments"]]
     for i in timeline.get("intercept", []):
         if "audioFrom" in i:
             spans.append((i["audioFrom"], i["audioFrom"] + i["audioFrames"]))
-    for a, b in spans:
+    return spans
+
+
+def speech_mask(timeline, n):
+    """1 where the narrator or the adversary speaks (with 150 ms margins), 0 elsewhere."""
+    fps = timeline["fps"]
+    mask = np.zeros(n)
+    for a, b in speech_spans(timeline):
         mask[max(0, int((a / fps - 0.15) * SR)) : min(n, int((b / fps + 0.15) * SR))] = 1.0
     return mask
+
+
+def phrase_duck_db(timeline, prog, bed):
+    """One gain per phrase, including voiced inserts. Use the louder reduction across short pauses."""
+    samples_per_frame = SR / timeline["fps"]
+    envelope = np.zeros(len(prog))
+    for start, end in speech_spans(timeline):
+        a, b = max(0, round(start * samples_per_frame)), min(len(prog), round(end * samples_per_frame))
+        if b <= a:
+            continue
+        voice_power = np.mean(np.square(prog[a:b]))
+        bed_power = np.mean(np.square(bed[a:b]))
+        gap = 10 * np.log10((voice_power + 1e-12) / (bed_power + 1e-12))
+        # With the preset's -3 dB bed, 8..14 dB here is 5..11 dB below the former 6 dB duck.
+        reduction = np.clip(19.0 - gap, 8.0, 14.0)
+        region = envelope[max(0, a - int(.22 * SR)):b + int(.32 * SR)]
+        np.maximum(region, reduction, out=region)
+    return smooth(envelope, 400)
 
 
 def smooth(x, ms):
@@ -465,9 +487,15 @@ def premaster(prog, timeline, meter, target=-14.0, bed_style="story", bed_db=0.0
         if bed_style == "music" and music is None:
             raise ValueError('bed style "music" needs the track (--music)')
         bed = music_bed(timeline, n, music) if bed_style == "music" else BED_STYLES[bed_style](timeline, n)
-        # The bed BED_UNDER_LU under the program, then 6 dB lower while anyone speaks.
+        # Calibrate the bed first. A numeric duck_db is a fixed reduction during speech.
         bed *= 10 ** ((prog_lufs - BED_UNDER_LU[bed_style] + bed_db - meter.integrated_loudness(bed)) / 20)
-        duck = 10 ** (-duck_db * smooth(speech_mask(timeline, n), 250) / 20)
+        if duck_db is None:
+            reduction = phrase_duck_db(timeline, prog, bed)
+            print(f"  speech: adaptive music reduction up to {np.max(reduction):.1f} dB")
+        else:
+            reduction = duck_db * smooth(speech_mask(timeline, n), 250)
+        duck = 10 ** (-reduction / 20)
+        del reduction
         bed *= duck[:, None]
         print(f"  bed ({bed_style}): {meter.integrated_loudness(bed):.1f} LUFS ({meter.integrated_loudness(bed) - prog_lufs:+.1f} LU vs program)")
         mix = prog + bed
@@ -491,7 +519,7 @@ def auto_level(unlimited, ceiling, max_gr_db, max_active_pct, floor_db, step_db=
         drop = min(drop + step_db, floor_db)
 
 
-def deliver(unlimited, video_in, out, meter, ffmpeg, tmp, ceiling_db=-1.0, auto=None):
+def deliver(unlimited, video_in, out, meter, ffmpeg, tmp, ceiling_db=-1.0, auto=None, bitrate="192k"):
     """Stage 2, the light one: limit, encode AAC next to the untouched video stream, and check the delivered
     MP4. AAC can push the true peak past the PCM limiter's ceiling, so the MP4 is decoded and measured, and
     limited again with a lower ceiling if it overshot (up to 3 passes). Returns the limited PCM. With `auto`
@@ -512,7 +540,7 @@ def deliver(unlimited, video_in, out, meter, ffmpeg, tmp, ceiling_db=-1.0, auto=
         sf.write(mastered, mix, SR, subtype="PCM_24")
         subprocess.run(
             [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", video_in, "-i", mastered,
-             "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out],
+             "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", bitrate, "-shortest", out],
             check=True,
         )
         delivered = read_audio(ffmpeg, out, tmp, "check.wav")
@@ -539,14 +567,15 @@ def main():
     ap.add_argument("--premaster", help="stage 2 only: a premaster written by stage 1")
     ap.add_argument("--timeline")
     ap.add_argument("--out")
-    ap.add_argument("--target", type=float, default=-14.0)
-    ap.add_argument("--ceiling", type=float, default=-1.0)
+    ap.add_argument("--clarity", action="store_true", help="new lessons: quieter music, adaptive ducking, -16 LUFS, -1.5 dBTP, AAC 256k")
+    ap.add_argument("--target", type=float)
+    ap.add_argument("--ceiling", type=float)
     ap.add_argument("--no-auto-level", action="store_true", help="deliver at exactly --target even if the limiter has to work hard")
     ap.add_argument("--max-gr", type=float, default=1.2, help="auto-level: the most the limiter may take off a peak, dB")
     ap.add_argument("--max-active", type=float, default=1.5, help="auto-level: the most % of the time the limiter may be working")
     ap.add_argument("--auto-floor", type=float, default=4.0, help="auto-level: the most the programme may be lowered, dB")
-    ap.add_argument("--bed-db", type=float, default=0.0, help="raise/lower the ambient bed from its default level")
-    ap.add_argument("--duck-db", type=float, default=6.0, help="how far the bed drops while someone speaks (video.json mix.duckDb)")
+    ap.add_argument("--bed-db", type=float, help="raise/lower the ambient bed from its default level")
+    ap.add_argument("--duck-db", type=float, help="how far the bed drops while someone speaks (video.json mix.duckDb)")
     ap.add_argument("--no-bed", action="store_true")
     ap.add_argument("--bed-style", choices=sorted(BED_STYLES), default="story", help="story (default): moving chords that react to the timeline; pad: the first, one chord per chapter; music: a library track (--music) re-arranged to the story")
     ap.add_argument("--music", help="bed style music: the library track (any file ffmpeg reads)")
@@ -554,6 +583,14 @@ def main():
     ap.add_argument("--excerpt", help="start:end seconds of the master to also write as WAV")
     ap.add_argument("--excerpt-out")
     args = ap.parse_args()
+    if args.target is None:
+        args.target = -16.0 if args.clarity else -14.0
+    if args.ceiling is None:
+        args.ceiling = -1.5 if args.clarity else -1.0
+    if args.bed_db is None:
+        args.bed_db = -3.0 if args.clarity else 0.0
+    if args.duck_db is None and not args.clarity:
+        args.duck_db = 6.0
     stage1 = bool(args.audio_in or args.premaster_out)
     stage2 = bool(args.premaster)
     if stage1 and not (args.audio_in and args.premaster_out and args.timeline):
@@ -582,7 +619,7 @@ def main():
                 print(f"  premaster -> {args.premaster_out}")
                 return
         auto = None if args.no_auto_level else {"max_gr": args.max_gr, "max_active": args.max_active, "floor": args.auto_floor}
-        mix = deliver(unlimited, args.video_in, args.out, meter, args.ffmpeg, tmp, args.ceiling, auto)
+        mix = deliver(unlimited, args.video_in, args.out, meter, args.ffmpeg, tmp, args.ceiling, auto, bitrate="256k" if args.clarity else "192k")
         if args.excerpt and args.excerpt_out:
             a, b = (float(v) for v in args.excerpt.split(":"))
             sf.write(args.excerpt_out, mix[int(a * SR) : int(b * SR)], SR, subtype="PCM_16")

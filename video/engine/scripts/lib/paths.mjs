@@ -68,6 +68,9 @@ export function checkManifest(manifest, file, slug) {
       throw new Error(`${file}: "${key}" must match ${pattern}`);
     }
   }
+  if (manifest.clarity !== undefined && typeof manifest.clarity !== 'boolean') {
+    throw new Error(`${file}: "clarity" must be a boolean`);
+  }
   // YouTube topic tags (youtube-meta.mjs): they replace the lexicon terms, which are pronunciation keys, not topics.
   if (manifest.tags !== undefined) {
     const ok = Array.isArray(manifest.tags) && manifest.tags.every((t) => typeof t === 'string' && t.trim() && t.length <= 60 && !t.includes(','));

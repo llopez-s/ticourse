@@ -26,6 +26,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { masterArgs, imageArgs } from './lib/delivery.mjs';
 import { checkTimelineFresh } from './lib/freshness.mjs';
 import { acquireHeavyLock } from './lib/heavy-lock.mjs';
 import { COMPOSITION, ENGINE_DIR, MANIFEST, PATHS, POSTER_STILL, REPO_ROOT, SCRIPTS_DIR, VIDEO, isMainModule } from './lib/paths.mjs';
@@ -141,6 +142,10 @@ async function main() {
   if (master && draft) throw new Error('--master is for the final render, not a --draft');
   const music = master ? musicTrack(MANIFEST, undefined, { generatedBed: values['generated-bed'] }) : null;
   const py = master ? masterPython(music) : null;
+  const bedOverride = values['bed-db'] === undefined ? undefined : Number(values['bed-db']);
+  if (bedOverride !== undefined && !Number.isFinite(bedOverride)) throw new Error('Invalid --bed-db');
+  // Older direct renders used just the explicit flag. Preserve those mixes.
+  const mix = masterArgs(MANIFEST.clarity ? MANIFEST : {}, bedOverride);
   const fresh = checkTimelineFresh();
   if (!fresh.ok) {
     console.error('render.mjs: refusing to render:');
@@ -177,13 +182,10 @@ async function main() {
     COMPOSITION,
     out,
     '--codec=h264',
-    `--crf=${draft ? 30 : PROFILE.crf}`,
-    `--x264-preset=${draft ? 'veryfast' : PROFILE.x264Preset}`,
+    ...imageArgs(PROFILE, draft, MANIFEST.clarity),
     '--pixel-format=yuv420p',
     '--audio-codec=aac',
     '--audio-bitrate=96K',
-    '--image-format=jpeg',
-    '--jpeg-quality=92',
     `--concurrency=${concurrency}`,
     '--enforce-audio-track',
     ...(draft ? ['--scale=0.5'] : []),
@@ -204,7 +206,7 @@ async function main() {
         console.log(`\n== audio: program rendered in ${((Date.now() - t0) / 1000).toFixed(0)} s; premastering while the frames render`);
         const pre = await spawnAsync(py, [
           path.join(SCRIPTS_DIR, 'master_mix.py'), '--audio-in', paths.program, '--timeline', PATHS.timeline,
-          '--premaster-out', paths.premaster, '--ffmpeg', ffmpegBinary(), ...(values['bed-db'] ? ['--bed-db', values['bed-db']] : []),
+          '--premaster-out', paths.premaster, '--ffmpeg', ffmpegBinary(), ...mix.program,
           ...(music ? ['--bed-style', 'music', '--music', music] : []),
         ]);
         if (pre.status !== 0) throw new Error(`master_mix stage 1 failed (exit ${pre.status}): ${pre.stderr.trim().slice(-600)}`);
@@ -275,7 +277,7 @@ async function main() {
     // The light stage: limit, AAC next to the untouched video stream, delivered-peak check.
     console.log('\n== master (stage 2)');
     const t0 = Date.now();
-    const fin = spawnSync(py, [path.join(SCRIPTS_DIR, 'master_mix.py'), '--video-in', out, '--premaster', paths.premaster, '--out', paths.final, '--ffmpeg', ffmpegBinary()], {
+    const fin = spawnSync(py, [path.join(SCRIPTS_DIR, 'master_mix.py'), '--video-in', out, '--premaster', paths.premaster, '--out', paths.final, '--ffmpeg', ffmpegBinary(), ...mix.delivery], {
       cwd: REPO_ROOT, stdio: 'inherit', windowsHide: true,
     });
     if (fin.status !== 0) throw new Error(`master_mix stage 2 failed (exit ${fin.status})`);

@@ -448,3 +448,13 @@ test('unión .cache: en un worktree sin ella el paso audio no arranca y dice có
   const later = resolve({ ...healthyFiles(), [mainCache]: 'x' }, { from: 'program' });
   assert.deepEqual(later.errors.filter((e) => /\.cache/.test(e)), []);
 });
+
+test('clarity reaches both mastering passes, with overrides only on the music pass', () => {
+  const video = { ...MANIFEST, slug: SLUG, clarity: true, mix: { bedDb: 0, duckDb: 9 } };
+  const steps = planSteps({ repoRoot: REPO, video, options: opts(), tools: tools(), env: {} });
+  const args = (id) => steps.find((s) => s.id === id).args;
+  assert.deepEqual(args('master1').slice(-5), ['--clarity', '--bed-db', '0', '--duck-db', '9']);
+  assert.ok(args('master2').includes('--clarity'));
+  assert.ok(!args('master2').includes('--duck-db'));
+  assert.ok(!args('master2').includes('--bed-db'));
+});

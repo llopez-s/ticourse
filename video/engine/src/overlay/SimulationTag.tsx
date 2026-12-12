@@ -1,5 +1,5 @@
 import { useCurrentFrame } from 'remotion';
-import { useTimeline } from '../timeline/context';
+import { useClarity, useTimeline } from '../timeline/context';
 import type { ExamCue } from '../timeline/types';
 import { C, FONT, LAYOUT, RADIUS, TYPE } from '../theme/tokens';
 import { simulationTagOpacity } from './ExamCueLayer';
@@ -12,6 +12,7 @@ const HEIGHT = 40;
 
 /** The pill on its own, top-right, centred on the chrome row. */
 export function SimulationPill({ opacity = 1, label = SIMULATION_LABEL }: { opacity?: number; label?: string }) {
+  const clarity = useClarity();
   return (
     <div
       style={{
@@ -28,10 +29,10 @@ export function SimulationPill({ opacity = 1, label = SIMULATION_LABEL }: { opac
         background: C.ink850,
         border: `2px solid ${C.ink700}`,
         fontFamily: FONT.sans,
-        fontSize: TYPE.micro,
+        fontSize: clarity ? 27 : TYPE.micro,
         fontWeight: 600,
         lineHeight: 1,
-        color: C.muted,
+        color: clarity ? '#bdcee4' : C.muted,
         whiteSpace: 'nowrap',
         opacity,
       }}

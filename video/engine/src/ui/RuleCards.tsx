@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
+import { useClarity } from '../timeline/context';
 import { C, FONT, RADIUS, alpha } from '../theme/tokens';
 import { progress, pulse, springIn } from '../theme/motion';
 import { DIM, FOCUS_TEXT, dimStyle, focusWeights } from './Focus';
@@ -58,6 +59,7 @@ export function RuleCards({
   fps?: number;
   style?: CSSProperties;
 }) {
+  const clarity = useClarity();
   const current = useCurrentFrame();
   const { fps: configFps } = useVideoConfig();
   const frame = frameProp ?? current;
@@ -82,7 +84,8 @@ export function RuleCards({
         const slot = progress(frame, slotAt + i * 4, 12);
         const p = springIn(frame, fps, r.at - 4, { damping: 16 });
         const lit = Math.min(1, p * 1.3);
-        const d = Math.max(dims[i] * lit, allDim);
+        // Keep completed rules readable (74% opacity) while the next rule is in focus.
+        const d = Math.max(dims[i] * lit, allDim) * (clarity ? 0.43 : 1);
         const hot = weights[i];
         const glow = hot * (0.75 + 0.25 * pulse(frame, fps, 0.5));
         const sub = r.sub === undefined ? [] : Array.isArray(r.sub) ? (r.sub as ReactNode[]) : [r.sub as ReactNode];

@@ -76,6 +76,20 @@ def story_timeline():
 
 @unittest.skipIf(SKIP, SKIP)
 class MasterMixTest(unittest.TestCase):
+    def test_phrase_duck_uses_local_levels_and_covers_inserts_without_changing_time(self):
+        sr = master_mix.SR
+        prog = np.full((8 * sr, 2), 0.2)
+        bed = np.full_like(prog, 0.01)
+        bed[4 * sr:] = 0.18
+        timeline = {"fps": 30, "segments": [{"from": 30, "audioFrames": 60, "durationInFrames": 90}],
+                    "intercept": [{"audioFrom": 150, "audioFrames": 60}]}
+        gain = master_mix.phrase_duck_db(timeline, prog, bed)
+        self.assertEqual(len(gain), len(prog))
+        self.assertAlmostEqual(gain[2 * sr], 8)
+        self.assertAlmostEqual(gain[6 * sr], 14)
+        self.assertAlmostEqual(gain[4 * sr], 0)
+        self.assertLess(np.max(np.abs(np.diff(gain))), 0.001)
+
     def test_smooth_matches_a_moving_average(self):
         x = np.zeros(master_mix.SR)
         x[20000:21000] = 1.0
