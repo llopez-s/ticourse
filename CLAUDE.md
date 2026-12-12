@@ -559,10 +559,14 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   2026-10-16 with the quiet master. V13 (`5pGLeaGeT7c`), V15 (`Xbd_x8mOAqc`), V16 (`64jGEA0_ttM`) and V17 (`HzzY9C4cDNw`)
   were also uploaded again with the quiet master and published on 2026-10-16/17. Their lessons,
   `content.test.ts` and canon registries point at these public uploads (verified with the YouTube API on 2026-10-18).
+  **Unrecorded lessons only.** Follow [Voz y lectura](video/engine/README.md#voz-y-lectura) when preparing
+  each new manifest. Set `"clarity": true` before recording, keep `"music"` and omit legacy `"mix"` overrides.
+  Check text after scaling at 800 and 480 px with captions. Leave already recorded videos and manifests untouched.
   **Mastering** (Python, venv + `pedalboard pyloudnorm librosa soundfile scipy`): `scripts/master_voice.py`
-  on the narrator's WAV *before* `import-recording` (time-aligned EQ/de-ess/compression, no denoise) and
-  `scripts/master_mix.py` on the rendered MP4 (the library track «Go On Going - Stayloose.mp3» ducked under
-  speech, about −15 LUFS delivered, −1.5 dBTP); see the engine README «Masterización». **Every `video.json` needs
+  on the narrator's WAV *before* `import-recording` (time-aligned EQ/de-ess/compression, no denoise).
+  After fixing the clips run `scripts/balance_voice.py --video <slug>` before `produce.mjs`. Check the same
+  quiet and loud passages before and after the adaptive music mix, then check captions, sync and the decoded
+  delivery (target −16 LUFS, true peak ≤ −1.5 dBTP). **Every `video.json` needs
   `"music"`**: without it `master_mix` falls back to its generated ambient bed, which sounded like background noise
   and lowered the voice to −18 LUFS (V47, AP01–AP04, first V49/V50 masters, 2026-10-22), so `render.mjs --master`
   now refuses to run (`--generated-bed` overrides) and a hand-run stage 1 warns. In a git worktree, run `render.mjs` with

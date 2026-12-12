@@ -162,8 +162,8 @@ y los diagramas funcionan; lo que más ayuda es que quien lo ve sepa qué va a a
 5. **El adversario trae un error concreto** que la explicación corrige; si solo repite la historia, sobra.
 6. **Cierre: tres reglas prácticas y una sola acción siguiente** (una pregunta, un laboratorio o la lección
    siguiente).
-7. **El mismo volumen en todos los episodios:** `master_mix.py`, −14 LUFS y −1 dBTP medidos sobre el MP4 ya
-   codificado.
+7. **Volumen de los próximos episodios.** Equilibrar la voz antes de mezclar y comprobar el objetivo de
+   −16 LUFS y el techo de −1,5 dBTP en el MP4 final según [Voz y lectura](../../../video/engine/README.md#voz-y-lectura).
 
 #### Vocabulario de etiquetas de emoción
 
@@ -6183,6 +6183,11 @@ escalera (decisión 7)?
 
 ### Orden de trabajo (desde V5b, 2026-10-01)
 
+**Vídeos pendientes de grabar.** Al preparar cada `video.json`, activar `"clarity": true` y conservar
+la pista `"music"`. Aplicar [Voz y lectura](../../../video/engine/README.md#voz-y-lectura) aunque una
+ficha antigua recomiende otra mezcla. Partir sin `"mix"`. Comprobar el texto a 800 y 480 px de ancho,
+las preguntas desplegadas y el espacio de subtítulos antes de grabar. Dejar intactos los vídeos ya grabados.
+
 Sale de lo que costó V5: tres versiones de la hoja de grabación y dos frases regrabadas porque el canon de los
 vídeos publicados vivía solo en sus datos en pantalla; cuatro horas de escenas con tres agentes y Whisper peleando
 por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados siguen más abajo.
@@ -6272,9 +6277,9 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
    - **Palabra sin duración dentro de un clip** (vlan-arcedo s08-03, «la misma VLAN»: «VLAN» quedó con 0 ms y no se
      oye en el vídeo publicado). Antes de producir, busca en `tts/<id>.json` palabras de 0 ms que no sean fantasmas
      de Whisper y compara el principio y el final de cada clip con el guion.
-   - **Equilibrar la voz** (desde 2026-11-25, Lidia: «volúmenes mejor balanceados»): con los arreglos hechos,
-     `balance_voice.py --video <slug>` (README del motor, «Masterización») y, en `video.json`, `"mix"` para que la
-     música y los efectos no queden muy por debajo de la voz.
+   - **Equilibrar la voz.** Con los arreglos hechos, revisar `balance_voice.py --video <slug> --dry-run`
+     y repetir sin `--dry-run` antes de producir. Escuchar las frases más débiles y más fuertes. Reservar
+     `"mix"` para excepciones comprobadas de oído. Sin `duckDb`, la música baja según cada frase.
 7. **Render, YouTube y lección.** Desde el 2026-10-26 los pasos 6–7 hasta el MP4 masterizado son un solo comando,
    `node video/engine/scripts/produce.mjs --video <slug>` (audio → WAV del programa → master 1 → fotogramas → master 2 →
    resumen), que se para en el primer error y dice con qué `--from` retomar; `--upload` añade metadatos y subida privada.
@@ -6283,7 +6288,9 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
    Antes de renderizar, `video.json` lleva `"music": "Go On Going - Stayloose.mp3"`
    (desde el 2026-10-22 `render.mjs --master` se para sin ella: el ambiente generado sonaba a ruido y bajaba la voz
    a −18 LUFS en V47 y AP01–AP04; README del motor, «Masterización»). El registro tiene que decir `bed (music)` y el
-   MP4 salir hacia −15/−16 LUFS. La miniatura no la renderizan los constructores de escenas: se mira entera antes de
+   MP4 apuntar a −16 LUFS con techo de −1,5 dBTP. Comparar los mismos pasajes antes y después, revisar
+   texto pequeño, sincronía y VTT con el reproductor y anotar tiempos y niveles antes de publicar.
+   La miniatura no la renderizan los constructores de escenas: se mira entera antes de
    subir (la de V48 se salía por el borde derecho). `render.mjs --master`; `youtube-meta.mjs` (las etiquetas de tema salen de
    `video.json` → `"tags"`); subida con Lidia (ella arrastra el MP4, que pasa del límite de 10 MB de las herramientas
    del navegador, y la miniatura si el navegador integrado no puede elegir archivos) o, desde el 2026-10-05, por la

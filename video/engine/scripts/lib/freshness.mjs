@@ -12,6 +12,9 @@ export function checkTimelineFresh({ requireAudio = true, timelinePath = PATHS.t
   const problems = [];
   if (!existsSync(timelinePath)) return { ok: false, problems: [`${timelinePath} does not exist`], timeline: null };
   const timeline = parseJsonText(readFileSync(timelinePath, 'utf8'), timelinePath);
+  if (Boolean(timeline.clarity) !== Boolean(PATHS.manifest.clarity)) {
+    problems.push(`video.json clarity changed — run: ${AUDIO_CMD}`);
+  }
   if (requireAudio && timeline.mode !== 'audio') {
     problems.push(`timeline.json is in "${timeline.mode}" mode — run: ${AUDIO_CMD}`);
     return { ok: false, problems, timeline };

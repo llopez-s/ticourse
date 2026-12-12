@@ -240,6 +240,8 @@ export async function buildTimeline(options = {}) {
     adversary: MANIFEST.adversary ?? null,
     examBadge: MANIFEST.examBadge ?? null,
     simulationLabel: MANIFEST.simulationLabel ?? null,
+    clarity: MANIFEST.clarity ?? false,
+    mix: MANIFEST.mix,
     fullAudio: false,
     tailMs: TIMING.speechTailMs,
     write: true,
@@ -493,7 +495,7 @@ export async function buildTimeline(options = {}) {
       const mapErrors = sfxMapErrors(sources.narration.sfx, cues, sfxLibrary, opts.sfxDir);
       errors.push(...mapErrors);
       if (!mapErrors.length) {
-        sfx = placeSfx({ scenes, cues, exam, intercept, map: sources.narration.sfx, library: sfxLibrary, fps, transitionFrames: TIMING.transitionFrames, gainDb: Number.isFinite(MANIFEST.mix?.sfxDb) ? MANIFEST.mix.sfxDb : 0 });
+        sfx = placeSfx({ scenes, cues, exam, intercept, map: sources.narration.sfx, library: sfxLibrary, fps, transitionFrames: TIMING.transitionFrames, gainDb: Number.isFinite(opts.mix?.sfxDb) ? opts.mix.sfxDb : opts.clarity ? -2.2 : 0 });
       }
     } catch (err) {
       errors.push(err.message);
@@ -503,6 +505,7 @@ export async function buildTimeline(options = {}) {
   const timeline = {
     mode,
     sourceHash: hash,
+    ...(opts.clarity ? { clarity: true } : {}),
     fps,
     width: storyboard.width ?? 1920,
     height: storyboard.height ?? 1080,

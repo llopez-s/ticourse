@@ -16,6 +16,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { masterArgs } from './delivery.mjs';
 import { profileFor } from './profiles.mjs';
 
 export const ALL_STEPS = Object.freeze(['audio', 'program', 'master1', 'frames', 'master2', 'report']);
@@ -324,11 +325,7 @@ export function planSteps({ repoRoot, video, options, tools, env }) {
   const p = outPaths(repoRoot, video.slug, video.output);
   const script = (name) => path.join(p.scripts, name);
   const bed = tools.music ? ['--bed-style', 'music', '--music', tools.music] : [];
-  // video.json "mix": how loud the music sits under the voice (bedDb: dB over its default; duckDb: how far it drops while she speaks).
-  const mix = [
-    ...(Number.isFinite(video.mix?.bedDb) ? ['--bed-db', String(video.mix.bedDb)] : []),
-    ...(Number.isFinite(video.mix?.duckDb) ? ['--duck-db', String(video.mix.duckDb)] : []),
-  ];
+  const mix = masterArgs(video);
   const ffmpeg = tools.ffmpeg ?? '<ffmpeg>'; // sin ffmpeg resolveTools ya dio error: el plan solo sirve para comprobar requisitos
   const recording = isRecordingVoice(video.voice);
   const base = { cwd: repoRoot, env, requires: [], requiresAny: [], expects: [], lock: false, pre: null };
@@ -337,14 +334,14 @@ export function planSteps({ repoRoot, video, options, tools, env }) {
     program: { cmd: 'node', args: [script('render-audio.mjs'), '--video', video.slug, '--out', p.program], requires: [p.timeline], expects: [p.program] },
     master1: {
       cmd: 'python',
-      args: [script('master_mix.py'), '--audio-in', p.program, '--timeline', p.timeline, '--premaster-out', p.premasterWav, '--ffmpeg', ffmpeg, ...bed, ...mix],
+      args: [script('master_mix.py'), '--audio-in', p.program, '--timeline', p.timeline, '--premaster-out', p.premasterWav, '--ffmpeg', ffmpeg, ...bed, ...mix.program],
       requires: [p.program],
       expects: [p.premasterWav],
     },
     frames: { cmd: 'node', args: [script('render.mjs'), '--video', video.slug, '--concurrency', String(options.concurrency)], expects: [p.mp4, p.poster] },
     master2: {
       cmd: 'python',
-      args: [script('master_mix.py'), '--video-in', p.premasterMp4, '--premaster', p.premasterWav, '--out', p.mp4, '--ffmpeg', ffmpeg, ...bed, '--timeline', p.timeline],
+      args: [script('master_mix.py'), '--video-in', p.premasterMp4, '--premaster', p.premasterWav, '--out', p.mp4, '--ffmpeg', ffmpeg, ...bed, '--timeline', p.timeline, ...mix.delivery],
       requires: [p.premasterWav],
       requiresAny: [[p.mp4, p.premasterMp4]],
       // El render crudo se aparta a -premaster.mp4 y el master toma el nombre final (ver decideVideoSource).

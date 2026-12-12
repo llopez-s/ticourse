@@ -70,6 +70,7 @@ function readManifest(slug) {
   if (!existsSync(file)) throw new UsageError(`no existe ${file}: ¿está bien el slug «${slug}»?`);
   const manifest = JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, ''));
   for (const key of ['slug', 'output', 'profile']) if (typeof manifest[key] !== 'string' || !manifest[key]) throw new UsageError(`${file}: "${key}" debe ser un texto no vacío`);
+  if (manifest.clarity !== undefined && typeof manifest.clarity !== 'boolean') throw new UsageError(`${file}: "clarity" debe ser un booleano`);
   if (manifest.slug !== slug) throw new UsageError(`${file}: slug «${manifest.slug}» no coincide con su carpeta «${slug}»`);
   return manifest;
 }
@@ -171,6 +172,11 @@ function report(step, run) {
   } else {
     console.log('  sonoridad  no medida en esta tanda (master_mix etapa 2 no corrió aquí)');
   }
+  if (video.clarity) {
+    if (master.deliveredLufs !== null && Math.abs(master.deliveredLufs + 16) > 1) console.log('  aviso      revisa el nivel de voz y el limitador (referencia −16 LUFS)');
+    if (master.deliveredTruePeak > -1.5 && master.deliveredTruePeak !== null) console.log('  aviso      pico real superior a −1,5 dBTP');
+    console.log('  revisión   comprueba voz, música, texto pequeño y VTT en el MP4 según video/engine/README.md (Voz y lectura)');
+  }
   if (master.generatedBed) console.log('  AVISO      se usó el fondo generado, no la música de biblioteca: suena a ruido de fondo y baja la voz. Repite con la música (video.json "music")');
   for (const w of master.warnings) console.log(`  aviso      master_mix: ${w}`);
   if (render.sync) console.log(`  sincronía  ${render.sync.replace(/^A\/V sync:\s*/, '')}`);
@@ -215,7 +221,7 @@ async function main() {
   const manifest = readManifest(options.video);
   const p = outPaths(REPO_ROOT, options.video, manifest.output);
   const narration = nodeFs.exists(p.narration) ? nodeFs.readJson(p.narration) : null;
-  const video = { slug: options.video, output: manifest.output, profile: manifest.profile, music: manifest.music, mix: manifest.mix, voice: narration?.voice };
+  const video = { slug: options.video, output: manifest.output, profile: manifest.profile, music: manifest.music, mix: manifest.mix, clarity: manifest.clarity, voice: narration?.voice };
   const mainRoot = findMainRoot(REPO_ROOT);
   const selected = selectStepIds(options);
 

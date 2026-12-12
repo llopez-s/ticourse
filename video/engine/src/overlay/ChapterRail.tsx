@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useCurrentFrame } from 'remotion';
 import { TRANSITION_FRAMES } from '../timeline/load';
-import { useTimeline } from '../timeline/context';
+import { useClarity, useTimeline } from '../timeline/context';
 import type { SceneTiming } from '../timeline/types';
 import { EASE, progress } from '../theme/motion';
 import { C, FONT, LAYOUT, TYPE } from '../theme/tokens';
@@ -49,8 +49,8 @@ const MAX_TITLE_WIDTH = 1000 - 24 - TEXT_LEFT;
 const TITLE_ADVANCE = 0.56;
 
 /** A title's font size: TITLE_SIZE, or smaller when a long one (35+ characters) would run into the exam card zone. */
-export function titleSize(text: string): number {
-  return Math.min(TITLE_SIZE, Math.floor(MAX_TITLE_WIDTH / (TITLE_ADVANCE * Math.max(1, [...text].length))));
+export function titleSize(text: string, maximum = TITLE_SIZE): number {
+  return Math.min(maximum, Math.floor(MAX_TITLE_WIDTH / (TITLE_ADVANCE * Math.max(1, [...text].length))));
 }
 
 /** 0→1 over the scene transition: the outgoing text leaves in the first 60 %, the incoming arrives in the last 60 %. */
@@ -62,16 +62,17 @@ function swap(t: number): { out: number; in: number } {
 }
 
 function ChapterLine({ text, opacity, dy }: { text: string; opacity: number; dy: number }) {
+  const size = useClarity() && text.length <= 42 ? 27 : LABEL_SIZE;
   return (
     <div
       style={{
         position: 'absolute',
         left: TEXT_LEFT,
-        top: CHROME_ROW_Y - LABEL_SIZE / 2 - 1,
-        height: LABEL_SIZE + 2,
+        top: CHROME_ROW_Y - size / 2 - 1,
+        height: size + 2,
         display: 'flex',
         alignItems: 'center',
-        fontSize: LABEL_SIZE,
+        fontSize: size,
         fontWeight: 700,
         letterSpacing: 3,
         lineHeight: 1,
@@ -87,6 +88,7 @@ function ChapterLine({ text, opacity, dy }: { text: string; opacity: number; dy:
 }
 
 function TitleLine({ text, opacity, dy }: { text: string; opacity: number; dy: number }) {
+  const clarity = useClarity();
   return (
     <div
       style={{
@@ -94,7 +96,7 @@ function TitleLine({ text, opacity, dy }: { text: string; opacity: number; dy: n
         left: TEXT_LEFT,
         top: TITLE_TOP,
         maxWidth: MAX_TITLE_WIDTH,
-        fontSize: titleSize(text),
+        fontSize: titleSize(text, clarity ? 48 : TITLE_SIZE),
         fontWeight: 800,
         letterSpacing: -0.5,
         lineHeight: 1.15,

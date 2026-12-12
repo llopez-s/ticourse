@@ -137,6 +137,8 @@ export interface QuestionCue {
 }
 
 export interface Timeline {
+  /** Opt-in presentation for new lessons, set in video.json before recording. */
+  clarity?: boolean;
   mode: 'audio' | 'estimate';
   /** sha256 of narration.json + lexicon.json + storyboard.json used to build this file. */
   sourceHash: string;

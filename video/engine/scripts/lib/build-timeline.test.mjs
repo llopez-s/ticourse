@@ -625,3 +625,23 @@ test('questions: warns when the explanations get less than 3 s on screen after t
   assert.ok(early.left >= 3, `fixture margin ${early.left}`);
   assert.deepEqual(early.warned, []);
 });
+
+test('clarity lowers effects without shifting speech, sound cues or subtitles', async () => {
+  const withSound = (n) => { n.sfx = { flood: 'mail' }; };
+  const make = (name, opts) => buildVariant(withSound, name, { sfxDir: SFX_DIR, ...opts });
+  const legacy = await make('original', {});
+  const clear = await make('clear', { clarity: true });
+  const manual = await make('manual', { clarity: true, mix: { sfxDb: 0 } });
+  assert.equal(legacy.timeline.clarity, undefined);
+  assert.equal(clear.timeline.clarity, true);
+  assert.deepEqual(validateTimeline(clear.timeline), []);
+  assert.equal(clear.vtt, legacy.vtt);
+  assert.deepEqual(clear.timeline.segments, legacy.timeline.segments);
+  assert.deepEqual(manual.timeline.sfx, legacy.timeline.sfx);
+  assert.ok(clear.timeline.sfx.length > 0);
+  clear.timeline.sfx.forEach(({ volume, ...cue }, i) => {
+    const { volume: before, ...original } = legacy.timeline.sfx[i];
+    assert.deepEqual(cue, original);
+    assert.ok(Math.abs(volume - before * 10 ** (-2.2 / 20)) < 0.001);
+  });
+});
