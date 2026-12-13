@@ -84,6 +84,7 @@ export default function App() {
             </Routes>
           </PageContent>
         </Suspense>
+        <Toasts after />
       </Layout>
     </HashRouter>
   );

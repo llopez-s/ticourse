@@ -6,9 +6,9 @@ const assert = require('node:assert/strict');
   const server = process.argv[2] ? null : await (await import('vite')).preview({ preview: { host: '127.0.0.1' } });
   const browser = await chromium.launch({ executablePath: process.env.CH });
   try {
-    for (const width of [320, 1366, 360, 390, 768, 1024, 1920]) {
+    for (const form of ['A', 'B', 'C']) for (const width of [320, 1366, 360, 390, 768, 1024, 1920]) {
       const page = await browser.newPage({ viewport: { width, height: 800 } });
-      await page.goto((process.argv[2] || server.resolvedUrls.local[0]) + '#/security/assessment/form-A',
+      await page.goto((process.argv[2] || server.resolvedUrls.local[0]) + '#/security/assessment/form-'+form,
         { waitUntil: 'domcontentloaded' });
       await page.getByText('Comenzar evaluación', { exact: true }).click();
       await page.getByRole('button', { name: 'Siguiente', exact: true }).press('Enter');
@@ -32,10 +32,10 @@ const assert = require('node:assert/strict');
           document.elementFromPoint(rect.left + 5, rect.top + 5) === prompt &&
           clock.contains(document.elementFromPoint(time.left + 5, time.top + 5));
       }, null, {timeout: 5000});
-      console.log(width, await legend.boundingBox());
+      console.log(form,width, await legend.boundingBox());
       if ([320, 1366].includes(width)) {
         console.log((await page.locator('main').ariaSnapshot()).slice(0, 460));
-        if (process.env.SHOTS) await page.screenshot({path: process.env.SHOTS + '/form' + width + '.png'});
+        if (process.env.SHOTS) await page.screenshot({path: process.env.SHOTS + '/form' + form + width + '.png'});
         await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
         const issues = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id));
         assert.deepEqual(issues, []);

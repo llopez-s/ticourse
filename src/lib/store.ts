@@ -54,7 +54,12 @@ export const useToasts = create<ToastStore>((set, get) => ({
         set({
           list: get().list.map((x) =>
             x.id === existing.id
-              ? { ...x, amount: (x.amount ?? 0) + (t.amount ?? 0), ts: Date.now() }
+              ? {
+                  ...x,
+                  amount: (x.amount ?? 0) + (t.amount ?? 0),
+                  sub: x.sub === t.sub ? x.sub : 'Actividad de estudio',
+                  ts: Date.now(),
+                }
               : x,
           ),
         });

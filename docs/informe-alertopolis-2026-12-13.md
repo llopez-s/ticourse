@@ -85,6 +85,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Glosario | [#197](https://github.com/llopez-s/ticourse/pull/197) | [c5ab3f1f](https://github.com/llopez-s/ticourse/commit/c5ab3f1f) | [49134647498](https://github.com/llopez-s/ticourse/actions/runs/49134647498) |
 | Gobierno y criptografía | [#198](https://github.com/llopez-s/ticourse/pull/198) | [53603f06](https://github.com/llopez-s/ticourse/commit/53603f06) | [49135035034](https://github.com/llopez-s/ticourse/actions/runs/49135035034) |
 | Repaso de hoy | [#199](https://github.com/llopez-s/ticourse/pull/199) | [d19c81fd](https://github.com/llopez-s/ticourse/commit/d19c81fd) | [49135576559](https://github.com/llopez-s/ticourse/actions/runs/49135576559) |
+| Panel | [#200](https://github.com/llopez-s/ticourse/pull/200) | [ff149cf5](https://github.com/llopez-s/ticourse/commit/ff149cf5) | [49136946100](https://github.com/llopez-s/ticourse/actions/runs/49136946100) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -138,7 +139,7 @@ Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los re
 | lessons | 28 lecciones de GCTI, 49 de Security+ y 33 de Redes. Carga, título, extensión de página a 320 px y errores de ejecución. No equivale a realizar todos los ejercicios |
 | reading-access | 24 vistas, árbol accesible y axe sin infracciones detectadas en la muestra ordinaria. Al duplicar la letra no desborda el documento. Se permite desplazamiento local de tablas |
 | zoom | 8 rutas al 200 % mediante chrome.tabs.setZoom con extensión y perfil temporales. Área efectiva horizontal de 683 × 384 |
-| assessment y practice | Formulario A, tres tipos de pregunta en siete anchos, foco y comprobación con elementFromPoint. Tres laboratorios y un supuesto en siete anchos con ensayo de interacción. Axe en 320 y 1366 |
+| assessment y practice | Formularios A, B y C, tres tipos de pregunta en siete anchos, foco y comprobación con elementFromPoint. Tres laboratorios y un supuesto en siete anchos con ensayo de interacción. Axe en 320 y 1366 |
 
 La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integración. El almacenamiento lleno, corrupto, desactivado o incompatible y los intervalos se simulan en pruebas de lógica. No se cruzó cada condición con cada dispositivo. El lector de pantalla real y el teclado virtual siguen pendientes. No se han medido beneficios educativos ni validado todos los avisos de XP y logros mientras se navega.
 
@@ -154,12 +155,12 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
-| 5. Accesibilidad | Parcialmente completado | Pendiente de validación con usuarios reales, voz, avisos y dispositivos táctiles |
+| 5. Accesibilidad | Parcialmente completado | Pendiente de validación con usuarios reales, voz, avisos en otras rutas y dispositivos táctiles |
 | 6. Búsqueda | Parcialmente completado | Medir en equipo estable. Causa exacta de la diferencia histórica sin aislar |
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #199 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #200 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -203,3 +204,11 @@ La insignia cuenta tarjetas para repasar. El panel y la etiqueta accesible separ
 scripts/check-plan.cjs prueba 84 combinaciones de cuatro perfiles, tres itinerarios y siete anchos. Los perfiles incluyen inicio sin datos, lecturas cubiertas sin repasos, una tarjeta vencida y más de 20 errores con tres vencidos. Se comprueba que el enlace abra el filtro de hoy con tres preguntas y que las tarjetas sean visibles y pulsables en la primera pantalla de 390 × 844 del último perfil. Al 200 % se comprobó también que la baliza no invada la línea de XP, un solapamiento detectado en la primera captura de 320 px. Pruebas complementarias de lectura, cuaderno, cambio de itinerario, accesibilidad y zoom. 736 pruebas y una omitida, TypeScript, build y 275 recursos verificados.
 
 [Antes, lecturas cubiertas](lectura-local/plan-before.png) · [Perfil con errores en móvil](lectura-local/plan-390.png) · [Escritorio](lectura-local/plan-1366.png) · [Texto al 200 %](lectura-local/planText-320.png). Los perfiles de antes y después difieren en los errores guardados. Las capturas documentan la interfaz y no prueban cambios en el aprendizaje.
+
+## Avisos de práctica y salida de tarjetas
+
+La [PR #200](https://github.com/llopez-s/ticourse/pull/200) pasó [Actions](https://github.com/llopez-s/ticourse/actions/runs/49136946100). En Pages se repitieron los 84 casos del panel, el cambio de itinerario, la lectura, el cuaderno, las vistas con axe y el zoom nativo.
+
+En una sesión iniciada con 199 XP, subir de nivel tapaba «Mostrar respuesta» a 640 × 360 y también «Salir de la sesión» a 360 × 420. El botón de salida medía 16 px de alto. Al terminar la lección, los avisos tapaban enlaces y atribuían al último control todos los XP acumulados en varias actividades. En estas pantallas las recompensas pasan al final del contenido. Una suma de tipos diferentes lleva la etiqueta «Actividad de estudio». Se conservan cantidades y fórmulas. En pantallas bajas el aviso puede quedar fuera de la vista. Se declara como región de actualización cortés, pendiente de escucha real.
+
+[Tarjetas antes](lectura-local/toast-before-640.png) · [Tarjetas después](lectura-local/cards-notice-640.png) · [Salida en móvil](lectura-local/cards-notice-360.png) · [Lección antes](lectura-local/lesson-before-640.png) · [Lección después](lectura-local/lesson-notice-640.png). Las capturas posteriores desplazan la página hasta mostrar la recompensa.
