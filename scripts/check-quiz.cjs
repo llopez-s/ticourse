@@ -64,7 +64,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud','response'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     const expected = explained.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
     const actual = await page.locator('main details li').allTextContents();
     assert.deepEqual(actual.sort(),expected.sort(),id);
@@ -72,6 +72,8 @@ async function task(browser, base, track, id, width) {
   }
   const comparisons = page.locator('main details');
   const example = {
+    sp4m10: 'test it during the next exercise',
+    sp4m11: 'establish authenticity',
     sp3m1: 'reference for detecting drift',
     sp4m9: 'detective guardrail',
     sp4m8: 'Proofing establishes who a person is',
@@ -136,6 +138,7 @@ async function task(browser, base, track, id, width) {
   try {
     if (process.env.REVIEW_EVIDENCE) {
       const lessons = {
+        response: [['secplus','sp4m10'],['secplus','sp4m11']],
         cloud: [['secplus','sp3m1'],['secplus','sp4m9']],
         attribution: [['gcti','s4m4'],['gcti','s4m5']],
         identity: [['opo','op5m5'],['secplus','sp4m8']],

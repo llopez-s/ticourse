@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 287 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 303 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,9 +48,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 9, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 30, 63, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 30, 47, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 168 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 152 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -99,6 +99,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Atribución y confianza | [#211](https://github.com/llopez-s/ticourse/pull/211) | [e57d7617](https://github.com/llopez-s/ticourse/commit/e57d7617) | [49152091150](https://github.com/llopez-s/ticourse/actions/runs/49152091150) |
 | Orden de reintento | [#212](https://github.com/llopez-s/ticourse/pull/212) | [18462993](https://github.com/llopez-s/ticourse/commit/18462993) | [49154578116](https://github.com/llopez-s/ticourse/actions/runs/49154578116) |
 | Nube y automatización | [#213](https://github.com/llopez-s/ticourse/pull/213) | [dfa6ddaa](https://github.com/llopez-s/ticourse/commit/dfa6ddaa) | [49156991078](https://github.com/llopez-s/ticourse/actions/runs/49156991078) |
+| Protección tras reinicios | [#214](https://github.com/llopez-s/ticourse/pull/214) | [29495092](https://github.com/llopez-s/ticourse/commit/29495092) | [49158164573](https://github.com/llopez-s/ticourse/actions/runs/49158164573) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -164,7 +165,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 168 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 152 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -173,7 +174,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #213 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #214 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -356,3 +357,11 @@ La PR #213 superó 14 recorridos en Pages y 744 pruebas locales con una omitida.
 En la revisión siguiente se comprobó una situación que puede producirse si una pestaña sigue abierta durante un reinicio de perfil. El navegador puede haber guardado datos nuevos antes de que la pestaña antigua reciba el aviso. Una escritura tardía de esa pestaña sustituía los marcadores y el cuaderno posteriores al reinicio.
 
 Ahora se rechaza la escritura si el aviso guardado o los datos locales indican un reinicio más reciente. Al volver a estudiar desde el perfil actual se pueden crear marcadores y errores nuevos. La protección se limita a estas dos funciones locales. Las operaciones de almacenamiento del navegador no son transacciones entre pestañas. No se resuelven ediciones simultáneas del mismo perfil ni se sincronizan estas funciones entre dispositivos.
+
+## Security+ · Respuesta a incidentes y evidencia
+
+La PR #214 superó en producción los tres casos de escritura tardía tras el reinicio del perfil. Permanecieron intactos seis registros locales de seis, frente a cero de seis en la simulación anterior. Se completaron 21 recorridos de lectura, 21 de cuaderno y el Sprint de 40 omisiones con sesiones de 3, 5 y 10. En local pasaron 746 pruebas, con una omitida. No se modificaron las fórmulas ni la sincronización remota.
+
+El siguiente lote elimina las correcciones genéricas de las 16 preguntas de sp4m10 y sp4m11. La revisión de Security+ alcanza 154/306 preguntas y quedan 152. La sección de operaciones pasa de 63 a 47 pendientes. La corrección de custodia explica qué acredita una comparación de huellas digitales y qué preguntas deja abiertas. La de recuperación diferencia la integridad de una copia de su adecuación al momento del incidente.
+
+[Mejoras tras un incidente en móvil](lectura-local/sp4m10-review-390.png) · [Custodia en escritorio](lectura-local/sp4m11-review-1366.png).
