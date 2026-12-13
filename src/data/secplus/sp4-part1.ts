@@ -191,8 +191,14 @@ const sp4m1: Module = {
         'Documenting the business justification for buying a new class of device',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Maintenance compares actual settings with the approved state. An unexpected difference calls for investigation, then correction or formal approval.',
+        'A benchmark provides a starting point for defining the desired state. Adapting it does not tell you what is running on the servers today.',
+        'Distribution puts the baseline into effect. A successful rollout cannot tell you whether a later update changed a setting.',
+        'A procurement review can set support requirements before purchase. It provides no evidence of ongoing conformance after installation.',
+      ],
       explain:
-        'Maintaining a baseline means detecting configuration drift and either restoring the approved state or approving and documenting the change, which is what keeps the baseline real over time. Adapting a benchmark is the establish phase and pushing settings through group policy is the deploy phase, so both describe earlier steps rather than ongoing verification.',
+        'Follow one setting through its life cycle. The team chooses a timeout, distributes it, then checks whether the running systems still use it. A justified exception needs a recorded decision so the next review can distinguish it from an accidental change.',
     },
     {
       id: 'sp4m1q3',
@@ -236,8 +242,14 @@ const sp4m1: Module = {
         'Supply chain compromise of the operating system installation media',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Vendor dependence concerns the cost of switching management products. A report of changed settings does not test whether policies can be exported.',
+        'A database user can misuse permitted access without changing server settings. Investigating that behavior requires records of what the user did.',
+        'Drift is the gap between the approved configuration and the running one. A manual adjustment or a software update can create that gap.',
+        'Verifying the source and integrity of installation media addresses a different stage. A machine might match every monitored setting even if the original media were compromised.',
+      ],
       explain:
-        'Comparing live systems against the approved definition and flagging differences is the standard way to detect and correct configuration drift caused by undocumented or temporary changes. Insider threat is a plausible-sounding option because privileged users often cause the drift, but the control detects the deviation itself regardless of whether the cause was malicious, careless or urgent.',
+        'Suppose an urgent repair changes a service setting and the technician forgets to restore it. Comparing live values against a reference catches the difference even if the repair was legitimate. The report alone cannot establish intent.',
     },
     {
       id: 'sp4m1q6',
@@ -468,8 +480,14 @@ const sp4m2: Module = {
         'CYOD, because the organization owns the device and the employee selects it from an approved catalogue',
       ],
       answer: 3,
+      choiceExplanations: [
+        'BYOD usually means bringing a personally owned device. Choosing a model does not make the employee its owner when the organization buys and retains the phone.',
+        'A restricted catalogue rules out some models. A prohibition on mobile devices would leave employees with no phone to select.',
+        'COPE fits company ownership, but also requires permission for personal use. The scenario says who chooses the model and leaves personal use unspecified.',
+        'The catalogue limits the models the organization has to support while giving staff a choice. That selection rule is what CYOD denotes here.',
+      ],
       explain:
-        'CYOD is defined by corporate ownership combined with employee choice restricted to an approved list, which is exactly the described arrangement and keeps the supported model range small. COPE is the closest alternative and also involves corporate ownership, but its defining feature is permitted personal use rather than a curated catalogue the employee selects from.',
+        'Separate selection, ownership and permission for personal use. This course uses CYOD for selection from an approved list. NIST SP 800-124 Rev. 2 uses a narrower example in which the employee buys the device, so check the local policy before assuming who pays.',
     },
     {
       id: 'sp4m2q5',
@@ -483,8 +501,14 @@ const sp4m2: Module = {
         'Install a network access control agent that blocks the phones from the corporate wireless network',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Copying an entire phone captures personal information and provides a snapshot. It offers no way to remove just the work mailbox at departure.',
+        'A managed work profile separates work apps and data. Administrators can remove that profile while leaving the personal side of the phone intact.',
+        'Restricting mail to desktop computers removes the requested mobile access. It also leaves the question of existing work data on personal phones unresolved.',
+        'A Wi-Fi rule governs one path to the service. It cannot remove a message that the mail app already stored on the device.',
+      ],
       explain:
-        'Containerization keeps corporate data in an isolated managed space that MDM can encrypt and wipe on its own, which protects the organization while leaving the personal side of the device alone. Blocking mobile access entirely would technically remove the risk, but it fails the stated business requirement and usually pushes users towards unmanaged workarounds.',
+        'Consider what should happen when someone leaves. The organization needs to revoke access and remove work mail while preserving private photos. Verify the scope of remote removal during enrollment, since management privileges vary by deployment mode.',
     },
     {
       id: 'sp4m2q6',
