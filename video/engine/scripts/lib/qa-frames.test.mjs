@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import path from 'node:path';
-import { pickFrames, sequenceOutDir } from '../qa-frames.mjs';
+import { pickFrames, preRecordingHtml, sequenceOutDir } from '../qa-frames.mjs';
 
 test('pickFrames: an intercepted message gets a typing still and a finished one', () => {
   const timeline = {
@@ -16,6 +16,15 @@ test('pickFrames: an intercepted message gets a typing still and a finished one'
   assert.ok(labels.includes('s01-a/intercept-typing'));
   assert.ok(labels.includes('s01-a/intercept'));
   assert.deepEqual(pickFrames({ ...timeline, intercept: undefined }).flatMap((p) => p.labels).filter((l) => l.includes('intercept')), []);
+});
+
+test('preRecordingHtml presents both widths and escapes labels', () => {
+  const html = preRecordingHtml([{ file: 'f0123_s01.jpeg', frame: 123, labels: ['s01/<cue>'] }]);
+  assert.match(html, /src="f0123_s01\.jpeg" width="800"/);
+  assert.match(html, /src="f0123_s01\.jpeg" width="480"/);
+  assert.match(html, /id="guide" type="checkbox" checked/);
+  assert.match(html, /872–1046 px/);
+  assert.ok(html.includes('Fotograma 123 · s01/&lt;cue&gt;'));
 });
 
 test('sequenceOutDir: relative to the repo root, so a dotted folder (.claude/worktrees) is no «extension»', () => {

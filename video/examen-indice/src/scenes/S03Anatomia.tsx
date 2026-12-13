@@ -84,7 +84,7 @@ export function S03Anatomia(props: SceneProps) {
             background: C.ink700,
             border: `2px solid ${alpha(C.cyan, 0.4 + 0.5 * hot)}`,
             fontFamily: FONT.sans,
-            fontSize: 28,
+            fontSize: 32,
             fontWeight: 800,
             letterSpacing: 3,
             color: hot > 0.4 ? C.cyanSoft : C.text,
@@ -195,7 +195,7 @@ export function S03Anatomia(props: SceneProps) {
                   ...withOpacity(enter(frame, shape + 34 + i * 4, { distance: 10 }), 1 - 0.62 * off),
                 }}
               >
-                <div style={{ width: 40, height: 40, borderRadius: 20, display: 'grid', placeItems: 'center', background: defendible && tagIn > 0.05 ? alpha(C.cyan, 0.9) : C.ink700, border: `2px solid ${defendible && tagIn > 0.05 ? C.cyan : C.ink600}`, color: defendible && tagIn > 0.05 ? C.ink950 : C.text, fontFamily: FONT.sans, fontSize: 26, fontWeight: 850 }}>{l}</div>
+                <div style={{ width: 40, height: 40, borderRadius: 20, display: 'grid', placeItems: 'center', background: defendible && tagIn > 0.05 ? alpha(C.cyan, 0.9) : C.ink700, border: `2px solid ${defendible && tagIn > 0.05 ? C.cyan : C.ink600}`, color: defendible && tagIn > 0.05 ? C.ink950 : C.text, fontFamily: FONT.sans, fontSize: 32, fontWeight: 850 }}>{l}</div>
                 <Bar w={[520, 600, 560, 430][i]} h={22} color={defendible && tagIn > 0.05 ? C.cyan : C.ink600} glow={tagIn * 0.5} />
                 {defendible ? (
                   <span style={{ opacity: tagIn, transform: `translateX(${(1 - tagIn) * -14}px)` }}>
