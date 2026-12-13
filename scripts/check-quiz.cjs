@@ -16,11 +16,16 @@ async function task(browser, base, track, id, width) {
   const enter = loc => loc.first().press('Enter');
   const link = path => page.locator('a[href="#/' + path + '"]');
   const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, page.url());
-  await page.goto(base, { waitUntil: 'domcontentloaded' });
-  await enter(link('learn/' + id));
+  const direct = process.env.REVIEW_SECURITY;
   const section = id.split('m')[0];
-  await enter(page.locator('main a.font-mono[href="#/section/' + section + '"]').last());
-  await enter(link('quiz/' + id));
+  if (direct) {
+    await page.goto(base+'#/quiz/'+id,{waitUntil:'domcontentloaded'});
+  } else {
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await enter(link('learn/' + id));
+    await enter(page.locator('main a.font-mono[href="#/section/' + section + '"]').last());
+    await enter(link('quiz/' + id));
+  }
   const lang = track === 'opo' ? 'es' : 'en';
   let count = 0;
   while (++count < 40) {
@@ -49,6 +54,18 @@ async function task(browser, base, track, id, width) {
   }
   await page.locator('h2:focus').waitFor();
   await fits();
+  if (direct) {
+    // Match the displayed pairs after shuffling to the compiled original bank.
+    const { readdirSync } = require('node:fs');
+    const { resolve } = require('node:path');
+    const { pathToFileURL } = require('node:url');
+    const file = readdirSync('dist/assets').find(f=>f.startsWith('quiz-'+id+'-'));
+    const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
+    const expected = bank.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
+    const actual = await page.locator('main details li').allTextContents();
+    assert.deepEqual(actual.sort(),expected.sort(),id);
+    assert.equal(count,bank.length);
+  }
   const comparison = page.locator('main details').first();
   await enter(comparison.locator('summary'));
   assert.equal(await comparison.locator('li').count(), 4);
@@ -74,6 +91,14 @@ async function task(browser, base, track, id, width) {
   const server = process.argv[2] ? null : await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
+    if (process.env.REVIEW_SECURITY) {
+      for (const width of [320,390,360,768,1024,1366,1920]) {
+        for (const id of [390,1366].includes(width) ? ['sp5m7','sp5m8','sp1m6','sp1m7','sp5m6','sp5m2'] : [width===768 || width===360 ? 'sp1m7' : 'sp5m2']) {
+          await task(browser, process.argv[2] || server.resolvedUrls.local[0], 'secplus',id,width);
+        }
+      }
+      return;
+    }
     for (const width of [320,390,360,768,1024,1366,1920])
       await Promise.all(Object.entries({gcti:'s1m1',secplus:'sp1m1',opo:'op1m1'})
         .map(([track,id]) => task(browser, process.argv[2] || server.resolvedUrls.local[0],track,id,width)));
