@@ -74,12 +74,23 @@ describe('practical curriculum compatibility', () => {
   });
 
   it('resolves every new lesson/lab link and restricts references to primary documentation', () => {
+    // CompTIA links this exact objectives PDF from its V8 certification page.
+    const securityPlusV8References = new Set([
+      'https://www.comptia.org/en-us/certifications/security/v8/',
+      'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf',
+    ]);
     for (const mod of ALL_MODULES) for (const block of mod.blocks) {
       if (block.t !== 'links') continue;
       for (const item of block.items) {
         if (item.href.startsWith('/learn/')) expect(moduleById(item.href.slice(7)), item.href).toBeDefined();
         else if (item.href.startsWith('/lab/')) expect(LABS.some((lab) => lab.id === item.href.slice(5)), item.href).toBe(true);
-        else expect(['learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io', 'www.nvb.nl', 'docs.suricata.io', 'www.rfc-editor.org', 'www.circl.lu', 'www.misp-project.org', 'docs.maltego.com']).toContain(new URL(item.href).hostname);
+        else if (mod.sectionId !== 'sp7' || !securityPlusV8References.has(item.href)) {
+          expect([
+            'learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io',
+            'www.nvb.nl', 'docs.suricata.io', 'www.rfc-editor.org',
+            'www.circl.lu', 'www.misp-project.org', 'docs.maltego.com',
+          ], item.href).toContain(new URL(item.href).hostname);
+        }
       }
     }
   });
