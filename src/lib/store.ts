@@ -342,10 +342,10 @@ export const useStore = create<Store>()(
       recordExam: (r) => {
         const s = get();
         set({ exams: [...s.exams, r] });
+        const passed = r.pct >= (COURSE_CATALOG[r.track]?.exam.passPct ?? 75);
         get().addXp(
-          // Same pass mark as the banner and the history: the track's own.
-          r.pct >= (COURSE_CATALOG[r.track]?.exam.passPct ?? 75) ? XP.examPass : XP.examTry,
-          'Examen de práctica',
+          passed ? XP.examPass : XP.examTry,
+          passed ? 'Por superar el simulacro' : 'Por realizar el intento',
         );
       },
 

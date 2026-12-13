@@ -1,6 +1,6 @@
 # Alertópolis · Cómo volver al estudio y comprobar lo aprendido
 
-13 de diciembre de 2026 · [Abrir la aplicación](https://llopez-s.github.io/ticourse/) · [Auditoría y datos experimentales](auditoria-aprendizaje-2026-12-13.md)
+13–14 de diciembre de 2026 · [Abrir la aplicación](https://llopez-s.github.io/ticourse/) · [Auditoría y datos experimentales](auditoria-aprendizaje-2026-12-13.md)
 
 ## Qué cambia para el alumno
 
@@ -113,6 +113,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Directorio e identidad federada | [#223](https://github.com/llopez-s/ticourse/pull/223) | [b9df2fc7](https://github.com/llopez-s/ticourse/commit/b9df2fc7) | [49173993604](https://github.com/llopez-s/ticourse/actions/runs/49173993604) |
 | Descarga y nota del examen | [#224](https://github.com/llopez-s/ticourse/pull/224) | [d8aa7c91](https://github.com/llopez-s/ticourse/commit/d8aa7c91) | [49176870953](https://github.com/llopez-s/ticourse/actions/runs/49176870953) |
 | Borrar y volver a buscar | [#225](https://github.com/llopez-s/ticourse/pull/225) | [f4d18dde](https://github.com/llopez-s/ticourse/commit/f4d18dde) | [49178246259](https://github.com/llopez-s/ticourse/actions/runs/49178246259) |
+| Criterios de operación y dispositivos | [#226](https://github.com/llopez-s/ticourse/pull/226) | [fec314a7](https://github.com/llopez-s/ticourse/commit/fec314a7) | [49178845068](https://github.com/llopez-s/ticourse/actions/runs/49178845068) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -187,7 +188,10 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #225 | El mensaje de entrega recoge la última ejecución de Pages |
+| 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
+| 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
+| 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
+| 10–13. Entrega | Publicación verificada hasta #226 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -534,3 +538,15 @@ Se revisaron 11 preguntas adicionales y 44 alternativas. El alumno puede compara
 De las 306 preguntas de Security+ con correcciones genéricas al inicio se han revisado 180. Quedan 126, incluidas 8 en Arquitectura y 43 en Operaciones. Los identificadores y las respuestas válidas permanecen iguales.
 
 [Prioridades de operación en móvil](lectura-local/sp3m3-review-390.png) · [Elección del dispositivo en escritorio](lectura-local/sp4m2-review-1366.png).
+
+## Separar nota, XP y logros
+
+La PR #226 superó 21 recorridos de teclado en producción, incluidos foco, idioma y correspondencia de las opciones barajadas. Se revisaron 11 preguntas y 44 alternativas adicionales de Security+. Quedan 126 correcciones genéricas de las 306 iniciales. Pasaron 760 pruebas locales, una omitida, TypeScript, la compilación y la verificación de 275 recursos audiovisuales.
+
+Al vencer el tiempo sin responder, la nota es 0 % y el intento aporta 40 XP. La captura anterior de GCTI mostraba 0/82 correctas sin separar fallos y omisiones. Ahora ambos itinerarios muestran los tres recuentos, aclaran el efecto del tiempo y explican que los XP sirven para subir de nivel. El aviso distingue la recompensa del intento de la de superar el simulacro. El desglose de Redes expresa la proporción de aciertos de cada dominio antes de aplicar la penalización global.
+
+Con un perfil nuevo, un 70 % en Redes supera el umbral del curso y da 100 XP. Un 75 % en GCTI también da 100 XP, más otros 100 del primer logro al alcanzar el 75 %. Llegar al 85 % concede otros 150 XP una sola vez. Los logros de ambos porcentajes se aplican al historial del examen común, aunque el segundo se llamaba «GCTI slayer». Ahora se identifican por sus porcentajes. No certifican preparación. Se conservan las fechas, los importes y los identificadores.
+
+[Resultado de GCTI en móvil](lectura-local/nota-gcti-390.png) · [Resultado de Redes en escritorio](lectura-local/nota-opo-1366.png) · [Logros de un perfil anterior](lectura-local/hitos-390.png).
+
+**Decisión pendiente.** El intento sin respuestas sigue dando 40 XP. Antes de plantear un mínimo de respuestas, conviene valorar si se penalizaría al alumno que tuvo una interrupción. Las pruebas no miden cómo influye esta recompensa en la motivación o el aprendizaje.

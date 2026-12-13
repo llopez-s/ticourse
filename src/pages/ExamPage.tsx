@@ -100,7 +100,7 @@ function Exam({ track }: { track: ExamScope }) {
           resultExtra={(r: QuizResult) => (
             <Panel className="mb-4">
               <div className="mb-3 text-sm font-bold text-slate-100">
-                Desglose por dominio
+                Aciertos por dominio{penalty ? ' antes de restar los fallos' : ''}
               </div>
               <div className="space-y-2">
                 {Object.entries(r.domains).map(([d, v]) => {

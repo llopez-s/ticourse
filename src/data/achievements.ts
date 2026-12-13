@@ -193,7 +193,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'exam-ready',
     icon: '📋',
-    title: 'Lista para el examen',
+    title: 'Hito del 75 %',
     desc: '≥75% en un examen de práctica',
     xp: 100,
     test: (s) => s.exams.some((e) => e.pct >= 75),
@@ -201,7 +201,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'gcti-slayer',
     icon: '🐉',
-    title: 'GCTI slayer',
+    title: 'Hito del 85 %',
     desc: '≥85% en un examen de práctica',
     xp: 150,
     test: (s) => s.exams.some((e) => e.pct >= 85),

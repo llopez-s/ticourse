@@ -232,10 +232,14 @@ export default function QuizEngine({
             <span className="sr-only">Resultado </span>{result.pct}%
           </h2>
           <div className="mt-1 text-sm text-slate-300">
-            {penalised ? (
+            {mode === 'exam' ? (
               <>
                 {result.correct} aciertos · {result.wrong} fallos · {result.blank} en blanco ·{' '}
-                nota neta {fmtPoints(result.points)}/{result.total}
+                {penalised ? (
+                  <>nota neta {fmtPoints(result.points)}/{result.total}</>
+                ) : (
+                  <span className="whitespace-nowrap">combo máx 🔥{result.maxCombo}</span>
+                )}
               </>
             ) : (
               <>
@@ -243,9 +247,15 @@ export default function QuizEngine({
               </>
             )}
           </div>
+          {mode === 'exam' && (
+            <p className="mt-2 text-sm text-slate-300">
+              {result.blank > 0 && 'Las preguntas que no llegaste a contestar también cuentan como blancas. '}
+              Los XP te ayudan a subir de nivel y no cambian la nota.
+            </p>
+          )}
           {penalised && (
             <div className="mt-1 text-xs text-slate-400">
-              Cada fallo resta {penaltyLabel(penalty!)} de acierto; las preguntas en blanco no suman ni
+              Cada fallo resta {penaltyLabel(penalty!)} de acierto. Las preguntas en blanco no suman ni
               restan.
             </div>
           )}

@@ -22,12 +22,13 @@ export default function AchievementsPage() {
               className={`flex items-start gap-3 rounded-xl border p-4 ${
                 at
                   ? 'border-amber-500/40 bg-gradient-to-br from-ink-900 to-amber-950/30'
-                  : 'border-ink-700 bg-ink-900 opacity-60 grayscale'
+                  : 'border-ink-700 bg-ink-900 grayscale'
               }`}
             >
               <span className="text-3xl">{a.icon}</span>
               <div className="min-w-0">
                 <div className="text-sm font-bold text-slate-100">
+                  <span className="sr-only">{at ? 'Conseguido. ' : 'Pendiente. '}</span>
                   {a.title}
                   <span className="ml-2 font-mono text-[10px] text-amber-300">
                     +{a.xp} XP
@@ -37,7 +38,7 @@ export default function AchievementsPage() {
                   {a.desc}
                 </div>
                 {at && (
-                  <div className="mt-1 font-mono text-[10px] text-slate-500">
+                  <div className="mt-1 font-mono text-[10px] text-slate-400">
                     ✓ {new Date(at).toLocaleDateString()}
                   </div>
                 )}
