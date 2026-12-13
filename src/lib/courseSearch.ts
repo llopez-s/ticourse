@@ -126,8 +126,16 @@ function countHits(text: string, terms: string[]): number {
 
 const kindOrder = { lesson: 0, section: 1, lab: 2, glossary: 3 };
 
+export function projectSearch(scope: SearchScope) {
+  return buildIndex(scope).map(({ item, fields, excerptText }) => ({
+    item, excerptText, fields: fields.map(({ text, weight, to }) => ({ text, weight, to })),
+  }));
+}
+
+export type SearchData = { name: string; rows: ReturnType<typeof projectSearch> };
+
 /** Prepare this track on its first non-empty search and reuse it for subsequent queries. */
-export function createCourseSearch(scope: SearchScope): (query: string) => CourseSearchResult[] {
+export function createCourseSearch(scope: SearchScope | SearchData): (query: string) => CourseSearchResult[] {
   let index: IndexedItem[] | undefined;
   let previous: { terms: string[]; matches: IndexedItem[] } | undefined;
   const excerpts = new Map<string, { text: string; normalized: string }>();
@@ -136,7 +144,10 @@ export function createCourseSearch(scope: SearchScope): (query: string) => Cours
     const terms = [...new Set(normalize(query).trim().split(/\s+/).filter(Boolean))];
     if (terms.length === 0) return [];
 
-    index ??= buildIndex(scope);
+    index ??= 'rows' in scope
+      ? scope.rows.map(({ item, fields, excerptText }) =>
+          indexItem(item, fields.map(f => indexField(f.text, f.weight, f.to)), excerptText))
+      : buildIndex(scope);
     // A longer term can only match items that matched the substring already typed.
     const candidates = previous?.terms.every((part) => terms.some((term) => term.includes(part)))
       ? previous.matches

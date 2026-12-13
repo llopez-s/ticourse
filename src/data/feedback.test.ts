@@ -1,0 +1,23 @@
+import { expect, it } from 'vitest';
+import { TRACKS } from './tracks';
+
+const reviewed = {
+  gcti: 's1m1q3 s1m1q5 s1m4q1 s1m4q3 s1m4q4 s1m5q1 s1m5q2 s1m5q3 s1m5q4 s1m5q5 s3m1q1 s3m4q1 s3m4q2 s4m1q1 s4m1q2 s4m1q3 s4m2q1 s4m2q2 s4m2q3 s4m3q1 s4m3q2 s4m3q3 s5m1q1 s5m1q2 s5m1q3 s5m2q1 s5m2q3 s5m5q1 s5m5q2 s5m5q3',
+  opo: 'op1m1q1 op1m2q1 op1m2q2 op1m2q3 op1m2q4 op1m2q5 op1m4q2 op1m5q1 op2m5q1 op2m5q2 op3m1q1 op3m1q2 op3m2q1 op3m2q2 op3m3q1 op3m3q2 op3m4q1 op3m4q2 op3m5q1 op3m5q2 op4m1q1 op4m1q2 op6m1q1 op6m1q2 op6m2q1 op6m2q2 op6m4q1 op6m4q2 op6m6q1 op6m6q2',
+  secplus: 'sp1m1q1 sp3m1q1',
+};
+
+it.each(['gcti', 'opo', 'secplus'] as const)('keeps individual feedback for %s', track => {
+  const bank = TRACKS[track].modules.flatMap(m => m.quiz);
+  for (const id of reviewed[track].split(' ')) {
+    const question = bank.find(q => q.id === id)!;
+    const reasons = question.choiceExplanations!;
+    expect(reasons, id).toHaveLength(question.choices.length);
+    expect(new Set(reasons).size, id).toBe(reasons.length);
+    for (const reason of reasons) {
+      expect(reason.trim(), id).not.toBe('');
+      expect(reason, id).not.toMatch(/does not meet the specific requirement|(?:opción|option) [A-D]\b/i);
+    }
+    if (id === 'op3m2q2') expect(reasons[question.answer]).toContain('TCP 853');
+  }
+});

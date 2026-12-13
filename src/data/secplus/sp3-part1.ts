@@ -161,6 +161,12 @@ const sp3m1: Module = {
   quiz: [
     {
       id: 'sp3m1q1',
+      choiceExplanations: [
+        "Ownership of the host explains who maintains the hardware. The guest runs above that boundary.",
+        "A managed platform may include operating system maintenance. An IaaS guest remains under customer control.",
+        "The customer manages the guest in IaaS. Draw the boundary between the hypervisor and the virtual machine.",
+        "Automation requires configuration and an accountable owner. Provisioning a VM alone guarantees no guest updates.",
+      ],
       domain: 'Security Architecture',
       prompt:
         'A port authority runs its cargo tracking application on virtual machines rented from a public cloud provider under an IaaS model. A critical vulnerability is announced in the Linux kernel used by those virtual machines. Who is responsible for applying the patch?',

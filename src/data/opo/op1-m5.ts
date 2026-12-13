@@ -231,6 +231,12 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         '32 bits: 20 de etiqueta, 3 de clase de tráfico (TC), 1 bit S de fondo de pila y 8 de TTL',
         '48 bits: 24 de etiqueta y 24 de identificador del operador',
       ],
+      choiceExplanations: [
+        "Solo el valor de etiqueta y el TTL ya suman 28 bits.",
+        "Doce bits recuerdan al identificador de VLAN. El campo de etiqueta MPLS ocupa veinte.",
+        "Suma veinte de etiqueta, tres de clase, uno de fondo de pila y ocho de TTL. Cada entrada ocupa cuatro octetos.",
+        "Una entrada de pila carece de ese reparto en dos mitades. Revisa dónde se indican el final de pila y el TTL.",
+      ],
       answer: 2,
       explain:
         'La etiqueta MPLS mide 32 bits: 20 de valor, 3 de TC (antes EXP), 1 bit S que vale 1 en la última etiqueta de la pila y 8 de TTL. La opción de 12 + 3 + 1 + 16 bits tienta porque mezcla tamaños reales de la etiqueta 802.1Q (VID de 12 bits, 3 de prioridad), que es otra cosa: una etiqueta de VLAN en la trama Ethernet.',

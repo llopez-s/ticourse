@@ -1,11 +1,15 @@
 // Run against the last production build with Playwright available on NODE_PATH.
 const { chromium } = require('playwright');
 (async () => {
-  const server = await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
+  const { preview } = await import('vite');
+  const servers = [];
+  for (const outDir of process.argv.length > 2 ? process.argv.slice(2) : ['dist'])
+    servers.push({ outDir, server: await preview({build:{outDir},preview:{host:'127.0.0.1'}}) });
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
-    for (let i=0; i<3; i++) {
+    for (let i=0; i<5; i++) {
       for (const route of ['exam','quiz/op1m1','search','cards','glossary']) {
+      for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
         const p = await browser.newPage({viewport:{width:390,height:844}});
         await p.addInitScript(() => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track:'opo'}})));
         await p.route('https://**', r => r.abort());
@@ -25,7 +29,17 @@ const { chromium } = require('playwright');
           return [Math.round(performance.now()),sum('transferSize'),sum('encodedBodySize'),sum('decodedBodySize'),
             js.map(r=>r.name.split('/').pop().replace(/-[\w-]{8}\.js$/, '')).join(',')].join(' ');
         });
-        console.log(route, metrics);
+        const start = await p.evaluate(() => performance.now());
+        if (route === 'search' || route === 'glossary') {
+          await control.fill('DNS');
+          await p.waitForFunction(() => document.querySelector('main')?.innerText.toLowerCase().includes('dns'));
+        } else {
+          await control.click();
+          if (route === 'exam') await p.locator('main button[aria-pressed]').first().waitFor();
+        }
+        const cost = await p.evaluate(t => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), start);
+        console.log(outDir, route, metrics, cost);
         const [, , , decoded, modules] = metrics.split(' ');
         const budget = { 'quiz/op1m1': 500000, cards: 1100000, glossary: 1100000 }[route];
         if (budget && (Number(decoded) > budget || modules.split(',').includes('tracks'))) {
@@ -33,6 +47,7 @@ const { chromium } = require('playwright');
         }
         await p.context().close();
       }
+      }
     }
-  } finally {await browser.close();server.httpServer.close()}
+  } finally {await browser.close();for (const {server} of servers) server.httpServer.close()}
 })();

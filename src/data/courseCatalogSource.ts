@@ -1,3 +1,4 @@
+import { projectSearch } from '../lib/courseSearch';
 import type { CourseTrackCatalog } from './courseCatalog';
 import type { CourseLesson } from './courseLesson';
 import { projectLessonStudy } from './lessonStudySource';
@@ -44,4 +45,15 @@ const quizzes = Object.fromEntries(
     .map(mod => [mod.id, mod.quiz])),
 );
 
-export default { catalog, lessons, quizzes };
+const search = Object.fromEntries(TRACK_IDS.map(id => [id, {
+  name: TRACKS[id].name, rows: projectSearch(TRACKS[id]),
+}]));
+
+const exam = Object.fromEntries(TRACK_IDS.filter(id => id !== 'secplus').map(id => {
+  const { name, exam, examBank, domains, domainWeights, modules } = TRACKS[id];
+  return [id, { id, name, exam, examBank, domains, domainWeights,
+    modules: modules.map(({ sectionId, quiz }) => ({ sectionId, quiz })),
+  }];
+}));
+
+export default { catalog, lessons, quizzes, search, exam };

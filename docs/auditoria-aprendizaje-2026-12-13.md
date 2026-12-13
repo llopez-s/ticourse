@@ -217,3 +217,72 @@ En las capturas a 320 y 390 px la explicación podía quedar parcialmente bajo e
 
 Queda validar en voz con lector de pantalla y con alumnos que regresen. No hay observaciones longitudinales para decidir si retomar el bloque o acortar sesiones de errores mejora el aprendizaje. En un piloto reversible, pedir localizar el pasaje abandonado y explicar de nuevo el fallo días después, medir tiempo, ayudas y acierto diferido antes de cambiar el panel.
 Una segunda ejecución de control del presupuesto reprodujo los bytes y mostró todavía más variación temporal (hasta 10 346 ms en el quiz). No se ha mezclado con la serie inicial.
+
+## Regreso móvil, corrección y carga por itinerario · 13 de diciembre
+
+Base verificada en GitHub y en local, cfef0ff0, PR 185. No había PR posteriores al iniciar. Se usaron perfiles temporales de Chromium y datos inventados. Las observaciones de interacción son mecánicas. No hay un piloto humano ni una medida de retención.
+
+### P1 · Regreso y continuidad
+
+En Pages, a 360 × 800, se simuló la vuelta con almacenamiento v3, 150 XP, última actividad el día 7 y un 40 % en op1m1. El panel propone la primera lección pendiente, muestra misiones diarias y el progreso de sección. Al recargar op1m1 tras desplazarse 1200 px, la lectura volvió a 0 y quedó el 40 %. Consultar una lección completada mediante el enlace con bloque conservó la nota. El destino op1m1?block=6 llevó a 3033 px en esa sesión. La alternativa de volver al pasaje solo requiere una activación si se conserva el enlace. El panel no guarda esa posición al cambiar de pista. El porcentaje de sección, la mejor nota y el dominio del concepto miden cosas distintas.
+
+El quiz común solo entrega al almacén módulo, porcentaje y combo. Tras cerrar su revisión, una nota no permite recuperar opciones falladas ni separar un error repetido de dos errores diferentes. El simulacro independiente sí conserva respuestas locales. No se modificaron el almacén, la sincronización ni las recompensas. Un prototipo HTML local aislado ensaya volver por enlace y responder dos preguntas de subredes. Tres activaciones en 992 ms a 360 px con un fallo y un acierto programados, sin intervención. No mide tiempo de lectura ni ayuda humana. En el flujo anterior es imposible reconstruir ese par a partir de la nota. Antes de publicar, probar en orden contrabalanceado localizar el párrafo, explicar el fallo sin pistas, volver a la lección y resolver un caso distinto días después. Registrar segundos, acciones, equivocaciones y ayudas. Acordar qué persistir y cuándo caduca un marcador.
+
+### P1 · Accesibilidad
+
+En la forma A independiente, empezar y avanzar con Intro hasta el segundo PBQ. Antes, a 320/360/390 el documento ocupaba 1115 px, a 768/1024 ocupaba 1387 y a 1366 ocupaba 1494. A 1920 cabía. El foco quedaba en el botón y el grupo en inglés heredaba español. El mínimo intrínseco del fieldset impedía encoger los controles. Ahora el texto se ajusta, el bloque preformateado conserva desplazamiento local por teclado y el foco sigue la leyenda al cambiar de elemento sin reiniciarse con cada actualización del reloj. En los siete anchos, documento igual al viewport y leyenda en inglés a 96 px. La revisión sigue en español. Axe no detectó el fallo de idioma ni el desbordamiento a 320. En escritorio se detectó una discrepancia entre nombre accesible y texto del enlace del panel. Se conserva el texto visible en el nombre.
+
+A 360 px axe detectó 4,13:1 en duración y XP de lab1a, spl1a, opl1a y op1s1, y en la guía de ordenación de lab1a. Tras subir luminosidad y tamaño, cero infracciones en las cuatro entradas. Al duplicar el tamaño de letra raíz, el ancho anterior fue 361 px en las cuatro. Esta prueba no equivale al zoom nativo. Se inspeccionó el árbol de Chromium y se automatizó el teclado, sin una sesión auditiva con NVDA o Narrador. Quedan pronunciación real, orden de anuncios con voz, ampliación nativa, gestos y posibles solapamientos durante todas las notificaciones. No se declara conformidad WCAG.
+
+### P1 · Explicaciones
+
+Se comparó el banco anterior con el editado excluyendo únicamente choiceExplanations. Coinciden los demás campos de las 879 preguntas, incluidas opciones y claves. Cobertura de comentarios separados por alternativa, distinta de la explicación general que ya existía en todas.
+
+| Itinerario | Antes | Después | Selección intencional |
+|---|---:|---:|---|
+| GCTI | 1/251 | 31/251 | 10 de dirección y requisitos, 3 de fuentes e intercambio, 9 de sesgos y análisis, 8 de comunicación y medida |
+| Redes y ENS | 1/264 | 31/264 | 8 de capas, direccionamiento y encaminamiento, 2 de VPN, 10 de servicios, 2 de disponibilidad y 8 del ENS |
+| Security+ | 364/364 | 364/364 | 308 usaban una frase genérica en distractores, ahora 306. Se revisaron sp1m1q1, sp3m1q1 y sp7m1q1. Las dos primeras recibieron razones propias |
+
+IDs en src/data/feedback.test.ts. Dificultad editorial, no empírica. Nivel básico para reconocer categorías, protocolos y artículos, medio para aplicar reglas a decisiones, tiempos y máscaras, alto para contrastar hipótesis y separar premisas y pruebas. En GCTI S1 hay cinco de comprensión, cuatro de aplicación y una de análisis, con objetivos GCTI-1, 3 y 5. En el resto se usó el objetivo de lección donde faltan metadatos. En Redes se incluyeron tanto cálculo como casos normativos. Revisar la ambigüedad entre función preventiva y uso compensatorio en sp1m1q1 y entre sintaxis válida y canónica en op1m2q4. Se explica el criterio decisivo. Los absolutos de s5m5q3 son pistas fáciles. Se conservan las opciones por compatibilidad. Las nuevas razones nombran conceptos o valores y evitan letras de opción. La asociación correcta de TCP 853 tiene regresión propia. Se espera que el alumno pueda explicar la diferencia, pendiente de comprobar.
+
+Fuentes de contraste para la muestra: [ciclo de inteligencia](https://www.intelligence.gov/how-the-ic-works), [técnicas analíticas](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf), [FIRST TLP](https://www.first.org/tlp/), [ENS consolidado](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191), [servidores raíz](https://root-servers.org/), [responsabilidad compartida](https://aws.amazon.com/compliance/shared-responsibility-model/) y RFC [1878](https://www.rfc-editor.org/rfc/rfc1878), [5952](https://www.rfc-editor.org/rfc/rfc5952), [1812](https://www.rfc-editor.org/rfc/rfc1812), [3032](https://www.rfc-editor.org/rfc/rfc3032), [4364](https://www.rfc-editor.org/rfc/rfc4364), [1034](https://www.rfc-editor.org/rfc/rfc1034), [4033](https://www.rfc-editor.org/rfc/rfc4033), [7858](https://www.rfc-editor.org/rfc/rfc7858), [2131](https://www.rfc-editor.org/rfc/rfc2131), [2132](https://www.rfc-editor.org/rfc/rfc2132), [5905](https://www.rfc-editor.org/rfc/rfc5905), [9110](https://www.rfc-editor.org/rfc/rfc9110), [9112](https://www.rfc-editor.org/rfc/rfc9112).
+
+### P2 · Complemento y orientación
+
+[CompTIA V8](https://www.comptia.org/en-us/certifications/security/v8/) mantiene el lanzamiento el 17 de noviembre de 2026 y [V7](https://www.comptia.org/en-us/certifications/security/v7/) la retirada el 11 de junio de 2027 en inglés y 13 de agosto en español, japonés, portugués y tailandés. El PDF localizado sigue siendo la versión 2.0 enlazada en la matriz anterior. Sin cambio de examen base. En las siete lecciones hay 56 preguntas, 73 tarjetas y 102 términos. Los recuentos no certifican equivalencia entre recursos.
+
+- Cubierto para orientación, el cambio de pesos y ubicación de mitigación. M1 añade un caso para elegir entre evaluar una brecha (5.5) e intervenir (4.1), en consonancia con sp7m1q1.
+- Parcial, M2–M3 sobre IA y operaciones, M4 sobre interpretación de señales y M5–M6 sobre acceso y datos. Sigue pendiente práctica de transferencia a escenarios distintos.
+- Mencionado, el diseño completo de la evaluación a partir de M1 y M7. Pendiente comprobar cada pareja de tarjeta y entrada de glosario.
+- Ausente como desarrollo propio del complemento, 5.1–5.3 según la matriz. No se amplía a un segundo curso.
+
+### P2 · Rendimiento reproducible
+
+ExamPage importaba course y useTrack, SearchPage importaba useTrack. Ambos caminos acababan en TRACKS. Al compilar se seleccionan los datos por pista. El simulacro conserva los mismos pesos, bancos y orden de selección con semilla y Security+ sigue su ruta independiente. Búsqueda conserva texto, pesos y destino de cada campo sin duplicar la normalización en la descarga. El índice normalizado sigue construyéndose al consultar. Se validaron igualdad de resultados, extractos y destinos en ocho consultas por pista y sorteos completos y cortos con dos semillas. Se interrumpieron las cinco importaciones a 320 px y se recuperó la nota anterior al recargar. Scripts check-study.cjs, check-assessment.cjs, check-practice.cjs y check-quiz.cjs con Playwright externo, axe-core para los dos de accesibilidad y CH para el ejecutable.
+
+Para repetir, compilar cfef0ff0 y la versión de estudio en directorios separados y ejecutar `node scripts/measure-study.cjs ruta-anterior dist`. Chromium 390 × 844, Redes y ENS, CPU ×2, 8 Mbps de bajada, latencia 50 ms, sin caché ni HTTPS externo. Cinco pares por ruta, invirtiendo el orden de compilaciones en las rondas pares. Serie completa posterior a la edición de contenido y anterior al ajuste final de contraste y nombre del enlace lateral. Se descartó la serie interrumpida por una compilación. Los bytes y el número de solicitudes JS fueron constantes por grupo. Tiempos en ms como mediana / p75 por rango más próximo / mínimo–máximo. Control disponible mediante clic de prueba. Primera interacción desde el inicio de la acción hasta dos frames tras abrir Sprint, encontrar DNS en el texto o pulsar el primer control de quiz o tarjetas. Incluye Playwright y variación de carga de la máquina. No equivale al INP.
+
+| Ruta | Serie | Transferencia JS B | Decodificado B | Peticiones JS | Control ms | Interacción ms |
+|---|---|---:|---:|---:|---|---|
+| exam | antes | 1497086 | 4504697 | 11 | 4176 / 5077 / 2860–7251 | 584 / 857 / 274–879 |
+| exam | después | 273532 | 874757 | 7 | 2730 / 3431 / 2499–5005 | 600 / 625 / 424–757 |
+| search | antes | 1481358 | 4441274 | 8 | 4994 / 5101 / 4086–6930 | 1411 / 1818 / 954–2380 |
+| search | después | 459592 | 1558851 | 5 | 4911 / 5768 / 2886–5954 | 1781 / 2046 / 1077–2168 |
+| quiz/op1m1 | antes | 139527 | 432892 | 7 | 3536 / 3558 / 2941–5557 | 274 / 339 / 154–387 |
+| quiz/op1m1 | después | 139672 | 433228 | 7 | 3335 / 3591 / 2971–4849 | 288 / 310 / 142–500 |
+| cards | antes | 369808 | 1084498 | 4 | 4296 / 5032 / 3337–5592 | 557 / 587 / 369–631 |
+| cards | después | 369789 | 1084403 | 4 | 4117 / 5231 / 2885–5861 | 470 / 576 / 208–602 |
+| glossary | antes | 369234 | 1082739 | 4 | 5735 / 5856 / 5171–8417 | 546 / 631 / 366–895 |
+| glossary | después | 369211 | 1082644 | 4 | 5357 / 5839 / 4896–9237 | 614 / 656 / 354–752 |
+
+El examen deja de descargar course, tracks, studyAids, objectives y useTrack. Mantiene QuizEngine, md y video-inventory y añade el banco activo. Búsqueda mantiene lessonText y sustituye los datos de las tres pistas por el texto de una. Transferencia −81,7 % y −69,0 % respectivamente. La mediana de la primera búsqueda aumentó 370 ms y el p75 de disponibilidad subió 667 ms. No se puede afirmar que buscar sea más rápido. Se respetaron los límites decodificados de 500 000 B para quiz y 1 100 000 B para tarjetas y glosario. Los índices más grandes siguen provocando un aviso de tamaño de Vite.
+
+### Verificación y siguientes pasos
+
+[PR 186](https://github.com/llopez-s/ticourse/pull/186). Lotes [accesibilidad](https://github.com/llopez-s/ticourse/commit/da29268e), [correcciones](https://github.com/llopez-s/ticourse/commit/f982491a) y [rendimiento](https://github.com/llopez-s/ticourse/commit/5613e1a2). TypeScript y build correctos. 718 pruebas aprobadas y una omitida en 53 ficheros. 21 recorridos del quiz y 42 entradas de examen y búsqueda, con datos v3 y recarga. Comprobados 275 archivos de public/videos frente a dist/videos, 121 222 599 bytes idénticos, excluidos los WAV de producción audiovisual que el build retira. No se editó ninguna escena. Sin cambios en seguimiento, alojamiento ni sincronización.
+
+1. P1. Validación con voz, ampliación nativa y usuarios que regresan. Incluir convalidaciones, cambios de pista, progreso de varios días y mensajes superpuestos.
+2. P1. Priorizar entre las 306 preguntas de Security+ con distractores genéricos mediante revisión experta. Ampliar objetivos de GCTI y Redes que quedaron fuera de la muestra.
+3. P2. Perfilar normalización y primera búsqueda con dispositivos estables y consultas más variadas, preservando la relevancia y los enlaces.
+4. P2. Completar la trazabilidad por objetivo y recurso de V8. Mantener el aviso histórico de la introducción.

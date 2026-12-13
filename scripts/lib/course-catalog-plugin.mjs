@@ -7,7 +7,8 @@ const loadersId = 'virtual:course-lesson-loaders';
 const lessonPrefix = 'virtual:course-lesson/lesson-';
 const quizLoadersId = 'virtual:course-quiz-loaders';
 const quizPrefix = 'virtual:course-quiz/quiz-';
-const isCourseModule = (id) => id === quizLoadersId || id.startsWith(quizPrefix) ||
+const studyModule = /^virtual:course-(exam|search)-(loaders|gcti|secplus|opo)$/;
+const isCourseModule = (id) => studyModule.test(id) || id === quizLoadersId || id.startsWith(quizPrefix) ||
   id === catalogId || id === loadersId || id.startsWith(lessonPrefix);
 
 /** @returns {import('vite').Plugin} */
@@ -64,6 +65,19 @@ export function courseCatalogPlugin() {
       const { catalog, lessons, quizzes } = await getProjection();
       for (const file of sourceFiles) this.addWatchFile(file);
 
+      const study = studyModule.exec(request);
+      if (study) {
+        const [, kind, track] = study;
+        const data = (await getProjection())[kind];
+        if (track === 'loaders') {
+          const entries = Object.keys(data).map(key =>
+            JSON.stringify(key) + ': () => import("virtual:course-' + kind + '-' + key + '")',
+          );
+          return 'export default {' + entries.join(',') + '};';
+        }
+        if (!Object.hasOwn(data, track)) this.error('Unknown study track: ' + track);
+        return 'export default ' + JSON.stringify(data[track]) + ';';
+      }
       if (request === catalogId) return 'export default ' + JSON.stringify(catalog) + ';';
       if (request === quizLoadersId || request.startsWith(quizPrefix)) {
         if (request === quizLoadersId) {

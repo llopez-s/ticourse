@@ -1,18 +1,33 @@
 import { useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useStore } from '../lib/store';
-import { sampleExam } from '../data/course';
+import { sampleScope } from '../data/examSample';
 import QuizEngine, { type QuizResult } from '../components/QuizEngine';
 import { todayStr } from '../lib/util';
 import { penaltyLabel } from '../lib/examScore';
 import { Bar, PageTitle, Panel } from '../components/Bits';
-import { useTrack } from '../lib/useTrack';
+import { lazy } from 'react';
+import loaders from 'virtual:course-exam-loaders';
+import type { ExamScope } from '../data/examSample';
 
 type Config = { n: number; minutes: number };
 
+const pages = new Map(Object.entries(loaders).map(([id, load]) => [
+  id, lazy(async () => {
+    const { default: track } = await load();
+    return { default: () => <Exam track={track} /> };
+  }),
+]));
+
 export default function ExamPage() {
+  const id = useStore(s => s.track);
+  if (id === 'secplus') return <Navigate to="/security/study?view=exam" replace />;
+  const Page = pages.get(id)!;
+  return <Page />;
+}
+
+function Exam({ track }: { track: ExamScope }) {
   const recordExam = useStore((s) => s.recordExam);
-  const track = useTrack();
   const allExams = useStore((s) => s.exams);
   const exams = allExams.filter((e) => e.track === track.id);
   const passPct = track.exam.passPct;
@@ -24,11 +39,10 @@ export default function ExamPage() {
   // so a retry never shows the same options in the same places.
   const seed = useMemo(() => `exam-${attempt}-${Date.now()}`, [attempt]);
   const questions = useMemo(
-    () => (config ? sampleExam(track.id, config.n, seed) : []),
-    [config, seed, track.id],
+    () => (config ? sampleScope(track, config.n, seed) : []),
+    [config, seed, track],
   );
 
-  if (track.id === 'secplus') return <Navigate to="/security/study?view=exam" replace />;
   if (config && questions.length === 0) {
     return (
       <Panel>

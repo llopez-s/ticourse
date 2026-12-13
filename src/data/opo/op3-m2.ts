@@ -244,6 +244,12 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'Autenticación del origen, integridad de los datos y negación autenticada de existencia',
         'Listas de control de acceso que deciden qué clientes pueden consultar cada zona',
       ],
+      choiceExplanations: [
+        "La firma de los datos no oculta el nombre consultado. Repasa la diferencia entre autenticidad y confidencialidad.",
+        "DNSSEC permite verificar conjuntos de registros también cuando proceden de una caché. El cifrado del canal es otra función.",
+        "Las firmas respaldan origen e integridad y los registros de negación permiten comprobar que un dato no existe.",
+        "Decidir quién puede consultar una zona es una política de acceso independiente de la validación de firmas.",
+      ],
       answer: 2,
       explain:
         'La RFC 4033 (§3) enumera autenticación del origen, integridad y negación autenticada de existencia. La primera opción tienta porque mezcla la integridad con dos cosas que la misma RFC descarta: confidencialidad y protección frente a la denegación de servicio. Las transferencias se protegen con TSIG, y DNSSEC no aporta listas de control de acceso.',
@@ -257,6 +263,12 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'UDP 853',
         'TCP 53, negociando TLS dentro de la misma conexión',
         'TCP 443, compartido con HTTPS',
+      ],
+      choiceExplanations: [
+        "El servicio DoT dedicado escucha por defecto en TCP 853. Identifica siempre el par transporte y puerto.",
+        "UDP comparte el número de puerto con otros transportes de DNS cifrado. DoT establece una conexión TCP.",
+        "TCP 53 permite DNS convencional. La RFC 7858 separa el servicio TLS en su propio puerto.",
+        "443 es habitual para DNS sobre HTTPS. En DoT no interviene HTTP.",
       ],
       answer: 0,
       explain:

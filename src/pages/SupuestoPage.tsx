@@ -52,7 +52,7 @@ export default function SupuestoPage() {
           ← {section ? `S${section.num} · ${section.short}` : 'Volver'}
         </Link>
         <h1 className="mt-1 text-2xl font-bold text-slate-50">🗂️ {meta.title}</h1>
-        <div className="mt-1 text-xs text-slate-500">
+        <div className="mt-1 text-sm text-slate-400">
           Supuesto práctico{meta.integrator && ' integrador'} · {meta.minutes} min ·
           +{supuestoXp(meta, 'practice')} XP práctico al aprobar la práctica, +{supuestoXp(meta, 'exam')} el simulacro
         </div>

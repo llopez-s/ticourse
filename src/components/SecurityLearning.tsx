@@ -34,8 +34,8 @@ export function LearningItemInput({ item, answer, onChange, language = 'es', dis
 }) {
     if (item.kind === 'pbq') {
         const values = answer && !Array.isArray(answer) ? answer : {};
-        return <fieldset disabled={disabled} className="space-y-4"><legend className="mb-3 text-base font-semibold text-slate-100">{item.prompt[language]}</legend>
-      <pre className="overflow-x-auto rounded-lg border border-ink-600 bg-ink-950 p-4 text-xs leading-6 text-cyan-100">{item.artifacts}</pre>
+        return <fieldset lang={language} disabled={disabled} className="min-w-0 space-y-4"><legend tabIndex={-1} className="max-w-full scroll-mt-24 mb-3 text-base font-semibold text-slate-100">{item.prompt[language]}</legend>
+      <pre tabIndex={0} className="max-w-full overflow-x-auto rounded-lg border border-ink-600 bg-ink-950 p-4 text-xs leading-6 text-cyan-100">{item.artifacts}</pre>
       {item.criteria.map(c => <label key={c.id} className="block text-sm text-slate-200">{c.label[language]}
         <select aria-label={c.label[language]} className="mt-2 block w-full min-w-0 rounded-lg border border-ink-600 bg-ink-950 p-3 text-slate-100" value={values[c.id] ?? ''} onChange={e => onChange({ ...values, [c.id]: e.target.value })}>
           <option value="">{language === 'es' ? 'Selecciona una configuración' : 'Select a configuration'}</option>
@@ -44,7 +44,7 @@ export function LearningItemInput({ item, answer, onChange, language = 'es', dis
     </fieldset>;
     }
     const values = Array.isArray(answer) ? answer : [];
-    return <fieldset disabled={disabled}><legend className="mb-3 text-base font-semibold leading-relaxed text-slate-100">{item.prompt[language]}</legend>
+    return <fieldset lang={language} disabled={disabled} className="min-w-0"><legend tabIndex={-1} className="max-w-full scroll-mt-24 mb-3 text-base font-semibold leading-relaxed text-slate-100">{item.prompt[language]}</legend>
     <p className="mb-3 text-xs text-slate-400">{item.kind === 'multiple' ? (language === 'es' ? 'Selecciona todas las respuestas solicitadas.' : 'Select all requested answers.') : (language === 'es' ? 'Una respuesta correcta.' : 'Select one answer.')}</p>
     <div className="space-y-2">{(shuffleSeed ? shuffle(item.choices, `${item.id}-${shuffleSeed}`) : item.choices).map(c => <label key={c.id} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm ${values.includes(c.id) ? 'border-cyan-400 bg-cyan-950/40 text-cyan-50' : 'border-ink-600 text-slate-300'}`}>
       <input className="mt-1 accent-cyan-400" type={item.kind === 'multiple' ? 'checkbox' : 'radio'} name={item.id} value={c.id} checked={values.includes(c.id)} onChange={() => onChange(item.kind === 'single' ? [c.id] : values.includes(c.id) ? values.filter(x => x !== c.id) : [...values, c.id])}/><span>{c.text[language]}</span>
@@ -56,7 +56,7 @@ export function LearningFeedback({ item, answer }: {
     answer?: ItemAnswer;
 }) {
     const grade = gradeItem(item, answer);
-    return <div className="mt-4 rounded-lg border border-ink-600 bg-ink-950 p-4 text-sm" role="region" aria-label="Corrección explicada">
+    return <div className="mt-4 rounded-lg border border-ink-600 bg-ink-950 p-4 text-sm" role="region" lang="es" aria-label="Corrección explicada">
     <p className={`mb-3 font-bold ${grade.score >= 80 && !grade.critical ? 'text-emerald-300' : 'text-amber-200'}`}>{Math.round(grade.score)}%{grade.critical ? ' · criterio crítico pendiente' : ''}</p>
     {item.kind === 'pbq' ? item.criteria.map((c, i) => <p key={c.id} className="mb-2 text-slate-300">{grade.criteria[i].ok ? '✓' : '○'} {c.label.es}: {c.explain.es}</p>) : item.choices.map(c => <p key={c.id} className="mb-2 text-slate-300"><strong className={item.correct.includes(c.id) ? 'text-emerald-300' : 'text-slate-200'}>{item.correct.includes(c.id) ? '✓' : '○'} {c.text.es}:</strong> {c.why.es}</p>)}
     <RemediationLink item={item}/>

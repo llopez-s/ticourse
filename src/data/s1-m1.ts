@@ -359,6 +359,12 @@ export const S1M1: Module = {
         'Deliver a calibrated judgment and state the uncertainty explicitly',
         'Report only the verified facts and leave any judgment to the decision maker',
       ],
+      choiceExplanations: [
+        "Waiting for certainty misses the decision window. Set a deadline for reassessment.",
+        "Escalation can obtain help but does not tell the CISO what the evidence supports today.",
+        "State the leading judgment, its confidence and what would change it. That makes uncertainty usable.",
+        "Verified facts are the basis for the forecast. Leaving the inference to the reader omits the requested assessment.",
+      ],
       answer: 2,
       explain:
         'Analysis exists because evidence is never complete; Kent\'s second and third kinds of statements are judgments and estimates with qualifiers. Waiting for certainty or reporting only facts fails the decision maker.',
@@ -391,6 +397,12 @@ export const S1M1: Module = {
         'The final analytic product delivered to a consumer for a decision',
         'The organizations and practitioners who carry out this kind of work',
         'Any feed of technical indicators, whether or not anyone analyzed it',
+      ],
+      choiceExplanations: [
+        "Planning and analysis describe intelligence as an activity.",
+        "A delivered assessment is intelligence in the product sense.",
+        "The term can designate the community that performs the work.",
+        "A feed may contain observations without analysis. Ask which decision the data informs before calling it intelligence.",
       ],
       answer: 3,
       explain:

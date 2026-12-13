@@ -116,6 +116,12 @@ export const S4_MODULES: Module[] = [
         prompt:
           'After an early vendor report names Group X, the team interprets every subsequent artifact as Group X activity despite contradictions. This is primarily:',
         choices: ['Availability bias from vendor coverage', 'Anchoring plus confirmation bias', 'Hindsight bias about the early report', 'Base-rate neglect of other groups'],
+        choiceExplanations: [
+          "Availability concerns ease of recall. Here a specific initial claim sets the reference point.",
+          "The early name anchors judgment and selective interpretation protects it. Look for an observation that would overturn the claim.",
+          "Hindsight makes a known outcome seem predictable. The attribution is still open.",
+          "Ignoring background rates can distort estimates, but no frequency comparison explains the selective reading.",
+        ],
         answer: 1,
         explain:
           'The first label anchored the analysis; subsequent evidence is bent to confirm it. The classic attribution failure pattern.',
@@ -131,6 +137,12 @@ export const S4_MODULES: Module[] = [
           'Because they stem mainly from poor training, and fade only after analysts accumulate enough attribution cases',
           'Because they are driven by emotion, and fade only when analysts stay detached from high-pressure incidents',
         ],
+        choiceExplanations: [
+          "Useful shortcuts can still mislead. Their usefulness alone does not explain why awareness fails.",
+          "Automatic judgments can precede reflection. Write alternatives down and check evidence against each one.",
+          "Even a well-informed analyst can favor a familiar explanation.",
+          "An honest analyst can make a biased judgment without choosing to do so.",
+        ],
         answer: 1,
         explain:
           'Heuer\'s core point: cognition itself is biased. Structure (SATs, peer review, explicit hypotheses) is the countermeasure, not willpower.',
@@ -141,6 +153,12 @@ export const S4_MODULES: Module[] = [
         prompt:
           '"Last quarter three peers were hit by ransomware, so this anomalous SMB traffic is probably ransomware staging" — before checking alternatives. Which bias?',
         choices: ['Availability', 'Mirror imaging', 'Hindsight', 'Sunk cost'],
+        choiceExplanations: [
+          "Recent memorable cases are easy to retrieve. Compare them with the frequency of other explanations.",
+          "Mirror imaging projects your motives onto someone else. The example relies on salient events.",
+          "Hindsight needs a known outcome. Here the analyst is still predicting one.",
+          "Sunk cost involves preserving an earlier investment. No investment drives the inference.",
+        ],
         answer: 0,
         explain:
           'Recent, memorable events inflate perceived probability. The traffic deserves hypothesis testing, not headline-driven conclusion.',
@@ -300,6 +318,12 @@ export const S4_MODULES: Module[] = [
         prompt:
           '"This report must be wrong — it was written by a junior analyst." Evaluating ONLY the author rather than the evidence is:',
         choices: ['Post hoc', 'Ad hominem', 'False dilemma', 'Circular reasoning'],
+        choiceExplanations: [
+          "Post hoc reasoning infers causation from sequence. No sequence is offered.",
+          "The objection targets seniority. Test the report by checking evidence and reasoning instead.",
+          "A false dilemma excludes other possibilities by presenting too few choices.",
+          "Circular reasoning assumes its conclusion. Here the speaker substitutes a personal attribute for evidence.",
+        ],
         answer: 1,
         explain:
           'Dismissing content because of its source is ad hominem. Source reliability informs scrutiny, never replaces evaluation.',
@@ -310,6 +334,12 @@ export const S4_MODULES: Module[] = [
         prompt:
           'Defining a group by the TTPs of one incident, then attributing that incident to the group because the TTPs match, is:',
         choices: ['Hasty generalization', 'Appeal to authority', 'Circular reasoning', 'Availability bias'],
+        choiceExplanations: [
+          "A small sample is a concern, but the decisive flaw is using the defining case as its own proof.",
+          "No expert endorsement is offered as proof.",
+          "The conclusion is built into the definition. Seek independent evidence outside the original incident.",
+          "Ease of recall does not explain why the same evidence appears on both sides of the argument.",
+        ],
         answer: 2,
         explain:
           'The conclusion (it is Group X) is smuggled into the premise (these are Group X TTPs). The definition and the attribution must rest on independent evidence.',
@@ -320,6 +350,12 @@ export const S4_MODULES: Module[] = [
         prompt:
           'Concluding an entire malware family communicates over DNS after analyzing a single sample is:',
         choices: ['Hasty generalization', 'Post hoc reasoning', 'False dilemma fallacy', 'Mirror imaging bias'],
+        choiceExplanations: [
+          "A single observation cannot establish a family-wide rule. Check the range of cases actually sampled.",
+          "The claim generalizes across cases without inferring that one event caused another.",
+          "There is no forced choice between two explanations.",
+          "The analyst is extrapolating a sample rather than projecting personal motives.",
+        ],
         answer: 0,
         explain:
           'One sample is a tiny, possibly unrepresentative sample of a family. Variants differ — generalize only with sufficient sampling.',
@@ -539,6 +575,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Drafting the key judgment for the consumer first',
           'Collecting more data before considering any explanation',
         ],
+        choiceExplanations: [
+          "Scoring requires columns representing competing explanations first.",
+          "List plausible alternatives before evaluating them. A missing hypothesis cannot survive even a perfect scoring exercise.",
+          "Writing the conclusion first risks turning the matrix into a defense of it.",
+          "New collection is more useful after identifying evidence that separates alternatives.",
+        ],
         answer: 1,
         explain:
           'Hypothesis generation comes first — ideally as a group — so evidence is later judged against ALL candidates, not one favorite.',
@@ -552,6 +594,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Confirming evidence fits many hypotheses at once, while inconsistencies actively eliminate hypotheses',
           'Consistent evidence is usually planted by the adversary, so it must be set aside as deceptive',
           'Counting only inconsistencies shrinks the matrix, which keeps the analysis manageable for large analytic teams',
+        ],
+        choiceExplanations: [
+          "Conflicts can be difficult to spot. Ease of use is not the reason to seek them.",
+          "Many explanations predict the same observation. Ask which one would be surprising if the observation were true.",
+          "Consistent evidence can be reliable yet have little power to distinguish possibilities.",
+          "A mechanical tally ignores reliability and diagnostic value. Examine the strongest contradictions individually.",
         ],
         answer: 1,
         explain:
@@ -567,6 +615,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Which unstated premises, such as "IT/OT segmentation works as documented", underpin it, and what if each is wrong?',
           'How confident the senior analyst is, and whether that confidence should set the estimative language?',
           'Which competing hypotheses explain the evidence, and which one shows the fewest inconsistencies?',
+        ],
+        choiceExplanations: [
+          "Supporting evidence tests the claim directly and can leave hidden premises untouched.",
+          "Expose what must be true for the judgment to hold. Then ask what would happen if one premise failed.",
+          "Seniority and confidence reveal little about an unstated dependency.",
+          "Comparing competing explanations is useful in ACH. An assumptions check starts inside the existing explanation.",
         ],
         answer: 1,
         explain:

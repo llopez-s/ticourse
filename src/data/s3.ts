@@ -136,6 +136,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Rank intelligence vendors by price, volume and reputation before renewal',
           'Automate alert triage by scoring incoming indicators against the SIEM',
         ],
+        choiceExplanations: [
+          "Deduplication removes repeated records without showing what remains unobservable.",
+          "Map each source to observable data and gaps. Start with one requirement and trace its coverage.",
+          "Vendor rankings can hide complementary sources that answer different questions.",
+          "Triage processes events after collection. A coverage map also records events no source can provide.",
+        ],
         answer: 1,
         explain:
           'A CMF is the matrix connecting sources ↔ data types ↔ requirements, exposing gaps and waste.',
@@ -897,6 +903,12 @@ first_seen           last_seen            type  rdata
           'Sector peers in your ISAC or a trusted sharing group',
           'Your organization and any clients bound by an NDA',
         ],
+        choiceExplanations: [
+          "Organization-wide circulation expands the audience beyond the participants.",
+          "Keep RED within the original exchange. Check the recipient boundary before forwarding.",
+          "Membership in the same sector does not put peers in that exchange.",
+          "A client relationship grants no onward sharing rights under RED.",
+        ],
         answer: 1,
         explain:
           'RED restricts to the exact individuals in the exchange — not their organizations.',
@@ -910,6 +922,12 @@ first_seen           last_seen            type  rdata
           'TLP:AMBER+STRICT (recipient organization only, no clients), and WHITE was renamed CLEAR',
           'Mandatory encryption for AMBER and RED material, and CLEAR was split into WHITE and PUBLIC',
           'A 24-hour embargo on RED material, and AMBER was extended to cover sector peers',
+        ],
+        choiceExplanations: [
+          "BLACK is outside the FIRST set of labels.",
+          "AMBER+STRICT limits sharing to the recipient organization. Compare that boundary with ordinary AMBER.",
+          "The marking specifies who may receive information. Encryption policy is a separate control.",
+          "RED has an audience restriction. Waiting a day gives no permission to redistribute.",
         ],
         answer: 1,
         explain:
