@@ -100,6 +100,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Orden de reintento | [#212](https://github.com/llopez-s/ticourse/pull/212) | [18462993](https://github.com/llopez-s/ticourse/commit/18462993) | [49154578116](https://github.com/llopez-s/ticourse/actions/runs/49154578116) |
 | Nube y automatización | [#213](https://github.com/llopez-s/ticourse/pull/213) | [dfa6ddaa](https://github.com/llopez-s/ticourse/commit/dfa6ddaa) | [49156991078](https://github.com/llopez-s/ticourse/actions/runs/49156991078) |
 | Protección tras reinicios | [#214](https://github.com/llopez-s/ticourse/pull/214) | [29495092](https://github.com/llopez-s/ticourse/commit/29495092) | [49158164573](https://github.com/llopez-s/ticourse/actions/runs/49158164573) |
+| Respuesta y evidencia | [#215](https://github.com/llopez-s/ticourse/pull/215) | [1b1ea436](https://github.com/llopez-s/ticourse/commit/1b1ea436) | [49159818968](https://github.com/llopez-s/ticourse/actions/runs/49159818968) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -174,7 +175,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #214 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #215 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -365,3 +366,32 @@ La PR #214 superó en producción los tres casos de escritura tardía tras el re
 El siguiente lote elimina las correcciones genéricas de las 16 preguntas de sp4m10 y sp4m11. La revisión de Security+ alcanza 154/306 preguntas y quedan 152. La sección de operaciones pasa de 63 a 47 pendientes. La corrección de custodia explica qué acredita una comparación de huellas digitales y qué preguntas deja abiertas. La de recuperación diferencia la integridad de una copia de su adecuación al momento del incidente.
 
 [Mejoras tras un incidente en móvil](lectura-local/sp4m10-review-390.png) · [Custodia en escritorio](lectura-local/sp4m11-review-1366.png).
+
+## Búsqueda · Volver al resultado consultado
+
+La PR #215 superó 14 recorridos en Pages y 747 pruebas locales con una omitida. Se conservaron los 275 recursos audiovisuales. La primera [ejecución de Pages](https://github.com/llopez-s/ticourse/actions/runs/49159450499) y su reintento fallaron en la publicación. Se regeneró el paquete sobre el mismo commit. Tras un primer fallo el reintento posterior de ese flujo terminó correctamente. Se verificaron 154 de las 306 preguntas de Security+ que tenían texto genérico. Quedan 152.
+
+Al volver de una lección en los tres itinerarios, la búsqueda conservaba la consulta y perdía el filtro. El foco pasaba al cuerpo de la página. Ahora el filtro forma parte de la dirección de búsqueda y el navegador vuelve al último enlace abierto desde esa entrada del historial. El enlace se centra al regresar sin desplazar a quien ya está escribiendo. La referencia al resultado solo se mantiene en memoria. Al recargar se recuperan consulta y filtro. Al borrar la consulta vuelve «Todo». Los filtros y el botón de borrado tienen una altura mínima de 44 px.
+
+[Regreso en móvil](lectura-local/back-search-390.png) · [Regreso en escritorio](lectura-local/back-search-1366.png) · [144 mediciones locales](lectura-local/mediciones-orden-busqueda.jsonl).
+
+### Rendimiento al conservar el filtro
+
+Compilaciones separadas de 1b1ea436 y la revisión de búsqueda. Chromium a 390 × 844, Redes y ENS, CPU ×2, latencia de 50 ms, descarga de 1 MB/s, caché desactivada. Cada fila de tiempos indica mediana / percentil 75 / mínimo–máximo / rango intercuartílico en ms. La última columna suma la duración de tareas largas por carga antes de calcular los estadísticos. La columna JS cuenta peticiones de JavaScript. Los módulos por carga y la duración de cada tarea se incluyen en el archivo de mediciones.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| search | Base | 24 | 462844 | 1567650 | 5 | 2889/4296/1651–5806/2303 | 1031.5/1668/263–1913/1280 | 436/842/127–1148/642 | 1506/2471/376–3448/1996 |
+| search | Nueva | 24 | 463129 | 1568282 | 5 | 2951.5/4106/1550–5286/2265 | 923.5/1719/324–2673/1293 | 470.5/843/131–1189/640 | 1413/2448/383–3401/1907 |
+| exam | Base | 12 | 291762 | 929251 | 8 | 4056.5/4438/2749–5520/1290 | 669/784/369–1134/243 | 185.5/211/98–365/66 | 1420.5/1715/732–2131/540 |
+| exam | Nueva | 12 | 291766 | 929260 | 8 | 3617.5/4103/2476–5660/1183 | 674/780/345–1145/419 | 179/211/110–497/82 | 1287.5/1552/830–2013/599 |
+| quiz/op1m1 | Base | 12 | 144655 | 446385 | 8 | 3586/4348/2150–5824/1838 | 204/221/114–424/35 | 200/226/112–492/79 | 842.5/1105/379–1962/636 |
+| quiz/op1m1 | Nueva | 12 | 144655 | 446394 | 8 | 3546/4193/2310–5808/1367 | 197.5/225/130–507/60 | 207.5/211/144–544/49 | 806.5/1063/470–1617/512 |
+| cards | Base | 12 | 372877 | 1092830 | 4 | 3675.5/4302/2158–5573/1350 | 393/440/292–684/104 | 327/377/214–662/116 | 1115.5/1389/579–1909/461 |
+| cards | Nueva | 12 | 372874 | 1092839 | 4 | 3786.5/4090/2110–5425/1049 | 387.5/422/259–1037/136 | 320/362/196–728/132 | 1288.5/1394/697–1768/565 |
+| glossary | Base | 12 | 372325 | 1091137 | 4 | 7185.5/8654/4025–10211/3022 | 746/818/295–1973/203 | 377/403/146–443/107 | 1424/1782/682–1833/579 |
+| glossary | Nueva | 12 | 372323 | 1091146 | 4 | 8567/8806/4689–9979/2533 | 781.5/804/447–1130/146 | 368/441/203–549/207 | 1418/1637/978–2650/551 |
+
+La primera consulta de la base pasó de 410 ms de mediana en las primeras 12 parejas a 1.697,5 ms en las últimas 12. La nueva pasó de 430 a 1.719,5 ms. Por esa dispersión se informa también de la mediana de las diferencias dentro de cada pareja. La primera consulta tardó 16 ms más y la segunda 9 ms menos. El tiempo acumulado hasta el primer resultado bajó 91 ms por pareja. No se puede afirmar una mejora uniforme. Se transfieren 285 bytes más y se decodifican 632 bytes más en búsqueda sin nuevas peticiones. El índice y los destinos de los resultados se conservan.
+
+En Glosario el tiempo hasta el primer resultado aumentó en 9 de 12 parejas, con una diferencia mediana de 574 ms. El código de la página y sus datos coinciden al normalizar las referencias a archivos con hash. Los módulos comunes compilados sí tienen diferencias. Hay que repetir la comprobación en un equipo de carga estable antes de atribuir ese aumento al cambio. Quiz, Flashcards y Glosario permanecen por debajo de sus presupuestos.
