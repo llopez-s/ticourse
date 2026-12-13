@@ -64,8 +64,15 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud','response'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
-    const expected = explained.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
+    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    // Compare visible labels, preserving any literal punctuation inside inline code.
+    const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
+      (_,code,bold,em) => code ?? bold ?? em);
+    const expected = explained.flatMap(q=>q.choices.map((choice,i)=>plain(choice)+': '+plain(q.choiceExplanations[i])));
+    if (id === 'op4m2') {
+      const code = await page.locator('main details strong code').allTextContents();
+      assert.ok(code.includes('balance leastconn'), 'Missing inline code in comparison');
+    }
     const actual = await page.locator('main details li').allTextContents();
     assert.deepEqual(actual.sort(),expected.sort(),id);
     assert.equal(count,bank.length);
@@ -74,6 +81,8 @@ async function task(browser, base, track, id, width) {
   const example = {
     sp4m10: 'test it during the next exercise',
     sp4m11: 'establish authenticity',
+    op4m2: 'conexiones teniendo en cuenta',
+    op4m4: 'dos minutos y medio',
     sp3m1: 'reference for detecting drift',
     sp4m9: 'detective guardrail',
     sp4m8: 'Proofing establishes who a person is',
@@ -139,6 +148,7 @@ async function task(browser, base, track, id, width) {
     if (process.env.REVIEW_EVIDENCE) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
+        availability: [['opo','op4m2'],['opo','op4m4']],
         cloud: [['secplus','sp3m1'],['secplus','sp4m9']],
         attribution: [['gcti','s4m4'],['gcti','s4m5']],
         identity: [['opo','op5m5'],['secplus','sp4m8']],

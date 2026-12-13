@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 303 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 317 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -46,11 +46,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 9, 11, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 30, 47, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 152 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 152 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -101,6 +101,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Nube y automatización | [#213](https://github.com/llopez-s/ticourse/pull/213) | [dfa6ddaa](https://github.com/llopez-s/ticourse/commit/dfa6ddaa) | [49156991078](https://github.com/llopez-s/ticourse/actions/runs/49156991078) |
 | Protección tras reinicios | [#214](https://github.com/llopez-s/ticourse/pull/214) | [29495092](https://github.com/llopez-s/ticourse/commit/29495092) | [49158164573](https://github.com/llopez-s/ticourse/actions/runs/49158164573) |
 | Respuesta y evidencia | [#215](https://github.com/llopez-s/ticourse/pull/215) | [1b1ea436](https://github.com/llopez-s/ticourse/commit/1b1ea436) | [49159818968](https://github.com/llopez-s/ticourse/actions/runs/49159818968) |
+| Regreso a la búsqueda | [#216](https://github.com/llopez-s/ticourse/pull/216) | [579066c1](https://github.com/llopez-s/ticourse/commit/579066c1) | [49163032843](https://github.com/llopez-s/ticourse/actions/runs/49163032843) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -175,7 +176,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #215 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #216 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -395,3 +396,13 @@ Compilaciones separadas de 1b1ea436 y la revisión de búsqueda. Chromium a 390 
 La primera consulta de la base pasó de 410 ms de mediana en las primeras 12 parejas a 1.697,5 ms en las últimas 12. La nueva pasó de 430 a 1.719,5 ms. Por esa dispersión se informa también de la mediana de las diferencias dentro de cada pareja. La primera consulta tardó 16 ms más y la segunda 9 ms menos. El tiempo acumulado hasta el primer resultado bajó 91 ms por pareja. No se puede afirmar una mejora uniforme. Se transfieren 285 bytes más y se decodifican 632 bytes más en búsqueda sin nuevas peticiones. El índice y los destinos de los resultados se conservan.
 
 En Glosario el tiempo hasta el primer resultado aumentó en 9 de 12 parejas, con una diferencia mediana de 574 ms. El código de la página y sus datos coinciden al normalizar las referencias a archivos con hash. Los módulos comunes compilados sí tienen diferencias. Hay que repetir la comprobación en un equipo de carga estable antes de atribuir ese aumento al cambio. Quiz, Flashcards y Glosario permanecen por debajo de sus presupuestos.
+
+## Redes y ENS · Reparto de conexiones y disponibilidad
+
+La PR #216 completó los 42 recorridos de búsqueda y examen en Pages. Al volver desde un resultado se conservaron el filtro y el foco en el enlace de origen. El lote de Redes que sigue cubre las 14 preguntas que faltaban en op4m2 y op4m4. La sección 4 pasa de 9 a 23 preguntas con explicaciones por alternativa sobre 40. El total del itinerario pasa de 103 a 117 sobre 264.
+
+Las correcciones muestran cómo dos servidores con diez conexiones iniciales pueden terminar con cargas muy distintas y cómo se estima el tiempo de recuperación según el tipo de destino. Las cifras de estos ejemplos ilustran el cálculo y no representan mediciones de un servicio real.
+
+[Sesiones largas en móvil](lectura-local/op4m2-review-390.png) · [Recuperación en escritorio](lectura-local/op4m4-review-1366.png).
+
+En la primera captura de móvil, el comparador mostraba signos de formato alrededor de los términos técnicos. Se corrigió en el componente común y se añadió una comprobación del código en línea. Las capturas enlazadas corresponden a la segunda ejecución.

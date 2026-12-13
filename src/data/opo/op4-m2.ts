@@ -227,8 +227,14 @@ stream {
         '`source`, para mantener a cada cliente en el mismo servidor',
       ],
       answer: 2,
+      choiceExplanations: [
+        'El reparto por turnos es una elección habitual. Que aparezca en ejemplos de otras versiones no permite deducir qué aplica 3.4 al omitir la directiva.',
+        'Con leastconn se busca el mínimo de conexiones del grupo. Comparar solo los candidatos sorteados puede dejar fuera a un servidor menos ocupado.',
+        'Random toma por defecto dos muestras y elige según la carga. Los dos sorteos pueden incluso señalar al mismo servidor.',
+        'Source usa la dirección del cliente como clave de afinidad. Para que las visitas tiendan a repetir destino habría que elegir ese criterio.',
+      ],
       explain:
-        'El manual de HAProxy 3.4 dice que el algoritmo queda en `random` cuando no se ha fijado otro algoritmo, modo ni opción, y `random` hace por defecto 2 sorteos y se queda con el menos cargado. La opción de `roundrobin` tienta porque es lo que dicen los manuales de 3.2 y 3.0 y casi todo el material antiguo, pero no vale para «todas las versiones». `leastconn` y `source` hay que pedirlos expresamente.',
+        'Para recordar el valor de HAProxy 3.4, separa la selección de candidatos de la decisión final. En el caso descrito se hacen dos sorteos y se compara la carga de los candidatos.',
     },
     {
       choiceExplanations: [
@@ -263,8 +269,14 @@ stream {
         'LSNAT solo cambia el destino y el servidor ve al cliente; LS-NAPT cambia también el origen',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El turno y la carga sirven para elegir un miembro del grupo. La traducción se aplica una vez elegido y puede estudiarse por separado.',
+        'La RFC 2391 es informativa y describe ambos mecanismos. La diferencia se aprecia en los paquetes que recibe el servidor.',
+        'Las letras PT aluden a la traducción de puertos. Es LS-NAPT el que puede distinguir conexiones mediante el puerto de origen traducido.',
+        'Ambos dirigen la petición al miembro elegido. LS-NAPT reescribe además el origen para que el servidor responda al traductor.',
+      ],
       explain:
-        'La RFC 2391 (§3.3) describe LSNAT como la traducción del destino, que deja ver al servidor la IP real del cliente pero obliga a que toda la sesión pase por el mismo router (§1), y LS-NAPT como la traducción de destino y origen, que no exige topología a cambio de esconder al cliente. La confusión con el puerto viene de NAPT, que en la RFC 3022 sí añade el puerto a la traducción, pero no es eso lo que separa estos dos modos. Los algoritmos son independientes del modo, y la RFC 2391 entera es informativa.',
+        'Sigue una petición entrante hasta el servidor y mira qué dirección ve como origen. En LSNAT reconoce al cliente. Con LS-NAPT ve al traductor, que también mantiene la correspondencia de puertos para el retorno.',
     },
     {
       id: 'op4m2q4',
@@ -278,8 +290,14 @@ stream {
         'Los servidores responden directamente al cliente y anotan la VIP',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El CGNAT puede agrupar abonados bajo una IP pública. La dirección interna que aparece tras instalar el proxy corresponde al tramo dentro de la organización.',
+        'Al abrir su propia conexión hacia el servidor, el proxy figura como interlocutor. Por eso visitas de distintos usuarios dejan la misma IP en el registro.',
+        'El hash decidiría qué equipo atiende la petición. Esa decisión por sí sola deja intacto el campo de origen.',
+        'La VIP es el destino que conoce el cliente. Un retorno directo cambia el camino de respuesta y por sí mismo no convierte la VIP en origen de la petición.',
+      ],
       explain:
-        'En un proxy completo (y en el NAT de origen, LS-NAPT en la RFC 2391) el balanceador sustituye el origen por una dirección suya; la respuesta vuelve a él sin exigir nada a la red, pero el servidor pierde la IP del cliente. Se recupera con `X-Forwarded-For`, `Forwarded` o el protocolo PROXY, que son materia de la lección de capa 7. El CGNAT tienta, pero daría direcciones públicas variadas, no una interna. El *hash* elige servidor, no reescribe direcciones. Y anotar la VIP como origen no tiene sentido en ningún modo.',
+        'Dibuja dos conexiones, una del cliente al proxy y otra del proxy al servidor. En un proxy completo convencional el registro del servidor identifica al vecino del segundo tramo. Para conocer al cliente original harían falta datos adicionales fiables.',
     },
     {
       choiceExplanations: [
@@ -314,8 +332,14 @@ stream {
         'El servidor sale del reparto, pero sigue aceptando las conexiones persistentes',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Uno es el peso que se usa al omitir el ajuste. El valor cero está admitido y tiene un efecto específico.',
+        'Un servidor de reserva entra en juego al faltar los principales. Aquí el criterio que permite volver al miembro es la afinidad ya establecida.',
+        'Para recuperar el reparto uniforme habría que igualar los pesos positivos. Indicar cero elimina la cuota ordinaria de ese servidor.',
+        'Se excluye al miembro de la selección habitual, pero una solicitud ligada a él por persistencia aún puede llegarle. Puede ser una conexión TCP nueva.',
+      ],
       explain:
-        'En HAProxy el peso va de 0 a 256, con 1 por defecto, y 0 saca al servidor del reparto sin cortarle las conexiones persistentes: es una forma de vaciarlo poco a poco. La reserva tienta, pero es otro parámetro, `backup`, y solo entra cuando no queda ningún servidor normal. El 0 no es un valor inválido ni equivale al peso por defecto.',
+        'Compara una visita sin afinidad y otra que trae una cookie válida asociada a un servidor sano. Con peso cero la visita libre irá a otro miembro, mientras que la segunda puede volver al original.',
     },
     {
       id: 'op4m2q7',
@@ -329,8 +353,14 @@ stream {
         'Cambiar a `balance first`, para llenar primero un servidor y luego el otro',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Leastconn favorece al miembro con menos conexiones teniendo en cuenta los pesos. HAProxy lo recomienda para servicios como LDAP con sesiones prolongadas.',
+        'LDAP puede transportarse sobre TCP. Tratarlo como HTTP exigiría otro protocolo y seguiría sin medir cuántas sesiones quedan activas.',
+        'Los turnos con pesos estáticos fijan proporciones de llegada. Aunque se cumplan exactamente, los clientes pueden desconectarse a ritmos distintos.',
+        'First aprovecha primero la capacidad de un miembro hasta su límite. Es útil para concentrar actividad, justo el desequilibrio que aquí preocupa.',
+      ],
       explain:
-        'HAProxy recomienda `leastconn` para sesiones largas (cita LDAP y SQL, entre otras): las conexiones nuevas van al servidor con menos conexiones abiertas, que compensa las duraciones desiguales. `mode http` no sirve para un directorio, que no habla HTTP. `static-rr` es el mismo turno con pesos fijos, y `first` concentra la carga a propósito, justo lo contrario de lo que se busca.',
+        'Imagina que cada servidor recibe diez conexiones. Al cabo de una hora uno conserva nueve y el otro solo una. Contar llegadas ocultaría esa diferencia. Para sesiones largas conviene mirar cuántas siguen abiertas.',
     },
     {
       id: 'op4m2q8',
@@ -344,8 +374,14 @@ stream {
         'Todos pasan al servidor nuevo hasta que se iguale la carga',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Volver con la misma dirección reproduce la clave, pero el cálculo también depende de los servidores disponibles. No hay un registro permanente por visitante.',
+        'Al pasar de cuatro a cinco miembros puede cambiar gran parte de la asignación. Con consistent se procura conservar la mayoría de los destinos previos.',
+        'La clave es la IP del cliente. El algoritmo no busca qué servidor tiene más conexiones para trasladar únicamente a sus usuarios.',
+        'El nuevo miembro participa en el cálculo junto a los anteriores. El hash reparte el espacio de claves sin una fase en que el recién llegado reciba todo.',
+      ],
       explain:
-        'Sin `consistent`, NGINX avisa de que añadir o quitar un servidor puede reasignar la mayoría de las claves, porque, si el servidor se elige repartiendo el *hash* entre el número de miembros (como en el método módulo N de la RFC 2991), ese número ha cambiado. Con `consistent` (ketama) solo se mueven unas pocas. La RFC 2991 cuantifica el mismo efecto en el reparto entre caminos: módulo N mueve (N−1)/N y HRW solo 1/N. Creer que nadie se mueve es lo que tienta, porque cada cliente conserva su dirección, pero lo que cambia es el divisor.',
+        'Distingue una conexión ya establecida de la próxima elección para una misma IP. Al cambiar el grupo, NGINX puede calcular otro destino para esa clave. El hash consistente limita la cantidad de claves afectadas.',
     },
   ],
 };
