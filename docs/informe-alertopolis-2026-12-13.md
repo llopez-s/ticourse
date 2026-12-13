@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 350 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 365 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,11 +48,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 40 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 11, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 15, 47, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 137 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 132 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 137 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -109,6 +109,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Retomar desde el panel | [#219](https://github.com/llopez-s/ticourse/pull/219) | [fdb7a56f](https://github.com/llopez-s/ticourse/commit/fdb7a56f) | [49168154467](https://github.com/llopez-s/ticourse/actions/runs/49168154467) |
 | Aislamiento y funciones de red | [#220](https://github.com/llopez-s/ticourse/pull/220) | [4b16d234](https://github.com/llopez-s/ticourse/commit/4b16d234) | [49169460624](https://github.com/llopez-s/ticourse/actions/runs/49169460624) |
 | Difusión y evaluación de fuentes | [#221](https://github.com/llopez-s/ticourse/pull/221) | [bd7cf59d](https://github.com/llopez-s/ticourse/commit/bd7cf59d) | [49171142857](https://github.com/llopez-s/ticourse/actions/runs/49171142857) |
+| Foco y visibilidad del bloque | [#222](https://github.com/llopez-s/ticourse/pull/222) | [249f075e](https://github.com/llopez-s/ticourse/commit/249f075e) | [49172413333](https://github.com/llopez-s/ticourse/actions/runs/49172413333) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -183,7 +184,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #221 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #222 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -453,3 +454,13 @@ La PR #221 completó en producción 14 recorridos específicos de GCTI, 21 de cu
 Ahora el foco se sitúa en el bloque y el desplazamiento deja espacio para la cabecera cuando está fija. Una consulta directa sin desplazamiento manual conserva la marca anterior. Si el alumno sigue leyendo y se desplaza, se vuelve a guardar su avance. Se verificaron la vuelta a la búsqueda y la prioridad de los enlaces a bloques y vídeos sobre la reanudación.
 
 [Inicio del bloque en móvil](lectura-local/block-link-390.png) · [Inicio del bloque en escritorio](lectura-local/block-link-1366.png).
+
+## Redes y ENS · Directorio e identidad federada
+
+La PR #222 superó en producción 21 recorridos de lectura, 42 de búsqueda y examen, 24 vistas con axe y 11 rutas con zoom nativo al 200 %. La siguiente revisión incorpora 60 explicaciones por alternativa y revisa 15 correcciones generales. Identidad pasa de 11 a 26 preguntas cubiertas sobre 40 y el itinerario de 117 a 132 sobre 264.
+
+Las comparaciones explican qué cambia al pasar de un dominio a un bosque, cómo se resuelven dos directivas en conflicto y qué diferencia hay entre el intervalo de sincronización y el tiempo que tarda un cambio concreto. Para interpretar las normas se distinguen recomendaciones, límites y valores predeterminados.
+
+[Ejemplo de bosque en móvil](lectura-local/op5m2-review-390.png) · [Disponibilidad de agentes en escritorio](lectura-local/op5m4-review-1366.png).
+
+Se precisó el texto de dos respuestas correctas, la recomendación de Microsoft para PTA y la restricción del perfil web SAML. Se conservan las claves. El cuaderno reconoce las dos versiones anteriores y mantiene las respuestas guardadas. Se añadió una prueba de recuperación que incluye también el caso de GCTI revisado en la PR #221.

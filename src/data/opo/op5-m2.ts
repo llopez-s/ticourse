@@ -340,8 +340,14 @@ export const OP5_M2: Module = {
         'El maestro de infraestructura',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Cada dominio tiene su propio emulador de PDC. En el ejemplo de tres dominios habría tres titulares de este rol, aunque las personas usen el mismo directorio corporativo.',
+        'El maestro RID distribuye a los controladores de su dominio los intervalos de identificadores relativos. Al cambiar de dominio cambia el responsable de ese reparto.',
+        'Una clase nueva afecta al esquema común del bosque. Un solo titular coordina las modificaciones de esa definición compartida.',
+        'El maestro de infraestructura mantiene referencias a objetos de otros dominios. Que las referencias crucen fronteras no convierte el cargo en único para el bosque.',
+      ],
       explain:
-        'KB 197132 dice «There\'s only one schema master per forest» (valor del fabricante: Microsoft). Del maestro RID dice que hay uno por dominio, y el emulador de PDC y el maestro de infraestructura actúan en cada dominio. El maestro de nombres de dominio también es de bosque, pero el texto no lo dice con esa frase literal.',
+        'Imagina un bosque con tres dominios. Comparten la definición de las clases y los atributos del directorio, de modo que hay un maestro de esquema para los tres. El maestro de nombres de dominio también es único por bosque, aunque no aparece entre las alternativas.',
     },
     {
       id: 'op5m2q2',
@@ -355,8 +361,14 @@ export const OP5_M2: Module = {
         'Espera al siguiente ciclo de réplica del KCC',
       ],
       answer: 0,
+      choiceExplanations: [
+        'En el funcionamiento habitual, DC2 consulta al emulador de PDC antes de comunicar que la contraseña es incorrecta. DC1 desempeña ese rol en este supuesto.',
+        'La copia local puede ir por detrás de un cambio reciente. Comunicar el fallo de inmediato descartaría la posibilidad de que otro controlador ya conozca la actualización.',
+        'El catálogo global ayuda a localizar objetos del bosque. Aquí ya se conoce la cuenta y se trata de comprobar un cambio en su dominio.',
+        'El KCC calcula la topología de replicación. La comprobación de una solicitud concreta tiene un mecanismo propio y puede resolverse sin esperar a la convergencia de las réplicas.',
+      ],
       explain:
-        'Microsoft (KB 197132) dice que el emulador de PDC recibe con preferencia los cambios de contraseña y que los fallos por contraseña incorrecta se le reenvían antes de dar el error (valor del fabricante: Microsoft). En el Consorcio ese rol es de DC1. DC2 también es catálogo global, pero el catálogo no tiene ese papel, y el KCC genera la topología de réplica, no valida contraseñas.',
+        'Compara el momento del cambio con el momento de la comprobación. Dos controladores pueden disponer temporalmente de información distinta. Microsoft da prioridad a la réplica de esos cambios hacia el emulador de PDC del dominio, de ahí su papel en la segunda comprobación.',
     },
     {
       id: 'op5m2q3',
@@ -370,8 +382,14 @@ export const OP5_M2: Module = {
         'El de `OU=Puestos`: se procesa después que la del dominio y gana el más cercano',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El dominio aporta una configuración común. Su posición superior en el árbol hace que se procese antes de la unidad organizativa, lo que permite concretar el valor después.',
+        'La política local se procesa al principio. Otra directiva aplicable que llega después puede sustituir el valor inicial.',
+        'La resolución de un conflicto usa el orden de precedencia. No hay una operación de cancelación que restaure por sí sola el valor de fábrica.',
+        'La directiva de Puestos se aplica después de la del dominio. Como ninguna tiene un vínculo exigido, el valor específico del puesto prevalece en este caso.',
+      ],
       explain:
-        'Microsoft documenta el orden local, sitio, dominio y OU, y cada aplicación posterior puede sobrescribir la anterior: gana la más cercana (valor del fabricante: Microsoft). El dominio solo ganaría si su vínculo estuviera exigido. La directiva local va primero precisamente para que todo lo demás pueda sobrescribirla.',
+        'Sigue el recorrido habitual de una directiva de equipo desde el ámbito más general hasta la unidad organizativa del puesto. Si dos directivas aplicables dan valores incompatibles al mismo ajuste, aquí prevalece la procesada después. Los ajustes que no entran en conflicto pueden acumularse.',
     },
     {
       id: 'op5m2q4',
@@ -385,8 +403,14 @@ export const OP5_M2: Module = {
         'Solo pueden usarse en GPO vinculadas a sitios',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Las dos propiedades actúan sobre la herencia, pero se han intercambiado sus ubicaciones. Una unidad puede bloquear la herencia sin modificar cada vínculo superior.',
+        'Exigido pertenece a un vínculo concreto. El bloqueo configurado en la unidad organizativa deja pasar las directivas superiores cuyo vínculo está exigido.',
+        'El bloqueo permite apartarse de configuraciones superiores ordinarias. Una directiva exigida conserva su precedencia incluso en la unidad que activa el bloqueo.',
+        'El ejemplo de un vínculo exigido en el dominio y una unidad con bloqueo ya ilustra el mecanismo sin necesidad de un vínculo de sitio.',
+      ],
       explain:
-        'La página «Group Policy processing» dice que Exigido es una propiedad del vínculo y tiene precedencia sobre el bloqueo de herencia, propiedad del dominio o de la OU (valor del fabricante: Microsoft). La primera opción invierte los papeles y la tercera olvida esa excepción.',
+        'Dibuja una directiva vinculada al dominio y dos unidades organizativas debajo. Exigir el vínculo determina cómo se hereda esa directiva. Bloquear la herencia en una unidad afecta a las directivas que le llegan desde arriba, con la excepción de los vínculos exigidos.',
     },
     {
       id: 'op5m2q5',
@@ -400,8 +424,14 @@ export const OP5_M2: Module = {
         'El bloqueo no puede configurarse en un dominio: solo existe en Microsoft Entra ID',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Las cifras encajan con la política local. Que una línea base recomiende diez intentos no demuestra que esa sea la configuración inicial de la directiva de dominio.',
+        'La ficha de Microsoft distingue la configuración inicial de la recomendada. No documenta una etapa inicial de cinco intentos para esta directiva.',
+        'La tabla de la directiva de dominio predeterminada indica cero, que aquí significa que el umbral no activa el bloqueo. El Consorcio adopta diez intentos y fija por separado los dos plazos de quince minutos.',
+        'Active Directory de dominio tiene su propia directiva de bloqueo de cuentas. Una política de identidad en la nube pertenece a otro ámbito de administración.',
+      ],
       explain:
-        'La ficha archivada de Microsoft da como valor por defecto un umbral de 0 intentos, que significa que la cuenta no se bloquea, con duración y contador sin definir (valor del fabricante: Microsoft). Los 10 intentos y los 15 minutos del contador son recomendación de las líneas base, no un defecto; el Consorcio ha fijado 10, 15 y 15 como directiva propia. El 5 no sale de ninguna fuente.',
+        'Separa el valor inicial documentado, la recomendación de una línea base y la decisión de la organización. Para este supuesto hay tres magnitudes distintas, el umbral de intentos, el tiempo de bloqueo y el plazo para reiniciar el contador. Que los dos plazos coincidan no los convierte en el mismo ajuste.',
     },
     {
       id: 'op5m2q6',
@@ -415,8 +445,14 @@ export const OP5_M2: Module = {
         'Que solo los grupos universales, y no los globales, pueden ser miembros de un local de dominio',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Un grupo global admite cuentas de su propio dominio. Esa posibilidad permite reunir a las personas que desempeñan una función antes de asignarles acceso a recursos.',
+        'El grupo local del dominio de la carpeta puede incluir al global de Nóminas. El permiso queda vinculado al recurso y la pertenencia al equipo se administra por separado.',
+        'Global describe el ámbito. Seguridad y distribución describen el tipo de grupo. Un grupo global de seguridad puede participar en la asignación de permisos.',
+        'Un grupo universal también puede pertenecer al local de dominio. Es una posibilidad adicional y no un paso obligatorio entre el grupo global y el recurso.',
+      ],
       explain:
-        'Un local de dominio admite como miembros cuentas y grupos globales y da permisos solo en su dominio (valor del fabricante: Microsoft); con la práctica habitual AGDLP, las altas y bajas se hacen en `GG-Nominas` y el permiso queda fijo. Un global sí admite cuentas de su dominio, el tipo (seguridad o distribución) es independiente del ámbito, y un local de dominio admite globales, no solo universales.',
+        'Lee AGDLP desde la persona hasta el recurso. La cuenta entra en el grupo global de Nóminas, ese grupo pertenece al local de dominio de lectura y la carpeta concede el permiso a este último. Así se puede cambiar de personal sin editar la lista de permisos de la carpeta.',
     },
     {
       id: 'op5m2q7',
@@ -429,8 +465,14 @@ export const OP5_M2: Module = {
         'Los registros SRV del dominio, en lugar del DNS, para que los clientes localicen los DC',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El servidor mantiene las particiones completas de su propio dominio, esquema y configuración. Para los demás dominios conserva réplicas parciales de solo lectura. Parcial se refiere a los atributos.',
+        'El criterio de inclusión depende de las particiones y de los atributos publicados. Una persona sin funciones administrativas también puede aparecer en una búsqueda del bosque.',
+        'Encontrar un objeto remoto no implica que todos sus atributos estén presentes ni que puedan modificarse en la réplica parcial. La escritura corresponde a una réplica modificable de su dominio.',
+        'Los registros SRV permiten localizar servicios mediante DNS. El catálogo responde a otra pregunta, qué objetos del directorio coinciden con la búsqueda.',
+      ],
       explain:
-        'Microsoft define el catálogo global como un DC con réplica completa de su dominio, del esquema y la configuración, y réplica parcial de solo lectura de los demás dominios: todos los objetos, pocos atributos (valor del fabricante: Microsoft). No es completa ni modificable para los otros dominios, y los SRV viven en el DNS (lección op3m2).',
+        'Piensa en una búsqueda de una persona cuyo dominio desconoces. El catálogo global permite localizar objetos por todo el bosque con un conjunto seleccionado de atributos. Si falta un detalle del objeto remoto, se consulta un controlador de su dominio.',
     },
     {
       id: 'op5m2q8',
@@ -444,8 +486,14 @@ export const OP5_M2: Module = {
         'Los niveles 2025 o 2016, pero no el 2012 R2',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Que la matriz incluya una columna para 2012 R2 indica que hay combinaciones compatibles con ese nivel. La celda correspondiente a un controlador de 2025 queda fuera de ellas.',
+        'Windows Server 2022 es una versión del sistema operativo. La matriz carece de un nivel funcional propio con ese año.',
+        '2019 y 2022 identifican versiones que pueden ejercer de controlador con el nivel 2016. Tomar los años de lanzamiento como nombres de niveles lleva a esta confusión.',
+        'La fila de Windows Server 2025 admite los niveles 2016 y 2025. En una actualización hay que comprobar por separado el nivel del entorno y las versiones de los demás controladores.',
+      ],
       explain:
-        'La matriz de Microsoft dice que un DC con Windows Server 2025 admite los niveles 2025 y 2016, no el 2012 R2 (valor del fabricante: Microsoft). Los tres niveles soportados son 2025, 2016 y 2012 R2, pero no todos con cualquier DC, y Windows Server 2019 y 2022 no tienen nivel propio: usan el de 2016.',
+        'En la matriz de Microsoft, busca la fila del sistema operativo instalado en el controlador y después las columnas de nivel funcional. Una versión de Windows Server puede trabajar en más de un nivel y varias versiones pueden compartir nivel.',
     },
   ],
 };
