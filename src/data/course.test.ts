@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import quizLoaders from 'virtual:course-quiz-loaders';
 import lessonLoaders from 'virtual:course-lesson-loaders';
 import {
   ALL_MODULES,
@@ -284,5 +285,14 @@ describe('nextModule skips convalidated theory', () => {
       },
     };
     expect(nextModule('secplus', s)?.id).toBe(ids[2]);
+  });
+});
+
+describe('quiz chunks', () => {
+  it('only exposes modules with a quiz', () => {
+    expect(Object.keys(quizLoaders).sort()).toEqual(ALL_MODULES.filter(m => m.quiz.length).map(m => m.id).sort());
+  });
+  it.each(['s1m1', 'op1m1', 'sp1m1', 'sp7m1'])('preserves %s including explanations', async id => {
+    expect((await quizLoaders[id]()).default).toEqual(ALL_MODULES.find(m => m.id === id)?.quiz);
   });
 });

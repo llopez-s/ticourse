@@ -190,8 +190,12 @@ export default function QuizEngine({
 
   useLayoutEffect(() => {
     if (result) resultHeading.current?.focus();
-    else if (submitted) feedback.current?.focus();
-    else if (idx > 0) prompt.current?.focus();
+    else if (submitted || idx > 0) {
+      // The sticky header and the former submit position can hide part of the text.
+      const target = submitted ? feedback.current : prompt.current;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }, [idx, submitted, result]);
 
   if (!q && !result) return null;

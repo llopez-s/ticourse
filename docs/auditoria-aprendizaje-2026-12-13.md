@@ -194,3 +194,26 @@ Muestra intencional de inicio, sin atribuir tasas de fallo. GCTI s1m1q2 (GCTI-5,
 
 [PR 183](https://github.com/llopez-s/ticourse/pull/183) y [despliegue](https://github.com/llopez-s/ticourse/actions/runs/49104379288) correctos. Repetidos los 21 recorridos en Pages.
 Resultado local del lote editorial. Siete lecciones abiertas a 320 px sin desbordamiento. Comparación de cuatro opciones, idioma y persistencia comprobados en los 21 recorridos. 705 pruebas aprobadas y una omitida con cuatro procesos tras un timeout local del índice imprimible. Build verificado sin vistas previas concurrentes.
+
+## Carga fría y continuidad del quiz
+
+[PR 184](https://github.com/llopez-s/ticourse/pull/184) y [Actions/Pages](https://github.com/llopez-s/ticourse/actions/runs/49105402076) correctos. En producción se abrieron las siete lecciones a 320 px y se repitió la revisión en las tres pistas a 320 y 390 px.
+
+Al entrar directamente a un quiz se descargaban todas las lecciones, ayudas y bancos. Penaliza especialmente a quien usa datos móviles para practicar una sola lección. Criterio de aceptación para op1m1, menos de 500 000 bytes JS decodificados y sin tracks. Se proyecta cada banco al compilar y se abre bajo demanda con el manejo existente de espera y error. El coste de crear más ficheros en el build no se traslada a peticiones de otros quizzes en esa ruta.
+
+Protocolo con scripts/measure-study.cjs y Playwright externo, Vite preview de producción antes (6c1465b9) y después, Chromium 390 × 844, Redes y ENS, tres contextos limpios por ruta, caché desactivada, CPU ×2, 8 Mbps de bajada, 50 ms de latencia y HTTPS externo bloqueado. Orden de la tabla repetido tres veces. Bytes transferSize de entradas JS, incluidos encabezados estimados por Chromium. Tiempo desde navegación hasta que Playwright confirma clic posible sin ejecutarlo en Sprint, primera opción o campo de búsqueda. Las dos rutas de control usan primer botón visible del contenido o campo. No comparar con los tiempos hasta título de diciembre medidos bajo otra limitación.
+
+| Ruta | Bytes antes → después | ms antes | ms después | Mediana ms antes → después |
+|---|---:|---|---|---:|
+| /exam | 1 497 013 → 1 497 086 | 3893, 3197, 3571 | 4032, 4577, 2835 | 3571 → 4032 |
+| /quiz/op1m1 | 1 495 299 → 139 527 | 3044, 3207, 3327 | 3313, 3260, 1669 | 3207 → 3260 |
+| /search | 1 481 343 → 1 481 358 | 2938, 2884, 3422 | 3194, 2667, 2685 | 2938 → 2685 |
+| /cards | 369 797 → 369 808 | 2014, 1889, 2387 | 3962, 1472, 1443 | 2014 → 1472 |
+| /glossary | 369 223 → 369 234 | 4068, 3524, 3297 | 8865, 2424, 1237 | 3524 → 2424 |
+
+Todas incluyen index, main y su página. Examen mantiene course, tracks, studyAids, objectives, QuizEngine, md, video-inventory y useTrack. Búsqueda mantiene useTrack, tracks, studyAids, objectives y lessonText. Quiz conserva QuizEngine, md y video-inventory, sustituye course, tracks, studyAids y objectives por quiz-op1m1. Las dos rutas de control solo añaden studyAids y quedan en 1 084 498 y 1 082 739 bytes decodificados. En el quiz, 4 500 418 → 432 892 decodificados. La transferencia cae un 90,7 %. La mediana de tiempo no mejora. Hay mucha dispersión incluso en los controles. Conviene repetir en un dispositivo estable antes de atribuir cambios de latencia. Examen incluye preguntas de varias lecciones y búsqueda indexa texto completo. Separar esas dependencias requiere validar muestreo y relevancia.
+
+En las capturas a 320 y 390 px la explicación podía quedar parcialmente bajo el borde inferior. Ahora se desplaza al comienzo del texto con margen para la cabecera. La regresión mide la caja enfocada y exige verla completa si mide menos de 600 px de alto. Pasaron los 21 recorridos, TypeScript, build y 710 pruebas con una omitida. En las tres pistas se abrió el control del examen (Forma A en Security+), se buscó una cadena sin resultados, se abrió un quiz inexistente, se retuvo y abortó el JS del banco y se recuperó con Recargar conservando la nota antigua.
+
+Queda validar en voz con lector de pantalla y con alumnos que regresen. No hay observaciones longitudinales para decidir si retomar el bloque o acortar sesiones de errores mejora el aprendizaje. En un piloto reversible, pedir localizar el pasaje abandonado y explicar de nuevo el fallo días después, medir tiempo, ayudas y acierto diferido antes de cambiar el panel.
+Una segunda ejecución de control del presupuesto reprodujo los bytes y mostró todavía más variación temporal (hasta 10 346 ms en el quiz). No se ha mezclado con la serie inicial.

@@ -5,7 +5,10 @@ import { normalizePath } from 'vite';
 const catalogId = 'virtual:course-catalog';
 const loadersId = 'virtual:course-lesson-loaders';
 const lessonPrefix = 'virtual:course-lesson/lesson-';
-const isCourseModule = (id) => id === catalogId || id === loadersId || id.startsWith(lessonPrefix);
+const quizLoadersId = 'virtual:course-quiz-loaders';
+const quizPrefix = 'virtual:course-quiz/quiz-';
+const isCourseModule = (id) => id === quizLoadersId || id.startsWith(quizPrefix) ||
+  id === catalogId || id === loadersId || id.startsWith(lessonPrefix);
 
 /** @returns {import('vite').Plugin} */
 export function courseCatalogPlugin() {
@@ -58,10 +61,21 @@ export function courseCatalogPlugin() {
       if (!isCourseModule(request)) return;
 
       loadedModules.add(id);
-      const { catalog, lessons } = await getProjection();
+      const { catalog, lessons, quizzes } = await getProjection();
       for (const file of sourceFiles) this.addWatchFile(file);
 
       if (request === catalogId) return 'export default ' + JSON.stringify(catalog) + ';';
+      if (request === quizLoadersId || request.startsWith(quizPrefix)) {
+        if (request === quizLoadersId) {
+          const entries = Object.keys(quizzes).map(key =>
+            JSON.stringify(key) + ': () => import(' + JSON.stringify(quizPrefix + key) + ')',
+          );
+          return 'export default {' + entries.join(',') + '};';
+        }
+        const key = request.slice(quizPrefix.length);
+        if (!Object.hasOwn(quizzes, key)) this.error('Unknown quiz: ' + key);
+        return 'export default ' + JSON.stringify(quizzes[key]) + ';';
+      }
       if (request === loadersId) {
         const loaders = Object.keys(lessons).map((lessonId) =>
           JSON.stringify(lessonId) + ': () => import(' + JSON.stringify(lessonPrefix + lessonId) + ')',
