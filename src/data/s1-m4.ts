@@ -397,6 +397,12 @@ export const S1M4: Module = {
         'After the action (Finish) comes Exploit, which processes what was captured and feeds Analyze and Disseminate. Find only comes back later, fed by what the exploitation produced.',
     },
     {
+      choiceExplanations: [
+        "Processing would make observations usable. The sentence goes further by inferring an intention behind them.",
+        "Acquiring records would be collection. An assessment of what they imply is a later intellectual task.",
+        "Feedback asks whether the answer met a consumer's need. Confidence in a judgment is not a consumer satisfaction rating.",
+        "The analyst interprets observations and expresses an assessment with uncertainty. Those verbs signal production of a judgment.",
+      ],
       id: 's1m4q6',
       domain: 'Requirements',
       cognitiveLevel: 'apply',
@@ -414,6 +420,12 @@ export const S1M4: Module = {
         'A judgment with an explicit confidence level is the output of Analysis & Production. Processing only makes the data usable; it does not say what it means.',
     },
     {
+      choiceExplanations: [
+        "The question itself provides direction. A new task can still rely on information obtained earlier.",
+        "A prior report already contains usable material. Reusing it saves a new round of obtaining and preparing data.",
+        "The analyst must determine whether the report answers this question and convey the answer. Delivery is visible in the scenario.",
+        "Some interpretation remains necessary to match the report to the request. The clearest saving is upstream of that judgment.",
+      ],
       id: 's1m4q7',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -448,6 +460,12 @@ export const S1M4: Module = {
         'Timeliness is the ICD 203 standard about arriving in time to be actionable, and that is exactly what failed. Relevance is the tempting option, but the content did address the need; the problem was when it arrived, not what it said.',
     },
     {
+      choiceExplanations: [
+        "Another channel may solve the problem, but first ask the team why it is not reading the product.",
+        "Changing the question could help if priorities changed. Lack of readership alone does not establish that cause.",
+        "An early check with the recipient would reveal nonuse. Repeat the check during delivery instead of waiting for a quarterly review.",
+        "Improving the content presumes readers found it unhelpful. They may never have seen the report.",
+      ],
       id: 's1m4q9',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -482,6 +500,12 @@ export const S1M4: Module = {
         'Faint and Harris put the main effort in exploit-analyze-disseminate and call Exploit the most critical single step, because it leads to the next target. Restarting Find from external feeds sounds proactive but throws away the best lead: what the action captured.',
     },
     {
+      choiceExplanations: [
+        "A time-sensitive observation can reach the responsible consumer directly. Label what is verified and distinguish it from later analysis.",
+        "A finished assessment may follow. Requiring it before any notification would defeat the immediate need for information.",
+        "Planning normally guides effort. It does not imply a fresh formal approval for each relevant observation already in hand.",
+        "The alert still contributes to the intelligence process. The model allows interaction among activities instead of a mandatory linear handoff.",
+      ],
       id: 's1m4q11',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -499,6 +523,12 @@ export const S1M4: Module = {
         'JP 2-0 warns that the categories are not a rigid sequence and that relevant information can go directly to the user when the situation requires it. The last option reaches the right verdict for the wrong reason: the call is still intelligence work, just delivered early.',
     },
     {
+      choiceExplanations: [
+        "The records exist but timestamps and formats prevent comparison. Preparing a common time basis is a processing task.",
+        "The source was collected for thirty days. There is no evidence that its subject matter is irrelevant.",
+        "The same question can be answered once the records are comparable. The obstacle occurs before interpretation.",
+        "A poorly framed requirement would obscure the decision. Here the team knows which records to compare and cannot align them.",
+      ],
       id: 's1m4q12',
       domain: 'Requirements',
       cognitiveLevel: 'apply',

@@ -209,6 +209,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'RFIs formalize ad hoc consumer questions — and reveal recurring needs that should become standing requirements.',
       },
       {
+        choiceExplanations: [
+          "Correct analysis can still go unused. No conflicting evidence is provided to show that the assessment itself was wrong.",
+          "An executive needs the decision, consequences and timing up front. Preserve technical detail in an annex for readers who need it.",
+          "A restrictive marking could limit circulation. Nothing here identifies the marking or suggests forwarding was necessary.",
+          "Assuming disinterest overlooks the observable mismatch in length and detail. Test a decision-focused summary before judging motivation.",
+        ],
         id: 's5m1q4',
         domain: 'Dissemination',
         prompt:
@@ -224,6 +230,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Right analysis in the wrong vehicle fails. Strategic consumers need short, judgment-led products with implications.',
       },
       {
+        choiceExplanations: [
+          "A catalog can help explain the team to sponsors. Templates and service commitments primarily shape day-to-day expectations.",
+          "Readers can match their decision deadline to a product, and authors know what it must contain. Predictability matters during urgent work.",
+          "A template describes expected content. Evidence of approval requires a record of what actually happened to a particular product.",
+          "Different templates support different levels of detail. A time-critical alert should not wait for a long-form analysis.",
+        ],
         id: 's5m1q5',
         domain: 'Dissemination',
         prompt: 'A product catalog with templates and SLAs primarily provides:',
@@ -238,6 +250,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Standardized products professionalize dissemination and set expectations on both sides.',
       },
       {
+        choiceExplanations: [
+          "A quarterly outlook may help a SOC manager plan capacity. A shift analyst typically needs information usable in immediate triage.",
+          "Attribution tags add context but still leave directors to infer business impact. Start a board briefing with the decision required.",
+          "Campaign-level patterns give these readers an appropriate basis for evaluating defensive coverage. The product matches the decision horizon.",
+          "A strategic PDF suits human review. An automated consumer needs structured fields with consistent semantics.",
+        ],
         id: 's5m1q6',
         domain: 'Dissemination',
         prompt:
@@ -253,6 +271,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Hunters consume operational intelligence: how the actor behaves and where to look. The other pairings are classic mismatches.',
       },
       {
+        choiceExplanations: [
+          "Waiting for a complete report leaves an urgent decision unsupported. A preliminary product can label uncertainty and promise an update.",
+          "In this course's catalog the short alert comes first. State what is known, what remains uncertain, who must act and when the team will update them.",
+          "Quarterly analysis can capture investment implications later. The current incident requires communication on a shorter timescale.",
+          "Raw records may help a specialist immediately. Sending them to everyone shifts the interpretation burden onto recipients.",
+        ],
         id: 's5m1q7',
         domain: 'Dissemination',
         prompt:
@@ -268,6 +292,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Staged delivery starts with the fast, action-oriented product under its SLA; depth follows in the campaign report.',
       },
       {
+        choiceExplanations: [
+          "Sharing restrictions come from the sender's marking. A missed update does not automatically change the audience.",
+          "Recipients need to know whether silence means no change or delayed analysis. A scheduled update can explicitly report no change.",
+          "Confidence depends on the basis for the judgment. Passing a triage deadline does not mechanically alter it.",
+          "The initial tasks may be complete while uncertainty persists. A closeout or next update prevents people relying indefinitely on stale advice.",
+        ],
         id: 's5m1q8',
         domain: 'Dissemination',
         prompt: 'A flash alert that omits a "next update" commitment causes which failure mode?',
@@ -282,6 +312,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'A stated update cadence turns later silence into information ("no news = no change") instead of uncertainty.',
       },
       {
+        choiceExplanations: [
+          "The reader learns that work is underway but cannot tell who is affected or what decision is needed.",
+          "The lead supplies a judgment, scope, confidence and a deadline for action. Those features make it the strongest summary among the choices.",
+          "A promise of analysis next week leaves today's reader without an immediate decision or a useful assessment of scope.",
+          "A large annex can preserve evidence. It cannot replace a lead explaining why the material matters now.",
+        ],
         id: 's5m1q9',
         domain: 'Dissemination',
         prompt:
@@ -297,6 +333,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'A flash BLUF carries judgment + confidence + immediate action with a deadline. Passive observations, promises, or data dumps do not drive decisions.',
       },
       {
+        choiceExplanations: [
+          "Executives may be authorized to read technical material. Relevance to their decision is the reason to adapt the report.",
+          "The CISO can change priorities while operators maintain controls. Keep the factual assessment consistent and tailor each requested action.",
+          "Counting products would reward duplication even when nobody acts. Judge success by whether each reader can use the finding.",
+          "TLP addresses permissible distribution. It does not prescribe a separate writing style for every job level.",
+        ],
         id: 's5m1q10',
         domain: 'Dissemination',
         prompt:
@@ -422,6 +464,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Bottom Line Up Front: conclusion first, support after. Respect the consumer\'s time.',
       },
       {
+        choiceExplanations: [
+          "This interval is near the extreme low end of the scale. It communicates substantially stronger doubt than unlikely.",
+          "On the course's ICD 203 scale, unlikely spans roughly 20–45 percent. Confirm the scale in use before interpreting another organization's wording.",
+          "This range sits above an even chance and belongs on the likely side. Check the direction before comparing endpoints.",
+          "Such high values indicate strong expectation of occurrence. Low confidence in evidence would be a different dimension.",
+        ],
         id: 's5m2q2',
         domain: 'Dissemination',
         prompt: 'Per ICD 203, "unlikely" maps approximately to:',
@@ -451,6 +499,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Confidence qualifies the judgment\'s foundation — independent from the event\'s probability.',
       },
       {
+        choiceExplanations: [
+          "Could possibly doubles the hedge, and an open-ended horizon gives the reader little basis for deciding when to act.",
+          "An unnamed source and an unexplained confidence claim make the basis difficult to evaluate. Explain why limited evidence warrants that confidence.",
+          "The judgment specifies a target, a 30-day horizon and supporting observations. For stricter ICD 203 writing, put the confidence explanation in a separate sentence.",
+          "Urgency is a poor substitute for a calibrated estimate. The observation alone does not establish certainty or justify a recommendation covering every system.",
+        ],
         id: 's5m2q4',
         domain: 'Dissemination',
         prompt:
@@ -466,6 +520,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Owned judgment ("we assess"), calibrated term (likely), explicit confidence, time bound, and stated evidence basis. The others are weasel-worded, unowned (with a confidence that contradicts its own evidence), or alarmist without any calibration.',
       },
       {
+        choiceExplanations: [
+          "Possibility alone leaves the reader unable to compare priorities. Add a time horizon, an assessed likelihood and the basis for the judgment.",
+          "The sentence supplies no information about connectivity. Inferring a specific path would add an unsupported assumption.",
+          "Identifying the asset can improve clarity. What is missing is an estimate of the event within a defined period.",
+          "Would can express a conditional outcome. Replacing a hedge with unearned certainty leaves the evidence problem unresolved.",
+        ],
         id: 's5m2q5',
         domain: 'Dissemination',
         prompt: 'Why is "the actor COULD compromise the OT network" analytically weak?',
@@ -480,6 +540,12 @@ Contact: cti@meridian.example | Ref: MER-2026-011`,
           'Mere possibility is not assessment. Estimative language exists to communicate HOW likely.',
       },
       {
+        choiceExplanations: [
+          "A scheduled release is convenient but users may act on the earlier estimate in the meantime. Delay can compound the effect of an error.",
+          "Show the old assessment, the new evidence and the reason for revision. Readers can then reconsider decisions made using the previous version.",
+          "A sharing restriction cannot correct the substance of the original judgment. Recipients still need to learn what changed.",
+          "Confidence and event probability can change independently. Reassess both and tell readers how the new evidence affected the conclusion.",
+        ],
         id: 's5m2q6',
         domain: 'Dissemination',
         prompt:
@@ -1271,6 +1337,12 @@ level: high`,
           'Maturity = integration and demonstrated outcomes, not headcount or spend.',
       },
       {
+        choiceExplanations: [
+          "A complete archive supports audit, but the useful feature is the documented connection between a specific product and an outcome.",
+          "The record traces a report to a decision and a result. It supports a contribution claim without pretending the report alone produced the outcome.",
+          "TLP specifies sharing boundaries. It does not mandate a downstream performance register.",
+          "Documenting discovery does not resolve an incident. Follow-up responsibilities remain even when the source of the finding is known.",
+        ],
         id: 's5m5q4',
         domain: 'Dissemination',
         prompt:
@@ -1286,6 +1358,12 @@ level: high`,
           'Attributable wins are the strongest currency an intel team has.',
       },
       {
+        choiceExplanations: [
+          "Buying a platform first can lock the team into measuring whatever that platform produces. Identify the decisions it should serve before procurement.",
+          "Begin with people and questions, design repeatable outputs, then automate demonstrated bottlenecks. This gives tools a clear purpose.",
+          "High volume can conceal irrelevant or repeated information. A consumer's decision provides a better test of value.",
+          "A supplier also needs clear requirements. Waiting a year to define them makes service quality hard to assess.",
+        ],
         id: 's5m5q5',
         domain: 'Dissemination',
         prompt: 'The healthiest sequencing when building a CTI capability is:',
@@ -1300,6 +1378,12 @@ level: high`,
           'Process first, platforms second. Tools amplify whatever exists — including dysfunction.',
       },
       {
+        choiceExplanations: [
+          "Writing time is only one part of delivery. A short drafting period can conceal a long queue before analysis begins.",
+          "The interval spans receipt of the question to delivery of an answer. Compare it with the decision deadline and assess answer quality separately.",
+          "Feed latency concerns one technical input. The consumer may still wait for interpretation after ingestion.",
+          "A reader survey can assess presentation. Elapsed time measures responsiveness regardless of formatting.",
+        ],
         id: 's5m5q6',
         domain: 'Dissemination',
         prompt:

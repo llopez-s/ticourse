@@ -409,6 +409,12 @@ export const S1M1: Module = {
         'Intelligence is product, activity and the organizations that do it. A raw indicator feed nobody analyzed against your requirements is data or information.',
     },
     {
+      choiceExplanations: [
+        "A global subscription offers breadth but may answer few local questions. Establish the organization's needs before paying for more coverage.",
+        "Local incidents reveal which events have actually affected the organization. Start with that context and identify gaps external sources could fill.",
+        "Restricted reporting may carry important context. Its classification says nothing about whether it addresses this team's first decisions.",
+        "Online attention reflects what people discuss. Compare it with local exposure before treating a trend as a priority.",
+      ],
       id: 's1m1q6',
       domain: 'Requirements',
       cognitiveLevel: 'understand',
@@ -426,6 +432,12 @@ export const S1M1: Module = {
         'Internal incident data describes adversaries that demonstrably target you — the most relevant threat population. External feeds add context afterward.',
     },
     {
+      choiceExplanations: [
+        "The test is whether a decision maker can anticipate developments or compare possible actions. A short judgment can meet that test.",
+        "Exclusivity affects access. Public information can also support a useful judgment after analysis.",
+        "Tagging and retrieval organize material. A searchable archive can still leave the original question unanswered.",
+        "A machine-readable action is one possible use. Strategic intelligence can guide a budget without producing any blocking rule.",
+      ],
       id: 's1m1q7',
       domain: 'Requirements',
       cognitiveLevel: 'understand',
@@ -443,6 +455,12 @@ export const S1M1: Module = {
         'JP 2-0 singles out anticipation and clarifying the differences between courses of action, plus intelligence\'s estimative nature. Source secrecy, storage or blockable indicators describe where data lives or comes from, not what analysis adds.',
     },
     {
+      choiceExplanations: [
+        "Receiving the bundle would be collection. The verbs describe what happens after receipt.",
+        "Correlation sounds analytical. Here it prepares records for interpretation without yet drawing a conclusion about their significance.",
+        "Delivery to a consumer would be dissemination. Internal data being used as input does not establish that a product has been delivered.",
+        "Decoding and removing duplicates transform received material into usable information. Look for an explicit judgment before choosing production.",
+      ],
       id: 's1m1q8',
       domain: 'Requirements',
       cognitiveLevel: 'apply',
@@ -460,6 +478,12 @@ export const S1M1: Module = {
         'Converting, decoding and correlating collected data into usable form is processing and exploitation, and its output is information. Correlation alone is not analysis: no analyst has yet judged what it means for a decision.',
     },
     {
+      choiceExplanations: [
+        "A dated statement about past activity is presented as an observation. A reviewer should ask what source establishes it.",
+        "Likely reuse is the conclusion being estimated. An assumption would be a condition on which that forecast rests.",
+        "Continued account access is taken for granted. Say how the assessment would change if that premise proved false.",
+        "A count over a time interval can be checked against records. It is presented as evidence supporting an assessment.",
+      ],
       id: 's1m1q9',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -477,6 +501,12 @@ export const S1M1: Module = {
         'ICD 203 defines an assumption as a supposition used to frame or support an argument; the presumption about the account is the linchpin of the judgment. The "we assess" sentence is the judgment itself, and the other two are underlying information.',
     },
     {
+      choiceExplanations: [
+        "Separate the estimated chance of reuse from the strength of the evidence supporting that estimate. Explain what drives confidence.",
+        "Strong evidence can support a modest probability. Raising the probability just to match confidence changes the judgment.",
+        "Likelihood indicates how probable the event seems. It cannot tell readers whether the estimate rests on thin reporting.",
+        "One number conceals which dimension is being measured. Readers need to distinguish event probability from evidentiary support.",
+      ],
       id: 's1m1q10',
       domain: 'Requirements',
       cognitiveLevel: 'apply',
@@ -494,6 +524,12 @@ export const S1M1: Module = {
         'ICD 203 forbids combining a confidence level and a degree of likelihood in the same sentence; they measure different things. Changing the word to match the confidence repeats the confusion, and dropping confidence loses required information.',
     },
     {
+      choiceExplanations: [
+        "An unlikely outcome can be estimated with high confidence. Event frequency and quality of evidence answer different questions.",
+        "A short deadline may limit research. It does not by itself establish that the available evidence is weak.",
+        "One unsupported source and several untested premises give the estimate a fragile basis. Identify which premise most needs checking.",
+        "An unwelcome finding can still be well supported. The consumer's preference is irrelevant to analytic confidence.",
+      ],
       id: 's1m1q11',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -511,6 +547,12 @@ export const S1M1: Module = {
         'JP 2-0 bases confidence on the number of key assumptions, the credibility and diversity of sources and the strength of the argument. A low probability is a different axis: an unlikely event can be judged with high confidence.',
     },
     {
+      choiceExplanations: [
+        "A shared probability scale gives readers a reference for each term. Present the scale where the audience can consult it.",
+        "Confidence describes the analytical basis. Two people can agree on high confidence and still read a probability phrase differently.",
+        "Reporting only past observations would evade the forecasting task. Decisions often require estimates about uncertain events.",
+        "Internal agreement can improve consistency among authors. A reader outside that group still needs a shared definition.",
+      ],
       id: 's1m1q12',
       domain: 'Requirements',
       cognitiveLevel: 'apply',

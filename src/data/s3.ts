@@ -162,6 +162,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Internal network telemetry records your hosts\' communications. External sources cannot see your traffic.',
       },
       {
+        choiceExplanations: [
+          "Several feeds can repeat the same observation. Count requirements with adequate coverage before counting subscriptions.",
+          "Mapping sources to requirements reveals overlap and an empty supplier row. Check whether each feed serves another requirement before declaring it redundant.",
+          "A new source might help, but establish what evidence would answer the supplier question before buying another feed.",
+          "Distribution cannot provide evidence the team never collected. The blank mapping identifies an earlier gap.",
+        ],
         id: 's3m1q3',
         domain: 'Collection',
         prompt:
@@ -177,6 +183,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Classic CMF findings: waste (sources without requirements) and gaps (requirements without sources).',
       },
       {
+        choiceExplanations: [
+          "Internal records can require substantial storage, integration and analyst time. Their main advantage is relevance.",
+          "Local observations tie an event to the organization. Verify that link before inferring deliberate targeting, since background activity also appears in logs.",
+          "Different internal systems can use incompatible formats. Ease of parsing varies independently of local relevance.",
+          "A mandate may explain retention. It cannot make a particular record more relevant to an analytic question.",
+        ],
         id: 's3m1q4',
         domain: 'Collection',
         prompt: 'Why is internal telemetry usually the highest-value collection source?',
@@ -191,6 +203,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Your own incidents and logs are ground truth about your real threat population — maximum relevance by definition.',
       },
       {
+        choiceExplanations: [
+          "Check what the source observes, when it arrives, how often it is right and what is missing. Each property can independently limit a decision.",
+          "A recognizable name may help identify a supplier. Its reputation does not establish coverage for this requirement.",
+          "A high count can include duplicates or irrelevant records. Measure the useful contribution to the question.",
+          "A competitor may face different risks or deadlines. Its procurement choice is weak evidence of fit here.",
+        ],
         id: 's3m1q5',
         domain: 'Collection',
         prompt: 'Good criteria for evaluating a collection source include:',
@@ -205,6 +223,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Sources are judged by what they cover, how fast, how accurately and how completely — volume alone is not value.',
       },
       {
+        choiceExplanations: [
+          "Cleaning and organizing data makes it easier to use. The resulting records still need interpretation.",
+          "Tie the observation to a stated need and explain how it changes a decision. That is the transition from data to useful intelligence.",
+          "A credible producer matters for source evaluation. Its material can be accurate yet irrelevant to this consumer.",
+          "Adding context fields enriches the record. The analyst still has to explain why those fields matter for the requirement.",
+        ],
         id: 's3m1q6',
         domain: 'Collection',
         prompt:
@@ -250,6 +274,12 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'A live-detection question is answered by fast sources (EDR/proxy in seconds-minutes). Years of retention help retro-hunting, not the real-time question.',
       },
       {
+        choiceExplanations: [
+          "A source unable to observe the relevant scope cannot answer the question. Coverage belongs in a sound evaluation.",
+          "Timely but inaccurate information and accurate information delivered too late both limit decisions. Evaluate both dimensions.",
+          "Price and volume alone omit relevance and processing effort. A cheap stream of repeated items can demand more analyst time than it saves.",
+          "Missing fields may prevent a valid comparison even when an event is recorded. Completeness is therefore a useful criterion.",
+        ],
         id: 's3m1q9',
         domain: 'Collection',
         prompt: 'When rating a collection source, which is NOT a sound evaluation criterion?',
@@ -949,6 +979,12 @@ first_seen           last_seen            type  rdata
           'Collection OPSEC: adversaries watch their own infrastructure logs. Use isolated, non-attributable environments.',
       },
       {
+        choiceExplanations: [
+          "A member benefit could include a tool discount. That would be incidental to the community's information-sharing role.",
+          "Sector peers can exchange relevant observations under agreed handling rules. Shared operating conditions make those lessons useful.",
+          "An association may relay a government assessment. It does not thereby gain authority to speak for that government.",
+          "A member might separately buy technical services. The core activity is exchange of information among peers.",
+        ],
         id: 's3m4q4',
         domain: 'Collection',
         prompt: 'Sector ISACs primarily provide:',
@@ -978,6 +1014,12 @@ first_seen           last_seen            type  rdata
           'IOCs age in days; TTP knowledge and analytic logic persist (Pyramid of Pain). Codenames are labels, not analysis.',
       },
       {
+        choiceExplanations: [
+          "Reading frequently may build knowledge. Moderating a trusted group also requires demonstrated stewardship and contribution.",
+          "Repeated one-way participation can erode trust and reduce informal sharing. Specific access decisions depend on the group's rules.",
+          "Some public channels allow unrestricted reading. A reciprocal community can instead condition access on sustained participation.",
+          "Peers might offer support to a newcomer. The repeated pattern in the question makes continued preferential attention less plausible.",
+        ],
         id: 's3m4q6',
         domain: 'Collection',
         prompt:

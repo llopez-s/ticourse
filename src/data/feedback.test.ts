@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { TRACKS } from './tracks';
 
 const reviewed = {
-  gcti: 's1m1q3 s1m1q5 s1m4q1 s1m4q3 s1m4q4 s1m5q1 s1m5q2 s1m5q3 s1m5q4 s1m5q5 s3m1q1 s3m4q1 s3m4q2 s4m1q1 s4m1q2 s4m1q3 s4m2q1 s4m2q2 s4m2q3 s4m3q1 s4m3q2 s4m3q3 s5m1q1 s5m1q2 s5m1q3 s5m2q1 s5m2q3 s5m5q1 s5m5q2 s5m5q3',
+  gcti: 's4m1q4 s4m1q5 s4m1q6 s4m2q4 s4m2q5 s4m2q6 s4m3q4 s4m3q6 s4m3q7 s4m3q8 s4m3q9 s4m3q10 s1m1q6 s1m1q7 s1m1q8 s1m1q9 s1m1q10 s1m1q11 s1m1q12 s3m1q3 s3m1q4 s3m1q5 s3m1q6 s3m1q9 s3m4q4 s3m4q6 s5m1q4 s5m1q5 s5m1q6 s5m1q7 s5m1q8 s5m1q9 s5m1q10 s5m2q2 s5m2q4 s5m2q5 s5m2q6 s5m5q4 s5m5q5 s5m5q6 s1m3q1 s1m3q2 s1m3q5 s1m3q6 s1m3q9 s1m4q6 s1m4q7 s1m4q9 s1m4q11 s1m4q12 s1m1q3 s1m1q5 s1m4q1 s1m4q3 s1m4q4 s1m5q1 s1m5q2 s1m5q3 s1m5q4 s1m5q5 s3m1q1 s3m4q1 s3m4q2 s4m1q1 s4m1q2 s4m1q3 s4m2q1 s4m2q2 s4m2q3 s4m3q1 s4m3q2 s4m3q3 s5m1q1 s5m1q2 s5m1q3 s5m2q1 s5m2q3 s5m5q1 s5m5q2 s5m5q3',
   opo: 'op1m1q1 op1m2q1 op1m2q2 op1m2q3 op1m2q4 op1m2q5 op1m4q2 op1m5q1 op2m5q1 op2m5q2 op3m1q1 op3m1q2 op3m2q1 op3m2q2 op3m3q1 op3m3q2 op3m4q1 op3m4q2 op3m5q1 op3m5q2 op4m1q1 op4m1q2 op6m1q1 op6m1q2 op6m2q1 op6m2q2 op6m4q1 op6m4q2 op6m6q1 op6m6q2',
   secplus: 'sp1m1q1 sp3m1q1 sp1m1q2 sp1m1q3 sp1m1q4 sp1m1q5 sp1m1q6 sp1m1q7 sp1m2q1 sp1m2q2 sp1m2q3 sp1m2q4 sp1m2q5 sp1m2q6 sp1m2q7 sp1m3q1 sp1m3q2 sp1m3q3 sp1m3q4 sp1m3q5 sp1m3q6 sp1m5q1 sp1m5q2 sp1m5q3 sp1m5q4 sp1m5q5 sp1m5q6 sp1m5q7 sp1m5q8 sp5m1q1 sp5m1q2 sp5m1q3 sp5m1q4 sp5m1q5 sp5m1q6 sp5m1q7 sp5m3q1 sp5m3q2 sp5m3q3 sp5m3q4 sp5m3q5 sp5m3q6 sp5m3q7 sp5m3q8 sp5m4q1 sp5m4q2 sp5m4q3 sp5m4q4 sp5m4q5 sp5m4q6 sp5m4q7 sp5m4q8 sp5m5q1 sp5m5q2 sp5m5q3 sp5m5q4 sp5m5q5 sp5m5q7 sp5m8q1 sp5m8q2 sp5m8q3 sp5m8q4',
 };

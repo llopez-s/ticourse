@@ -164,6 +164,12 @@ export const S4_MODULES: Module[] = [
           'Recent, memorable events inflate perceived probability. The traffic deserves hypothesis testing, not headline-driven conclusion.',
       },
       {
+        choiceExplanations: [
+          "Base rates concern how often each explanation occurs in comparable cases. The criticism here depends on knowing the ending.",
+          "The outcome makes an earlier signal look decisive in retrospect. Reconstruct the information available to the analyst at that moment.",
+          "Anchoring gives excessive weight to an initial estimate. The key distortion here comes from later information.",
+          "Authority bias would require deferring to a person because of rank or status. The outcome supplies the apparent certainty.",
+        ],
         id: 's4m1q4',
         domain: 'Analysis',
         prompt:
@@ -174,6 +180,12 @@ export const S4_MODULES: Module[] = [
           'Knowing the outcome makes the path look inevitable. Fair reviews evaluate decisions against information available at the time.',
       },
       {
+        choiceExplanations: [
+          "A single reviewer can hold the same preferred story throughout the analysis. Concentrating ownership does not force a challenge.",
+          "Write down multiple plausible explanations and actively seek evidence each would struggle to explain. That makes a preferred conclusion vulnerable to correction.",
+          "Broad reading improves coverage, but selectively interpreting each source can still reinforce the first theory.",
+          "An outside conclusion may add evidence later. Waiting for it leaves the team's own reasoning untested.",
+        ],
         id: 's4m1q5',
         domain: 'Analysis',
         prompt: 'Which practice BEST counters confirmation bias in attribution work?',
@@ -188,6 +200,12 @@ export const S4_MODULES: Module[] = [
           'ACH inverts the instinct: instead of confirming the pet hypothesis, you try to knock each hypothesis down with disconfirming evidence.',
       },
       {
+        choiceExplanations: [
+          "Recording an initial estimate may actually strengthen its pull. Deliberate reassessment helps break that anchor.",
+          "A dated prediction lets reviewers compare the original wording with the outcome. It prevents later memory from turning uncertainty into foreknowledge.",
+          "Memorable events can dominate recall even in a written forecast. Check representative data to address that bias.",
+          "A written assessment can still project the analyst's motives onto someone else. Examine the other party's incentives to challenge that assumption.",
+        ],
         id: 's4m1q6',
         domain: 'Analysis',
         prompt:
@@ -361,6 +379,12 @@ export const S4_MODULES: Module[] = [
           'One sample is a tiny, possibly unrepresentative sample of a family. Variants differ — generalize only with sufficient sampling.',
       },
       {
+        choiceExplanations: [
+          "The statement hides intermediate positions. Analysts can describe observed activity with confidence while leaving sponsorship unresolved.",
+          "Mentioning a state as a possible actor does not invoke its authority as proof. Look for an appeal to an expert's status instead.",
+          "No individual's character is attacked. The flaw lies in restricting the available conclusions.",
+          "Knowing what happened and identifying a sponsor are different levels of knowledge. Useful findings can survive uncertainty over identity.",
+        ],
         id: 's4m2q4',
         domain: 'Analysis',
         prompt:
@@ -376,6 +400,12 @@ export const S4_MODULES: Module[] = [
           'Attribution is a spectrum (machine→operator→sponsor, with confidence levels), not a binary.',
       },
       {
+        choiceExplanations: [
+          "Market share can explain why a report is influential. It says little about the evidence for this particular judgment.",
+          "Inspect the underlying observations, their origin and whether another explanation fits. A named source becomes useful when its reasoning can be evaluated.",
+          "Two publishers citing the same report still provide one evidentiary chain. Trace each citation before counting corroboration.",
+          "Confident prose indicates how a claim is presented. It cannot establish the reliability of its premises.",
+        ],
         id: 's4m2q5',
         domain: 'Analysis',
         prompt:
@@ -391,6 +421,12 @@ export const S4_MODULES: Module[] = [
           'Authority is not evidence; evaluated evidence is. Sources earn weight through methodology and track record, and even then their data must be examined.',
       },
       {
+        choiceExplanations: [
+          "Several copies may arrive almost instantly. Speed is compatible with every copy having the same source.",
+          "Trace reports back to the original observation. Ten feeds can provide ten deliveries but only one independent basis for a claim.",
+          "Need to know limits who may receive information. Authorized recipients may still be seeing duplicate evidence.",
+          "Multiple layers can protect a system. The question concerns the independence of information used in reasoning.",
+        ],
         id: 's4m2q6',
         domain: 'Analysis',
         prompt:
@@ -627,6 +663,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'KAC surfaces the invisible load-bearing assumptions and stress-tests the analysis against their failure.',
       },
       {
+        choiceExplanations: [
+          "A tally of support is a snapshot of the original matrix. Sensitivity requires changing an input and comparing outcomes.",
+          "Remove or reassess a disputed observation and recompute the ranking. A reversal reveals evidence that carries disproportionate weight.",
+          "Source cost guides collection planning. An inexpensive observation can still determine which explanation survives.",
+          "Disagreement identifies a rating to examine. Only recalculating the result shows whether that difference matters.",
+        ],
         id: 's4m3q4',
         domain: 'Analysis',
         prompt:
@@ -657,6 +699,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Long quiet collection without monetization is strongly inconsistent with ransomware economics — it discriminates. Phishing/PowerShell/weekdays fit both.',
       },
       {
+        choiceExplanations: [
+          "A bare winner hides uncertainty and gives readers no clue about what would reverse the judgment.",
+          "Explain which alternative has the fewest serious contradictions, what evidence separates it from rivals and where uncertainty remains.",
+          "The matrix preserves the audit trail. A decision maker still needs an interpretation of its implications.",
+          "Indicators can support operational follow-up. A list alone omits competing explanations and the reasoning behind the assessment.",
+        ],
         id: 's4m3q6',
         domain: 'Analysis',
         prompt: 'A completed ACH should be reported as:',
@@ -671,6 +719,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Transparent reasoning — including what was considered and rejected — lets consumers weigh the judgment and future analysts revisit it.',
       },
       {
+        choiceExplanations: [
+          "Judgment enters the coding, but even perfect agreement about a fact cannot make it exclusive to one explanation.",
+          "A prediction shared by several hypotheses cannot distinguish them. Ask under which alternative this observation would be surprising.",
+          "There is no universal minimum number of observations. One highly discriminating fact may matter more than many shared facts.",
+          "Consistency is recorded and useful for comparison. The trap is equating compatibility with proof.",
+        ],
         id: 's4m3q7',
         domain: 'Analysis',
         prompt:
@@ -686,6 +740,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'ACH is refutation-driven. Many hypotheses can be consistent with the same fact; the discriminating power lives in inconsistencies that kill rivals, not in piling up confirmations.',
       },
       {
+        choiceExplanations: [
+          "Three contradictions count against H2. Treating them as positive votes reverses the meaning of the column.",
+          "H1 has zero recorded contradictions compared with three and two. Prefer it provisionally, then check evidence quality and missing alternatives.",
+          "An intermediate count is not a compromise solution. H3 still has two conflicts that H1 avoids.",
+          "The counts permit a preliminary ranking. They cannot establish certainty or show how reliable each observation is.",
+        ],
         id: 's4m3q8',
         domain: 'Analysis',
         prompt:
@@ -701,6 +761,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'The surviving hypothesis is the one with the fewest inconsistencies after trying to refute all — here H1 with zero. It is "least wrong," not "most confirmed."',
       },
       {
+        choiceExplanations: [
+          "A what-if exercise explores consequences of an assumed event. Here the immediate need is to expose the belief already shaping interpretation.",
+          "Write the sponsorship assumption explicitly, identify its basis and ask what would invalidate it. This targets the hidden premise directly.",
+          "Generating alternatives can widen discussion. Unless the team examines its premise, every suggestion may still be interpreted through it.",
+          "Adopting another actor's perspective may help later. First establish whether the assumed identity has any evidentiary basis.",
+        ],
         id: 's4m3q9',
         domain: 'Analysis',
         prompt:
@@ -716,6 +782,12 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'A Key Assumptions Check lists the implicit premises (e.g., "this is state-sponsored") and asks what follows if each is false — the precise remedy for an unexamined baseline.',
       },
       {
+        choiceExplanations: [
+          "Five compatible facts may also fit every rival. Counting them as votes can conceal a decisive contradiction.",
+          "Verify the conflicting observation and the prediction it violates. If both are sound and irreconcilable, shared supporting facts cannot rescue the hypothesis.",
+          "Subtracting marks assumes equal diagnostic value. A necessary condition carries a different weight from a merely compatible clue.",
+          "Revising an entry requires a reason such as new evidence. Changing ratings to protect a preferred story introduces confirmation bias.",
+        ],
         id: 's4m3q10',
         domain: 'Analysis',
         prompt:
