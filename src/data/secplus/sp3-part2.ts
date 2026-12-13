@@ -219,8 +219,14 @@ const sp3m3: Module = {
         'Transfer the risk by purchasing cyber insurance and leave the system unchanged',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Patching normally removes a known defect. Here the vendor has not validated the change for the application, and an unexpected interruption would violate the operating constraint.',
+        'Remote maintenance can make support easier. Publishing a portal creates an extra point of access without restoring vendor support.',
+        'Limiting who can reach the historian and observing its use addresses exposure while the existing application remains in service. Review the residual risk until migration.',
+        'An insurer might reimburse part of an outage loss. The terminal would still have to keep the application running.',
+      ],
       explain:
-        'An unpatchable production system is handled with compensating controls that shrink its exposure while the process keeps running. Cyber insurance is the tempting distractor: risk transference moves the financial loss to a third party but leaves the vulnerability, and the exam expects a technical mitigation as well.',
+        'Separate the immediate continuity requirement from the long-term support problem. A compensating control can reduce exposure while a replacement is qualified. The operating system remains out of support, so the owner still needs a migration plan.',
     },
     {
       id: 'sp3m3q2',
@@ -234,8 +240,14 @@ const sp3m3: Module = {
         'Integrity comes first, then confidentiality, then availability',
       ],
       answer: 0,
+      choiceExplanations: [
+        'This is the usual shorthand for a continuous process. Check both availability and integrity before applying it to a particular system. An available service can still supply incorrect values.',
+        'Protecting confidential records can dominate a privacy assessment. Here losing timely control of the process can have consequences even if nothing is disclosed.',
+        'The same three objectives apply across industries. Their relative importance depends on what happens if a service stops, data changes or information is disclosed.',
+        'An incorrect reading can justify prioritizing integrity. Placing availability last overlooks the need to keep a continuous process under control.',
+      ],
       explain:
-        'In OT the process controls physical equipment, so an interruption can cause damage or injury and availability is placed above everything else, with integrity next and confidentiality last. The option claiming the order never changes is tempting because the triad itself is universal, but SY0-701 explicitly expects the inverted order for industrial control environments.',
+        'Read “usually” as a prompt to compare consequences. A process may need continuous service and trustworthy measurements. Human safety takes precedence, and a particular process may require a safe stop if its measurements become unreliable.',
     },
     {
       id: 'sp3m3q3',
@@ -244,8 +256,14 @@ const sp3m3: Module = {
         'A port authority signs a cyber insurance policy that would cover the revenue lost during an outage of the terminal operating system. Which architecture consideration does this decision represent?',
       choices: ['Resilience', 'Ease of recovery', 'Patch availability', 'Risk transference'],
       answer: 3,
+      choiceExplanations: [
+        'Redundant equipment could allow service to continue through a fault. A payment after the outage cannot keep the terminal operating during it.',
+        'A tested restoration procedure can shorten downtime. Compensation for lost sales says nothing about the time needed to restore service.',
+        'A support contract may entitle the operator to software fixes. The contract described pays for lost income.',
+        'Transferring part of the financial impact changes who bears a covered loss. The port retains responsibility for operating and restoring the system.',
+      ],
       explain:
-        'Buying insurance shifts the financial consequence of an incident to another party, which is the definition of risk transference. Resilience is the tempting distractor, but resilience is achieved by designing the system to survive a failure, and a policy changes nothing about how the system behaves.',
+        'Ask what changes the day after the policy takes effect. The terminal may still lose an entire shift, but the insurer may reimburse covered revenue losses. Deductibles and exclusions leave some financial risk with the operator.',
     },
     {
       id: 'sp3m3q4',
@@ -259,8 +277,14 @@ const sp3m3: Module = {
         'They require a hardware security module before they can join a network',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Some connected products use general-purpose operating systems. The operating system label alone tells you little about initial configuration or years of maintenance.',
+        'Shared factory settings and missing maintenance are recurring risks in older fleets. Modern procurement requirements can demand unique credentials and a declared support period.',
+        'Network isolation is a deployment decision. Buying a connected device does not guarantee that its operator will place it on an isolated network.',
+        'A hardware security module can protect key material. Its presence is neither a universal admission requirement nor evidence of ongoing device support.',
+      ],
       explain:
-        'Published factory credentials plus firmware that is never updated make thousands of identical devices trivially compromisable, which is how large IoT botnets are built. The first option is wrong because IoT devices run minimal purpose-built firmware, not full server operating systems.',
+        'Evaluate each product on two separate questions. Does setup establish a unique identity for each device, and for how long will the vendor provide updates? Support varies by model and generation. Older fleets can concentrate a common design weakness across many units.',
     },
     {
       id: 'sp3m3q5',
@@ -274,8 +298,14 @@ const sp3m3: Module = {
         'It runs a real-time operating system with deterministic timing requirements',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Vendor support affects the availability of fixes. A fully supported controller can still have a strict timing budget.',
+        'Cloud management describes where administration occurs. It gives no upper bound for completion of a local task.',
+        'A contract can allocate financial liability. It cannot determine how long a controller takes to respond.',
+        'The guaranteed upper bound points to a real-time requirement. A real-time OS can support predictable scheduling, but the timing of the complete system must still be verified.',
+      ],
       explain:
-        'An RTOS guarantees that a task completes within a fixed deadline, so any additional processing that competes for CPU time can turn a safe response into an unsafe one. Calling it an unsupported system is the tempting distractor, but the scenario says nothing about vendor support: the blocker is the timing guarantee.',
+        'A control task must finish before its deadline even under the specified worst-case load. An average response of 2 ms could hide an occasional 12 ms response that misses a 10 ms deadline. Review worst-case timing when evaluating changes.',
     },
     {
       id: 'sp3m3q6',
@@ -284,8 +314,14 @@ const sp3m3: Module = {
         'A terminal plans to grow from 200 to 2,000 container sensors over two years, and the security team is assessing whether the telemetry collection design will still work at that size. Which consideration are they evaluating?',
       choices: ['Scalability', 'Responsiveness', 'Risk transference', 'Inability to patch'],
       answer: 0,
+      choiceExplanations: [
+        'The design is being evaluated under a larger workload. Capacity might need to grow along with the fleet to sustain the same service level.',
+        'Response time is a useful measurement during a load test. One fast response at the current fleet size tells us little about behavior at ten times the load.',
+        'A supplier could agree to bear some cost of service interruption. The question concerns the technical capacity of the collection service.',
+        'A larger fleet can make updates harder to coordinate. Nothing here indicates that fixes are unavailable or that devices cannot accept them.',
+      ],
       explain:
-        'Scalability asks whether the architecture keeps working when the load or the fleet grows by an order of magnitude, which is exactly the question being asked. Responsiveness is the tempting distractor, but it concerns how fast the system reacts to a single event, not how much total load it can absorb.',
+        'Hold the reporting rate constant at one message per minute. Moving from 200 to 2,000 sensors multiplies the incoming message rate by ten. Check whether ingestion and storage can meet the service target at that volume.',
     },
     {
       id: 'sp3m3q7',
@@ -299,8 +335,14 @@ const sp3m3: Module = {
         'Power and risk transference',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Price and installation effort matter when selecting a replacement. They do not establish whether the current unit can receive a trusted update.',
+        'Latency and fleet growth would matter if the weighing service had to process more requests. Neither determines who can release firmware.',
+        'The discontinued line raises a question about future fixes. The exclusive signing arrangement also limits the operator to updates the manufacturer authorizes.',
+        'Power consumption affects operating costs, and insurance can shift financial losses. Neither supplies a signed release for the installed controller.',
+      ],
       explain:
-        'No vendor is publishing fixes any more, which is a patch availability problem, and nobody else can sign firmware for the device, which makes it genuinely unpatchable. Cost and ease of deployment are tempting because replacing the unit is expensive, but they describe the difficulty of the remedy, not the security weakness itself.',
+        'Distinguish a missing update from a missing way to deploy one. End of sale and end of support can occur on different dates, so check the support commitment. If signed releases cease, the operator has no independent way to install a supported fix.',
     },
   ],
 };
