@@ -201,8 +201,14 @@ VERIFICACION DE INTEGRIDAD
         'Firewall logs already forwarded to the central SIEM',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A disk image may be central to the case, but persistent storage generally outlasts the current contents of memory. Importance and volatility are different criteria.',
+        'An archive can help establish what was normal last month. Its historical value does not make it the most time-sensitive source on a running machine.',
+        'A running process or live connection can disappear in moments. A later copy of the disk cannot be assumed to reproduce that exact state.',
+        'A central copy has already left the workstation. Its retention period matters, but it does not depend on the workstation remaining powered on.',
+      ],
       explain:
-        'The order of volatility says to collect first whatever disappears soonest, and memory and cache vanish the moment the machine loses power, taking running processes, injected code, open connections and in-memory keys with them. The hard drive is the tempting distractor because it holds the bulk of the evidence, but disk contents survive a shutdown and can be imaged later, so taking them first would trade recoverable data for data lost forever.',
+        'Rank the sources by how quickly the information could disappear. In this authorized scenario, the live state is changing while the team decides what to preserve.',
     },
     {
       id: 'sp4m11q2',
@@ -216,8 +222,14 @@ VERIFICACION DE INTEGRIDAD
         'Stop all deletion across every system in the organization until the matter is resolved',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A targeted preservation hold addresses the immediate risk of losing relevant correspondence. Counsel can refine the scope as the matter develops and document who received the instructions.',
+        'In the US federal civil context the duty to preserve relevant information can arise in anticipation of litigation. The next scheduled purge could occur before any filing.',
+        'A documented schedule supports normal records management. Once preservation is required, applying it unchanged could remove the very messages needed for the dispute.',
+        'A company-wide freeze may retain unrelated personal and business records. The scenario identifies a specific matter for which the affected people, dates and sources can be assessed.',
+      ],
       explain:
-        'The duty to preserve begins as soon as litigation is reasonably anticipated, so the legal hold goes out at once and overrides the routine deletion schedule for the custodians and data involved. Waiting for the formal filing is the tempting distractor because it sounds procedurally cautious, but the 90-day purge would destroy relevant messages in the meantime, and that is spoliation.',
+        'In this exam scenario the letter puts the organization on notice of a likely dispute. Involve counsel promptly to identify the relevant material and prevent its routine loss. Actual duties depend on jurisdiction and circumstances.',
     },
     {
       id: 'sp4m11q3',
@@ -231,8 +243,14 @@ VERIFICACION DE INTEGRIDAD
         'The evidence can be challenged as inadmissible, because the chain of custody is broken',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Matching hashes support the conclusion that the compared data agree. They cannot identify who held the drive during the undocumented night.',
+        'A fresh image records what is available now. It cannot retrospectively supply a missing handover or establish who had access earlier.',
+        'The missing interval concerns the handling of the source used for the analysis. Questions about that source can affect several findings beyond its timestamps.',
+        'The important word is “may”. The gap gives a party grounds to challenge the handling of the evidence. Other testimony or records may help establish authenticity.',
+      ],
       explain:
-        'Chain of custody must account for every holder and every transfer without gaps, and an unexplained period means nobody can testify that the item was not tampered with, which is enough to have it excluded. Matching hashes is the tempting distractor, but a hash only proves that the image matches the drive as it was when hashed; it says nothing about what happened to the physical drive while it was unaccounted for.',
+        'Integrity checks and custody records answer different questions. A gap can lead to a challenge to authenticity. Its effect on admissibility or weight depends on the other evidence and applicable rules.',
     },
     {
       id: 'sp4m11q4',
@@ -246,8 +264,14 @@ VERIFICACION DE INTEGRIDAD
         'Take a logical backup of the user profile, encrypt it, and place the laptop in the evidence safe',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Starting the installed system can change records. A digest of selected folders establishes a reference for those copies only and cannot establish the state of the entire original medium.',
+        'Protection against writes limits changes during acquisition. Comparing digests supports copy integrity, and a working image keeps routine analysis separate from the preserved evidence.',
+        'A complete image is a useful start. If the first integrity comparison is delayed until after work on the original, the investigator lacks a reliable baseline from acquisition.',
+        'Encryption and secure storage protect confidentiality and access. A copy of one profile may omit relevant material, and the proposed steps give no comparison with the source.',
+      ],
       explain:
-        'A defensible acquisition images the drive sector by sector through a write blocker and hashes before and after, so matching values prove the copy is identical and the original was never altered, and every subsequent step happens on the working copy. Imaging and then analysing the original is the tempting distractor because an image does exist, but examining the original changes it and destroys the value of the copy that was just made.',
+        'For the storage-media example, separate preservation of the source, evidence of copy integrity and work on a separate copy. The appropriate scope still depends on authorization and the case.',
     },
     {
       id: 'sp4m11q5',
@@ -261,8 +285,14 @@ VERIFICACION DE INTEGRIDAD
         'The most recent vulnerability scan of the source host',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A complete capture of the unencrypted exchange may show the actual records. Check its coverage before claiming an exact list, since a partial capture could omit some content.',
+        'Longer retention preserves the connection summary for more days. It does not turn a byte count into a list of customer records.',
+        'A rule decision may explain why a connection was permitted. The decision alone does not describe the individual data items that crossed it.',
+        'An assessment of the source system describes possible weaknesses at a point in time. It cannot establish the contents of a particular transfer.',
+      ],
       explain:
-        'Only a full packet capture stores payload, so it is the single source that can show the actual records that crossed the wire during a cleartext session. NetFlow is the tempting distractor because it already told the team who talked to whom and how much moved, but flow data is metadata by design and never contains content, no matter how long it is retained.',
+        'The question asks which records were present in the transfer. That requires content evidence. The best source here assumes the relevant payload was captured completely and can be interpreted.',
     },
     {
       id: 'sp4m11q6',
@@ -276,8 +306,14 @@ VERIFICACION DE INTEGRIDAD
         'The operating system security log on that server',
       ],
       answer: 3,
+      choiceExplanations: [
+        'An application might record access to a booking after sign-in. That is a different event from the user starting an interactive session on the operating system.',
+        'A network connection can exist before a sign-in succeeds or after it fails. A perimeter record alone cannot distinguish the two outcomes or the local logon type.',
+        'An intrusion prevention event describes activity that matched one of its rules. Ordinary successful sign-ins may never produce such an event.',
+        'With auditing enabled, the server can record account, outcome and logon type. If the source field is missing, corroborate it with other authorized records before naming a workstation.',
+      ],
       explain:
-        'OS-specific security logs record authentication events with the account, the logon type, the source host and the preceding failures, which is precisely what the question asks for. The firewall log is the tempting distractor because it can show a connection reaching the server, but it identifies addresses and ports, not which account authenticated or whether earlier attempts failed.',
+        'Start with the system responsible for recording the sign-in. Its audit records can distinguish successful and failed logons and their types. The source workstation field may be unavailable.',
     },
     {
       id: 'sp4m11q7',
@@ -291,8 +327,14 @@ VERIFICACION DE INTEGRIDAD
         'The endpoint log of the workstation that is claimed to have sent it',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A date typed in the contract or a sender named in the message expresses a claim. Neither is an independent record of when a file was created or how a message traveled.',
+        'Document properties can supply a recorded creation date. Trace headers can identify relays that handled the message. Validate the relevant entries with trusted sources because neither alone proves authorship.',
+        'A volume chart can show a busy period or an unusual spike. It aggregates many messages and loses the detail needed to follow this document.',
+        'A workstation record could corroborate local file activity. The question also asks about later mail relays, and the alleged sending device has yet to be verified.',
+      ],
       explain:
-        'Metadata is the layer that describes the data rather than being it: document properties carry creation and modification timestamps and the authoring account, and the Received headers record every server that relayed the message. The endpoint log is the tempting distractor because it can show a process writing a file, but it will not exist at all if the document was created outside the organization, and it never reveals the mail relay path.',
+        'Treat the recorded document date and mail relay history as two separate clues. Compare them with trusted records and normalize time zones before drawing a conclusion about the deadline.',
     },
     {
       id: 'sp4m11q8',
@@ -306,8 +348,14 @@ VERIFICACION DE INTEGRIDAD
         'The vulnerability scan of the workstation performed last month',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A switch can report communication associated with a device. It typically has no view of the parent process or the local arguments used at startup.',
+        'A weekly report may mention the event and point to a case. Aggregation usually omits the detailed fields needed to reconstruct an individual process launch.',
+        'Endpoint process records can link the new process to its parent and include file digests and startup arguments. Product configuration and retention determine what is available in this case.',
+        'An earlier assessment describes conditions at the time of review. It does not establish which process started a program on a later date.',
+      ],
       explain:
-        'Endpoint and EDR logs record process creation with parent-child relationships, command lines and file hashes, which is exactly the chain the analysts are trying to rebuild. The vulnerability scan is the tempting distractor because it concerns the same host, but it reports weaknesses that existed at scan time and says nothing about what actually executed during the incident.',
+        'The requested facts describe a particular process starting on a device. Choose a source that records individual process events, then check which fields were actually collected and retained.',
     },
   ],
 };

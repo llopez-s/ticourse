@@ -481,8 +481,14 @@ const sp4m10: Module = {
         'Preparation, analysis, detection, containment, recovery, eradication, lessons learned',
       ],
       answer: 1,
+      choiceExplanations: [
+        'This order recognizes the urgency of containment. It also brings service back before addressing the cause, which risks restoring an unresolved problem.',
+        'Read the list as a story. Prepare the team, notice a signal, assess it, limit the harm, remove the cause, restore service and use the experience to improve the next response.',
+        'People need contacts, roles and procedures before the first alert. Trying to remove a problem before limiting its reach also reverses two distinct goals.',
+        'Analysis of a particular incident needs a signal to investigate. The proposed order also places a return to service ahead of addressing what caused the incident.',
+      ],
       explain:
-        'The order runs preparation, detection, analysis, containment, eradication, recovery and lessons learned, so the team understands the scope before it isolates, isolates before it removes, and only then restores. The first option is the tempting distractor because containment does feel urgent, but containing before analysis means acting without knowing which accounts and systems are involved, so the response covers only part of the compromise.',
+        'Follow the sequence in the SY0-701 objectives for this question. In a real response, analysis can continue throughout the incident and urgent protective action may overlap other work.',
     },
     {
       id: 'sp4m10q2',
@@ -496,8 +502,14 @@ const sp4m10: Module = {
         'Isolate the workstation from the network while leaving it powered on, and disable the associated account and its sessions',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Powering down can interrupt activity but also loses volatile information. The scenario offers a way to limit harm without immediately losing that evidence.',
+        'Rebuilding may be appropriate when returning a system to a known state. It changes much of the material the team still needs to understand the incident.',
+        'Removing identified files is part of addressing the cause. The question asks what limits ongoing impact while the scope is still being assessed.',
+        'The risk can extend beyond one machine. The selected response limits continued activity and preserves the opportunity to examine the running system under the response plan.',
+      ],
       explain:
-        'Network isolation stops the beaconing and any lateral movement while keeping memory, running processes and open connections available for analysis, and disabling the account with its sessions prevents the stolen credentials from being used elsewhere. Powering the machine off is the tempting distractor because it certainly cuts the communication, but it destroys the volatile evidence that the investigation and any later legal action depend on.',
+        'Containment aims to limit harm while the team evaluates the situation. The best choice here addresses the affected device and account while preserving live evidence where feasible.',
     },
     {
       id: 'sp4m10q3',
@@ -511,8 +523,14 @@ const sp4m10: Module = {
         'Preparation',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Detection tells the team something has happened. Missing an earlier signal might delay recognition, but the question supplies no indication of when the team first noticed the recurrence.',
+        'Recovery is a credible alternative if the restored copy was affected. The scenario gives no evidence about the backup, so review the broader question of whether the cause was removed.',
+        'A system can return to service while the original problem remains unresolved. Check what supported the earlier conclusion that the cause and affected components had been addressed.',
+        'Training and procedures influence every stage. A specific recurrence after rebuilding points more directly to the quality of the earlier corrective work.',
+      ],
       explain:
-        'Reinfection with the same variant points to eradication: a persistence mechanism, a backdoor account or the exploited vulnerability was left in place and never verified across the whole estate. Recovery is the tempting distractor because the failure surfaced on restored servers, but recovery can only be as clean as the eradication that preceded it, and the defect is the residual attacker foothold rather than the restoration itself.',
+        'A recurrence raises the question of whether the original cause was fully addressed. It is a reason to review eradication first, although the same variant could also be involved in a new incident.',
     },
     {
       id: 'sp4m10q4',
@@ -526,8 +544,14 @@ const sp4m10: Module = {
         'That the restoration is completed before the lessons learned meeting',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A recent copy minimizes lost work only if it represents a trustworthy state. A backup from yesterday could already contain a problem that began last week.',
+        'Think of two separate questions. Is this copy intact? Does it represent a state before the incident affected the data? Either check alone leaves uncertainty.',
+        'A nearby copy may restore faster, but a shared storage failure could affect both copies. Location and speed cannot establish that the saved data are suitable.',
+        'The meeting helps improve future recovery. Its calendar date gives no evidence that a specific copy will restore usable records.',
+      ],
       explain:
-        'A backup taken after the intrusion began will faithfully restore the implants left by the attacker, so the copy must predate the earliest confirmed compromise and be integrity checked before it goes back into production. Choosing the most recent copy is the tempting distractor because it minimises data loss, which is normally the goal, but here the newest copy is the one most likely to be contaminated.',
+        'A recovery point needs to be usable and appropriate for the incident. Verify its integrity and compare its date with the earliest suspected impact, which may precede the first alert.',
     },
     {
       id: 'sp4m10q5',
@@ -541,8 +565,14 @@ const sp4m10: Module = {
         'A tabletop exercise is mandatory under most regulations, while a simulation is optional',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A discussion can reveal that nobody knows who approves a decision. A practical exercise can reveal that the approved action takes much longer than expected.',
+        'Outside facilitators and internal teams can support either format. The identity of the organizer tells you little about how participants are evaluated.',
+        'The same restoration scenario works in both formats. Talking through who authorizes it and demonstrating a test restoration exercise different skills.',
+        'A requirement to exercise a plan depends on the applicable rules. Even where an exercise is required, the distinction between discussion and performance remains.',
+      ],
       explain:
-        'The defining difference is the medium: a tabletop walks participants through a scenario in conversation to validate roles and decisions, whereas a simulation carries out real, controlled activity that exercises the tooling and the people. Who runs the exercise is the tempting distractor because external facilitators are common in tabletops, but either type can be run internally or externally, and that says nothing about what each one validates.',
+        'Ask what participants actually do. Discussing a fictional outage around a table differs from carrying out planned response tasks in a controlled exercise. Both can use simulated events.',
     },
     {
       id: 'sp4m10q6',
@@ -556,8 +586,14 @@ const sp4m10: Module = {
         'A root cause analysis that addressed why the account could be phished and used, rather than only the symptom',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Longer retention could help reconstruct the first incident. More history alone would leave the underlying conditions in place.',
+        'Another short-term restriction may be necessary during a live incident. Repeating the same kind of response without understanding the recurrence leaves the team in the same position.',
+        'The scenario identifies a recurring account problem. It offers no evidence that a lack of endpoint licenses contributed to it.',
+        'Look beyond the action that closed the first ticket. Identify the contributing conditions, assign corrective work and verify the result before treating the pattern as resolved.',
+      ],
       explain:
-        'Resetting the password treats the symptom; root cause analysis asks why the phishing succeeded and why the stolen credential was sufficient to log in, producing fixes such as phishing-resistant MFA, mail filtering changes and a new detection. Adding containment is the tempting distractor because containment is genuinely important, but repeating the same containment action would not prevent the next successful phish either.',
+        'A password reset changes the immediate situation. A repeat incident calls for analysis of why the same outcome was possible again and a way to check whether the corrective change worked.',
     },
     {
       id: 'sp4m10q7',
@@ -571,8 +607,14 @@ const sp4m10: Module = {
         'An executive summary distributed to the board within 24 hours',
       ],
       answer: 0,
+      choiceExplanations: [
+        'For example, the service owner agrees to revise the contact list by Friday and test it during the next exercise. A reviewer can later check whether the change worked.',
+        'A record of responsibility may be needed for another purpose. Naming one person does not explain what should change in the process or how to prevent a recurrence.',
+        'This is evidence that service recovery succeeded. The team could restore everything and still leave a known weakness in its response plan.',
+        'A prompt briefing may meet a reporting target. Distribution of a summary tells you who was informed, while an improvement plan tells you who will change what.',
+      ],
       explain:
-        'Lessons learned exists to change the organization, so it is finished when the root cause is documented and turned into concrete actions with owners and dates that feed back into preparation. Identifying the employee at fault is the tempting distractor because incidents do involve human actions, but a blame-focused review suppresses the reporting the process depends on and fixes nothing systemic.',
+        'A lesson becomes useful when someone can act on it. A named owner, deadline and way to verify the improvement make it possible to follow up after the meeting.',
     },
     {
       id: 'sp4m10q8',
@@ -586,8 +628,14 @@ const sp4m10: Module = {
         'Escalating unassigned tickets automatically after two hours',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Improving rules is valuable engineering work. The stated goal of tuning is to reduce noisy results, which is different from investigating a specific possibility beyond current alerts.',
+        'Daily review can reduce the wait after an alert arrives. The work described still relies on an existing alert.',
+        'The team starts from a hypothesis and examines whether available evidence supports it. That gives analysts a reason to look even when no existing rule has raised a case.',
+        'Escalation can prevent an open ticket from being forgotten. It cannot start an investigation into an event for which there is no ticket.',
+      ],
       explain:
-        'Threat hunting starts from a hypothesis rather than from an alert and deliberately searches for adversary behaviour the existing detections missed, which is what shortens dwell time for an undetected intruder. Rule tuning is the tempting distractor because it does improve detection quality over time, but it refines the alerts the team already receives instead of looking for what never triggered one.',
+        'The distinction is what starts the work. A proactive review starts with a question about activity that may have gone unnoticed, even when the alert queue is empty.',
     },
   ],
 };
