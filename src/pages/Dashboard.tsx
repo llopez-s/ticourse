@@ -1,3 +1,4 @@
+import { bookmarks } from '../lib/reading';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import {
@@ -7,6 +8,8 @@ import {
   labsOf,
   modulesOf,
   nextModule,
+  moduleById,
+  trackOf,
   sectionMastery,
   sectionsOf,
 } from '../data/courseProgress';
@@ -198,6 +201,10 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const rank = rankFor(level, track.ranks);
   const readiness = examReadiness(track.id, s);
   const next = nextModule(track.id, s);
+  const recent = bookmarks(track.id, s.resetGeneration)
+    ?.map(mark => moduleById(mark.lesson))
+    .find(mod => mod && trackOf(mod.sectionId) === track.id && !isDone(s, mod.id));
+  const resume = recent && recent.id === next?.id;
 
   return (
     <div>
@@ -222,6 +229,48 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
           </p>
         </div>
       </section>
+
+      {/* top row: continue + readiness */}
+      <div className="mb-5 grid gap-4 md:grid-cols-3">
+        <Link
+          to={next ? `/learn/${next.id}${resume ? '?resume' : ''}` : '/exam'}
+          className="group rounded-xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-5 transition-colors hover:border-cyan-400 md:col-span-2"
+        >
+          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
+            {resume ? 'Retomar lectura' : next ? 'Continuar estudio' : 'Todo el temario completado'}
+          </div>
+          <div className="mt-2 text-lg font-bold text-slate-50 group-hover:text-cyan-200">
+            {next ? `📖 ${next.title}` : '⏱️ Ve a por el examen de práctica'}
+          </div>
+          {next && (
+            <div className="mt-1 text-xs text-slate-400">
+              {sectionsOf(track.id).find((x) => x.id === next.sectionId)?.title}{' '}
+              · {next.minutes} min en total
+            </div>
+          )}
+        </Link>
+        <div className="flex items-center justify-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
+          <Ring
+            value={readiness}
+            size={84}
+            stroke={8}
+            color={readiness >= 75 ? '#34d399' : readiness >= 40 ? '#22d3ee' : '#64748b'}
+          />
+          <div>
+            <div className="text-sm font-bold text-slate-100">
+              Progreso de estudio
+            </div>
+            <div className="text-xs leading-relaxed text-slate-400">
+              Incluye convalidaciones y mejores notas. No predice tu nota de examen.
+            </div>
+          </div>
+        </div>
+      </div>
+      {recent && !resume && (
+        <Link to={`/learn/${recent.id}?resume`} className="mb-5 block py-2 text-sm text-cyan-300 underline">
+          Retomar otra lectura · {recent.title}
+        </Link>
+      )}
 
       {track.supuestos.length > 0 && (
         <Link
@@ -258,44 +307,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
           </Link>
         ))}
 
-      {/* top row: continue + readiness */}
-      <div className="mb-5 grid gap-4 md:grid-cols-3">
-        <Link
-          to={next ? `/learn/${next.id}` : '/exam'}
-          className="group rounded-xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-5 transition-colors hover:border-cyan-400 md:col-span-2"
-        >
-          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
-            {next ? 'Continuar estudio' : 'Todo el temario completado'}
-          </div>
-          <div className="mt-2 text-lg font-bold text-slate-50 group-hover:text-cyan-200">
-            {next ? `📖 ${next.title}` : '⏱️ Ve a por el examen de práctica'}
-          </div>
-          {next && (
-            <div className="mt-1 text-xs text-slate-400">
-              {sectionsOf(track.id).find((x) => x.id === next.sectionId)?.title}{' '}
-              · {next.minutes} min
-            </div>
-          )}
-        </Link>
-        <div className="flex items-center justify-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
-          <Ring
-            value={readiness}
-            size={84}
-            stroke={8}
-            color={readiness >= 75 ? '#34d399' : readiness >= 40 ? '#22d3ee' : '#64748b'}
-          />
-          <div>
-            <div className="text-sm font-bold text-slate-100">
-              {track.id === 'secplus' ? 'Progreso de estudio' : 'Exam readiness'}
-            </div>
-            <div className="text-xs leading-relaxed text-slate-400">
-              Lecciones, quizzes,
-              <br />
-              labs y bosses
-            </div>
-          </div>
-        </div>
-      </div>
+
 
       <div className="mb-5 grid gap-4 md:grid-cols-2">
         <QuestsPanel prerender={prerender} />
