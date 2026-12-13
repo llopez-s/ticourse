@@ -1,0 +1,58 @@
+import { expect, it, vi, afterEach } from 'vitest';
+import { matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
+import type { Question } from './types';
+
+const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
+afterEach(() => vi.unstubAllGlobals());
+
+it('tracks original indices and distinguishes blanks from recurring mistakes', () => {
+  const miss = updateMistake(undefined, q, 0, 0, '2026-01-01');
+  const blank = updateMistake(miss, q, -1, 1, '2026-01-01');
+  expect(blank).toMatchObject({ chosen:-1, misses:1, blanks:1 });
+  expect(updateMistake(blank, q, 0, 2, '2026-01-01')).toMatchObject({ misses:2, chosen:0 });
+  expect(matches(blank!, {...q, choices:['Dos','Uno'], answer:0})).toBe(false);
+  expect(updateMistake(undefined, q, 1, 0, '2026-01-01')).toBeUndefined();
+});
+
+it('does not count answers after seeing the solution or across midnight without 24 hours', () => {
+  const day = 86400000;
+  const miss = updateMistake(undefined, q, 0, 0, '2026-01-01');
+  const now = updateMistake(miss, q, 1, 1000, '2026-01-02');
+  expect(now?.schedule.reps).toBe(0);
+  const once = updateMistake(now, q, 1, day+1000, '2026-01-03');
+  expect(once?.schedule.reps).toBe(1);
+  const again = updateMistake(once, q, 1, 2*day+1000, '2026-01-04');
+  expect(again?.schedule.reps).toBe(2);
+  expect(updateMistake(again, q, 0, 3*day, '2026-01-05')?.schedule.reps).toBe(0);
+});
+
+it('bounds storage, separates profiles and does not touch progress', () => {
+  const data = new Map<string,string>();
+  vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:data.set.bind(data)});
+  expect(recordMistakes('gcti',0,Array.from({length:420},(_,i)=>({q:{...q,id:String(i)},chosen:0})))).toBe(true);
+  expect(notebook('gcti',0)).toHaveLength(400);
+  expect(notebook('opo',0)).toEqual([]);
+  expect(notebook('gcti',1)).toEqual([]);
+  expect(data.size).toBe(1);
+});
+
+it('does not replace corrupt records', () => {
+  const setItem=vi.fn();
+  vi.stubGlobal('localStorage',{getItem:()=>'{',setItem});
+  expect(recordMistakes('opo',0,[{q,chosen:0}])).toBe(false);
+  expect(setItem).not.toHaveBeenCalled();
+});
+
+it('a solution shown today invalidates immediate recall even after several days', () => {
+  const values = new Map<string,string>();
+  vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem:values.set.bind(values)});
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2026-01-01T10:00:00Z'));
+    recordMistakes('gcti',0,[{q,chosen:0}]);
+    vi.setSystemTime(new Date('2026-01-05T10:00:00Z'));
+    reveal('gcti',0,q.id);
+    recordMistakes('gcti',0,[{q,chosen:1}]);
+    expect(notebook('gcti',0)?.[0].schedule.reps).toBe(0);
+  } finally { vi.useRealTimers(); }
+});

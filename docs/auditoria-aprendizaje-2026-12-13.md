@@ -309,3 +309,46 @@ La línea base con cuatro procesos dio 718 pruebas aprobadas y una omitida. Dura
 
 Capturas locales de [móvil](lectura-local/reading-390.png) y [escritorio](lectura-local/reading-1366.png).
 Verificación local del lote de lectura con dos procesos y un límite de 60 s por prueba. 725 aprobadas y una omitida, TypeScript y compilación correctos. Pasaron los 21 recorridos locales.
+
+## Cuaderno y repaso breve
+
+La [PR 189](https://github.com/llopez-s/ticourse/pull/189) se integró en [0f797b79](https://github.com/llopez-s/ticourse/commit/0f797b79). [Actions y Pages](https://github.com/llopez-s/ticourse/actions/runs/49122289551) terminaron y se repitieron correctamente en producción los 21 recorridos de lectura. En esa versión se confirmó un fallo en el quiz de GCTI, se recargó y desapareció su corrección. Solo se observó la clave del perfil.
+
+### Decisiones
+
+- Se registran las respuestas confirmadas de quizzes de lecciones en las tres pistas. El examen común de GCTI y Redes escribe al terminar, incluidas las preguntas sin responder. Los simulacros independientes de Security+, las pruebas de nivel, los checkpoints y los jefes quedan fuera. No se infieren errores de notas previas.
+- El cuaderno recupera la última elección equivocada o en blanco, con contadores separados. Guarda el índice original, el ID y una huella de enunciado, opciones y clave. Si cambia la huella se omite la corrección. Las preguntas de examen sin lección propia enlazan al dominio cuando existe. Los errores recurrentes son preguntas con dos o más fallos y se pueden filtrar por sección y lección. No se infiere que dos enunciados diferentes midan el mismo concepto.
+- El repaso permite una pregunta concreta y grupos de hasta tres, cinco o diez. La respuesta se confirma al elegir. El resumen conserva el enunciado, el dominio y el acceso al contenido. No acredita XP, rachas ni mejoras en el perfil. Una recarga conserva los intentos confirmados y descarta la sesión en curso.
+- Se reutiliza review de las tarjetas con estados separados. Un fallo reinicia la secuencia. Se cuentan aciertos espaciados solo al cumplirse tanto el vencimiento como 24 horas desde el último intento o consulta de la corrección en el cuaderno. Se sale de pendientes con dos aciertos espaciados. Es un criterio operativo para ordenar el repaso, sin evidencia de dominio real. Ver una explicación fuera del cuaderno no se rastrea.
+- alertopolis-errors-v1 por itinerario admite 400 preguntas y 200 000 caracteres. Se retienen los errores más recientes. Se ignoran generaciones anteriores al restablecimiento del perfil. Sin sincronización, exportación ni fusión entre pestañas. Al deshabilitar el almacenamiento, agotar la cuota o encontrar un registro incompatible, se avisa sin reemplazarlo. Borrar las claves del cuaderno elimina solo este historial.
+- Reproducir con node scripts/check-notebook.cjs y repetir pasando la URL de Pages. El primer recorrido reveló una carga que no terminaba. Se sustituyó la creación de un componente diferido durante el render por una carga cancelable al cambiar de itinerario, con reintento explícito. La inspección visual motivó corregir los singulares y añadir una aserción.
+
+### Auditoría del banco compilado
+
+Ejecutar node scripts/audit-feedback.mjs dist tras compilar. Comprueba ID repetido, opción correcta ausente, alternativas idénticas y correcciones ausentes dentro de listas o vacías. Heurísticas separadas para campos de objetivo ausentes, posiciones, longitud, circularidad, referencias de lección por prefijo, distribución y similitud por trigramas. Los avisos requieren lectura humana y pueden solaparse. El script no verifica la validez conceptual de un objetivo ni todos los destinos de enlaces.
+
+| Sección | Con explicación por alternativa / total | Con frase genérica |
+|---|---:|---:|
+| GCTI 1 | 11/71 | 0 |
+| GCTI 2 | 0/50 | 0 |
+| GCTI 3 | 3/46 | 0 |
+| GCTI 4 | 9/42 | 0 |
+| GCTI 5 | 8/42 | 0 |
+| Redes 1 | 9/40 | 0 |
+| Redes 2 | 2/40 | 0 |
+| Redes 3 | 10/48 | 0 |
+| Redes 4 | 2/40 | 0 |
+| Redes 5 | 0/40 | 0 |
+| Redes 6 | 8/56 | 0 |
+| Security+ 1 | 51/51 | 50 |
+| Security+ 2 | 60/60 | 60 |
+| Security+ 3 | 53/53 | 52 |
+| Security+ 4 | 85/85 | 85 |
+| Security+ 5 | 59/59 | 59 |
+| Complemento 801 | 56/56 | 0 |
+
+Cobertura inicial y final iguales en este lote. Sin errores deterministas. 500 preguntas sin objetivo explícito, 17 alertas de longitud y cuatro distribuciones sesgadas antes de barajar. Las 918 coincidencias de posible circularidad son fragmentos, no preguntas distintas. Queda la revisión editorial.
+
+La [ficha oficial de V8](https://www.comptia.org/en-us/certifications/security/v8/) indica lanzamiento el 17 de noviembre de 2026. El [documento de objetivos](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf) consultado es versión 2.0. Al revisar 5.1 a 5.3 hay que distinguir las normas y procedimientos, el análisis de riesgo con su responsable y el seguimiento contractual de terceros. La mera aparición del término riesgo en operaciones no acredita cobertura de estos objetivos.
+
+Verificación local con 730 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Los 21 recorridos probaron recarga, corrección, acierto inmediato, respuesta en blanco y conservación de las métricas. El Sprint de Redes mantuvo el cuaderno vacío hasta finalizar con 40 en blanco y permitió repasar tres. Sin diferencias en los 275 recursos audiovisuales. Capturas de [móvil](lectura-local/notes-390.png) y [escritorio](lectura-local/notes-1366.png).

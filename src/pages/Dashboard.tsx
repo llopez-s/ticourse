@@ -1,3 +1,4 @@
+import { notebook } from '../lib/notebook';
 import { bookmarks } from '../lib/reading';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
@@ -201,6 +202,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const rank = rankFor(level, track.ranks);
   const readiness = examReadiness(track.id, s);
   const next = nextModule(track.id, s);
+  const pending = notebook(track.id, s.resetGeneration)?.filter(m => m.schedule.reps < 2);
   const recent = bookmarks(track.id, s.resetGeneration)
     ?.map(mark => moduleById(mark.lesson))
     .find(mod => mod && trackOf(mod.sectionId) === track.id && !isDone(s, mod.id));
@@ -266,6 +268,10 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
           </div>
         </div>
       </div>
+      <Link to="/errors" className="mb-4 block rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
+        Cuaderno de errores · {pending ? pending.length + ' por consolidar' : 'almacenamiento no disponible'}
+        {!!pending?.length && <span className="block text-slate-300">Repaso breve · hasta {Math.min(3, pending.length)} preguntas</span>}
+      </Link>
       {recent && !resume && (
         <Link to={`/learn/${recent.id}?resume`} className="mb-5 block py-2 text-sm text-cyan-300 underline">
           Retomar otra lectura · {recent.title}

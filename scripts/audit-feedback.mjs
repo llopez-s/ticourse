@@ -1,0 +1,70 @@
+// Run against npm run build output. Never imports the user's progress.
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const dir = resolve(process.argv[2] || 'dist', 'assets');
+const files = readdirSync(dir);
+const sections = {};
+const errors = [], flags = [], texts = new Map();
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const generic = /does not meet the specific requirement/i;
+const seen = new Set();
+const buckets = new Map();
+for (const file of files.sort()) {
+  const match = /^quiz-((\D+\d+)m\d+)-/.exec(file);
+  if (!match) continue;
+  const [,lesson,section] = match;
+  if (!files.some(f=>f.startsWith('lesson-'+lesson+'-'))) errors.push({lesson,issue:'missing lesson chunk'});
+  const {default: bank} = await import(pathToFileURL(resolve(dir,file)));
+  const stat = sections[section] ??= { questions:0, feedback:0, generic:0, positions:[] };
+  for (const q of bank) {
+    const report = (list, issue) => list.push({lesson,id:q.id,issue});
+    stat.questions++;
+    if (seen.has(q.id)) report(errors,'duplicate id');
+    seen.add(q.id);
+    if (!q.id.startsWith(lesson+'q')) report(flags,'nonstandard lesson link');
+    if (!q.objectiveIds?.length) report(flags,'no explicit objective');
+    if (!q.choices[q.answer]?.trim()) report(errors,'missing answer');
+    const choices = q.choices.map(normalize);
+    if (new Set(q.choices.map(s=>s.trim())).size !== choices.length) report(errors,'duplicate choices');
+    else if (new Set(choices).size !== choices.length) report(flags,'similar choices');
+    const lengths = choices.map(s=>s.length);
+    if (Math.max(...lengths)>Math.max(30,3*Math.min(...lengths))) report(flags,'length imbalance');
+    stat.positions[q.answer] = (stat.positions[q.answer] || 0)+1;
+    if (q.choiceExplanations) {
+      stat.feedback++;
+      if (q.choiceExplanations.length !== choices.length) report(errors,'incomplete feedback');
+      if (q.choiceExplanations.some(s=>generic.test(s))) stat.generic++;
+    }
+    for (const s of [q.explain,...(q.choiceExplanations || [])]) {
+      if (!s?.trim()) {report(errors,'empty explanation'); continue;}
+      if (/\b(?:option|opci[oó]n|choice|respuesta)\s+[A-D1-5]\b|\b(?:first|second|third|last) (?:option|choice)/i.test(s)) report(flags,'position');
+      const t=normalize(s);
+      if (choices.includes(t) || generic.test(s)) report(flags,'possible circularity');
+      if (texts.has(t)) {report(flags,'duplicate of '+texts.get(t));continue;}
+      texts.set(t,q.id);
+      const words=t.split(' ');
+      if (words.length<10) continue;
+      const grams = new Set(words.slice(2).map((_,i)=>words.slice(i,i+3).join(' ')));
+      const candidates = new Map();
+      for (const g of grams) {
+        const bucket = buckets.get(g) || [];
+        for (const item of bucket) candidates.set(item,(candidates.get(item)||0)+1);
+      }
+      for (const [item,count] of candidates) {
+        if (count/(grams.size+item.size-count) >= .78) {report(flags,'near duplicate of '+item.id);break;}
+      }
+      const item = {id:q.id,size:grams.size};
+      for (const g of grams) {
+        if (!buckets.has(g)) buckets.set(g,[]);
+        buckets.get(g).push(item);
+      }
+    }
+  }
+}
+if (!seen.size) throw Error('No quiz chunks found');
+for (const [section,s] of Object.entries(sections)) {
+  if (s.questions>=20 && Math.max(...s.positions.filter(Boolean))>s.questions*.55) flags.push({section,issue:'answer distribution'});
+}
+console.log(JSON.stringify({sections,errors,flags},null,2));
+if (errors.length) process.exitCode=1;

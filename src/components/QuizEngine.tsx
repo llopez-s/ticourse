@@ -1,3 +1,4 @@
+import { recordMistakes } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
@@ -61,6 +62,7 @@ export default function QuizEngine({
   onRetry,
   resultExtra,
 }: Props) {
+  const [saveFailed, setSaveFailed] = useState(false);
   const [missedOnly, setMissedOnly] = useState(false);
   const recordAnswer = useStore((s) => s.recordAnswer);
   const [generationAtMount] = useState(() => useStore.getState().resetGeneration);
@@ -167,6 +169,7 @@ export default function QuizEngine({
         .map((qq) => ({ q: qq, chosen: -1, ok: false })),
     ];
     const r = buildResult(full);
+    if (mode === 'exam' && !recordMistakes(useStore.getState().track, generationAtMount, full)) setSaveFailed(true);
     setResult(r);
     onFinish(r);
   }
@@ -248,6 +251,12 @@ export default function QuizEngine({
           </div>
         </div>
 
+        {(mode === 'quiz' || mode === 'exam') && (
+          <div className="my-4">
+            {saveFailed && <p role="status">No se pudo guardar el intento en el cuaderno local.</p>}
+            <Link to="/errors" className="text-cyan-300 underline">Abrir cuaderno de errores</Link>
+          </div>
+        )}
         {resultExtra?.(result)}
 
         <div className="mb-4 flex flex-wrap gap-2">
@@ -332,6 +341,8 @@ export default function QuizEngine({
     setCombo(newCombo);
     if (immediateFeedback) setLastDelta(recordAnswer(ok, conf, { combo: newCombo }));
     else pendingAnswers.current.push({ ok, conf, combo: newCombo });
+    if (mode === 'quiz' && useStore.getState().resetGeneration === generationAtMount &&
+      !recordMistakes(useStore.getState().track, generationAtMount, [{ q, chosen }])) setSaveFailed(true);
     const rev = [...review, { q, chosen, ok }];
     setReview(rev);
     if (mode === 'exam' || placement) {
@@ -375,6 +386,7 @@ export default function QuizEngine({
 
   return (
     <div>
+      {saveFailed && <p role="status">No se pudo guardar el intento en el cuaderno local.</p>}
       {/* status bar */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <span className="font-mono text-xs text-slate-400">
