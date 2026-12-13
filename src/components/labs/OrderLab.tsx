@@ -76,7 +76,7 @@ export default function OrderLab({
           );
         })}
         {seq.length === 0 && (
-          <div className="rounded-xl border border-dashed border-ink-600 p-4 text-center text-xs text-slate-500">
+          <div className="rounded-xl border border-dashed border-ink-600 p-4 text-center text-sm text-slate-400">
             Toca las fases de abajo en orden para construir la secuencia
           </div>
         )}

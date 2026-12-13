@@ -92,7 +92,7 @@ export default function LabPage() {
         <h1 className="mt-1 text-2xl font-bold text-slate-50">
           {meta.icon} {meta.title}
         </h1>
-        <div className="mt-1 text-xs text-slate-500">
+        <div className="mt-1 text-sm text-slate-400">
           🧪 Práctica guiada · {meta.minutes} min · +{meta.xp} XP
           {completed && (
             <span className="ml-2 font-semibold text-emerald-400">

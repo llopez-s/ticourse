@@ -272,10 +272,11 @@ export default function Layout({ children }: { children: ReactNode }) {
         Saltar al contenido
       </a>
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-ink-700 bg-ink-900 md:flex">
-        <Link to="/" aria-label={`${APP_NAME}: panel de mando`} className="block px-5 pb-4 pt-5">
+        <Link to="/" className="block px-5 pb-4 pt-5">
           <div className="flex items-center gap-2">
             <BrandMark className="h-5 w-5 text-cyan-400" />
             <Wordmark className="text-xl leading-none" />
+            <span className="sr-only">Panel de mando</span>
           </div>
           <div className="mt-1.5 text-[11px] leading-snug text-slate-400">{APP_TAGLINE}</div>
         </Link>
