@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
     for (let i=0; i<Number(process.env.ROUNDS || 7); i++) {
-      for (const route of ['exam','quiz/op1m1','search','cards','glossary']) {
+      for (const route of (process.env.ROUTES || 'exam,quiz/op1m1,search,cards,glossary').split(',')) {
       for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
         const p = await browser.newPage({viewport:{width:390,height:844}});
         await p.addInitScript(() => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track:'opo'}})));
@@ -35,10 +35,25 @@ const { chromium } = require('playwright');
           return [Math.round(performance.now()),sum('transferSize'),sum('encodedBodySize'),sum('decodedBodySize'),
             js.map(r=>r.name.split('/').pop().replace(/-[\w-]{8}\.js$/, '')).join(',')].join(' ');
         });
+        // With the full index visible, DNS and TCP are already in the DOM.
+        // Require the committed query and the matching list, not a string anywhere on the page.
+        const query = async term => {
+          await control.fill(term);
+          await p.waitForFunction(({term,route}) => {
+            if (new URLSearchParams(location.hash.split('?')[1]).get('q') !== term) return false;
+            const status = document.querySelector('main [role=status]')?.textContent || '';
+            if (route === 'search') return status.includes(term) && parseInt(status,10) === (term === 'DNS' ? 39 : 42) &&
+              !!document.querySelector('main a[href*="?block="]');
+            // The benchmark uses the fixed Redes y ENS data set.
+            const expected = term === 'DNS' ? 24 : 23;
+            const rows = document.querySelectorAll('main .space-y-2 > div');
+            return parseInt(status,10) === expected && rows.length === expected &&
+              [...rows].every(row => row.textContent.toUpperCase().includes(term));
+          }, {term,route});
+        };
         const start = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
-          await control.fill('DNS');
-          await p.waitForFunction(() => document.querySelector('main')?.innerText.toLowerCase().includes('dns'));
+          await query('DNS');
         } else {
           await control.click();
           if (route === 'exam') await p.locator('main button[aria-pressed]').first().waitFor();
@@ -47,8 +62,7 @@ const { chromium } = require('playwright');
           requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), start);
         const second = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
-          await control.fill('TCP');
-          await p.waitForFunction(() => location.hash.includes('q=TCP') && document.querySelector('main')?.innerText.includes('TCP'));
+          await query('TCP');
         } else if (route === 'cards') {
           await p.getByRole('button',{name:'Mostrar respuesta'}).click();
         } else {

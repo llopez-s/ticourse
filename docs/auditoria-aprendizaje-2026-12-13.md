@@ -442,3 +442,24 @@ Se incorpora el ejercicio de documentación, valoración y seguimiento contractu
 | cards | Nueva | 12 | 371369 | 1088835 | 4 | 2404/2610/1281–2732/795 | 227.5/246/136–276/85 | 181.5/231/102–262/116 | 661.5/798/239–823/370 |
 | glossary | Base | 12 | 369205 | 1082661 | 4 | 2948/3825/1621–4933/1855 | 611/1172/198–1774/903 | 112/197/70–258/107 | 732/747/264–1487/353 |
 | glossary | Nueva | 12 | 370794 | 1087076 | 4 | 3295/3374/1866–4169/1192 | 1188.5/1707/133–1961/1439 | 181/214/66–287/130 | 753.5/810/301–1268/253 |
+
+### Novena entrega · glosario y cabecera ampliada
+
+La PR #196 terminó correctamente en [Actions](https://github.com/llopez-s/ticourse/actions/runs/49132180081). En Pages se recorrieron las 110 lecciones a 320 px y el nuevo caso 801 y el cambio de itinerario en los siete anchos.
+
+Se reprodujo un desbordamiento en los tres glosarios. El texto al 200 % llevaba el documento a 431 px en una pantalla de 320. En 768, la navegación lateral ocupaba 512 px y la fila de XP se salía del documento. Ahora el espacio disponible en relación con la letra determina el modo de navegación. El buscador se adapta al contenedor. En 768 px con la letra duplicada recupera 448 px de ancho en lugar de 128. [320](lectura-local/glossary-320.png), [768](lectura-local/glossary-768.png) y [1366](lectura-local/glossary-1366.png).
+
+La ordenación del glosario se reutiliza por itinerario y el cambio inmediato de la caja de texto no reconstruye las tarjetas de la consulta anterior. Se conserva la lista completa, incluso para imprimir. En scripts/check-glossary.cjs se comprueban 501 entradas de Redes, 248 de GCTI y 798 de Security+ en siete anchos, coincidencias ordenadas para DNS y TCP, vacío, borrado y texto ampliado. En 320 y 1366 se prueban además consulta y recarga, catalán en Redes, axe y estilos de impresión. Estas comprobaciones no sustituyen una prueba de impresión en papel. 735 pruebas aprobadas, una omitida, TypeScript y compilación correctos. 275 recursos verificados por SHA-256.
+
+El criterio anterior para DNS podía cumplirse en la lista sin filtrar. Se exige ahora URL, recuento y contenido correspondiente. En Redes se esperan 24 y 23 entradas del glosario para DNS y TCP, y 39 y 42 resultados de búsqueda con enlaces a bloques. Si cambia el catálogo, revisar estos recuentos. Se descartó una primera ejecución interrumpida por un error de codificación del propio script.
+
+[Datos corregidos](lectura-local/mediciones-glosario.jsonl) de 12 pares alternos por ruta. ROUNDS=12 y ROUTES=glossary,search con scripts/measure-study.cjs y las compilaciones de e2a20b0d y este lote, en directorios separados. Misma emulación de Redes y ENS. No mezclar con la serie previa. Mediana / p75 / rango / rango intercuartílico en ms. La última columna recoge la suma de las tareas largas por ejecución.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| glossary | Base | 12 | 370794 | 1087076 | 4 | 2305/3439/1440–4017/1652 | 388.5/548/115–1033/389 | 109.5/147/65–305/66 | 547.5/721/50–828/511 |
+| glossary | Nueva | 12 | 370867 | 1087317 | 4 | 2681/2936/1340–4262/1279 | 321/457/116–1599/285 | 99/113/65–230/48 | 368/527/130–1656/329 |
+| search | Base | 12 | 461341 | 1563669 | 5 | 1886/2190/1523–2426/557 | 414/582/135–869/396 | 173.5/250/82–380/138 | 527.5/668/236–894/341 |
+| search | Nueva | 12 | 461384 | 1563830 | 5 | 1885.5/2287/1458–2632/721 | 307.5/430/120–716/189 | 214/312/82–485/163 | 537.5/817/223–1059/519 |
+
+**Interpretación del glosario**. Primera consulta mediana 388,5 → 321 ms y p75 548 → 457 ms. La mediana de disponibilidad inicial sube de 2.305 a 2.681 ms. Al sumar disponibilidad y primera interacción por ejecución, la mediana pasa de 2.798 a 2.975,5 ms y el p75 de 3.796 a 3.222 ms. La dispersión es alta. En búsqueda el conjunto pasa de 2.166,5 a 2.262 ms de mediana y de 2.694 a 2.717 ms en p75. No se acredita una reducción uniforme del tiempo total. El aumento del glosario es de 73 bytes transferidos y 241 decodificados (1.087.317 de un presupuesto de 1.100.000). El beneficio comprobado es que el alumno puede ampliar el glosario sin que se salga de pantalla. No se elimina contenido ni se cambian los criterios de coincidencia.

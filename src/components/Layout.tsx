@@ -194,20 +194,20 @@ function TopBar() {
 
   return (
     <header ref={header} className="no-print sticky top-0 z-20 border-b border-ink-700 bg-ink-950/85 backdrop-blur">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 md:px-6">
-        <Link to="/" aria-label={`${APP_NAME}: panel de mando`} className="flex items-center gap-1.5 md:hidden">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 @min-[48rem]/shell:px-6">
+        <Link to="/" aria-label={`${APP_NAME}: panel de mando`} className="flex items-center gap-1.5 @min-[48rem]/shell:hidden">
           <BrandMark className="h-4 w-4 text-cyan-400" />
           <Wordmark className="text-base leading-none" />
         </Link>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 @min-[48rem]/shell:flex">
           <span
             className="rounded-full border border-ink-600 bg-ink-800 px-3 py-1 text-xs font-semibold text-slate-200"
             title={next ? `Siguiente rango: ${next.name} (nivel ${next.lvl})` : 'Rango máximo'}
           >
             {rank.icon} Lv {level} · {rank.name}
           </span>
-          <div className="hidden w-44 lg:block">
+          <div className="hidden w-44 @min-[64rem]/shell:block">
             <Bar value={(into / need) * 100} className="h-2.5" />
           </div>
           <span className="font-mono text-[11px] text-slate-400">
@@ -221,7 +221,7 @@ function TopBar() {
             className={({ isActive }) => `rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${isActive ? 'border-cyan-500 bg-cyan-950 text-cyan-300' : 'border-ink-600 bg-ink-800 text-slate-200 hover:border-cyan-500/60 hover:text-cyan-300'}`}
             aria-label="Buscar en el curso"
           >
-            ⌕ <span className="hidden lg:inline">Buscar</span>
+            ⌕ <span className="hidden @min-[64rem]/shell:inline">Buscar</span>
           </NavLink>
           <span
             className="rounded-full border border-ink-600 bg-ink-800 px-2.5 py-1 text-xs font-semibold text-amber-300"
@@ -251,7 +251,7 @@ function TopBar() {
       </div>
 
       {/* mobile quick nav */}
-      <nav aria-label="Navegación del curso" className="flex items-center gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+      <nav aria-label="Navegación del curso" className="flex items-center gap-1 overflow-x-auto px-3 pb-2 @min-[48rem]/shell:hidden">
         <TrackSwitcher compact />
         {mobileLinks.map(([to, label, sectionTitle]) => (
           <NavLink
@@ -278,7 +278,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const track = useTrackCatalog();
   const mainRef = useRef<HTMLElement>(null);
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen @container/shell">
       <a
         href="#contenido"
         className="no-print sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:not-sr-only focus:rounded-lg focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-cyan-300"
@@ -289,7 +289,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         Saltar al contenido
       </a>
-      <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-ink-700 bg-ink-900 md:flex">
+      <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-ink-700 bg-ink-900 @min-[48rem]/shell:flex">
         <Link to="/" className="block px-5 pb-4 pt-5">
           <div className="flex items-center gap-2">
             <BrandMark className="h-5 w-5 text-cyan-400" />
@@ -344,9 +344,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className="md:pl-64">
+      <div className="@min-[48rem]/shell:pl-64">
         <TopBar />
-        <main id="contenido" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-6 md:px-8">
+        <main id="contenido" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-6 @min-[48rem]/shell:px-8">
           <div id="track-panel" role="tabpanel" aria-label={track.name}>{children}</div>
         </main>
       </div>
