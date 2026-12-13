@@ -331,6 +331,12 @@ Ejemplo 2 · 10.20.8.141/26
         'Ocho redes /24 son 2^3, así que el resumen quita tres bits al prefijo: /21. En el tercer octeto, 16 es 0001 0000 y 23 es 0001 0111: comparten los cinco primeros bits, que sumados a los 16 bits de los dos primeros octetos dan /21. Un /21 tiene un tamaño de bloque de 8 y 16 es múltiplo de 8, luego 10.20.16.0/21 cubre exactamente de 10.20.16.0 a 10.20.23.255. El /20 tienta porque también las contiene, pero llega hasta 10.20.31.255 y anunciaría ocho redes de más; el /22 solo cubre de la 16 a la 19.',
     },
     {
+      choiceExplanations: [
+        "Al compartir la IP externa, el traductor diferencia las conversaciones mediante puertos. Así puede devolver cada respuesta al puesto correspondiente.",
+        "Una traducción fija uno a uno exigiría direcciones públicas distintas para asignar una a cada puesto.",
+        "Un grupo de una sola dirección sin traducción de puertos solo permite una asignación de dirección simultánea. El dato decisivo son los 200 usuarios a la vez.",
+        "La doble pila exige conectividad IPv6 para aprovecharla. El supuesto solo proporciona una dirección IPv4 externa.",
+      ],
       id: 'op1m2q6',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -346,6 +352,12 @@ Ejemplo 2 · 10.20.8.141/26
         'Solo PAT permite que muchos equipos compartan una única dirección pública a la vez, porque además de la dirección traduce el puerto de origen y con él identifica cada conversación. El NAT dinámico es el distractor más cercano: también asigna direcciones públicas sobre la marcha, pero una por equipo, así que con un conjunto de una sola dirección saldría un único puesto cada vez. El NAT estático es uno a uno y sirve para publicar servidores.',
     },
     {
+      choiceExplanations: [
+        "Una dirección global permitiría comunicación más allá del enlace con el encaminamiento adecuado. El prefijo fe80 indica otro alcance.",
+        "Las direcciones locales únicas pertenecen a fc00::/7. Pueden encaminarse entre enlaces privados, a diferencia de la dirección mostrada.",
+        "fe80::/10 identifica una dirección de enlace local. Sirve para comunicarse en ese enlace y por sí sola no acredita conectividad exterior.",
+        "La multidifusión IPv6 empieza por ff. El prefijo del ejemplo identifica una interfaz en su enlace.",
+      ],
       id: 'op1m2q7',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -361,6 +373,12 @@ Ejemplo 2 · 10.20.8.141/26
         'El prefijo fe80::/10 identifica las direcciones link-local, que toda interfaz genera por sí misma y que ningún encaminador reenvía: sirven para el enlace, no para llegar a otras redes. Que no tenga ninguna más indica que no ha recibido un prefijo por Router Advertisement ni una dirección por DHCPv6. La ULA es el distractor que más tienta por parecido, pero su prefijo es fc00::/7 (en la práctica, direcciones que empiezan por fd); las globales empiezan por 2 o por 3 y las de multidifusión por ff.',
     },
     {
+      choiceExplanations: [
+        "La resta de dos direcciones se usa en subredes IPv4 convencionales. La RFC 3021 contempla una excepción para enlaces punto a punto.",
+        "En este tipo de enlace hay exactamente dos extremos. No hace falta reservar uno de los valores para difusión dirigida.",
+        "Cuatro direcciones requieren dos bits libres, como en /30. Aquí solo queda un bit tras el prefijo.",
+        "Con un bit hay dos valores posibles. La excepción de /31 permite usar tanto .0 como .1 para los extremos del enlace.",
+      ],
       id: 'op1m2q8',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -373,7 +391,7 @@ Ejemplo 2 · 10.20.8.141/26
       ],
       answer: 3,
       explain:
-        'La RFC 3021 trata el /31 como un caso especial para enlaces punto a punto: como solo hay dos extremos, no hacen falta dirección de red ni de difusión y las dos direcciones del bloque se asignan a los dos encaminadores. La primera opción tienta porque aplica la fórmula general 2^h − 2, que da cero, pero precisamente esa es la excepción que introduce la RFC. Frente a un /30, que gasta cuatro direcciones para dos equipos, el /31 gasta la mitad.',
+        'La RFC 3021 trata el /31 como un caso especial para enlaces punto a punto: como solo hay dos extremos, no hacen falta dirección de red ni de difusión y las dos direcciones del bloque se asignan a los dos encaminadores. La respuesta de cero direcciones tienta porque aplica la fórmula general 2^h − 2, que da cero, pero precisamente esa es la excepción que introduce la RFC. Frente a un /30, que gasta cuatro direcciones para dos equipos, el /31 gasta la mitad.',
     },
   ],
 };

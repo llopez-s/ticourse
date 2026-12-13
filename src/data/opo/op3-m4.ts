@@ -253,9 +253,15 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       ],
       answer: 3,
       explain:
-        'En la RFC 5905 el estrato 16 significa «unsynchronized»: el servidor no está sincronizado y no sirve como fuente. La primera opción es la trampa habitual: los secundarios van del 2 al 15, y el 16 no es «el peor» sino ninguno. El servidor primario conectado a una referencia como el GPS es el estrato 1, y los relojes de referencia aparecen en el estrato 0.',
+        'En la RFC 5905 el estrato 16 significa «unsynchronized»: el servidor no está sincronizado y no sirve como fuente. La interpretación del estrato 16 como secundario válido es la trampa habitual: los secundarios van del 2 al 15, y el 16 no es «el peor» sino ninguno. El servidor primario conectado a una referencia como el GPS es el estrato 1, y los relojes de referencia aparecen en el estrato 0.',
     },
     {
+      choiceExplanations: [
+        "El desfase es ((505 − 0) + (507 − 12)) / 2 = 500 ms. El retardo es 12 − (507 − 505) = 10 ms. Se supera el umbral del ejercicio. En equipos reales también importan el estado y la persistencia de la muestra.",
+        "Los dos cálculos son correctos. La trampa está en sustituir el umbral de referencia del ejercicio por un segundo completo.",
+        "El promedio de las dos diferencias ya incluye la división entre dos. Para hallar el retardo quita los dos milisegundos que el servidor empleó en responder.",
+        "495 es solo una de las dos diferencias de reloj. Los 2 ms miden el tiempo dentro del servidor, que se descuenta del viaje completo.",
+      ],
       id: 'op3m4q3',
       domain: 'Servicios de red',
       prompt:
@@ -268,9 +274,15 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       ],
       answer: 0,
       explain:
-        'Desfase θ = ½ [(505 − 0) + (507 − 12)] = ½ [505 + 495] = 500 ms; retardo δ = (12 − 0) − (507 − 505) = 10 ms. Como 500 ms supera STEPT, 125 ms, y no llega a PANICT, 1000 s, el reloj se corrige con un salto. La segunda opción tienta porque confunde PANICT, que son 1000 segundos, con 1000 milisegundos, y además el ajuste gradual solo vale por debajo de 125 ms.',
+        'Desfase θ = ½ [(505 − 0) + (507 − 12)] = ½ [505 + 495] = 500 ms; retardo δ = (12 − 0) − (507 − 505) = 10 ms. Como 500 ms supera STEPT, 125 ms, y no llega a PANICT, 1000 s, el reloj se corrige con un salto. La propuesta de corregir gradualmente tienta porque confunde PANICT, que son 1000 segundos, con 1000 milisegundos, y además el ajuste gradual solo vale por debajo de 125 ms.',
     },
     {
+      choiceExplanations: [
+        "Una referencia habitual de cinco minutos no equivale a una constante obligatoria. Distingue la recomendación de la configuración aplicada.",
+        "Un valor inicial de producto puede modificarse por directiva. No lo interpretes como el máximo que admite el producto.",
+        "Separa las fuentes. La RFC admite una tolerancia configurable y Active Directory parte normalmente de cinco minutos. En un caso real consulta la directiva vigente.",
+        "NTS protege la sincronización de hora. Kerberos comprueba la vigencia de las marcas temporales con independencia de cómo se sincronizó el reloj.",
+      ],
       id: 'op3m4q4',
       domain: 'Servicios de red',
       prompt: '¿Qué afirmación sobre la tolerancia de hora de Kerberos es correcta?',
@@ -282,9 +294,15 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       ],
       answer: 2,
       explain:
-        'La RFC 4120 pide relojes flojamente sincronizados, deja la tolerancia a cada servidor y dice que suele ser del orden de 5 minutos; el valor por defecto de 5 minutos es de Microsoft. La primera opción es la confusión más habitual: convertir en norma lo que la RFC pone como ejemplo. La directiva de Windows admite de 1 a 99 999 minutos, y la comprobación de hora es de Kerberos, no depende de NTS.',
+        'La RFC 4120 pide relojes flojamente sincronizados, deja la tolerancia a cada servidor y dice que suele ser del orden de 5 minutos; el valor por defecto de 5 minutos es de Microsoft. La idea de un límite obligatorio de cinco minutos es la confusión más habitual: convertir en norma lo que la RFC pone como ejemplo. La directiva de Windows admite de 1 a 99 999 minutos, y la comprobación de hora es de Kerberos, no depende de NTS.',
     },
     {
+      choiceExplanations: [
+        "Se han mezclado dos intercambios. Establecer claves mediante TLS no implica transportar todos los mensajes horarios dentro de esa sesión.",
+        "NTS-KE acuerda claves por TLS en TCP 4460. Después, el intercambio horario cliente-servidor sigue usando normalmente UDP 123 con autenticación.",
+        "La RFC 8915 aborda el modelo cliente-servidor y establece sus propias claves. No requiere que los participantes pertenezcan a un dominio Kerberos.",
+        "El puerto 123 corresponde al servicio horario. La negociación protegida usa otro puerto y requiere TLS 1.3 o posterior.",
+      ],
       id: 'op3m4q5',
       domain: 'Servicios de red',
       prompt: '¿Qué protege NTS (RFC 8915) y cómo?',
@@ -296,9 +314,15 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       ],
       answer: 1,
       explain:
-        'NTS cubre solo el modo cliente-servidor y tiene dos piezas: NTS-KE, por TLS en TCP 4460 y sin versiones anteriores a la 1.3, y los campos de extensión NTS dentro de los paquetes NTPv4, que siguen por UDP 123. La primera opción es la idea equivocada de que NTS es NTP sobre TLS. Firmar con la clave de Kerberos es lo que hace Windows dentro de un bosque, no NTS, y TLS 1.2 queda prohibido por la RFC.',
+        'NTS cubre solo el modo cliente-servidor y tiene dos piezas: NTS-KE, por TLS en TCP 4460 y sin versiones anteriores a la 1.3, y los campos de extensión NTS dentro de los paquetes NTPv4, que siguen por UDP 123. La propuesta de encapsular todos los mensajes es la idea equivocada de que NTS es NTP sobre TLS. Firmar con la clave de Kerberos es lo que hace Windows dentro de un bosque, no NTS, y TLS 1.2 queda prohibido por la RFC.',
     },
     {
+      choiceExplanations: [
+        "Aunque todos consultasen fuentes fiables, habría tantas salidas externas como clientes. El diseño exige concentrarlas en dos equipos.",
+        "Si cada nivel toma la hora de uno inferior, falta una referencia externa bien definida. Dibuja primero de dónde procede la hora.",
+        "La configuración manual de los miembros evita la jerarquía del dominio y abre consultas externas adicionales.",
+        "Los dos servidores internos centralizan las consultas externas. La raíz de la jerarquía del dominio toma de ellos la referencia y los demás miembros siguen esa jerarquía.",
+      ],
       id: 'op3m4q6',
       domain: 'Servicios de red',
       prompt:
@@ -311,9 +335,15 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       ],
       answer: 3,
       explain:
-        'Los dos servidores internos son la única entrada de la hora; el emulador de PDC, que según Microsoft debe tener una fuente externa fiable, la toma de ellos; los miembros del dominio la reciben por la jerarquía de Windows y el resto de equipos va contra los servidores internos. Sincronizar todo con Internet rompe el requisito de que solo salgan dos equipos, la segunda opción invierte la jerarquía y time.windows.com es el valor por defecto de los equipos fuera del dominio, no una fuente común.',
+        'Los dos servidores internos son la única entrada de la hora; el emulador de PDC, que según Microsoft debe tener una fuente externa fiable, la toma de ellos; los miembros del dominio la reciben por la jerarquía de Windows y el resto de equipos va contra los servidores internos. Sincronizar todo con Internet rompe el requisito de que solo salgan dos equipos, la propuesta de tomar la hora de los puestos invierte la jerarquía y time.windows.com es el valor por defecto de los equipos fuera del dominio, no una fuente común.',
     },
     {
+      choiceExplanations: [
+        "Compara los nueve minutos observados con los cinco de la directiva predeterminada. El error de desfase encaja con esa diferencia y orienta la revisión hacia la sincronización.",
+        "Una contraseña correcta podría estar caducada, pero el código SKEW señala una diferencia entre relojes. Interpreta el código antes de cambiar credenciales.",
+        "Un servicio inaccesible daría problemas de comunicación. El caso ya aporta un error específico de tiempo.",
+        "El margen depende de la configuración. Corregir el origen de hora y verificar el desfase es más directo que volver a unir el equipo al dominio.",
+      ],
       id: 'op3m4q7',
       domain: 'Servicios de red',
       prompt:
@@ -329,6 +359,12 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
         'KRB_AP_ERR_SKEW, código 37, significa «Clock skew too great»: la hora del puesto y la del servidor difieren más que la tolerancia, que en Active Directory es de 5 minutos por defecto. La solución es que el puesto vuelva a tomar la hora de la jerarquía del dominio. No es un problema de contraseña ni de puerto, porque la respuesta del servidor llega y dice justo eso, y la RFC no impone los 5 minutos: la tolerancia es configurable.',
     },
     {
+      choiceExplanations: [
+        "La palabra Time puede inducir a error. Esa opción anuncia servidores de un protocolo horario distinto de NTP.",
+        "DNS ayuda a resolver nombres. Aquí se conocen las IP y se quiere indicar su función como referencias de hora.",
+        "La RFC 2132 asigna el número 42 a la lista de servidores NTP. Las dos IP pueden viajar en una misma opción.",
+        "La puerta de enlace indica por dónde salir de la subred. No especifica qué equipo proporciona la hora.",
+      ],
       id: 'op3m4q8',
       domain: 'Servicios de red',
       prompt: 'El Consorcio quiere que DHCP anuncie sus servidores NTP 10.20.72.41 y 10.20.72.42 a las impresoras y demás equipos que no son del dominio y toman su configuración por DHCP. ¿Qué opción de DHCPv4 tiene que usar?',

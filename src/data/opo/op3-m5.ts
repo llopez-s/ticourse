@@ -279,7 +279,7 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       ],
       answer: 0,
       explain:
-        'La RFC 9110 §3.7 dice que el proxy lo elige el cliente, normalmente por configuración local, y que el gateway, «a.k.a. reverse proxy», actúa como servidor de origen hacia fuera. La tercera opción tienta porque describe un proxy real, pero ese es el de interceptación o «transparente», no el directo. La versión de HTTP o la zona de red no definen ningún tipo.',
+        'La RFC 9110 §3.7 dice que el proxy lo elige el cliente, normalmente por configuración local, y que el gateway, «a.k.a. reverse proxy», actúa como servidor de origen hacia fuera. La descripción del desvío de tráfico por la red tienta porque describe un proxy real, pero ese es el de interceptación o «transparente», no el directo. La versión de HTTP o la zona de red no definen ningún tipo.',
     },
     {
       id: 'op3m5q2',

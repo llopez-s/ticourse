@@ -304,9 +304,15 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
       ],
       answer: 2,
       explain:
-        'Hacia el equipo, el resolutor trabaja en modo recursivo: devuelve respuesta o error, nunca remisiones. Para conseguirla pregunta de forma iterativa: la raíz y el TLD le dan remisiones y el autoritativo del proveedor, la respuesta con AA = 1. La primera opción tienta, pero la raíz no hace recursión: responde con remisiones. El resolutor solo conoce de antemano la raíz, por las pistas de la raíz.',
+        'Hacia el equipo, el resolutor trabaja en modo recursivo: devuelve respuesta o error, nunca remisiones. Para conseguirla pregunta de forma iterativa: la raíz y el TLD le dan remisiones y el autoritativo del proveedor, la respuesta con AA = 1. La explicación basada en una raíz recursiva tienta, pero la raíz no hace recursión: responde con remisiones. El resolutor solo conoce de antemano la raíz, por las pistas de la raíz.',
     },
     {
+      choiceExplanations: [
+        "86400 es el TTL del SOA. En una respuesta negativa interviene además MINIMUM, que en este caso es menor.",
+        "Calcula el menor entre 86400 y 3600. El resultado limita la caché negativa a una hora, aunque el resolutor pueda descartarla antes.",
+        "Recordar temporalmente que el nombre no existe evita repetir consultas idénticas. La respuesta negativa también puede almacenarse.",
+        "Cinco minutos pueden ser una decisión local, pero no son una constante universal. Consulta los dos valores del SOA.",
+      ],
       id: 'op3m1q3',
       domain: 'Servicios de red',
       prompt:
@@ -317,6 +323,12 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
         'La respuesta negativa dura el menor entre MINIMUM y el TTL del SOA que viaja en la sección de autoridad: min(3600, 86 400) = 3600. Los 86 400 tientan porque son el TTL visible del SOA, pero MINIMUM lo recorta. La RFC 2308 existe precisamente para guardar las respuestas negativas, y no fija ningún valor de 300 segundos.',
     },
     {
+      choiceExplanations: [
+        "REFRESH marca cuándo comprobar si hay una versión más reciente. Una comprobación fallida no invalida inmediatamente la copia.",
+        "RETRY determina cuánto esperar para volver a intentarlo después de un fallo. Puede haber varios intentos antes del límite final.",
+        "MINIMUM interviene en la duración de las respuestas negativas. Aquí se pregunta por la validez de la zona secundaria completa.",
+        "EXPIRE limita cuánto puede seguir sirviendo la zona sin conseguir refrescarla. Distingue el plazo final de los intervalos entre intentos.",
+      ],
       id: 'op3m1q4',
       domain: 'Servicios de red',
       prompt:
@@ -327,6 +339,12 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
         'EXPIRE es el tope tras el cual la zona deja de ser autoritativa: el secundario responde entonces como si no tuviera la zona. RETRY tienta porque también trata de fallos, pero solo fija cada cuánto se reintenta el refresco. REFRESH marca las comprobaciones normales y MINIMUM es hoy el TTL de las respuestas negativas.',
     },
     {
+      choiceExplanations: [
+        "Una respuesta breve puede funcionar con UDP y ocultar la avería. Prueba mentalmente qué transporte necesita una transferencia completa.",
+        "Las consultas habituales pueden viajar por UDP. La transferencia completa es precisamente la que requiere TCP.",
+        "AXFR usa TCP. Al cerrarlo tampoco se puede completar por esa vía una consulta cuya respuesta UDP llegó truncada.",
+        "Dividir los datos entre varios datagramas no crea un transporte válido para AXFR. Evita extrapolar desde otros tipos de consulta.",
+      ],
       id: 'op3m1q5',
       domain: 'Servicios de red',
       prompt:
@@ -339,9 +357,15 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
       ],
       answer: 2,
       explain:
-        'La RFC 5936 deja claro que AXFR no está definido sobre UDP, y una respuesta truncada (TC = 1) obliga a repetir por TCP, que el cortafuegos corta. Un IXFR pequeño podría pasar por UDP, pero en cuanto no cupiera tendría que ir por TCP. Que el DNS sea «solo UDP» es el error que hace tentadora la primera opción; la RFC 7766 obliga a todas las implementaciones a soportar TCP.',
+        'La RFC 5936 deja claro que AXFR no está definido sobre UDP, y una respuesta truncada (TC = 1) obliga a repetir por TCP, que el cortafuegos corta. Un IXFR pequeño podría pasar por UDP, pero en cuanto no cupiera tendría que ir por TCP. Que el DNS sea «solo UDP» es el error que hace tentadora la respuesta que da por suficiente UDP; la RFC 7766 obliga a todas las implementaciones a soportar TCP.',
     },
     {
+      choiceExplanations: [
+        "El intercambio de correo debe designar un nombre con dirección propia. Sigue el alias para identificar el nombre canónico que se debería publicar como destino.",
+        "El TTL controla la caducidad. Igualarlo no cambia que el destino del MX seguiría siendo un alias.",
+        "Que un resolutor pueda seguir una cadena en otras consultas no vuelve válida esta configuración del MX.",
+        "La preferencia ordena servidores de correo. Un valor bajo puede dar prioridad, pero no cambia la clase de registro del destino.",
+      ],
       id: 'op3m1q6',
       domain: 'Servicios de red',
       prompt:

@@ -231,6 +231,12 @@ stream {
         'El manual de HAProxy 3.4 dice que el algoritmo queda en `random` cuando no se ha fijado otro algoritmo, modo ni opción, y `random` hace por defecto 2 sorteos y se queda con el menos cargado. La opción de `roundrobin` tienta porque es lo que dicen los manuales de 3.2 y 3.0 y casi todo el material antiguo, pero no vale para «todas las versiones». `leastconn` y `source` hay que pedirlos expresamente.',
     },
     {
+      choiceExplanations: [
+        "Los dos clientes comparten 192.0.2. Para IPv4, ip_hash utiliza esos tres primeros octetos. Con el grupo estable y disponible se obtiene el mismo destino.",
+        "El último octeto cambia, pero no participa en esta clave de IPv4. No generalices al caso IPv6, donde NGINX utiliza la dirección completa.",
+        "Elegir por conexiones activas corresponde a least_conn. La afinidad del ejemplo se calcula a partir de la dirección del cliente.",
+        "La ocupación no transforma una clave en una orden de usar un servidor de reserva. Además, NGINX restringe la combinación de backup con ip_hash.",
+      ],
       id: 'op4m2q2',
       domain: 'Balanceo y alta disponibilidad',
       prompt:
@@ -276,6 +282,12 @@ stream {
         'En un proxy completo (y en el NAT de origen, LS-NAPT en la RFC 2391) el balanceador sustituye el origen por una dirección suya; la respuesta vuelve a él sin exigir nada a la red, pero el servidor pierde la IP del cliente. Se recupera con `X-Forwarded-For`, `Forwarded` o el protocolo PROXY, que son materia de la lección de capa 7. El CGNAT tienta, pero daría direcciones públicas variadas, no una interna. El *hash* elige servidor, no reescribe direcciones. Y anotar la VIP como origen no tiene sentido en ningún modo.',
     },
     {
+      choiceExplanations: [
+        "Se pueden definir varios grupos. El obstáculo es encontrar un dato visible en la capa elegida que distinga las peticiones.",
+        "Traducir direcciones no implica eliminar el nombre de la petición. El nombre no era un campo de la cabecera de transporte.",
+        "Las dos conexiones comparten IP y puerto de destino. Para distinguir los nombres habría que interpretar información adicional, como un SNI visible o la autoridad HTTP tras terminar TLS.",
+        "La gestión de certificados es pertinente cuando se termina TLS. Instalar dos certificados no añade el nombre a la cabecera TCP.",
+      ],
       id: 'op4m2q5',
       domain: 'Balanceo y alta disponibilidad',
       prompt:

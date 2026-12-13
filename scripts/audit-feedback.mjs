@@ -38,7 +38,7 @@ for (const file of files.sort()) {
     }
     for (const s of [q.explain,...(q.choiceExplanations || [])]) {
       if (!s?.trim()) {report(errors,'empty explanation'); continue;}
-      if (/\b(?:option|opci[oó]n|choice|respuesta)\s+[A-D1-5]\b|\b(?:first|second|third|last) (?:option|choice)/i.test(s)) report(flags,'position');
+      if (/\b(?:option|opci[oó]n|choice|respuesta)\s+[A-D1-5]\b|\b(?:primera|segunda|tercera|cuarta|última) opción|\b(?:first|second|third|fourth|last) (?:option|choice)/i.test(s)) report(flags,'position');
       const t=normalize(s);
       if (choices.includes(t) || generic.test(s)) report(flags,'possible circularity');
       if (texts.has(t)) {report(flags,'duplicate of '+texts.get(t));continue;}

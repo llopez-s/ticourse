@@ -281,7 +281,7 @@ export const OP6_M4: Module = {
       ],
       answer: 1,
       explain:
-        'El artículo 38 reserva la auditoría para la certificación a las categorías MEDIA y ALTA; a la BÁSICA le basta una autoevaluación que termina en una declaración de la conformidad, y puede certificarse si la entidad quiere. La tercera opción tienta porque el anexo III dice que la BÁSICA «no necesita auditoría», pero sí necesita la autoevaluación documentada.',
+        'El artículo 38 reserva la auditoría para la certificación a las categorías MEDIA y ALTA; a la BÁSICA le basta una autoevaluación que termina en una declaración de la conformidad, y puede certificarse si la entidad quiere. La supuesta exención completa tienta porque el anexo III dice que la BÁSICA «no necesita auditoría», pero sí necesita la autoevaluación documentada.',
     },
     {
       id: 'op6m4q2',
