@@ -71,9 +71,12 @@ async function task(browser, base, track, id, width) {
     assert.equal(count,bank.length);
   }
   const comparisons = page.locator('main details');
-  const comparison = id === 'sp4m8'
-    ? comparisons.filter({hasText:'Proofing establishes who a person is'})
-    : comparisons.first();
+  const example = {
+    sp4m8: 'Proofing establishes who a person is',
+    s4m4: 'Compare the cases both reports include',
+    s4m5: 'STIX 2.1 makes confidence optional',
+  }[id];
+  const comparison = example ? comparisons.filter({hasText:example}) : comparisons.first();
   const summary=comparison.locator('summary');
   async function checkSummary(){
     const visible=await summary.evaluate(el=>{
@@ -131,6 +134,7 @@ async function task(browser, base, track, id, width) {
   try {
     if (process.env.REVIEW_EVIDENCE) {
       const lessons = {
+        attribution: [['gcti','s4m4'],['gcti','s4m5']],
         identity: [['opo','op5m5'],['secplus','sp4m8']],
         transport: [['opo','op2m4'],['opo','op2m5']],
       }[process.env.REVIEW_EVIDENCE] ?? [['gcti','s2m3'],['gcti','s2m4']];
