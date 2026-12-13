@@ -43,7 +43,7 @@ En la compilación local, los tres sprints mostraron respectivamente 32, 32 y 28
 
 TypeScript y build correctos. Nueve pruebas de carga agotaron los cinco segundos locales. Al repetir las 50 suites con dos trabajadores de tipo thread y 60 segundos de margen por caso, pasaron 703 pruebas y se omitió una condicional de GCTI. La configuración de CI permanece intacta.
 
-## Pendientes ordenados
+## Pendientes del primer muestreo
 
 | Prioridad y evidencia | Propuesta y beneficio | Esfuerzo / riesgo | Cierre verificable |
 |---|---|---|---|
@@ -54,9 +54,11 @@ TypeScript y build correctos. Nueve pruebas de carga agotaron los cinco segundos
 | P2 · Los avisos temporales de XP se superponen a la revisión en las capturas | Evaluar su posición o agruparlos para facilitar la lectura | P / bajo | Tras un simulacro con varias recompensas debe poder leerse la primera explicación sin esperar |
 | P3 · El panel calcula la lección pendiente por finalización | Evaluar con alumnos un regreso al último bloque leído, independiente de completar o convalidar. Acordar antes el alcance de persistencia | G / medio | Validar con usuarios el regreso en dos dispositivos y la política de borrado antes de publicar |
 
+El [backlog actualizado](#backlog-y-criterios-de-cierre) recoge el estado de estas propuestas.
+
 ## Referencias y procedimiento
 
-El [manual de Anki](https://docs.ankiweb.net/manual/studying) muestra la próxima revisión por respuesta. Aquí se usa el cálculo propio de Alertópolis. La [guía del IES](https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published) recomienda espaciar el estudio y practicar la recuperación. [Microsoft Learn](https://learn.microsoft.com/en-us/certifications/practice-assessments-for-microsoft-certifications) enlaza las explicaciones con material de estudio. Es una referencia para evaluar la revisión de fallos.
+El [manual de Anki](https://docs.ankiweb.net/manual/studying) muestra la próxima revisión por respuesta. Aquí se usa el cálculo propio de Alertópolis. La [guía del IES](https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published) recomienda espaciar el estudio y practicar la recuperación. [Microsoft Learn](https://learn.microsoft.com/en-us/certifications/practice-assessments-for-microsoft-certifications) · [Pluralsight](https://help.pluralsight.com/hc/en-us/articles/42596595693972-Skill-IQ-suite-and-assessment-comparison) · [Quizlet](https://help.quizlet.com/hc/en-us/articles/360030986971-Studying-with-Learn) enlaza las explicaciones con material de estudio. Es una referencia para evaluar la revisión de fallos.
 
 Para vídeos aún sin grabar rige [Voz y lectura](../video/engine/README.md#voz-y-lectura). Usar clarity, conservar music y empezar sin mix. Verificar texto efectivo de al menos 32 px y franja de subtítulos de 872 a 1046 px. No regenerar manifiestos, mezclas ni grabaciones publicadas. El muestreo no equivale a certificar sincronía audiovisual ni a revisar exhaustivamente bancos de preguntas. No se modificaron afirmaciones técnicas.
 
@@ -65,3 +67,81 @@ Para vídeos aún sin grabar rige [Voz y lectura](../video/engine/README.md#voz-
 - npm run check en Windows con Node 26. Vitest registró 701 casos superados y uno omitido en 50 archivos. TypeScript y compilación correctos. Vite generó el paquete tracks de 4071,86 kB (1354,25 kB gzip). Es tamaño del artefacto, no tiempo de carga. El panel tiene su propia ruta de arranque.
 - Chromium en 360, 768 y 1366 px. El ancho final coincidió con cada viewport, incluidos los 768 px que antes daban 785. Al revelar se enfocó el párrafo de respuesta y al avanzar el encabezado de pregunta. La primera valoración se alcanzó por Tab. Al recargar quedaron una pendiente y ocho nuevas. Salir devolvió el foco al botón de inicio.
 - En producción también se muestrearon en 390 px Redes y ENS (primera lección, cartas y examen) y Security+ (recorrido, fundamentos, lección y cartas). El ensayo previo de revisión completó tres sprints de Redes y ENS con 40 respuestas por intento, ocho en blanco. La pantalla enumeró las 40 en los tres casos.
+
+## Continuación de la auditoría · 13 de diciembre de 2026
+
+La revisión partió de d23745d7 y del despliegue de la PR 174. El panel público devolvió HTTP 200 y [Actions confirmó la compilación y el despliegue](https://github.com/llopez-s/ticourse/actions/runs/49092966558).
+
+| Perspectiva | Evidencia y decisión |
+|---|---|
+| Primera visita | Panel, edición activa, primer bloque y primera lección de GCTI, con objetivos antes del desarrollo. El panel prerenderizado conserva la marca y la ciudad, y ofrece un punto de partida explícito. |
+| Inicio desde cero | El recorrido de Security+ ofrece fundamentos, teoría, vídeos y práctica por separado. Se abrió Fundamentos f02 y la lección sp1m1. A 390 px se abrió la transcripción de f02 y se eligió un capítulo de sp1m1 con Enter. El reproductor de YouTube aún no había creado un iframe en esos pasos. |
+| Regreso | Las rutas de Flashcards y Perfil abrieron con el perfil temporal. Se añadió una prueba de recarga con una tarjeta calificada en cada itinerario. En Pages, un perfil temporal v1 con 4000 XP y cinco lecciones se migró a v4 con los mismos datos y ofreció continuar en s1m6. El panel tiene en cuenta las convalidaciones. |
+| Certificación | Se abrieron el quiz de GCTI y el simulacro. Security+ tiene su propia preparación guiada. La información visible de SY0-801 aún hablaba de una fecha futura después de su publicación. |
+| Oposiciones | Se abrieron el primer bloque, la lección op1m1 y el índice de supuestos. El itinerario separa normativa, práctica con expedientes y simulacro con penalización. En el supuesto op1s1, la recarga en Pages a 390 px conservó la respuesta escrita y el inicio del reloj. |
+| Móvil | Trece rutas mostraron su título principal sin desbordamiento de documento a 320, 360, 390, 768, 1024, 1366 y 1920 px. La prueba de textos extremos reprodujo 1340 px de ancho de documento en una búsqueda a 320 px. |
+| Accesibilidad | Se verificaron teclado, nombre accesible de enlaces móviles, recuperación del foco al borrar y contraste de los textos modificados. Falta una pasada con lector de pantalla en dispositivo y una revisión completa de WCAG 2.2 AA. |
+
+### Backlog y criterios de cierre
+
+No se observó pérdida de datos ni un P0 en el muestreo. El esfuerzo se expresa como pequeño, medio o grande.
+
+| Prioridad y problema | Evidencia y personas afectadas | Cambio y beneficio esperado | Esfuerzo, riesgo y dependencias | Aceptación y estado |
+|---|---|---|---|---|
+| P1 · Teclado y desbordamiento en búsqueda | A 320 px, escribir «SIEM» produjo «SIM». Borrar desde teclado devolvía el foco a BODY. Una palabra de 200 caracteres ensanchaba el documento a 1130 px con fuentes externas bloqueadas. | Mantener la edición estable, preservar el enlace a la consulta, devolver el foco al campo y partir cadenas largas. | Medio, riesgo bajo. Historial de HashRouter y nombre de navegación. | Escribir la palabra completa, recargar, borrar con Enter, usar atrás y abrir resultados con teclado. Verificado en los tres itinerarios y siete anchos. La consulta extrema ocupa 320 px en un viewport de 320 px. |
+| P1 · Escritura en Glosario | A 390 px con CPU ×6, el tecleo rápido perdía caracteres en ocho consultas. «DN y RDN» llegó a mostrar un espacio y una URL con «DN». Afecta a quien consulta definiciones escribiendo. | Actualizar el campo al teclear, sincronizarlo con la URL y restaurarlo desde el historial. Mostrar el recuento en singular para una coincidencia. | Pequeño, riesgo bajo. Historial de HashRouter y filtrado por itinerario. | La consulta completa devuelve «1 término». Abrir otro enlace y volver restaura la consulta y el resultado. Verificado en Chromium sobre la compilación, con 16 comprobaciones en Flashcards y Glosario. |
+| P1 · Fallo de carga sin salida | Con la descarga de CardsPage interrumpida en producción, Chromium registró el fallo de importación y desapareció el elemento principal. Afecta a quien abre rutas diferidas con una conexión interrumpida o una caché anterior. | Conservar la navegación y mostrar la opción de recarga en la ruta afectada. | Pequeño, riesgo medio. Depende de la importación dinámica, el navegador y la clave de ruta de React. | Interrumpir Flashcards, comprobar el aviso y la navegación, restablecer la conexión y recargar por teclado. Verificado en la compilación local y en Pages para los tres itinerarios. La tarjeta calificada es idéntica antes y después del fallo. |
+| P1 · Información de certificación vencida | El bloque SY0-801 y el README aún describían como previsto el lanzamiento de noviembre. Afecta a quien elige qué versión preparar. | Actualizar la fecha y enlazar los objetivos v2.0 publicados. | Pequeño, riesgo bajo. Fuentes de CompTIA y registros del curso. | Verificar fecha, formato y pesos contra fuentes oficiales. Fecha, formato y cinco pesos contrastados. Las 14 pruebas del bloque opcional pasan. |
+| P2 · Paquete de estudio compartido | Flashcards y glosario descargaban el registro de unos 4,07 MB de JavaScript, con datos ajenos a esas vistas. Afecta a alumnos con red lenta y primeras visitas. | Cargar los mazos y glosarios en un módulo compartido más pequeño y conservar el orden y las claves de cada itinerario. | Medio, riesgo medio. Depende de importaciones y de que el catálogo use las mismas colecciones. | Medir ambos artefactos, comprobar peticiones de red en frío y probar repaso y glosario en los tres itinerarios. |
+| P2 · Cifras de documentación divergentes | README y CLAUDE citaban recuentos distintos de GCTI, Security+ y Redes y ENS. Afecta a la presentación pública y al mantenimiento del catálogo. | Generar una tabla con las cifras activas y comprobarla en CI. | Pequeño, riesgo bajo. Depende de la proyección desde TypeScript y de esbuild, ya presente. | Un cambio en recuento debe fallar en la prueba hasta regenerar. Verificado con 28, 42, 7 y 33 lecciones en la tabla generada, y una prueba de deriva en CI. |
+| P2 · Notificaciones sobre la corrección | En un sprint publicado de 40 preguntas a 390 px, tres avisos cubrieron parte de la segunda explicación. Afecta a lectura inmediata en móvil. | Mostrar las recompensas en el flujo de página al presentar las respuestas y llevar el foco a la nota. | Pequeño, riesgo medio. Motor común de recompensas. | Verificado en Chromium con el sprint de Redes y ENS a 390 px y con quizzes de GCTI a 320 px y Security+ a 1366 px. El sprint conserva sus ocho omisiones, el filtro y el historial tras recargar. |
+| P2 · Control audiovisual previo | La inspección a 800 y 480 px requiere una revisión humana. Afecta al flujo de los próximos vídeos. | Reutilizar salidas del motor para revisar lectura y subtítulos de una escena pendiente. | Medio, riesgo bajo. Depende de identificar una escena sin grabar. | Revisar legibilidad y franja de subtítulos en ambas capturas antes de grabar. Generadas 16 vistas de 8 fotogramas de la escena pendiente examen-indice / s03-anatomia en Chromium. Las dos anchuras y el selector de la guía funcionan. Dos rótulos pasaron de 26 y 28 a 32 px en la fuente de la escena. El fotograma más denso conserva las etiquetas por encima de los subtítulos. Tres pruebas del motor aprobadas. |
+| P2 · Descubrimiento de lecciones | El HTML devuelve 200 y tiene título, descripciones e imagen social. Las rutas por fragmento no son páginas independientes para el rastreo de Google. | Medir demanda de páginas públicas de entrada antes de cambiar el modelo de URL. | Medio, riesgo medio. Una decisión sobre arquitectura de publicación requiere consulta. | Proponer enlaces indexables con una prueba de rastreo, sin contar fragmentos como páginas. Pendiente. |
+| P3 · Retomar lectura y repaso adaptativo | Actualmente «Continuar» usa la siguiente lección pendiente. Completar una lección, acertar una vez y acreditar dominio son señales distintas. | Probar si retomar desde un bloque o practicar una selección breve de fallos aporta más valor que la recomendación actual. | Grande, riesgo medio. Depende de observar a alumnos que regresan y de acordar persistencia antes de cambios sustanciales. | Validar en los tres itinerarios que el alumno entiende el motivo de la recomendación y llega al punto esperado sin perder control. Hipótesis pendiente de validación. |
+
+### Decisiones pedagógicas y referencias
+
+- Conservar preguntas de recuperación y seguimiento entre sesiones. IES recomienda espaciar el estudio, alternar ejemplos resueltos con práctica y usar cuestionarios para volver a recuperar el material. Brilliant aplica una progresión de conceptos, problemas y comprobaciones acumulativas. [IES What Works Clearinghouse](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) · [Brilliant](https://brilliant.org/help/features/what-are-learning-paths/)
+- La próxima fecha de repaso de Anki y la práctica de errores de Duolingo son referencias para ofrecer acciones específicas. Alertópolis ya anticipa intervalos y permite aislar fallos y blancos en una evaluación. Un repaso posterior de errores es una hipótesis distinta que necesita comprobar el valor de volver sobre esos conceptos. [Anki](https://docs.ankiweb.net/studying.html) · [Duolingo](https://blog.duolingo.com/guide-to-duolingo-practice-hub/)
+- Khan Academy usa varios estados por habilidad. Microsoft Learn vincula la justificación de las respuestas con material adicional. Conviene mantener la separación entre cobertura, confianza, práctica y evidencia de examen, y comprobar que las recomendaciones tienen destinos útiles. Pluralsight distingue la colocación inicial de una evaluación de preparación, y Quizlet permite escoger un objetivo de repaso. [Khan Academy](https://support.khanacademy.org/hc/en-us/articles/115002552631-What-are-Course-and-Unit-Mastery) · [Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications) · [Pluralsight](https://help.pluralsight.com/hc/en-us/articles/42596595693972-Skill-IQ-suite-and-assessment-comparison) · [Quizlet](https://help.quizlet.com/hc/en-us/articles/360030986971-Studying-with-Learn)
+- Las validaciones editoriales cubren muestras y referencias vigentes. Se consultaron las páginas oficiales de CompTIA y GIAC. Para normativa se conserva el dossier de fuentes primarias del itinerario Redes y ENS. La revisión de bancos completos, distractores, enlaces y exactitud de subtítulos requiere un muestreo adicional por bloque. [CompTIA Security+ V8](https://www.comptia.org/en-us/certifications/security/v8/) · [GIAC GCTI](https://www.giac.org/certifications/cyber-threat-intelligence-gcti)
+- Los datos de rendimiento del navegador de laboratorio y el tamaño de paquetes permiten comparar builds en el mismo entorno. LCP, INP y CLS en usuarios reales requieren métricas de campo. Se mantienen GitHub Pages y HashRouter. [Core Web Vitals](https://web.dev/articles/vitals) · [Rastreo de URLs de Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+### Comparativa de rendimiento en laboratorio
+
+| Medición | Antes | Después |
+|---|---:|---:|
+| Dependencia de contenido de Flashcards y Glosario, minificada | 4071,86 kB | 725,52 kB |
+| La misma dependencia, gzip | 1354,25 kB | 249,85 kB |
+| JavaScript decodificado al abrir Flashcards en frío | 4 443 762 bytes | 1 084 652 bytes |
+| JavaScript decodificado al abrir Glosario en frío | 4 441 625 bytes | 1 082 771 bytes |
+| Mediana hasta título visible, Flashcards | 11,28 s | 4,58 s |
+| Mediana hasta título visible, Glosario | 12,42 s | 5,85 s |
+| Mediana LCP de laboratorio, Flashcards | 10,46 s | 4,54 s |
+| Mediana LCP de laboratorio, Glosario | 12,24 s | 5,67 s |
+
+Para los tiempos se usó Chromium a 390 px en Redes y ENS, tres cargas frías por ruta y compilación, 1,6 Mbps de bajada, 150 ms de latencia, CPU ×4, gzip local y fuentes externas bloqueadas. Tras el cambio, el intervalo de tiempo hasta título visible fue 4,51–9,45 s para Flashcards y 4,60–10,40 s para Glosario. La transferencia es la comparación más estable. En 0,6 s de observación tras el render no hubo desplazamientos en esas muestras. La consulta pública de PageSpeed Insights devolvió 429. Quedan sin medir las métricas de campo y el INP.
+
+La revisión detectó además un nombre distinguido LDAP en «DN y RDN» que empujaba el documento a 417 px en un viewport de 390 px con fuentes externas bloqueadas. El texto se conservó íntegro y el ancho pasó a 390 px. El glosario anuncia el recuento y muestra un estado vacío comprensible. En Pages se midieron 1 084 971 bytes decodificados para Flashcards y 1 083 090 para Glosario después de la división, con el mismo presupuesto de prueba.
+
+### Muestra editorial y alcance
+
+Las lecciones registradas contienen objetivos. Las 879 preguntas de quiz comprobadas contienen una explicación general. La normalización de mayúsculas y espacios no detectó opciones duplicadas en una pregunta. El dato de cobertura de explicaciones por opción fue 364/364 en Security+, 0/251 en GCTI y 0/264 en Redes y ENS. Las explicaciones generales pueden tratar los distractores. Añadir explicaciones puntuales requiere revisar primero una muestra de errores frecuentes. Fundamentos contiene 12 lecciones en su registro independiente. La muestra de TLS 1.3, DHCPv6 y ENS coincide con las referencias del curso. [RFC 9846](https://www.rfc-editor.org/info/rfc9846/) · [RFC 9915](https://www.rfc-editor.org/info/rfc9915/) · [Real Decreto 311/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191)
+
+La revisión de SY0-801 distingue el material opcional y documenta la fecha que publica CompTIA. El vídeo de introducción conserva su mención al borrador consultado al grabar. Queda por contrastar el mapeo completo de los objetivos con cada lección opcional y ampliar el muestreo de distractores y recursos de los otros itinerarios.
+
+### Próximas verificaciones
+
+- P2 · Tomar una muestra del banco de GCTI y Redes y ENS por objetivo y dificultad. Registrar preguntas ambiguas, cobertura de distractores y ejemplos que requieren una explicación adicional.
+- P2 · Medir las rutas de examen, quiz y búsqueda por separado. Estas rutas pueden seguir necesitando el registro de unos 3,35 MB. Verificar primero si la separación de catálogos evita peticiones y duplicación.
+- P2 · Probar las tareas principales con un lector de pantalla en dispositivo y revisar la semántica y el contraste de componentes fuera de la muestra.
+- P3 · Comparar reanudación, repaso de errores y sesiones breves con alumnos que regresen después de varios días. Verificar cuáles ayudan a encontrar una siguiente acción y cuáles solo añaden opciones.
+
+### Verificación e integración
+
+- TypeScript, build y 51 suites locales, con 704 pruebas aprobadas y una omisión condicional preexistente. El repositorio carece de un comando de lint. Pasaron también las tres pruebas específicas del control audiovisual.
+- Recuperación de rutas en los tres itinerarios, búsqueda en siete tamaños, tarjetas y glosario con verificaciones de cola y persistencia, y corrección de simulacro con recarga. Se usaron perfiles temporales del navegador, sin vincular un código de sincronización.
+- Recuperación de rutas [PR 175](https://github.com/llopez-s/ticourse/pull/175) y [Actions/Pages](https://github.com/llopez-s/ticourse/actions/runs/49098376505). Búsqueda y navegación [PR 176](https://github.com/llopez-s/ticourse/pull/176) y [Actions/Pages](https://github.com/llopez-s/ticourse/actions/runs/49099086311).
+- Reducción de carga de Flashcards y Glosario [PR 177](https://github.com/llopez-s/ticourse/pull/177) y [Actions/Pages](https://github.com/llopez-s/ticourse/actions/runs/49100580774). Corrección de evaluaciones [PR 178](https://github.com/llopez-s/ticourse/pull/178) y [Actions/Pages](https://github.com/llopez-s/ticourse/actions/runs/49101087150).
+- La publicación editorial de la [PR 179](https://github.com/llopez-s/ticourse/pull/179) se detuvo porque la prueba de fuentes rechazaba el PDF de CompTIA alojado en su CDN. La [PR 180](https://github.com/llopez-s/ticourse/pull/180) verifica las dos URLs oficiales exactas del bloque opcional. Se conservó la comprobación general del resto de recursos y [Actions volvió a desplegar correctamente](https://github.com/llopez-s/ticourse/actions/runs/49101700343).
+- La escritura estable, el historial y el singular de Glosario se recogen en la [PR 181](https://github.com/llopez-s/ticourse/pull/181).

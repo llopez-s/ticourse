@@ -28,8 +28,10 @@ sus archivos y su mezcla. No se vuelven a producir.
 2. Cambia las miniaturas densas por una lista o una ampliación por pasos. En código y demos, amplía el
    editor antes de capturar, acorta las líneas y deja a la vista tanto la acción como su resultado.
    Comprueba que el puntero y las tarjetas no cubran datos. Ajusta el contraste de la zona que lo necesite.
-3. Revisa las escenas con `node video/engine/scripts/qa-frames.mjs --video <slug> --scene <id>`.
-   Mira el fotograma más denso a 800 y 480 px de ancho. En las preguntas comprueba la cuenta atrás,
+3. En una escena pendiente de grabación, usa `node video/engine/scripts/qa-frames.mjs --video <slug> --scene <id> --pre-recording` con el timeline estimado.
+   Abre `video/<slug>/out/qa/pre-recording/<id>/review.html` y compara el fotograma más denso a 800 y 480 px.
+   Activa y desactiva la guía de reserva de subtítulos para comprobar si cubre datos. La revisión de sincronía queda para el VTT de la publicación.
+   En las preguntas comprueba la cuenta atrás,
    las cuatro opciones y las dos explicaciones. Si la tarjeta no cabe, abrevia el texto en pantalla
    antes de cerrar el guion. El motor avisa si el rótulo o la tarjeta invaden el espacio disponible.
 4. Escucha una toma corta con auriculares. Corrige el ruido en origen y mantén estable la distancia al

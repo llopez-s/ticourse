@@ -4,6 +4,7 @@
 //
 //   node video/engine/scripts/qa-frames.mjs --video <slug>                   # all scenes -> video/<slug>/out/qa/all/
 //   node video/engine/scripts/qa-frames.mjs --video <slug> --scene s05-correlate
+//   node video/engine/scripts/qa-frames.mjs --video <slug> --scene s05-correlate --pre-recording
 //   node video/engine/scripts/qa-frames.mjs --video <slug> --extra 1200,1350
 //   node video/engine/scripts/qa-frames.mjs --video <slug> --sheet          # + out/qa/sheets/sheetNN.jpg
 //
@@ -71,6 +72,48 @@ function supportsFrameLists() {
 
 const slug = (s) => s.replace(/[^\w.-]+/g, '-').slice(0, 80);
 
+/** Presents the same estimate-mode stills at the two approved review widths. */
+export function preRecordingHtml(index) {
+  const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const frames = index.map(({ file, frame, labels }) => {
+    const description = `Fotograma ${frame} · ${labels.join(', ')}`;
+    const sizes = [800, 480].map((width) => `<figure>
+      <figcaption>${width} px</figcaption>
+      <div class="preview"><img src="${escape(file)}" width="${width}" alt="${escape(description)}"></div>
+    </figure>`).join('');
+    return `<section><h2>${escape(description)}</h2><div class="sizes">${sizes}</div></section>`;
+  }).join('\n');
+  return `<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión visual antes de grabar</title>
+<style>
+  body { margin: 24px; color: #e6eef7; background: #101724; font: 16px system-ui, sans-serif; }
+  section { border-top: 1px solid #5a6780; margin-top: 24px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 16px; }
+  figure { margin: 0; max-width: 100%; overflow-x: auto; }
+  figcaption { margin-bottom: 4px; }
+  .preview { position: relative; width: max-content; }
+  img { display: block; }
+  #guide:checked ~ main .preview::after {
+    content: "";
+    position: absolute;
+    inset: 80.74% 0 3.15%;
+    border-block: 1px dashed #fff;
+    background: rgb(0 0 0 / 55%);
+    pointer-events: none;
+  }
+</style>
+<h1>Revisión visual antes de grabar</h1>
+<p>Comprueba la lectura, el contraste y que sigan visibles los pasos y el resultado. En las preguntas, revisa las cuatro opciones y las explicaciones.</p>
+<input id="guide" type="checkbox" checked>
+<label for="guide">Mostrar la franja reservada para subtítulos (872–1046 px)</label>
+<main>${frames}</main>
+</html>
+`;
+}
+
 /** Exit code qa_sheet.py uses when Pillow is missing. */
 const NO_PILLOW = 3;
 
@@ -113,10 +156,14 @@ async function main() {
       scale: { type: 'string', default: '0.5' },
       video: { type: 'string' },
       sheet: { type: 'boolean', default: false },
+      'pre-recording': { type: 'boolean', default: false },
       'no-bundle-cache': { type: 'boolean', default: false },
     },
   });
   const timeline = parseJsonText(readFileSync(PATHS.timeline, 'utf8'), PATHS.timeline);
+  if (values['pre-recording'] && (!values.scene || timeline.mode !== 'estimate')) {
+    throw new Error('--pre-recording requires --scene and an estimate-mode timeline');
+  }
   if (values.scene && !timeline.scenes.some((s) => s.id === values.scene)) {
     throw new Error(`unknown scene ${values.scene} (known: ${timeline.scenes.map((s) => s.id).join(', ')})`);
   }
@@ -131,9 +178,11 @@ async function main() {
     });
   const picks = pickFrames(timeline, { scene: values.scene ?? null, extra });
   if (!picks.length) throw new Error('no frames selected');
-  const outDir = path.join(PATHS.qaDir, values.scene ?? 'all');
+  const outDir = values['pre-recording']
+    ? path.join(PATHS.qaDir, 'pre-recording', values.scene)
+    : path.join(PATHS.qaDir, values.scene ?? 'all');
   mkdirSync(outDir, { recursive: true });
-  for (const f of readdirSync(outDir)) if (/\.(jpe?g|json)$/i.test(f)) rmSync(path.join(outDir, f));
+  for (const f of readdirSync(outDir)) if (/\.(jpe?g|json)$/i.test(f) || f === 'review.html') rmSync(path.join(outDir, f));
 
   const common = ['--image-format=jpeg', '--jpeg-quality=85', `--scale=${values.scale}`];
   assertCliFlags(['frames', 'sequence', 'image-format', 'jpeg-quality', 'scale', 'public-dir']);
@@ -187,6 +236,11 @@ async function main() {
   for (const x of index) console.log(`${x.file.padEnd(width)}  -> ${String(x.frame).padStart(pad)}  -> ${x.labels.join(', ')}`);
   console.log(`qa-frames: ${index.length} stills in ${((Date.now() - started) / 1000).toFixed(0)} s`);
   if (missing.length) throw new Error(`frames not produced: ${missing.join(', ')}`);
+  if (values['pre-recording']) {
+    const review = path.join(outDir, 'review.html');
+    writeFileSync(review, preRecordingHtml(index));
+    console.log(`qa-frames: pre-recording review -> ${review}`);
+  }
   if (values.sheet) contactSheets(outDir);
 }
 
