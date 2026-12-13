@@ -49,55 +49,55 @@ function Heatmap() {
 
 function Calibration() {
   const cal = useStore((s) => s.calibration);
-  const rows: { c: Conf; target: string; note: string }[] = [
-    { c: 'low', target: '—', note: 'Apuesta segura: úsala cuando dudes de verdad.' },
-    { c: 'med', target: '≥70%', note: 'Tu zona de trabajo habitual.' },
-    { c: 'high', target: '≥85%', note: 'Si baja de 85%, estás sobreconfiada: el examen lo castiga.' },
+  const rows: { c: Conf; target?: number; note: string }[] = [
+    { c: 'low', note: 'Si acertaste con dudas, intenta explicar por qué descartaste las demás opciones.' },
+    { c: 'med', target: 70, note: 'Incluye las respuestas en las que dejaste la selección inicial.' },
+    { c: 'high', target: 85, note: 'Si fallaste con mucha confianza, revisa qué pista te llevó a elegir esa respuesta.' },
   ];
   return (
-    <div className="space-y-3">
+    <div className="space-y-4 text-sm leading-relaxed text-slate-300">
+      <p>Porcentaje de aciertos según la confianza que marcaste en todos los itinerarios.
+        Con pocas respuestas, un solo fallo puede cambiar mucho el porcentaje.</p>
       {rows.map(({ c, target, note }) => {
-        const v = cal[c];
-        const p = v.n === 0 ? null : Math.round((v.c / v.n) * 100);
+        const { n, c: correct } = cal[c];
+        const p = n === 0 ? null : Math.round((correct / n) * 100);
         return (
           <div key={c}>
-            <div className="mb-0.5 flex items-baseline justify-between text-xs">
-              <span className="font-semibold text-slate-200">
-                {CONF_LABEL[c]}{' '}
-                <span className="font-mono text-slate-500">
-                  (+{STAKES[c].win}/−{STAKES[c].lose})
-                </span>
-              </span>
-              <span className="font-mono text-slate-400">
-                {p === null ? 'sin datos' : `${p}% de ${v.n}`}
-                {target !== '—' && ` · objetivo ${target}`}
+            <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2">
+              <strong lang="en" className="text-slate-100">{CONF_LABEL[c]}</strong>
+              <span className="tabular-nums">
+                {p === null ? 'Sin respuestas' : `${correct} de ${n} · ${p} %`}
               </span>
             </div>
             <Bar
               value={p ?? 0}
               color={
-                p === null
-                  ? 'bg-ink-700'
-                  : c === 'high'
-                    ? p >= 85
-                      ? 'bg-emerald-400'
-                      : 'bg-rose-400'
-                    : c === 'med'
-                      ? p >= 70
-                        ? 'bg-emerald-400'
-                        : 'bg-amber-400'
-                      : 'bg-cyan-400'
+                p === null ? 'bg-ink-700'
+                  : target === undefined ? 'bg-cyan-400'
+                    : p >= target ? 'bg-emerald-400'
+                      : c === 'high' ? 'bg-rose-400' : 'bg-amber-400'
               }
             />
-            <div className="mt-0.5 text-[10px] text-slate-500">{note}</div>
+            <div className="mt-1 text-xs text-slate-400">
+              XP base en quizzes y jefes · +{STAKES[c].win} al acertar · {STAKES[c].lose ? `−${STAKES[c].lose}` : 0} al fallar
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              {target !== undefined && <span className="font-semibold">Meta del juego ≥{target} %. </span>}
+              {note}
+            </p>
           </div>
         );
       })}
-      <p className="text-xs leading-relaxed text-slate-400">
-        🔮 Esto entrena el <strong className="text-slate-200">lenguaje estimativo (ICD 203)</strong>:
-        decir «almost certain» y acertar el 85–95% de las veces ES estar bien
-        calibrada — la habilidad central de un analista CTI.
-      </p>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-cyan-300">
+          ¿Cómo interpretar estas metas?
+        </summary>
+        <p>Las metas orientan la práctica. La confianza cambia los XP base en los quizzes y los
+          jefes. En los simulacros comunes se registra sin cambiar la nota ni los XP.</p>
+        <p className="mt-2">En la ICD 203, <span lang="en">almost certain</span> expresa una
+          probabilidad del 95–99 % para un suceso. La confianza en el análisis se valora aparte.
+          Aquí el 85 % es una meta interna de aciertos, sin valor de certificación.</p>
+      </details>
     </div>
   );
 }
@@ -167,40 +167,42 @@ export default function ProfilePage() {
       {track.supuestos.length > 0 && (
         <Panel className="mb-5">
           <h2 className="mb-3 font-bold text-slate-100">🗂️ Supuestos prácticos</h2>
-          <table className="w-full text-left text-xs">
-            <thead className="text-slate-500">
-              <tr>
-                <th className="py-1 font-semibold">Supuesto</th>
-                <th className="py-1 font-semibold">Simulacro</th>
-                <th className="py-1 font-semibold">Práctica</th>
-              </tr>
-            </thead>
-            <tbody>
-              {track.supuestos.map((m) => {
-                const r = s.supuestos[m.id];
-                const cell = (b?: { grade: number; at: string }) =>
-                  b ? (
-                    <span className="text-slate-300">
-                      {formatGrade(b.grade)}{' '}
-                      <span className="font-mono text-slate-500">{b.at.slice(0, 10)}</span>
-                    </span>
-                  ) : (
-                    <span className="text-slate-600">sin hacer</span>
+          <div className="overflow-x-auto" role="region" aria-label="Notas por supuesto" tabIndex={0}>
+            <table className="w-full text-left text-xs">
+              <thead className="text-slate-500">
+                <tr>
+                  <th className="py-1 font-semibold">Supuesto</th>
+                  <th className="py-1 font-semibold">Simulacro</th>
+                  <th className="py-1 font-semibold">Práctica</th>
+                </tr>
+              </thead>
+              <tbody>
+                {track.supuestos.map((m) => {
+                  const r = s.supuestos[m.id];
+                  const cell = (b?: { grade: number; at: string }) =>
+                    b ? (
+                      <span className="text-slate-300">
+                        {formatGrade(b.grade)}{' '}
+                        <span className="font-mono text-slate-500">{b.at.slice(0, 10)}</span>
+                      </span>
+                    ) : (
+                      <span className="text-slate-400">sin hacer</span>
+                    );
+                  return (
+                    <tr key={m.id} className="border-t border-ink-800">
+                      <td className="py-1.5 pr-2">
+                        <Link to={`/supuesto/${m.id}`} className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+                          {m.title}
+                        </Link>
+                      </td>
+                      <td className="py-1.5 pr-2">{cell(r?.exam)}</td>
+                      <td className="py-1.5">{cell(r?.practice)}</td>
+                    </tr>
                   );
-                return (
-                  <tr key={m.id} className="border-t border-ink-800">
-                    <td className="py-1.5 pr-2">
-                      <Link to={`/supuesto/${m.id}`} className="text-cyan-300 hover:text-cyan-200">
-                        {m.title}
-                      </Link>
-                    </td>
-                    <td className="py-1.5 pr-2">{cell(r?.exam)}</td>
-                    <td className="py-1.5">{cell(r?.practice)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                })}
+              </tbody>
+            </table>
+          </div>
         </Panel>
       )}
 
@@ -245,7 +247,7 @@ export default function ProfilePage() {
           {placement.length === 0 ? (
             <p className="text-xs text-slate-400">
               Todavía no has hecho ningún bloque.{' '}
-              <Link to="/placement" className="text-cyan-300 hover:text-cyan-200">
+              <Link to="/placement" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
                 Hacerla ahora →
               </Link>
             </p>

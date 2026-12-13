@@ -455,7 +455,7 @@ export default function QuizEngine({
           {md(q.prompt)}
         </p>
 
-        <div className="flex flex-col gap-2">
+        <div role="group" aria-label="Opciones de respuesta" className="flex flex-col gap-2">
           {order.map((origIdx) => {
             const c = q.choices[origIdx];
             let cls =
@@ -489,17 +489,22 @@ export default function QuizEngine({
 
         {/* confidence bet */}
         {!submitted && !placement && (
-          <div className="mt-5">
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {immediateFeedback ? '🎲 Apuesta tu confianza' : 'Confianza (calibración)'}
-            </div>
+          <fieldset className="mt-5 min-w-0" aria-describedby="confidence-help">
+            <legend className="text-sm font-semibold text-slate-200">
+              ¿Cuánta confianza tienes en tu respuesta?
+            </legend>
+            <p id="confidence-help" className="mb-2 mt-1 text-xs leading-relaxed text-slate-300">
+              {immediateFeedback
+                ? 'Elige de menor a mayor confianza. XP base por acierto y por fallo.'
+                : 'De menor a mayor confianza. La elección no cambia la nota ni los XP.'}
+            </p>
             <div className="flex flex-wrap gap-2">
               {(['low', 'med', 'high'] as Conf[]).map((c) => (
                 <button
                   key={c}
                   aria-pressed={conf === c}
                   onClick={() => setConf(c)}
-                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                     conf === c
                       ? c === 'high'
                         ? 'border-fuchsia-400 bg-fuchsia-950/50 text-fuchsia-200'
@@ -509,16 +514,23 @@ export default function QuizEngine({
                       : 'border-ink-600 bg-ink-850 text-slate-400 hover:bg-ink-800'
                   }`}
                 >
-                  {CONF_LABEL[c]}
+                  <span lang="en">{CONF_LABEL[c]}</span>
                   {immediateFeedback && (
-                    <span className="ml-1.5 font-mono opacity-80">
-                      +{STAKES[c].win}/−{STAKES[c].lose}
-                    </span>
+                    <>
+                      <span aria-hidden="true" className="ml-1.5 font-mono">
+                        +{STAKES[c].win}/{STAKES[c].lose ? `−${STAKES[c].lose}` : 0}
+                      </span>
+                      <span className="sr-only">
+                        {' '}Ganas {STAKES[c].win} XP al acertar. {STAKES[c].lose
+                          ? `Pierdes ${STAKES[c].lose} XP al fallar.`
+                          : 'No pierdes XP al fallar.'}
+                      </span>
+                    </>
                   )}
                 </button>
               ))}
             </div>
-          </div>
+          </fieldset>
         )}
 
         {/* reveal */}
