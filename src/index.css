@@ -77,6 +77,10 @@ body {
 .animate-pop-in {
   animation: pop-in 0.3s ease-out;
 }
+/* Scaling a long review moves the focused score by several screens. */
+[data-quiz-result].animate-pop-in {
+  animation: none;
+}
 
 @keyframes shake-x {
   0%, 100% { transform: translateX(0); }

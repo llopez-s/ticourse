@@ -715,3 +715,24 @@ Se contrastaron por separado los intervalos de [PHS](https://learn.microsoft.com
 La primera captura de escritorio todavía presentaba como obligación el mínimo recomendado de tres agentes. Se corrigió la frase en op5m4q3. En op5m4q4 se sustituyó la afirmación absoluta sobre el tamaño de toda respuesta por la limitación del perfil web, que excluye Redirect aunque una respuesta concreta sea breve (SAML Profiles, 4.1.3, paso 5). Se mantienen las claves 0 y 3. La correspondencia del cuaderno se limita a las parejas de firmas verificadas, 383734704 a 1230147514 y −205503354 a −2132705481. La huella del banco coincide con la prevista al cambiar solo esas dos alternativas.
 
 Pasaron 757 pruebas, una omitida, TypeScript, la compilación, 14 recorridos específicos con REVIEW_EVIDENCE=directory, 21 de cuaderno, 21 de reanudación, el Sprint de 40 omisiones y las tres series anteriores de scripts/check-review-compatibility.cjs. Se revisaron las capturas a 390 y 1366 px. Coinciden los 275 recursos audiovisuales. La sección pasa de 11/40 a 26/40 y el itinerario de 117/264 a 132/264.
+
+## Descarga del simulacro común
+
+En b9df2fc7 el módulo del examen de Redes ocupaba 509.571 bytes sin comprimir y el de GCTI, 353.185. Se enviaban los bancos de todas las lecciones, aunque el sorteo siempre agota primero las preguntas reservadas de cada dominio. En Redes hay 40 reservadas por dominio. Ningún Sprint de 40 ni simulacro de 100 necesita las 264 de las lecciones. En GCTI hay 56 reservadas de Requirements. Sus 71 de lección quedan fuera de ambos tamaños. De los otros cuatro dominios se mantienen las 180 de lección para cubrir el simulacro de 82.
+
+El nuevo módulo pesa 202.465 bytes en Redes y 283.258 en GCTI. Al compilar se calculan las necesidades para ambos formatos con la misma función que durante el sorteo. Se mantiene la capacidad original por dominio para desempatar al redondear. Permanecen las preguntas reservadas completas, las explicaciones, los bancos de cada quiz y las referencias del cuaderno. Si se introduce un tercer tamaño habrá que incluirlo en la proyección y en el test. Una petición que requiera un banco omitido falla explícitamente.
+
+Se compararon antes y después los objetos completos de 100 sorteos por formato e itinerario, con semillas case-0 a case-99. Coincidieron los SHA-256 de los resultados JSON concatenados.
+
+| Curso | Tamaño | SHA-256 |
+|---|---:|---|
+| Redes | 40 | 5b5b7906b955a894705c90e1bed6d60ad9be979663ccc5fc26392f20130ce0ad |
+| Redes | 100 | 523b2e573135c0e30eec70be80ec98c9c39e84bc500b6c3183ca8ce9e742ebd1 |
+| GCTI | 25 | 588f160c1d0a7ee5f41449e4a40a4c45e5c0fa4f87a2e586334b3a7d3965e115 |
+| GCTI | 82 | 9a4adacaa59b7c4799101a3237e62780f66c6c80f8d9ffc70743a01e3471e696 |
+
+La prueba de proyección compara el reparto y los bancos alcanzables con los datos íntegros. La nueva prueba de navegador check-full-exam.cjs deja vencer el reloj y comprueba IDs únicos, omisiones, 16 preguntas procedentes de lecciones en GCTI y la reapertura de todas las filas tras recargar el cuaderno.
+
+Las [mediciones del examen](lectura-local/mediciones-examen.jsonl) recogen 288 cargas locales. Los tiempos y sus límites se detallan en el [informe](informe-alertopolis-2026-12-13.md).
+
+Tras corregir el desplazamiento del resultado al terminar la animación se repitieron TypeScript, la compilación, 759 pruebas aprobadas y una omitida, y la comparación SHA-256 de los 275 recursos audiovisuales. En Chromium local pasaron 14 simulacros completos, 42 recorridos de búsqueda y examen, 21 de interrupción, 21 de cuaderno, 21 de quiz y un Sprint en blanco con sesiones de 3, 5 y 10. Se revisaron las capturas a 390 y 1366 px. Las pruebas de quiz y simulacro comprueban que el encabezado recibe el foco y queda visible al terminar.

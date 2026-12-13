@@ -8,10 +8,12 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
     for (let i=0; i<Number(process.env.ROUNDS || 7); i++) {
-      for (const route of (process.env.ROUTES || 'exam,quiz/op1m1,search,cards,glossary').split(',')) {
+      for (const scenario of (process.env.ROUTES || 'exam,quiz/op1m1,search,cards,glossary').split(',')) {
+      const route = scenario === 'exam-gcti' ? 'exam' : scenario;
+      const track = scenario === 'exam-gcti' ? 'gcti' : 'opo';
       for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
         const p = await browser.newPage({viewport:{width:390,height:844}});
-        await p.addInitScript(() => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track:'opo'}})));
+        await p.addInitScript(track => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track}})),track);
         await p.addInitScript(() => {
           window.tasks = [];
           new PerformanceObserver(list => {
@@ -72,7 +74,7 @@ const { chromium } = require('playwright');
           requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), second);
         const tasks = await p.evaluate(() => window.tasks);
         const [ready, transferred, encoded, bytes, names] = metrics.split(' ');
-        console.log(JSON.stringify({version:servers.findIndex(s=>s.outDir===outDir), round:i+1, route,
+        console.log(JSON.stringify({version:servers.findIndex(s=>s.outDir===outDir), round:i+1, route:scenario,
           ready:+ready, transferred:+transferred, encoded:+encoded, decoded:+bytes, modules:names.split(','),
           requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');

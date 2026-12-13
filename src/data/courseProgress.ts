@@ -1,3 +1,5 @@
+import { isOptionalSection } from './examSections';
+export { isOptionalSection, OPTIONAL_SECTIONS } from './examSections';
 import type { Module, ProgressSnapshot, TrackId } from '../lib/types';
 import { exemptScore, isDone } from '../lib/placement';
 import { pct } from '../lib/util';
@@ -37,14 +39,6 @@ const readinessSections = new Map(TRACK_IDS.map((track) => [
   track, contentSections(track).filter((section) => modulesBySection.has(section.id)),
 ] as const));
 
-/**
- * Sections outside the exam path: never suggested as "next lesson" and never
- * counted in readiness; their quizzes never enter the mock exam. Today only
- * the SY0-801 novelties (sp7).
- */
-export const OPTIONAL_SECTIONS: readonly string[] = ['sp7'];
-export const isOptionalSection = (sectionId: string): boolean =>
-  OPTIONAL_SECTIONS.includes(sectionId);
 export const findNextModule = <T extends Pick<Module, 'id' | 'sectionId'>>(
   candidates: T[],
   s: Pick<ProgressSnapshot, 'lessons' | 'exempt'>,

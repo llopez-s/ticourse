@@ -1,3 +1,4 @@
+import { planScope } from './examSample';
 import { projectSearch } from '../lib/courseSearch';
 import type { CourseTrackCatalog } from './courseCatalog';
 import type { CourseLesson } from './courseLesson';
@@ -51,8 +52,15 @@ const search = Object.fromEntries(TRACK_IDS.map(id => [id, {
 
 const exam = Object.fromEntries(TRACK_IDS.filter(id => id !== 'secplus').map(id => {
   const { name, exam, examBank, domains, domainWeights, modules } = TRACKS[id];
-  return [id, { id, name, exam, examBank, domains, domainWeights,
-    modules: modules.map(({ sectionId, quiz }) => ({ sectionId, quiz })),
+  // Every seed draws from the reserved bank first. Only send the lesson
+  // pools that can be used by at least one of the offered exam sizes.
+  const plans = [exam.sprint.n, exam.full.n].flatMap(n => planScope(TRACKS[id], n));
+  const needed = new Set(plans.filter(p => p.take > p.bank.length).map(p => p.d));
+  const quizCounts = Object.fromEntries(plans.map(p => [p.d, p.quiz.length]));
+  return [id, { id, name, exam, examBank, domains, domainWeights, quizCounts,
+    modules: modules.map(({ sectionId, quiz }) => ({
+      sectionId, quiz: quiz.filter(q => needed.has(q.domain)),
+    })).filter(m => m.quiz.length),
   }];
 }));
 
