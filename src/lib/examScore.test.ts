@@ -1,6 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { fmtPoints, netScore, penaltyLabel } from './examScore';
+import { fmtPoints, netScore, penaltyLabel, reviewRows } from './examScore';
 import { shuffle } from './util';
+
+describe('reviewRows', () => {
+  const correct = { ok: true, chosen: 2 };
+  const blank = { ok: false, chosen: -1 };
+  const wrong = { ok: false, chosen: 0 };
+
+  it('keeps blanks and mistakes in their original positions without changing the full review', () => {
+    const answers = [correct, blank, correct, wrong];
+    expect(reviewRows(answers, true)).toEqual([
+      { number: 2, answer: blank },
+      { number: 4, answer: wrong },
+    ]);
+    expect(reviewRows(answers, false).map(row => row.answer)).toEqual([correct, blank, correct, wrong]);
+  });
+
+  it('has nothing to revisit on a perfect attempt', () => {
+    expect(reviewRows([correct], true)).toEqual([]);
+  });
+});
 
 describe('netScore', () => {
   it('without a penalty is the plain percentage', () => {

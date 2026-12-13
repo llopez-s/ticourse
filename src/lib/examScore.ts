@@ -14,6 +14,13 @@ export function netScore(
   return { points, pct: Math.round((points / total) * 100) };
 }
 
+/** Preserve the original question numbers when reviewing only missed items. */
+export function reviewRows<T extends { ok: boolean }>(answers: readonly T[], missedOnly: boolean) {
+  return answers
+    .map((answer, index) => ({ answer, number: index + 1 }))
+    .filter(({ answer }) => !missedOnly || !answer.ok);
+}
+
 /** «un tercio», «un cuarto»… for the usual penalties; the decimal otherwise. */
 export function penaltyLabel(p: number): string {
   const names: [number, string][] = [[1 / 2, 'media'], [1 / 3, 'un tercio'], [1 / 4, 'un cuarto'], [1 / 5, 'un quinto']];

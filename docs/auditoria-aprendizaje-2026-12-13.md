@@ -22,15 +22,36 @@ No se confirmó ningún P0. Esfuerzo relativo pequeño (P), medio (M) o grande (
 | P2 · fechas iguales | El comparador de vencimientos devolvía 1 incluso en empate | Respetar el orden del mazo en empates, sin alterar la prioridad de las vencidas | P / bajo | Prueba de empate con cupo cero y otra carta futura |
 | P2 · descubrimiento incompleto | Título y descripción de inicio solo citaban dos cursos | Incluir Redes y ENS en título, descripción y descripción social. Preservar el aviso de independencia | P / bajo | Verificar metadatos del HTML publicado. Sin promesas de posicionamiento |
 
+## Revisión después de la evaluación
+
+P1 · En el motor común QuizEngine, la revisión de un sprint de Redes y ENS mostraba 40 de 40 preguntas, sin forma de aislar los fallos y las omisiones. El simulacro completo puede llegar a 100. El filtro opcional reduce el recorrido para estudiar los errores y conserva la vista completa por defecto. Se muestra si hay tanto aciertos como preguntas pendientes de repasar. Mantiene el número de la pregunta y comunica el estado en texto a lectores de pantalla. Esfuerzo medio y riesgo medio por compartir componente entre modos. El cálculo de notas, la aleatorización, el historial y los datos guardados no cambian.
+
+### Prueba de aceptación repetible
+
+1. Abrir Redes y ENS en un perfil temporal sin sincronizar. Iniciar un sprint. Dejar en blanco una de cada cinco y responder las demás. No debe aparecer la revisión hasta terminar.
+2. En un resultado mixto, comprobar que se muestran las 40 explicaciones. Activar «Solo fallos y preguntas en blanco» con Espacio. El recuento debe coincidir con fallos más omisiones. Deben permanecer los ocho blancos, sus explicaciones y los números originales.
+3. Volver a pulsar Espacio y comprobar las 40 explicaciones y la misma nota. Repetir a 360, 768 y 1366 px, sin desbordamiento de documento.
+4. Reintentar un quiz hasta obtener un resultado perfecto. Deben conservarse las explicaciones sin ofrecer el filtro vacío.
+
+### Seguimiento del despliegue anterior
+
+La [PR 173](https://github.com/llopez-s/ticourse/pull/173) pasó [Actions y Pages](https://github.com/llopez-s/ticourse/actions/runs/49091502636). El recorrido publicado de tarjetas superó los tres anchos, la recarga y la recuperación del foco. A 390 px las portadas de f02 y sp4m7 se mostraron sin cargar iframes y se abrió la transcripción de f02. Una visita a sp4m7 mostró el aviso de recarga. Dos accesos posteriores cargaron bien. No se estableció la causa.
+
+### Resultados del segundo lote
+
+En la compilación local, los tres sprints mostraron respectivamente 32, 32 y 28 preguntas al filtrar, exactamente los fallos más ocho blancos de cada intento. Al desmarcar la casilla volvieron las 40. Son respuestas de prueba, sin valor como estadística de aprendizaje. Un segundo intento con ocho aciertos de ocho en el quiz de op1m1 mantuvo las explicaciones sin filtro. Las notificaciones temporales de XP pueden cubrir parte de la explicación al aparecer.
+
+TypeScript y build correctos. Nueve pruebas de carga agotaron los cinco segundos locales. Al repetir las 50 suites con dos trabajadores de tipo thread y 60 segundos de margen por caso, pasaron 703 pruebas y se omitió una condicional de GCTI. La configuración de CI permanece intacta.
+
 ## Pendientes ordenados
 
 | Prioridad y evidencia | Propuesta y beneficio | Esfuerzo / riesgo | Cierre verificable |
 |---|---|---|---|
-| P1 · QuizEngine recorre todas las respuestas en la revisión, incluso en el simulacro de 82 preguntas | Probar un filtro opcional para fallos y omisiones, manteniendo el ordinal original y la revisión completa. Facilitar la localización de dudas | M / medio | Recorrido de examen mixto y perfecto con teclado. Sin cambiar puntuación ni mostrar respuestas antes del cierre |
 | P2 · README y CLAUDE discrepan en cifras GCTI (27 y 28 lecciones) y Redes y ENS (33 y 32) | Acordar qué incluye cada total y generarlo desde el catálogo al publicar. Evitar cifras antiguas y diferenciar ampliaciones | M / bajo | Contrastar totales con el registro activo y comprobar la generación en CI |
 | P2 · App protege carga de lecciones y supuestos con RouteLoadBoundary, otras rutas diferidas solo tienen Suspense | Simular interrupciones al cargar rutas secundarias y extender la recuperación donde falle. Evitar dejar al alumno sin una acción útil | M / medio | Fallo de carga controlado y recuperación tras recargar con progreso intacto |
 | P2 · La ruta de tarjetas usa useTrack y el registro completo. El arranque del panel usa un catálogo reducido | Perfilar por separado mazos, glosario y contenido compartido antes de dividir paquetes. Reducir transferencia si se confirma el coste | M / medio | Comparar varias cargas frías del mismo build y probar enlaces directos en los tres cursos |
 | P2 · El procedimiento audiovisual exige inspección manual a dos tamaños | En futuras grabaciones, adjuntar al control de escena las dos vistas y la revisión de subtítulos para ahorrar repetición | M / bajo | Una escena pendiente revisada a 800 y 480 px, con pasos y texto legibles, sin tocar grabaciones existentes |
+| P2 · Los avisos temporales de XP se superponen a la revisión en las capturas | Evaluar su posición o agruparlos para facilitar la lectura | P / bajo | Tras un simulacro con varias recompensas debe poder leerse la primera explicación sin esperar |
 | P3 · El panel calcula la lección pendiente por finalización | Evaluar con alumnos un regreso al último bloque leído, independiente de completar o convalidar. Acordar antes el alcance de persistencia | G / medio | Validar con usuarios el regreso en dos dispositivos y la política de borrado antes de publicar |
 
 ## Referencias y procedimiento
