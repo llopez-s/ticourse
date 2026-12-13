@@ -82,14 +82,28 @@ function Notebook({ track, generation, questions }: {
   const [list, setList] = useState(() => notebook(track, generation));
   const [section, setSection] = useState('');
   const [lesson, setLesson] = useState('');
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [filter, setFilter] = useState(params.get('due') === '1' ? 'due' : 'pending');
   const [reading, setReading] = useState<string[]>([]);
   const typeFilter = useRef<HTMLSelectElement>(null);
   const [saved, setSaved] = useState(() => readReview(track, generation));
-  const [session, setSession] = useState<Row[]>([]);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [index, setIndex] = useState(0);
+
+  const rows = (list ?? []).flatMap(m => {
+    const item = questions.get(m.id);
+    return item && matches(m, item.q) ? [{ ...item, m }] : [];
+  });
+  const paused = restoreReview(saved, rows);
+  const initial = params.get('resume') === '1' ? paused : undefined;
+  const [session, setSession] = useState<Row[]>(initial?.items ?? []);
+  const [answers, setAnswers] = useState<number[]>(initial?.answers ?? []);
+  const [index, setIndex] = useState(initial?.answers.length ?? 0);
+  // Consume the panel shortcut once so a later pause survives a reload.
+  useEffect(() => {
+    if (params.get('resume') !== '1') return;
+    const clean = new URLSearchParams(params);
+    clean.delete('resume');
+    setParams(clean, {replace:true});
+  }, [params, setParams]);
   const [failed, setFailed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLHeadingElement>(null);
@@ -102,11 +116,6 @@ function Notebook({ track, generation, questions }: {
     el?.scrollIntoView({ block: 'center' });
   }, [session, index, chosen]);
 
-  const rows = (list ?? []).flatMap(m => {
-    const item = questions.get(m.id);
-    return item && matches(m, item.q) ? [{ ...item, m }] : [];
-  });
-  const paused = restoreReview(saved, rows);
   const selected = rows.filter(r => (!section || r.section === section) && (!lesson || r.lesson === lesson));
   const now = Date.now();
   const today = todayStr();

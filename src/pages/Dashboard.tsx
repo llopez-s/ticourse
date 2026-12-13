@@ -1,3 +1,4 @@
+import { readReview } from '../lib/reviewSession';
 import { isReviewDue, notebook } from '../lib/notebook';
 import { bookmarks } from '../lib/reading';
 import { Link } from 'react-router-dom';
@@ -202,7 +203,17 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const rank = rankFor(level, track.ranks);
   const readiness = examReadiness(track.id, s);
   const next = nextModule(track.id, s);
-  const pending = notebook(track.id, s.resetGeneration)?.filter(m => m.schedule.reps < 2);
+  const history = notebook(track.id, s.resetGeneration);
+  const draft = readReview(track.id, s.resetGeneration).review;
+  // Match local references without downloading question banks on the panel.
+  // The notebook verifies the current content before showing the question.
+  const series = draft && draft.items.every(item => history?.some(m =>
+    m.id === item.id && m.signature === item.signature)) ? draft : undefined;
+  const unfinished = series && series.answers.length < series.items.length;
+  const seriesLabel = series && (unfinished
+    ? `Continuar repaso · pregunta ${series.answers.length + 1} de ${series.items.length}`
+    : 'Ver resumen del repaso');
+  const pending = history?.filter(m => m.schedule.reps < 2);
   const cards = useCardCounts();
   const today = todayStr();
   const now = Date.now();
@@ -214,12 +225,13 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const recent = marks.map(mark => moduleById(mark.lesson))
     .find(mod => mod && trackOf(mod.sectionId) === track.id && !isDone(s, mod.id));
   const resume = next && marks.find(mark => mark.lesson === next.id);
-  const review = !next && due > 0;
+  const continueSeries = !next && unfinished;
+  const review = !next && (continueSeries || due > 0);
   const drill = !next && !review && cards.due > 0;
   const cardText = `${cards.due} para repasar hoy · ${cards.fresh} nuevas disponibles`;
   const returning = !!(read || exempt || recent || pending?.length || cards.due);
   const target = next ? `/learn/${next.id}${resume ? '?resume' : ''}`
-    : review ? '/errors?due=1' : drill ? '/cards' : '/exam';
+    : continueSeries ? '/errors?resume=1' : review ? '/errors?due=1' : drill ? '/cards' : '/exam';
 
   return (
     <div className="study-home">
@@ -256,7 +268,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
               : 'Lecturas principales cubiertas'}
           </div>
           <div className="mt-2 text-lg font-bold text-slate-50 group-hover:text-cyan-200">
-            {next ? `📖 ${next.title}` : review ? 'Repasar errores de hoy'
+            {next ? `📖 ${next.title}` : continueSeries ? seriesLabel : review ? 'Repasar errores de hoy'
               : drill ? 'Repasar tarjetas de hoy' : 'Preparar el examen de práctica'}
           </div>
           {next && (
@@ -267,7 +279,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
             </div>
           )}
           {!next && <p className="mt-1 text-sm text-slate-300">
-            {review ? `${due} para hoy · intenta responder antes de mirar la solución`
+            {continueSeries ? 'Serie guardada en este navegador' : review ? `${due} para hoy · intenta responder antes de mirar la solución`
               : drill ? cardText : 'Comprueba qué recuerdas sin consultar las soluciones.'}
           </p>}
         </Link>
@@ -289,11 +301,11 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
         </div>
       </div>
       <div className="mb-4 grid gap-3 @min-[40rem]/shell:grid-cols-2">
-        <Link to="/errors" className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
-          Cuaderno de errores
+        <Link to={series && !continueSeries ? '/errors?resume=1' : '/errors'} className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
+          {series && !continueSeries ? seriesLabel : 'Cuaderno de errores'}
           <span className="block text-slate-300">{pending
             ? `${pending.length} por consolidar · ${due} para hoy` : 'Almacenamiento no disponible'}</span>
-          {!!pending?.length && <span className="block text-xs text-slate-400">{pending.length === 1 ? 'Reintentar una pregunta' : `Repaso breve · hasta ${Math.min(3, pending.length)} preguntas`}</span>}
+          {!series && !!pending?.length && <span className="block text-xs text-slate-400">{pending.length === 1 ? 'Reintentar una pregunta' : `Repaso breve · hasta ${Math.min(3, pending.length)} preguntas`}</span>}
         </Link>
         <Link to={drill ? '/exam' : '/cards'} className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
           {drill ? 'Examen de práctica' : 'Flashcards'}

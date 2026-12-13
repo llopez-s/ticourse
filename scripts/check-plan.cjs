@@ -57,6 +57,57 @@ async function check(browser,base,width,track,profile) {
       await page.reload();
       await card.waitFor();
     };
+    if (process.env.PAUSED_REVIEW) {
+      const draft = 'alertopolis-review-v1-'+track;
+      const resume = main.locator('a[href="#/errors?resume=1"]');
+      const setDraft = async answers => {
+        await page.evaluate(({draft,items,answers}) => {
+          localStorage.setItem(draft,JSON.stringify({generation:0,items,answers}));
+        },{draft,items:profile.rows.slice(0,5).map(({id,signature})=>({id,signature})),answers});
+        await page.reload();
+        await card.waitFor();
+      };
+      await seed({track},profile.rows);
+      const lesson = await first.getAttribute('href');
+      await setDraft([-1,0]);
+      if (process.env.BASELINE) {
+        console.log(track,width,await main.locator('a[href="#/errors"]').innerText(),await resume.count());
+        return;
+      }
+      assert.equal(await first.getAttribute('href'),lesson);
+      assert.match(await resume.innerText(),/3 de 5/);
+      await fit();
+      await resume.press('Enter');
+      await main.getByRole('heading',{name:'Repaso · 3 de 5'}).waitFor();
+      await main.locator('h1:focus').waitFor();
+      await page.getByRole('button',{name:'Pausar repaso'}).press('Enter');
+      await page.reload();
+      await page.getByRole('button',{name:'Continuar repaso'}).waitFor();
+      await page.goto(base);
+      await card.waitFor();
+      await seed(profile.state,profile.rows);
+      assert.equal(await first.getAttribute('href'),'#/errors?resume=1');
+      assert.match(await first.innerText(),/3 de 5/);
+      await fit();
+      if(track==='opo' && [390,1366].includes(width))
+        await page.screenshot({path:path.join(os.tmpdir(),'plan-resume-'+width+'.png')});
+      const style=await page.addStyleTag({content:'html {font-size:200% !important}'});
+      await fit();
+      await style.evaluate(el=>el.remove());
+      await first.focus();
+      assert.ok(await first.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.left+10,r.top+r.height/2));
+      }));
+      await setDraft([-1,0,1,-1,2]);
+      assert.match(await resume.innerText(),/Ver resumen/);
+      await resume.press('Enter');
+      await main.getByRole('heading',{name:'Resultado del repaso'}).waitFor();
+      await page.getByRole('button',{name:'Volver al cuaderno'}).press('Enter');
+      assert.equal(await page.evaluate(k=>localStorage.getItem(k),draft),null);
+      console.log(track,width,'resumed');
+      return;
+    }
     await seed({track,lessons:profile.state.lessons});
     assert.equal(await first.getAttribute('href'),'#/exam');
     await seed(profile.state);
@@ -107,7 +158,7 @@ async function check(browser,base,width,track,profile) {
   try {
     for(const [track,prefix] of Object.entries({opo:'op',secplus:'sp',gcti:'s'})){
       const profile=await fixtures(track,prefix,cards);
-      for(const width of [390,1366,320,360,768,1024,1920])
+      for(const width of process.env.BASELINE ? [390] : [390,1366,320,360,768,1024,1920])
         await check(browser,process.argv[2]||server.resolvedUrls.local[0],width,track,profile);
     }
   }finally{await browser.close();server?.httpServer.close();}

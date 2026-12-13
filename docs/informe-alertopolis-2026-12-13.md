@@ -22,7 +22,7 @@ Se almacena una referencia por lección e itinerario, con huella de contenido y 
 
 El quiz común registra al confirmar. Los exámenes comunes de GCTI y Redes registran al entregar, incluidos blancos. No se recuperan respuestas sin confirmar, exámenes abandonados ni errores anteriores sin registro. Los formularios independientes de Security+, los jefes y las pruebas de nivel quedan fuera. El cuaderno conserva el último fallo o blanco y contadores por pregunta, con índice de opción original y control de cambios. Se puede filtrar por sección y lección, consultar las alternativas, practicar y volver al contenido. Un acierto inmediato permite practicar. Para salir de pendientes hacen falta dos aciertos espaciados con vencimiento y al menos 24 horas desde el último intento o consulta de la solución en el cuaderno. Se reutiliza el cálculo de intervalos de las tarjetas sin escribir en su historial. Es una señal de práctica, no una prueba de dominio.
 
-Si sales del repaso para leer la lección, vuelve al cuaderno y elige «Continuar repaso». Verás la siguiente pregunta sin responder. También puedes pausar la serie o recuperar el resumen si ya la terminaste. Al cerrar la serie conservas tu historial de errores y puedes elegir otra. La selección de preguntas se guarda en el navegador aunque cambies de itinerario. Las opciones de una pregunta sin contestar pueden cambiar de orden.
+Si sales del repaso para leer una lección, elige «Continuar repaso» en el panel o en el cuaderno. Verás la siguiente pregunta sin responder. También puedes pausar la serie o recuperar el resumen si ya la terminaste. Al cerrar la serie conservas tu historial de errores y puedes elegir otra. La selección de preguntas se guarda en el navegador aunque cambies de itinerario. Las opciones de una pregunta sin contestar pueden cambiar de orden.
 
 ### Compatibilidad y riesgos
 
@@ -105,6 +105,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Respuesta y evidencia | [#215](https://github.com/llopez-s/ticourse/pull/215) | [1b1ea436](https://github.com/llopez-s/ticourse/commit/1b1ea436) | [49159818968](https://github.com/llopez-s/ticourse/actions/runs/49159818968) |
 | Regreso a la búsqueda | [#216](https://github.com/llopez-s/ticourse/pull/216) | [579066c1](https://github.com/llopez-s/ticourse/commit/579066c1) | [49163032843](https://github.com/llopez-s/ticourse/actions/runs/49163032843) |
 | Reparto y recuperación del servicio | [#217](https://github.com/llopez-s/ticourse/pull/217) | [a80b0364](https://github.com/llopez-s/ticourse/commit/a80b0364) | [49165558146](https://github.com/llopez-s/ticourse/actions/runs/49165558146) |
+| Retomar una serie del cuaderno | [#218](https://github.com/llopez-s/ticourse/pull/218) | [ff679da3](https://github.com/llopez-s/ticourse/commit/ff679da3) | [49167005188](https://github.com/llopez-s/ticourse/actions/runs/49167005188) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -179,7 +180,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #217 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #218 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -417,3 +418,11 @@ La PR #217 superó 14 recorridos específicos y 21 compartidos en producción. L
 La nueva función guarda los identificadores, las firmas de contenido, la generación del perfil y los índices originales de las respuestas confirmadas. Nunca vuelve a puntuar lo ya contestado. Si falta una pregunta o se modifica una opción, se informa al alumno y se evita reconstruir una corrección dudosa. No se guardan borradores de exámenes. Una interrupción entre la escritura del historial y la de la serie podría dejar la serie un paso atrás. Las escrituras entre pestañas no son atómicas.
 
 [Retomar desde móvil](lectura-local/resume-review-390.png) · [Retomar desde escritorio](lectura-local/resume-review-1366.png).
+
+## Recuperación de una serie desde el panel
+
+La PR #218 superó en producción 21 recorridos de reanudación, 21 del cuaderno, tres regresos inmediatos y un Sprint de 40 omisiones con sesiones de 3, 5 y 10. En la revisión posterior se observó que, con una serie guardada de cinco preguntas y dos respuestas, el panel aún proponía hasta tres preguntas nuevas.
+
+El panel indica la siguiente pregunta de la serie y permite abrirla con una sola acción. Si quedan lecturas, la sugerencia de lección conserva su lugar. Si ya están cubiertas, la serie interrumpida ocupa el primer lugar. Un repaso terminado ofrece consultar el resumen sin desplazar la próxima actividad. La disponibilidad definitiva se comprueba al abrir el cuaderno con el banco actualizado.
+
+[Panel móvil](lectura-local/plan-resume-390.png) · [Panel de escritorio](lectura-local/plan-resume-1366.png).
