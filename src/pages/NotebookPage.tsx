@@ -5,6 +5,7 @@ import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
 import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, type Mistake } from '../lib/notebook';
+import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
 import type { Question, TrackId } from '../lib/types';
@@ -33,7 +34,7 @@ async function bank(track: TrackId, ids: Set<string>) {
 export default function NotebookPage() {
   const track = useStore(s => s.track);
   const generation = useStore(s => s.resetGeneration);
-  return <LoadNotebook key={track} track={track} generation={generation} />;
+  return <LoadNotebook key={track + generation} track={track} generation={generation} />;
 }
 
 function LoadNotebook({ track, generation }: { track: TrackId; generation: number }) {
@@ -85,6 +86,7 @@ function Notebook({ track, generation, questions }: {
   const [filter, setFilter] = useState(params.get('due') === '1' ? 'due' : 'pending');
   const [reading, setReading] = useState<string[]>([]);
   const typeFilter = useRef<HTMLSelectElement>(null);
+  const [saved, setSaved] = useState(() => readReview(track, generation));
   const [session, setSession] = useState<Row[]>([]);
   const [answers, setAnswers] = useState<number[]>([]);
   const [index, setIndex] = useState(0);
@@ -104,6 +106,7 @@ function Notebook({ track, generation, questions }: {
     const item = questions.get(m.id);
     return item && matches(m, item.q) ? [{ ...item, m }] : [];
   });
+  const paused = restoreReview(saved, rows);
   const selected = rows.filter(r => (!section || r.section === section) && (!lesson || r.lesson === lesson));
   const now = Date.now();
   const today = todayStr();
@@ -117,7 +120,13 @@ function Notebook({ track, generation, questions }: {
   const available = filter === 'due' ? visible.filter(r => isReviewDue(r.m, now, today)) : visible;
   const queue = reviewQueue(available, now, today);
   const firstMiss = session.find((item, i) => answers[i] !== item.q.answer);
+  function pause() {
+    setSession([]);
+    setIndex(0);
+    setAnswers([]);
+  }
   function start(items: Row[]) {
+    setSaved(saveReview(track, generation, saved, items, []));
     setReading([]);
     setIndex(0);
     setSession(items);
@@ -126,7 +135,10 @@ function Notebook({ track, generation, questions }: {
   function answer(i: number) {
     if (chosen !== undefined || !row || useStore.getState().resetGeneration !== generation) return;
     if (!recordMistakes(track, generation, [{q: row.q, chosen: i}])) setFailed(true);
-    else setList(notebook(track, generation));
+    else {
+      setList(notebook(track, generation));
+      setSaved(saveReview(track, generation, saved, session, [...answers, i]));
+    }
     setAnswers([...answers, i]);
   }
   return <div className="space-y-4 [overflow-wrap:anywhere] text-slate-200">
@@ -134,6 +146,7 @@ function Notebook({ track, generation, questions }: {
       {row ? 'Repaso · ' + (index + 1) + ' de ' + session.length : session.length ? 'Resultado del repaso' : 'Cuaderno de errores'}
     </h1>
     {(failed || !list) && <p role="alert">No se puede guardar el cuaderno en este navegador. El progreso general se gestiona aparte.</p>}
+    {saved.unavailable && <p role="alert">No se puede actualizar la serie guardada. Puedes seguir practicando aquí. Si tienes otra pestaña abierta, recarga antes de retomar el repaso.</p>}
     {row ? <>
       <p lang={track === 'opo' ? 'es' : 'en'}>{md(row.q.prompt)}</p>
       {chosen === undefined ? <div className="grid gap-3">
@@ -144,6 +157,7 @@ function Notebook({ track, generation, questions }: {
         <Solution row={row} chosen={chosen} />
         <button className={primary} onClick={() => setIndex(index + 1)}>{index + 1 < session.length ? 'Siguiente' : 'Ver resumen'}</button>
       </>}
+      {!failed && !saved.unavailable && <button className={secondary} onClick={pause}>Pausar repaso</button>}
     </> : session.length ? <>
       <p>Has acertado {session.filter((r,i) => r.q.answer === answers[i]).length} de {session.length}.</p>
       {firstMiss ? <p>Empieza por <Related row={firstMiss} />. Explica qué pista te faltó antes de volver a intentarlo.</p>
@@ -154,6 +168,21 @@ function Notebook({ track, generation, questions }: {
       </div>)}
       <button className={primary} onClick={() => start([])}>Volver al cuaderno</button>
     </> : <>
+      {paused && <section aria-label="Último repaso" className="space-y-3 rounded-xl border border-cyan-700 p-4">
+        <h2 className="font-bold">{paused.answers.length === paused.items.length ? 'Repaso terminado' : 'Repaso en curso'}</h2>
+        <p>{paused.answers.length} de {paused.items.length} respuestas guardadas en este navegador.</p>
+        <div className="flex flex-wrap gap-3">
+          <button className={primary} onClick={() => {
+            setReading([]);
+            setSession(paused.items);
+            setAnswers(paused.answers);
+            setIndex(paused.answers.length);
+          }}>{paused.answers.length === paused.items.length ? 'Ver resumen guardado' : 'Continuar repaso'}</button>
+          <button className={secondary} onClick={() => start([])}>Cerrar serie y conservar errores</button>
+        </div>
+        <p className="text-sm">Para iniciar otra serie, cierra esta. Los fallos y aciertos registrados se conservan.</p>
+      </section>}
+      {saved.review && !paused && <p role="status">La serie guardada contiene preguntas que han cambiado o ya no están disponibles. Puedes iniciar otra.</p>}
       <p>El historial detallado empieza con esta versión en este navegador. Incluye quizzes de lección y exámenes comunes finalizados. El repaso no da XP ni cambia tus notas.</p>
       <p>Para confirmar un recuerdo, acierta en dos repasos espaciados. Deja al menos 24 horas desde tu último intento o consulta de la solución y espera la fecha indicada.</p>
       {list && list.length > rows.length && <p>Hay preguntas actualizadas o retiradas. Se omiten para evitar mostrar una corrección equivocada.</p>}
@@ -174,14 +203,14 @@ function Notebook({ track, generation, questions }: {
       <p role="status">{queue.length ? queue.length === 1 ? '1 pregunta' : queue.length + ' preguntas · errores más recientes primero' : reading.length ? 'Sin más preguntas para hoy.' : 'No hay errores para esta selección.'}</p>
       {queue.length > 1 && <p className="text-sm text-slate-300">La serie prioriza los repasos vencidos y después los fallos recurrentes.</p>}
       <div className="flex flex-wrap gap-3">
-        {[3,5,10].filter(n => n <= queue.length || (n === 3 && queue.length > 0)).map(n =>
+        {!paused && [3,5,10].filter(n => n <= queue.length || (n === 3 && queue.length > 0)).map(n =>
           <button key={n} className={n === 3 ? primary : secondary} onClick={() => start(queue.slice(0,n))}>Repasar {Math.min(n, queue.length)}</button>)}
       </div>
       {visible.map(r => <article key={r.q.id} className="space-y-3 rounded-xl border border-slate-600 p-4">
         <p className="text-sm text-cyan-200">{r.q.domain} · {new Date(r.m.last).toLocaleDateString('es')} · {r.m.misses} {r.m.misses === 1 ? 'fallo' : 'fallos'} · {r.m.blanks} en blanco</p>
         <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p>
         <p>{r.m.schedule.reps >= 2 ? 'Dos aciertos espaciados' : r.m.schedule.reps ? 'Un acierto espaciado' : r.m.immediate ? 'Acierto de práctica' : 'Por consolidar'} · Próximo repaso desde {new Date(Math.max(r.m.attempted + 86400000, new Date(r.m.schedule.due + 'T00:00:00').getTime())).toLocaleString('es', {dateStyle:'short',timeStyle:'short'})}</p>
-        <button className={secondary} onClick={() => start([r])}>Reintentar</button>
+        {!paused && <button className={secondary} onClick={() => start([r])}>Reintentar</button>}
         <details onToggle={event => {
           if (useStore.getState().resetGeneration !== generation) return;
           if (!event.currentTarget.open) {

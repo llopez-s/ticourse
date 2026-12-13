@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 317 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 317 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -22,9 +22,11 @@ Se almacena una referencia por lección e itinerario, con huella de contenido y 
 
 El quiz común registra al confirmar. Los exámenes comunes de GCTI y Redes registran al entregar, incluidos blancos. No se recuperan respuestas sin confirmar, exámenes abandonados ni errores anteriores sin registro. Los formularios independientes de Security+, los jefes y las pruebas de nivel quedan fuera. El cuaderno conserva el último fallo o blanco y contadores por pregunta, con índice de opción original y control de cambios. Se puede filtrar por sección y lección, consultar las alternativas, practicar y volver al contenido. Un acierto inmediato permite practicar. Para salir de pendientes hacen falta dos aciertos espaciados con vencimiento y al menos 24 horas desde el último intento o consulta de la solución en el cuaderno. Se reutiliza el cálculo de intervalos de las tarjetas sin escribir en su historial. Es una señal de práctica, no una prueba de dominio.
 
+Si sales del repaso para leer la lección, vuelve al cuaderno y elige «Continuar repaso». Verás la siguiente pregunta sin responder. También puedes pausar la serie o recuperar el resumen si ya la terminaste. Al cerrar la serie conservas tu historial de errores y puedes elegir otra. La selección de preguntas se guarda en el navegador aunque cambies de itinerario. Las opciones de una pregunta sin contestar pueden cambiar de orden.
+
 ### Compatibilidad y riesgos
 
-Datos locales separados del progreso, versionados por itinerario, sin cuenta adicional ni seguimiento. Límites de 150 marcas y 64.000 caracteres para lectura, 400 preguntas y 200.000 caracteres para errores por itinerario. Las funciones pueden perder persistencia si el navegador bloquea las escrituras o agota la cuota. No se migran registros desconocidos. No hay fusión entre pestañas ni traslado automático al cambiar de dispositivo, perfil o navegador. Borrar los datos del sitio elimina estos registros. Para retirar la función basta volver al código anterior, sin restaurar la base de progreso.
+Datos locales separados del progreso, versionados por itinerario, sin cuenta adicional ni seguimiento. Límites de 150 marcas y 64.000 caracteres para lectura, 400 preguntas y 200.000 caracteres para errores y una serie de hasta 10 preguntas y 4.096 caracteres por itinerario. Las funciones pueden perder persistencia si el navegador bloquea las escrituras o agota la cuota. No se migran registros desconocidos. No hay fusión entre pestañas ni traslado automático al cambiar de dispositivo, perfil o navegador. Borrar los datos del sitio elimina estos registros. Para retirar la función basta volver al código anterior, sin restaurar la base de progreso.
 
 ## Cómo interpretar las cifras
 
@@ -102,6 +104,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Protección tras reinicios | [#214](https://github.com/llopez-s/ticourse/pull/214) | [29495092](https://github.com/llopez-s/ticourse/commit/29495092) | [49158164573](https://github.com/llopez-s/ticourse/actions/runs/49158164573) |
 | Respuesta y evidencia | [#215](https://github.com/llopez-s/ticourse/pull/215) | [1b1ea436](https://github.com/llopez-s/ticourse/commit/1b1ea436) | [49159818968](https://github.com/llopez-s/ticourse/actions/runs/49159818968) |
 | Regreso a la búsqueda | [#216](https://github.com/llopez-s/ticourse/pull/216) | [579066c1](https://github.com/llopez-s/ticourse/commit/579066c1) | [49163032843](https://github.com/llopez-s/ticourse/actions/runs/49163032843) |
+| Reparto y recuperación del servicio | [#217](https://github.com/llopez-s/ticourse/pull/217) | [a80b0364](https://github.com/llopez-s/ticourse/commit/a80b0364) | [49165558146](https://github.com/llopez-s/ticourse/actions/runs/49165558146) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -176,7 +179,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #216 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #217 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -406,3 +409,11 @@ Las correcciones muestran cómo dos servidores con diez conexiones iniciales pue
 [Sesiones largas en móvil](lectura-local/op4m2-review-390.png) · [Recuperación en escritorio](lectura-local/op4m4-review-1366.png).
 
 En la primera captura de móvil, el comparador mostraba signos de formato alrededor de los términos técnicos. Se corrigió en el componente común y se añadió una comprobación del código en línea. Las capturas enlazadas corresponden a la segunda ejecución.
+
+## Retomar una serie del cuaderno
+
+La PR #217 superó 14 recorridos específicos y 21 compartidos en producción. La siguiente revisión encontró que, al recargar desde una corrección del cuaderno, los tres itinerarios conservaban la respuesta en el historial pero perdían la serie.
+
+La nueva función guarda los identificadores, las firmas de contenido, la generación del perfil y los índices originales de las respuestas confirmadas. Nunca vuelve a puntuar lo ya contestado. Si falta una pregunta o se modifica una opción, se informa al alumno y se evita reconstruir una corrección dudosa. No se guardan borradores de exámenes. Una interrupción entre la escritura del historial y la de la serie podría dejar la serie un paso atrás. Las escrituras entre pestañas no son atómicas.
+
+[Retomar desde móvil](lectura-local/resume-review-390.png) · [Retomar desde escritorio](lectura-local/resume-review-1366.png).
