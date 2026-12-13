@@ -110,6 +110,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Aislamiento y funciones de red | [#220](https://github.com/llopez-s/ticourse/pull/220) | [4b16d234](https://github.com/llopez-s/ticourse/commit/4b16d234) | [49169460624](https://github.com/llopez-s/ticourse/actions/runs/49169460624) |
 | Difusión y evaluación de fuentes | [#221](https://github.com/llopez-s/ticourse/pull/221) | [bd7cf59d](https://github.com/llopez-s/ticourse/commit/bd7cf59d) | [49171142857](https://github.com/llopez-s/ticourse/actions/runs/49171142857) |
 | Foco y visibilidad del bloque | [#222](https://github.com/llopez-s/ticourse/pull/222) | [249f075e](https://github.com/llopez-s/ticourse/commit/249f075e) | [49172413333](https://github.com/llopez-s/ticourse/actions/runs/49172413333) |
+| Directorio e identidad federada | [#223](https://github.com/llopez-s/ticourse/pull/223) | [b9df2fc7](https://github.com/llopez-s/ticourse/commit/b9df2fc7) | [49173993604](https://github.com/llopez-s/ticourse/actions/runs/49173993604) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -184,7 +185,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #222 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #223 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -464,3 +465,45 @@ Las comparaciones explican qué cambia al pasar de un dominio a un bosque, cómo
 [Ejemplo de bosque en móvil](lectura-local/op5m2-review-390.png) · [Disponibilidad de agentes en escritorio](lectura-local/op5m4-review-1366.png).
 
 Se precisó el texto de dos respuestas correctas, la recomendación de Microsoft para PTA y la restricción del perfil web SAML. Se conservan las claves. El cuaderno reconoce las dos versiones anteriores y mantiene las respuestas guardadas. Se añadió una prueba de recuperación que incluye también el caso de GCTI revisado en la PR #221.
+
+## Descarga del simulacro común
+
+La PR #223 superó en producción 14 recorridos específicos, 21 de cuaderno, 21 de reanudación, un Sprint con sesiones de 3, 5 y 10 y tres series guardadas con redacciones anteriores. La siguiente revisión detectó que un alumno que solo iba a hacer un examen descargaba también preguntas que nunca podían aparecer. Se excluyeron del paquete del examen 264 preguntas de lecciones en Redes y 71 en GCTI. Siguen disponibles en sus respectivos cuestionarios y en el cuaderno. Los 400 sorteos comparados con b9df2fc7 coinciden en contenido y orden.
+
+### Medición local
+
+Se compararon b9df2fc7 en tic-before224 y la nueva compilación en dist. Se realizaron dos tandas de 12 pares por ruta, alternando el orden en cada ronda. La segunda tanda amplió la muestra por la dispersión de la primera. Se usaron perfiles temporales de Chromium a 390 × 844, CPU ×2, 50 ms de latencia, descarga a 1 MB/s, caché desactivada y sin otras compilaciones ni pruebas intensivas del proyecto. El equipo es compartido. Se midió hasta poder usar el control, la primera acción y la siguiente. En el examen son abrir el Sprint y seleccionar una respuesta. En búsqueda y glosario son las consultas DNS y TCP.
+
+Cada celda de tiempo muestra mediana, p75, mínimo–máximo y rango intercuartílico en ms. La última columna suma la duración de tareas largas en cada carga. JS cuenta peticiones. El [registro por carga](lectura-local/mediciones-examen.jsonl) incluye cada módulo y cada tarea. Los exámenes cargan ExamPage, QuizEngine y el banco de su itinerario. El quiz usa QuizPage, QuizEngine y el banco op1m1. SearchPage incluye lessonText y el índice de Redes. CardsPage y GlossaryPage dependen de studyAids.
+
+```powershell
+$env:ROUNDS='24'
+$env:ROUTES='exam,exam-gcti,quiz/op1m1,search,cards,glossary'
+node scripts/measure-study.cjs tic-before224 dist
+node scripts/summarize-study.mjs docs/lectura-local/mediciones-examen.jsonl
+```
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 297436 | 946695 | 8 | 2030/2250/1281–2474/651 | 291/351/104–419/123 | 98/116/65–149/35 | 485/656/70–697/331 |
+| exam | Nueva | 24 | 203817 | 639747 | 8 | 1895/2115/1105–2470/813 | 296/327/165–396/140 | 99/130/64–144/48 | 504.5/590/103–939/249 |
+| exam-gcti | Base | 24 | 257542 | 790309 | 8 | 1869/2195/1265–2571/727 | 281/319/131–392/139 | 95.5/112/64–138/31 | 488/580/188–725/314 |
+| exam-gcti | Nueva | 24 | 236444 | 720540 | 8 | 1836/2157/966–2447/701 | 318.5/345/102–405/169 | 95/110/66–165/28 | 525/621/70–733/344 |
+| quiz/op1m1 | Base | 24 | 145518 | 448713 | 8 | 1710/2123/911–2477/694 | 116.5/131/55–179/35 | 113.5/132/63–199/35 | 297/400/56–471/204 |
+| quiz/op1m1 | Nueva | 24 | 145510 | 448713 | 8 | 1860.5/2098/921–2528/715 | 116/145/81–172/51 | 109/130/65–190/32 | 325.5/385/68–591/223 |
+| search | Base | 24 | 463994 | 1570598 | 5 | 1986.5/2207/1263–2535/656 | 494/605/137–670/354 | 259.5/325/97–451/144 | 654/836/140–1040/520 |
+| search | Nueva | 24 | 463987 | 1570598 | 5 | 1999/2187/1231–2579/592 | 465/560/153–755/355 | 241.5/317/97–447/185 | 703/828/82–1074/510 |
+| cards | Base | 24 | 373741 | 1095154 | 4 | 1737.5/1935/1073–2285/684 | 215.5/235/77–287/111 | 164.5/181/80–229/82 | 492.5/574/59–746/307 |
+| cards | Nueva | 24 | 373735 | 1095154 | 4 | 1667/2019/1043–2288/671 | 214.5/237/94–294/86 | 164/198/83–247/83 | 472.5/637/64–794/345 |
+| glossary | Base | 24 | 373186 | 1093461 | 4 | 2626.5/3211/1474–4334/1524 | 322/654/103–1640/403 | 155.5/174/64–217/78 | 462.5/624/129–1486/344 |
+| glossary | Nueva | 24 | 373182 | 1093461 | 4 | 2726.5/3026/1355–4223/1022 | 328/706/99–1657/496 | 132/177/65–246/96 | 448.5/582/128–1487/257 |
+
+El ahorro de transferencia local es del 31,5 % en Redes y del 8,2 % en GCTI, con ocho peticiones en ambos casos. En las diferencias dentro de cada par, el control estuvo listo antes en 19 de 24 casos de Redes (mediana −187,5 ms, rango intercuartílico 207 ms) y en 15 de 24 de GCTI (−31 ms, 252 ms). En Redes las dos acciones cambiaron −4,5 y +0,5 ms. En GCTI cambiaron +4,5 y +0,5 ms. El tiempo acumulado de las tres fases cambió −184,5 y −64 ms respectivamente. La mediana de tiempo en tareas largas subió en ambos cursos. La variabilidad impide atribuir una mejora general de latencia al cambio. En búsqueda la primera acción cambió −6,5 ms por par y la segunda +3,5 ms, con idéntico volumen decodificado.
+
+### Ver la nota al terminar
+
+En la primera captura del examen completo se veían las preguntas 5 y 6 en lugar del resultado. El escalado desde el centro de una página muy larga desplazaba el encabezado durante el enfoque. La prueba a 320 px confirmó que, incluso después de la animación, el centro de la nota quedaba oculto. Se suprimió el escalado solo al mostrar el resultado común. Ahora las pruebas esperan el foco y el final de cualquier animación y exigen que elementFromPoint encuentre la nota. La medición de tiempos es anterior a este ajuste de CSS y termina antes de mostrar resultados. Los 276 archivos JavaScript de ambas compilaciones nuevas coinciden al normalizar los sufijos de hash de los recursos.
+
+[Resultado móvil de Redes](lectura-local/complete-opo-390.png) · [Resultado de GCTI en escritorio](lectura-local/complete-gcti-1366.png).
+
+Las capturas documentan otra posible confusión. Un intento con todo en blanco obtiene 40 XP y 0 %. Los puntos premian actividad. La fórmula histórica sigue intacta. GCTI muestra aciertos y total, mientras que Redes también separa los fallos de las omisiones en el resumen.

@@ -1,13 +1,16 @@
 import type { TrackMeta } from './tracks';
 import type { Question } from '../lib/types';
 import { sample, shuffle } from '../lib/util';
-import { isOptionalSection } from './courseProgress';
+import { isOptionalSection } from './examSections';
 
 export type ExamScope = Pick<TrackMeta, 'name' | 'id' | 'exam' | 'examBank' | 'domains' | 'domainWeights'> & {
+  // The rounding tie-breaker uses the size of the original pool, including
+  // lesson questions that the reserved bank makes unnecessary for the draw.
+  quizCounts?: Record<string, number>;
   modules: Pick<TrackMeta['modules'][number], 'sectionId' | 'quiz'>[];
 };
 
-export function sampleScope(t: ExamScope, n: number, seed: string): Question[] {
+export function planScope(t: ExamScope, n: number) {
   // Optional sections (the SY0-801 novelties) have their own quizzes but sit
   // outside the exam the track prepares for, so they never reach the mock.
   const quiz = t.modules
@@ -20,20 +23,20 @@ export function sampleScope(t: ExamScope, n: number, seed: string): Question[] {
       bank: bank.filter((q) => q.domain === d),
       quiz: quiz.filter((q) => q.domain === d),
     }))
-    .map((p) => ({ ...p, qs: [...p.bank, ...p.quiz] }))
-    .filter((p) => p.qs.length > 0);
+    .map((p) => ({ ...p, capacity: p.bank.length + (t.quizCounts?.[p.d] ?? p.quiz.length) }))
+    .filter((p) => p.capacity > 0);
   if (pools.length === 0) return [];
   const w = (d: string) => t.domainWeights[d] ?? 0;
   const totalW = pools.reduce((acc, p) => acc + w(p.d), 0);
   const take = pools.map((p) =>
-    Math.min(p.qs.length, Math.round((n * w(p.d)) / totalW)),
+    Math.min(p.capacity, Math.round((n * w(p.d)) / totalW)),
   );
   let assigned = take.reduce((a, b) => a + b, 0);
   while (assigned < n) {
     let best = -1;
     let spare = 0;
     pools.forEach((p, i) => {
-      const sp = p.qs.length - take[i];
+      const sp = p.capacity - take[i];
       if (sp > spare) {
         spare = sp;
         best = i;
@@ -51,9 +54,14 @@ export function sampleScope(t: ExamScope, n: number, seed: string): Question[] {
     take[best] -= 1;
     assigned -= 1;
   }
-  const picked = pools.flatMap((p, i) => {
-    const fromBank = sample(p.bank, Math.min(take[i], p.bank.length), `${seed}-${p.d}`);
-    const rest = take[i] - fromBank.length;
+  return pools.map((pool, i) => ({...pool, take: take[i]}));
+}
+
+export function sampleScope(t: ExamScope, n: number, seed: string): Question[] {
+  const picked = planScope(t, n).flatMap((p) => {
+    const fromBank = sample(p.bank, Math.min(p.take, p.bank.length), `${seed}-${p.d}`);
+    const rest = p.take - fromBank.length;
+    if (rest > p.quiz.length) throw new Error('Missing quiz pool for ' + p.d);
     return rest > 0 ? [...fromBank, ...sample(p.quiz, rest, `${seed}-${p.d}-quiz`)] : fromBank;
   });
   return shuffle(picked, seed);

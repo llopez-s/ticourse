@@ -53,7 +53,15 @@ async function task(browser, base, track, id, width) {
     if (next.includes('resultado')) break;
     await page.locator('p:focus[lang=' + lang + ']').waitFor();
   }
-  await page.locator('h2:focus').waitFor();
+  const heading=page.locator('[data-quiz-result] h2:focus');
+  await heading.waitFor();
+  await heading.evaluate(async el=>{
+    await Promise.all(el.closest('[data-quiz-result]').getAnimations().map(a=>a.finished));
+  });
+  assert.ok(await heading.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  }),track+' '+width+' result heading obscured');
   await fits();
   if (direct) {
     // Match the displayed pairs after shuffling to the compiled original bank.
