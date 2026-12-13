@@ -20,6 +20,15 @@ const assert = require('node:assert/strict');
       });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await legend.evaluate(el => el.closest('[lang]').lang), 'en');
+      // Hit-test the first line. A visible bounding box may sit under the clock.
+      await page.waitForFunction(() => {
+        const prompt = document.querySelector('legend');
+        const rect = prompt.getBoundingClientRect();
+        const clock = document.querySelector('[aria-label="Tiempo restante"]');
+        const time = clock.getBoundingClientRect();
+        return document.elementFromPoint(rect.left + 5, rect.top + 5) === prompt &&
+          clock.contains(document.elementFromPoint(time.left + 5, time.top + 5));
+      }, null, {timeout: 5000});
       console.log(width, await legend.boundingBox());
       if ([320, 1366].includes(width)) {
         console.log((await page.locator('main').ariaSnapshot()).slice(0, 460));

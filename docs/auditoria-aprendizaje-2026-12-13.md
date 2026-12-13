@@ -286,3 +286,9 @@ El examen deja de descargar course, tracks, studyAids, objectives y useTrack. Ma
 2. P1. Priorizar entre las 306 preguntas de Security+ con distractores genéricos mediante revisión experta. Ampliar objetivos de GCTI y Redes que quedaron fuera de la muestra.
 3. P2. Perfilar normalización y primera búsqueda con dispositivos estables y consultas más variadas, preservando la relevancia y los enlaces.
 4. P2. Completar la trazabilidad por objetivo y recurso de V8. Mantener el aviso histórico de la introducción.
+
+### P1 · Seguimiento visual de la barra de evaluación
+
+Tras el [despliegue de la PR 186](https://github.com/llopez-s/ticourse/actions/runs/49111300909), se repitieron 42 entradas en búsqueda y examen y las cuatro verificaciones de contraste de prácticas en Pages. A 390 px, tras consultar op1m1 completada con op1m2 convalidada, cambiar a GCTI, volver a Redes, recargar y navegar atrás, quedaron la nota del 40 %, la finalización y la convalidación. El panel dirigió a op1m3.
+
+La prueba geométrica inicial era insuficiente. La leyenda a 96 px seguía debajo del reloj a 320 y 1366 px. Se mide el alto real de cabecera y barra al cambiar de tamaño y se reserva espacio para desplazar el foco. Si ambas ocuparían la mitad de la ventana o más, el reloj deja de fijarse. Al salir se restaura el margen de desplazamiento previo. La regresión usa elementFromPoint sobre la primera línea y el reloj. Ambos quedaron descubiertos en las siete anchuras, con la leyenda a 229 px en 320 y 360, 201 en 390 y 123 en los otros cuatro tamaños. Sin infracciones de axe en 320 y 1366. TypeScript y build correctos, 718 pruebas aprobadas y una omitida. Esta comprobación cubre el segundo PBQ de la forma A. La lectura con voz sigue pendiente.
