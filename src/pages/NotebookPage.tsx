@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
@@ -81,7 +81,8 @@ function Notebook({ track, generation, questions }: {
   const [list, setList] = useState(() => notebook(track, generation));
   const [section, setSection] = useState('');
   const [lesson, setLesson] = useState('');
-  const [filter, setFilter] = useState('pending');
+  const [params] = useSearchParams();
+  const [filter, setFilter] = useState(params.get('due') === '1' ? 'due' : 'pending');
   const [reading, setReading] = useState<string[]>([]);
   const typeFilter = useRef<HTMLSelectElement>(null);
   const [session, setSession] = useState<Row[]>([]);

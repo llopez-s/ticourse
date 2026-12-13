@@ -1,4 +1,4 @@
-import { notebook } from '../lib/notebook';
+import { isReviewDue, notebook } from '../lib/notebook';
 import { bookmarks } from '../lib/reading';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
@@ -15,10 +15,10 @@ import {
   sectionsOf,
 } from '../data/courseProgress';
 import { questsForDate, DAILY_ALL_BONUS, QUEST_POOL } from '../data/quests';
-import { useTrackCatalog } from '../components/Layout';
+import { useCardCounts, useTrackCatalog } from '../components/Layout';
 import { todayStr } from '../lib/util';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
-import { isDone } from '../lib/placement';
+import { exemptActive, isDone } from '../lib/placement';
 import { Bar, Panel, Ring } from '../components/Bits';
 import { Skyline } from '../components/Skyline';
 import { SecurityEvidencePanel } from '../components/SecurityEvidencePanel';
@@ -203,27 +203,40 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const readiness = examReadiness(track.id, s);
   const next = nextModule(track.id, s);
   const pending = notebook(track.id, s.resetGeneration)?.filter(m => m.schedule.reps < 2);
-  const recent = bookmarks(track.id, s.resetGeneration)
-    ?.map(mark => moduleById(mark.lesson))
+  const cards = useCardCounts();
+  const today = todayStr();
+  const now = Date.now();
+  const due = pending?.filter(m => isReviewDue(m, now, today)).length ?? 0;
+  const path = track.modules.filter(m => !isOptionalSection(m.sectionId));
+  const read = path.filter(m => s.lessons[m.id]).length;
+  const exempt = path.filter(m => !s.lessons[m.id] && exemptActive(s, m.id)).length;
+  const marks = bookmarks(track.id, s.resetGeneration) ?? [];
+  const recent = marks.map(mark => moduleById(mark.lesson))
     .find(mod => mod && trackOf(mod.sectionId) === track.id && !isDone(s, mod.id));
-  const resume = recent && recent.id === next?.id;
+  const resume = next && marks.find(mark => mark.lesson === next.id);
+  const review = !next && due > 0;
+  const drill = !next && !review && cards.due > 0;
+  const cardText = `${cards.due} para repasar hoy · ${cards.fresh} nuevas disponibles`;
+  const returning = !!(read || exempt || recent || pending?.length || cards.due);
+  const target = next ? `/learn/${next.id}${resume ? '?resume' : ''}`
+    : review ? '/errors?due=1' : drill ? '/cards' : '/exam';
 
   return (
     <div className="study-home">
       {/* The channel banner's city: the greeting sits in its sky. Below xl the
           text takes the full width, so it stays above the skyline; from xl on it
           narrows and the low rooftops run under it, left of the beacon tower. */}
-      <section className="relative mb-6 overflow-hidden rounded-xl border border-ink-700 bg-ink-950 xl:min-h-[172px]">
+      <section className="relative mb-6 overflow-hidden rounded-xl border border-ink-700 bg-ink-950 @min-[80rem]/shell:min-h-[172px]">
         <div aria-hidden="true" className="city-sky absolute inset-0" />
-        <Skyline className="absolute inset-x-0 bottom-0 h-[120px] w-full md:h-[150px]" />
-        <div className="relative px-5 pb-[128px] pt-5 md:px-6 md:pb-[158px] xl:max-w-[28rem] xl:pb-12">
+        <Skyline className={`absolute inset-x-0 bottom-0 w-full @min-[48rem]/shell:h-[150px] ${returning ? 'h-[80px]' : 'h-[120px]'}`} />
+        <div className={`relative px-5 pt-5 @min-[48rem]/shell:px-6 @min-[48rem]/shell:pb-[158px] @min-[80rem]/shell:max-w-[28rem] @min-[80rem]/shell:pb-12 ${returning ? 'pb-[88px]' : 'pb-[128px]'}`}>
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
             Centro de operaciones
           </div>
           <h1 className="mt-1 text-2xl font-bold text-slate-50">
             Hola, {rank.name} {rank.icon}
           </h1>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className={`mt-1 text-sm text-slate-300 ${returning ? 'hidden @min-[48rem]/shell:block' : ''}`}>
             {track.tagline}
           </p>
           <p className="mt-1 text-xs text-slate-400">
@@ -233,23 +246,30 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
       </section>
 
       {/* top row: continue + readiness */}
-      <div className="mb-5 grid gap-4 md:grid-cols-3">
+      <div className="mb-5 grid gap-4 @min-[48rem]/shell:grid-cols-3">
         <Link
-          to={next ? `/learn/${next.id}${resume ? '?resume' : ''}` : '/exam'}
-          className="group rounded-xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-5 transition-colors hover:border-cyan-400 md:col-span-2"
+          to={target}
+          className="group rounded-xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-5 transition-colors hover:border-cyan-400 @min-[48rem]/shell:col-span-2"
         >
           <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
-            {resume ? 'Retomar lectura' : next ? 'Continuar estudio' : 'Todo el temario completado'}
+            {resume ? 'Retomar lectura' : next ? (read + exempt > 0 ? 'Continuar estudio' : 'Empezar el curso')
+              : 'Lecturas principales cubiertas'}
           </div>
           <div className="mt-2 text-lg font-bold text-slate-50 group-hover:text-cyan-200">
-            {next ? `📖 ${next.title}` : '⏱️ Ve a por el examen de práctica'}
+            {next ? `📖 ${next.title}` : review ? 'Repasar errores de hoy'
+              : drill ? 'Repasar tarjetas de hoy' : 'Preparar el examen de práctica'}
           </div>
           {next && (
             <div className="mt-1 text-xs text-slate-400">
               {sectionsOf(track.id).find((x) => x.id === next.sectionId)?.title}{' '}
               · {next.minutes} min en total
+              {resume && <span className="block mt-1 text-cyan-200">Última marca · bloque {resume.index + 1}</span>}
             </div>
           )}
+          {!next && <p className="mt-1 text-sm text-slate-300">
+            {review ? `${due} para hoy · intenta responder antes de mirar la solución`
+              : drill ? cardText : 'Comprueba qué recuerdas sin consultar las soluciones.'}
+          </p>}
         </Link>
         <div className="flex items-center justify-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
           <Ring
@@ -258,7 +278,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
             stroke={8}
             color={readiness >= 75 ? '#34d399' : readiness >= 40 ? '#22d3ee' : '#64748b'}
           />
-          <div>
+          <div className="min-w-[8rem] flex-1">
             <div className="text-sm font-bold text-slate-100">
               Progreso de estudio
             </div>
@@ -268,11 +288,27 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
           </div>
         </div>
       </div>
-      <Link to="/errors" className="mb-4 block rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
-        Cuaderno de errores · {pending ? pending.length + ' por consolidar' : 'almacenamiento no disponible'}
-        {!!pending?.length && <span className="block text-slate-300">Repaso breve · hasta {Math.min(3, pending.length)} preguntas</span>}
-      </Link>
-      {recent && !resume && (
+      <div className="mb-4 grid gap-3 @min-[40rem]/shell:grid-cols-2">
+        <Link to="/errors" className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
+          Cuaderno de errores
+          <span className="block text-slate-300">{pending
+            ? `${pending.length} por consolidar · ${due} para hoy` : 'Almacenamiento no disponible'}</span>
+          {!!pending?.length && <span className="block text-xs text-slate-400">{pending.length === 1 ? 'Reintentar una pregunta' : `Repaso breve · hasta ${Math.min(3, pending.length)} preguntas`}</span>}
+        </Link>
+        <Link to={drill ? '/exam' : '/cards'} className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
+          {drill ? 'Examen de práctica' : 'Flashcards'}
+          <span className="block text-slate-300">{drill ? 'Comprueba qué recuerdas' : cardText}</span>
+        </Link>
+        {review && <Link to="/exam" className="py-2 text-sm text-cyan-200 underline">Examen de práctica</Link>}
+      </div>
+      <details className="mb-4 text-sm text-slate-300">
+        <summary className="cursor-pointer py-3 text-cyan-200">
+          Cómo se calcula · {read} de {path.length} lecciones leídas{exempt > 0 && ` · ${exempt} solo por convalidación`}
+        </summary>
+        <p>El porcentaje promedia las secciones evaluables. En cada una cuentan las lecturas y convalidaciones (40 %), la mejor nota de cada quiz o convalidación (30 %), los laboratorios (15 %) y el jefe (15 %, máximo al llegar a 80 %). Si falta un componente, se reparte su peso entre los demás.</p>
+        <p className="mt-2">Una nota antigua puede ocultar un fallo reciente. Consulta el cuaderno para decidir qué reforzar. Las tarjetas nuevas son opcionales y el límite diario se comparte entre cursos.</p>
+      </details>
+      {recent && recent.id !== next?.id && (
         <Link to={`/learn/${recent.id}?resume`} className="mb-5 block py-2 text-sm text-cyan-300 underline">
           Retomar otra lectura · {recent.title}
         </Link>
@@ -315,7 +351,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
 
 
 
-      <div className="mb-5 grid gap-4 md:grid-cols-2">
+      <div className="mb-5 grid gap-4 @min-[48rem]/shell:grid-cols-2">
         <QuestsPanel prerender={prerender} />
         <CampaignPanel />
       </div>
@@ -325,7 +361,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
       <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
         Secciones del curso
       </h2>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 @min-[40rem]/shell:grid-cols-2">
         {sectionsOf(track.id)
           .filter((sec) => !isOptionalSection(sec.id))
           .map((sec) => {
