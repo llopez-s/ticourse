@@ -31,10 +31,9 @@ function Quiz({ mod, bank }: { mod: CatalogModule; bank: Question[] }) {
   const finishQuiz = useStore((s) => s.finishQuiz);
   const [attempt, setAttempt] = useState(0);
 
-  const questions = useMemo(
-    () => shuffle(bank, `${mod.id}-${attempt}-${Date.now()}`),
-    [bank, mod.id, attempt],
-  );
+  const [openedAt] = useState(Date.now);
+  const attemptSeed = `${mod.id}-${openedAt}-${attempt}`;
+  const questions = useMemo(() => shuffle(bank, attemptSeed), [bank, attemptSeed]);
 
   const section = sectionById(mod.sectionId);
 
@@ -49,6 +48,7 @@ function Quiz({ mod, bank }: { mod: CatalogModule; bank: Question[] }) {
         key={attempt}
         questions={questions}
         mode="quiz"
+        attemptSeed={attemptSeed}
         onFinish={(r) => finishQuiz(mod.id, r.pct, r.maxCombo)}
         onRetry={() => setAttempt((a) => a + 1)}
         resultExtra={() => (
