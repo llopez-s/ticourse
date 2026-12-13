@@ -93,6 +93,25 @@ async function task(browser, base, track, id, width) {
     await checkSummary();
     await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'});
   }
+  if (id === 'sp4m8') {
+    const links = comparison.locator('..').getByRole('link',{name:/^Ver vídeo/});
+    assert.equal(await links.count(),2);
+    for (const [video,title] of [
+      ['iam-halden','Identidad y acceso'],
+      ['tokens-correo','La sesión sigue abierta'],
+    ]) {
+      const link = links.filter({hasText:title});
+      assert.equal(await link.getAttribute('href'),'#/learn/sp4m8?video='+video+'&start=0');
+      await link.focus();
+      await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      assert.ok(await link.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.height>=44 && el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+      }));
+    }
+    if (process.env.SHOTS && [390,1366].includes(width))
+      await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/video-links-'+width+'.png'});
+  }
   await fits();
   await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
   await page.waitForURL('**/learn/' + id);

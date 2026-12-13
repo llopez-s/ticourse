@@ -560,3 +560,9 @@ En b87320d2, op5m5 no ofrecía explicaciones por alternativa y sp4m8 conservaba 
 REVIEW_EVIDENCE=identity en scripts/check-quiz.cjs recorre ambos quizzes en siete anchos y compara todas las parejas de opción y explicación con el banco compilado después del barajado.
 
 Validación local con 737 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Las 879 preguntas conservan identificadores, opciones y claves. Coinciden los 275 recursos audiovisuales de la compilación. Se verificaron 14 recorridos en Chromium. La primera captura de escritorio mostró una pregunta aleatoria todavía genérica. La prueba ahora busca la comparación de sp4m8q1 y comprueba su visibilidad efectiva. Queda por distinguir los nombres accesibles de los enlaces cuando hay varios vídeos para una misma lección.
+
+## Títulos de los vídeos en las soluciones
+
+En 3e8f5140 la captura de la revisión de sp4m8 muestra dos enlaces llamados «Volver al caso en vídeo» que apuntan a casos distintos. El quiz usa ahora los títulos ya publicados en el inventario. La prueba con REVIEW_EVIDENCE=identity exige dos enlaces identificables por su nombre, comprueba los destinos con inicio en cero, mueve el foco y verifica los 44 px y el centro de cada enlace mediante elementFromPoint. Es una comprobación de la interfaz y del destino del enlace. No mide la comprensión del vídeo ni su reproducción externa.
+
+La suite local pasó con 737 pruebas y una omitida. TypeScript y compilación correctos. Los 275 archivos audiovisuales coinciden por SHA-256. Chromium completó 14 recorridos de identidad y 21 generales. En la captura a 390 px el segundo título ocupa dos líneas dentro del mismo contorno de foco.
