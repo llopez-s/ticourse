@@ -1,5 +1,5 @@
 import { pinnedHeaderHeight } from '../lib/header';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
@@ -63,14 +63,30 @@ function GroupLabel({ children }: { children: ReactNode }) {
   );
 }
 
+// HashRouter navigation does not unload the document. Read the mounted
+// exam marker at the moment of navigation, before changing the active track.
+function canLeaveExam() {
+  return !document.querySelector('[data-unsaved-exam]') ||
+    window.confirm('¿Salir del examen sin terminar? Perderás este intento y no se guardará la nota. Pulsa Cancelar para seguir respondiendo.');
+}
+
+function checkStudyLink(event: MouseEvent<HTMLDivElement>) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  if (!link || (link.target && link.target !== '_self') || !link.hash.startsWith('#/')) return;
+  if (link.hash.split('?')[0] !== '#/exam' && !canLeaveExam()) event.preventDefault();
+}
+
 function TrackSwitcher({ compact = false }: { compact?: boolean }) {
   const track = useStore((s) => s.track);
   const setTrack = useStore((s) => s.setTrack);
   const navigate = useNavigate();
   const selectTrack = (id: typeof track) => {
-    if (track === id) return;
+    if (track === id) return true;
+    if (!canLeaveExam()) return false;
     setTrack(id);
     navigate('/');
+    return true;
   };
   return (
     <div
@@ -88,13 +104,17 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
           aria-selected={track === id}
           aria-controls="track-panel"
           tabIndex={track === id ? 0 : -1}
-          onClick={() => selectTrack(id)}
+          onClick={(event) => {
+            if (!selectTrack(id)) {
+              event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
+            }
+          }}
           onKeyDown={(event) => {
             const next = trackByKey(id, event.key);
             if (!next) return;
             event.preventDefault();
+            if (!selectTrack(next)) return;
             event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-track="' + next + '"]')?.focus();
-            selectTrack(next);
           }}
           className={`flex-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
             track === id
@@ -279,7 +299,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const track = useTrackCatalog();
   const mainRef = useRef<HTMLElement>(null);
   return (
-    <div className="min-h-screen @container/shell">
+    <div className="min-h-screen @container/shell" onClickCapture={checkStudyLink}>
       <a
         href="#contenido"
         className="no-print sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:not-sr-only focus:rounded-lg focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-cyan-300"

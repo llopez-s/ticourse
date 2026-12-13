@@ -399,7 +399,7 @@ export default function QuizEngine({
   };
 
   return (
-    <div>
+    <div data-unsaved-exam={unsavedExam || undefined}>
       {saveFailed && <p role="status">No se pudo guardar el intento en el cuaderno local.</p>}
       {/* status bar */}
       <div className="mb-4 flex flex-wrap items-center gap-3">

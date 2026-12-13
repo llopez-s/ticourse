@@ -88,6 +88,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Panel | [#200](https://github.com/llopez-s/ticourse/pull/200) | [ff149cf5](https://github.com/llopez-s/ticourse/commit/ff149cf5) | [49136946100](https://github.com/llopez-s/ticourse/actions/runs/49136946100) |
 | Avisos de práctica | [#201](https://github.com/llopez-s/ticourse/pull/201) | [d406dcb6](https://github.com/llopez-s/ticourse/commit/d406dcb6) | [49138286864](https://github.com/llopez-s/ticourse/actions/runs/49138286864) |
 | Datos y continuidad | [#202](https://github.com/llopez-s/ticourse/pull/202) | [3ff56a19](https://github.com/llopez-s/ticourse/commit/3ff56a19) | [49139733837](https://github.com/llopez-s/ticourse/actions/runs/49139733837) |
+| Interrupción de exámenes | [#203](https://github.com/llopez-s/ticourse/pull/203) | [996bf051](https://github.com/llopez-s/ticourse/commit/996bf051) | [49140428068](https://github.com/llopez-s/ticourse/actions/runs/49140428068) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -162,7 +163,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #202 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #203 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -229,4 +230,37 @@ En la PR #202 se verificaron los 18 recorridos de los cuatro quizzes actualizado
 
 [Redes en móvil](lectura-local/exit-opo-320.png) · [GCTI en escritorio](lectura-local/exit-gcti-1366.png)
 
-No hay borrador recuperable. La navegación interna, incluido cambiar de itinerario, puede abandonar el intento sin mostrar un diálogo. El aviso inicial lo explica. El registro de actividad de respuestas confirmadas se conserva. La nota y los errores se registran al finalizar, también por tiempo agotado. Las evaluaciones independientes de Security+ mantienen su propio guardado. [Limitaciones de beforeunload en móviles](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event).
+No hay borrador recuperable. Los cambios de itinerario y los enlaces del panel de navegación que salen de un examen común con respuestas piden confirmación. Cancelar mantiene la pregunta y el plazo originales. El botón Atrás del navegador o un cambio manual en la barra de direcciones aún pueden abandonar el intento sin aviso. El registro de actividad de respuestas confirmadas se conserva. La nota y los errores se registran al finalizar, también por tiempo agotado. Las evaluaciones independientes de Security+ mantienen su propio guardado. [Limitaciones de beforeunload en móviles](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event).
+
+[Tras cancelar en móvil](lectura-local/stay-opo-390.png) · [Tras cancelar en escritorio](lectura-local/stay-gcti-1366.png)
+
+## Comparativa de cierre de la PR #203
+
+Medición controlada local de 5820e774 frente a 996bf051. 24 pares en búsqueda y glosario por la dispersión de la primera serie y 12 en cada una de las otras tres rutas. Orden alterno por pareja en directorios separados, con un perfil ficticio de Redes por ejecución. Se usó scripts/measure-study.cjs con ROUNDS=12 y el criterio de filtrado corregido, primero con las cinco rutas y después con ROUTES=glossary,search. Pantalla de 390 × 844, CPU ralentizada al doble, latencia simulada de 50 ms y 1 MB/s. Las otras pruebas y compilaciones de TICourse habían terminado. El equipo compartido puede introducir variación. Los tiempos se indican en ms como **mediana / p75 / mínimo–máximo / rango intercuartílico**. La suma hasta la primera respuesta se calcula por ejecución. Las tareas largas suman las duraciones observadas durante todo el recorrido.
+
+[Datos de las 168 ejecuciones](lectura-local/mediciones-996bf051.jsonl) · [Script de medición](https://github.com/llopez-s/ticourse/blob/996bf051/scripts/measure-study.cjs)
+
+| Ruta y versión | JS transferido B | JS decodificado B | Peticiones JS | Disponible | Primera acción | Segunda acción | Hasta primera respuesta | Tareas largas ms |
+|---|---:|---:|---:|---|---|---|---|---|
+| exam base | 273520 | 874774 | 7 | 1344.5 / 1374 / 933–1474 / 288 | 123.5 / 142 / 101–198 / 23 | 66 / 67 / 64–83 / 1 | 1455 / 1519 / 1092–1604 / 235 | 119 / 126 / 57–252 / 50 |
+| exam actual | 286207 | 912751 | 8 | 1325.5 / 1410 / 1106–1876 / 179 | 120 / 125 / 104–185 / 21 | 66 / 81 / 64–82 / 16 | 1429.5 / 1550 / 1291–2001 / 198 | 103.5 / 163 / 0–289 / 106 |
+| quiz/op1m1 base | 139662 | 433245 | 7 | 1022.5 / 1165 / 868–1384 / 268 | 79 / 103 / 65–133 / 34 | 65 / 67 / 64–97 / 2 | 1115 / 1234 / 944–1449 / 260 | 65 / 118 / 0–147 / 60 |
+| quiz/op1m1 actual | 144033 | 444899 | 8 | 1202.5 / 1222 / 994–1394 / 159 | 77 / 85 / 52–104 / 24 | 66.5 / 99 / 65–99 / 34 | 1276.5 / 1289 / 1098–1479 / 143 | 116.5 / 129 / 0–196 / 68 |
+| search base | 459587 | 1558868 | 5 | 1291.5 / 1386 / 1175–1504 / 156 | 170 / 184 / 138–286 / 34 | 98 / 113 / 62–132 / 31 | 1451.5 / 1565 / 1327–1672 / 142 | 124 / 175 / 0–297 / 119 |
+| search actual | 462493 | 1566827 | 5 | 1314.5 / 1351 / 1138–1507 / 70 | 142 / 161 / 118–253 / 25 | 99 / 115 / 66–145 / 33 | 1465.5 / 1528 / 1280–1641 / 99 | 165 / 221 / 55–289 / 105 |
+| cards base | 369782 | 1084420 | 4 | 1227 / 1307 / 1048–1341 / 236 | 90 / 118 / 71–161 / 34 | 83 / 83 / 81–100 / 1 | 1311.5 / 1393 / 1159–1435 / 161 | 115.5 / 132 / 0–248 / 73 |
+| cards actual | 372525 | 1092007 | 4 | 1292.5 / 1304 / 1007–1408 / 150 | 97.5 / 111 / 71–139 / 25 | 83 / 98 / 81–116 / 16 | 1377 / 1406 / 1119–1547 / 141 | 147 / 208 / 0–280 / 156 |
+| glossary base | 369205 | 1082661 | 4 | 1490.5 / 1521 / 1073–2107 / 163 | 116.5 / 134 / 83–377 / 42 | 65 / 66 / 32–86 / 17 | 1579 / 1656 / 1186–2235 / 129 | 63.5 / 137 / 0–289 / 84 |
+| glossary actual | 371976 | 1090314 | 4 | 1493.5 / 1526 / 1213–1734 / 97 | 96.5 / 119 / 70–544 / 34 | 65 / 65 / 32–97 / 16 | 1593 / 1655 / 1460–2183 / 95 | 109 / 137 / 0–462 / 80 |
+
+Dependencias observadas en la compilación actual
+
+- exam usa ‘index’, ‘main’, ‘ExamPage’, ‘QuizEngine’, ‘md’, ‘video-inventory’, ‘_virtual_course-exam-loaders’, ‘_virtual_course-exam-opo’.
+- quiz/op1m1 usa ‘index’, ‘main’, ‘QuizPage’, ‘_virtual_course-quiz-loaders’, ‘QuizEngine’, ‘md’, ‘video-inventory’, ‘quiz-op1m1’.
+- search usa ‘index’, ‘main’, ‘SearchPage’, ‘lessonText’, ‘_virtual_course-search-opo’.
+- cards usa ‘index’, ‘main’, ‘CardsPage’, ‘studyAids’.
+- glossary usa ‘index’, ‘main’, ‘GlossaryPage’, ‘studyAids’.
+
+La primera consulta de búsqueda tuvo una mediana de 170 ms en la base y 142 ms en la versión publicada. Fue más rápida en 16 de 24 pares. La mediana de las diferencias dentro de cada pareja fue de −13 ms. Desde apertura hasta primera respuesta, la mediana por versión subió de 1.451,5 a 1.465,5 ms y el p75 bajó de 1.565 a 1.528 ms. Se acumularon más milisegundos de tareas largas. No hay evidencia de una mejora uniforme. Tampoco se reproduce de forma aislada la diferencia histórica de 370 ms.
+
+El glosario pasó de 116,5 a 96,5 ms en la primera consulta, con un máximo de 544 ms y solo 13 de 24 pares más rápidos. El quiz conserva el presupuesto de bytes, aunque la disponibilidad fue más lenta en nueve de doce pares. Revisar la dependencia adicional del quiz y medir su coste antes de modificar el reparto de módulos. No se deben comparar directamente las latencias con las de otras sesiones de la máquina.
