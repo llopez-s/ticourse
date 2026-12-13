@@ -174,6 +174,20 @@ export default function QuizEngine({
     onFinish(r);
   }
 
+  // Protect work in common timed exams once a response exists. Independent
+  // Security+ forms have their own persistence and never mount this guard.
+  const unsavedExam = mode === 'exam' && !result && (chosen !== null || review.length > 0);
+  useEffect(() => {
+    if (!unsavedExam) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      if (finishedRef.current) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [unsavedExam]);
+
   // countdown timer
   useEffect(() => {
     if (deadline === null || result) return;

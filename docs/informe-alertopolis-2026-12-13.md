@@ -87,6 +87,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Repaso de hoy | [#199](https://github.com/llopez-s/ticourse/pull/199) | [d19c81fd](https://github.com/llopez-s/ticourse/commit/d19c81fd) | [49135576559](https://github.com/llopez-s/ticourse/actions/runs/49135576559) |
 | Panel | [#200](https://github.com/llopez-s/ticourse/pull/200) | [ff149cf5](https://github.com/llopez-s/ticourse/commit/ff149cf5) | [49136946100](https://github.com/llopez-s/ticourse/actions/runs/49136946100) |
 | Avisos de práctica | [#201](https://github.com/llopez-s/ticourse/pull/201) | [d406dcb6](https://github.com/llopez-s/ticourse/commit/d406dcb6) | [49138286864](https://github.com/llopez-s/ticourse/actions/runs/49138286864) |
+| Datos y continuidad | [#202](https://github.com/llopez-s/ticourse/pull/202) | [3ff56a19](https://github.com/llopez-s/ticourse/commit/3ff56a19) | [49139733837](https://github.com/llopez-s/ticourse/actions/runs/49139733837) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -161,7 +162,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #201 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #202 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -221,3 +222,11 @@ La PR #201 superó la verificación en Pages de las recompensas en 24 perfiles, 
 En Security+ se revisaron las 24 correcciones generales y las 96 explicaciones por alternativa de sp1m6q7, sp3m6, sp3m7 y sp4m3. El total revisado de Security+ pasa de 93 a 117. En el caso de la diferencia de inventario se distingue la resta de los recuentos de la cantidad de dispositivos sin correspondencia. El ejemplo de reutilización aclara que la destrucción es también un método de sanitización. El de recuperación separa el informe de copia de la prueba de restauración. Se mantienen los enunciados, las opciones, los identificadores, las claves y los objetivos. Las fuentes y comprobaciones se detallan en la auditoría.
 
 [Inventario en móvil](lectura-local/inventory-320.png) · [Recuperación en móvil](lectura-local/continuity-390.png) · [Protección de datos en escritorio](lectura-local/data-1366.png).
+
+## Interrumpir un examen común
+
+En la PR #202 se verificaron los 18 recorridos de los cuatro quizzes actualizados también en Pages. El cambio siguiente afecta a los simulacros comunes de GCTI y Redes y ENS. Antes de empezar, ambos botones describen el efecto de interrumpir el intento. Cuando existe una respuesta seleccionada, confirmada o en blanco, el navegador puede pedir confirmación antes de recargar o cerrar. Cancelar permite seguir con el mismo intento. El reloj sigue en marcha.
+
+[Redes en móvil](lectura-local/exit-opo-320.png) · [GCTI en escritorio](lectura-local/exit-gcti-1366.png)
+
+No hay borrador recuperable. La navegación interna, incluido cambiar de itinerario, puede abandonar el intento sin mostrar un diálogo. El aviso inicial lo explica. El registro de actividad de respuestas confirmadas se conserva. La nota y los errores se registran al finalizar, también por tiempo agotado. Las evaluaciones independientes de Security+ mantienen su propio guardado. [Limitaciones de beforeunload en móviles](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event).

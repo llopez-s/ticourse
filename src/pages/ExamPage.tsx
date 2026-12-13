@@ -148,8 +148,14 @@ function Exam({ track }: { track: ExamScope }) {
         sub={`${track.exam.realFormat} Tu confianza se sigue registrando para la calibración.`}
       />
 
+      <p id="exam-interruption" className="mb-4 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-200">
+        <strong>Reserva tiempo para terminar.</strong> Si sales, cambias de itinerario o recargas,
+        perderás el intento. Las respuestas confirmadas cuentan como actividad, pero solo al finalizar
+        se guardan la nota y los errores.
+      </p>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         <button
+          aria-describedby="exam-interruption"
           onClick={() => {
             setAttempt((a) => a + 1);
             setConfig(track.exam.sprint);
@@ -165,6 +171,7 @@ function Exam({ track }: { track: ExamScope }) {
           </div>
         </button>
         <button
+          aria-describedby="exam-interruption"
           onClick={() => {
             setAttempt((a) => a + 1);
             setConfig(track.exam.full);
