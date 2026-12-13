@@ -515,7 +515,13 @@ const sp4m8: Module = {
       choices: ['Identity proofing', 'Provisioning', 'Attestation', 'Federation'],
       answer: 2,
       explain:
-        'Attestation is the periodic recertification in which accountable managers confirm which access is still justified, and it is the standard control against accumulated entitlements. Identity proofing is the tempting distractor because it also validates something about a person, but it happens once at enrolment to establish who they are, not repeatedly to review what they may reach.',
+        "Department heads are being asked to vouch for existing permissions. The quarterly decision about who still needs access is an attestation, even if a separate process implements the changes.",
+      choiceExplanations: [
+        "Proofing establishes who a person is. The manager might know an employee well and still need to decide whether that person should retain a particular permission.",
+        "Provisioning implements an assignment. A provisioning service may remove access after this review, but the question asks about the review itself.",
+        "The manager must justify or withdraw each existing entitlement. The recurring request to confirm a business need is the key clue.",
+        "Federation lets a service rely on an identity provider. The organizations involved could share a login and still need these quarterly reviews.",
+      ],
     },
     {
       id: 'sp4m8q2',
@@ -530,7 +536,13 @@ const sp4m8: Module = {
       ],
       answer: 0,
       explain:
-        'Permissions added at each move and never removed accumulate into permission creep, which is corrected by granting least privilege and revoking what recertification does not confirm. Identity proofing is the tempting distractor, but it governs how confidently the person was identified at enrolment and has nothing to do with entitlements accumulating afterwards.',
+        "Compare the permissions required in procurement with those retained from previous jobs. Granting new rights without removing obsolete ones explains the accumulation. Review access at transfers as well as on a schedule.",
+      choiceExplanations: [
+        "The history of job changes explains why several once-valid permissions coexist. Keep those justified by the current role and review exceptions with the owner.",
+        "The employee can be correctly identified in all three jobs. Repeating an identity check would leave the old authorizations in place.",
+        "A trust relationship could be working exactly as intended while applications continue to grant outdated permissions. The clue is the sequence of transfers.",
+        "A password manager supports credential hygiene. It has no authority to remove an obsolete entitlement from the maintenance console.",
+      ],
     },
     {
       id: 'sp4m8q3',
@@ -545,7 +557,13 @@ const sp4m8: Module = {
       ],
       answer: 3,
       explain:
-        'ABAC evaluates a combination of attributes such as department, device state, time and project assignment at each request, which is exactly the conditional policy described. RBAC is the tempting distractor because roles could cover the department, but reproducing every combination of device, hour and project assignment would require an unmanageable proliferation of roles.',
+        "Try holding the person's job constant while changing the device or time. The same engineer might qualify at work and fail the check on an unmanaged device. An attribute policy can evaluate those conditions together.",
+      choiceExplanations: [
+        "An owner could choose individual colleagues to receive a file. Owner discretion alone does not capture the required device and time checks on each request.",
+        "An engineering role explains department membership. In a role-only model that membership stays the same when the engineer switches devices.",
+        "A clearance and a document label can enforce a centrally defined boundary. This scenario combines changing context with project membership instead of comparing security levels.",
+        "A rule can compare the employee's assignments with the file's project and also test device status and working hours. All of those conditions must hold together.",
+      ],
     },
     {
       id: 'sp4m8q4',
@@ -560,7 +578,13 @@ const sp4m8: Module = {
       ],
       answer: 1,
       explain:
-        'When labels and clearances are set centrally and the system enforces them so that owners cannot override the policy, the model is mandatory access control. DAC is the tempting distractor because it is the most common model in file shares, but its defining trait is precisely that the owner decides who gets access, which this scenario explicitly forbids.',
+        "Ask who can make an exception. Here even the document owner is bound by the centrally enforced classification and clearance policy. That makes mandatory access control the most specific description.",
+      choiceExplanations: [
+        "Giving the owner a choice about sharing is central to discretionary control. Here an owner cannot override the classification boundary.",
+        "A central authority assigns the labels and the system enforces them. An owner's willingness to share cannot substitute for the required clearance.",
+        "A job role could distinguish an engineer from a clerk. The deciding facts in this case are clearance and the classification of the individual document.",
+        "A mandatory policy can be implemented with rules. The general term misses the distinctive property that owners cannot waive the label restrictions.",
+      ],
     },
     {
       id: 'sp4m8q5',
@@ -575,7 +599,13 @@ const sp4m8: Module = {
       ],
       answer: 2,
       explain:
-        'A FIDO2 security key is cryptographically bound to the legitimate site origin and requires a deliberate physical action, so there is no prompt to approve by accident and no credential to replay on a fake site. SMS codes are the tempting distractor because they replace push approvals, but they remain phishable and vulnerable to SIM swapping, so the account takeover simply changes technique.',
+        "Replacing push approval with either a code or a security key can remove the unwanted prompts. The stronger choice here also binds authentication to the intended service. That extra property distinguishes the key.",
+      choiceExplanations: [
+        "SMS can eliminate the approve button if it replaces push. A manually entered code still lacks the service binding of a FIDO2 credential, and NIST restricts telephone-based delivery.",
+        "A security answer is another piece of knowledge. Alongside a password it does not demonstrate possession of a separate authenticator.",
+        "A FIDO2 key requires participation in the local sign-in and checks the service context. There is no remote queue of approval requests for the employee to clear.",
+        "A longer password can improve the password policy. Employees would still face the same approval interface when a request arrives.",
+      ],
     },
     {
       id: 'sp4m8q6',
@@ -590,7 +620,13 @@ const sp4m8: Module = {
       ],
       answer: 0,
       explain:
-        'Modern guidance favours length over imposed complexity, blocks passwords already known to be compromised, and treats routine expiration as counterproductive because it drives predictable variations. The short-and-complex option with monthly rotation is the tempting distractor because it was standard practice for years, but it is precisely the approach current guidance moved away from.',
+        "Under NIST SP 800-63B-4, examine what is checked at enrollment and what triggers a later change. Length and screening matter at selection. Evidence of compromise calls for a reset.",
+      choiceExplanations: [
+        "A long passphrase still needs screening against common or compromised values. A reset responds to evidence that the secret is no longer trustworthy.",
+        "Eight characters is the lower bound only when the password is always part of MFA. Required character classes and monthly expiration conflict with the cited guidance.",
+        "A calendar reminder says nothing about whether a particular password has been compromised. NIST requires verifiers to allow password managers and autofill.",
+        "Password history and screening address different questions. A previously unused password can still be on a list of common values, and composition rules do not fix that.",
+      ],
     },
     {
       id: 'sp4m8q7',
@@ -605,7 +641,13 @@ const sp4m8: Module = {
       ],
       answer: 3,
       explain:
-        'Vaulting the credential, granting the privilege only for an approved window and rotating it afterwards is the definition of PAM with just-in-time access and ephemeral credentials. Time-of-day restrictions are the tempting distractor because they also limit when access works, but they apply a fixed schedule to a standing account instead of granting and revoking the privilege per approved request.',
+        "Follow the lifecycle of the privilege. Approval activates it for a specific change, expiry ends it and the vault manages the credential. Those separate responsibilities explain the combined answer.",
+      choiceExplanations: [
+        "An external identity provider could authenticate the administrator. The question also requires control of a privileged entitlement after login.",
+        "Single sign-on saves repeated authentication across services. A login assertion alone does not provide a privileged vault or manage its rotation policy.",
+        "A timetable can restrict use to office hours every day. Here access is tied to one approved change and its end time, with a separate rotation step.",
+        "Privileged access management governs the vault. Just-in-time elevation limits when the approved privilege is active, reducing the need for standing access.",
+      ],
     },
     {
       id: 'sp4m8q8',
@@ -615,7 +657,13 @@ const sp4m8: Module = {
       choices: ['LDAP', 'SAML', 'RADIUS', 'Kerberos'],
       answer: 1,
       explain:
-        'SAML transports a signed authentication assertion from the organisation\'s identity provider to the partner acting as service provider, which is the standard pattern for federated enterprise web SSO. LDAP is the tempting distractor because it is the directory where those accounts actually live, but it is a directory access protocol used inside the organisation, not a means of asserting an authenticated identity to an external service.',
+        "Separate the directory that holds an account from the assertion the partner trusts. In this federation example the employer authenticates the user and the partner receives a statement about that authentication.",
+      choiceExplanations: [
+        "LDAP can supply account attributes to an identity provider. A directory query is different from an authentication assertion addressed to a partner service.",
+        "A SAML identity provider can issue an assertion for the customs service. The partner validates that assertion without collecting the employee's corporate password.",
+        "RADIUS commonly supports network access decisions. A network access response is distinct from the enterprise web federation assertion requested here.",
+        "Kerberos also enables single sign-on through tickets and can span trusted realms. The question asks specifically for an assertion between a corporate identity provider and a partner web service.",
+      ],
     },
     {
       id: 'sp4m8q9',

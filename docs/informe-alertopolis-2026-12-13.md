@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 229 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 245 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -46,11 +46,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 21, 22 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 3, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 78, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 70, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S2 y para GCTI S3 y S2. Las 189 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 175 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S2 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -91,6 +91,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Interrupción de exámenes | [#203](https://github.com/llopez-s/ticourse/pull/203) | [996bf051](https://github.com/llopez-s/ticourse/commit/996bf051) | [49140428068](https://github.com/llopez-s/ticourse/actions/runs/49140428068) |
 | Salida de simulacros | [#204](https://github.com/llopez-s/ticourse/pull/204) | [b0ff3d1a](https://github.com/llopez-s/ticourse/commit/b0ff3d1a) | [49142086369](https://github.com/llopez-s/ticourse/actions/runs/49142086369) |
 | Confianza | [#205](https://github.com/llopez-s/ticourse/pull/205) | [1b1199f7](https://github.com/llopez-s/ticourse/commit/1b1199f7) | [49143374570](https://github.com/llopez-s/ticourse/actions/runs/49143374570) |
+| Evidencia en GCTI | [#206](https://github.com/llopez-s/ticourse/pull/206) | [b87320d2](https://github.com/llopez-s/ticourse/commit/b87320d2) | [49144355715](https://github.com/llopez-s/ticourse/actions/runs/49144355715) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -156,7 +157,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 189 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 181 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -165,7 +166,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #205 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #206 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -284,3 +285,11 @@ La PR #205 pasó en Pages los 21 perfiles con historial, el quiz, el cuaderno, l
 La sección 2 de GCTI pasa de 0 a 12 preguntas con explicación por alternativa sobre 50. El total del itinerario pasa de 81 a 93 de 251. Se explica por qué la fecha de publicación de un informe puede diferir de la del hecho y por qué observar una coincidencia entre casos no basta para atribuirlos a la misma persona. La agrupación se presenta como una conclusión revisable. Fuente primaria de las distinciones conceptuales, [Caltagirone, Pendergast y Betz, apartados 4, 5, 8 y 9](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf).
 
 [Comparación en móvil](lectura-local/s2m3-review-390.png) · [Comparación en escritorio](lectura-local/s2m4-review-1366.png).
+
+## Identidad y gestión de permisos
+
+La PR #206 superó en Pages los 14 recorridos de la sección 2 de GCTI, las 21 combinaciones compartidas y la revisión del Sprint. El siguiente lote añade explicaciones a las ocho preguntas de op5m5 y sustituye las correcciones genéricas de sp4m8q1–8. Redes y ENS pasa a 89/264, con 11/40 en identidad. En Security+ se han revisado 125 de las 306 preguntas que tenían el texto genérico. Quedan 181.
+
+En Redes se explica el cálculo de intervalos con el cociente, el resto y el instante que inicia el siguiente intervalo. En Security+ se distingue la revisión de permisos existentes de su asignación. Se reconoce que sustituir las notificaciones por SMS también eliminaría las solicitudes de aprobación en sp4m8q5 y se razona por qué la alternativa marcada ofrece una protección adicional. Es un caso para revisar si se reformulan enunciados en el futuro.
+
+[Redes en móvil](lectura-local/op5m5-review-390.png) · [Security+ en escritorio](lectura-local/sp4m8-review-1366.png).
