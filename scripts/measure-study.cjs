@@ -1,0 +1,38 @@
+// Run against the last production build with Playwright available on NODE_PATH.
+const { chromium } = require('playwright');
+(async () => {
+  const server = await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
+  const browser = await chromium.launch({executablePath:process.env.CH});
+  try {
+    for (let i=0; i<3; i++) {
+      for (const route of ['exam','quiz/op1m1','search','cards','glossary']) {
+        const p = await browser.newPage({viewport:{width:390,height:844}});
+        await p.addInitScript(() => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track:'opo'}})));
+        await p.route('https://**', r => r.abort());
+        const client = await p.context().newCDPSession(p);
+        await client.send('Network.enable');
+        await client.send('Network.setCacheDisabled',{cacheDisabled:true});
+        await client.send('Network.emulateNetworkConditions',{offline:false,latency:50,downloadThroughput:1000000,uploadThroughput:500000});
+        await client.send('Emulation.setCPUThrottlingRate',{rate:2});
+        await p.goto(server.resolvedUrls.local[0]+'#/'+route,{waitUntil:'domcontentloaded'});
+        const control = route==='exam' ? p.getByRole('button',{name:/Sprint/}) :
+          p.locator(route.startsWith('quiz')?'main button[aria-pressed]':
+            route==='cards'?'main button:visible':'main input').first();
+        await control.click({trial:true,timeout:60000});
+        const metrics = await p.evaluate(() => {
+          const js=performance.getEntriesByType('resource').filter(r=>r.name.endsWith('.js'));
+          const sum=k=>js.reduce((n,r)=>n+r[k],0);
+          return [Math.round(performance.now()),sum('transferSize'),sum('encodedBodySize'),sum('decodedBodySize'),
+            js.map(r=>r.name.split('/').pop().replace(/-[\w-]{8}\.js$/, '')).join(',')].join(' ');
+        });
+        console.log(route, metrics);
+        const [, , , decoded, modules] = metrics.split(' ');
+        const budget = { 'quiz/op1m1': 500000, cards: 1100000, glossary: 1100000 }[route];
+        if (budget && (Number(decoded) > budget || modules.split(',').includes('tracks'))) {
+          throw new Error('Unexpected full catalog or JS budget exceeded on ' + route);
+        }
+        await p.context().close();
+      }
+    }
+  } finally {await browser.close();server.httpServer.close()}
+})();

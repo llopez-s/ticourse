@@ -10,3 +10,8 @@ declare module 'virtual:course-lesson-loaders' {
   const loaders: Record<string, () => Promise<{ default: import('./courseLesson').CourseLesson }>>;
   export default loaders;
 }
+
+declare module 'virtual:course-quiz-loaders' {
+  const loaders: Record<string, () => Promise<{ default: import('./types').Question[] }>>;
+  export default loaders;
+}

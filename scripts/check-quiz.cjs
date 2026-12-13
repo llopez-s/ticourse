@@ -31,6 +31,9 @@ async function task(browser, base, track, id, width) {
     await page.keyboard.press('Enter');
     const group = page.locator('[role=group]:focus');
     await group.waitFor();
+    const box = await group.boundingBox();
+    assert.ok(box.y >= 0 && box.y < 760, JSON.stringify(box));
+    if (box.height < 600) assert.ok(box.y + box.height <= 761, JSON.stringify(box));
     assert.match(await group.ariaSnapshot(), /group .*orrecto/);
     assert.equal(await group.locator('p').last().getAttribute('lang'), lang);
     if ((await group.innerText()).includes('Incorrecto')) assert.match(await group.innerText(), /Correcta:/);

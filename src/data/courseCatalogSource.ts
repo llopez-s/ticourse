@@ -39,4 +39,9 @@ const lessons: Record<string, CourseLesson> = Object.fromEntries(
   ])),
 );
 
-export default { catalog, lessons };
+const quizzes = Object.fromEntries(
+  TRACK_IDS.flatMap(id => TRACKS[id].modules.filter(mod => mod.quiz.length)
+    .map(mod => [mod.id, mod.quiz])),
+);
+
+export default { catalog, lessons, quizzes };
