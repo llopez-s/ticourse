@@ -92,6 +92,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Salida de simulacros | [#204](https://github.com/llopez-s/ticourse/pull/204) | [b0ff3d1a](https://github.com/llopez-s/ticourse/commit/b0ff3d1a) | [49142086369](https://github.com/llopez-s/ticourse/actions/runs/49142086369) |
 | Confianza | [#205](https://github.com/llopez-s/ticourse/pull/205) | [1b1199f7](https://github.com/llopez-s/ticourse/commit/1b1199f7) | [49143374570](https://github.com/llopez-s/ticourse/actions/runs/49143374570) |
 | Evidencia en GCTI | [#206](https://github.com/llopez-s/ticourse/pull/206) | [b87320d2](https://github.com/llopez-s/ticourse/commit/b87320d2) | [49144355715](https://github.com/llopez-s/ticourse/actions/runs/49144355715) |
+| Identidad y permisos | [#207](https://github.com/llopez-s/ticourse/pull/207) | [3e8f5140](https://github.com/llopez-s/ticourse/commit/3e8f5140) | [49146276083](https://github.com/llopez-s/ticourse/actions/runs/49146276083) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -166,7 +167,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #206 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #207 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -293,3 +294,11 @@ La PR #206 superó en Pages los 14 recorridos de la sección 2 de GCTI, las 21 c
 En Redes se explica el cálculo de intervalos con el cociente, el resto y el instante que inicia el siguiente intervalo. En Security+ se distingue la revisión de permisos existentes de su asignación. Se reconoce que sustituir las notificaciones por SMS también eliminaría las solicitudes de aprobación en sp4m8q5 y se razona por qué la alternativa marcada ofrece una protección adicional. Es un caso para revisar si se reformulan enunciados en el futuro.
 
 [Redes en móvil](lectura-local/op5m5-review-390.png) · [Security+ en escritorio](lectura-local/sp4m8-review-1366.png).
+
+## Elegir un vídeo desde la corrección
+
+La PR #207 superó en producción los 14 recorridos de identidad y permisos en siete anchos. Se han revisado 125 de las 306 preguntas de Security+ con texto genérico. Quedan 181. Redes y ENS tiene explicaciones por alternativa en 89/264 preguntas y GCTI en 93/251.
+
+En la [captura anterior](lectura-local/sp4m8-review-1366.png) los dos enlaces de vídeo de la lección de identidad tienen la misma etiqueta. Ahora cada enlace muestra el título del caso. Se puede distinguir el caso de acceso del de sesión abierta sin perder el contexto de la pregunta. La navegación a la lección y los enlaces a los vídeos conservan sus destinos.
+
+[Vista móvil](lectura-local/video-links-390.png) · [Escritorio](lectura-local/video-links-1366.png).

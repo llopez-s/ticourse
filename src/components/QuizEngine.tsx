@@ -343,7 +343,9 @@ export default function QuizEngine({
                   </ul>
                 </details>
               ) : null}
-              {!placement && /q\d+$/.test(r.q.id) ? <div className="mt-3 flex flex-wrap gap-3 text-xs"><Link className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${r.q.id.replace(/q\d+$/, '')}`}>{r.q.objectiveIds ? 'Repasar objetivo ' + r.q.objectiveIds.join(', ') : 'Repasar la lección'}<span className="sr-only"> de la pregunta {number}</span></Link>{VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === r.q.id.replace(/q\d+$/, '')).map(v => <Link key={v.id} className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${v.lessonId}?video=${v.id}&start=0`}>Volver al caso en vídeo</Link>)}</div> : null}
+              {!placement && /q\d+$/.test(r.q.id) && (
+                <ReviewLinks lessonId={r.q.id.replace(/q\d+$/, '')} objectives={r.q.objectiveIds} number={number} />
+              )}
             </div>
           ))}
         </div>
@@ -606,6 +608,28 @@ export default function QuizEngine({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function ReviewLinks({ lessonId, objectives, number }: {
+  lessonId: string;
+  objectives?: readonly string[];
+  number: number;
+}) {
+  const videos = VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === lessonId);
+  const style = 'inline-flex min-h-11 max-w-full items-center text-cyan-300 underline';
+  return (
+    <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+      <Link className={style} to={`/learn/${lessonId}`}>
+        {objectives ? 'Repasar objetivo ' + objectives.join(', ') : 'Repasar la lección'}
+        <span className="sr-only"> de la pregunta {number}</span>
+      </Link>
+      {videos.map(v => (
+        <Link key={v.id} className={style} to={`/learn/${lessonId}?video=${v.id}&start=0`}>
+          Ver vídeo · {v.title}
+        </Link>
+      ))}
     </div>
   );
 }
