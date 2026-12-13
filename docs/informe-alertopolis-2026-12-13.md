@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 245 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 259 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -46,11 +46,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 21, 22 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 11, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 9, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 70, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 175 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S2 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -93,6 +93,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Confianza | [#205](https://github.com/llopez-s/ticourse/pull/205) | [1b1199f7](https://github.com/llopez-s/ticourse/commit/1b1199f7) | [49143374570](https://github.com/llopez-s/ticourse/actions/runs/49143374570) |
 | Evidencia en GCTI | [#206](https://github.com/llopez-s/ticourse/pull/206) | [b87320d2](https://github.com/llopez-s/ticourse/commit/b87320d2) | [49144355715](https://github.com/llopez-s/ticourse/actions/runs/49144355715) |
 | Identidad y permisos | [#207](https://github.com/llopez-s/ticourse/pull/207) | [3e8f5140](https://github.com/llopez-s/ticourse/commit/3e8f5140) | [49146276083](https://github.com/llopez-s/ticourse/actions/runs/49146276083) |
+| Títulos de vídeo | [#208](https://github.com/llopez-s/ticourse/pull/208) | [3101435e](https://github.com/llopez-s/ticourse/commit/3101435e) | [49147906790](https://github.com/llopez-s/ticourse/actions/runs/49147906790) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -167,7 +168,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #207 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #208 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -302,3 +303,9 @@ La PR #207 superó en producción los 14 recorridos de identidad y permisos en s
 En la [captura anterior](lectura-local/sp4m8-review-1366.png) los dos enlaces de vídeo de la lección de identidad tienen la misma etiqueta. Ahora cada enlace muestra el título del caso. Se puede distinguir el caso de acceso del de sesión abierta sin perder el contexto de la pregunta. La navegación a la lección y los enlaces a los vídeos conservan sus destinos.
 
 [Vista móvil](lectura-local/video-links-390.png) · [Escritorio](lectura-local/video-links-1366.png).
+
+## Redes y ENS · SD-WAN y redes de operador
+
+La PR #208 completó en Pages los 14 recorridos específicos y los 21 compartidos con siete anchos. En el siguiente lote la sección 2 de Redes pasa de 6 a 20 preguntas con correcciones por alternativa, sobre un total de 40. Las dos lecciones revisadas alcanzan 16/16 y el itinerario 103/264. Se han añadido 56 explicaciones, conservando las claves. Una compara el cálculo de la pérdida con la decisión de cambiar el tráfico de camino. Otra separa el aprendizaje de direcciones dentro de la sede de su distribución entre sedes.
+
+[SD-WAN en móvil](lectura-local/op2m4-review-390.png) · [Redes de operador en escritorio](lectura-local/op2m5-review-1366.png).

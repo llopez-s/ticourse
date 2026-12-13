@@ -566,3 +566,17 @@ Validación local con 737 pruebas aprobadas y una omitida, TypeScript y compilac
 En 3e8f5140 la captura de la revisión de sp4m8 muestra dos enlaces llamados «Volver al caso en vídeo» que apuntan a casos distintos. El quiz usa ahora los títulos ya publicados en el inventario. La prueba con REVIEW_EVIDENCE=identity exige dos enlaces identificables por su nombre, comprueba los destinos con inicio en cero, mueve el foco y verifica los 44 px y el centro de cada enlace mediante elementFromPoint. Es una comprobación de la interfaz y del destino del enlace. No mide la comprensión del vídeo ni su reproducción externa.
 
 La suite local pasó con 737 pruebas y una omitida. TypeScript y compilación correctos. Los 275 archivos audiovisuales coinciden por SHA-256. Chromium completó 14 recorridos de identidad y 21 generales. En la captura a 390 px el segundo título ocupa dos líneas dentro del mismo contorno de foco.
+
+## Redes y ENS · De la medida a la decisión
+
+La compilación de 3101435e tenía 0/8 preguntas con explicaciones por alternativa en op2m4 y 2/8 en op2m5. El lote cubre op2m4q1–8 y op2m5q3–8. Dos matices reciben también una prueba de contenido. En op2m4q6 hay que distinguir un ejemplo de umbral del valor exigido universalmente para la voz. En op2m5q6 la comparación entre VPLS y EVPN se refiere al aprendizaje remoto. EVPN también puede aprender localmente en el plano de datos. Se recomienda explicitar «remoto» en una futura revisión del enunciado y matizar «no fijan umbrales» como «no prescriben un porcentaje universal para voz». Se mantienen textos de las opciones, enunciados, objetivos y claves.
+
+Fuentes contrastadas para este lote
+
+- [MEF 70.2](https://www.mplify.net/wp-content/uploads/MEF-70.2.pdf), §13 y ejemplos de selección de camino, para los valores en un sentido, los límites y la distinción entre servicio y acceso. [RFC 10090](https://www.rfc-editor.org/rfc/rfc10090.html) para el sistema lógico de control y la distinción entre segmentos. [Mplify 117.1](https://www.mplify.net/wp-content/uploads/Mplify-117.1.pdf) para el alcance de ZTNA y el caso de acceso remoto.
+- [RFC 4364](https://datatracker.ietf.org/doc/html/rfc4364), §§1.2, 1.5 y 7 para el intercambio de rutas entre sede y proveedor. [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html#section-9), §9, y [RFC 4762](https://www.rfc-editor.org/rfc/rfc4762.html#section-4.4) para el aprendizaje de direcciones y la restricción de reenvío en la malla.
+- [Real Decreto 4/2010, artículo 13](https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a13) y [NTI de requisitos de conexión, II.3–4](https://www.boe.es/buscar/act.php?id=BOE-A-2011-13173) para separar el uso preferente de SARA de la asignación del proveedor de acceso local.
+
+Con REVIEW_EVIDENCE=transport, scripts/check-quiz.cjs exige cobertura completa de ambas lecciones y coteja todas las parejas de opción y explicación después de barajar. Comprueba también el regreso al contenido y la conservación de una nota de una versión anterior.
+
+Validación local con 738 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Las 879 preguntas conservan enunciados, opciones, claves y objetivos. Cero errores estructurales. Coinciden los 275 recursos audiovisuales de la compilación. Se completaron 14 recorridos de Chromium y se revisaron las capturas de 390 y 1366 px.

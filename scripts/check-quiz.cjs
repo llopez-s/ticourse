@@ -64,7 +64,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (!process.env.REVIEW_EVIDENCE) assert.equal(explained.length,bank.length);
+    if (!process.env.REVIEW_EVIDENCE || process.env.REVIEW_EVIDENCE === 'transport') assert.equal(explained.length,bank.length);
     const expected = explained.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
     const actual = await page.locator('main details li').allTextContents();
     assert.deepEqual(actual.sort(),expected.sort(),id);
@@ -129,16 +129,14 @@ async function task(browser, base, track, id, width) {
   const server = process.argv[2] ? null : await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
-    if (process.env.REVIEW_EVIDENCE === 'identity') {
-      for (const width of [320,390,1366,360,768,1024,1920])
-        for (const [track,id] of [['opo','op5m5'],['secplus','sp4m8']])
-          await task(browser, process.argv[2] || server.resolvedUrls.local[0],track,id,width);
-      return;
-    }
     if (process.env.REVIEW_EVIDENCE) {
+      const lessons = {
+        identity: [['opo','op5m5'],['secplus','sp4m8']],
+        transport: [['opo','op2m4'],['opo','op2m5']],
+      }[process.env.REVIEW_EVIDENCE] ?? [['gcti','s2m3'],['gcti','s2m4']];
       for (const width of [320,390,1366,360,768,1024,1920])
-        for (const id of ['s2m3','s2m4'])
-          await task(browser, process.argv[2] || server.resolvedUrls.local[0], 'gcti',id,width);
+        for (const [track,id] of lessons)
+          await task(browser, process.argv[2] || server.resolvedUrls.local[0],track,id,width);
       return;
     }
     if (process.env.REVIEW_SECURITY) {
