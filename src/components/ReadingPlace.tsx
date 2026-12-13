@@ -1,3 +1,4 @@
+import { focusLessonBlock } from '../lib/header';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { anchors, bookmarks, locate, saveReading, type Bookmark } from '../lib/reading';
@@ -71,10 +72,7 @@ export function ReadingPlace({ track, lesson, blocks, intro, children }: {
     const el = root.current?.firstElementChild?.children[index] as HTMLElement | undefined;
     if (!el) return;
     active.current = false;
-    el.tabIndex = -1;
-    el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: 'start', behavior: 'instant' });
-    window.scrollBy(0, -Math.min(120, innerHeight / 3));
+    focusLessonBlock(el);
   }
 
   useLayoutEffect(() => {
