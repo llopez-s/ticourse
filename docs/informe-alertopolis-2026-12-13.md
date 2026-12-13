@@ -111,6 +111,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Difusión y evaluación de fuentes | [#221](https://github.com/llopez-s/ticourse/pull/221) | [bd7cf59d](https://github.com/llopez-s/ticourse/commit/bd7cf59d) | [49171142857](https://github.com/llopez-s/ticourse/actions/runs/49171142857) |
 | Foco y visibilidad del bloque | [#222](https://github.com/llopez-s/ticourse/pull/222) | [249f075e](https://github.com/llopez-s/ticourse/commit/249f075e) | [49172413333](https://github.com/llopez-s/ticourse/actions/runs/49172413333) |
 | Directorio e identidad federada | [#223](https://github.com/llopez-s/ticourse/pull/223) | [b9df2fc7](https://github.com/llopez-s/ticourse/commit/b9df2fc7) | [49173993604](https://github.com/llopez-s/ticourse/actions/runs/49173993604) |
+| Descarga y nota del examen | [#224](https://github.com/llopez-s/ticourse/pull/224) | [d8aa7c91](https://github.com/llopez-s/ticourse/commit/d8aa7c91) | [49176870953](https://github.com/llopez-s/ticourse/actions/runs/49176870953) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -185,7 +186,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #223 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #224 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -507,3 +508,18 @@ En la primera captura del examen completo se veían las preguntas 5 y 6 en lugar
 [Resultado móvil de Redes](lectura-local/complete-opo-390.png) · [Resultado de GCTI en escritorio](lectura-local/complete-gcti-1366.png).
 
 Las capturas documentan otra posible confusión. Un intento con todo en blanco obtiene 40 XP y 0 %. Los puntos premian actividad. La fórmula histórica sigue intacta. GCTI muestra aciertos y total, mientras que Redes también separa los fallos de las omisiones en el resumen.
+
+## Borrar una búsqueda y escribir sin esperar
+
+La PR #224 superó en producción 14 simulacros completos, 21 recorridos de interrupción, 21 de cuaderno, 21 de quiz y un Sprint con sesiones de 3, 5 y 10. En Redes se midieron 205.287 bytes de JavaScript transferidos en Pages frente a 301.130 tras la PR #223. Se verificaron 759 pruebas locales con una omitida, TypeScript, la compilación y los 275 recursos audiovisuales. La matriz de búsqueda se interrumpió dos veces tras borrar y volver a escribir. El caso se trata en el lote siguiente.
+
+Con el filtro Lecciones activo, borrar y escribir DNS inmediatamente podía dejar fuera 26 coincidencias en Redes. El filtro se restablece ahora al borrar aunque el navegador todavía esté actualizando la lista. Los enlaces a bloques, el orden y el índice se mantienen.
+
+Se midió la ruta modificada en 24 pares alternos, con el mismo protocolo y las mismas columnas que en el apartado anterior. Para reproducir la serie se usa ROUTES=search con los directorios tic-before225 (d8aa7c91) y dist. Las dos consultas medidas son DNS y TCP. La regresión al borrar se verifica por separado. [Datos por carga](lectura-local/mediciones-borrado.jsonl).
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| search | Base | 24 | 463987 | 1570598 | 5 | 1587.5/1729/1297–2462/331 | 277.5/324/184–486/118 | 156.5/183/114–258/52 | 370.5/454/241–765/173 |
+| search | Nueva | 24 | 464016 | 1570656 | 5 | 1564/1738/1288–2092/342 | 271.5/301/210–527/55 | 154.5/180/100–264/49 | 340.5/479/156–693/210 |
+
+En las diferencias por par se observaron −18 ms hasta poder usar el campo, −0,5 ms en la primera consulta y −4,5 ms en la siguiente. La suma de las tres fases mejoró en 12 de 24 pares, con mediana −1 ms y rango intercuartílico de 179 ms. El cambio añade 29 bytes transferidos y 58 decodificados en local. No se aprecia una mejora consistente de velocidad.
