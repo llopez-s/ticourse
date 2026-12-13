@@ -1,3 +1,4 @@
+import { ReadingPlace } from '../components/ReadingPlace';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { CatalogModule } from '../data/courseCatalog';
@@ -42,7 +43,7 @@ export default function ModulePage({ mod, content }: { mod: CatalogModule; conte
         >
           ← S{section?.num} · {section?.short}
         </Link>
-        <h1 className="mt-1 text-2xl font-bold text-slate-50">{mod.title}</h1>
+        <h1 tabIndex={-1} className="mt-1 text-2xl font-bold text-slate-50">{mod.title}</h1>
         <div className="mt-1 text-xs text-slate-500">
           ⏱ {mod.minutes} min de lectura y práctica
           {completed && (
@@ -53,31 +54,38 @@ export default function ModulePage({ mod, content }: { mod: CatalogModule; conte
         </div>
       </div>
 
-      <Panel className="mb-6">
-        <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-          🎯 Objetivos
-        </div>
-        <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300 marker:text-cyan-400">
-          {content.objectives.map((o, i) => (
-            <li key={i}>{o}</li>
-          ))}
-        </ul>
-      </Panel>
-
-      {convalidated && (
-        <Panel className="mb-6 border-cyan-500/40 bg-cyan-950/20 text-sm text-cyan-100">
-          ⏩ Convalidada por tu prueba de nivel. Puedes leerla igualmente — al terminarla
-          contará como estudiada.
-        </Panel>
-      )}
-
-      <BlockRenderer
+      <ReadingPlace
+        track={trackOf(mod.sectionId)}
+        lesson={mod.id}
         blocks={content.blocks}
-        lessonVideos={content.study?.videos}
-        focusedBlock={focusedBlock}
-        rewardEnabled={!completed}
-        onCheckAnswered={() => setAnswered((a) => a + 1)}
-      />
+        intro={<>
+          <Panel className="mb-6">
+            <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+              🎯 Objetivos
+            </div>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300 marker:text-cyan-400">
+              {content.objectives.map((o, i) => (
+                <li key={i}>{o}</li>
+              ))}
+            </ul>
+          </Panel>
+
+          {convalidated && (
+            <Panel className="mb-6 border-cyan-500/40 bg-cyan-950/20 text-sm text-cyan-100">
+              ⏩ Convalidada por tu prueba de nivel. Puedes leerla igualmente — al terminarla
+              contará como estudiada.
+            </Panel>
+          )}
+        </>}
+      >
+        <BlockRenderer
+          blocks={content.blocks}
+          lessonVideos={content.study?.videos}
+          focusedBlock={focusedBlock}
+          rewardEnabled={!completed}
+          onCheckAnswered={() => setAnswered((a) => a + 1)}
+        />
+      </ReadingPlace>
 
       <SecurityLessonApplication items={content.study?.application} />
       <div className="mt-8 rounded-2xl border border-ink-700 bg-ink-900 p-5">
