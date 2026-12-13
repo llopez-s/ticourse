@@ -1,3 +1,4 @@
+import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { expect, it, vi, afterEach } from 'vitest';
 import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
@@ -69,4 +70,19 @@ it('prioritizes due recall and recurrent errors without reordering history', () 
   expect(isReviewDue(recent.m, 2*day, '2026-01-03')).toBe(false);
   expect(isReviewDue({...miss,schedule:{...miss.schedule,reps:2}}, 2*day, '2026-01-03')).toBe(false);
   expect(isReviewDue({...miss,schedule:{...miss.schedule,due:'2026-01-04'}}, 2*day, '2026-01-03')).toBe(false);
+});
+
+it('rejects stale answers and reveals even before the tab processes a reset event', () => {
+  const data = new Map<string,string>();
+  vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:data.set.bind(data)});
+  expect(recordMistakes('gcti',2,[{q,chosen:0}])).toBe(true);
+  const saved = new Map(data);
+  expect(recordMistakes('gcti',1,[{q,chosen:-1}])).toBe(false);
+  expect(reveal('gcti',1,q.id)).toBe(false);
+  expect(data).toEqual(saved);
+  data.set(PROFILE_RESET_STORAGE_KEY,'3');
+  expect(recordMistakes('opo',2,[{q,chosen:0}])).toBe(false);
+  expect(notebook('gcti',3)).toEqual([]);
+  expect(recordMistakes('gcti',3,[{q,chosen:-1}])).toBe(true);
+  expect(notebook('gcti',3)?.[0]).toMatchObject({blanks:1,misses:0});
 });

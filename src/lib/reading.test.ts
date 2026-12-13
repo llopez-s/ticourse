@@ -1,3 +1,4 @@
+import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { afterEach, expect, it, vi } from 'vitest';
 import { anchors, bookmarks, locate, saveReading } from './reading';
 
@@ -37,4 +38,19 @@ it('handles disabled and full storage', () => {
     vi.stubGlobal('localStorage', { getItem, setItem: fail });
     expect(saveReading('opo', mark.lesson, 0, mark)).toBe(false);
   }
+});
+
+it('protects new bookmarks from a late pagehide or start-over after reset', () => {
+  const values = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: values.set.bind(values) });
+  const next = { ...mark, generation: 2 };
+  expect(saveReading('gcti', mark.lesson, 2, next)).toBe(true);
+  expect(saveReading('gcti', mark.lesson, 0, mark)).toBe(false);
+  expect(saveReading('gcti', mark.lesson, 0)).toBe(false);
+  expect(saveReading('gcti', mark.lesson, 2, mark)).toBe(false);
+  expect(bookmarks('gcti', 2)).toEqual([next]);
+  values.set(PROFILE_RESET_STORAGE_KEY, '3');
+  expect(saveReading('opo', mark.lesson, 2, next)).toBe(false);
+  expect(bookmarks('gcti', 3)).toEqual([]);
+  expect(saveReading('gcti', mark.lesson, 3, {...mark,generation:3})).toBe(true);
 });

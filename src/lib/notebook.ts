@@ -1,3 +1,4 @@
+import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import type { CardState, Question, TrackId } from './types';
 import { review } from './srs';
 import { todayStr } from './util';
@@ -58,11 +59,13 @@ const natural = (n: number) => Number.isSafeInteger(n) && n >= 0;
 
 export function notebook(track: TrackId, generation: number): Mistake[] | null {
   try {
+    // A newer reset must never look like an empty notebook to a stale writer.
+    if (!natural(generation) || Number(localStorage.getItem(PROFILE_RESET_STORAGE_KEY)) > generation) return null;
     const raw = localStorage.getItem(key(track));
     if (raw === null) return [];
     if (raw.length > 200000) return null;
     const value = JSON.parse(raw);
-    if (!natural(value.generation) || !Array.isArray(value.rows) || value.rows.length > 400 ||
+    if (!natural(value.generation) || value.generation > generation || !Array.isArray(value.rows) || value.rows.length > 400 ||
       !value.rows.every((m: Mistake) => typeof m.id === 'string' && Number.isInteger(m.signature) &&
         Number.isSafeInteger(m.chosen) && m.chosen >= -1 && typeof m.immediate === 'boolean' &&
         [m.misses, m.blanks, m.last, m.attempted, m.schedule.reps, m.schedule.interval, m.schedule.lapses].every(natural) &&
