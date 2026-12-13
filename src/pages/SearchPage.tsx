@@ -60,12 +60,18 @@ function Search({ track }: { track: SearchData }) {
   const query = params.get('q') ?? '';
   const [inputValue, setInputValue] = useState(query);
   const inputRef = useRef<HTMLInputElement>(null);
+  // A second input event can arrive before the router commits the previous
+  // replacement. Keep the requested filter in sync with the typing event.
+  const requestedKind = useRef(kind);
 
   // The router replaces the URL in a transition. Keep typing synchronous and
   // restore the input from the URL when the user follows or revisits a link.
   useEffect(() => {
-    if (action !== 'REPLACE') setInputValue(query);
-  }, [action, query]);
+    if (action !== 'REPLACE') {
+      requestedKind.current = kind;
+      setInputValue(query);
+    }
+  }, [action, query, kind]);
 
   const ready = query.trim().length >= 2;
   const search = useMemo(() => createCourseSearch(track), [track]);
@@ -84,7 +90,8 @@ function Search({ track }: { track: SearchData }) {
   );
   const visible = kind === 'all' ? results : results.filter((result) => result.kind === kind);
 
-  const updateSearch = (value: string, filter = kind) => {
+  const updateSearch = (value: string, filter = requestedKind.current) => {
+    requestedKind.current = value ? filter : 'all';
     setInputValue(value);
     const next = new URLSearchParams();
     if (value) next.set('q', value);

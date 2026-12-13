@@ -76,6 +76,23 @@ async function run(browser, base, track, width) {
         assert.ok(await ready.evaluate(el=>el===document.activeElement));
         await ready.fill(term);
         await page.locator('main button[aria-pressed=true]').filter({hasText:'Todo'}).waitFor();
+        await filter.press('Enter');
+        await page.locator('main button[aria-pressed=true]').filter({hasText:'Lecciones'}).waitFor();
+        await ready.fill('zzzzxyznoresult');
+        await page.waitForFunction(()=>location.hash.includes('zzzzxyz') && location.hash.includes('kind=lesson'));
+        await page.waitForFunction(()=>parseInt(document.querySelector('main [role=status]')?.textContent,10)===0);
+        // Clear and type in the same turn, before the URL transition renders.
+        const immediate=await ready.evaluate((input,term)=>{
+          const clear=input.parentElement.querySelector('button');
+          clear.click();
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,term);
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          return location.hash;
+        },term);
+        assert.equal(new URLSearchParams(immediate.split('?')[1]).get('kind'),null,immediate);
+        await page.locator('main button[aria-pressed=true]').filter({hasText:'Todo'}).waitFor();
+        assert.equal(await ready.inputValue(),term);
+        if(track==='opo') assert.equal(parseInt(await page.locator('main [role=status]').innerText(),10),39);
       } else if (track !== 'secplus') {
         await ready.click();
         await page.locator('main button[aria-pressed]').first().waitFor();

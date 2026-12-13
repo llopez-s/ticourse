@@ -736,3 +736,11 @@ La prueba de proyección compara el reparto y los bancos alcanzables con los dat
 Las [mediciones del examen](lectura-local/mediciones-examen.jsonl) recogen 288 cargas locales. Los tiempos y sus límites se detallan en el [informe](informe-alertopolis-2026-12-13.md).
 
 Tras corregir el desplazamiento del resultado al terminar la animación se repitieron TypeScript, la compilación, 759 pruebas aprobadas y una omitida, y la comparación SHA-256 de los 275 recursos audiovisuales. En Chromium local pasaron 14 simulacros completos, 42 recorridos de búsqueda y examen, 21 de interrupción, 21 de cuaderno, 21 de quiz y un Sprint en blanco con sesiones de 3, 5 y 10. Se revisaron las capturas a 390 y 1366 px. Las pruebas de quiz y simulacro comprueban que el encabezado recibe el foco y queda visible al terminar.
+
+## Borrar una búsqueda y escribir sin esperar
+
+En Pages con d8aa7c91 se agotó dos veces la espera del filtro Todo, a 360 y 1920 px. Una reproducción aislada de Redes a 360 px partió de una búsqueda sin coincidencias con Lecciones seleccionado. Tras pulsar Borrar y enviar DNS inmediatamente, la URL volvió a incluir kind=lesson y se mostraron 13 de los 39 resultados. El manejador de escritura reutilizaba el filtro del último renderizado mientras React Router aún procesaba el borrado.
+
+Ahora el filtro solicitado se actualiza de forma síncrona en memoria con cada cambio. Al navegar por el historial se vuelve a leer de la URL. La regresión automatizada reproduce los dos eventos en el mismo turno a partir de un texto distinto, comprueba la URL, el campo, Todo y los 39 resultados de DNS en Redes. Se mantiene la comprobación previa con teclado, navegación hacia atrás, foco real y descarga interrumpida.
+
+Pasaron 759 pruebas locales, una omitida, TypeScript, la compilación, 42 recorridos de búsqueda y examen y la comparación de 275 recursos audiovisuales. Revisión visual a 390 y 1366 px. Las [mediciones de búsqueda](lectura-local/mediciones-borrado.jsonl) siguen el protocolo del examen, ahora limitado a la ruta modificada. No cuantifican la retención del alumno.
