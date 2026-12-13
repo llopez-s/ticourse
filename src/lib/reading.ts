@@ -1,3 +1,4 @@
+import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import type { Block, TrackId } from './types';
 
 export type Bookmark = {
@@ -40,19 +41,23 @@ function storageKey(track: TrackId) {
 
 export function bookmarks(track: TrackId, generation: number): Bookmark[] | null {
   try {
+    // A suspended document can flush before receiving the reset event.
+    if (!Number.isSafeInteger(generation) || generation < 0 ||
+      Number(localStorage.getItem(PROFILE_RESET_STORAGE_KEY)) > generation) return null;
     const raw = localStorage.getItem(storageKey(track));
     if (raw === null) return [];
     if (raw.length > 64000) return null;
     const value = JSON.parse(raw);
     if (!Array.isArray(value) || value.length > 150 || !value.every(m =>
       m && typeof m.lesson === 'string' && typeof m.key === 'string' &&
-      typeof m.heading === 'string' && Number.isSafeInteger(m.generation) &&
+      typeof m.heading === 'string' && Number.isSafeInteger(m.generation) && m.generation >= 0 && m.generation <= generation &&
       Number.isSafeInteger(m.index) && m.index >= 0)) return null;
     return value.filter(m => m.generation === generation);
   } catch { return null; }
 }
 
 export function saveReading(track: TrackId, lesson: string, generation: number, mark?: Bookmark) {
+  if (mark && (mark.generation !== generation || mark.lesson !== lesson)) return false;
   const list = bookmarks(track, generation);
   if (!list) return false;
   const rest = list.filter(m => m.lesson !== lesson);

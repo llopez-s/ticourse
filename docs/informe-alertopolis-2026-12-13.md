@@ -98,6 +98,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Referencias del banco | [#210](https://github.com/llopez-s/ticourse/pull/210) | [6224107b](https://github.com/llopez-s/ticourse/commit/6224107b) | [49150662481](https://github.com/llopez-s/ticourse/actions/runs/49150662481) |
 | Atribución y confianza | [#211](https://github.com/llopez-s/ticourse/pull/211) | [e57d7617](https://github.com/llopez-s/ticourse/commit/e57d7617) | [49152091150](https://github.com/llopez-s/ticourse/actions/runs/49152091150) |
 | Orden de reintento | [#212](https://github.com/llopez-s/ticourse/pull/212) | [18462993](https://github.com/llopez-s/ticourse/commit/18462993) | [49154578116](https://github.com/llopez-s/ticourse/actions/runs/49154578116) |
+| Nube y automatización | [#213](https://github.com/llopez-s/ticourse/pull/213) | [dfa6ddaa](https://github.com/llopez-s/ticourse/commit/dfa6ddaa) | [49156991078](https://github.com/llopez-s/ticourse/actions/runs/49156991078) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -172,7 +173,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #212 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #213 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -347,3 +348,11 @@ La siguiente revisión sustituye 13 correcciones genéricas de Security+ y añad
 En el caso de las plantillas, el alumno puede distinguir un servidor que concuerda con una definición errónea de otro que se ha desviado de una definición correcta. En el caso de la automatización se distingue entre observar una desviación y cambiar el resultado.
 
 [Nube en móvil](lectura-local/sp3m1-review-390.png) · [Automatización en escritorio](lectura-local/sp4m9-review-1366.png).
+
+## Protección tras reiniciar un perfil
+
+La PR #213 superó 14 recorridos en Pages y 744 pruebas locales con una omitida. Se conservaron las preguntas, opciones, claves y objetivos de los 879 ítems y los 275 recursos audiovisuales. Se han revisado 138 de las 306 preguntas que tenían correcciones genéricas de Security+. Quedan 168.
+
+En la revisión siguiente se comprobó una situación que puede producirse si una pestaña sigue abierta durante un reinicio de perfil. El navegador puede haber guardado datos nuevos antes de que la pestaña antigua reciba el aviso. Una escritura tardía de esa pestaña sustituía los marcadores y el cuaderno posteriores al reinicio.
+
+Ahora se rechaza la escritura si el aviso guardado o los datos locales indican un reinicio más reciente. Al volver a estudiar desde el perfil actual se pueden crear marcadores y errores nuevos. La protección se limita a estas dos funciones locales. Las operaciones de almacenamiento del navegador no son transacciones entre pestañas. No se resuelven ediciones simultáneas del mismo perfil ni se sincronizan estas funciones entre dispositivos.
