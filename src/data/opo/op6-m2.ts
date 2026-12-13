@@ -283,9 +283,15 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       ],
       answer: 0,
       explain:
-        'El anexo I fija cinco dimensiones: Confidencialidad [C], Integridad [I], Trazabilidad [T], Autenticidad [A] y Disponibilidad [D]. La última opción tienta porque reproduce las siete propiedades del artículo 1, que incluyen el acceso y la conservación; pero esas dos no son dimensiones de categorización. El no repudio no figura entre las dimensiones del ENS.',
+        'El anexo I fija cinco dimensiones: Confidencialidad [C], Integridad [I], Trazabilidad [T], Autenticidad [A] y Disponibilidad [D]. La lista con acceso y conservación tienta porque reproduce las siete propiedades del artículo 1, que incluyen el acceso y la conservación; pero esas dos no son dimensiones de categorización. El no repudio no figura entre las dimensiones del ENS.',
     },
     {
+      choiceExplanations: [
+        "Contar dimensiones de nivel bajo equivale a decidir por mayoría. Un impacto alto no se compensa con varios bajos.",
+        "El anexo I no utiliza el segundo nivel más frecuente. Hay que identificar el impacto más alto de los considerados.",
+        "La disponibilidad es una dimensión valorada y aquí es precisamente la que alcanza el nivel más alto.",
+        "Basta con que una dimensión llegue a ALTO para que la categoría sea ALTA. Las demás conservan sus propios niveles.",
+      ],
       id: 'op6m2q3',
       domain: 'ENS y normativa',
       prompt:
@@ -301,6 +307,12 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         'El sistema es de categoría ALTA si alguna de sus dimensiones alcanza el nivel ALTO, sea cual sea; aquí lo alcanza la disponibilidad. Las opciones de la mayoría o del nivel «más repetido» aplican una media que la regla no contempla. La disponibilidad cuenta igual que las demás dimensiones: el artículo 40 la cita la primera.',
     },
     {
+      choiceExplanations: [
+        "El responsable del sistema interviene en la implantación. La pregunta distingue esa labor de la firma del documento que fija la selección.",
+        "El artículo 28 atribuye la firma al responsable de la seguridad. Asocia la Declaración de Aplicabilidad con la selección formal de medidas.",
+        "El responsable de la información identifica las necesidades de protección de los datos. Ese cometido no le atribuye la firma de esta declaración.",
+        "Aprobar la política establece el marco general. La declaración concreta las medidas seleccionadas para el sistema y tiene su propio firmante.",
+      ],
       id: 'op6m2q4',
       domain: 'ENS y normativa',
       prompt:
@@ -316,6 +328,12 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         'El artículo 28.2 dice que la Declaración de Aplicabilidad va «firmado por el responsable de la seguridad», que es también quien puede añadir medidas adicionales y aprobar las compensatorias (28.3). El responsable del sistema tienta porque es quien implanta las medidas, pero no las selecciona ni firma la declaración. El responsable de la información valora; no elige medidas.',
     },
     {
+      choiceExplanations: [
+        "El anexo I combina una revisión anual con otra motivada por cambios significativos de los criterios. Si cambian antes, no se espera al aniversario.",
+        "El intervalo de dos años recuerda a la auditoría ordinaria. La pregunta trata de reevaluar la categoría, que tiene otra periodicidad.",
+        "Un incidente puede descubrir cambios relevantes, pero no es el único motivo. La revisión anual sigue siendo necesaria sin incidentes.",
+        "El ciclo de una certificación no sustituye al calendario que fija el anexo I para la categoría.",
+      ],
       id: 'op6m2q5',
       domain: 'ENS y normativa',
       prompt: 'Según el anexo I, ¿cuándo debe reevaluarse la categoría de seguridad de un sistema?',
@@ -327,9 +345,15 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       ],
       answer: 0,
       explain:
-        'El anexo I manda reevaluar la categoría «anualmente, o siempre que se produzcan modificaciones significativas» en los criterios de determinación. La segunda opción tienta porque es la regla de la auditoría ordinaria del artículo 31 («al menos cada dos años», con extraordinaria ante «modificaciones sustanciales»), no la de la categoría. Un incidente no es el único disparador.',
+        'El anexo I manda reevaluar la categoría «anualmente, o siempre que se produzcan modificaciones significativas» en los criterios de determinación. La periodicidad bienal tienta porque es la regla de la auditoría ordinaria del artículo 31 («al menos cada dos años», con extraordinaria ante «modificaciones sustanciales»), no la de la categoría. Un incidente no es el único disparador.',
     },
     {
+      choiceExplanations: [
+        "Para confidencialidad toma el máximo entre MEDIO y sin nivel. La integridad llega también a MEDIO y ninguna dimensión alcanza ALTO. La categoría queda en MEDIA.",
+        "Que una información carezca de exigencia de confidencialidad no rebaja la protección que necesitan los expedientes de contratación.",
+        "La categoría resume el máximo. El proceso no funciona al revés, por lo que la disponibilidad del servicio sigue en BAJO.",
+        "Contar servicios o conjuntos de datos no mide el impacto. Para alcanzar ALTA haría falta una valoración ALTO en alguna dimensión.",
+      ],
       id: 'op6m2q6',
       domain: 'ENS y normativa',
       prompt:
@@ -342,9 +366,15 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       ],
       answer: 0,
       explain:
-        'En cada dimensión se toma el mayor nivel de las informaciones y servicios, así que la confidencialidad del sistema es MEDIO; con alguna dimensión en MEDIO y ninguna en ALTO, la categoría es MEDIA. La tercera opción tienta, pero el anexo I (4.2) dice que la categoría no altera el nivel de las dimensiones que no influyeron: la disponibilidad sigue en BAJO. El número de informaciones o servicios no sube la categoría.',
+        'En cada dimensión se toma el mayor nivel de las informaciones y servicios, así que la confidencialidad del sistema es MEDIO; con alguna dimensión en MEDIO y ninguna en ALTO, la categoría es MEDIA. La igualación de todas las dimensiones a MEDIO tienta, pero el anexo I (4.2) dice que la categoría no altera el nivel de las dimensiones que no influyeron: la disponibilidad sigue en BAJO. El número de informaciones o servicios no sube la categoría.',
     },
     {
+      choiceExplanations: [
+        "La categoría MEDIA puede proceder de integridad o confidencialidad. No modifica la disponibilidad ya valorada en BAJO.",
+        "El anexo II distingue medidas por categoría y por dimensión. No se aplica toda la tabla de manera uniforme.",
+        "La responsabilidad de implantar medidas no convierte el umbral en opcional. Hay que leer la columna que determina su aplicación.",
+        "La fila depende de D. Como BAJO queda por debajo de MEDIO, no se exige por ese umbral, aunque el análisis de riesgos pueda aconsejarla.",
+      ],
       id: 'op6m2q7',
       domain: 'ENS y normativa',
       prompt:
@@ -357,9 +387,15 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
       ],
       answer: 3,
       explain:
-        'Según el anexo I (4.2), determinar la categoría no altera el nivel de las dimensiones que no influyeron en ella, y el anexo II elige las medidas por dimensión con el nivel de esa dimensión: con D en BAJO, op.cont.1 figura como «n.a.». La primera opción tienta por la palabra MEDIA, pero confunde la categoría del sistema con el nivel de una dimensión. El responsable de la seguridad podría añadirla como medida adicional, pero no es exigible.',
+        'Según el anexo I (4.2), determinar la categoría no altera el nivel de las dimensiones que no influyeron en ella, y el anexo II elige las medidas por dimensión con el nivel de esa dimensión: con D en BAJO, op.cont.1 figura como «n.a.». La aplicación automática a todas las dimensiones tienta por la palabra MEDIA, pero confunde la categoría del sistema con el nivel de una dimensión. El responsable de la seguridad podría añadirla como medida adicional, pero no es exigible.',
     },
     {
+      choiceExplanations: [
+        "La coordinación entre administraciones es una tarea distinta de la validación técnica y publicación que pide la pregunta.",
+        "El artículo 30 asigna al CCN la validación y publicación de los perfiles específicos. Distingue la elaboración de una propuesta de su validación.",
+        "Una entidad puede identificar necesidades de su ámbito y aplicar el perfil. Su responsable no sustituye al organismo que lo valida y publica.",
+        "La respuesta a incidentes y la validación de perfiles son funciones diferentes. Busca la competencia concreta del artículo 30.",
+      ],
       id: 'op6m2q8',
       domain: 'ENS y normativa',
       prompt:

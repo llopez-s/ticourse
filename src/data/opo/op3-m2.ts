@@ -252,7 +252,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       ],
       answer: 2,
       explain:
-        'La RFC 4033 (§3) enumera autenticación del origen, integridad y negación autenticada de existencia. La primera opción tienta porque mezcla la integridad con dos cosas que la misma RFC descarta: confidencialidad y protección frente a la denegación de servicio. Las transferencias se protegen con TSIG, y DNSSEC no aporta listas de control de acceso.',
+        'La RFC 4033 (§3) enumera autenticación del origen, integridad y negación autenticada de existencia. La promesa de confidencialidad y protección contra denegación de servicio tienta porque mezcla la integridad con dos cosas que la misma RFC descarta: confidencialidad y protección frente a la denegación de servicio. Las transferencias se protegen con TSIG, y DNSSEC no aporta listas de control de acceso.',
     },
     {
       id: 'op3m2q2',

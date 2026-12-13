@@ -14,10 +14,17 @@ async function bank(dir){
  const baseline=await bank(process.argv[2]);
  const current=await bank(process.argv[3]||'dist');
  assert.equal(baseline.size,current.size);
- let changed=0;
+ let changed=0, general=0;
  for(const [id,q] of current){
    const {choiceExplanations:a,...before}=baseline.get(id);
    const {choiceExplanations:b,...after}=q;
+   if(before.explain!==after.explain){
+     general++;
+     assert.match(before.explain,/(primera|segunda|tercera|cuarta|última) opción/i);
+     assert.doesNotMatch(after.explain,/(primera|segunda|tercera|cuarta|última) opción/i);
+     assert.ok(after.explain.trim());
+     before.explain=after.explain;
+   }
    assert.deepEqual(after,before,id);
    if(JSON.stringify(a)!==JSON.stringify(b)){
      changed++;
@@ -26,5 +33,5 @@ async function bank(dir){
      assert.ok(b.every(text=>text.trim()&&!/does not meet the specific requirement/i.test(text)),id);
    }
  }
- console.log(current.size,'unchanged keys and question bodies.',changed,'updated explanations.');
+ console.log(current.size,'unchanged keys and question bodies.',changed,'updated sets of explanations.',general,'position references revised.');
 })();

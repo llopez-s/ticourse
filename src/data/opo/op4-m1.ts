@@ -310,6 +310,12 @@ los dos puntos únicos de fallo.`,
         'MTBF / (MTBF + MTTR) = 1999 / 2000 = 0,9995, un 99,95 %, que equivale a 4 h 22 min 48 s de parada en un año de 365 días. El 99,995 % saldría con un MTBF de 19 999 horas, y el 99,5 % con uno de 199. El 99,9 % tienta por redondeo, pero 1999 / 2000 no es 999 / 1000.',
     },
     {
+      choiceExplanations: [
+        "Una cadena que necesita tres componentes falla cuando falla cualquiera. La disponibilidad de uno solo es demasiado optimista.",
+        "Una cifra superior a la de cada componente sería plausible con redundancia. Aquí se necesitan los tres a la vez.",
+        "Elevar la indisponibilidad al cubo supone que solo hay corte si fallan los tres. El enunciado describe la condición contraria.",
+        "En serie e independientes se multiplican disponibilidades. 0,9999³ ≈ 0,99970003, que al pasar a porcentaje da 99,97 %.",
+      ],
       id: 'op4m1q3',
       domain: 'Balanceo y alta disponibilidad',
       prompt:
@@ -325,6 +331,12 @@ los dos puntos únicos de fallo.`,
         'Son dependencias en serie: se multiplican las disponibilidades, 0,9999³ = 0,99970003, un 99,97 % (el ejemplo de AWS Well-Architected). Quedarse en el 99,99 % de cada pieza es el error típico: una cadena siempre queda por debajo de su pieza más débil. Las otras dos cifras salen de tratarlos como si estuvieran en paralelo: dos en paralelo darían 1 − 0,0001² = 99,999999 % y tres, 1 − 0,0001³ = 99,9999999999 %.',
     },
     {
+      choiceExplanations: [
+        "Cada servidor falla una fracción 0,001 del tiempo. Si basta uno y son independientes, la caída simultánea es 0,001². El complemento es 99,9999 %.",
+        "0,999² da 99,8001 %. Esa es la probabilidad de que funcionen ambos, pero para prestar el servicio basta uno.",
+        "Dividir por dos el tiempo de caída no representa la coincidencia de averías. Multiplica las probabilidades de fallo independientes.",
+        "99,9 % describe una sola unidad. El segundo servidor reduce el tiempo sin servicio si puede relevarla y sus fallos son independientes.",
+      ],
       id: 'op4m1q4',
       domain: 'Balanceo y alta disponibilidad',
       prompt:
@@ -355,6 +367,12 @@ los dos puntos únicos de fallo.`,
         'Microsoft recomienda configurar siempre un testigo: con dos nodos y testigo hay tres votos, y el superviviente de una caída conserva mayoría. Sin testigo, uno de dos no es más de la mitad, y si cae el nodo que vota el clúster cae, así que la primera opción es falsa. El quórum se cuenta en votos, no en enlaces, y es precisamente lo que evita el cerebro dividido, no lo que lo provoca.',
     },
     {
+      choiceExplanations: [
+        "Compartir la IP virtual no garantiza que exista una segunda comprobación de salud. El supuesto solo identifica el latido directo.",
+        "Perder contacto con el compañero no demuestra que haya caído. Si ambos se consideran activos pueden reclamar la misma IP y provocar respuestas contradictorias.",
+        "La pérdida de latido afecta a la coordinación interna. Por sí sola no elimina la regla de reenvío del encaminador.",
+        "Los equipos que pierden comunicación son los balanceadores. Ese incidente no cambia la arquitectura de los servidores web.",
+      ],
       id: 'op4m1q6',
       domain: 'Balanceo y alta disponibilidad',
       prompt:
@@ -367,9 +385,15 @@ los dos puntos únicos de fallo.`,
       ],
       answer: 1,
       explain:
-        'Sin latido, el pasivo no distingue entre un compañero muerto y un cable cortado; si toma la VIP con el activo aún vivo, dos equipos responden por 10.20.72.70: es el cerebro dividido. La primera opción supone una comprobación que el enlace de latido existe precisamente para hacer. El reenvío del encaminador y los servidores de detrás no cambian por un corte entre los balanceadores.',
+        'Sin latido, el pasivo no distingue entre un compañero muerto y un cable cortado; si toma la VIP con el activo aún vivo, dos equipos responden por 10.20.72.70: es el cerebro dividido. La detección automática por la VIP supone una comprobación que el enlace de latido existe precisamente para hacer. El reenvío del encaminador y los servidores de detrás no cambian por un corte entre los balanceadores.',
     },
     {
+      choiceExplanations: [
+        "El reparto simultáneo del trabajo caracteriza al modelo activo-activo para el servicio considerado.",
+        "El nodo de espera necesita saber cuándo debe asumir el servicio. Precisamente por eso importa detectar el estado del activo.",
+        "Dos nodos pueden configurarse de ambas maneras. Fíjate en qué hacen en condiciones normales.",
+        "Un nodo mantiene el servicio y otro queda preparado para relevarlo. El rasgo diferencial es el papel habitual del suplente.",
+      ],
       id: 'op4m1q7',
       domain: 'Balanceo y alta disponibilidad',
       prompt: 'Según la documentación de Microsoft sobre clústeres de conmutación por error, ¿qué describe un clúster activo-pasivo frente a uno activo-activo?',
@@ -381,9 +405,15 @@ los dos puntos únicos de fallo.`,
       ],
       answer: 3,
       explain:
-        'Microsoft describe el activo-pasivo como nodos activos más nodos en espera, menos eficiente pero más simple y predecible. La primera opción es la definición de activo-activo, que es la confusión que se busca. El nodo en espera necesita el latido precisamente para saber cuándo relevar, y la diferencia está en cómo trabajan los nodos, no en cuántos son.',
+        'Microsoft describe el activo-pasivo como nodos activos más nodos en espera, menos eficiente pero más simple y predecible. La descripción del reparto simultáneo es la definición de activo-activo, que es la confusión que se busca. El nodo en espera necesita el latido precisamente para saber cuándo relevar, y la diferencia está en cómo trabajan los nodos, no en cuántos son.',
     },
     {
+      choiceExplanations: [
+        "Un fallo de sala o de la única conexión deja fuera a ambos. La disponibilidad de extremo a extremo debe incluir las dependencias comunes.",
+        "99,8001 % resulta de exigir que ambos equipos funcionen. La redundancia ideal usa el complemento de la caída simultánea.",
+        "La cifra podría describir los dos aparatos bajo independencia. Al usuario también le hace falta llegar al servicio por la línea compartida.",
+        "Un nodo de reserva también proporciona redundancia. Evalúa si puede asumir el servicio y qué causas de fallo comparte con el principal.",
+      ],
       id: 'op4m1q8',
       domain: 'Balanceo y alta disponibilidad',
       prompt:

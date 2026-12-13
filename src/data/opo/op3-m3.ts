@@ -333,6 +333,12 @@ SVI
         'En la RFC 2132 §9.6 el valor 4 es DHCPDECLINE, con el que el cliente avisa de que la dirección ya está en uso. DHCPACK tienta porque es el cuarto mensaje de DORA, pero su valor es el 5: la numeración no sigue el orden del intercambio. DHCPNAK es el 6 y DHCPRELEASE el 7.',
     },
     {
+      choiceExplanations: [
+        "El campo giaddr contiene la dirección del intermediario. El servidor responde a 10.20.10.1 por UDP 67 y el intermediario se ocupa del tramo final.",
+        "La difusión puede ser apropiada en la red del cliente. El enunciado pregunta por el tramo anterior, desde el servidor hasta el relay.",
+        "yiaddr contiene la propuesta para el cliente. No desplaza a giaddr cuando este identifica un intermediario.",
+        "Has identificado bien la dirección. El puerto 68 corresponde al cliente, mientras el relay recibe la oferta del servidor en el 67.",
+      ],
       id: 'op3m3q3',
       domain: 'Servicios de red',
       prompt:
@@ -348,6 +354,12 @@ SVI
         'La RFC 2131 §4.1 dice que, si giaddr no es cero, el servidor responde al puerto 67 del relay que figura en ese campo; es el relay quien entrega luego la respuesta al cliente. La difusión al 68 es lo que haría un servidor en la misma subred con el bit BROADCAST activo y sin relay. El puerto 68 es el del cliente, no el del relay.',
     },
     {
+      choiceExplanations: [
+        "La información sobre el circuito de acceso procede del intermediario que conoce la conexión. El cliente no aporta esa descripción en este intercambio.",
+        "El servidor puede devolver la información que recibe. Quien la incorpora inicialmente es el relay al reenviar la solicitud.",
+        "La primera parte es correcta. El relay retira la opción de la respuesta, por lo que el cliente no la conserva con su concesión.",
+        "Sigue la opción en ambos sentidos. El intermediario añade el contexto, el servidor compatible lo devuelve sin modificar y el intermediario lo quita antes de entregar la respuesta.",
+      ],
       id: 'op3m3q4',
       domain: 'Servicios de red',
       prompt: '¿Qué afirmación sobre la opción 82, «Relay Agent Information» (RFC 3046), es correcta?',
@@ -359,9 +371,15 @@ SVI
       ],
       answer: 3,
       explain:
-        'El relay inserta la opción 82, con subopciones como Agent Circuit ID (1) y Agent Remote ID (2); el servidor la puede usar para su política y la devuelve sin cambios, y el relay la retira antes de entregar la respuesta, de modo que el cliente nunca la ve. La tercera opción tienta porque acierta quién la añade, pero falla en el final. Un cliente que la trajera por un circuito no confiable vería su paquete descartado.',
+        'El relay inserta la opción 82, con subopciones como Agent Circuit ID (1) y Agent Remote ID (2); el servidor la puede usar para su política y la devuelve sin cambios, y el relay la retira antes de entregar la respuesta, de modo que el cliente nunca la ve. La entrega de la opción al cliente tienta porque acierta quién la añade, pero falla en el final. Un cliente que la trajera por un circuito no confiable vería su paquete descartado.',
     },
     {
+      choiceExplanations: [
+        "Time Server parece una traducción exacta, pero identifica el servicio horario del protocolo Time de la RFC 868.",
+        "La opción 42 comunica una lista de servidores NTP. Es la adecuada para anunciar ambas direcciones sin configurar cada impresora a mano.",
+        "Domain Name indica el dominio que debe utilizar el cliente para resolver nombres. No anuncia una fuente de tiempo.",
+        "Domain Search proporciona sufijos para completar nombres. Resolver un nombre y elegir dónde sincronizar el reloj son tareas distintas.",
+      ],
       id: 'op3m3q5',
       domain: 'Servicios de red',
       prompt:

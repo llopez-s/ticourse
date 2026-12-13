@@ -352,7 +352,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       ],
       answer: 2,
       explain:
-        'La RFC 4364 §4.1 y §4.2 fijan un RD de 8 bytes (Type de 2 y Value de 6) que, con los 4 bytes de la IPv4, forma una dirección VPN-IPv4 de 12 bytes. La última opción tienta por el tamaño correcto, pero el RD no identifica la VPN de destino: eso lo hacen los Route Targets.',
+        'La RFC 4364 §4.1 y §4.2 fijan un RD de 8 bytes (Type de 2 y Value de 6) que, con los 4 bytes de la IPv4, forma una dirección VPN-IPv4 de 12 bytes. La atribución al RD de la selección de VPN tienta por el tamaño correcto, pero el RD no identifica la VPN de destino: eso lo hacen los Route Targets.',
     },
     {
       id: 'op2m5q2',

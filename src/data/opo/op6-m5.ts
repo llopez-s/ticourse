@@ -232,6 +232,12 @@ export const OP6_M5: Module = {
   ],
   quiz: [
     {
+      choiceExplanations: [
+        "El plazo de referencia del artículo 33 empieza al tener constancia, no necesariamente al ocurrir el incidente. El RGPD tampoco establece aquí un día como máximo general.",
+        "Si procede notificar, se actúa sin demora indebida y, si es posible, dentro de 72 horas desde que se conoce la violación. Si es improbable que exista riesgo para las personas, opera la excepción.",
+        "Un mes y la posible ampliación corresponden al ejercicio de derechos. Identifica antes si el destinatario es un ciudadano o la autoridad de control.",
+        "La urgencia es correcta, pero falta la referencia de 72 horas. Si se supera al notificar hay que explicar la demora.",
+      ],
       id: 'op6m5q1',
       domain: 'ENS y normativa',
       prompt:
@@ -247,6 +253,12 @@ export const OP6_M5: Module = {
         'El artículo 33 fija las 72 horas y las cuenta desde que el responsable tiene constancia, no desde que ocurrió la violación; si notifica más tarde, debe explicar los motivos. El mes prorrogable dos meses es el plazo del artículo 12 para responder a los derechos, y «sin dilación indebida» sin más es el criterio del artículo 34 para avisar a los afectados.',
     },
     {
+      choiceExplanations: [
+        "Antes de aplicar los límites generales de multa, comprueba si el responsable pertenece a los sujetos del artículo 77. El supuesto identifica un consorcio público.",
+        "El régimen especial no consiste en aplicar un descuento porcentual. Cambia la respuesta sancionadora para las entidades incluidas.",
+        "La autoridad declara la infracción y determina las medidas que correspondan para corregir sus efectos. Que no haya multa no elimina la obligación de corregir.",
+        "La Administración sigue sometida a control. Una resolución que declara la infracción tiene efectos aunque no imponga una sanción económica.",
+      ],
       id: 'op6m5q2',
       domain: 'ENS y normativa',
       prompt:
@@ -259,9 +271,15 @@ export const OP6_M5: Module = {
       ],
       answer: 2,
       explain:
-        'Los consorcios están en el artículo 77.1.j, y el 77.2 ordena dictar una resolución que declara la infracción y fija medidas, excluyendo la del artículo 58.2.i del RGPD, que es imponer una multa. La primera opción aplica el régimen general del artículo 83. Y no hay archivo: la infracción se declara, puede proponer actuaciones disciplinarias y se comunica al Defensor del Pueblo.',
+        'Los consorcios están en el artículo 77.1.j, y el 77.2 ordena dictar una resolución que declara la infracción y fija medidas, excluyendo la del artículo 58.2.i del RGPD, que es imponer una multa. La respuesta que propone una multa aplica el régimen general del artículo 83. Y no hay archivo: la infracción se declara, puede proponer actuaciones disciplinarias y se comunica al Defensor del Pueblo.',
     },
     {
+      choiceExplanations: [
+        "La norma tributaria obliga a realizar las retenciones. Para los datos necesarios para cumplir ese deber, el artículo 6.1.c aporta la base jurídica.",
+        "Existe una obligación concreta y no hace falta ponderar un interés propio. Además, el interés legítimo tiene límites para las autoridades que ejercen sus funciones.",
+        "El empleado no puede dejar sin efecto una obligación tributaria retirando su permiso. Identifica si existe una elección real.",
+        "La información salarial no es por sí sola una categoría especial del artículo 9. La pregunta pide la base del artículo 6 para cumplir el deber fiscal.",
+      ],
       id: 'op6m5q3',
       domain: 'ENS y normativa',
       prompt:
@@ -277,6 +295,12 @@ export const OP6_M5: Module = {
         'Cuando una ley impone el tratamiento, la base es la obligación legal de la letra c), que el artículo 8.1 de la LOPDGDD exige apoyar en una norma de Derecho de la Unión Europea o en una norma con rango de ley (el rango de ley como única vía es del 8.2, para la misión de interés público). El interés legítimo tienta, pero el artículo 6 no lo admite para las autoridades públicas en el ejercicio de sus funciones. El consentimiento no es adecuado cuando la ley obliga, y el artículo 9 regula categorías especiales, no bases de licitud.',
     },
     {
+      choiceExplanations: [
+        "El ejercicio de derechos de protección de datos tiene su regla específica. No basta trasladar un plazo de otro trámite administrativo.",
+        "El artículo 12.3 emplea meses desde la recepción. No sustituye el primer mes por una cantidad fija de días hábiles.",
+        "Se está solicitando acceso al responsable del tratamiento. Una eventual reclamación ante la autoridad abriría un procedimiento distinto.",
+        "El plazo inicial es un mes desde la recepción. La complejidad o el volumen pueden justificar otros dos, avisando y motivando la ampliación dentro del primer mes.",
+      ],
       id: 'op6m5q4',
       domain: 'ENS y normativa',
       prompt:
@@ -292,6 +316,12 @@ export const OP6_M5: Module = {
         'El artículo 12 del RGPD exige responder sin dilación indebida y en todo caso en un mes, prorrogable otros dos meses, y si no va a actuar debe informar a más tardar al mes. Ni los diez ni los quince días hábiles son el plazo del RGPD; los seis meses son el plazo de la AEPD para resolver una reclamación por derechos no atendidos (art. 64 LOPDGDD).',
     },
     {
+      choiceExplanations: [
+        "No hay un mínimo de plantilla para este supuesto. El dato que activa la obligación es el carácter de organismo público.",
+        "La observación sistemática y los tratamientos a gran escala son otros supuestos de designación. No anulan el criterio independiente de autoridad pública.",
+        "El artículo 37 incluye a las autoridades y organismos públicos con la excepción judicial indicada. El plazo español de diez días para comunicar la designación procede del artículo 34.3 de la LOPDGDD.",
+        "Las funciones de seguridad del ENS y las del delegado son distintas. No existe designación automática y hay que evitar conflictos de intereses.",
+      ],
       id: 'op6m5q5',
       domain: 'ENS y normativa',
       prompt:
@@ -307,6 +337,12 @@ export const OP6_M5: Module = {
         'El artículo 37.1.a hace obligatorio el DPD en autoridades y organismos públicos, con la única excepción de los tribunales en ejercicio de su función judicial, y el artículo 34 de la LOPDGDD exige comunicar la designación en diez días. Los 250 empleados son la excepción del registro de actividades (art. 30.5). Ninguna norma atribuye la función al responsable de la seguridad; en el Consorcio son figuras distintas.',
     },
     {
+      choiceExplanations: [
+        "Las 72 horas se refieren a la autoridad de control cuando procede notificar. La comunicación a las personas afectadas se analiza por separado en el artículo 34.",
+        "Si el cifrado aplicado hace ininteligibles los datos para terceros y la clave sigue protegida, cabe la excepción de comunicación individual. Hay que documentar la violación y valorar por separado otros riesgos.",
+        "La comunicación pública responde a un esfuerzo desproporcionado para contactar individualmente cuando hay que comunicar. No se activa automáticamente por el robo.",
+        "El delegado puede asesorar. La decisión corresponde al responsable conforme al riesgo y las excepciones legales, sin esperar una petición del delegado.",
+      ],
       id: 'op6m5q6',
       domain: 'ENS y normativa',
       prompt:
@@ -322,6 +358,12 @@ export const OP6_M5: Module = {
         'El artículo 34.3 exime de comunicar a los interesados cuando los datos estaban protegidos con medidas como el cifrado, y el 33.5 obliga a documentar todas las violaciones. Las 72 horas son el plazo de notificación a la autoridad (art. 33), no a los afectados. La comunicación pública solo sustituye a la individual cuando avisar uno a uno exigiría un esfuerzo desproporcionado.',
     },
     {
+      choiceExplanations: [
+        "La referencia española del artículo 7 es catorce años para basar el tratamiento en el consentimiento propio. Comprueba si una ley exige asistencia para el acto concreto.",
+        "El RGPD toma dieciséis como referencia para determinados servicios en línea, pero permite que la legislación nacional rebaje el umbral. El enunciado especifica España.",
+        "Trece es el límite inferior que permite el artículo 8 del RGPD a los Estados en ese contexto. No es el umbral elegido en España.",
+        "La mayoría de edad civil no es el criterio general del artículo 7. Distingue el consentimiento para datos de la capacidad para celebrar otros actos.",
+      ],
       id: 'op6m5q7',
       domain: 'ENS y normativa',
       prompt:
@@ -337,6 +379,12 @@ export const OP6_M5: Module = {
         'El artículo 7 de la LOPDGDD fija la edad en los mayores de catorce años. Dieciséis es la regla general del artículo 8 del RGPD, que los Estados pueden bajar hasta un mínimo de trece; España la ha fijado en catorce. Por debajo de esa edad, el consentimiento se rige por el artículo 7.2 de la LOPDGDD, y los titulares de la patria potestad podrán ejercitar los derechos del menor (art. 12.6).',
     },
     {
+      choiceExplanations: [
+        "El proveedor debe evaluar riesgos, pero su carácter privado no borra los requisitos asociados al servicio contratado por la Administración.",
+        "Una norma de gestión puede complementar los controles exigibles. Una certificación no desplaza por sí sola las exigencias del ENS.",
+        "La Administración conserva responsabilidades y el encargado también tiene obligaciones propias. Externalizar nóminas no elimina las medidas de seguridad.",
+        "La disposición adicional primera vincula las medidas del servicio a las de la Administración de origen. Comprueba el alcance del contrato y los sistemas que tratan esos datos.",
+      ],
       id: 'op6m5q8',
       domain: 'ENS y normativa',
       prompt:
@@ -349,7 +397,7 @@ export const OP6_M5: Module = {
       ],
       answer: 3,
       explain:
-        'La disposición adicional primera obliga al tercero que presta un servicio por concesión, encomienda o contrato a aplicar las medidas de la administración de origen, ajustadas al ENS. La primera opción tienta porque el artículo 32 del RGPD parte del riesgo, pero en el sector público la LOPDGDD concreta esas medidas con el ENS. Además, como encargado, la empresa tiene sus propias obligaciones del artículo 28 del RGPD.',
+        'La disposición adicional primera obliga al tercero que presta un servicio por concesión, encomienda o contrato a aplicar las medidas de la administración de origen, ajustadas al ENS. La propuesta de usar solo el análisis del proveedor tienta porque el artículo 32 del RGPD parte del riesgo, pero en el sector público la LOPDGDD concreta esas medidas con el ENS. Además, como encargado, la empresa tiene sus propias obligaciones del artículo 28 del RGPD.',
     },
   ],
 };

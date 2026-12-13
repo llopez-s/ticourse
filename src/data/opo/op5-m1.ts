@@ -393,6 +393,12 @@ Respuesta
   ],
   quiz: [
     {
+      choiceExplanations: [
+        "Que una clase sea auxiliar no la deja fuera de las restricciones del esquema. Comprueba qué admite la regla de contenido aplicable.",
+        "En el modelo de la RFC 4512, la regla de contenido determina las clases auxiliares permitidas. Su ausencia no concede permiso general.",
+        "La clase estructural da identidad a la entrada en el esquema. Una auxiliar aporta atributos dentro de lo permitido, sin sustituirla.",
+        "La herencia y las reglas de contenido son comprobaciones distintas. Derivar de la clase superior no resuelve la falta de autorización en el esquema.",
+      ],
       id: 'op5m1q1',
       domain: 'Identidad corporativa',
       prompt:
@@ -405,9 +411,15 @@ Respuesta
       ],
       answer: 1,
       explain:
-        'La RFC 4512 §2.4.3 dice que las auxiliares pueden cambiar con el tiempo, pero solo las que permita la regla de contenido de la clase estructural; si no hay regla, ninguna. Por eso tienta la primera opción: es verdad a medias. La clase estructural no puede cambiar (§2.4.2), y derivar de `top` no da permiso.',
+        'La RFC 4512 §2.4.3 dice que las auxiliares pueden cambiar con el tiempo, pero solo las que permita la regla de contenido de la clase estructural; si no hay regla, ninguna. Por eso tienta la posibilidad de añadir clases sin restricciones: es verdad a medias. La clase estructural no puede cambiar (§2.4.2), y derivar de `top` no da permiso.',
     },
     {
+      choiceExplanations: [
+        "La coma entre el apellido y el nombre se interpretaría como separador de componentes. Hay que representar esa coma como parte del valor.",
+        "La coma está protegida, pero los componentes se han escrito al revés. La cadena de la RFC 4514 comienza por la entrada más específica.",
+        "Las comillas y los puntos y coma recuerdan otras convenciones. Aquí los componentes se separan por comas y se protege la coma literal.",
+        "Empieza por el CN de la persona y continúa por las unidades y el dominio. La barra inversa ante la coma de Ruiz conserva el nombre completo en un solo valor.",
+      ],
       id: 'op5m1q2',
       domain: 'Identidad corporativa',
       prompt:

@@ -256,6 +256,12 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
   ],
   quiz: [
     {
+      choiceExplanations: [
+        "El acceso conecta los equipos finales. Puede haber acceso enrutado, pero la pregunta se refiere al modelo tradicional de campus con acceso de capa 2.",
+        "El núcleo transporta tráfico entre bloques. Conviene que reciba rutas ya resumidas para no depender de cada cambio local.",
+        "La distribución agrega los conmutadores de acceso. En el diseño descrito delimita el dominio de capa 2 y permite anunciar prefijos resumidos hacia el núcleo.",
+        "Que existan variantes no elimina la función de referencia. Identifica el diseño jerárquico concreto antes de elegir la frontera.",
+      ],
       id: 'op2m1q1',
       domain: 'Infraestructuras de comunicaciones',
       prompt:
@@ -287,6 +293,12 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'La guía de Cisco presenta el diseño de dos niveles (núcleo colapsado) como adecuado para LAN pequeñas y recomienda núcleo dedicado cuando hay **al menos tres** distribuciones; la sede tiene un único bloque de distribución. Decir que sin núcleo el modelo no vale es el error tentador: la propia guía admite que un edificio se apañe con acceso y distribución. Pasar la distribución a capa 2 rompería la frontera capa 2 / capa 3 y agrandaría los dominios de fallo.',
     },
     {
+      choiceExplanations: [
+        "48/40 da 1,2 antes de la avería. Actualiza el número de enlaces operativos antes de dividir.",
+        "48/10 supone que solo funciona una subida. Ha caído una de cuatro, así que quedan tres.",
+        "30/48 expresa la fracción de capacidad disponible. La sobresuscripción se expresa en sentido inverso.",
+        "Hay 48 × 1 Gbit/s de acceso y quedan 3 × 10 Gbit/s de subida. La relación es 48/30 = 1,6 a uno.",
+      ],
       id: 'op2m1q3',
       domain: 'Infraestructuras de comunicaciones',
       cognitiveLevel: 'apply',
@@ -318,6 +330,12 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'La guía de Cisco (valor del fabricante, no norma) habla de hasta **20:1** en el acceso y hasta **4:1** entre distribución y núcleo: cuanto más arriba, menos sobresuscripción, porque cada enlace agrega más usuarios. Invertir las cifras es la trampa. La RFC 7938 da la fórmula N/M para un Clos de CPD, no unos valores para un campus, y la sobresuscripción es una decisión consciente, no un error.',
     },
     {
+      choiceExplanations: [
+        "La conectividad con todas las espinas aporta caminos. La capacidad agregada de esos caminos sigue limitada por los 16 enlaces.",
+        "16/48 mide qué proporción de las bajadas puede salir a plena velocidad. Para expresar sobresuscripción se invierte el cociente.",
+        "ECMP distribuye flujos entre caminos de igual coste. Repartir bien la carga no multiplica la capacidad de los enlaces.",
+        "Como las velocidades coinciden, basta dividir 48 bajadas por 16 subidas. Por cada unidad de capacidad ascendente hay tres de demanda potencial.",
+      ],
       id: 'op2m1q5',
       domain: 'Infraestructuras de comunicaciones',
       cognitiveLevel: 'apply',
@@ -334,6 +352,12 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'La RFC 7938 (§3.2.2) llama N a los puertos de bajada y M a los de subida: la red es sin bloqueo si M ≥ N; si no, la sobresuscripción es **N/M**, aquí 48/16 = **3:1**. Conectar cada hoja a todas las espinas y repartir con ECMP da caminos de igual coste, pero no crea capacidad: con 16 puertos de subida no caben 48 de bajada a plena carga. El 1:3 es la fracción al revés.',
     },
     {
+      choiceExplanations: [
+        "Mezclar protocolos exigiría tratar la frontera entre ambos. La propuesta estudiada busca simplificar el encaminamiento interno del CPD.",
+        "La RFC 7938 presenta un diseño con EBGP y números de sistema autónomo privados. El intervalo mostrado es el de 16 bits, no el único intervalo privado existente.",
+        "Un único sistema autónomo con reflectores corresponde a otro diseño. La pista es que las sesiones se plantean entre sistemas autónomos.",
+        "Una topología regular también sufre fallos y ampliaciones. El encaminamiento dinámico permite adaptar los caminos disponibles.",
+      ],
       id: 'op2m1q6',
       domain: 'Infraestructuras de comunicaciones',
       prompt:

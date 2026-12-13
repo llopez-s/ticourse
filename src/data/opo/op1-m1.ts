@@ -247,6 +247,12 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
         'Con máscara /24, 10.20.72.10 no pertenece a la subred 10.20.10.0, así que el puesto entrega la trama a su puerta de enlace: MAC de destino la del encaminador e IP de destino la del servidor, que no cambia en todo el trayecto. La opción con la MAC del servidor tienta porque sería la correcta si ambos equipos estuvieran en la misma subred. La MAC de difusión solo se usa en la petición ARP previa, no en el paquete de datos.',
     },
     {
+      choiceExplanations: [
+        "185 es el desplazamiento del segundo fragmento. Dos cargas de 1480 suman 2960 y quedan 20 bytes de los 2980 originales.",
+        "La MTU incluye la cabecera. Además, el desplazamiento cuenta grupos de ocho bytes de datos, no bytes totales del paquete.",
+        "2960 es el inicio del último fragmento expresado en bytes. Divide por ocho antes de escribir el campo de desplazamiento.",
+        "De 3000 resta 20 de cabecera. Los 2980 bytes de datos se reparten en 1480, 1480 y 20. El último empieza en (1480 + 1480) / 8 = 370.",
+      ],
       id: 'op1m1q3',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -262,6 +268,12 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
         'El datagrama lleva 2980 bytes de datos y en cada fragmento caben 1480 (1500 menos 20 de cabecera), así que salen tres fragmentos con 1480, 1480 y 20 bytes de datos. El desplazamiento se expresa en unidades de 8 bytes: el tercero empieza en el byte 2960, y 2960 / 8 = 370. Dos fragmentos es el error típico de dividir 3000 entre 1500 sin descontar la cabecera que repite cada fragmento, y 2960 olvida la unidad de 8 bytes.',
     },
     {
+      choiceExplanations: [
+        "Si el equipo bloqueara todo el tránsito en esa ruta, tampoco llegarían las sondas a los saltos posteriores.",
+        "Distingue reenviar tráfico de contestar al propio diagnóstico. Que los saltos posteriores respondan es compatible con limitar las respuestas ICMP del tercero.",
+        "Para sospechar de la MTU haría falta información sobre tamaños. Un silencio intermedio por sí solo no demuestra fragmentación.",
+        "El estado de un puerto final puede afectar a la última respuesta. El silencio que hay que explicar está en un salto intermedio.",
+      ],
       id: 'op1m1q4',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -274,9 +286,15 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
       ],
       answer: 1,
       explain:
-        'Las sondas con TTL 4 y 5 tienen que atravesar el salto 3 para llegar a donde se agotan, así que ese encaminador reenvía tráfico; lo único que falta es su propio mensaje de tiempo excedido, que puede estar filtrado o limitado. La primera opción es la que tienta, pero si el salto 3 lo descartara todo tampoco responderían los saltos posteriores. Un puerto UDP cerrado en el destino es justo lo que espera el traceroute clásico para saber que ha llegado.',
+        'Las sondas con TTL 4 y 5 tienen que atravesar el salto 3 para llegar a donde se agotan, así que ese encaminador reenvía tráfico; lo único que falta es su propio mensaje de tiempo excedido, que puede estar filtrado o limitado. La hipótesis de un bloqueo total es la que tienta, pero si el salto 3 lo descartara todo tampoco responderían los saltos posteriores. Un puerto UDP cerrado en el destino es justo lo que espera el traceroute clásico para saber que ha llegado.',
     },
     {
+      choiceExplanations: [
+        "Se han copiado los dos valores iniciales. Cada SYN consume una posición aunque no transporte datos de aplicación.",
+        "El cliente ya avanzó una posición, pero también debe confirmar el SYN del servidor. ACK indica qué espera recibir después.",
+        "El cliente sigue en 1000 + 1 y espera del servidor 5000 + 1. Separa el contador propio del próximo byte esperado del otro extremo.",
+        "Los incrementos son correctos pero están intercambiados. Identifica quién envía el tercer segmento antes de asignar seq y ack.",
+      ],
       id: 'op1m1q5',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -289,9 +307,15 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
       ],
       answer: 2,
       explain:
-        'El SYN consume un número de secuencia en cada sentido: el cliente sigue en 1001 y acusa el SYN del servidor pidiendo el byte 5001. La opción con ack = 5000 tienta a quien piensa que un segmento sin datos no gasta numeración, pero el acuse siempre indica el siguiente byte esperado. La última opción invierte los papeles: esos serían los números vistos desde el servidor.',
+        'El SYN consume un número de secuencia en cada sentido: el cliente sigue en 1001 y acusa el SYN del servidor pidiendo el byte 5001. La opción con ack = 5000 tienta a quien piensa que un segmento sin datos no gasta numeración, pero el acuse siempre indica el siguiente byte esperado. La combinación seq = 5001 y ack = 1001 invierte los papeles: esos serían los números vistos desde el servidor.',
     },
     {
+      choiceExplanations: [
+        "Los cuatro campos ocupan 16 bits cada uno. En total son 64 bits, es decir, 8 bytes, incluida la longitud que abarca cabecera y datos.",
+        "Los números de secuencia y la ventana corresponden a TCP. Su cabecera mínima de 20 bytes suele provocar esta confusión.",
+        "Acertar el tamaño no basta. El tercer campo de UDP indica longitud y no ordena los datagramas.",
+        "El TTL pertenece a la cabecera IPv4. No lo sumes de nuevo al calcular el tamaño de la cabecera de transporte.",
+      ],
       id: 'op1m1q6',
       domain: 'Redes de comunicaciones',
       prompt: '¿Qué afirmación sobre la cabecera de UDP es correcta?',
@@ -303,9 +327,15 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
       ],
       answer: 0,
       explain:
-        'La cabecera de UDP (RFC 768) tiene cuatro campos de 16 bits: los dos puertos, la longitud y la suma de comprobación, 8 bytes en total. La tercera opción tienta porque acierta el tamaño, pero UDP no numera nada: los números de secuencia y la ventana son de TCP, cuya cabecera mínima es de 20 bytes. El TTL pertenece a la cabecera IP, no a la de transporte.',
+        'La cabecera de UDP (RFC 768) tiene cuatro campos de 16 bits: los dos puertos, la longitud y la suma de comprobación, 8 bytes en total. La descripción con ocho bytes y secuencia tienta porque acierta el tamaño, pero UDP no numera nada: los números de secuencia y la ventana son de TCP, cuya cabecera mínima es de 20 bytes. El TTL pertenece a la cabecera IP, no a la de transporte.',
     },
     {
+      choiceExplanations: [
+        "443 sí pertenece al intervalo de sistema. Se está preguntando por el otro extremo de la conversación, el puerto 51514.",
+        "El intervalo de usuario termina en 49151. Compara ese límite con el número del puerto de origen.",
+        "Un puerto sin asignación permanente a un servicio puede utilizarse temporalmente. No confundas asignación con uso.",
+        "51514 está entre 49152 y 65535. Reconoce el intervalo de IANA y distingue el puerto temporal del cliente del puerto de servicio.",
+      ],
       id: 'op1m1q7',
       domain: 'Redes de comunicaciones',
       prompt:
@@ -321,6 +351,12 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
         'El 51514 es mayor que 49152, de modo que cae en el rango dinámico o privado, el que la IANA reserva para los puertos efímeros que elige el cliente. El rango registrado tienta porque también son «puertos altos», pero termina en 49151. El 443 del servidor sí es un puerto bien conocido.',
     },
     {
+      choiceExplanations: [
+        "La división tendría sentido si se permitiera fragmentar. Comprueba el indicador DF antes de calcular tamaños.",
+        "1500 supera 1400 y DF prohíbe dividir el paquete. El aviso esperado es ICMP tipo 3, código 4, que permite al origen ajustar el tamaño.",
+        "Un tipo 11 informa de tiempo excedido, por ejemplo si el TTL llega a cero. Aquí el límite que se supera son bytes por enlace.",
+        "El encaminador debe respetar la indicación del origen. No puede anular DF para hacer caber el paquete.",
+      ],
       id: 'op1m1q8',
       domain: 'Redes de comunicaciones',
       prompt:

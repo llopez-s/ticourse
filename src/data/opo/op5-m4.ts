@@ -418,6 +418,12 @@ export const OP5_M4: Module = {
   ],
   quiz: [
     {
+      choiceExplanations: [
+        "El directorio de identidades en la nube puede ser el origen de las cuentas. Por sí solo no proporciona la unión tradicional y los servicios LDAP que se piden.",
+        "Domain Services ofrece un dominio administrado con los servicios clásicos de directorio. La pista es que la entidad no mantiene los controladores.",
+        "Connect Sync transmite información entre directorios. Copiar identidades no crea un dominio administrado para las aplicaciones.",
+        "Cloud Sync también se ocupa de sincronización. Que su administración esté en la nube no lo convierte en un servicio de dominio.",
+      ],
       id: 'op5m4q1',
       domain: 'Identidad corporativa',
       prompt:
