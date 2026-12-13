@@ -335,7 +335,7 @@ export default function QuizEngine({
                   </summary>
                   <ul lang={questionLang(r.q)} className="space-y-2">
                     {choiceOrders.get(r.q.id)!.map(i => (
-                      <li key={i}><strong>{r.q.choices[i]}:</strong> {r.q.choiceExplanations?.[i]}</li>
+                      <li key={i}><strong>{md(r.q.choices[i])}:</strong> {md(r.q.choiceExplanations![i])}</li>
                     ))}
                   </ul>
                 </details>
