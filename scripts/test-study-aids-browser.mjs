@@ -86,6 +86,26 @@ async function coldRoute(width, track, route) {
       const search = page.getByRole('textbox', { name: 'Buscar término en el glosario' });
       const count = page.getByText(/^\d+ términos$/);
       const all = Number.parseInt(await count.textContent(), 10);
+
+      if (mode === 'despues' && track === 'opo' && width === 390) {
+        const cdp = await context.newCDPSession(page);
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+        await search.pressSequentially('DN y RDN');
+        assert.equal(await search.inputValue(), 'DN y RDN', 'Keyboard entry lost characters');
+        await page.waitForURL(/glossary\?q=DN\+y\+RDN$/);
+        await page.getByText('1 término', { exact: true }).waitFor();
+        await page.getByText(/^El RDN nombra una entrada/).waitFor();
+        await page.goto(new URL('#/glossary?q=Kerberos', base).href);
+        await page.locator('input[value="Kerberos"]').waitFor();
+        await page.goBack();
+        await page.locator('input[value="DN y RDN"]').waitFor();
+        await page.getByText(/^El RDN nombra una entrada/).waitFor();
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+        await cdp.detach();
+        await search.clear();
+        await page.getByText(all + ' términos', { exact: true }).waitFor();
+      }
+
       const firstSection = page.getByRole('button', { name: 'S1', exact: true });
       await firstSection.click();
       await page.getByText(all + ' términos', { exact: true }).waitFor({ state: 'hidden' });
@@ -117,10 +137,5 @@ try {
   }
 } finally {
   await browser?.close();
-  if (server) {
-    await new Promise((resolve) => {
-      server.httpServer.close(resolve);
-      server.httpServer.closeAllConnections();
-    });
-  }
+  await server?.close();
 }
