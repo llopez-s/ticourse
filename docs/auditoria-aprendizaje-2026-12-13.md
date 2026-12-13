@@ -580,3 +580,15 @@ Fuentes contrastadas para este lote
 Con REVIEW_EVIDENCE=transport, scripts/check-quiz.cjs exige cobertura completa de ambas lecciones y coteja todas las parejas de opción y explicación después de barajar. Comprueba también el regreso al contenido y la conservación de una nota de una versión anterior.
 
 Validación local con 738 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Las 879 preguntas conservan enunciados, opciones, claves y objetivos. Cero errores estructurales. Coinciden los 275 recursos audiovisuales de la compilación. Se completaron 14 recorridos de Chromium y se revisaron las capturas de 390 y 1366 px.
+
+## Comprobación del catálogo en ambos sentidos
+
+En e28dfde4 se copiaron los archivos quiz y lesson de dist/assets a un directorio temporal, excluyendo quiz-op2m4. Solo en la copia de quiz-s1m1 se sustituyó GCTI-5 por GCTI-999. El comando node scripts/audit-feedback.mjs con la raíz de la copia aceptó 32 preguntas de la sección en vez de 40 y devolvió cero errores. Tras el cambio devuelve código 1 con 13 incidencias. Son siete defectos simulados, un quiz ausente y seis cambios de código que a la vez apuntan a un objetivo desconocido.
+
+Para reproducir el control en la revisión actual se ejecutan npm run build y node scripts/audit-feedback.mjs. El argumento opcional selecciona una raíz de compilación con carpeta assets. La comparación usa los datos fuente de la revisión desde la que se ejecuta. Para auditar otra versión hay que usar sus fuentes correspondientes. El script utiliza esbuild, ya instalado, para leer el catálogo en memoria. No modifica la aplicación, la configuración de publicación ni los datos del alumno.
+
+- Se consideran errores los archivos de lección o de quiz ausentes, sobrantes o repetidos, las preguntas discordantes, los objetivos alterados o inexistentes, las referencias de objetivos a lecciones ausentes y la mezcla de los códigos de SY0-701 con las lecciones opcionales de SY0-801.
+- Se marcan para revisión humana las relaciones entre preguntas y objetivos de otra lección, la falta de códigos y los objetivos disponibles solo como prosa de lección. Los resultados no prueban una correspondencia semántica. Las coincidencias de palabras y longitudes siguen siendo indicios.
+- El catálogo contiene 110 lecciones y 107 quizzes. Las tres lecciones sin quiz son s6m1, s6m2 y sp6m1. La comprobación de inventario se basa en los datos fuente y admite estas excepciones sin una lista fija. Los cuatro casos de regresión incluyen un reemplazo de pregunta sin alterar el recuento.
+
+Validación local con 742 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Se repitió el caso negativo después del build y se verificó la compilación real con cero errores. Coinciden los 275 recursos audiovisuales. Se completaron los 21 recorridos del quiz compartido y se inspeccionaron las capturas de 390 px de los tres itinerarios.

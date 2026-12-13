@@ -1,10 +1,15 @@
 // Run against npm run build output. Never imports the user's progress.
+import { build } from 'esbuild';
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const dir = resolve(process.argv[2] || 'dist', 'assets');
 const files = readdirSync(dir);
 const sections = {};
+const published = {
+  lessons: files.flatMap(file => /^lesson-(\D+\d+m\d+)-/.exec(file)?.[1] ?? []),
+  quizzes: [],
+};
 const errors = [], flags = [], texts = new Map();
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const generic = /does not meet the specific requirement/i;
@@ -14,8 +19,8 @@ for (const file of files.sort()) {
   const match = /^quiz-((\D+\d+)m\d+)-/.exec(file);
   if (!match) continue;
   const [,lesson,section] = match;
-  if (!files.some(f=>f.startsWith('lesson-'+lesson+'-'))) errors.push({lesson,issue:'missing lesson chunk'});
   const {default: bank} = await import(pathToFileURL(resolve(dir,file)));
+  published.quizzes.push({lesson, questions:bank});
   const stat = sections[section] ??= { questions:0, feedback:0, generic:0, positions:[] };
   for (const q of bank) {
     const report = (list, issue) => list.push({lesson,id:q.id,issue});
@@ -23,7 +28,6 @@ for (const file of files.sort()) {
     if (seen.has(q.id)) report(errors,'duplicate id');
     seen.add(q.id);
     if (!q.id.startsWith(lesson+'q')) report(flags,'nonstandard lesson link');
-    if (!q.objectiveIds?.length) report(flags,'no explicit objective');
     if (!q.choices[q.answer]?.trim()) report(errors,'missing answer');
     const choices = q.choices.map(normalize);
     if (new Set(q.choices.map(s=>s.trim())).size !== choices.length) report(errors,'duplicate choices');
@@ -62,7 +66,16 @@ for (const file of files.sort()) {
     }
   }
 }
-if (!seen.size) throw Error('No quiz chunks found');
+// Build the checker in memory only. Its source catalog never reaches the app.
+const { outputFiles } = await build({
+  entryPoints: [fileURLToPath(new URL('../src/data/feedbackReferences.ts', import.meta.url))],
+  platform: 'node', format: 'cjs', bundle: true, write: false,
+});
+const compiled = { exports: {} };
+new Function('module', outputFiles[0].text)(compiled);
+const references = compiled.exports.checkReferences(published);
+errors.push(...references.errors);
+flags.push(...references.flags);
 for (const [section,s] of Object.entries(sections)) {
   if (s.questions>=20 && Math.max(...s.positions.filter(Boolean))>s.questions*.55) flags.push({section,issue:'answer distribution'});
 }

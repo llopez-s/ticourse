@@ -94,6 +94,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Evidencia en GCTI | [#206](https://github.com/llopez-s/ticourse/pull/206) | [b87320d2](https://github.com/llopez-s/ticourse/commit/b87320d2) | [49144355715](https://github.com/llopez-s/ticourse/actions/runs/49144355715) |
 | Identidad y permisos | [#207](https://github.com/llopez-s/ticourse/pull/207) | [3e8f5140](https://github.com/llopez-s/ticourse/commit/3e8f5140) | [49146276083](https://github.com/llopez-s/ticourse/actions/runs/49146276083) |
 | Títulos de vídeo | [#208](https://github.com/llopez-s/ticourse/pull/208) | [3101435e](https://github.com/llopez-s/ticourse/commit/3101435e) | [49147906790](https://github.com/llopez-s/ticourse/actions/runs/49147906790) |
+| Redes de operador | [#209](https://github.com/llopez-s/ticourse/pull/209) | [e28dfde4](https://github.com/llopez-s/ticourse/commit/e28dfde4) | [49149765373](https://github.com/llopez-s/ticourse/actions/runs/49149765373) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -168,7 +169,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #208 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #209 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -309,3 +310,11 @@ En la [captura anterior](lectura-local/sp4m8-review-1366.png) los dos enlaces de
 La PR #208 completó en Pages los 14 recorridos específicos y los 21 compartidos con siete anchos. En el siguiente lote la sección 2 de Redes pasa de 6 a 20 preguntas con correcciones por alternativa, sobre un total de 40. Las dos lecciones revisadas alcanzan 16/16 y el itinerario 103/264. Se han añadido 56 explicaciones, conservando las claves. Una compara el cálculo de la pérdida con la decisión de cambiar el tráfico de camino. Otra separa el aprendizaje de direcciones dentro de la sede de su distribución entre sedes.
 
 [SD-WAN en móvil](lectura-local/op2m4-review-390.png) · [Redes de operador en escritorio](lectura-local/op2m5-review-1366.png).
+
+## Control de referencias y preguntas ausentes
+
+La PR #209 superó los 14 recorridos en Pages para SD-WAN y redes de operador. Las dos lecciones tienen explicaciones por alternativa en 16 de 16 preguntas. La suite local pasó con 738 pruebas y una omitida. Se conservaron los 275 recursos audiovisuales y el contenido de preguntas, claves y opciones. La cobertura de Redes y ENS es de 103/264, la de GCTI de 93/251 y quedan 181 correcciones genéricas de Security+.
+
+En la siguiente revisión el auditor pasa a comparar la compilación con el catálogo de la misma versión. Ahora detecta incluso la ausencia de un quiz completo y los códigos ajenos al programa. Una copia de prueba con un quiz eliminado y seis objetivos alterados pasaba la validación anterior. El nuevo auditor la rechaza y acepta la compilación original.
+
+Las 180 preguntas sin código individual de GCTI se distribuyen entre las secciones 2, 3, 4 y 5 con 50, 46, 42 y 42 preguntas, respectivamente. Las 264 de Redes y las 56 del complemento SY0-801 tienen objetivos de lección que requieren comprobar la relación con cada pregunta. La ausencia de un código individual no demuestra que falte un propósito pedagógico. No se asignaron por aproximación códigos de otro programa.
