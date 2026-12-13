@@ -52,6 +52,7 @@ export default function App() {
     <HashRouter>
       <SecurityLearningHelpObserver />
       <Layout>
+        <Toasts />
         <Suspense fallback={<p role="status" className="p-6 text-cyan-200">Cargando recorrido…</p>}>
           <PageContent>
             <Routes>
@@ -82,7 +83,6 @@ export default function App() {
           </PageContent>
         </Suspense>
       </Layout>
-      <Toasts />
     </HashRouter>
   );
 }
