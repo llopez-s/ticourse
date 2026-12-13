@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { migrateProgress, receiveProfileReset, reconcilePersistedReset, useStore } from './store';
+import { migrateProgress, receiveProfileReset, reconcilePersistedReset, useStore, useToasts } from './store';
 import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { withStartupProfile } from '../startupProfile';
 import { useSyncStore } from './syncStore';
@@ -251,4 +251,31 @@ describe('supuestos y XP práctico (persist v4)', () => {
     expect(useStore.getState().practical).toEqual({});
     expect(useStore.getState().supuestos).toEqual({});
   });
+});
+
+it.each([
+  ['gcti', 74, 40, 'Por realizar el intento'],
+  ['gcti', 75, 100, 'Por superar el simulacro'],
+  ['opo', 69, 40, 'Por realizar el intento'],
+  ['opo', 70, 100, 'Por superar el simulacro'],
+  ['opo', 85, 100, 'Por superar el simulacro'],
+] as const)('labels exam XP separately from the grade for %s at %i%%', (track, pct, amount, sub) => {
+  reset();
+  useToasts.setState({ list: [] });
+  const result = { date: '2026-12-14', track, pct, total: 100, correct: pct, domains: {} };
+  useStore.getState().recordExam(result);
+  expect(useStore.getState().exams).toEqual([result]);
+  // The first pass at each milestone grants a separate one-time reward.
+  const bonus = pct >= 85 ? 250 : pct >= 75 ? 100 : 0;
+  expect(useStore.getState().xp).toBe(amount + bonus);
+  const titles = useToasts.getState().list.filter(t => t.kind === 'ach').map(t => t.title);
+  expect(titles.includes('Logro: Hito del 75 %')).toBe(pct >= 75);
+  expect(titles.includes('Logro: Hito del 85 %')).toBe(pct >= 85);
+  expect(useToasts.getState().list.find(t => t.kind === 'xp')).toMatchObject({ amount, sub });
+  useToasts.setState({ list: [] });
+  useStore.getState().recordExam(result);
+  expect(useStore.getState().xp).toBe(2 * amount + bonus);
+  expect(useToasts.getState().list.some(t => t.kind === 'ach')).toBe(false);
+  useToasts.setState({ list: [] });
+  reset();
 });

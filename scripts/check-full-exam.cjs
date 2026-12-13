@@ -25,6 +25,18 @@ async function run(browser,base,track,width){
       const r=el.getBoundingClientRect();
       return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
     }),track+' '+width+' result heading obscured');
+    const result=await page.locator('[data-quiz-result]').innerText();
+    assert.ok(result.includes('0 aciertos · 0 fallos · '+n+' en blanco'));
+    assert.ok(result.includes('Los XP te ayudan a subir de nivel y no cambian la nota.'));
+    assert.ok(result.includes('Aciertos por dominio'));
+    assert.equal(result.includes('antes de restar los fallos'),track==='opo');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage['intelforge-v1']).state.xp),40);
+    if(track==='gcti'){
+      const combo=page.locator('[data-quiz-result] span').filter({hasText:'combo máx'}).first();
+      // Emoji can use a separate font fragment on the same line.
+      const rects=await combo.evaluate(el=>Array.from(el.getClientRects(),r=>[r.top,r.bottom]));
+      assert.ok(rects.length && Math.max(...rects.map(r=>r[0]))<Math.min(...rects.map(r=>r[1])),JSON.stringify(rects));
+    }
     const rows=await page.evaluate(t=>JSON.parse(localStorage['alertopolis-errors-v1-'+t]).rows,track);
     assert.equal(rows.length,n);
     assert.equal(new Set(rows.map(m=>m.id)).size,n);
