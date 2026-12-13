@@ -260,8 +260,14 @@ export const OP6_M1: Module = {
         'El artículo 38, sobre los procedimientos de determinación de la conformidad',
       ],
       answer: 2,
+      choiceExplanations: [
+        'El artículo 3 añade las obligaciones relativas a los datos personales. Un servicio contratado también puede estar incluido aunque solo procese información pública.',
+        'El artículo 33 menciona proveedores privados al tratar los incidentes. Su apartado 7 precisa a quién notifican esos incidentes una vez dentro del ámbito del ENS.',
+        'El artículo 2 delimita el ámbito de aplicación. Busca en el contrato qué servicio o solución apoya el ejercicio de competencias de la entidad pública.',
+        'El artículo 38 explica cómo acreditar la conformidad. Para decidir si procede acreditarla hay que determinar antes si el sistema está incluido.',
+      ],
       explain:
-        'El artículo 2 fija el ámbito, y su apartado 3 incluye a las empresas privadas que prestan servicios o proveen soluciones al sector público por una relación contractual. El artículo 33 tienta porque también nombra a los privados, pero solo para decir a quién notifican sus incidentes (al INCIBE-CERT). El 3 regula el cruce con la protección de datos y el 38, la declaración y certificación de conformidad.',
+        'Para localizar una obligación, distingue a quién alcanza, qué se le pide y cómo demuestra que cumple. El artículo 2.3 extiende el ENS a los sistemas que sustentan determinados servicios contratados por el sector público para ejercer sus competencias.',
     },
     {
       id: 'op6m1q4',
@@ -275,8 +281,14 @@ export const OP6_M1: Module = {
         'Le afecta: aplica el ENS con una política de seguridad propia y los pliegos deben exigirle la conformidad',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Una certificación ISO puede acreditar un sistema de gestión. Por sí sola no acredita la conformidad con el ENS del sistema que sostiene el registro.',
+        'La coordinación con el Consorcio es necesaria. En la empresa, la aprobación de su política corresponde al órgano con máximas competencias ejecutivas.',
+        'La información clasificada tiene un tratamiento específico. El vínculo relevante aquí es el mantenimiento contratado de un servicio público.',
+        'La empresa debe contar con su política de seguridad y el Consorcio debe incluir en los pliegos los requisitos que aseguren la conformidad de los sistemas afectados.',
+      ],
       explain:
-        'El artículo 2.3 incluye a los privados que prestan servicios al sector público por contrato: aplican el ENS con su propia política, aprobada por el órgano con «las máximas competencias ejecutivas», y los pliegos deben exigir la conformidad, que se extenderá a la cadena de suministro en la medida necesaria según el análisis de riesgos. Usar la política del Consorcio tienta, pero la norma pide una política propia de la empresa. La información clasificada es otro supuesto distinto del mismo artículo.',
+        'Localiza el sistema que sostiene el servicio contratado. En este caso es el que permite mantener operativo el registro electrónico. El artículo 2.3 asigna deberes tanto a la empresa como al Consorcio que redacta los pliegos. El análisis de riesgos indica hasta dónde extender las exigencias a la cadena de suministro.',
     },
     {
       id: 'op6m1q5',
@@ -290,8 +302,14 @@ export const OP6_M1: Module = {
         'El Comité de Seguridad de la Información, por votación',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Informática conoce la plataforma y puede asesorar sobre sus dependencias. La responsabilidad de explotarla no incluye elegir por sí misma su categoría.',
+        'La Unidad actúa aquí como responsable de la seguridad. Le corresponde integrar las valoraciones ya hechas y aplicar el procedimiento del anexo I.',
+        'La Secretaría valora el impacto sobre el servicio, por ejemplo el retraso en los trámites. Esa valoración es una de las entradas para categorizar el conjunto.',
+        'El comité puede coordinar criterios y resolver discrepancias según la política de la entidad. La votación propuesta desplazaría la competencia que atribuye el artículo 41.2.',
+      ],
       explain:
-        'El artículo 41 separa las dos tareas: valoran los responsables de la información y del servicio, y determina la categoría el responsable de la seguridad, que en el Consorcio es la Unidad de Seguridad de la Información. La opción del responsable del servicio tienta porque ha participado, pero solo valorando. El responsable del sistema implanta las medidas, no categoriza.',
+        'El artículo 41 separa dos decisiones. Quienes responden de la información y del servicio valoran las consecuencias de un incidente. Con esas valoraciones, quien responde de la seguridad determina la categoría del sistema.',
     },
     {
       id: 'op6m1q6',
@@ -304,8 +322,14 @@ export const OP6_M1: Module = {
         'Setenta y tres, uno por cada medida del anexo II',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La cifra de siete corresponde a los principios básicos del artículo 5. Sirven de orientación general y no son el listado de requisitos mínimos.',
+        'La cantidad coincide, pero el artículo 5 se ocupa de los principios. El tramo propuesto incluiría incluso la definición de la política de seguridad.',
+        'El listado incluye la letra ñ. Sus extremos se reconocen por la organización del proceso de seguridad en el artículo 13 y la mejora continua en el 27.',
+        'El anexo II concreta las medidas con las que se cumplen los requisitos mínimos según el artículo 28. Un solo requisito puede llevar a aplicar varias medidas, de modo que contarlas responde a otra pregunta.',
+      ],
       explain:
-        'El artículo 12.6 enumera quince requisitos mínimos, de la a) a la ñ), y cada uno tiene su artículo, del 13 al 27. El artículo 5 tienta porque también es una enumeración, pero la de los principios básicos. El anexo II contiene 73 medidas, que sirven para cumplir los requisitos (art. 28) pero no son los requisitos. Siete y los artículos 5 a 11 son los principios básicos.',
+        'Usa la estructura de la norma para comprobar el recuento. El artículo 12.6 enumera los requisitos y cada artículo del 13 al 27 desarrolla uno. Al incluir ambos extremos salen 27 − 13 + 1 = 15.',
     },
     {
       id: 'op6m1q7',
@@ -319,8 +343,14 @@ export const OP6_M1: Module = {
         'No se puede: entre el responsable de la seguridad y el del sistema no debe haber dependencia jerárquica',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Dos personas distintas pueden seguir en una relación de subordinación. La regla general protege también la independencia jerárquica entre ambas funciones.',
+        'La aprobación interna puede documentar una decisión. Sin una necesidad justificada y medidas compensatorias seguirían faltando las condiciones de la excepción.',
+        'Una adscripción a Secretaría General podría ser una opción organizativa. El decreto no impone ese destino concreto a todas las entidades.',
+        'La propuesta subordina la función de seguridad a quien explota el sistema. Con el único argumento de acelerar el trabajo se mantiene la regla de independencia.',
+      ],
       explain:
-        'La jefatura de Informática es el responsable del sistema y la Unidad, el de la seguridad; el artículo 13.3 exige que sean distintos y sin dependencia jerárquica, y el artículo 11 pide separar la seguridad de la explotación. Que basten personas distintas es la lectura incompleta que tienta. Lo que prohíbe el artículo 13.3 es la dependencia entre esos dos responsables, y su única excepción exige una «ausencia justificada de recursos» y medidas compensatorias, que no es el caso; en el Consorcio, la Unidad depende de la Gerencia.',
+        'Fíjate en el motivo alegado. El artículo 11 separa seguridad y explotación. El artículo 13.3 contempla una excepción cuando una carencia justificada de recursos hace necesaria la acumulación de funciones o la dependencia. Exige medidas compensatorias. En el caso solo se invoca agilidad.',
     },
     {
       id: 'op6m1q8',
@@ -333,8 +363,14 @@ export const OP6_M1: Module = {
         'Anexo I, categorías; anexo II, medidas de seguridad; anexo III, auditoría de la seguridad; anexo IV, glosario',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Las medidas se eligen teniendo en cuenta la categoría. El anexo I establece cómo obtener esa categoría y el II detalla las medidas.',
+        'El glosario resuelve dudas de vocabulario. Para comprobar qué debe constatar una auditoría, consulta el anexo III.',
+        'El artículo 12 establece el contenido de la política. Quien busque un modelo de política en el anexo III encontrará los criterios de auditoría.',
+        'El orden es I para categorizar, II para seleccionar medidas, III para auditar y IV para consultar términos. Por ejemplo, la definición de un concepto se busca en el IV.',
+      ],
       explain:
-        'El real decreto tiene cuatro anexos: I, categorías de seguridad de los sistemas; II, medidas de seguridad; III, auditoría de la seguridad; IV, glosario. Intercambiar I y II es el error más habitual, porque se categoriza antes de elegir medidas. No hay ningún anexo con un modelo de política: su contenido mínimo está en el artículo 12.1 y en la medida org.1.',
+        'Para estudiar los anexos, sigue el recorrido de un expediente. Primero se determina la categoría, después se seleccionan las medidas y luego se comprueba su aplicación. El glosario sirve de consulta durante todo el proceso.',
     },
   ],
 };

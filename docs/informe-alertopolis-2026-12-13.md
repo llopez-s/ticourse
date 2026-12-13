@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 376 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 384 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,11 +48,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 40 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 30 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 8, 43, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 132 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 126 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 124 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 126 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -114,6 +114,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Descarga y nota del examen | [#224](https://github.com/llopez-s/ticourse/pull/224) | [d8aa7c91](https://github.com/llopez-s/ticourse/commit/d8aa7c91) | [49176870953](https://github.com/llopez-s/ticourse/actions/runs/49176870953) |
 | Borrar y volver a buscar | [#225](https://github.com/llopez-s/ticourse/pull/225) | [f4d18dde](https://github.com/llopez-s/ticourse/commit/f4d18dde) | [49178246259](https://github.com/llopez-s/ticourse/actions/runs/49178246259) |
 | Criterios de operación y dispositivos | [#226](https://github.com/llopez-s/ticourse/pull/226) | [fec314a7](https://github.com/llopez-s/ticourse/commit/fec314a7) | [49178845068](https://github.com/llopez-s/ticourse/actions/runs/49178845068) |
+| Nota, XP y logros | [#227](https://github.com/llopez-s/ticourse/pull/227) | [c9bba23a](https://github.com/llopez-s/ticourse/commit/c9bba23a) | [49180463656](https://github.com/llopez-s/ticourse/actions/runs/49180463656) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -191,7 +192,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #226 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #227 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -550,3 +551,11 @@ Con un perfil nuevo, un 70 % en Redes supera el umbral del curso y da 100 XP. Un
 [Resultado de GCTI en móvil](lectura-local/nota-gcti-390.png) · [Resultado de Redes en escritorio](lectura-local/nota-opo-1366.png) · [Logros de un perfil anterior](lectura-local/hitos-390.png).
 
 **Decisión pendiente.** El intento sin respuestas sigue dando 40 XP. Antes de plantear un mínimo de respuestas, conviene valorar si se penalizaría al alumno que tuvo una interrupción. Las pruebas no miden cómo influye esta recompensa en la motivación o el aprendizaje.
+
+## Redes y ENS · Quién decide y cuándo hay que revisar
+
+En la PR #227 pasaron 77 recorridos en Pages, incluidos 21 perfiles antiguos con axe y comprobación de logros y fechas, 14 simulacros completos, 21 casos de interrupción y 21 de quiz. Las pruebas locales sumaron 765 aprobadas y una omitida. Se verificaron TypeScript, la compilación y los 275 recursos audiovisuales. Los umbrales, los XP y los identificadores se mantienen.
+
+La sección 6 pasa de 22 a 30 preguntas con explicación por alternativa de un total de 56. El itinerario suma 140 de 264. En el caso del Consorcio, las correcciones separan quién valora el impacto de quién determina la categoría del sistema. Se explica la excepción por carencia justificada de recursos y la diferencia entre revisar el análisis de riesgos cada año y realizar la auditoría ordinaria.
+
+[Independencia de funciones en móvil](lectura-local/op6m1-review-390.png) · [Plazos de revisión en escritorio](lectura-local/op6m6-review-1366.png).
