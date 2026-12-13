@@ -4,7 +4,7 @@ import { TRACKS } from './tracks';
 
 const reviewed = {
   gcti: 's5m3q1 s5m3q2 s5m3q3 s5m3q4 s5m3q5 s5m3q6 s5m3q8 s5m3q10 s5m4q1 s5m4q2 s5m4q3 s5m4q4 s5m4q5 s5m4q6 s5m4q7 s5m4q8 s5m4q9 s5m4q10 s4m4q1 s4m4q2 s4m4q3 s4m4q4 s4m4q5 s4m4q9 s4m4q10 s4m5q1 s4m5q2 s4m5q4 s4m5q5 s4m5q6 s4m5q7 s4m5q9 s4m5q10 s2m3q1 s2m3q3 s2m3q5 s2m3q6 s2m3q7 s2m3q8 s2m3q9 s2m4q1 s2m4q3 s2m4q4 s2m4q6 s2m4q8 s4m1q4 s4m1q5 s4m1q6 s4m2q4 s4m2q5 s4m2q6 s4m3q4 s4m3q6 s4m3q7 s4m3q8 s4m3q9 s4m3q10 s1m1q6 s1m1q7 s1m1q8 s1m1q9 s1m1q10 s1m1q11 s1m1q12 s3m1q3 s3m1q4 s3m1q5 s3m1q6 s3m1q9 s3m4q4 s3m4q6 s5m1q4 s5m1q5 s5m1q6 s5m1q7 s5m1q8 s5m1q9 s5m1q10 s5m2q2 s5m2q4 s5m2q5 s5m2q6 s5m5q4 s5m5q5 s5m5q6 s1m3q1 s1m3q2 s1m3q5 s1m3q6 s1m3q9 s1m4q6 s1m4q7 s1m4q9 s1m4q11 s1m4q12 s1m1q3 s1m1q5 s1m4q1 s1m4q3 s1m4q4 s1m5q1 s1m5q2 s1m5q3 s1m5q4 s1m5q5 s3m1q1 s3m4q1 s3m4q2 s4m1q1 s4m1q2 s4m1q3 s4m2q1 s4m2q2 s4m2q3 s4m3q1 s4m3q2 s4m3q3 s5m1q1 s5m1q2 s5m1q3 s5m2q1 s5m2q3 s5m5q1 s5m5q2 s5m5q3',
-  opo: 'op4m2q1 op4m2q3 op4m2q4 op4m2q6 op4m2q7 op4m2q8 op4m4q1 op4m4q2 op4m4q3 op4m4q4 op4m4q5 op4m4q6 op4m4q7 op4m4q8 op2m4q1 op2m4q2 op2m4q3 op2m4q4 op2m4q5 op2m4q6 op2m4q7 op2m4q8 op2m5q3 op2m5q4 op2m5q5 op2m5q6 op2m5q7 op2m5q8 op5m5q1 op5m5q2 op5m5q3 op5m5q4 op5m5q5 op5m5q6 op5m5q7 op5m5q8 op1m1q3 op1m1q4 op1m1q5 op1m1q6 op1m1q7 op1m1q8 op1m2q6 op1m2q7 op1m2q8 op2m1q1 op2m1q3 op2m1q5 op2m1q6 op3m1q3 op3m1q4 op3m1q5 op3m1q6 op3m3q3 op3m3q4 op3m3q5 op3m4q3 op3m4q4 op3m4q5 op3m4q6 op3m4q7 op3m4q8 op4m1q3 op4m1q4 op4m1q6 op4m1q7 op4m1q8 op4m2q2 op4m2q5 op5m1q1 op5m1q2 op5m4q1 op6m2q3 op6m2q4 op6m2q5 op6m2q6 op6m2q7 op6m2q8 op6m5q1 op6m5q2 op6m5q3 op6m5q4 op6m5q5 op6m5q6 op6m5q7 op6m5q8 op1m1q1 op1m2q1 op1m2q2 op1m2q3 op1m2q4 op1m2q5 op1m4q2 op1m5q1 op2m5q1 op2m5q2 op3m1q1 op3m1q2 op3m2q1 op3m2q2 op3m3q1 op3m3q2 op3m4q1 op3m4q2 op3m5q1 op3m5q2 op4m1q1 op4m1q2 op6m1q1 op6m1q2 op6m2q1 op6m2q2 op6m4q1 op6m4q2 op6m6q1 op6m6q2',
+  opo: 'op5m2q1 op5m2q2 op5m2q3 op5m2q4 op5m2q5 op5m2q6 op5m2q7 op5m2q8 op5m4q2 op5m4q3 op5m4q4 op5m4q5 op5m4q6 op5m4q7 op5m4q8 op4m2q1 op4m2q3 op4m2q4 op4m2q6 op4m2q7 op4m2q8 op4m4q1 op4m4q2 op4m4q3 op4m4q4 op4m4q5 op4m4q6 op4m4q7 op4m4q8 op2m4q1 op2m4q2 op2m4q3 op2m4q4 op2m4q5 op2m4q6 op2m4q7 op2m4q8 op2m5q3 op2m5q4 op2m5q5 op2m5q6 op2m5q7 op2m5q8 op5m5q1 op5m5q2 op5m5q3 op5m5q4 op5m5q5 op5m5q6 op5m5q7 op5m5q8 op1m1q3 op1m1q4 op1m1q5 op1m1q6 op1m1q7 op1m1q8 op1m2q6 op1m2q7 op1m2q8 op2m1q1 op2m1q3 op2m1q5 op2m1q6 op3m1q3 op3m1q4 op3m1q5 op3m1q6 op3m3q3 op3m3q4 op3m3q5 op3m4q3 op3m4q4 op3m4q5 op3m4q6 op3m4q7 op3m4q8 op4m1q3 op4m1q4 op4m1q6 op4m1q7 op4m1q8 op4m2q2 op4m2q5 op5m1q1 op5m1q2 op5m4q1 op6m2q3 op6m2q4 op6m2q5 op6m2q6 op6m2q7 op6m2q8 op6m5q1 op6m5q2 op6m5q3 op6m5q4 op6m5q5 op6m5q6 op6m5q7 op6m5q8 op1m1q1 op1m2q1 op1m2q2 op1m2q3 op1m2q4 op1m2q5 op1m4q2 op1m5q1 op2m5q1 op2m5q2 op3m1q1 op3m1q2 op3m2q1 op3m2q2 op3m3q1 op3m3q2 op3m4q1 op3m4q2 op3m5q1 op3m5q2 op4m1q1 op4m1q2 op6m1q1 op6m1q2 op6m2q1 op6m2q2 op6m4q1 op6m4q2 op6m6q1 op6m6q2',
   secplus: 'sp3m2q1 sp3m2q2 sp3m2q3 sp3m2q4 sp3m2q5 sp3m2q6 sp3m2q7 sp3m4q1 sp3m4q2 sp3m4q3 sp3m4q4 sp3m4q5 sp3m4q6 sp3m4q7 sp3m4q8 sp4m10q1 sp4m10q2 sp4m10q3 sp4m10q4 sp4m10q5 sp4m10q6 sp4m10q7 sp4m10q8 sp4m11q1 sp4m11q2 sp4m11q3 sp4m11q4 sp4m11q5 sp4m11q6 sp4m11q7 sp4m11q8 sp3m1q2 sp3m1q3 sp3m1q4 sp3m1q5 sp3m1q6 sp3m1q7 sp4m9q1 sp4m9q2 sp4m9q3 sp4m9q4 sp4m9q5 sp4m9q6 sp4m9q7 sp4m8q1 sp4m8q2 sp4m8q3 sp4m8q4 sp4m8q5 sp4m8q6 sp4m8q7 sp4m8q8 sp1m6q7 sp3m6q1 sp3m6q2 sp3m6q3 sp3m6q4 sp3m6q5 sp3m6q6 sp3m6q7 sp3m6q8 sp3m7q1 sp3m7q2 sp3m7q3 sp3m7q4 sp3m7q5 sp3m7q6 sp3m7q7 sp3m7q8 sp4m3q1 sp4m3q2 sp4m3q3 sp4m3q4 sp4m3q5 sp4m3q6 sp4m3q7 sp1m6q3 sp1m6q4 sp1m6q5 sp1m7q1 sp1m7q2 sp1m7q3 sp1m7q4 sp1m7q5 sp1m7q6 sp1m7q7 sp1m7q8 sp5m6q5 sp5m6q6 sp5m6q7 sp5m7q1 sp5m7q2 sp5m7q8 sp5m8q5 sp5m8q6 sp5m8q7 sp1m6q1 sp1m6q2 sp5m2q1 sp5m2q2 sp5m2q3 sp5m2q4 sp5m2q5 sp5m2q6 sp5m2q7 sp5m6q1 sp5m6q2 sp5m6q3 sp5m6q4 sp1m1q1 sp3m1q1 sp1m1q2 sp1m1q3 sp1m1q4 sp1m1q5 sp1m1q6 sp1m1q7 sp1m2q1 sp1m2q2 sp1m2q3 sp1m2q4 sp1m2q5 sp1m2q6 sp1m2q7 sp1m3q1 sp1m3q2 sp1m3q3 sp1m3q4 sp1m3q5 sp1m3q6 sp1m5q1 sp1m5q2 sp1m5q3 sp1m5q4 sp1m5q5 sp1m5q6 sp1m5q7 sp1m5q8 sp5m1q1 sp5m1q2 sp5m1q3 sp5m1q4 sp5m1q5 sp5m1q6 sp5m1q7 sp5m3q1 sp5m3q2 sp5m3q3 sp5m3q4 sp5m3q5 sp5m3q6 sp5m3q7 sp5m3q8 sp5m4q1 sp5m4q2 sp5m4q3 sp5m4q4 sp5m4q5 sp5m4q6 sp5m4q7 sp5m4q8 sp5m5q1 sp5m5q2 sp5m5q3 sp5m5q4 sp5m5q5 sp5m5q7 sp5m8q1 sp5m8q2 sp5m8q3 sp5m8q4',
 };
 
@@ -111,6 +111,32 @@ it('keeps only the documented indictment wording correction compatible with old 
   expect(matches(old,item)).toBe(true);
   expect(updateMistake(old,item,3,2,'2026-01-01')).toMatchObject({misses:2,signature:old.signature});
   expect(matches(old,{...item,answer:0})).toBe(false);
+  expect(matches(old,{...item,choices:[...item.choices].reverse()})).toBe(false);
+  expect(matches(old,{...item,prompt:item.prompt+' changed'})).toBe(false);
+});
+
+it('distinguishes forest scope from domain scope and PTA recommendations from limits', () => {
+  const bank = TRACKS.opo.modules.flatMap(m => m.quiz);
+  const scope = bank.find(q => q.id === 'op5m2q1')!;
+  expect(scope.explain).toContain('maestro de nombres de dominio');
+  expect(scope.choiceExplanations![scope.answer]).toContain('esquema común');
+  const agents = bank.find(q => q.id === 'op5m4q3')!;
+  expect(agents.explain).toContain('recomienda un mínimo de tres');
+  expect(agents.explain).toContain('Cuarenta es el límite');
+});
+
+it.each([
+  ['op5m4q3', 0, 'Que en producción hacen falta al menos 3 agentes, hasta 40 por inquilino, y sus servidores son Tier 0'],
+  ['op5m4q4', 3, 'Por HTTP POST o HTTP Artifact; Redirect no, porque la respuesta no cabe en la URL'],
+] as const)('preserves previous mistakes for the reviewed wording of %s only', (id,answer,previous) => {
+  const item = TRACKS.opo.modules.flatMap(m => m.quiz).find(q => q.id === id)!;
+  expect(item.answer).toBe(answer);
+  const choices = [...item.choices];
+  choices[answer] = previous;
+  const old = updateMistake(undefined, {...item,choices}, 1, 1, '2026-01-01')!;
+  expect(matches(old,item)).toBe(true);
+  expect(updateMistake(old,item,2,2,'2026-01-01')).toMatchObject({misses:2,signature:old.signature});
+  expect(matches(old,{...item,answer:1})).toBe(false);
   expect(matches(old,{...item,choices:[...item.choices].reverse()})).toBe(false);
   expect(matches(old,{...item,prompt:item.prompt+' changed'})).toBe(false);
 });

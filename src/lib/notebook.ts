@@ -34,13 +34,20 @@ function signature(q: Question) {
   return n;
 }
 
+// Reviewed corrections to the text of the correct option only. Both signatures
+// pin the precise versions, including the prompt, distractors and answer index.
+const wordingChanges = new Map<string, [number, number]>([
+  ['s5m4q9', [1726519192, -1708240334]],
+  ['op5m4q3', [383734704, 1230147514]],
+  ['op5m4q4', [-205503354, -2132705481]],
+]);
+
 export function matches(m: Mistake, q: Question) {
   if (m.id !== q.id || m.chosen >= q.choices.length) return false;
   const current = signature(q);
-  // Only the wording of the correct option changed. The prompt, indices and
-  // distractors are identical. Never extend this exception to later edits.
-  return m.signature === current ||
-    (q.id === 's5m4q9' && m.signature === 1726519192 && current === -1708240334);
+  if (m.signature === current) return true;
+  const change = wordingChanges.get(q.id);
+  return !!change && m.signature === change[0] && current === change[1];
 }
 
 export function updateMistake(previous: Mistake | undefined, q: Question, chosen: number, now: number, today: string): Mistake | undefined {

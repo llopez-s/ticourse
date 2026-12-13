@@ -450,8 +450,14 @@ export const OP5_M4: Module = {
         'Solo cuando un administrador lanza un ciclo manual',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Media hora es el intervalo predeterminado del programador general de objetos y atributos. El caso pregunta por un proceso que se ejecuta con mayor frecuencia.',
+        'Una ventana diaria puede resultar familiar en tareas administrativas por lotes. La sincronización de contraseñas está diseñada para reflejar cambios durante la jornada.',
+        'El agente comprueba los cambios cada dos minutos. Una modificación justo antes de una comprobación puede esperar menos que otra hecha justo después.',
+        'Un administrador puede iniciar una sincronización de directorio fuera del horario ordinario. La operación habitual de PHS ya es periódica.',
+      ],
       explain:
-        'Según Microsoft, PHS se ejecuta cada 2 minutos, con más frecuencia que la sincronización del resto de atributos. Los 30 minutos son el ciclo por defecto de Connect Sync para los demás cambios, y es el número que tienta. Valor del fabricante: Microsoft.',
+        'En Microsoft Entra Connect Sync hay dos ritmos que conviene distinguir. La sincronización de hash de contraseñas tiene su propio ciclo de dos minutos. El intervalo describe la frecuencia del proceso y no garantiza que todo cambio sea visible al cabo de exactamente dos minutos.',
     },
     {
       id: 'op5m4q3',
@@ -459,14 +465,20 @@ export const OP5_M4: Module = {
       prompt:
         'Un diseño de identidad híbrida propone un único agente de autenticación de paso a través (PTA) para producción. ¿Qué dice Microsoft?',
       choices: [
-        'Que en producción hacen falta al menos 3 agentes, hasta 40 por inquilino, y sus servidores son Tier 0',
+        'Que recomienda al menos 3 agentes en producción y proteger sus servidores como Tier 0, con un límite de 40 agentes por inquilino',
         'Que basta uno, porque si falla Entra ID pasa solo a PHS aunque no se hubiera configurado antes',
         'Que los agentes necesitan el puerto 443 abierto en entrada desde Internet para recibir las validaciones',
         'Que PTA se configura con Cloud Sync y no admite más de un agente activo',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El mínimo de tres es una recomendación de diseño para producción. Un agente puede funcionar, pero su parada dejaría al sistema sin otro agente que atienda las solicitudes.',
+        'Contar con otra modalidad de autenticación exige planificación previa. Una interrupción del único agente no configura ni activa automáticamente PHS.',
+        'El agente inicia la comunicación hacia el servicio en la nube. El uso de HTTPS no implica que deba publicarse un servicio de entrada desde Internet.',
+        'La guía de PTA contempla varios agentes de autenticación en el mismo inquilino. La existencia de otros productos de sincronización no limita el diseño a una instancia activa.',
+      ],
       explain:
-        'La guía rápida de PTA pide un mínimo de 3 agentes en producción, admite 40 por inquilino y trata sus servidores como Tier 0. Los agentes solo abren conexiones salientes por 443. PHS sirve de respaldo solo si se configuró antes del fallo. Y PTA se configura con Connect Sync, no con Cloud Sync. Valor del fabricante: Microsoft.',
+        'Clasifica cada cifra antes de memorizarla. La guía de Microsoft recomienda un mínimo de tres agentes en producción por disponibilidad. Cuarenta es el límite por inquilino. Tier 0 expresa la importancia de proteger los servidores que realizan esta tarea.',
     },
     {
       id: 'op5m4q4',
@@ -477,11 +489,17 @@ export const OP5_M4: Module = {
         'Solo por HTTP Redirect, que es el más sencillo y el que usa también la petición',
         'Por cualquiera de los seis enlaces de la norma, a elección del IdP',
         'Solo por SAML SOAP, porque la respuesta no debe pasar por el navegador de la persona',
-        'Por HTTP POST o HTTP Artifact; Redirect no, porque la respuesta no cabe en la URL',
+        'Por HTTP POST o HTTP Artifact. El perfil excluye HTTP Redirect por las limitaciones de tamaño de la URL',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El proveedor de servicios puede enviar su petición mediante Redirect. El proveedor de identidad debe aplicar las reglas del mensaje de respuesta, que son distintas.',
+        'SAML define varios mecanismos de transporte para perfiles y mensajes diferentes. Hay que consultar el subconjunto permitido por el perfil concreto.',
+        'SOAP puede intervenir al resolver un artefacto entre servidores. Es una fase posterior y no la única forma de entregar la respuesta en el perfil web.',
+        'Con POST el navegador transporta la respuesta. Con Artifact transporta una referencia y el proveedor de servicios recupera después el mensaje correspondiente.',
+      ],
       explain:
-        'SAML Profiles §4.1: el `<AuthnRequest>` puede ir por Redirect, POST o Artifact, pero la `<Response>` solo por POST o Artifact; Redirect está prohibido (MUST NOT) porque la longitud de la URL es limitada. Tienta Redirect precisamente porque sí vale para la petición.',
+        'Separa el viaje de la petición del viaje de la respuesta en Web Browser SSO. El perfil permite Redirect para la petición, pero exige otra vía para la respuesta con aserción. El tamaño potencial de la URL explica la restricción, que se aplica aunque un mensaje concreto sea breve.',
     },
     {
       id: 'op5m4q5',
@@ -495,8 +513,14 @@ export const OP5_M4: Module = {
         'Como un artefacto de tipo 0x0004 que el SP resuelve después contra el IdP',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El nombre comercial describe quién empieza. La norma trata esta variante dentro del mismo perfil Web Browser SSO.',
+        'Al faltar una petición previa del proveedor de servicios, la respuesta no solicitada debe omitir InResponseTo. Esa ausencia refleja el origen del intercambio.',
+        'Una petición dirigida al propio proveedor de identidad inventaría un paso innecesario. La variante prevista comienza directamente con la respuesta.',
+        'Un artefacto indica cómo se referencia el mensaje. Eso es independiente de quién puso en marcha el intercambio.',
+      ],
       explain:
-        '«SP-initiated» e «IdP-initiated» no son términos de la norma. Profiles §4.1.5 dice que el IdP puede (MAY) iniciar el perfil con una `<Response>` no solicitada, sin `InResponseTo`. El artefacto 0x0004 es un formato del enlace HTTP Artifact, no una forma de iniciar el SSO.',
+        'Entra en la aplicación desde el portal del proveedor de identidad. Si el proveedor de servicios no inició el intercambio con una petición, no existe un identificador de petición al que responder. El apartado 4.1.5 de los perfiles SAML llama a este caso respuesta no solicitada.',
     },
     {
       id: 'op5m4q6',
@@ -510,8 +534,14 @@ export const OP5_M4: Module = {
         'La implícita, MUST NOT; la de contraseña, permitida para aplicaciones propias',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La norma desaconseja la concesión implícita con una condición de excepción. Convertir esa recomendación en una prohibición absoluta borra el matiz de la pregunta.',
+        'La concesión de contraseña del propietario recibe un tratamiento más estricto. La aplicación tendría que recibir directamente la contraseña del usuario.',
+        'La implícita recibe SHOULD NOT y la de contraseña MUST NOT. Para recordar la diferencia piensa en qué concesión obliga al usuario a entregar su contraseña a la aplicación.',
+        'Que la aplicación sea de la propia organización no crea una excepción para la concesión de contraseña. El apartado 2.4 también contempla el riesgo en clientes legítimos.',
+      ],
       explain:
-        'La RFC 9700 §2.1.2 dice que los clientes no deberían (SHOULD NOT) usar la implícita, y §2.4 que la de contraseña no debe usarse (MUST NOT), porque expone las credenciales y no encaja con MFA ni WebAuthn. Tienta ponerlas al mismo nivel; la diferencia de fuerza es justo lo que hay que recordar.',
+        'Compara la fuerza normativa de los apartados 2.1.2 y 2.4 de la RFC 9700. SHOULD NOT expresa una recomendación fuerte en contra y requiere valorar las excepciones previstas. MUST NOT prohíbe el uso dentro de esa práctica recomendada.',
     },
     {
       id: 'op5m4q7',
@@ -525,8 +555,14 @@ export const OP5_M4: Module = {
         'No pasa nada: el método solo importa en los clientes confidenciales, no en los públicos',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El valor implícito sigue siendo plain. Para un cliente con capacidad de usar S256, la norma exige indicar esa elección y aplicarla.',
+        'La obligación de admitir un método y el tratamiento de un parámetro ausente son reglas distintas. La compatibilidad del servidor con S256 no lo convierte en el valor predeterminado.',
+        'El apartado 4.3 define el parámetro como opcional y da significado a su ausencia. Una política de servicio más estricta sería una condición adicional.',
+        'La RFC plantea precisamente el caso de clientes públicos. Su clasificación no elimina la diferencia entre el método indicado y el predeterminado.',
+      ],
       explain:
-        'RFC 7636 §4.3: `code_challenge_method` es opcional y, si falta, vale `plain`. Que S256 sea el método obligatorio de implementar en el servidor (§4.2) no lo convierte en el valor por defecto, y por eso tienta la segunda opción. La RFC 9700 añade que S256 es hoy el único método que no expone el verificador, y que PKCE es obligatorio en los clientes públicos.',
+        'La RFC 7636 responde a dos preguntas distintas. Al omitir el método se interpreta plain. Un cliente capaz de usar S256 debe elegirlo expresamente. La decisión que corresponde al cliente no se deduce del valor predeterminado del campo.',
     },
     {
       id: 'op5m4q8',
@@ -540,8 +576,14 @@ export const OP5_M4: Module = {
         'Va firmado con JWS, lleva el `client_id` del RP en `aud` y, si hubo `nonce`, el RP lo comprueba',
       ],
       answer: 3,
+      choiceExplanations: [
+        'TLS protege el transporte. Por sí solo no autoriza a omitir la firma. La excepción limitada de OpenID Connect Core exige condiciones adicionales de registro y de flujo.',
+        'El servidor de recursos interviene al usar un token de acceso. La audiencia del ID Token debe incluir el identificador de la aplicación cliente que confía en el proveedor.',
+        'El ámbito openid identifica una petición de OpenID Connect. Profile solicita información adicional de perfil y no sustituye al ámbito que establece el protocolo.',
+        'La regla general utiliza JWS. La audiencia incluye el identificador del cliente y el valor nonce, si se solicitó, debe coincidir con el enviado por ese cliente.',
+      ],
       explain:
-        'OIDC Core §2: el ID Token es un JWT que debe ir firmado con JWS; `aud` debe contener el `client_id` del RP; y si se envió `nonce`, el proveedor debe incluirlo y el RP debe verificarlo. Según §3.1.2.1, el `scope` debe contener `openid`. La audiencia del servidor de recursos es la del token de acceso, no la del ID Token.',
+        'Identifica primero al destinatario. El ID Token informa al cliente sobre la autenticación del usuario. Revisa la firma según el perfil acordado, la audiencia del cliente y la correspondencia del nonce cuando se envió. El token de acceso cumple otra función.',
     },
   ],
 };
