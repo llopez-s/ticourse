@@ -423,6 +423,9 @@ export default function BlockRenderer({
             return (
               <div
                 key={i}
+                role="region"
+                aria-label={`Tabla · ${b.headers.filter(Boolean).join(', ')}`}
+                tabIndex={0}
                 className="my-5 overflow-x-auto rounded-xl border border-ink-700"
               >
                 <table className="w-full text-sm">
@@ -433,7 +436,7 @@ export default function BlockRenderer({
                           key={j}
                           className="px-3 py-2 text-left font-semibold text-slate-200"
                         >
-                          {h}
+                          {h.trim() || 'Criterio'}
                         </th>
                       ))}
                     </tr>
@@ -476,7 +479,7 @@ export default function BlockRenderer({
                     )}
                   </div>
                 )}
-                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300 [font-variant-ligatures:none]">
+                <pre tabIndex={0} className="whitespace-pre-wrap [overflow-wrap:anywhere] overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300 [font-variant-ligatures:none]">
                   <code>{b.text}</code>
                 </pre>
               </div>

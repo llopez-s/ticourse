@@ -1,3 +1,4 @@
+import { pinnedHeaderHeight } from '../lib/header';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store';
@@ -174,8 +175,25 @@ function TopBar() {
     ['/profile', 'Perfil'],
   ];
 
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = header.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      el.style.position = pinnedHeaderHeight(el) ? 'sticky' : 'static';
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
   return (
-    <header className="no-print sticky top-0 z-20 border-b border-ink-700 bg-ink-950/85 backdrop-blur">
+    <header ref={header} className="no-print sticky top-0 z-20 border-b border-ink-700 bg-ink-950/85 backdrop-blur">
       <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 md:px-6">
         <Link to="/" aria-label={`${APP_NAME}: panel de mando`} className="flex items-center gap-1.5 md:hidden">
           <BrandMark className="h-4 w-4 text-cyan-400" />

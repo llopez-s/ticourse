@@ -232,3 +232,36 @@ body {
   .print-page h2, .print-page h3 { break-after: avoid; }
   .print-page tr { break-inside: avoid; }
 }
+
+/* Keep enlarged text readable without hiding document overflow. */
+@media screen {
+  #contenido {
+    overflow-wrap: anywhere;
+  }
+  #contenido .text-slate-500 {
+    color: var(--color-slate-400);
+  }
+  #contenido table {
+    overflow-wrap: normal;
+  }
+  .study-home .flex {
+    flex-wrap: wrap;
+  }
+  .study-home .truncate {
+    white-space: normal;
+  }
+  .study-home .grid > * {
+    min-width: 0;
+  }
+  .study-home a > .flex-1 {
+    min-width: min(100%, 7rem);
+  }
+  header > div > .ml-auto {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+@media screen and (max-width: 420px) {
+  #contenido { padding-inline: 12px; }
+  .study-home .p-5, .study-home .px-5, .study-home .p-4 { padding-inline: 14px; }
+}
