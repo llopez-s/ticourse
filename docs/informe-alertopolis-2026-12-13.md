@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 259 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 274 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -45,12 +45,12 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
-| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 21, 22 |
+| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 9, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 70, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -95,6 +95,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Identidad y permisos | [#207](https://github.com/llopez-s/ticourse/pull/207) | [3e8f5140](https://github.com/llopez-s/ticourse/commit/3e8f5140) | [49146276083](https://github.com/llopez-s/ticourse/actions/runs/49146276083) |
 | Títulos de vídeo | [#208](https://github.com/llopez-s/ticourse/pull/208) | [3101435e](https://github.com/llopez-s/ticourse/commit/3101435e) | [49147906790](https://github.com/llopez-s/ticourse/actions/runs/49147906790) |
 | Redes de operador | [#209](https://github.com/llopez-s/ticourse/pull/209) | [e28dfde4](https://github.com/llopez-s/ticourse/commit/e28dfde4) | [49149765373](https://github.com/llopez-s/ticourse/actions/runs/49149765373) |
+| Referencias del banco | [#210](https://github.com/llopez-s/ticourse/pull/210) | [6224107b](https://github.com/llopez-s/ticourse/commit/6224107b) | [49150662481](https://github.com/llopez-s/ticourse/actions/runs/49150662481) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -169,7 +170,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #209 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #210 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -318,3 +319,11 @@ La PR #209 superó los 14 recorridos en Pages para SD-WAN y redes de operador. L
 En la siguiente revisión el auditor pasa a comparar la compilación con el catálogo de la misma versión. Ahora detecta incluso la ausencia de un quiz completo y los códigos ajenos al programa. Una copia de prueba con un quiz eliminado y seis objetivos alterados pasaba la validación anterior. El nuevo auditor la rechaza y acepta la compilación original.
 
 Las 180 preguntas sin código individual de GCTI se distribuyen entre las secciones 2, 3, 4 y 5 con 50, 46, 42 y 42 preguntas, respectivamente. Las 264 de Redes y las 56 del complemento SY0-801 tienen objetivos de lección que requieren comprobar la relación con cada pregunta. La ausencia de un código individual no demuestra que falte un propósito pedagógico. No se asignaron por aproximación códigos de otro programa.
+
+## GCTI · Agrupación y atribución
+
+La PR #210 superó 21 recorridos en Pages y la validación del auditor con el catálogo real y con una copia que contenía errores conocidos. El lote siguiente añade 60 explicaciones por alternativa a 15 preguntas y revisa sus 15 correcciones generales. La sección 4 de GCTI pasa de 21/42 a 36/42 y el itinerario de 93/251 a 108/251.
+
+El alumno puede comparar dos agrupaciones de casos y comprobar si una contiene a la otra o si solo comparten parte de sus casos. En atribución se separa la confianza en el vínculo de la confianza en cada hecho. La corrección de STIX aclara que, aunque el ejemplo incluye la confianza de la relación, el campo es opcional.
+
+[Agrupaciones en móvil](lectura-local/s4m4-review-390.png) · [STIX en escritorio](lectura-local/s4m5-review-1366.png).
