@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 332 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 350 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -47,12 +47,12 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
-| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
+| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 40 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 15, 47, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 137 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 137 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -107,6 +107,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Reparto y recuperación del servicio | [#217](https://github.com/llopez-s/ticourse/pull/217) | [a80b0364](https://github.com/llopez-s/ticourse/commit/a80b0364) | [49165558146](https://github.com/llopez-s/ticourse/actions/runs/49165558146) |
 | Retomar una serie del cuaderno | [#218](https://github.com/llopez-s/ticourse/pull/218) | [ff679da3](https://github.com/llopez-s/ticourse/commit/ff679da3) | [49167005188](https://github.com/llopez-s/ticourse/actions/runs/49167005188) |
 | Retomar desde el panel | [#219](https://github.com/llopez-s/ticourse/pull/219) | [fdb7a56f](https://github.com/llopez-s/ticourse/commit/fdb7a56f) | [49168154467](https://github.com/llopez-s/ticourse/actions/runs/49168154467) |
+| Aislamiento y funciones de red | [#220](https://github.com/llopez-s/ticourse/pull/220) | [4b16d234](https://github.com/llopez-s/ticourse/commit/4b16d234) | [49169460624](https://github.com/llopez-s/ticourse/actions/runs/49169460624) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -181,7 +182,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #219 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #220 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -435,3 +436,11 @@ La PR #219 completó 63 recorridos de panel y reanudación en Pages. El siguient
 La corrección de virtualización contrasta la firma de la imagen con la separación de entornos al ejecutarla. La de supervisión distingue los efectos sobre el servicio de los efectos sobre la visibilidad de los datos. El ejemplo de un entorno aislado presenta una hipótesis de investigación e indica qué información falta para establecer la causa.
 
 [Aislamiento en móvil](lectura-local/sp3m2-review-390.png) · [Supervisión en escritorio](lectura-local/sp3m4-review-1366.png).
+
+## GCTI · Compartir información y evaluar fuentes
+
+La PR #220 completó en producción los 14 recorridos de Arquitectura de Security+. El siguiente lote añade 72 explicaciones por alternativa y revisa 18 correcciones generales de GCTI. La sección de difusión pasa de 22 a 40 preguntas cubiertas sobre 42. El itinerario pasa de 108 a 126 sobre 251.
+
+Al explicar una difusión restringida, el cuaderno recuerda que eliminar detalles del documento requiere comprobar si la fuente autoriza el nuevo público. Las correcciones históricas distinguen entre observación, hipótesis, acusación y hecho probado. En s5m4q9 se ha corregido la expresión «judicially-vetted evidence» en la propia respuesta. La posición correcta sigue siendo la misma. Los errores y las series guardadas con la redacción anterior siguen siendo válidos.
+
+[Permisos en móvil](lectura-local/s5m3-review-390.png) · [Valor de las acusaciones en escritorio](lectura-local/s5m4-review-1366.png).

@@ -35,13 +35,18 @@ function signature(q: Question) {
 }
 
 export function matches(m: Mistake, q: Question) {
-  return m.id === q.id && m.signature === signature(q) && m.chosen < q.choices.length;
+  if (m.id !== q.id || m.chosen >= q.choices.length) return false;
+  const current = signature(q);
+  // Only the wording of the correct option changed. The prompt, indices and
+  // distractors are identical. Never extend this exception to later edits.
+  return m.signature === current ||
+    (q.id === 's5m4q9' && m.signature === 1726519192 && current === -1708240334);
 }
 
 export function updateMistake(previous: Mistake | undefined, q: Question, chosen: number, now: number, today: string): Mistake | undefined {
   const prior = previous && matches(previous, q) ? previous : undefined;
   if (chosen !== q.answer) return {
-    id: q.id, signature: signature(q), chosen,
+    id: q.id, signature: prior?.signature ?? signature(q), chosen,
     misses: (prior?.misses ?? 0) + Number(chosen >= 0),
     blanks: (prior?.blanks ?? 0) + Number(chosen < 0),
     last: now, attempted: now, immediate: false, schedule: review(undefined, 0, today),
