@@ -38,6 +38,29 @@ async function task(browser, base, track, id, width) {
   await article.waitFor().catch(async e=>{console.log(page.url(),(await page.locator('main').innerText()).slice(0,320));throw e;});
   await fit();
   assert.doesNotMatch(await page.locator('main').innerText(),/\b1 (preguntas|fallos)\b/);
+  // A past error is eligible today. Opening its solution must postpone credit
+  // without removing the text while the learner is still reading it.
+  await page.evaluate(k=>{
+    const data=JSON.parse(localStorage.getItem(k));
+    Object.assign(data.rows[0],{last:Date.now()-3*86400000,attempted:Date.now()-3*86400000});
+    data.rows[0].schedule.due='2026-01-01';
+    localStorage.setItem(k,JSON.stringify(data));
+  },key);
+  await page.reload();
+  const type=page.getByRole('combobox',{name:'Tipo de error'});
+  await type.selectOption('due');
+  await article.locator('summary').press('Enter');
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).rows[0].attempted>Date.now()-60000,key);
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator('main article details[open]').count(),1,'correction vanished under due filter');
+  assert.match(await article.innerText(),/Tu respuesta/);
+  await fit();
+  if(track==='opo' && [390,1366].includes(width))
+    await page.screenshot({path:path.join(os.tmpdir(),'due-'+width+'.png')});
+  await article.locator('summary').press('Enter');
+  await page.waitForFunction(()=>!document.querySelector('main article'));
+  assert.ok(await type.evaluate(el=>document.activeElement===el));
+  await type.selectOption('pending');
   await article.locator('summary').press('Enter');
   assert.match(await article.innerText(),/Tu respuesta/);
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).rows[0].attempted > JSON.parse(localStorage.getItem(k)).rows[0].last,key);
@@ -53,6 +76,7 @@ async function task(browser, base, track, id, width) {
   assert.equal((await rows())[0].schedule.reps,0);
   assert.equal((await rows())[0].immediate,true);
   await press('Ver resumen');
+  await page.getByText(/Has acertado toda la serie/).waitFor();
   await press('Volver al cuaderno');
   await press('Repasar 1');
   await press('Dejar en blanco');
@@ -87,13 +111,17 @@ async function blanks(browser, base) {
   await page.getByRole('link',{name:/Abrir cuaderno/}).click();
   await page.locator('main article').first().waitFor();
   assert.equal(await page.locator('main article').count(),n);
-  await page.getByRole('button',{name:'Repasar 3',exact:true}).click();
-  for(let i=0;i<3;i++){
-    await page.getByRole('button',{name:'Dejar en blanco'}).click();
-    await page.getByRole('button',{name:i===2?'Ver resumen':'Siguiente'}).click();
+  for (const size of [3,5,10]) {
+    await page.getByRole('button',{name:'Repasar '+size,exact:true}).click();
+    for(let i=0;i<size;i++){
+      await page.getByRole('button',{name:'Dejar en blanco'}).click();
+      await page.getByRole('button',{name:i===size-1?'Ver resumen':'Siguiente'}).click();
+    }
+    await page.getByText('Has acertado 0 de '+size+'.',{exact:true}).waitFor();
+    assert.equal(await page.locator('main p a').count(),1);
+    await page.getByRole('button',{name:'Volver al cuaderno'}).click();
   }
-  await page.getByText(/Has acertado 0 de 3/).waitFor();
-  console.log('Sprint',n,'en blanco y sesión de tres');
+  console.log('Sprint',n,'en blanco y sesiones de 3, 5 y 10');
   await page.context().close();
 }
 

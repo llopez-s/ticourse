@@ -83,6 +83,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 
 | Complemento e informe | [#196](https://github.com/llopez-s/ticourse/pull/196) | [e2a20b0d](https://github.com/llopez-s/ticourse/commit/e2a20b0d) | [49132180081](https://github.com/llopez-s/ticourse/actions/runs/49132180081) |
 | Glosario | [#197](https://github.com/llopez-s/ticourse/pull/197) | [c5ab3f1f](https://github.com/llopez-s/ticourse/commit/c5ab3f1f) | [49134647498](https://github.com/llopez-s/ticourse/actions/runs/49134647498) |
+| Gobierno y criptografía | [#198](https://github.com/llopez-s/ticourse/pull/198) | [53603f06](https://github.com/llopez-s/ticourse/commit/53603f06) | [49135035034](https://github.com/llopez-s/ticourse/actions/runs/49135035034) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -124,7 +125,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En esta entrega hay 735 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En esta entrega hay 736 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -157,7 +158,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #197 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #198 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -179,3 +180,13 @@ Los [12 pares con verificación de resultados](lectura-local/mediciones-glosario
 **Interpretación del glosario**. Primera consulta mediana 388,5 → 321 ms y p75 548 → 457 ms. La mediana de disponibilidad inicial sube de 2.305 a 2.681 ms. Al sumar disponibilidad y primera interacción por ejecución, la mediana pasa de 2.798 a 2.975,5 ms y el p75 de 3.796 a 3.222 ms. La dispersión es alta. En búsqueda el conjunto pasa de 2.166,5 a 2.262 ms de mediana y de 2.694 a 2.717 ms en p75. No se acredita una reducción uniforme del tiempo total. El aumento del glosario es de 73 bytes transferidos y 241 decodificados (1.087.317 de un presupuesto de 1.100.000). El beneficio comprobado es que el alumno puede ampliar el glosario sin que se salga de pantalla. No se elimina contenido ni se cambian los criterios de coincidencia.
 
 Se añadieron 33 correcciones por alternativa, 13 de criptografía y 20 de privacidad y gobierno. Las alertas de longitud de sp1m7q4 y sp1m7q6 quedan registradas en la auditoría. [Ejemplo en móvil](lectura-local/security-governance-390.png) y [escritorio](lectura-local/security-governance-1366.png).
+
+### Undécima entrega · conservar abierta una solución de «Para hoy»
+
+La [PR #198](https://github.com/llopez-s/ticourse/pull/198) superó [Actions](https://github.com/llopez-s/ticourse/actions/runs/49135035034) y los 17 recorridos en Pages.
+
+En el cuaderno se reprodujo el retorno tras tres días. Desplegar la solución actualizaba la fecha del siguiente repaso y el filtro retiraba en ese momento la pregunta que el alumno estaba leyendo. La prueba fallaba con cero soluciones visibles. Ahora la pregunta permanece abierta hasta que el alumno la cierra. Mientras tanto queda fuera de las series de hoy. Al cerrar con teclado se recupera el foco del filtro. Continúa disponible en Por consolidar. Se conserva el aplazamiento mínimo de 24 horas.
+
+La lista mantiene la cronología. Las series sitúan primero los repasos vencidos, dentro de cada grupo los fallos recurrentes y luego los intentos más antiguos. La recomendación del resumen enlaza el primer error o blanco. Si se acierta toda la serie, orienta a esperar al próximo repaso. Sin cambios en la fórmula de notas, XP, progreso ni sincronización.
+
+736 pruebas y una omitida, TypeScript y compilación correctos, 275 recursos verificados. scripts/check-notebook.cjs reproduce el fallo y prueba apertura, cierre, foco y acierto inmediato en los tres cursos y siete anchos. Sprint con 40 blancos seguido de series de 3, 5 y 10. scripts/check-reading-access.cjs cubre 24 vistas, con las limitaciones anotadas en el lote de accesibilidad. [Captura móvil](lectura-local/due-390.png) y [escritorio](lectura-local/due-1366.png).

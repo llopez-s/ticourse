@@ -4,7 +4,7 @@ import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { matches, notebook, reveal, recordMistakes, type Mistake } from '../lib/notebook';
+import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, type Mistake } from '../lib/notebook';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
 import type { Question, TrackId } from '../lib/types';
@@ -82,6 +82,8 @@ function Notebook({ track, generation, questions }: {
   const [section, setSection] = useState('');
   const [lesson, setLesson] = useState('');
   const [filter, setFilter] = useState('pending');
+  const [reading, setReading] = useState<string[]>([]);
+  const typeFilter = useRef<HTMLSelectElement>(null);
   const [session, setSession] = useState<Row[]>([]);
   const [answers, setAnswers] = useState<number[]>([]);
   const [index, setIndex] = useState(0);
@@ -102,13 +104,20 @@ function Notebook({ track, generation, questions }: {
     return item && matches(m, item.q) ? [{ ...item, m }] : [];
   });
   const selected = rows.filter(r => (!section || r.section === section) && (!lesson || r.lesson === lesson));
+  const now = Date.now();
+  const today = todayStr();
   const visible = selected.filter(({m}) => {
     if (filter === 'repeat') return m.misses >= 2;
     if (filter === 'blank') return m.chosen < 0;
-    if (filter === 'due') return m.schedule.reps < 2 && m.schedule.due <= todayStr() && Date.now() - m.attempted >= 86400000;
+    if (filter === 'due') return isReviewDue(m, now, today) || reading.includes(m.id);
     return filter === 'all' || m.schedule.reps < 2;
   });
+  // Opening a solution postpones credit, but it must remain readable until closed.
+  const available = filter === 'due' ? visible.filter(r => isReviewDue(r.m, now, today)) : visible;
+  const queue = reviewQueue(available, now, today);
+  const firstMiss = session.find((item, i) => answers[i] !== item.q.answer);
   function start(items: Row[]) {
+    setReading([]);
     setIndex(0);
     setSession(items);
     setAnswers([]);
@@ -135,7 +144,9 @@ function Notebook({ track, generation, questions }: {
         <button className={primary} onClick={() => setIndex(index + 1)}>{index + 1 < session.length ? 'Siguiente' : 'Ver resumen'}</button>
       </>}
     </> : session.length ? <>
-      <p>Has acertado {session.filter((r,i) => r.q.answer === answers[i]).length} de {session.length}. Revisa primero los fallos y vuelve otro día para comprobar qué recuerdas.</p>
+      <p>Has acertado {session.filter((r,i) => r.q.answer === answers[i]).length} de {session.length}.</p>
+      {firstMiss ? <p>Empieza por <Related row={firstMiss} />. Explica qué pista te faltó antes de volver a intentarlo.</p>
+        : <p>Has acertado toda la serie. Vuelve en la fecha indicada en el cuaderno para comprobar qué recuerdas sin pistas.</p>}
       {session.map((r,i) => <div key={r.q.id} className="space-y-2 border-t border-slate-600 pt-3">
         <strong>{answers[i] === r.q.answer ? 'Acierto' : answers[i] < 0 ? 'En blanco' : 'Por reforzar'} · {r.q.domain}</strong>
         <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p><Related row={r} />
@@ -146,23 +157,24 @@ function Notebook({ track, generation, questions }: {
       <p>Para confirmar un recuerdo, acierta en dos repasos espaciados. Deja al menos 24 horas desde tu último intento o consulta de la solución y espera la fecha indicada.</p>
       {list && list.length > rows.length && <p>Hay preguntas actualizadas o retiradas. Se omiten para evitar mostrar una corrección equivocada.</p>}
       <div className="grid gap-3 md:grid-cols-3">
-        <select aria-label="Sección" className="min-w-0 bg-slate-800 p-3" value={section} onChange={e => {setSection(e.target.value); setLesson('');}}>
+        <select aria-label="Sección" className="min-w-0 bg-slate-800 p-3" value={section} onChange={e => {setReading([]); setSection(e.target.value); setLesson('');}}>
           <option value="">Todas las secciones</option>
           {sectionsOf(track).map(s => <option key={s.id} value={s.id}>{s.short}</option>)}
         </select>
-        <select aria-label="Lección" className="min-w-0 bg-slate-800 p-3" value={lesson} onChange={e => setLesson(e.target.value)}>
+        <select aria-label="Lección" className="min-w-0 bg-slate-800 p-3" value={lesson} onChange={e => {setReading([]); setLesson(e.target.value);}}>
           <option value="">Todas las lecciones</option>
           {sectionsOf(track).filter(s => !section || section === s.id).flatMap(s => modulesOf(s.id)).map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
         </select>
-        <select aria-label="Tipo de error" className="min-w-0 bg-slate-800 p-3" value={filter} onChange={e => setFilter(e.target.value)}>
+        <select ref={typeFilter} aria-label="Tipo de error" className="min-w-0 bg-slate-800 p-3" value={filter} onChange={e => {setReading([]); setFilter(e.target.value);}}>
           <option value="pending">Por consolidar</option><option value="due">Para hoy</option>
           <option value="repeat">Recurrentes</option><option value="blank">En blanco</option><option value="all">Todo el historial</option>
         </select>
       </div>
-      <p role="status">{visible.length ? visible.length === 1 ? '1 pregunta' : visible.length + ' preguntas · errores más recientes primero' : 'No hay errores para esta selección.'}</p>
+      <p role="status">{queue.length ? queue.length === 1 ? '1 pregunta' : queue.length + ' preguntas · errores más recientes primero' : reading.length ? 'Sin más preguntas para hoy.' : 'No hay errores para esta selección.'}</p>
+      {queue.length > 1 && <p className="text-sm text-slate-300">La serie prioriza los repasos vencidos y después los fallos recurrentes.</p>}
       <div className="flex flex-wrap gap-3">
-        {[3,5,10].filter(n => n <= visible.length || (n === 3 && visible.length > 0)).map(n =>
-          <button key={n} className={n === 3 ? primary : secondary} onClick={() => start(visible.slice(0,n))}>Repasar {Math.min(n, visible.length)}</button>)}
+        {[3,5,10].filter(n => n <= queue.length || (n === 3 && queue.length > 0)).map(n =>
+          <button key={n} className={n === 3 ? primary : secondary} onClick={() => start(queue.slice(0,n))}>Repasar {Math.min(n, queue.length)}</button>)}
       </div>
       {visible.map(r => <article key={r.q.id} className="space-y-3 rounded-xl border border-slate-600 p-4">
         <p className="text-sm text-cyan-200">{r.q.domain} · {new Date(r.m.last).toLocaleDateString('es')} · {r.m.misses} {r.m.misses === 1 ? 'fallo' : 'fallos'} · {r.m.blanks} en blanco</p>
@@ -170,10 +182,23 @@ function Notebook({ track, generation, questions }: {
         <p>{r.m.schedule.reps >= 2 ? 'Dos aciertos espaciados' : r.m.schedule.reps ? 'Un acierto espaciado' : r.m.immediate ? 'Acierto de práctica' : 'Por consolidar'} · Próximo repaso desde {new Date(Math.max(r.m.attempted + 86400000, new Date(r.m.schedule.due + 'T00:00:00').getTime())).toLocaleString('es', {dateStyle:'short',timeStyle:'short'})}</p>
         <button className={secondary} onClick={() => start([r])}>Reintentar</button>
         <details onToggle={event => {
-          if (!event.currentTarget.open || useStore.getState().resetGeneration !== generation) return;
+          if (useStore.getState().resetGeneration !== generation) return;
+          if (!event.currentTarget.open) {
+            if (reading.includes(r.m.id)) {
+              if (event.currentTarget.contains(document.activeElement)) typeFilter.current?.focus();
+              setReading(ids => ids.filter(id => id !== r.m.id));
+            }
+            return;
+          }
           if (!reveal(track, generation, r.m.id)) setFailed(true);
-          else setList(notebook(track, generation));
-        }}><summary className="cursor-pointer py-2 text-cyan-300">Ver corrección</summary><Solution row={r} chosen={r.m.chosen} /></details>
+          else {
+            if (filter === 'due') setReading(ids => [...ids, r.m.id]);
+            setList(notebook(track, generation));
+          }
+        }}><summary className="cursor-pointer py-2 text-cyan-300">Ver corrección</summary>
+          {reading.includes(r.m.id) && <p className="mt-2 text-sm text-amber-200">Has visto la solución. Al cerrar, la pregunta saldrá de «Para hoy» y seguirá en «Por consolidar».</p>}
+          <Solution row={r} chosen={r.m.chosen} />
+        </details>
       </article>)}
       <Link to="/" className="block text-cyan-300 underline">Volver al panel</Link>
     </>}
