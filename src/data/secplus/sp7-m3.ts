@@ -22,7 +22,7 @@ export const SP7M3: Module = {
       t: 'callout',
       kind: 'warn',
       title: 'Fuera del SY0-701 · novedad del SY0-801',
-      md: 'Esta lección es material complementario y opcional. Se basa en el **borrador de objetivos del SY0-801 (documento v2.0, previo al lanzamiento)**, que puede cambiar antes de la versión final; el lanzamiento está previsto «el 17 de noviembre de 2026 o alrededor». No forma parte del SY0-701. Leerla cuenta como cualquier lección (XP y progreso normales), pero sus comprobaciones son opcionales, no dan XP y nada de lo que contiene entra en los bancos de preguntas, los jefes, el simulacro ni el examen de nivel. Es material independiente, sin afiliación con CompTIA.',
+      md: 'Esta lección forma parte del **complemento opcional sobre el SY0-801**. La preparación principal de Alertópolis sigue el SY0-701. El complemento resume cambios seleccionados de los **objetivos del SY0-801 publicados por CompTIA (v2.0)**. Leer la lección suma XP y progreso. Sus comprobaciones son opcionales y se quedan en la lección, fuera de la prueba de nivel, los jefes y el simulacro del SY0-701. Material independiente, sin afiliación con CompTIA.',
     },
     {
       t: 'p',
@@ -211,6 +211,7 @@ export const SP7M3: Module = {
       t: 'links',
       title: 'Complementa',
       items: [
+        { label: 'Objetivos del SY0-801 publicados por CompTIA (v2.0)', href: 'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf' },
         { label: 'Automatización y orquestación', href: '/learn/sp4m9' },
         { label: 'IA: riesgos y ataques', href: '/learn/sp7m2' },
       ],

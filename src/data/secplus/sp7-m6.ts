@@ -22,7 +22,7 @@ export const SP7M6: Module = {
       t: 'callout',
       kind: 'warn',
       title: 'Fuera del SY0-701 · novedad del SY0-801',
-      md: 'Esta lección es material **complementario y opcional**. Los temas salen del borrador de objetivos del SY0-801 (documento v2.0, 2025), un listado **previo al lanzamiento** que puede cambiar: el examen se espera «on or around November 17, 2026», es decir, hacia el 17 de noviembre de 2026. No forma parte del SY0-701. Leerla cuenta como cualquier lección (XP y progreso normales), pero sus comprobaciones son opcionales, no dan XP y nada de aquí entra en los bancos de preguntas, los jefes, el simulacro ni el examen de nivel; además, que el 801 nombre o deje de nombrar un tema no cambia lo que cae en el 701. Alertópolis es un proyecto independiente, sin relación con CompTIA.',
+      md: 'Esta lección forma parte del **complemento opcional sobre el SY0-801**. La preparación principal de Alertópolis sigue el SY0-701. El complemento resume cambios seleccionados de los **objetivos del SY0-801 publicados por CompTIA (v2.0)**. Leer la lección suma XP y progreso. Sus comprobaciones son opcionales y se quedan en la lección, fuera de la prueba de nivel, los jefes y el simulacro del SY0-701. Material independiente, sin afiliación con CompTIA.',
     },
     {
       t: 'p',
@@ -291,6 +291,7 @@ export const SP7M6: Module = {
       t: 'links',
       title: 'Complementa',
       items: [
+        { label: 'Objetivos del SY0-801 publicados por CompTIA (v2.0)', href: 'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf' },
         { label: 'Zero Trust: control plane y data plane', href: '/learn/sp1m3' },
         { label: 'Asegurar la infraestructura: colocación, zonas, failure modes y appliances', href: '/learn/sp3m4' },
         { label: 'Protección de datos: tipos, clasificaciones, estados y métodos', href: '/learn/sp3m6' },

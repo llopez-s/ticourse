@@ -70,8 +70,18 @@ describe('sp7 optional section', () => {
     for (const m of modulesOf('sp7')) {
       const first = m.blocks[0];
       expect(first.t, `${m.id} first block`).toBe('callout');
-      if (first.t === 'callout') expect(first.title).toContain('Fuera del SY0-701');
-      expect(m.blocks[m.blocks.length - 1].t, `${m.id} last block`).toBe('links');
+      if (first.t === 'callout') {
+        expect(first.title).toContain('Fuera del SY0-701');
+        expect(first.md).toContain('objetivos del SY0-801 publicados por CompTIA (v2.0)');
+        expect(first.md).not.toMatch(/lanzamiento previsto|previo al lanzamiento/i);
+      }
+      const last = m.blocks[m.blocks.length - 1];
+      expect(last.t, m.id).toBe('links');
+      if (last.t === 'links') {
+        expect(last.items.map((item) => item.href)).toContain(
+          'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf',
+        );
+      }
     }
   });
 

@@ -154,7 +154,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     tagline:
       'Preparación CompTIA Security+ (SY0-701) — los 5 dominios, labs y simulacros, más una sección opcional con las novedades del SY0-801.',
     disclaimer:
-      'Material de estudio no oficial e independiente para preparar los objetivos públicos del SY0-701, con una sección opcional sobre las novedades del SY0-801 (objetivos publicados antes del lanzamiento, sujetos a cambios). No afiliado a CompTIA. CompTIA y Security+ son marcas de CompTIA, Inc.',
+      'Material de estudio no oficial e independiente para preparar los objetivos públicos del SY0-701, con una sección opcional sobre las novedades del SY0-801 (selección de cambios según los objetivos publicados por CompTIA, versión 2.0). No afiliado a CompTIA. CompTIA y Security+ son marcas de CompTIA, Inc.',
     domains: SP_DOMAINS,
     domainWeights: SP_DOMAIN_WEIGHTS,
     sections: SP_SECTIONS,
