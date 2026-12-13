@@ -393,8 +393,14 @@ export const OP6_M6: Module = {
         'Por la Comisión Sectorial de Administración Electrónica',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La Declaración de Aplicabilidad del artículo 28.2 documenta las medidas elegidas. La firma de ese documento por el responsable de la seguridad no le atribuye la aprobación de la política.',
+        'El CCN aporta guías para implantar el ENS. El artículo 12.2 no supedita la política del Consorcio a que el CCN la valide y publique.',
+        'El órgano competente debe aprobar formalmente la política. Para identificarlo en el Consorcio hay que consultar sus reglas de organización y atribución de competencias.',
+        'La Comisión desempeña funciones de cooperación entre administraciones. La coordinación interadministrativa no le concede la aprobación de cada política local.',
+      ],
       explain:
-        'El artículo 12.2 exige que cada órgano o entidad con personalidad jurídica propia cuente con una política de seguridad «formalmente aprobada por el órgano competente». La firma del responsable de la seguridad corresponde a la Declaración de Aplicabilidad (art. 28.2). El CCN valida y publica perfiles de cumplimiento específicos (art. 30), no políticas, y la Comisión Sectorial recoge el informe del estado (art. 32).',
+        'Para comprobar la aprobación de una política de seguridad, identifica el órgano que tiene la competencia y busca el acto formal de aprobación. El artículo 12.2 también permite, en determinados supuestos, incluir a la entidad en la política de la Administración a la que se vincula.',
     },
     {
       id: 'op6m6q8',
@@ -408,8 +414,14 @@ export const OP6_M6: Module = {
         'Con revisión y aprobación anual',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El plazo bienal del artículo 31 se refiere a la auditoría ordinaria. Usarlo para el análisis de riesgos dejaría sin atender una revisión anual.',
+        'Una modificación sustancial puede motivar una auditoría extraordinaria si afecta a las medidas requeridas. Incluso sin cambios de ese tipo, el análisis tiene su propio calendario.',
+        'Categorizar ayuda a seleccionar medidas al inicio. Después pueden variar tanto la probabilidad como el impacto de los riesgos, aunque la categoría se mantenga.',
+        'La auditoría debe encontrar constancia de la revisión y de la aprobación cada año. Una fecha reciente de edición del documento solo demuestra que alguien lo modificó.',
+      ],
       explain:
-        'El anexo III, apartado 1.1.d, pide constatar «que se ha realizado un análisis de riesgos, con revisión y aprobación anual». Los dos años y las modificaciones sustanciales tientan porque son la periodicidad de la auditoría ordinaria y el motivo de la extraordinaria (art. 31), no la del análisis de riesgos. Y la gestión de riesgos es una actividad continua (art. 7), no un trámite único.',
+        'Dibuja dos plazos distintos. Si la auditoría ordinaria se hace cada dos años, durante el año intermedio sigue siendo necesario revisar y aprobar el análisis de riesgos. El apartado 1.1.d del anexo III pide comprobar ambas actuaciones.',
     },
   ],
 };
