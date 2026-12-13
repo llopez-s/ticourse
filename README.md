@@ -234,10 +234,12 @@ afiliado a ninguna administración ni tribunal de selección y no sustituye a la
 
 ## 🎮 Gamificación
 
-- **Apuestas de confianza** ⭐: cada respuesta se apuesta a confianza
-  *Possible / Likely / Almost certain* (+5/0 · +10/−5 · +20/−15 XP). Tu
-  precisión por nivel de confianza se registra en el Perfil — es entrenamiento
-  directo del **lenguaje estimativo ICD 203**, la habilidad central del examen.
+- **Apuestas de confianza** ⭐. En quizzes y jefes se elige entre
+  *Possible / Likely / Almost certain* (+5/0 · +10/−5 · +20/−15 XP base).
+  El perfil compara los aciertos por nivel entre todos los itinerarios.
+  En simulacros comunes la confianza se registra sin cambiar nota ni XP.
+  Las metas internas de práctica son distintas de la escala de probabilidad
+  de la [ICD 203](https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5).
 - **XP, niveles y 7 rangos** de analista: Trainee → … → CTI Director.
 - **Campaña narrativa "Operación VELVET CICADA"**: eres la primera analista CTI
   de Meridian Dynamics; 5 labs son misiones y cada boss derrotado desbloquea un

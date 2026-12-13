@@ -89,6 +89,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Avisos de práctica | [#201](https://github.com/llopez-s/ticourse/pull/201) | [d406dcb6](https://github.com/llopez-s/ticourse/commit/d406dcb6) | [49138286864](https://github.com/llopez-s/ticourse/actions/runs/49138286864) |
 | Datos y continuidad | [#202](https://github.com/llopez-s/ticourse/pull/202) | [3ff56a19](https://github.com/llopez-s/ticourse/commit/3ff56a19) | [49139733837](https://github.com/llopez-s/ticourse/actions/runs/49139733837) |
 | Interrupción de exámenes | [#203](https://github.com/llopez-s/ticourse/pull/203) | [996bf051](https://github.com/llopez-s/ticourse/commit/996bf051) | [49140428068](https://github.com/llopez-s/ticourse/actions/runs/49140428068) |
+| Salida de simulacros | [#204](https://github.com/llopez-s/ticourse/pull/204) | [b0ff3d1a](https://github.com/llopez-s/ticourse/commit/b0ff3d1a) | [49142086369](https://github.com/llopez-s/ticourse/actions/runs/49142086369) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -163,7 +164,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #203 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #204 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -264,3 +265,13 @@ Dependencias observadas en la compilación actual
 La primera consulta de búsqueda tuvo una mediana de 170 ms en la base y 142 ms en la versión publicada. Fue más rápida en 16 de 24 pares. La mediana de las diferencias dentro de cada pareja fue de −13 ms. Desde apertura hasta primera respuesta, la mediana por versión subió de 1.451,5 a 1.465,5 ms y el p75 bajó de 1.565 a 1.528 ms. Se acumularon más milisegundos de tareas largas. No hay evidencia de una mejora uniforme. Tampoco se reproduce de forma aislada la diferencia histórica de 370 ms.
 
 El glosario pasó de 116,5 a 96,5 ms en la primera consulta, con un máximo de 544 ms y solo 13 de 24 pares más rápidos. El quiz conserva el presupuesto de bytes, aunque la disponibilidad fue más lenta en nueve de doce pares. Revisar la dependencia adicional del quiz y medir su coste antes de modificar el reparto de módulos. No se deben comparar directamente las latencias con las de otras sesiones de la máquina.
+
+## Interpretar la confianza
+
+La PR #204 se verificó en Pages, incluidos 21 recorridos de interrupción o aislamiento de itinerario, cambio de itinerario con progreso antiguo, cuaderno, quiz, Sprint, zoom y vistas con axe.
+
+Antes, el perfil ficticio de Redes presentaba un acierto como «100% de 1». El texto equiparaba el 85–95 % con la banda de «almost certain» de la [ICD 203, página 5 del PDF](https://archive.dni.gov/files/documents/ICD/ICD-203.pdf#page=5). El laboratorio, la tarjeta fc505 y el glosario de GCTI ya indicaban 95–99 %. La escala expresa la probabilidad de un suceso. La confianza en el fundamento del análisis se evalúa aparte.
+
+El perfil identifica ahora los aciertos y el número de respuestas por nivel. Las metas internas siguen siendo el 70 % y el 85 %. Se explica que las cifras agrupan todos los itinerarios y que el nivel intermedio incluye la selección inicial cuando no se cambia. Se mantienen los XP base y las reglas del simulacro. Los consejos orientan a revisar por qué se descartaron alternativas y qué pista pudo inducir a error.
+
+[Perfil anterior](lectura-local/calibration-before.png) · [Perfil en móvil](lectura-local/calibration-390.png) · [Perfil en escritorio](lectura-local/calibration-1366.png) · [Controles en 320 px](lectura-local/confidence-320.png). Los perfiles de comparación parten de los mismos recuentos ficticios.
