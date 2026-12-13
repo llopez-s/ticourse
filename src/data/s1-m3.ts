@@ -346,6 +346,12 @@ export const S1M3: Module = {
   ],
   quiz: [
     {
+      choiceExplanations: [
+        "A shift-level instruction would emphasize an immediate task. The report instead connects observations across several waves.",
+        "The organizing unit is a campaign and its recurring pattern. Ask whether the reader is planning for a group over time or handling one alert.",
+        "A five-month window can sound strategic, but the report does not weigh long-term sector risk or investment choices.",
+        "Tool names are details within the narrative. They do not determine the level of the conclusion.",
+      ],
       id: 's1m3q1',
       domain: 'Requirements',
       cognitiveLevel: 'apply',
@@ -363,6 +369,12 @@ export const S1M3: Module = {
         "INSA places the adversary's campaign planning, its TTPs and its capability trends at the operational level, and that is what a multi-month campaign report describes. Strategic is the tempting answer because the report spans a whole sector, but strategic intelligence answers the organization's own questions (what it has that others want, where to invest), not how a group runs its campaigns.",
     },
     {
+      choiceExplanations: [
+        "The board usually weighs business exposure over a longer horizon. It needs consequences and choices more than individual events.",
+        "Auditors seek evidence against criteria. Reviewing operations does not make them the usual users of immediate operational alerts.",
+        "Program owners may receive escalations. Their planning questions usually concern patterns and priorities beyond one shift.",
+        "Operations centers make time-sensitive decisions about individual events. Match the product to the decision being made at that moment.",
+      ],
       id: 's1m3q2',
       domain: 'Requirements',
       cognitiveLevel: 'understand',
@@ -407,6 +419,12 @@ export const S1M3: Module = {
         'Lee defines Passive Defense as systems added to the architecture that provide protection or visibility without constant human interaction. Active Defense is the tempting answer because the product "fights" malware, but that category requires analysts in the loop monitoring and responding inside their network.',
     },
     {
+      choiceExplanations: [
+        "Private firms can benefit when information changes their decisions. Public-sector status is not a prerequisite.",
+        "The organization lacks basic upkeep and staff to interpret its information. Ask who will act on a finding and what they can change.",
+        "Freshness matters, but the scenario supplies no evidence of delay. Even a current report needs an owner and response capacity.",
+        "An internal product would face the same staffing gap. Changing suppliers does not create an ability to act.",
+      ],
       id: 's1m3q5',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -424,6 +442,12 @@ export const S1M3: Module = {
         "Lee recommends investing from the left of the scale and getting a return there first, and lists being able to use intelligence to act as a requirement for benefiting from it: without a defensible architecture or analysts watching the network, nobody can apply what the subscription says. Generating its own intelligence is tempting because Lee does distinguish generating from consuming, but producing intelligence sits even further right and has the same missing foundation.",
     },
     {
+      choiceExplanations: [
+        "A tactical answer would guide an immediate operational choice. The decision here is whether to pursue a contract.",
+        "A campaign study could inform the assessment. The board still needs to weigh the business consequences of entering a region.",
+        "The decision concerns future exposure and commercial direction. Link the changing environment to the options facing leadership.",
+        "A commercial question can have a material intelligence component. The team informs the decision without making the bid itself.",
+      ],
       id: 's1m3q6',
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
@@ -470,6 +494,12 @@ export const S1M3: Module = {
         "JP 2-0 notes that the level of intelligence is not tied to the type of unit: forces on the ground can obtain information of strategic value, and INSA adds that the levels overlap and must be synchronized. What the intruder wanted speaks to what the company has that others want, a strategic question. Keeping it in the ticket is tempting because it came from SOC triage, but that ties the level to the team rather than to the question the finding answers.",
     },
     {
+      choiceExplanations: [
+        "Directors would need the business implications of changing capabilities. The report concentrates on how a particular group operates.",
+        "The shift analyst normally needs details about an event to triage now. The report supports planning across events.",
+        "A purchasing decision might follow later, but no comparison of supplier performance or contract terms is provided.",
+        "A security program leader can use evolving campaign patterns to prioritize resources. The planning task is the clue, not the job title alone.",
+      ],
       id: 's1m3q9',
       domain: 'Requirements',
       cognitiveLevel: 'apply',
