@@ -175,7 +175,7 @@ const sp4m3: Module = {
       ],
       answer: 2,
       explain:
-        'Procurement is the point at which an organization inherits or refuses risk, so the supported lifetime and the vendor patch commitments have to be contractual before signature. Scheduling the monthly scan is tempting because it is a genuine security activity, but it only measures a risk that was already accepted the day the contract was signed.',
+        "Compare the five-year purchase horizon with the support end date before signing. A product with two years of updates leaves three years of operation to address in the agreement or replacement plan.",
     },
     {
       id: 'sp4m3q2',
@@ -190,7 +190,7 @@ const sp4m3: Module = {
       ],
       answer: 0,
       explain:
-        'Ownership is what turns an inventory row into something that is actually maintained, because a named person approves changes, decides access and answers for patching and disposal. Encryption at rest is a valid control, yet it protects the data without solving the reason the server was neglected in the first place.',
+        "An inventory needs a route from a recorded problem to a decision. A named owner can ensure maintenance is assigned, exceptions are reviewed and overdue work is followed up.",
     },
     {
       id: 'sp4m3q3',
@@ -205,7 +205,7 @@ const sp4m3: Module = {
       ],
       answer: 3,
       explain:
-        'Enumeration exists precisely to compare what is really on the network against what the inventory claims, and a persistent gap of thirty-two hosts means that comparison is not driving updates. Classification is a tempting choice because it is also an asset management activity, but you cannot classify assets you have not yet discovered.',
+        "The count difference is 412 minus 380, or 32. That is a net difference. If ten listed machines were absent, 42 observed machines could be unmatched. Compare identifiers before counting exceptions.",
     },
     {
       id: 'sp4m3q4',
@@ -219,7 +219,7 @@ const sp4m3: Module = {
       ],
       answer: 1,
       explain:
-        'The dividing line is the fate of the medium: sanitization keeps the hardware usable while removing any possibility of recovering the data, and destruction ends the hardware along with the data. The first option reverses the two definitions and adds the file-table description, which is neither method but simply deletion, and deletion never satisfies a disposal requirement.',
+        "NIST SP 800-88 Rev. 2 groups clear, purge and destroy under sanitization. Read the reuse choice as a comparison between methods that allow reuse and destruction. The deciding question is whether the medium must remain functional.",
     },
     {
       id: 'sp4m3q5',
@@ -234,7 +234,7 @@ const sp4m3: Module = {
       ],
       answer: 2,
       explain:
-        'Certification is the evidence step of disposal, and a certificate of destruction naming each serial number is what proves the work was done and which specific media it covered. A non-disclosure agreement is tempting because it is a real contractual safeguard, but it constrains what the contractor may reveal rather than documenting that the drives were actually destroyed.',
+        "Match all 200 drive identifiers on the handover list to documented destruction results. A collection receipt alone leaves a gap between transfer of custody and completed work.",
     },
     {
       id: 'sp4m3q6',
@@ -249,7 +249,7 @@ const sp4m3: Module = {
       ],
       answer: 3,
       explain:
-        'Retention schedules bound the storage of data at both ends, so data held past its defined limit is a policy breach and an avoidable exposure that must still be protected, produced on request and paid for. Treating the minimum as the only requirement is the classic misreading, and moving the files to an archive changes the storage tier without changing the fact that the data should no longer exist.',
+        "The rule specifies deletion after three years. Four years means the dataset is one year overdue on the stated facts. Check for an applicable hold before acting on a disposal deadline.",
     },
     {
       id: 'sp4m3q7',
@@ -264,7 +264,7 @@ const sp4m3: Module = {
       ],
       answer: 0,
       explain:
-        'The drive has to keep working for its new owner, so sanitization is required, and crypto erase is both the fastest and the most complete option on a self-encrypting device because the data is unreadable once the key is gone. Degaussing is the tempting technical answer, but it only affects magnetic media: on a solid-state drive it leaves the flash cells, and the data, untouched.',
+        "Reuse requires a working SSD and protection for the previous data. Cryptographic erase is appropriate only with verified encryption coverage and reliable sanitization of the relevant keys and copies. Validate the result under policy.",
     },
   ],
 };

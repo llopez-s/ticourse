@@ -541,7 +541,7 @@ const sp3m6: Module = {
       choices: ['Tokenization', 'Hashing', 'Masking', 'Full disk encryption'],
       answer: 2,
       explain:
-        'Masking hides part of a value while leaving enough visible for the task, which is exactly what showing only the last four digits does. Tokenization is the tempting distractor, but it substitutes the value with a different surrogate stored in a vault rather than displaying a partially obscured version of the original.',
+        "Follow the number from storage to the screen. The payment system retains the full value, but support staff see only the digits needed to identify the card.",
     },
     {
       id: 'sp3m6q2',
@@ -556,7 +556,7 @@ const sp3m6: Module = {
       ],
       answer: 0,
       explain:
-        'Tokenization replaces the card number with a token that has no exploitable value on its own, and only the provider\'s vault can map it back when a charge must be made. Hashing is the tempting distractor because it also substitutes the value, but it is one-way, so no future charge could ever be processed from what was stored.',
+        "Recurring billing needs a reference the provider can resolve. In this example the provider keeps the mapping and the invoicing application stores the substitute.",
     },
     {
       id: 'sp3m6q3',
@@ -566,7 +566,7 @@ const sp3m6: Module = {
       choices: ['Data classification', 'Data sovereignty', 'Data masking', 'Data retention'],
       answer: 1,
       explain:
-        'Data sovereignty means information is subject to the laws of the jurisdiction where it physically resides, which is why the storage location rather than the headquarters address drives the analysis. Data classification is the tempting distractor because it also governs how records must be handled, but classification is an internal sensitivity label and does not decide which country\'s law applies.',
+        "Residency describes where records are kept. Sovereignty raises the next question of which authorities and laws may apply. Moving a database does not automatically end obligations in the original jurisdiction.",
     },
     {
       id: 'sp3m6q4',
@@ -576,7 +576,7 @@ const sp3m6: Module = {
       choices: ['Data at rest', 'Data in transit', 'Data in backup', 'Data in use'],
       answer: 3,
       explain:
-        'Full disk encryption covers data at rest and TLS covers data in transit, but once information is decrypted into memory for processing it becomes data in use, the state neither control protects. Data at rest is the tempting distractor because the records also live on the encrypted disk, yet the theft happened from memory while they were actively being processed.',
+        "Classify the copy involved at the moment of exposure. A single record can be on disk, moving over a connection and open in an application at the same time.",
     },
     {
       id: 'sp3m6q5',
@@ -591,7 +591,7 @@ const sp3m6: Module = {
       ],
       answer: 1,
       explain:
-        'Classification is a business judgement about the impact of disclosure, so it belongs to the data owner who is accountable for the information. The systems administrator is the tempting distractor because they implement encryption and permissions, but that is the custodian role, which executes the decision rather than making it.',
+        "In this ownership model the person accountable for business impact assigns the classification under organizational policy. Technical teams then apply the required protections.",
     },
     {
       id: 'sp3m6q6',
@@ -606,7 +606,7 @@ const sp3m6: Module = {
       ],
       answer: 0,
       explain:
-        'A hash is a one-way, fixed-length digest, so recomputing it and comparing digests proves integrity without the stored value revealing anything about the file. Encryption is the tempting distractor because it also transforms the data, but it is designed to be reversed with the key and by itself addresses confidentiality rather than proving nothing changed.',
+        "Compare a fresh cryptographic digest with a trusted reference preserved at filing. A match supports integrity only if the reference itself is trustworthy. It cannot establish who authored the manifest.",
     },
     {
       id: 'sp3m6q7',
@@ -621,7 +621,7 @@ const sp3m6: Module = {
       ],
       answer: 3,
       explain:
-        'Blocking access by source country and pinning storage to a region are geographic restrictions, usually implemented as geofencing and region-locked storage, and they are how data sovereignty requirements get enforced. Permission restrictions is the tempting distractor, but permissions decide which identity may act on the data, not from which physical location it may be reached or where it may reside.',
+        "Both rules use place as the deciding factor. One concerns the apparent origin of a connection and the other constrains the region where backup copies reside.",
     },
     {
       id: 'sp3m6q8',
@@ -636,7 +636,7 @@ const sp3m6: Module = {
       ],
       answer: 2,
       explain:
-        'Information whose value comes from being kept secret, and which is protected by confidentiality rather than by registration, is a trade secret. Regulated data is the tempting distractor, but that label applies to information governed by an external law or standard such as GDPR or PCI DSS, and no such regime covers an internal berth-scheduling algorithm.',
+        "The economic clue is the advantage gained from secrecy. Trade secret protection also depends on reasonable efforts to preserve confidentiality. Lack of registration alone does not establish legal protection.",
     },
   ],
 };

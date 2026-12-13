@@ -17,6 +17,7 @@ async function task(browser, base, track, id, width) {
   const link = path => page.locator('a[href="#/' + path + '"]');
   const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, page.url());
   const direct = process.env.REVIEW_SECURITY;
+  const capture = direct === 'continuity' ? id : track;
   const section = id.split('m')[0];
   if (direct) {
     await page.goto(base+'#/quiz/'+id,{waitUntil:'domcontentloaded'});
@@ -44,7 +45,7 @@ async function task(browser, base, track, id, width) {
     if ((await group.innerText()).includes('Incorrecto')) assert.match(await group.innerText(), /Correcta:/);
     await fits();
     if (count === 1 && [320,390].includes(width) && process.env.SHOTS)
-      await page.screenshot({animations:'disabled',path: process.env.SHOTS + '/' + track + width + '.png'});
+      await page.screenshot({animations:'disabled',path: process.env.SHOTS + '/' + capture + width + '.png'});
     await page.keyboard.press('Tab');
     const next = await page.locator(':focus').innerText();
     assert.match(next, /Siguiente|Ver resultado/);
@@ -72,7 +73,7 @@ async function task(browser, base, track, id, width) {
   assert.equal(await comparison.locator('ul').getAttribute('lang'), lang);
   if (process.env.SHOTS && [390,1366].includes(width)) {
     await comparison.evaluate(el => el.scrollIntoView({block:'center'}));
-    await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+track+'-review-'+width+'.png'});
+    await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'});
   }
   await fits();
   await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
@@ -93,7 +94,10 @@ async function task(browser, base, track, id, width) {
   try {
     if (process.env.REVIEW_SECURITY) {
       for (const width of [320,390,360,768,1024,1366,1920]) {
-        for (const id of [390,1366].includes(width) ? ['sp5m7','sp5m8','sp1m6','sp1m7','sp5m6','sp5m2'] : [width===768 || width===360 ? 'sp1m7' : 'sp5m2']) {
+        const lessons = process.env.REVIEW_SECURITY === 'continuity'
+          ? ([390,1366].includes(width) ? ['sp1m6','sp3m6','sp3m7','sp4m3'] : ['sp3m7','sp4m3'])
+          : [390,1366].includes(width) ? ['sp5m7','sp5m8','sp1m6','sp1m7','sp5m6','sp5m2'] : [width===768 || width===360 ? 'sp1m7' : 'sp5m2'];
+        for (const id of lessons) {
           await task(browser, process.argv[2] || server.resolvedUrls.local[0], 'secplus',id,width);
         }
       }

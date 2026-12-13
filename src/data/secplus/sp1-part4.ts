@@ -261,7 +261,7 @@ HÍBRIDO (lo que hace TLS en la práctica)
       ],
       answer: 2,
       explain:
-        'Tokenization replaces the PAN with a meaningless token and keeps the mapping in a separate vault, so the servers hold nothing of value but the retailer can still reference the original card for refunds. A hash cannot be reversed to process a refund, and masking only changes what is displayed, not what is stored.',
+        "The provider can use a protected mapping to handle refunds while the merchant retains a reference. Assess PCI scope separately, including any systems able to retrieve card numbers.",
     },
     {
       id: 'sp1m6q8',
