@@ -6,9 +6,9 @@ export const SP7M1: Module = {
   title: 'De 701 a 801: el mapa',
   minutes: 12,
   objectives: [
-    'Situar el SY0-801 respecto al SY0-701: fechas previstas, formato y retirada del examen actual',
+    'Situar el SY0-801 respecto al SY0-701: fecha de lanzamiento, formato y retirada del SY0-701',
     'Comparar los pesos de los cinco dominios entre ambas versiones (16%, 24%, 19%, 27% y 14%)',
-    'Reconocer qué temas del 701 cambian de dominio en el borrador del 801',
+    'Reconocer qué temas del 701 cambian de dominio en los objetivos del 801',
     'Identificar las áreas realmente nuevas: IA, vectores e indicadores, código e identidad, arquitectura y datos, operaciones y gobierno',
     'Entender por qué un tema que el 801 no nombra sigue contando en el SY0-701',
     'Decidir cómo estudiar si te presentas al 701 y qué hacer con esta sección',
@@ -18,17 +18,17 @@ export const SP7M1: Module = {
       t: 'callout',
       kind: 'warn',
       title: 'Fuera del SY0-701 · novedad del SY0-801',
-      md: 'Esta lección es **material complementario y opcional**. El SY0-801 (Security+ V8) tiene prevista su salida **«on or around November 17, 2026»**, es decir, el 17 de noviembre de 2026 o alrededor, y lo que sigue se apoya en un **borrador previo al lanzamiento**: el documento de objetivos v2.0, que CompTIA puede cambiar antes o después de esa fecha. Nada de esto forma parte del SY0-701. Leerla cuenta como cualquier lección (XP y progreso normales), pero sus comprobaciones son opcionales, no dan XP y nada de lo que contiene entra en los bancos de preguntas, los jefes, el simulacro ni el examen de nivel. Contrasta siempre con `comptia.org`. Material no oficial, sin afiliación con CompTIA.',
+      md: 'Esta lección forma parte del **complemento opcional sobre el SY0-801**. La preparación principal de Alertópolis sigue el SY0-701. El complemento resume cambios seleccionados de los **objetivos del SY0-801 publicados por CompTIA (v2.0)**. Leer la lección suma XP y progreso. Sus comprobaciones son opcionales y se quedan en la lección, fuera de la prueba de nivel, los jefes y el simulacro del SY0-701. Material independiente, sin afiliación con CompTIA. El vídeo de esta lección conserva la referencia al borrador de cuando se grabó.',
     },
     {
       t: 'p',
-      md: 'Cada pocos años CompTIA renueva Security+. La versión que estudias en esta app es la **SY0-701**; la siguiente, la **SY0-801**, conserva el esqueleto de **cinco dominios** y casi todo el vocabulario, pero reparte el peso de otra forma, mueve piezas de un dominio a otro e incorpora temas nuevos, sobre todo **inteligencia artificial**. Esta lección es un mapa: te dice qué cambia y dónde mirar, sin entrar todavía en el detalle (eso lo hacen las seis lecciones siguientes de la sección).',
+      md: 'Cada pocos años CompTIA renueva Security+. La versión que estudias en esta app es la **SY0-701**; la versión V8, la **SY0-801**, conserva el esqueleto de **cinco dominios** y casi todo el vocabulario, pero reparte el peso de otra forma, mueve piezas de un dominio a otro e incorpora temas nuevos, sobre todo **inteligencia artificial**. Esta lección es un mapa: te dice qué cambia y dónde mirar, sin entrar todavía en el detalle (eso lo hacen las seis lecciones siguientes de la sección).',
     },
     { t: 'h', text: 'Calendario y formato' },
     {
       t: 'list',
       items: [
-        '**Lanzamiento del 801**: previsto «on or around November 17, 2026», es decir, el **17 de noviembre de 2026** o alrededor. Cuando se escribió esta lección, la página oficial todavía decía «coming soon».',
+        '**Lanzamiento del 801**: CompTIA indica el **17 de noviembre de 2026**. Consulta la ficha oficial de Security+ V8 enlazada al final para confirmar el idioma y la disponibilidad antes de reservar.',
         '**Formato anunciado**: hasta 90 preguntas (test y performance-based), 90 minutos y 750 puntos sobre una escala de 100 a 900. Es el mismo formato que el 701.',
         '**Público objetivo**: administradores de seguridad con unos dos años de experiencia práctica.',
         '**Retirada del SY0-701**: el **11 de junio de 2027** en inglés y el **13 de agosto de 2027** en japonés, portugués, español y tailandés. Hasta entonces el 701 sigue siendo un examen válido y vigente.',
@@ -38,7 +38,7 @@ export const SP7M1: Module = {
     { t: 'h', text: 'Los pesos, de 701 a 801' },
     {
       t: 'table',
-      headers: ['Dominio', 'SY0-701', 'SY0-801 (borrador)', 'Cambio'],
+      headers: ['Dominio', 'SY0-701', 'SY0-801 (v2.0)', 'Cambio'],
       rows: [
         ['1 · General Security Concepts', '12%', '16%', '+4'],
         ['2 · Threats, Vulnerabilities, and Mitigations (701) / and Attacks (801)', '22%', '24%', '+2'],
@@ -49,40 +49,40 @@ export const SP7M1: Module = {
     },
     {
       t: 'p',
-      md: 'Dos lecturas útiles. La primera: **gobierno, riesgo y cumplimiento (dominio 5) pierde seis puntos** y el dominio 1 gana cuatro, así que el examen se inclina hacia los conceptos y las amenazas. La segunda: **Operaciones sigue siendo el dominio más pesado** (27%), por lo que lo que ya has trabajado en la sección 4 conserva casi todo su valor. Y fíjate en el nombre del dominio 2: pasa de «Mitigations» a «Attacks», y en el borrador las técnicas de mitigación cuelgan del objetivo 4.1.',
+      md: 'Dos lecturas útiles. La primera: **gobierno, riesgo y cumplimiento (dominio 5) pierde seis puntos** y el dominio 1 gana cuatro, así que el examen se inclina hacia los conceptos y las amenazas. La segunda: **Operaciones sigue siendo el dominio más pesado** (27%), por lo que lo que ya has trabajado en la sección 4 conserva casi todo su valor. Y fíjate en el nombre del dominio 2: pasa de «Mitigations» a «Attacks», y en el SY0-801 las técnicas de mitigación cuelgan del objetivo 4.1.',
     },
     { t: 'h', text: 'Lo que cambia de sitio' },
     {
       t: 'p',
-      md: 'Muchos contenidos del 701 siguen existiendo en el borrador del 801, pero **colgando de otro objetivo**. Si solo miras el índice, parecerá que han desaparecido; no es así.',
+      md: 'Muchos contenidos del 701 siguen existiendo en los objetivos del 801, pero **colgando de otro objetivo**. Si solo miras el índice, parecerá que han desaparecido; no es así.',
     },
     {
       t: 'table',
-      headers: ['Tema', 'Dónde lo estudias aquí (701)', 'Dónde aparece en el borrador del 801'],
+      headers: ['Tema', 'Dónde lo estudias aquí (701)', 'Dónde aparece en los objetivos del 801'],
       rows: [
         ['Gap analysis', '`sp1m2`', '5.5, entre los tipos de engagement de auditoría y evaluación'],
         ['CVSS, CVE y priorización', '`sp4m5`', '2.1, características de amenazas y vulnerabilidades'],
         ['RTO, RPO, MTTR y MTBF', '`sp5m4` y `sp3m7`', '3.4, resiliencia y recuperación'],
-        ['Seguridad física: access vestibule y access badges (el borrador habla de lock and key, access vestibule y access passes)', '`sp1m4`', '2.3, como vector de amenaza (physical-based)'],
-        ['Honeypot, honeynet, honeyfile y honeytoken (el borrador añade canary account)', '`sp1m4`', '4.1, controles de mitigación'],
+        ['Seguridad física: access vestibule y access badges (el documento habla de lock and key, access vestibule y access passes)', '`sp1m4`', '2.3, como vector de amenaza (physical-based)'],
+        ['Honeypot, honeynet, honeyfile y honeytoken (el SY0-801 añade canary account)', '`sp1m4`', '4.1, controles de mitigación'],
         ['Técnicas de mitigación y hardening', '`sp2m8`', '4.1, que pasa a ser el objetivo central de mitigación'],
-        ['Roles de datos: owner, custodian, steward y controller (el borrador añade data operator y data subprocessor)', '`sp5m2`', '3.3, protección de datos (controller vs. processor sigue también en el 5.4)'],
+        ['Roles de datos: owner, custodian, steward y controller (el SY0-801 añade data operator y data subprocessor)', '`sp5m2`', '3.3, protección de datos (controller vs. processor sigue también en el 5.4)'],
       ],
     },
     {
       t: 'callout',
       kind: 'tip',
       title: 'Lo que sigue igual',
-      md: 'Los cimientos del dominio 1 se mantienen en el 1.1 del borrador: **defense in depth**, CIA, AAA, non-repudiation, **Zero Trust**, least privilege, y las categorías y tipos de control. Zero Trust, de hecho, aparece dos veces: como principio en el 1.1 y como arquitectura en el 3.2 (autenticación de usuario, gestión de dispositivos y control de acceso a aplicaciones). Todo lo que estudiaste en `sp1m1` y `sp1m3` es base común a ambos exámenes.',
+      md: 'Los cimientos del dominio 1 se mantienen en el objetivo 1.1 del SY0-801: **defense in depth**, CIA, AAA, non-repudiation, **Zero Trust**, least privilege, y las categorías y tipos de control. Zero Trust, de hecho, aparece dos veces: como principio en el 1.1 y como arquitectura en el 3.2 (autenticación de usuario, gestión de dispositivos y control de acceso a aplicaciones). Todo lo que estudiaste en `sp1m1` y `sp1m3` es base común a ambos exámenes.',
     },
-    { t: 'h', text: 'Lo que añade o refuerza el borrador' },
+    { t: 'h', text: 'Lo que añade o refuerza el SY0-801' },
     {
       t: 'p',
-      md: 'Estas son las áreas que el borrador añade o refuerza. Cada una tiene su lección en esta sección; aquí solo ves el mapa. Ojo: no todo lo que aparece es nuevo para ti. Algunos términos ya los enseña el curso del 701 y el borrador solo los vuelve a nombrar, a veces en otro objetivo; van marcados con «ya en el 701».',
+      md: 'Estas son las áreas que el SY0-801 añade o refuerza. Cada una tiene su lección en esta sección; aquí solo ves el mapa. Ojo: no todo lo que aparece es nuevo para ti. Algunos términos ya los enseña el curso del 701 y la versión V8 vuelve a nombrarlos, a veces en otro objetivo; van marcados con «ya en el 701».',
     },
     {
       t: 'table',
-      headers: ['Área', 'Lo que nombra el borrador', 'Objetivos'],
+      headers: ['Área', 'Lo que nombra el SY0-801', 'Objetivos'],
       rows: [
         [
           'Inteligencia artificial',
@@ -135,7 +135,7 @@ export const SP7M1: Module = {
     { t: 'h', text: 'Lo que el 801 no nombra sigue cayendo en el 701' },
     {
       t: 'p',
-      md: 'Al comparar los dos listados verás temas del 701 que el borrador del 801 **no menciona**: por ejemplo la **containerización**, **ICS/SCADA**, los **RTOS**, los **embedded systems**, las redes definidas por software (**SDN**) o el control de acceso basado en atributos (**ABAC**). Cuidado con la conclusión apresurada. Hay dos razones para no descartarlos:',
+      md: 'Al comparar los dos listados verás temas del 701 que el documento del 801 **no menciona**: por ejemplo la **containerización**, **ICS/SCADA**, los **RTOS**, los **embedded systems**, las redes definidas por software (**SDN**) o el control de acceso basado en atributos (**ABAC**). Cuidado con la conclusión apresurada. Hay dos razones para no descartarlos:',
     },
     {
       t: 'list',
@@ -148,7 +148,7 @@ export const SP7M1: Module = {
       t: 'callout',
       kind: 'warn',
       title: 'No recortes tu 701 por lo que lees del 801',
-      md: 'Tampoco hay que sacar la conclusión contraria: que un tema esté **ausente** de un listado no prueba que haya dejado de importar en la práctica. Fíjate además en que otros conceptos próximos sí se nombran en el borrador, como los vectores IoT y OT (operational technology) del 2.3 o la virtualización (2.4 y 3.4). El borrador cambia el énfasis, no vacía el temario del 701.',
+      md: 'Tampoco hay que sacar la conclusión contraria: que un tema esté **ausente** de un listado no prueba que haya dejado de importar en la práctica. Fíjate además en que otros conceptos próximos sí se nombran en el SY0-801, como los vectores IoT y OT (operational technology) del 2.3 o la virtualización (2.4 y 3.4). El SY0-801 cambia el énfasis, no vacía el temario del 701.',
     },
     {
       t: 'check',
@@ -215,12 +215,14 @@ export const SP7M1: Module = {
       t: 'callout',
       kind: 'tip',
       title: 'Tarea breve',
-      md: 'Marca en tu plan del 701 los tres temas que más te cuestan; ninguno sale del plan aunque el borrador del 801 no lo nombre.',
+      md: 'Marca en tu plan del 701 los tres temas que más te cuestan; ninguno sale del plan aunque los objetivos del 801 no lo nombren.',
     },
     {
       t: 'links',
       title: 'Complementa',
       items: [
+        { label: 'Objetivos del SY0-801 publicados por CompTIA (v2.0)', href: 'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf' },
+        { label: 'Ficha oficial de Security+ V8 (CompTIA)', href: 'https://www.comptia.org/en-us/certifications/security/v8/' },
         { label: 'El examen Security+: formato y estrategia', href: '/learn/sp6m1' },
         { label: 'CIA, non-repudiation, AAA y gap analysis', href: '/learn/sp1m2' },
         { label: 'Zero Trust: control plane y data plane', href: '/learn/sp1m3' },

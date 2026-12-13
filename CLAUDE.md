@@ -6,23 +6,15 @@ content/feature doc.
 
 ## What this is
 
-**Alertópolis** (renamed from IntelForge Academy on 2026-09-26; storage keys keep the old name on purpose) — a gamified, **unofficial** web study companion with **two tracks**
-sharing one engine:
+**Alertópolis** (renamed from IntelForge Academy on 2026-09-26; storage keys keep the old name on purpose) — a gamified, **unofficial** web study companion with **three tracks** sharing one engine.
 
-- **`gcti`** — GIAC GCTI (SANS FOR578 Cyber Threat Intelligence). 28 lessons, 251 quiz
-  questions, 12 labs, 133 cards, 248 glossary entries, 60 placement + 44 reserved bank questions
-  (2026-11-30; being deepened section by section, see «GCTI deepening» below). Campaign "Operación VELVET CICADA".
-- **`secplus`** — CompTIA Security+ SY0-701. Skeleton for all 5 domains (`sp1`–`sp5`) + exam
-  prep (`sp6`). **COMPLETE — all five domains** (2026-09-05): 41 content lessons + 1 exam-prep,
-  308 questions, 133 checkpoints, 15 labs, 155 flashcards, 237 glossary terms.
-  Per domain: D1 7 lessons / 51 q / 26 cards / 40 terms; D2 8 / 60 / 28 / 44; D3 7 / 53 / 30 / 46;
-  D4 (largest, 28%) 11 lessons `sp4m1–11` across `sp4-part1..6.ts` / 85 q / 39 cards / 59 terms;
-  D5 8 lessons / 59 q / 32 cards / 48 terms. Every section has 3 labs (`splNa/b/c`) and a
-  playable boss. Campaign "Operación GLASS HARBOR" (Autoridad Portuaria de Halden) is
-  completable end to end. Spec + per-domain plans in `docs/superpowers/`
-  (`...-domain4.md` / `...-domain5.md` are the most refined recipe).
+- **gcti** — GIAC GCTI (SANS FOR578 Cyber Threat Intelligence). Campaign «Operación VELVET CICADA».
+- **secplus** — CompTIA Security+ SY0-701 in domains sp1–sp5 and exam prep sp6. The optional sp7 section covers SY0-801. Campaign «Operación GLASS HARBOR». For authoring recipes see the per-domain specs and plans in `docs/superpowers/`.
+- **opo** — Redes y ENS, for public-administration IT syllabuses. Includes practical cases and a mock with negative marking.
 
-Content is Spanish with English exam terminology; quiz questions/flashcards in English.
+The [README](README.md#-qué-incluye) lists the current catalog totals. Run
+`node scripts/course-statistics.mjs --write` after changing the catalog.
+Lessons are in Spanish. GCTI and Security+ use English exam terminology, quiz questions and flashcards. Redes y ENS uses Spanish questions and cards.
 
 > Independent, original material. **Not affiliated with SANS/GIAC or CompTIA** — keep both
 > disclaimers intact (see `README.md` and `TRACKS[*].disclaimer`).
@@ -243,7 +235,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   mandatory model is never «MAC»; Kerberos' PAC is «PAC de Kerberos»; Kerberos' AS only as `AS-REQ`/`AS-REP`; conditional
   access is never abbreviated. In ENS `op.acc.*` the columns are the dimension level (BAJO/MEDIO/ALTO), not the category.
   Design/plan `docs/superpowers/specs|plans/2026-11-29-opo-op5-identidad*`.
-  Track totals: 32 lessons, 256 questions, 17 labs, 200 cards, 488 glossary entries, 11 supuestos. All the regulation in op6 comes from the dossier
+  All the regulation in op6 comes from the dossier
   `docs/superpowers/sources/2026-11-26-op6-fuentes.md` (consolidated BOE and EUR-Lex text, consulted 2026-11-26;
   NIS2 not yet transposed on that date; the CCN-STIC guides 803/804/808/817/824 could not be read, so nothing is
   claimed as their content; ISO 27001/27002 only at the level of what they are). Design

@@ -2,14 +2,14 @@
 
 *Antes IntelForge Academy. Las claves de guardado del navegador (`intelforge-v1`, `intelforge-sync`) conservan el nombre antiguo a propósito, para no perder el progreso.*
 
-Curso web interactivo y gamificado con **dos tracks** de certificación y una tercera pista de
+Curso web interactivo y gamificado con **dos itinerarios** de certificación y un tercer itinerario de
 redes y normativa para la administración pública, que comparten el mismo motor (XP, rachas, flashcards SM-2, bosses, simulacros):
 
 | Track | Certificación | Estado |
 |---|---|---|
-| **CTI · GCTI** | GIAC GCTI (asociada a SANS FOR578: Cyber Threat Intelligence) | Completo: 27 lecciones, 174 preguntas, 12 labs, 102 flashcards, prueba de nivel y ampliaciones prácticas |
-| **Security+** | CompTIA Security+ (SY0-701) | **Completo: los 5 dominios** — 41 lecciones + exam prep, 308 preguntas, 135 checkpoints base + 2 complementarios, 15 labs, 163 flashcards, 246 términos |
-| **Redes y ENS** | Temarios TIC de la administración pública (sin certificación asociada) | Seis bloques: redes de comunicaciones, infraestructuras, servicios de red, balanceo y alta disponibilidad, identidad corporativa, y ENS y normativa — 33 lecciones, 264 preguntas, labs, flashcards, glosario con el catalán donde está confirmado, supuestos prácticos y simulacro con penalización (cada fallo resta un tercio) |
+| **CTI · GCTI** | GIAC GCTI (asociada a SANS FOR578: Cyber Threat Intelligence) | Cinco dominios, prueba de nivel y ampliaciones prácticas |
+| **Security+** | CompTIA Security+ (SY0-701) | Cinco dominios, preparación guiada, laboratorios y simulacros |
+| **Redes y ENS** | Temarios TIC de la administración pública (sin certificación asociada) | Seis bloques: redes de comunicaciones, infraestructuras, servicios de red, balanceo y alta disponibilidad, identidad corporativa, y ENS y normativa — laboratorios, flashcards, glosario con el catalán donde está confirmado, supuestos prácticos y simulacro con penalización (cada fallo resta un tercio) |
 
 **▶ En vivo: https://llopez-s.github.io/ticourse/** — se despliega solo en cada
 push a `main` (GitHub Actions: tests → build → Pages).
@@ -72,23 +72,30 @@ mismo código en el otro dispositivo, ambos combinan su progreso.
 
 ## 📚 Qué incluye
 
-Todo el contenido está en español con la terminología en inglés del examen; las
-preguntas de quiz y las flashcards van en inglés, como en el examen real.
+Las lecciones están en español. GCTI y Security+ usan la terminología del examen en inglés, también en quizzes y flashcards. Redes y ENS presenta preguntas y tarjetas en español.
 
-| Pieza | CTI · GCTI | Security+ (SY0-701) |
-|---|---|---|
-| **Lecciones** | 27 | 41 + exam prep |
-| **Preguntas de quiz** | 174 | 308 |
-| **Checkpoints en lección** | base + 12 complementarios opcionales | 135 base + 2 complementarios opcionales |
-| **Labs interactivos** | 12 | 15 |
-| **Flashcards (SM-2)** | 102 | 163 |
-| **Glosario** | 113 términos | 246 términos |
-| **Boss battles** | 5 | 5 |
-| **Prueba de nivel** | 5 bloques · 60 preguntas | 5 bloques · 60 preguntas |
+<!-- course-statistics:start -->
 
-Las cifras de Security+ son solo del SY0-701. Además, la sección opcional SY0-801
-(ver más abajo) añade 7 lecciones, 56 preguntas de quiz, 73 tarjetas y 102 términos, que no figuran
-en la tabla.
+| | CTI · GCTI | Security+ (SY0-701) | Security+ (SY0-801) · ampliación | Redes y ENS |
+|---|---:|---:|---:|---:|
+| Lecciones | 28 | 42 | 7 | 33 |
+| Preguntas de quiz | 251 | 308 | 56 | 264 |
+| Checkpoints obligatorios | 103 | 135 | 0 | 175 |
+| Checkpoints opcionales | 15 | 37 | 36 | 0 |
+| Laboratorios | 12 | 15 | 0 | 17 |
+| Flashcards | 133 | 226 | 73 | 206 |
+| Entradas de glosario | 248 | 696 | 102 | 501 |
+| Jefes | 5 | 5 | 0 | 6 |
+| Preguntas de nivel | 60 | 60 | 0 | 0 |
+| Supuestos prácticos | 0 | 0 | 0 | 11 |
+
+<!-- course-statistics:end -->
+
+Las cifras proceden del catálogo activo. Las preguntas de quiz corresponden a
+las lecciones. Los bancos reservados para simulacros y los ejercicios de la
+ruta de fundamentos tienen su propio alcance. El total SY0-701 incluye la
+lección de preparación del examen. Regenera la tabla después de editar el
+catálogo con `node scripts/course-statistics.mjs --write`.
 
 - **Labs GCTI**: kill chain mapping, Diamond, Courses of Action, Pivot Hunt
   (grafo de infraestructura), YARA Forge, CMF, caza de sesgos, matriz ACH,
@@ -154,10 +161,8 @@ y los [resultados de verificación](docs/reviews/2026-10-19-practical-curriculum
 
 ## Novedades del SY0-801 (sección opcional de Security+)
 
-CompTIA prepara el SY0-801 (Security+ V8), con lanzamiento previsto hacia el
-17 de noviembre de 2026. Quien estudia aquí se prepara para el SY0-701, pero
-puede querer ver qué añade el examen nuevo. La sección **S7 · SY0-801** reúne
-7 lecciones (unas 2,4 horas), cada una con su quiz de 8 preguntas (56 en total), 73 tarjetas y 102 términos de glosario: el mapa
+CompTIA sitúa el lanzamiento del [SY0-801 (Security+ V8)](https://www.comptia.org/en-us/certifications/security/v8/)
+el 17 de noviembre de 2026. La preparación principal de Alertópolis sigue el SY0-701. La sección **S7 · SY0-801** recorre el mapa
 701 → 801, un bloque nuevo de IA (riesgos y ataques, e IA en las operaciones),
 vectores e indicadores nuevos, código, repositorios y credenciales, arquitectura
 y datos, y operaciones y gobierno.
@@ -167,9 +172,8 @@ la prueba de nivel, los bosses, la campaña ni la preparación por dominio, y el
 botón «Continuar» del panel nunca lleva a ella. Sus comprobaciones son opcionales
 y no dan XP; leer una lección sí cuenta como lección. Sus quizzes dan XP como
 cualquier otro y suben el dominio de la propia sección, pero sus preguntas nunca
-entran en el simulacro del SY0-701. Se basa en el borrador de
-objetivos v2.0 (previo al lanzamiento), que puede cambiar: tras el lanzamiento
-conviene contrastarla con los objetivos finales. Diseño y plan en
+entran en el simulacro del SY0-701. Consulta los [objetivos publicados por CompTIA (v2.0)](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf).
+Diseño y plan en
 `docs/superpowers/specs/2026-10-20-sy0-801-novedades-design.md` y
 `docs/superpowers/plans/2026-10-21-sy0-801-novedades.md`.
 
@@ -189,9 +193,7 @@ afiliado a ninguna administración ni tribunal de selección y no sustituye a la
   TÚNEL APAGADO / EL RESPALDO QUE NADIE PROBÓ. Dos supuestos: *Teletrabajar sin abrir la puerta* y *La excavadora y el
   túnel*. Fuentes: RFC (IKEv1 es histórico por la RFC 9395; la 9329 deja obsoleta la 8229; SD-WAN tiene la RFC 10090),
   NIST SP 800-207, 800-77r1 y 800-46r2, MEF 70.2 (hoy Mplify), la Red SARA en el PAe, el Real Decreto 4/2010 y su NTI.
-- **Disponible:** bloque 3, *Servicios de red* (`op3`, 2026-11-26): 5 lecciones (DNS: cómo funciona, DNS en la
-  organización, DHCP, NTP y la hora, servicios de conectividad), 40 preguntas, 26 checkpoints, 30 flashcards, 67
-  términos de glosario y tres labs (ordenar el intercambio DORA con relay, clasificar registros DNS y clasificar averías
+- **Disponible:** bloque 3, *Servicios de red* (`op3`): DNS, DHCP, NTP, servicios de conectividad y monitorización de red (SNMP, syslog y NetFlow/IPFIX). Incluye tres labs (ordenar el intercambio DORA con relay, clasificar registros DNS y clasificar averías
   por servicio). Jefe: NOMBRE EQUIVOCADO / EL RELOJ QUE ADELANTA. Dos supuestos: *El edificio anexo de la sede* y
   *Un lunes sin hora ni nombres*. Las fuentes son RFC (rfc-editor.org, IANA); DHCPv6 es la RFC 9915, que deja obsoleta
   la 8415, el failover de DHCPv4 y WPAD son borradores caducados y los valores de Microsoft e ISC se rotulan como tales
