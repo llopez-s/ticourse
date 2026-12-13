@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
 import { shuffle } from '../lib/util';
-import { fmtPoints, netScore, penaltyLabel } from '../lib/examScore';
+import { fmtPoints, netScore, penaltyLabel, reviewRows } from '../lib/examScore';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
 import { md } from '../lib/md';
@@ -59,6 +59,7 @@ export default function QuizEngine({
   onRetry,
   resultExtra,
 }: Props) {
+  const [missedOnly, setMissedOnly] = useState(false);
   const recordAnswer = useStore((s) => s.recordAnswer);
   const [generationAtMount] = useState(() => useStore.getState().resetGeneration);
 
@@ -186,6 +187,7 @@ export default function QuizEngine({
 
   // ------------------------------------------------------------------ result
   if (result) {
+    const rows = reviewRows(result.review, missedOnly);
     const passed = result.pct >= passPct;
     const penalised = mode === 'exam' && !!penalty;
     return (
@@ -245,10 +247,26 @@ export default function QuizEngine({
         <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
           Revisión
         </h3>
+        {result.correct > 0 && result.correct < result.total && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 text-sm">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-cyan-200">
+              <input
+                type="checkbox"
+                className="size-5 accent-cyan-400"
+                checked={missedOnly}
+                onChange={(event) => setMissedOnly(event.target.checked)}
+              />
+              Solo fallos y preguntas en blanco
+            </label>
+            <span role="status" className="text-slate-300">
+              {rows.length} de {result.total} preguntas
+            </span>
+          </div>
+        )}
         <div className="space-y-3">
-          {result.review.map((r, i) => (
+          {rows.map(({ answer: r, number }) => (
             <div
-              key={i}
+              key={r.q.id}
               className={`rounded-xl border p-4 ${
                 r.ok
                   ? 'border-emerald-500/20 bg-ink-900'
@@ -256,7 +274,10 @@ export default function QuizEngine({
               }`}
             >
               <div className="mb-1 text-sm font-medium text-slate-200">
-                {r.ok ? '✅' : r.chosen < 0 ? '⚪' : '❌'} {md(r.q.prompt)}
+                <span className="mr-2 font-mono text-xs text-slate-300">Pregunta {number}</span>
+                <span aria-hidden="true">{r.ok ? '✅' : r.chosen < 0 ? '⚪' : '❌'}</span>{' '}
+                <span className="sr-only">{r.ok ? 'Acierto' : r.chosen < 0 ? 'En blanco' : 'Fallo'}. </span>
+                {md(r.q.prompt)}
               </div>
               {!r.ok && (
                 <div className="text-xs text-rose-300">
