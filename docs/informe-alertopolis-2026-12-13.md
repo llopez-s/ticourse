@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 217 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 229 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -45,12 +45,12 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
-| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 0, 10, 21, 22 |
+| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 21, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 3, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 78, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 170 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Primera prioridad editorial para GCTI S2 y Redes S5. Las 189 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 158 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S2 y para GCTI S3 y S2. Las 189 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -90,6 +90,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Datos y continuidad | [#202](https://github.com/llopez-s/ticourse/pull/202) | [3ff56a19](https://github.com/llopez-s/ticourse/commit/3ff56a19) | [49139733837](https://github.com/llopez-s/ticourse/actions/runs/49139733837) |
 | Interrupción de exámenes | [#203](https://github.com/llopez-s/ticourse/pull/203) | [996bf051](https://github.com/llopez-s/ticourse/commit/996bf051) | [49140428068](https://github.com/llopez-s/ticourse/actions/runs/49140428068) |
 | Salida de simulacros | [#204](https://github.com/llopez-s/ticourse/pull/204) | [b0ff3d1a](https://github.com/llopez-s/ticourse/commit/b0ff3d1a) | [49142086369](https://github.com/llopez-s/ticourse/actions/runs/49142086369) |
+| Confianza | [#205](https://github.com/llopez-s/ticourse/pull/205) | [1b1199f7](https://github.com/llopez-s/ticourse/commit/1b1199f7) | [49143374570](https://github.com/llopez-s/ticourse/actions/runs/49143374570) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -164,7 +165,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #204 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #205 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -275,3 +276,11 @@ Antes, el perfil ficticio de Redes presentaba un acierto como «100% de 1». El 
 El perfil identifica ahora los aciertos y el número de respuestas por nivel. Las metas internas siguen siendo el 70 % y el 85 %. Se explica que las cifras agrupan todos los itinerarios y que el nivel intermedio incluye la selección inicial cuando no se cambia. Se mantienen los XP base y las reglas del simulacro. Los consejos orientan a revisar por qué se descartaron alternativas y qué pista pudo inducir a error.
 
 [Perfil anterior](lectura-local/calibration-before.png) · [Perfil en móvil](lectura-local/calibration-390.png) · [Perfil en escritorio](lectura-local/calibration-1366.png) · [Controles en 320 px](lectura-local/confidence-320.png). Los perfiles de comparación parten de los mismos recuentos ficticios.
+
+## GCTI · Evidencia e interpretación
+
+La PR #205 pasó en Pages los 21 perfiles con historial, el quiz, el cuaderno, los casos de interrupción, la revisión del Sprint, axe y la ampliación nativa.
+
+La sección 2 de GCTI pasa de 0 a 12 preguntas con explicación por alternativa sobre 50. El total del itinerario pasa de 81 a 93 de 251. Se explica por qué la fecha de publicación de un informe puede diferir de la del hecho y por qué observar una coincidencia entre casos no basta para atribuirlos a la misma persona. La agrupación se presenta como una conclusión revisable. Fuente primaria de las distinciones conceptuales, [Caltagirone, Pendergast y Betz, apartados 4, 5, 8 y 9](https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf).
+
+[Comparación en móvil](lectura-local/s2m3-review-390.png) · [Comparación en escritorio](lectura-local/s2m4-review-1366.png).

@@ -685,7 +685,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Adversary, Capability, Infrastructure, Victim — every intrusion event maps to these four connected features.',
+          "Start with a single event. Identify the parties involved, the means available and the supporting infrastructure. A missing value can remain unknown without changing the model.",
+        choiceExplanations: [
+          "These everyday words are close, but a capability can be a skill and infrastructure can include a service. Tool and network narrow the model too far.",
+          "These are the four core roles. A report may establish the victim while leaving the adversary unidentified.",
+          "A campaign can encompass many events. An observable indicator can support a feature of one event. Neither occupies a separate vertex.",
+          "Intent and impact help explain why something matters. They leave out the separate roles of the affected party and supporting infrastructure.",
+        ],
       },
       {
         id: 's2m3q2',
@@ -710,7 +716,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Contractors or proxies may operate on behalf of a sponsor. Distinguishing them is central to attribution levels (machine/operator/sponsor).',
+          "Separate the entity carrying out the work from the party whose purpose it serves. An observation identifying the former may leave the latter unresolved.",
+        choiceExplanations: [
+          "The roles describe responsibility and benefit. Skill is a separate judgment that would require evidence about both parties.",
+          "One organization can commission work from another. Identifying the people who performed it does not establish who directed it or why.",
+          "Consider a contractor with several clients. Recognizing the contractor alone cannot tell you which client commissioned this work.",
+          "A conclusion about who benefited does not establish how frequently any particular asset changes. That would need separate observations.",
+        ],
       },
       {
         id: 's2m3q4',
@@ -740,7 +752,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 0,
         explain:
-          'Diamond events carry meta-features including timestamp, phase, result, direction, methodology, and resources, enabling threading and grouping.',
+          "The core vertices describe the event participants and means. The paper also proposes descriptive fields for timing, context and outcome. An implementation may extend that set.",
+        choiceExplanations: [
+          "These fields help relate events. For example, two events can involve the same parties but occur at different times with different results.",
+          "This set would help prioritize maintenance. It describes the condition and importance of an asset rather than the context of a particular event.",
+          "A provider or language may be useful evidence about a specific feature. This list leaves out when the event occurred and what resulted.",
+          "A manager could use those fields to cost a review. Analyst hours measure the investigation, which may take place months after the event.",
+        ],
       },
       {
         id: 's2m3q6',
@@ -755,7 +773,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Diamond events tagged with kill chain phases chain together into activity threads — the bridge to campaign analysis.',
+          "A phase describes where an event fits in a process. The Diamond describes the relationships within it. A phase may contain several events, and the available evidence may leave gaps.",
+        choiceExplanations: [
+          "The papers have different authors. The models fit together because one supplies a way to organize observations made with the other.",
+          "Phase is available as event metadata. Several observations can therefore be connected into a thread while retaining the details of each event.",
+          "A diagram of roles has no inherent time order. Reversing the dates of two events need not change the names at their vertices.",
+          "The distinction is about the kind of description each model provides. It does not divide all cases into internal actors and malicious software.",
+        ],
       },
       {
         id: 's2m3q7',
@@ -770,7 +794,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'The Diamond is an analytic scaffold, not a form to complete: an explicit UNKNOWN plus a pending pivot is rigorous. More telemetry alone rarely fills Adversary — pivots and adversary mistakes do.',
+          "An explicit unknown separates the limits of the evidence from the facts already established. A proposed follow-up is still a question. Even a confirmed registration record would not by itself identify an operator.",
+        choiceExplanations: [
+          "A report can be useful with an unresolved identity. A reader may still need a timely account of what happened and which conclusions remain uncertain.",
+          "The analyst has documented a gap and a possible way to examine it. The proposed check contributes no confirmed identity until relevant evidence is evaluated.",
+          "An unknown value and an irrelevant question are different. Identity can matter for some decisions even when evidence is currently insufficient.",
+          "Excluding incomplete observations would bias the record toward well-documented events. Keep what is known and identify the uncertainty.",
+        ],
       },
       {
         id: 's2m3q8',
@@ -785,7 +815,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'The adversary-victim relationship — why this victim satisfies the adversary\'s needs — is the socio-political axis. The technology axis covers how capability deploys over infrastructure.',
+          "Here IP means intellectual property. The question asks why this particular organization holds something the other party values. That is a relationship between parties.",
+        choiceExplanations: [
+          "The technology relationship explains the means used and what supported them. Those details could stay the same even if the motivation changed.",
+          "The interest in a particular company and its designs connects a potential need with the party able to satisfy it. Treat that motive as a hypothesis.",
+          "Result records an outcome. A motive could exist even if no designs ever changed hands.",
+          "Direction captures the orientation of activity between parties. It cannot explain the economic value of a design to one of them.",
+        ],
       },
       {
         id: 's2m3q9',
@@ -800,7 +836,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Adversary distinguishes operator (hands on keyboard) from customer (who tasks and benefits). Both live in the same vertex — and the distinction drives attribution levels in S4M5.',
+          "Assign roles by what each party did in this scenario. The contractor performed the work and a separate party benefited. Keep the strength of the evidence for each role distinct.",
+        choiceExplanations: [
+          "The two parties do belong together in the model, but the contractor did the work. In ordinary business terms the contractor supplied a service.",
+          "The operator is the crew that acted. The customer is the beneficiary described in the case. The distinction allows separate judgments about the two identities.",
+          "Receiving a benefit does not make the recipient the affected organization. Here the owner that lost control of its designs occupies that role.",
+          "A single vertex can describe multiple related roles. A diagram with four vertices does not limit the event to four named entities.",
+        ],
       },
       {
         id: 's2m3q10',
@@ -976,7 +1018,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Threading links the events of one intrusion through its phases, telling the full story of that victim\'s compromise.',
+          "Follow the events associated with a particular adversary and victim in one intrusion. Distinguish the chronology of events from the chronology of the documents that report them.",
+        choiceExplanations: [
+          "An indicator might be published long after the event. Sorting a feed by publication date could put the earliest event last.",
+          "The unit is one intrusion. Events are linked by their relationships and phases, even if some parts of the account are still uncertain.",
+          "A reporting history can span many victims and incidents. One report might also document several distinct threads.",
+          "A rule may connect alerts within a short interval. A thread is the analytical account the evidence supports and can span more than one device.",
+        ],
       },
       {
         id: 's2m4q2',
@@ -1005,7 +1053,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Activity-attack graphs combine what the adversary did with what they could do, guiding proactive defense.',
+          "Read the graph as a comparison between observations and possibilities. A proposed alternative must remain labeled as hypothetical until there is evidence for it.",
+        choiceExplanations: [
+          "A catalog lists behaviors across many contexts. It would lose the distinction between an observed event in this case and a possible alternative.",
+          "The overlay lets a reader ask which parts of an account are supported and which are plausible alternatives. Only the former belong in a factual incident timeline.",
+          "An alert chart can reveal where analyst time goes. Counts alone say nothing about the relationships between events or alternative explanations.",
+          "A relationship chart can separate a contractor from a client. Its links represent organizational roles, whereas this graph relates events and possibilities.",
+        ],
       },
       {
         id: 's2m4q4',
@@ -1020,7 +1074,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Discriminating power comes from rarity. Widely available tools appear in unrelated intrusions constantly.',
+          "A shared feature carries little weight when it is also common in unrelated cases. Ask how often you would expect the same observation if the two operators were different.",
+        choiceExplanations: [
+          "A product's visibility to a particular monitoring system concerns how it was observed. Even a perfectly observed feature can be common.",
+          "Many unrelated parties can obtain the same product. Its presence is compatible with several explanations, including independent use.",
+          "Legitimate uses matter when assessing context. A product can still be relevant evidence without uniquely identifying its user.",
+          "The same reasoning would link unrelated authors for using the same word processor. Shared access to a product is weaker than evidence of a shared identity.",
+        ],
       },
       {
         id: 's2m4q5',
@@ -1049,7 +1109,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Activity groups are analytic clusters of related intrusions — distinct from public naming or state attribution.',
+          "A group is a revisable analytical construct. The original model allows both individual events and threads to be associated using justified similarities and confidence in the evidence.",
+        choiceExplanations: [
+          "Sector and date can define a useful set of cases to examine. A broad selection criterion alone does not establish a meaningful relationship.",
+          "The grouping depends on reasons for treating the shared features as informative. It can change if later evidence weakens those reasons.",
+          "An official statement may name a sponsor. Analysts can group related observations even when they have no defensible sponsor attribution.",
+          "A family tree describes relationships among software versions. A group can also contain events involving different software or no known software at all.",
+        ],
       },
       {
         id: 's2m4q7',
@@ -1078,7 +1144,13 @@ Eje tecnológico    : Capability ↔ Infrastructure
         ],
         answer: 1,
         explain:
-          'Events chain into per-intrusion threads; threads with strong shared features cluster into groups. Each layer rests on the one below.',
+          "For this bottom-up exercise, begin with documented events and organize them into threads. Comparing threads can support a group. Later evidence can still change its membership.",
+        choiceExplanations: [
+          "Starting with an existing group can help frame a question. Treating its name as the starting evidence for membership risks circular reasoning.",
+          "Each level has a distinct claim. An event records an observation, a thread links events and a proposed group explains similarities across cases.",
+          "A feed label is a source claim. Assigning it to all observations in advance would prevent independent assessment of the links between them.",
+          "A phase label describes part of a process. It cannot supply an actor identity before the underlying observations have been assessed.",
+        ],
       },
       {
         id: 's2m4q9',
