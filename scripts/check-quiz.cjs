@@ -1,0 +1,72 @@
+// Run after npm run build with Playwright available on NODE_PATH.
+// Optional argument: published base URL. Each task uses a disposable context.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+async function task(browser, base, track, id, width) {
+  const page = await browser.newPage({ viewport: { width, height: 760 } });
+  page.setDefaultTimeout(15000);
+  await page.addInitScript(track => {
+    if (!localStorage.getItem('intelforge-v1')) {
+      localStorage.setItem('intelforge-v1', JSON.stringify({
+        version: 3, state: { track, xp: 150, quizBest: { s2m1: 87 } },
+      }));
+    }
+  }, track);
+  const enter = loc => loc.first().press('Enter');
+  const link = path => page.locator('a[href="#/' + path + '"]');
+  const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, page.url());
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
+  await enter(link('learn/' + id));
+  const section = id.split('m')[0];
+  await enter(page.locator('main a[href="#/section/' + section + '"]').last());
+  await enter(link('quiz/' + id));
+  const lang = track === 'opo' ? 'es' : 'en';
+  let count = 0;
+  while (++count < 40) {
+    await enter(page.locator('main button[aria-pressed][lang=' + lang + ']'));
+    for (let i = 0; i < 12 && await page.locator(':focus').innerText() !== 'Responder'; i++)
+      await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').innerText(), 'Responder');
+    await page.keyboard.press('Enter');
+    const group = page.locator('[role=group]:focus');
+    await group.waitFor();
+    assert.match(await group.ariaSnapshot(), /group .*orrecto/);
+    assert.equal(await group.locator('p').last().getAttribute('lang'), lang);
+    if ((await group.innerText()).includes('Incorrecto')) assert.match(await group.innerText(), /Correcta:/);
+    await fits();
+    if (count === 1 && [320,390].includes(width) && process.env.SHOTS)
+      await page.screenshot({path: process.env.SHOTS + '/' + track + width + '.png'});
+    await page.keyboard.press('Tab');
+    const next = await page.locator(':focus').innerText();
+    assert.match(next, /Siguiente|Ver resultado/);
+    await page.keyboard.press('Enter');
+    if (next.includes('resultado')) break;
+    await page.locator('p:focus[lang=' + lang + ']').waitFor();
+  }
+  await page.locator('h2:focus').waitFor();
+  await fits();
+  await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
+  await page.waitForURL('**/learn/' + id);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('main a[href="#/section/' + section + '"]').last().waitFor();
+  await fits();
+  const best = await page.evaluate(() => JSON.parse(localStorage.getItem('intelforge-v1')).state.quizBest);
+  assert.equal(best.s2m1, 87);
+  assert.ok(id in best);
+  console.log(track, width, count, best[id]);
+  await page.context().close();
+}
+
+(async () => {
+  const server = process.argv[2] ? null : await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
+  const browser = await chromium.launch({executablePath:process.env.CH});
+  try {
+    for (const width of [320,390,360,768,1024,1366,1920])
+      await Promise.all(Object.entries({gcti:'s1m1',secplus:'sp1m1',opo:'op1m1'})
+        .map(([track,id]) => task(browser, process.argv[2] || server.resolvedUrls.local[0],track,id,width)));
+  } finally {
+    await browser.close();
+    server?.httpServer.close();
+  }
+})();

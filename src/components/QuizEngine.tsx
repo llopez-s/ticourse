@@ -10,6 +10,8 @@ import { md } from '../lib/md';
 import { Link } from 'react-router-dom';
 import { VIDEO_INVENTORY } from '../data/security/video-inventory';
 
+const questionLang = (q: Question) => q.id.startsWith('op') ? 'es' : 'en';
+
 export interface QuizResult {
   total: number;
   correct: number;
@@ -74,6 +76,8 @@ export default function QuizEngine({
   const [timeLeft, setTimeLeft] = useState(timeLimitSec ?? 0);
   const [deadline] = useState(() => timeLimitSec ? Date.now() + timeLimitSec * 1000 : null);
   const finishedRef = useRef(false);
+  const prompt = useRef<HTMLParagraphElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const placement = mode === 'placement';
   const immediateFeedback = mode === 'quiz' || mode === 'boss';
@@ -186,7 +190,9 @@ export default function QuizEngine({
 
   useLayoutEffect(() => {
     if (result) resultHeading.current?.focus();
-  }, [result]);
+    else if (submitted) feedback.current?.focus();
+    else if (idx > 0) prompt.current?.focus();
+  }, [idx, submitted, result]);
 
   if (!q && !result) return null;
 
@@ -274,7 +280,7 @@ export default function QuizEngine({
           {rows.map(({ answer: r, number }) => (
             <div
               key={r.q.id}
-              className={`rounded-xl border p-4 ${
+              className={`rounded-xl border p-4 [overflow-wrap:anywhere] ${
                 r.ok
                   ? 'border-emerald-500/20 bg-ink-900'
                   : 'border-rose-500/30 bg-ink-900'
@@ -284,22 +290,22 @@ export default function QuizEngine({
                 <span className="mr-2 font-mono text-xs text-slate-300">Pregunta {number}</span>
                 <span aria-hidden="true">{r.ok ? '✅' : r.chosen < 0 ? '⚪' : '❌'}</span>{' '}
                 <span className="sr-only">{r.ok ? 'Acierto' : r.chosen < 0 ? 'En blanco' : 'Fallo'}. </span>
-                {md(r.q.prompt)}
+                <span lang={questionLang(r.q)}>{md(r.q.prompt)}</span>
               </div>
               {!r.ok && (
                 <div className="text-xs text-rose-300">
                   Tu respuesta:{' '}
-                  {r.chosen >= 0 ? md(r.q.choices[r.chosen]) : '(en blanco)'}
+                  {r.chosen >= 0 ? <span lang={questionLang(r.q)}>{md(r.q.choices[r.chosen])}</span> : '(en blanco)'}
                 </div>
               )}
               <div className="text-xs text-emerald-300">
-                Correcta: {md(r.q.choices[r.q.answer])}
+                Correcta: <span lang={questionLang(r.q)}>{md(r.q.choices[r.q.answer])}</span>
               </div>
               <div className="mt-1 text-xs leading-relaxed text-slate-400">
-                {md(r.q.explain)}
+                <span lang={questionLang(r.q)}>{md(r.q.explain)}</span>
               </div>
-              {r.q.choiceExplanations ? <details className="mt-3 text-xs text-slate-300"><summary className="cursor-pointer text-cyan-300">Comparar todas las opciones</summary><ul className="mt-2 space-y-2">{r.q.choices.map((choice, i) => <li key={i}><strong>{choice}:</strong> {r.q.choiceExplanations?.[i]}</li>)}</ul></details> : null}
-              {r.q.objectiveIds ? <div className="mt-3 flex flex-wrap gap-3 text-xs"><Link className="text-cyan-300 underline" to={`/learn/${r.q.id.replace(/q\d+$/, '')}`}>Repasar objetivo {r.q.objectiveIds.join(', ')}</Link>{VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === r.q.id.replace(/q\d+$/, '')).map(v => <Link key={v.id} className="text-cyan-300 underline" to={`/learn/${v.lessonId}?video=${v.id}&start=0`}>Volver al caso en vídeo</Link>)}</div> : null}
+              {r.q.choiceExplanations ? <details className="mt-3 text-xs text-slate-300"><summary className="cursor-pointer text-cyan-300">Comparar todas las opciones</summary><ul lang={questionLang(r.q)} className="mt-2 space-y-2">{r.q.choices.map((choice, i) => <li key={i}><strong>{choice}:</strong> {r.q.choiceExplanations?.[i]}</li>)}</ul></details> : null}
+              {!placement && /q\d+$/.test(r.q.id) ? <div className="mt-3 flex flex-wrap gap-3 text-xs"><Link className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${r.q.id.replace(/q\d+$/, '')}`}>{r.q.objectiveIds ? 'Repasar objetivo ' + r.q.objectiveIds.join(', ') : 'Repasar la lección'}<span className="sr-only"> de la pregunta {number}</span></Link>{VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === r.q.id.replace(/q\d+$/, '')).map(v => <Link key={v.id} className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${v.lessonId}?video=${v.id}&start=0`}>Volver al caso en vídeo</Link>)}</div> : null}
             </div>
           ))}
         </div>
@@ -411,11 +417,11 @@ export default function QuizEngine({
         </div>
       )}
 
-      <div className="rounded-2xl border border-ink-700 bg-ink-900 p-5">
+      <div className="rounded-2xl border border-ink-700 bg-ink-900 p-5 [overflow-wrap:anywhere]">
         <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
           {q.domain}
         </div>
-        <p className="mb-4 font-medium leading-relaxed text-slate-100">
+        <p ref={prompt} tabIndex={-1} lang={questionLang(q)} className="mb-4 scroll-mt-32 font-medium leading-relaxed text-slate-100">
           {md(q.prompt)}
         </p>
 
@@ -439,6 +445,7 @@ export default function QuizEngine({
             return (
               <button
                 key={origIdx}
+                lang={questionLang(q)}
                 className={cls}
                 disabled={submitted}
                 aria-pressed={chosen === origIdx}
@@ -487,13 +494,18 @@ export default function QuizEngine({
         {/* reveal */}
         {submitted && (
           <div
-            className={`animate-pop-in mt-4 rounded-lg border px-4 py-3 text-sm ${
+            ref={feedback}
+            tabIndex={-1}
+            role="group"
+            aria-labelledby="answer-verdict"
+            aria-describedby="answer-reason"
+            className={`scroll-mt-32 animate-pop-in mt-4 rounded-lg border px-4 py-3 text-sm ${
               chosen === q.answer
                 ? 'border-emerald-500/40 bg-emerald-950/30'
                 : 'border-rose-500/40 bg-rose-950/30'
             }`}
           >
-            <div className="mb-1 flex items-center gap-2 font-semibold text-slate-100">
+            <div id="answer-verdict" className="mb-1 flex items-center gap-2 font-semibold text-slate-100">
               {chosen === q.answer ? '✓ Correcto' : '✗ Incorrecto'}
               {lastDelta !== null && lastDelta !== 0 && (
                 <span
@@ -503,7 +515,12 @@ export default function QuizEngine({
                 </span>
               )}
             </div>
-            <p className="leading-relaxed text-slate-300">{md(q.explain)}</p>
+            <div id="answer-reason">
+              {chosen !== q.answer && (
+                <p className="mb-2 text-emerald-200">Correcta: <span lang={questionLang(q)}>{md(q.choices[q.answer])}</span></p>
+              )}
+              <p lang={questionLang(q)} className="leading-relaxed text-slate-300">{md(q.explain)}</p>
+            </div>
           </div>
         )}
 
