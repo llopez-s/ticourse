@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 160 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 193 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,9 +48,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 0, 10, 21, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 3, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 23, 60, 52, 85, 26, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 10, 60, 52, 85, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 170 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Primera prioridad editorial para GCTI S2 y Redes S5. Las 246 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 170 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Primera prioridad editorial para GCTI S2 y Redes S5. Las 213 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -81,6 +81,8 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Redes y ENS | [#194](https://github.com/llopez-s/ticourse/pull/194) | [786018aa](https://github.com/llopez-s/ticourse/commit/786018aa) | [49129177552](https://github.com/llopez-s/ticourse/actions/runs/49129177552) |
 | Accesibilidad | [#195](https://github.com/llopez-s/ticourse/pull/195) | [cd9de6a8](https://github.com/llopez-s/ticourse/commit/cd9de6a8) | [49130758705](https://github.com/llopez-s/ticourse/actions/runs/49130758705) |
 
+| Complemento e informe | [#196](https://github.com/llopez-s/ticourse/pull/196) | [e2a20b0d](https://github.com/llopez-s/ticourse/commit/e2a20b0d) | [49132180081](https://github.com/llopez-s/ticourse/actions/runs/49132180081) |
+| Glosario | [#197](https://github.com/llopez-s/ticourse/pull/197) | [c5ab3f1f](https://github.com/llopez-s/ticourse/commit/c5ab3f1f) | [49134647498](https://github.com/llopez-s/ticourse/actions/runs/49134647498) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -146,16 +148,16 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 246 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 213 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Validar orientación con curso terminado y alta carga de repaso |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
 | 5. Accesibilidad | Parcialmente completado | Pendiente de validación con usuarios reales, voz, avisos y dispositivos táctiles |
 | 6. Búsqueda | Parcialmente completado | Medir en equipo estable. Causa exacta de la diferencia histórica sin aislar |
-| 7. SY0-801 | Implementado y pendiente de verificación en Pages al cerrar este documento | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
+| 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Verificación de la última publicación pendiente al redactar | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #197 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -169,3 +171,11 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 - **Posible regresión del glosario**. Primera interacción de 611 a 1.188,5 ms, con rango intercuartílico final de 1.439 ms. La suma por ejecución hasta la primera interacción pasa de 3.851,5 a 4.251 ms de mediana. Se cargan index, main, GlossaryPage y studyAids en ambas versiones. El filtro ordena entradas y presenta la lista completa inicialmente. El script espera que aparezca DNS y dos cuadros de animación, pero DNS ya puede estar en la lista inicial. Se necesita comprobar el cambio de recuento y separar el renderizado inicial de la consulta antes de atribuir la diferencia al filtro.
 
 [Caso móvil](lectura-local/case801-390.png) · [Caso de escritorio](lectura-local/case801-1366.png) · [Abrir lección opcional](https://llopez-s.github.io/ticourse/#/learn/sp7m7)
+
+## Seguimiento de glosario y correcciones
+
+Los [12 pares con verificación de resultados](lectura-local/mediciones-glosario.jsonl) sustituyen la comprobación de DNS por la de resultados filtrados y recuento en pantalla. Comparan e2a20b0d con #197. [Captura de tableta al 200 %](lectura-local/glossary-768.png).
+
+**Interpretación del glosario**. Primera consulta mediana 388,5 → 321 ms y p75 548 → 457 ms. La mediana de disponibilidad inicial sube de 2.305 a 2.681 ms. Al sumar disponibilidad y primera interacción por ejecución, la mediana pasa de 2.798 a 2.975,5 ms y el p75 de 3.796 a 3.222 ms. La dispersión es alta. En búsqueda el conjunto pasa de 2.166,5 a 2.262 ms de mediana y de 2.694 a 2.717 ms en p75. No se acredita una reducción uniforme del tiempo total. El aumento del glosario es de 73 bytes transferidos y 241 decodificados (1.087.317 de un presupuesto de 1.100.000). El beneficio comprobado es que el alumno puede ampliar el glosario sin que se salga de pantalla. No se elimina contenido ni se cambian los criterios de coincidencia.
+
+Se añadieron 33 correcciones por alternativa, 13 de criptografía y 20 de privacidad y gobierno. Las alertas de longitud de sp1m7q4 y sp1m7q6 quedan registradas en la auditoría. [Ejemplo en móvil](lectura-local/security-governance-390.png) y [escritorio](lectura-local/security-governance-1366.png).
