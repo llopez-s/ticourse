@@ -84,6 +84,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Complemento e informe | [#196](https://github.com/llopez-s/ticourse/pull/196) | [e2a20b0d](https://github.com/llopez-s/ticourse/commit/e2a20b0d) | [49132180081](https://github.com/llopez-s/ticourse/actions/runs/49132180081) |
 | Glosario | [#197](https://github.com/llopez-s/ticourse/pull/197) | [c5ab3f1f](https://github.com/llopez-s/ticourse/commit/c5ab3f1f) | [49134647498](https://github.com/llopez-s/ticourse/actions/runs/49134647498) |
 | Gobierno y criptografía | [#198](https://github.com/llopez-s/ticourse/pull/198) | [53603f06](https://github.com/llopez-s/ticourse/commit/53603f06) | [49135035034](https://github.com/llopez-s/ticourse/actions/runs/49135035034) |
+| Repaso de hoy | [#199](https://github.com/llopez-s/ticourse/pull/199) | [d19c81fd](https://github.com/llopez-s/ticourse/commit/d19c81fd) | [49135576559](https://github.com/llopez-s/ticourse/actions/runs/49135576559) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -151,14 +152,14 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
 | 2.1 Security+ | Parcialmente completado | 213 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
-| 3. Panel | Parcialmente completado | Validar orientación con curso terminado y alta carga de repaso |
+| 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
 | 5. Accesibilidad | Parcialmente completado | Pendiente de validación con usuarios reales, voz, avisos y dispositivos táctiles |
 | 6. Búsqueda | Parcialmente completado | Medir en equipo estable. Causa exacta de la diferencia histórica sin aislar |
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #198 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #199 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -190,3 +191,15 @@ En el cuaderno se reprodujo el retorno tras tres días. Desplegar la solución a
 La lista mantiene la cronología. Las series sitúan primero los repasos vencidos, dentro de cada grupo los fallos recurrentes y luego los intentos más antiguos. La recomendación del resumen enlaza el primer error o blanco. Si se acierta toda la serie, orienta a esperar al próximo repaso. Sin cambios en la fórmula de notas, XP, progreso ni sincronización.
 
 736 pruebas y una omitida, TypeScript y compilación correctos, 275 recursos verificados. scripts/check-notebook.cjs reproduce el fallo y prueba apertura, cierre, foco y acierto inmediato en los tres cursos y siete anchos. Sprint con 40 blancos seguido de series de 3, 5 y 10. scripts/check-reading-access.cjs cubre 24 vistas, con las limitaciones anotadas en el lote de accesibilidad. [Captura móvil](lectura-local/due-390.png) y [escritorio](lectura-local/due-1366.png).
+
+### Duodécima entrega · qué estudiar al volver
+
+La [PR #199](https://github.com/llopez-s/ticourse/pull/199) superó [Actions](https://github.com/llopez-s/ticourse/actions/runs/49135576559) y los recorridos del cuaderno en producción, incluidos tres días simulados y sesiones de 3, 5 y 10 preguntas.
+
+Se comprobó en Pages que un alumno nuevo de Redes veía «Flashcards pendientes hoy: 10» y la pantalla de tarjetas indicaba 0 por repasar y 10 nuevas. Con las 33 lecturas registradas, el panel mostraba «Todo el temario completado» junto a 40 % y sugería examen aun con una tarjeta vencida. El 40 % era correcto para ese perfil. El problema era la interpretación.
+
+La insignia cuenta tarjetas para repasar. El panel y la etiqueta accesible separan las nuevas disponibles, calculadas con la cola existente y el límite compartido. Se muestra la última marca de la lección recomendada, incluso si se consultó después otro tema. La ayuda desplegable explica el cálculo, distingue la lectura de la convalidación y recuerda que la mejor nota puede ocultar un error reciente. Al cubrir las lecturas principales se propone primero repasar los errores que tocan hoy, después tarjetas vencidas y, si no hay ninguna de estas tareas, el examen de práctica. XP y logros siguen disponibles. En móvil se acorta la bienvenida de quien vuelve y se conserva la ciudad. No se estiman minutos de repaso sin evidencia.
+
+scripts/check-plan.cjs prueba 84 combinaciones de cuatro perfiles, tres itinerarios y siete anchos. Los perfiles incluyen inicio sin datos, lecturas cubiertas sin repasos, una tarjeta vencida y más de 20 errores con tres vencidos. Se comprueba que el enlace abra el filtro de hoy con tres preguntas y que las tarjetas sean visibles y pulsables en la primera pantalla de 390 × 844 del último perfil. Al 200 % se comprobó también que la baliza no invada la línea de XP, un solapamiento detectado en la primera captura de 320 px. Pruebas complementarias de lectura, cuaderno, cambio de itinerario, accesibilidad y zoom. 736 pruebas y una omitida, TypeScript, build y 275 recursos verificados.
+
+[Antes, lecturas cubiertas](lectura-local/plan-before.png) · [Perfil con errores en móvil](lectura-local/plan-390.png) · [Escritorio](lectura-local/plan-1366.png) · [Texto al 200 %](lectura-local/planText-320.png). Los perfiles de antes y después difieren en los errores guardados. Las capturas documentan la interfaz y no prueban cambios en el aprendizaje.

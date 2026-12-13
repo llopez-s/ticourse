@@ -33,7 +33,7 @@ export function useSyncTrack(sectionId: string | undefined) {
   }, [sectionId, setTrack]);
 }
 
-function useDueCount(): number {
+export function useCardCounts() {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const track = useTrackCatalog();
@@ -45,7 +45,7 @@ function useDueCount(): number {
     today,
     NEW_PER_DAY - newUsed,
   );
-  return q.due.length + q.fresh.length;
+  return { due: q.due.length, fresh: q.fresh.length };
 }
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
@@ -153,7 +153,8 @@ function TopBar() {
   const xp = useStore((s) => s.xp);
   const streak = useStore((s) => s.streak);
   const track = useTrackCatalog();
-  const due = useDueCount();
+  const { due, fresh } = useCardCounts();
+  const cardLabel = `Flashcards · ${due} para repasar hoy · ${fresh} nuevas disponibles`;
   const { level, into, need } = levelInfo(xp);
   const rank = rankFor(level, track.ranks);
   const next = nextRank(level, track.ranks);
@@ -242,8 +243,8 @@ function TopBar() {
                 ? 'border-emerald-500/50 bg-emerald-950 text-emerald-300 hover:bg-emerald-900'
                 : 'border-ink-600 bg-ink-800 text-slate-400'
             }`}
-            aria-label={`Flashcards pendientes hoy: ${due}`}
-            title="Flashcards pendientes hoy"
+            aria-label={cardLabel}
+            title={cardLabel}
           >
             🃏 {due}
           </Link>
