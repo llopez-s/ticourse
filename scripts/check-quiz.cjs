@@ -16,8 +16,8 @@ async function task(browser, base, track, id, width) {
   const enter = loc => loc.first().press('Enter');
   const link = path => page.locator('a[href="#/' + path + '"]');
   const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, page.url());
-  const direct = process.env.REVIEW_SECURITY;
-  const capture = direct === 'continuity' ? id : track;
+  const direct = process.env.REVIEW_SECURITY || process.env.REVIEW_EVIDENCE;
+  const capture = direct === 'continuity' || process.env.REVIEW_EVIDENCE ? id : track;
   const section = id.split('m')[0];
   if (direct) {
     await page.goto(base+'#/quiz/'+id,{waitUntil:'domcontentloaded'});
@@ -62,17 +62,32 @@ async function task(browser, base, track, id, width) {
     const { pathToFileURL } = require('node:url');
     const file = readdirSync('dist/assets').find(f=>f.startsWith('quiz-'+id+'-'));
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
-    const expected = bank.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
+    const explained = bank.filter(q=>q.choiceExplanations);
+    assert.ok(explained.length>0);
+    if (!process.env.REVIEW_EVIDENCE) assert.equal(explained.length,bank.length);
+    const expected = explained.flatMap(q=>q.choices.map((choice,i)=>choice+': '+q.choiceExplanations[i]));
     const actual = await page.locator('main details li').allTextContents();
     assert.deepEqual(actual.sort(),expected.sort(),id);
     assert.equal(count,bank.length);
   }
   const comparison = page.locator('main details').first();
-  await enter(comparison.locator('summary'));
+  const summary=comparison.locator('summary');
+  async function checkSummary(){
+    const visible=await summary.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.height>=44 && [r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.left+10,y)));
+    });
+    assert.ok(visible,'Comparison control obscured or undersized '+id+' '+width);
+  }
+  await page.locator('[data-quiz-result]').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+  await enter(summary);
+  await checkSummary();
   assert.equal(await comparison.locator('li').count(), 4);
   assert.equal(await comparison.locator('ul').getAttribute('lang'), lang);
   if (process.env.SHOTS && [390,1366].includes(width)) {
-    await comparison.evaluate(el => el.scrollIntoView({block:'center'}));
+    // Centering a tall expanded list can move its summary behind the header.
+    await summary.evaluate(el => window.scrollBy({top:el.getBoundingClientRect().top-135,behavior:'instant'}));
+    await checkSummary();
     await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'});
   }
   await fits();
@@ -92,6 +107,12 @@ async function task(browser, base, track, id, width) {
   const server = process.argv[2] ? null : await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
+    if (process.env.REVIEW_EVIDENCE) {
+      for (const width of [320,390,1366,360,768,1024,1920])
+        for (const id of ['s2m3','s2m4'])
+          await task(browser, process.argv[2] || server.resolvedUrls.local[0], 'gcti',id,width);
+      return;
+    }
     if (process.env.REVIEW_SECURITY) {
       for (const width of [320,390,360,768,1024,1366,1920]) {
         const lessons = process.env.REVIEW_SECURITY === 'continuity'

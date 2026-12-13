@@ -331,7 +331,18 @@ export default function QuizEngine({
               <div className="mt-1 text-xs leading-relaxed text-slate-400">
                 <span lang={questionLang(r.q)}>{md(r.q.explain)}</span>
               </div>
-              {r.q.choiceExplanations ? <details className="mt-3 text-xs text-slate-300"><summary className="cursor-pointer text-cyan-300">Comparar todas las opciones</summary><ul lang={questionLang(r.q)} className="mt-2 space-y-2">{r.q.choices.map((choice, i) => <li key={i}><strong>{choice}:</strong> {r.q.choiceExplanations?.[i]}</li>)}</ul></details> : null}
+              {r.q.choiceExplanations ? (
+                <details className="mt-2 text-xs text-slate-300">
+                  <summary className="min-h-11 cursor-pointer py-3 text-cyan-300">
+                    Comparar todas las opciones
+                  </summary>
+                  <ul lang={questionLang(r.q)} className="space-y-2">
+                    {r.q.choices.map((choice, i) => (
+                      <li key={i}><strong>{choice}:</strong> {r.q.choiceExplanations?.[i]}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
               {!placement && /q\d+$/.test(r.q.id) ? <div className="mt-3 flex flex-wrap gap-3 text-xs"><Link className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${r.q.id.replace(/q\d+$/, '')}`}>{r.q.objectiveIds ? 'Repasar objetivo ' + r.q.objectiveIds.join(', ') : 'Repasar la lección'}<span className="sr-only"> de la pregunta {number}</span></Link>{VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === r.q.id.replace(/q\d+$/, '')).map(v => <Link key={v.id} className="inline-flex min-h-11 items-center text-cyan-300 underline" to={`/learn/${v.lessonId}?video=${v.id}&start=0`}>Volver al caso en vídeo</Link>)}</div> : null}
             </div>
           ))}
