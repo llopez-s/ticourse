@@ -1,7 +1,7 @@
 import type { Module } from '../../lib/types';
 
 /**
- * sp7m2 — IA: riesgos y ataques (novedad del borrador de objetivos del SY0-801,
+ * sp7m2 — IA: riesgos y ataques (novedad del documento de objetivos del SY0-801,
  * objetivos 2.6 y 2.4). Complemento opcional; su quiz queda fuera
  * del simulacro del SY0-701. Todo el contenido es
  * conceptual: no hay prompts de ataque ni código ejecutable.
@@ -49,7 +49,7 @@ export const SP7M2: Module = {
     },
     {
       t: 'p',
-      md: '**Jailbreaking** es convencer a un modelo para que ignore las reglas de seguridad con las que fue configurado, normalmente mediante una conversación diseñada con ese fin. Quien lo intenta es el propio usuario de la sesión, y lo que busca es que el modelo diga o haga algo que su diseño prohíbe. No lo confundas con el **jailbreaking** de móviles que viste en `sp2m5` (quitar las restricciones del sistema de un iPhone): mismo nombre, otra cosa. En el 2.6 del borrador se refiere a modelos de IA. **Prompt injection** es parecido pero distinto: las instrucciones maliciosas llegan **escondidas en el contenido** que el modelo procesa. En la forma **directa** las escribe el usuario; en la **indirecta** viajan dentro de un correo, una página web, un PDF o un registro que el asistente lee por encargo de otra persona. La indirecta es la más peligrosa en entornos corporativos, porque la víctima es un usuario legítimo que no escribió nada raro. Cuando es el propio usuario quien escribe la orden, ambos conceptos se solapan: se habla de jailbreaking si el objetivo es que el modelo rompa sus reglas de seguridad (lo que se niega a hacer), y de prompt injection directa si el objetivo es desviarlo de la tarea o de las instrucciones que le dio la aplicación. Cuando aparezca en un escenario, la pista decisiva es de dónde viene la orden: de la conversación del usuario o escondida en datos de un tercero.',
+      md: '**Jailbreaking** es convencer a un modelo para que ignore las reglas de seguridad con las que fue configurado, normalmente mediante una conversación diseñada con ese fin. Quien lo intenta es el propio usuario de la sesión, y lo que busca es que el modelo diga o haga algo que su diseño prohíbe. No lo confundas con el **jailbreaking** de móviles que viste en `sp2m5` (quitar las restricciones del sistema de un iPhone): mismo nombre, otra cosa. En el 2.6 del PDF se refiere a modelos de IA. **Prompt injection** es parecido pero distinto: las instrucciones maliciosas llegan **escondidas en el contenido** que el modelo procesa. En la forma **directa** las escribe el usuario; en la **indirecta** viajan dentro de un correo, una página web, un PDF o un registro que el asistente lee por encargo de otra persona. La indirecta es la más peligrosa en entornos corporativos, porque la víctima es un usuario legítimo que no escribió nada raro. Cuando es el propio usuario quien escribe la orden, ambos conceptos se solapan: se habla de jailbreaking si el objetivo es que el modelo rompa sus reglas de seguridad (lo que se niega a hacer), y de prompt injection directa si el objetivo es desviarlo de la tarea o de las instrucciones que le dio la aplicación. Cuando aparezca en un escenario, la pista decisiva es de dónde viene la orden: de la conversación del usuario o escondida en datos de un tercero.',
     },
     {
       t: 'callout',
@@ -94,7 +94,7 @@ export const SP7M2: Module = {
     { t: 'h', text: 'Riesgos de la aplicación que rodea al modelo' },
     {
       t: 'p',
-      md: 'Un modelo casi nunca está solo: hay una interfaz web, un historial de conversaciones, conectores a documentos y, cada vez más, **herramientas** que pueden buscar, leer ficheros, enviar mensajes o ejecutar acciones. Esa capa tiene las vulnerabilidades de cualquier aplicación y dos de ellas son las que el borrador nombra.',
+      md: 'Un modelo casi nunca está solo: hay una interfaz web, un historial de conversaciones, conectores a documentos y, cada vez más, **herramientas** que pueden buscar, leer ficheros, enviar mensajes o ejecutar acciones. Esa capa tiene las vulnerabilidades de cualquier aplicación y dos de ellas son las que el PDF nombra.',
     },
     {
       t: 'p',
@@ -317,7 +317,7 @@ export const SP7M2: Module = {
       id: 'sp7m2q4',
       domain: 'Threats, Vulnerabilities & Mitigations',
       cognitiveLevel: 'apply',
-      prompt: 'Staff in the legal department have started pasting draft contracts and incident reports into a free public AI service to get quick summaries. The CISO wants to reduce this risk without banning AI outright. Which approach is BEST?',
+      prompt: 'Staff in the legal department have started pasting PDF contracts and incident reports into a free public AI service to get quick summaries. The CISO wants to reduce this risk without banning AI outright. Which approach is BEST?',
       choices: [
         'Ask the AI service in every prompt to forget the conversation once the session ends',
         'Add a sandbox around the public AI service so its code cannot run locally',

@@ -2,7 +2,7 @@ import type { Module } from '../../lib/types';
 
 /**
  * Optional SY0-801 lesson (outside the SY0-701 scope). Written from the
- * pre-launch objectives draft v2.0; original wording, no check enters any
+ * pre-launch objectives PDF v2.0; original wording, no check enters any
  * question bank, boss, mock or placement pool.
  */
 export const SP7M7: Module = {
@@ -28,12 +28,12 @@ export const SP7M7: Module = {
     },
     {
       t: 'p',
-      md: 'Los objetivos de operaciones y gobierno del borrador del 801 se parecen mucho a los del 701, y ahí está la trampa: conviene leerlos buscando **lo que se añade o cambia de sitio**, no lo que ya sabes. Esta lección recorre cinco cosas: el **fail forward** dentro de la gestión de cambios, tres formas de identificar vulnerabilidades que el borrador pone junto al escaneo (IPAM y CSPM son nuevas; la source code review amplía el SAST que viste en sp4m4) y dónde coloca ahora el bounty y el responsible disclosure, la fase de **negotiation** en la respuesta a incidentes, los marcos **MITRE ATT&CK**, Cyber Kill Chain y Diamond Model como fuentes de referencia en las auditorías, y cómo medir la concienciación mirando el comportamiento de las personas. Las bases (CAB, backout plan, severidad, fases del incidente, formación inicial y recurrente) están en las lecciones del 701 enlazadas al final; aquí solo se construye encima.',
+      md: 'Los objetivos de operaciones y gobierno del PDF del 801 se parecen mucho a los del 701, y ahí está la trampa: conviene leerlos buscando **lo que se añade o cambia de sitio**, no lo que ya sabes. Esta lección recorre cinco cosas: el **fail forward** dentro de la gestión de cambios, tres formas de identificar vulnerabilidades que el PDF pone junto al escaneo (IPAM y CSPM son nuevas; la source code review amplía el SAST que viste en sp4m4) y dónde coloca ahora el bounty y el responsible disclosure, la fase de **negotiation** en la respuesta a incidentes, los marcos **MITRE ATT&CK**, Cyber Kill Chain y Diamond Model como fuentes de referencia en las auditorías, y cómo medir la concienciación mirando el comportamiento de las personas. Las bases (CAB, backout plan, severidad, fases del incidente, formación inicial y recurrente) están en las lecciones del 701 enlazadas al final; aquí solo se construye encima.',
     },
     { t: 'h', text: 'Gestión de cambios: el fail forward' },
     {
       t: 'p',
-      md: 'En el 701 aprendiste que un cambio serio pasa por un **change advisory board (CAB)**: un comité con operaciones, seguridad y negocio que revisa el análisis de impacto, los resultados de las pruebas y el **backout plan**, y aprueba, rechaza o pospone. Eso no cambia. Entre los elementos del proceso, el borrador del 801 nombra el **fail forward**, la alternativa al retroceso: cuando el cambio sale mal, en vez de **deshacerlo** (backout), se **sigue hacia delante** aplicando una corrección encima del estado ya cambiado.',
+      md: 'En el 701 aprendiste que un cambio serio pasa por un **change advisory board (CAB)**: un comité con operaciones, seguridad y negocio que revisa el análisis de impacto, los resultados de las pruebas y el **backout plan**, y aprueba, rechaza o pospone. Eso no cambia. Entre los elementos del proceso, el PDF del 801 nombra el **fail forward**, la alternativa al retroceso: cuando el cambio sale mal, en vez de **deshacerlo** (backout), se **sigue hacia delante** aplicando una corrección encima del estado ya cambiado.',
     },
     {
       t: 'p',
@@ -61,7 +61,7 @@ export const SP7M7: Module = {
     { t: 'h', text: 'Vulnerabilidades: cómo se identifican, se priorizan y se reportan' },
     {
       t: 'p',
-      md: 'El escaneo sigue siendo la base, pero tiene un límite evidente: **solo escanea lo que le dices que escanee**. El borrador del 801 coloca junto a él tres formas de identificar problemas que cubren puntos ciegos distintos.',
+      md: 'El escaneo sigue siendo la base, pero tiene un límite evidente: **solo escanea lo que le dices que escanee**. El PDF del 801 coloca junto a él tres formas de identificar problemas que cubren puntos ciegos distintos.',
     },
     {
       t: 'table',
@@ -99,12 +99,12 @@ export const SP7M7: Module = {
     },
     {
       t: 'p',
-      md: 'En el reporte, el borrador distingue lo **interno** (hallazgos que viajan por el proceso normal de remediación, verificación e informe a la dirección) de lo **externo**, donde entran dos conceptos que se confunden a menudo. Un **bounty program** es una oferta **de pago**: la organización recompensa a investigadores independientes por hallazgos válidos, con alcance y reglas publicados. Una política de **responsible disclosure** es el marco que dice **cómo** se informa de una vulnerabilidad, a qué canal, qué compromiso hay de no emprender acciones legales contra quien actúa de buena fe, en qué plazo se responde y cuándo se hace público el detalle. Puede existir una política de divulgación **sin** recompensa; un programa de recompensas serio **necesita** una política de divulgación. El bug bounty y el responsible disclosure program ya están en el 701 (sp4m4, «Gestión de vulnerabilidades I: identificación», donde también se comparan con el pentest); el borrador los coloca en el reporte externo.',
+      md: 'En el reporte, el PDF distingue lo **interno** (hallazgos que viajan por el proceso normal de remediación, verificación e informe a la dirección) de lo **externo**, donde entran dos conceptos que se confunden a menudo. Un **bounty program** es una oferta **de pago**: la organización recompensa a investigadores independientes por hallazgos válidos, con alcance y reglas publicados. Una política de **responsible disclosure** es el marco que dice **cómo** se informa de una vulnerabilidad, a qué canal, qué compromiso hay de no emprender acciones legales contra quien actúa de buena fe, en qué plazo se responde y cuándo se hace público el detalle. Puede existir una política de divulgación **sin** recompensa; un programa de recompensas serio **necesita** una política de divulgación. El bug bounty y el responsible disclosure program ya están en el 701 (sp4m4, «Gestión de vulnerabilidades I: identificación», donde también se comparan con el pentest); el PDF los coloca en el reporte externo.',
     },
     { t: 'h', text: 'Respuesta a incidentes: negotiation y notificación' },
     {
       t: 'p',
-      md: 'El borrador del 801 incluye en la lista de actividades de respuesta dos elementos que el 701 no nombra como tales: **negotiation**, entre la contención y la erradicación/recuperación, y **notification/external reporting** como actividad separada. El caso típico de la fase de negotiation es la extorsión: ransomware o robo de datos con amenaza de publicación, y un atacante que pide un pago. Lo primero que hay que fijar es **quién decide**: no es el analista del SOC ni, por sí sola, la persona responsable de TI. La decisión recae en la dirección, con asesoría **legal**, y suele involucrar a la aseguradora, a especialistas externos en negociación y a las **fuerzas del orden**. El analista aporta hechos, no cierra tratos.',
+      md: 'El PDF del 801 incluye en la lista de actividades de respuesta dos elementos que el 701 no nombra como tales: **negotiation**, entre la contención y la erradicación/recuperación, y **notification/external reporting** como actividad separada. El caso típico de la fase de negotiation es la extorsión: ransomware o robo de datos con amenaza de publicación, y un atacante que pide un pago. Lo primero que hay que fijar es **quién decide**: no es el analista del SOC ni, por sí sola, la persona responsable de TI. La decisión recae en la dirección, con asesoría **legal**, y suele involucrar a la aseguradora, a especialistas externos en negociación y a las **fuerzas del orden**. El analista aporta hechos, no cierra tratos.',
     },
     {
       t: 'p',
@@ -134,7 +134,7 @@ export const SP7M7: Module = {
     { t: 'h', text: 'Auditorías: ATT&CK, Kill Chain y Diamond Model como referencias' },
     {
       t: 'p',
-      md: 'En la sección de auditoría y evaluación, el borrador del 801 lista, dentro de la recogida de datos (muestreo, cuestionarios, entrevistas, afirmaciones de la dirección), unas **fuentes de referencia**: **MITRE ATT&CK**, la **Cyber Kill Chain** y el **Diamond Model of Intrusion Analysis**. No son normas contra las que se certifique una organización; son **vocabularios compartidos** que permiten comparar lo que dices que haces con lo que hace un adversario. En la ruta de inteligencia de amenazas de esta aplicación tienes cada uno por separado; aquí interesa el uso en una evaluación.',
+      md: 'En la sección de auditoría y evaluación, el PDF del 801 lista, dentro de la recogida de datos (muestreo, cuestionarios, entrevistas, afirmaciones de la dirección), unas **fuentes de referencia**: **MITRE ATT&CK**, la **Cyber Kill Chain** y el **Diamond Model of Intrusion Analysis**. No son normas contra las que se certifique una organización; son **vocabularios compartidos** que permiten comparar lo que dices que haces con lo que hace un adversario. En la ruta de inteligencia de amenazas de esta aplicación tienes cada uno por separado; aquí interesa el uso en una evaluación.',
     },
     {
       t: 'list',
@@ -146,12 +146,12 @@ export const SP7M7: Module = {
     },
     {
       t: 'p',
-      md: 'La clave de lectura es que **referencia no es requisito**. Si una auditoría usa ATT&CK, no dice que cada técnica deba estar bloqueada; dice que el equipo conoce qué cubre y qué acepta, y que puede justificarlo. Esa comparación entre estado actual y estado deseado es, además, la definición de **gap analysis**, uno de los tipos de engagement que el borrador lista junto a las auditorías internas y las evaluaciones externas.',
+      md: 'La clave de lectura es que **referencia no es requisito**. Si una auditoría usa ATT&CK, no dice que cada técnica deba estar bloqueada; dice que el equipo conoce qué cubre y qué acepta, y que puede justificarlo. Esa comparación entre estado actual y estado deseado es, además, la definición de **gap analysis**, uno de los tipos de engagement que el PDF lista junto a las auditorías internas y las evaluaciones externas.',
     },
     { t: 'h', text: 'Concienciación: tipos, canales y comportamiento' },
     {
       t: 'p',
-      md: 'En el 701 la concienciación se trata como un programa que se mide por el **report rate** y que no castiga. El borrador del 801 lo ordena en cuatro tipos de formación, varios canales de entrega y un sistema de métricas que termina en el **personnel behavior risk scoring**.',
+      md: 'En el 701 la concienciación se trata como un programa que se mide por el **report rate** y que no castiga. El PDF del 801 lo ordena en cuatro tipos de formación, varios canales de entrega y un sistema de métricas que termina en el **personnel behavior risk scoring**.',
     },
     {
       t: 'table',

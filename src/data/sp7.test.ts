@@ -202,3 +202,9 @@ describe('sp7 optional section', () => {
     expect(Object.keys(COVERAGE).sort()).toEqual(modulesOf('sp7').map((m) => m.id).sort());
   });
 });
+
+it('presents the published objectives outside the historical video note', () => {
+  for (const id of Object.keys(COVERAGE)) {
+    expect(JSON.stringify(secplus.modules.find(m => m.id === id)).replace('borrador de cuando se grabó', '')).not.toMatch(/borrador|\bdraft\b/i);
+  }
+});
