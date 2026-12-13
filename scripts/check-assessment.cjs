@@ -40,6 +40,22 @@ const assert = require('node:assert/strict');
         const issues = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id));
         assert.deepEqual(issues, []);
       }
+      assert.ok(await page.locator('fieldset pre').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      const kinds = new Set(['pbq']);
+      for (let index = 2; index < 90 && kinds.size < 3; index++) {
+        await page.getByRole('button', { name: 'Siguiente', exact: true }).press('Enter');
+        await legend.waitFor();
+        const kind = await page.locator('fieldset').evaluate(el => el.querySelector('input')?.type || 'pbq');
+        if (kinds.has(kind)) continue;
+        kinds.add(kind);
+        await page.waitForFunction(() => {
+          const el = document.querySelector('legend');
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.left + 5, r.top + 5));
+        }, null, {timeout: 5000});
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      }
+      assert.deepEqual([...kinds].sort(), ['checkbox', 'pbq', 'radio']);
       await page.context().close();
     }
   } finally { await browser.close(); server?.httpServer.close(); }

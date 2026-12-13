@@ -209,7 +209,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const resume = recent && recent.id === next?.id;
 
   return (
-    <div>
+    <div className="study-home">
       {/* The channel banner's city: the greeting sits in its sky. Below xl the
           text takes the full width, so it stays above the skyline; from xl on it
           narrows and the low rooftops run under it, left of the beacon tower. */}
