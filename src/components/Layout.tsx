@@ -56,7 +56,7 @@ const navLink = ({ isActive }: { isActive: boolean }) =>
 
 function GroupLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-1 mt-5 px-3 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">
+    <div className="mb-1 mt-5 px-3 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400">
       {children}
     </div>
   );
@@ -137,7 +137,7 @@ function SectionLinks({ optional = false }: { optional?: boolean }) {
             <span className="flex-1 truncate">
               S{sec.num} · {sec.short}
             </span>
-            <span className="font-mono text-[10px] text-slate-500">
+            <span className="font-mono text-[10px] text-slate-400">
               {bossDown && '⚔️ '}
               {done}/{mods.length}
             </span>
@@ -156,6 +156,23 @@ function TopBar() {
   const { level, into, need } = levelInfo(xp);
   const rank = rankFor(level, track.ranks);
   const next = nextRank(level, track.ranks);
+  const mobileSections = sectionsOf(track.id).map((section): [string, string, string] => [
+    `/section/${section.id}`,
+    `S${section.num}${isOptionalSection(section.id) ? ' · opc.' : ''}`,
+    section.title,
+  ]);
+  const mobileLinks: (readonly [to: string, label: string, sectionTitle?: string])[] = [
+    ['/', 'Panel'],
+    ...(track.id === 'secplus' ? [['/security/study', 'Recorrido con vídeos'] as const] : []),
+    ...mobileSections,
+    ['/exam', 'Examen'],
+    ...(track.supuestos.length > 0 ? [['/supuestos', 'Supuestos'] as const] : []),
+    ['/cards', 'Cards'],
+    ['/search', 'Buscar'],
+    ['/glossary', 'Glosario'],
+    ['/achievements', 'Logros'],
+    ['/profile', 'Perfil'],
+  ];
 
   return (
     <header className="no-print sticky top-0 z-20 border-b border-ink-700 bg-ink-950/85 backdrop-blur">
@@ -175,7 +192,7 @@ function TopBar() {
           <div className="hidden w-44 lg:block">
             <Bar value={(into / need) * 100} className="h-2.5" />
           </div>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="font-mono text-[11px] text-slate-400">
             {into}/{need} XP
           </span>
         </div>
@@ -216,29 +233,13 @@ function TopBar() {
       </div>
 
       {/* mobile quick nav */}
-      <nav className="flex items-center gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+      <nav aria-label="Navegación del curso" className="flex items-center gap-1 overflow-x-auto px-3 pb-2 md:hidden">
         <TrackSwitcher compact />
-        {[
-          ['/', 'Panel'],
-          ...(track.id === 'secplus' ? [['/security/study', 'Recorrido con vídeos']] : []),
-          ...sectionsOf(track.id).map(
-            (s) =>
-              [
-                `/section/${s.id}`,
-                `S${s.num}${isOptionalSection(s.id) ? ' · opc.' : ''}`,
-              ] as [string, string],
-          ),
-          ['/exam', 'Examen'],
-          ...(track.supuestos.length > 0 ? [['/supuestos', 'Supuestos']] : []),
-          ['/cards', 'Cards'],
-          ['/search', 'Buscar'],
-          ['/glossary', 'Glosario'],
-          ['/achievements', 'Logros'],
-          ['/profile', 'Perfil'],
-        ].map(([to, label]) => (
+        {mobileLinks.map(([to, label, sectionTitle]) => (
           <NavLink
             key={to}
             to={to}
+            aria-label={sectionTitle ? `${label} — ${sectionTitle}` : undefined}
             className={({ isActive }) =>
               `whitespace-nowrap rounded-full px-3 py-1 text-xs ${
                 isActive
@@ -280,7 +281,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </Link>
         <TrackSwitcher />
 
-        <nav className="flex-1 px-3 pb-4">
+        <nav aria-label="Navegación del curso" className="flex-1 px-3 pb-4">
           <GroupLabel>General</GroupLabel>
           <NavLink to="/" end className={navLink}>
             <span className="text-base leading-none">🛰️</span> Panel de mando
@@ -319,7 +320,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </NavLink>
         </nav>
 
-        <div className="border-t border-ink-700 px-5 py-3 text-[10px] leading-relaxed text-slate-600">
+        <div className="border-t border-ink-700 px-5 py-3 text-[10px] leading-relaxed text-slate-400">
           {track.disclaimer}
         </div>
       </aside>

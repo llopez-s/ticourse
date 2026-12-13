@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigationType, useSearchParams } from 'react-router-dom';
 import { PageTitle } from '../components/Bits';
 import { useTrack } from '../lib/useTrack';
 import { createCourseSearch, type CourseSearchResult } from '../lib/courseSearch';
@@ -22,8 +22,18 @@ const kindIcon: Record<Kind, string> = {
 export default function SearchPage() {
   const track = useTrack();
   const [params, setParams] = useSearchParams();
+  const action = useNavigationType();
   const [kind, setKind] = useState<Kind | 'all'>('all');
   const query = params.get('q') ?? '';
+  const [inputValue, setInputValue] = useState(query);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // The router replaces the URL in a transition. Keep typing synchronous and
+  // restore the input from the URL when the user follows or revisits a link.
+  useEffect(() => {
+    if (action !== 'REPLACE') setInputValue(query);
+  }, [action, query]);
+
   const ready = query.trim().length >= 2;
   const search = useMemo(() => createCourseSearch(track), [track]);
   const results = useMemo(
@@ -33,6 +43,7 @@ export default function SearchPage() {
   const visible = kind === 'all' ? results : results.filter((result) => result.kind === kind);
 
   const updateQuery = (value: string) => {
+    setInputValue(value);
     setParams(value ? { q: value } : {}, { replace: true });
   };
 
@@ -52,20 +63,29 @@ export default function SearchPage() {
           <span aria-hidden="true" className="text-lg text-cyan-400">⌕</span>
           <input
             id="course-search"
+            ref={inputRef}
             type="search"
-            value={query}
+            value={inputValue}
             onChange={(event) => updateQuery(event.target.value)}
             placeholder="Ej. phishing, SIEM, análisis…"
-            className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-100 outline-none placeholder:text-slate-500"
+            className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-100 outline-none placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden"
             autoComplete="off"
+            aria-describedby="course-search-help"
           />
-          {query && (
-            <button type="button" onClick={() => updateQuery('')} className="text-xs font-semibold text-slate-400 hover:text-slate-100">
+          {inputValue && (
+            <button
+              type="button"
+              onClick={() => {
+                inputRef.current?.focus();
+                updateQuery('');
+              }}
+              className="min-h-8 rounded px-1 text-xs font-semibold text-slate-400 hover:text-slate-100"
+            >
               Borrar
             </button>
           )}
         </div>
-        <p className="mt-2 text-xs text-slate-500">Busca varias palabras a la vez; se ignoran las tildes y mayúsculas.</p>
+        <p id="course-search-help" className="mt-2 text-xs text-slate-400">Puedes buscar varias palabras a la vez. Las tildes y mayúsculas no afectan a la búsqueda.</p>
       </div>
 
       {!ready ? (
@@ -74,7 +94,7 @@ export default function SearchPage() {
         </div>
       ) : (
         <>
-          <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Filtrar resultados">
+          <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar resultados">
             {kinds.map((option) => {
               const count = option.id === 'all' ? results.length : results.filter((item) => item.kind === option.id).length;
               return (
@@ -90,7 +110,7 @@ export default function SearchPage() {
               );
             })}
           </div>
-          <p className="my-4 text-xs text-slate-500" role="status">
+          <p className="my-4 wrap-anywhere text-xs text-slate-400" role="status">
             {visible.length} {visible.length === 1 ? 'resultado' : 'resultados'} para «{query.trim()}»
           </p>
 
@@ -106,7 +126,7 @@ export default function SearchPage() {
                   to={result.to}
                   className="group block rounded-xl border border-ink-700 bg-ink-900 px-4 py-3 transition-colors hover:border-cyan-500/50 hover:bg-ink-850 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:px-5"
                 >
-                  <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
                     <span className="text-cyan-400">{kindIcon[result.kind]} {kindLabel[result.kind]}</span>
                     <span>·</span>
                     <span>{result.section}</span>
