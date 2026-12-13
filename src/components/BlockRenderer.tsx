@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { lessonVideoId, type LessonStudy } from '../data/lessonStudy';
 import type { Block, CheckQ, VideoFileBlock, YouTubeVideoBlock } from '../lib/types';
 import { isYouTubeBlock, youtubeEmbedUrl, youtubeWatchUrl } from '../lib/youtube';
+import { focusLessonBlock } from '../lib/header';
 import { md } from '../lib/md';
 import { shuffle } from '../lib/util';
 import { useStore } from '../lib/store';
@@ -338,10 +339,7 @@ export default function BlockRenderer({
     const target = rootRef.current?.children.item(targetIndex);
     if (!(target instanceof HTMLElement)) return;
     target.classList.add('search-target');
-    const frame = requestAnimationFrame(() => {
-      target.scrollIntoView({ block: selectedVideo ? 'start' : 'center' });
-      if(selectedVideo){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
-    });
+    const frame = requestAnimationFrame(() => focusLessonBlock(target));
     return () => {
       cancelAnimationFrame(frame);
       target.classList.remove('search-target');

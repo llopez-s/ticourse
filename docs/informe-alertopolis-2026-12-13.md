@@ -108,6 +108,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Retomar una serie del cuaderno | [#218](https://github.com/llopez-s/ticourse/pull/218) | [ff679da3](https://github.com/llopez-s/ticourse/commit/ff679da3) | [49167005188](https://github.com/llopez-s/ticourse/actions/runs/49167005188) |
 | Retomar desde el panel | [#219](https://github.com/llopez-s/ticourse/pull/219) | [fdb7a56f](https://github.com/llopez-s/ticourse/commit/fdb7a56f) | [49168154467](https://github.com/llopez-s/ticourse/actions/runs/49168154467) |
 | Aislamiento y funciones de red | [#220](https://github.com/llopez-s/ticourse/pull/220) | [4b16d234](https://github.com/llopez-s/ticourse/commit/4b16d234) | [49169460624](https://github.com/llopez-s/ticourse/actions/runs/49169460624) |
+| Difusión y evaluación de fuentes | [#221](https://github.com/llopez-s/ticourse/pull/221) | [bd7cf59d](https://github.com/llopez-s/ticourse/commit/bd7cf59d) | [49171142857](https://github.com/llopez-s/ticourse/actions/runs/49171142857) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -182,7 +183,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #220 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #221 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -444,3 +445,11 @@ La PR #220 completó en producción los 14 recorridos de Arquitectura de Securit
 Al explicar una difusión restringida, el cuaderno recuerda que eliminar detalles del documento requiere comprobar si la fuente autoriza el nuevo público. Las correcciones históricas distinguen entre observación, hipótesis, acusación y hecho probado. En s5m4q9 se ha corregido la expresión «judicially-vetted evidence» en la propia respuesta. La posición correcta sigue siendo la misma. Los errores y las series guardadas con la redacción anterior siguen siendo válidos.
 
 [Permisos en móvil](lectura-local/s5m3-review-390.png) · [Valor de las acusaciones en escritorio](lectura-local/s5m4-review-1366.png).
+
+## Llegar a un apartado desde la búsqueda
+
+La PR #221 completó en producción 14 recorridos específicos de GCTI, 21 de cuaderno, 21 de reanudación, un Sprint con sesiones de 3, 5 y 10 y una serie guardada con la redacción previa de s5m4q9. Al consultar un bloque largo en los tres itinerarios, la siguiente revisión observó que se conservaba la marca de lectura pero el teclado no llegaba al contenido destacado.
+
+Ahora el foco se sitúa en el bloque y el desplazamiento deja espacio para la cabecera cuando está fija. Una consulta directa sin desplazamiento manual conserva la marca anterior. Si el alumno sigue leyendo y se desplaza, se vuelve a guardar su avance. Se verificaron la vuelta a la búsqueda y la prioridad de los enlaces a bloques y vídeos sobre la reanudación.
+
+[Inicio del bloque en móvil](lectura-local/block-link-390.png) · [Inicio del bloque en escritorio](lectura-local/block-link-1366.png).

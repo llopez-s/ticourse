@@ -44,7 +44,12 @@ async function run(browser, base, track, width) {
         assert.ok(await filter.evaluate(el=>el.getBoundingClientRect().height>=44));
         const href = await link.getAttribute('href');
         await link.press('Enter');
-        await page.locator('.search-target').waitFor();
+        const target = page.locator('main .search-target:focus');
+        await target.waitFor();
+        assert.ok(await target.evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.left+5,r.top+4));
+        }),track+' '+width+' obscured search target');
         assert.equal(await page.evaluate(()=>location.hash),href);
         await page.goBack();
         await ready.waitFor();

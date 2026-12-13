@@ -27,11 +27,23 @@ const {chromium}=require('playwright');
   });
   assert.equal(zoom,2);
   await p.waitForFunction(()=>innerWidth<=684);
-  for(const route of ['errors','learn/op1m1','quiz/op1m1','learn/sp1m1','quiz/sp1m1','learn/s1m1','quiz/s1m1','search']){
+  for(const route of ['errors','learn/op1m1','quiz/op1m1','learn/sp1m1','quiz/sp1m1','learn/s1m1','quiz/s1m1','search',
+    'learn/op1m1?block=7','learn/sp1m1?block=6','learn/s1m1?block=38']){
     await p.goto(base+'#/'+route);
     await p.locator(route==='errors'?'main select':route==='search'?'#course-search':route.startsWith('quiz')?'main button[aria-pressed]':'main h1').first().waitFor();
     await p.waitForTimeout(500);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+    if (route.includes('?block=')) {
+      const target = p.locator('main .search-target:focus');
+      await target.waitFor();
+      assert.ok(await target.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.left+5,r.top+4));
+      }),route);
+      await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+      const issues=await p.evaluate(async()=> (await axe.run()).violations.map(v=>v.id));
+      assert.deepEqual(issues,[]);
+    }
     console.log(route,zoom,await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth,devicePixelRatio]));
     if(route==='errors'||route==='quiz/op1m1')await p.screenshot({path:path.join(os.tmpdir(),'zoom-'+route.split('/')[0]+'.png')});
   }
