@@ -9,6 +9,7 @@ import { useStore } from './lib/store';
 import SecurityLearningHelpObserver from './components/SecurityLearningHelpObserver';
 import RouteLoadBoundary from './components/RouteLoadBoundary';
 const SectionPage = lazy(() => import('./pages/SectionPage'));
+const NotebookPage = lazy(() => import('./pages/NotebookPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const LabPage = lazy(() => import('./pages/LabPage'));
 const BossPage = lazy(() => import('./pages/BossPage'));
@@ -63,6 +64,7 @@ export default function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/section/:id" element={<SectionPage />} />
               <Route path="/learn/:moduleId" element={<LessonRoute />} />
+              <Route path="/errors" element={<NotebookPage />} />
               <Route path="/quiz/:moduleId" element={<QuizPage />} />
               <Route path="/lab/:labId" element={<LabPage />} />
               <Route path="/supuestos" element={<SupuestosPage />} />
