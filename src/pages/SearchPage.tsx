@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigationType, useSearchParams } from 'react-router-dom';
 import { PageTitle } from '../components/Bits';
-import { useTrack } from '../lib/useTrack';
+import { lazy } from 'react';
+import loaders from 'virtual:course-search-loaders';
+import type { SearchData } from '../lib/courseSearch';
+import { useStore } from '../lib/store';
 import { createCourseSearch, type CourseSearchResult } from '../lib/courseSearch';
 
 type Kind = CourseSearchResult['kind'];
@@ -19,8 +22,20 @@ const kindIcon: Record<Kind, string> = {
   lesson: '📖', section: '🗂️', lab: '🧪', glossary: '🔤',
 };
 
+const pages = new Map(Object.entries(loaders).map(([id, load]) => [
+  id, lazy(async () => {
+    const { default: track } = await load();
+    return { default: () => <Search track={track} /> };
+  }),
+]));
+
 export default function SearchPage() {
-  const track = useTrack();
+  const id = useStore(s => s.track);
+  const Page = pages.get(id)!;
+  return <Page />;
+}
+
+function Search({ track }: { track: SearchData }) {
   const [params, setParams] = useSearchParams();
   const action = useNavigationType();
   const [kind, setKind] = useState<Kind | 'all'>('all');
