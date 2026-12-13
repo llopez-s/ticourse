@@ -160,7 +160,7 @@ const sp3m7: Module = {
       choices: ['Hot site', 'Cold site', 'Warm site', 'Mobile site'],
       answer: 2,
       explain:
-        'Pre-installed hardware and connectivity with data restored from backups, recovering in hours at a moderate cost, is the definition of a warm site. A hot site is the tempting distractor because it also has hardware ready, but a hot site keeps systems running with near-real-time data replication and recovers in minutes, at a far higher cost than the scenario allows.',
+        "Start with what is ready before the outage. Installed equipment and links shorten setup, but restoring the data still takes time. Test the eight-hour target with a realistic backup volume.",
     },
     {
       id: 'sp3m7q2',
@@ -175,7 +175,7 @@ const sp3m7: Module = {
       ],
       answer: 0,
       explain:
-        'Load balancing spreads live traffic across equivalent nodes and stops sending work to unhealthy ones, whereas clustering presents nodes as a single system so a stateful service can move between them without changing identity. The second option is the tempting distractor because it uses real terminology, but load balancing does not require shared storage, which is a clustering attribute, and a virtual IP is used by both designs, not to load balancing.',
+        "Ask what happens during ordinary traffic and after a node fails. Load balancing distributes demand. A failover cluster can move a service to a surviving node. A design may combine both.",
     },
     {
       id: 'sp3m7q3',
@@ -190,7 +190,7 @@ const sp3m7: Module = {
       ],
       answer: 3,
       explain:
-        'A tabletop exercise walks the participants through the scenario in discussion form, which is exactly how you validate roles, decision criteria and escalation paths at the lowest cost and with zero production impact. A parallel processing test is the tempting distractor because it also avoids interrupting production, but it requires the recovery infrastructure to be built and running, which is precisely the spend management wants to justify first.',
+        "Validate the decision sequence first. Ask who declares a disaster, which threshold they use and who takes over if the usual contact is absent. Those questions can be answered in a meeting.",
     },
     {
       id: 'sp3m7q4',
@@ -205,7 +205,7 @@ const sp3m7: Module = {
       ],
       answer: 1,
       explain:
-        'Only a fail over test actually switches production to the alternate site, which is the single way to prove that name resolution, certificates, integrations and permissions all work end to end under real load. A simulation is the tempting distractor because it involves real activity, but it exercises the response scenario without transferring live production to the recovery site.',
+        "The requested evidence is a working user journey at the recovery site under real load. A planned live transition requires explicit authorization, monitoring and a way to return safely.",
     },
     {
       id: 'sp3m7q5',
@@ -220,7 +220,7 @@ const sp3m7: Module = {
       ],
       answer: 2,
       explain:
-        'A job that reports success only proves the job ran; regularly restoring the data and verifying it is the control that proves the backups are usable, and it would have surfaced the unusable files years earlier. Increasing frequency is the tempting distractor because it improves the recovery point objective, but hourly copies of unrestorable data are still unrestorable.',
+        "A successful job records completion of a write. Test the reverse journey by restoring a sample in isolation, opening it with the application and checking a known record.",
     },
     {
       id: 'sp3m7q6',
@@ -235,7 +235,7 @@ const sp3m7: Module = {
       ],
       answer: 3,
       explain:
-        'The UPS carries the load for the seconds or minutes the generator needs to start and stabilize, and the generator then sustains operations for days as long as fuel and load testing are managed. A generator alone is the tempting distractor because it covers the multi-day requirement, but the systems would drop during the start-up delay, which is exactly the gap the question asks about.',
+        "Separate the first seconds of the outage from the following days. The design needs an immediate bridge plus a sustained energy source, with load tests and a realistic fuel supply.",
     },
     {
       id: 'sp3m7q7',
@@ -250,7 +250,7 @@ const sp3m7: Module = {
       ],
       answer: 0,
       explain:
-        'Geographic dispersion requires that recovery sites be far enough apart that a single regional event cannot affect both, and a shared flood plain and substation defeat that. Platform diversity is the tempting distractor because it is also about avoiding a shared weakness, but it addresses shared technology such as an identical vendor or firmware, not shared physical location.',
+        "Distance is only a proxy for independent risk. Compare flood maps and utility dependencies for both sites. A shared regional hazard can defeat two fully equipped facilities.",
     },
     {
       id: 'sp3m7q8',
@@ -260,7 +260,7 @@ const sp3m7: Module = {
       choices: ['Technology', 'People', 'Infrastructure', 'Geographic dispersion'],
       answer: 1,
       explain:
-        'Capacity planning for people covers staffing levels, on-call coverage and cross-training so that recovery never depends on a single individual, which is exactly what failed here. Technology is the tempting distractor because the failure happened during a technical procedure, but the servers, storage and site were all in place; the missing capacity was human.',
+        "Recovery capacity includes available, trained people. Have another engineer use the runbook in a rehearsal and record any step that still requires the original specialist.",
     },
   ],
 };
