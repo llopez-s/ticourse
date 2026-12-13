@@ -1,17 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../lib/store';
-import { buildQueue, isMature, NEW_PER_DAY } from '../lib/srs';
+import { buildQueue, isMature, NEW_PER_DAY, reviewHint } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/course';
 import { PageTitle, Panel, StatBox } from '../components/Bits';
 import { useTrack } from '../lib/useTrack';
 
-const GRADE_BTNS: { g: Grade; label: string; hint: string; cls: string }[] = [
-  { g: 0, label: 'Otra vez', hint: 'hoy', cls: 'border-rose-500/50 text-rose-300 hover:bg-rose-950/40' },
-  { g: 3, label: 'Difícil', hint: '', cls: 'border-amber-500/50 text-amber-300 hover:bg-amber-950/40' },
-  { g: 4, label: 'Bien', hint: '', cls: 'border-cyan-500/50 text-cyan-300 hover:bg-cyan-950/40' },
-  { g: 5, label: 'Fácil', hint: '', cls: 'border-emerald-500/50 text-emerald-300 hover:bg-emerald-950/40' },
+const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
+  { g: 0, label: 'Otra vez', cls: 'border-rose-500/50 text-rose-300 hover:bg-rose-950/40' },
+  { g: 3, label: 'Difícil', cls: 'border-amber-500/50 text-amber-300 hover:bg-amber-950/40' },
+  { g: 4, label: 'Bien', cls: 'border-cyan-500/50 text-cyan-300 hover:bg-cyan-950/40' },
+  { g: 5, label: 'Fácil', cls: 'border-emerald-500/50 text-emerald-300 hover:bg-emerald-950/40' },
 ];
 
 export default function CardsPage() {
@@ -25,6 +25,20 @@ export default function CardsPage() {
   const [queue, setQueue] = useState<string[] | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(0);
+
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const answer = useRef<HTMLParagraphElement>(null);
+  const startButton = useRef<HTMLButtonElement>(null);
+  const wasStudying = useRef(false);
+
+  useLayoutEffect(() => {
+    if (queue) {
+      (revealed ? answer : prompt).current?.focus();
+    } else if (wasStudying.current) {
+      startButton.current?.focus();
+    }
+    wasStudying.current = Boolean(queue);
+  }, [queue, revealed]);
 
   const cardById = useMemo(
     () => new Map(cards.map((c) => [c.id, c])),
@@ -58,12 +72,11 @@ export default function CardsPage() {
         <div className="mx-auto max-w-lg text-center">
           <div className="animate-pop-in rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-10">
             <div className="text-5xl">🎉</div>
-            <h1 className="mt-3 text-xl font-bold text-slate-50">
+            <h1 ref={prompt} tabIndex={-1} className="scroll-mt-40 mt-3 text-xl font-bold text-slate-50">
               Sesión completada
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              {done} repasos hechos. El algoritmo SM-2 reprogramará cada carta
-              según tu respuesta — vuelve mañana a por las siguientes.
+              Has hecho {done} repasos. Las próximas fechas dependen de cómo has valorado cada carta.
             </p>
             <button
               onClick={() => setQueue(null)}
@@ -92,7 +105,7 @@ export default function CardsPage() {
 
     return (
       <div className="mx-auto max-w-xl">
-        <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
+        <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
           <span className="font-mono">
             Quedan {queue.length} · hechas {done}
           </span>
@@ -102,25 +115,25 @@ export default function CardsPage() {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-ink-600 bg-ink-900 p-8">
-          <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">
+        <div className="rounded-2xl border border-ink-600 bg-ink-900 p-5 sm:p-8">
+          <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400">
             Pregunta
           </div>
-          <div
-            className={`text-lg font-medium leading-relaxed text-slate-100 ${
+          <h1 ref={prompt} tabIndex={-1} lang={track.id === 'opo' ? 'es' : 'en'}
+            className={`scroll-mt-40 break-words text-lg font-medium leading-relaxed text-slate-100 ${
               revealed ? '' : 'min-h-28'
             }`}
           >
             {card.front}
-          </div>
+          </h1>
           {revealed && (
             <div className="mt-5 animate-pop-in border-t border-ink-600 pt-5">
               <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
                 Respuesta
               </div>
-              <div className="text-lg font-medium leading-relaxed text-cyan-100">
+              <p ref={answer} tabIndex={-1} lang={track.id === 'opo' ? 'es' : 'en'} className="scroll-mt-40 break-words text-lg font-medium leading-relaxed text-cyan-100">
                 {card.back}
-              </div>
+              </p>
             </div>
           )}
 
@@ -132,7 +145,8 @@ export default function CardsPage() {
               Mostrar respuesta
             </button>
           ) : (
-            <div className="mt-6 grid grid-cols-4 gap-2">
+            <fieldset className="mt-6 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
+              <legend className="mb-3 text-sm text-slate-300">¿Cómo te ha ido? Elige cuándo volver a repasar.</legend>
               {GRADE_BTNS.map((b) => (
                 <button
                   key={b.g}
@@ -140,14 +154,15 @@ export default function CardsPage() {
                   className={`rounded-xl border bg-ink-850 py-2.5 text-sm font-bold transition-colors ${b.cls}`}
                 >
                   {b.label}
+                  <span className="block text-xs font-medium">{reviewHint(cs, b.g, today)}</span>
                 </button>
               ))}
-            </div>
+            </fieldset>
           )}
         </div>
         <button
           onClick={() => setQueue(null)}
-          className="mt-4 text-xs text-slate-500 hover:text-slate-300"
+          className="mt-4 text-xs text-slate-400 hover:text-slate-300"
         >
           ← Salir de la sesión
         </button>
@@ -162,7 +177,7 @@ export default function CardsPage() {
       <PageTitle
         kicker="Spaced repetition"
         title="🃏 Flashcards"
-        sub={`Repaso espaciado SM-2: las cartas vuelven justo antes de que las olvides. 10 cartas nuevas al día + las que toquen.${track.id === 'opo' ? '' : ' En inglés, como el examen.'}`}
+        sub={`Intenta recordar la respuesta antes de verla. Cada día puedes estudiar hasta ${NEW_PER_DAY} cartas nuevas entre todos los cursos y repasar las pendientes.${track.id === 'opo' ? '' : ' En inglés, como el examen.'}`}
       />
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -182,6 +197,7 @@ export default function CardsPage() {
 
       {total > 0 ? (
         <button
+          ref={startButton}
           onClick={start}
           className="w-full rounded-2xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-8 text-center transition-colors hover:border-cyan-400"
         >

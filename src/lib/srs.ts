@@ -36,6 +36,13 @@ export function review(
   return c;
 }
 
+/** Preview the same interval that gradeCard will save. */
+export function reviewHint(cs: CardState | undefined, grade: Grade, today: string): string {
+  const { interval } = review(cs, grade, today);
+  if (interval === 0) return 'esta sesión';
+  return interval === 1 ? 'mañana' : `en ${interval} días`;
+}
+
 /** New cards introduced per day, Anki-style */
 export const NEW_PER_DAY = 10;
 
@@ -56,7 +63,7 @@ export function buildQueue(
 ): Queue {
   const due = allIds
     .filter((id) => srs[id] && srs[id].due <= today)
-    .sort((a, b) => (srs[a].due < srs[b].due ? -1 : 1));
+    .sort((a, b) => (srs[a].due.localeCompare(srs[b].due)));
   const fresh = allIds
     .filter((id) => !srs[id])
     .slice(0, Math.max(0, newRemaining));
