@@ -475,8 +475,14 @@ const sp3m2: Module = {
         'Manage the system from a central SDN controller with a restrictive policy',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A VLAN can restrict which devices communicate over shared infrastructure. That infrastructure still connects the laboratory to a network.',
+        'Removing both kinds of connection provides physical network isolation. Any later transfer of results on approved media would need its own controls.',
+        'A dedicated host separates customers or applications at the compute level. Its network interfaces could still connect the laboratory to other systems.',
+        'An SDN policy can deny every current flow. The laboratory would still rely on a controller and its rules to maintain that denial.',
+      ],
       explain:
-        'Only physical isolation, an air gap, guarantees that no network path exists, because there is no cable, radio or rule that could be changed to create one. A VLAN with a deny-all rule is the tempting answer, but the systems still share physical infrastructure and a single configuration change or a VLAN hopping attack can restore connectivity.',
+        'Separate two requirements when reading a policy. One can prohibit communication over an existing link. The other can require the link itself to be absent. The laboratory has the second requirement, which includes wireless connections.',
     },
     {
       id: 'sp3m2q2',
@@ -490,8 +496,14 @@ const sp3m2: Module = {
         'A misconfigured firewall rule; quarterly rule review',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Mail filtering protects an inbox. The scenario gives no reason to think that the isolated process network receives external email.',
+        'Identity governance helps control access to cloud resources. A cloud service would need a connection to this environment for that explanation to fit.',
+        'Approved transfers and scanning at a dedicated station address the media that operators physically bring in. Scanning supplements verification of the update source.',
+        'A firewall rule governs traffic on an existing path. Reviewing one would make sense for two connected networks separated by a firewall.',
+      ],
       explain:
-        'Air-gapped environments still need updates and data exports, and those move on USB drives or optical media, which makes removable media the primary vector and media control the matching mitigation. A misconfigured firewall rule cannot be the answer here, because a genuine air gap has no firewall bridging the two environments at all.',
+        'An air gap describes network connectivity. A maintenance process can still involve physical transfers. Review who may bring in updates and how the organization checks their origin and contents before use. The scenario suggests a route to investigate, not proof of the cause.',
     },
     {
       id: 'sp3m2q3',
@@ -505,8 +517,14 @@ const sp3m2: Module = {
         'Decentralizing security management so each department sets its own rules',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Separate segments with controlled communication let finance accept required services while keeping unrelated printer traffic out.',
+        'A provider could host the files, but changing the hosting model alone says nothing about which office devices can use the service.',
+        'Containers can separate application processes on a host. The question concerns communication between devices across the office network.',
+        'Local teams may know which connections are necessary. Giving them decision authority does not establish a boundary between the two groups.',
+      ],
       explain:
-        'Splitting a flat network into segments with filtering between them is exactly what contains lateral movement, keeping a compromise inside its zone. Decentralizing management is the distractor that sounds like separation, but it divides who administers policy rather than what traffic can cross, and it usually makes rules less consistent.',
+        'Draw a boundary around finance and list the services that other groups genuinely need from it. The useful change is a policy enforced between network segments. Merely giving a group of printers a VLAN name says little about what they can reach.',
     },
     {
       id: 'sp3m2q4',
@@ -520,8 +538,14 @@ const sp3m2: Module = {
         'The perimeter firewall, which distributes routes to the switches',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Individual switches still handle packets. Configuring policy on each one separately describes the distributed administration that the controller abstracts.',
+        'Host agents may enforce local decisions for their own endpoints. They do not collectively define the network control plane in this model.',
+        'The controller coordinates the forwarding policy across devices. The switches can continue to apply installed rules without asking it about every packet.',
+        'A perimeter firewall may enforce a rule at one boundary. Its location at that boundary gives it no special authority to program the rest of the network.',
+      ],
       explain:
-        'SDN separates the control plane from the data plane so that a central controller holds the policy and the network devices simply forward packets according to what it pushes. Per-device configuration is precisely the traditional model that SDN replaces, which is why consistency and speed of change improve, at the cost of concentrating risk in the controller.',
+        'Ask who decides and who forwards. In the SDN model, the controller expresses forwarding decisions as rules that network devices apply. A logically central controller can run on multiple machines for resilience.',
     },
     {
       id: 'sp3m2q5',
@@ -535,8 +559,14 @@ const sp3m2: Module = {
         'One container per workload, both built from signed images',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Containers give applications separate views of resources and can be economical. The shared kernel remains a common dependency for both customers.',
+        'Each guest has its own operating system kernel. The hypervisor mediates access to the underlying resources, so that layer still needs protection.',
+        'Different user accounts help protect files and processes from one another. Both processes still depend on the same operating system instance.',
+        'A signature helps verify the origin and integrity of an image. It cannot change which kernel executes the workload once the image is running.',
+      ],
       explain:
-        'Virtual machines provide the stronger boundary because each has its own kernel and operating system and the hypervisor mediates access to the hardware. Signed container images improve supply chain trust but do nothing about the fundamental limitation, since all containers on a host still share one kernel.',
+        'Compare what the workloads must share. Conventional containers share a host kernel. Separate virtual machines each have a guest kernel, although both still depend on the hypervisor and hardware. That is the stronger boundary among these choices.',
     },
     {
       id: 'sp3m2q6',
@@ -550,8 +580,14 @@ const sp3m2: Module = {
         'VM sprawl',
       ],
       answer: 3,
+      choiceExplanations: [
+        'VM escape would involve crossing the boundary of a guest. An old guest that nobody maintains is evidence of a lifecycle problem.',
+        'A container boundary would matter if the scenario described a container reaching beyond its assigned environment. The inventory here consists of virtual machines.',
+        'Vendor lock-in becomes evident when moving workloads elsewhere is difficult. No migration or dependency on a proprietary platform is described.',
+        'VM sprawl is the accumulation of poorly governed machines or images. Here the strongest clues are abandoned projects and missing owners, even apart from patch age.',
+      ],
       explain:
-        'Unmanaged virtual machines that outlive their purpose, stay powered on and fall outside inventory and patching are the definition of VM sprawl. VM escape is the tempting answer because it is the other well-known virtualization term, but it refers to breaking out of a guest into the hypervisor, which is not what the scan found.',
+        'Follow the lifecycle of the project. Its end date passed, yet the machines remain active without owners to maintain or retire them. An inventory with ownership and review dates would make that gap visible.',
     },
     {
       id: 'sp3m2q7',
@@ -565,8 +601,14 @@ const sp3m2: Module = {
         'Each terminal will need to hire additional local administrators',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A failure can affect administration across terminals, and a privileged mistake can have wide consequences. Those shared dependencies deserve a recovery plan.',
+        'One policy source generally reduces differences between sites. The risk is that a single incorrect policy could be applied consistently everywhere.',
+        'Aggregating logs can make related events at different sites easier to recognize. The dependency is on the availability and quality of that shared view.',
+        'A central team may reduce duplicate work at individual terminals. Local staffing depends on support arrangements and is not an inherent cost of consolidation.',
+      ],
       explain:
-        'Centralization delivers consistent policy and global visibility, and its price is that one console concentrates both the risk of outage and the value for an attacker who compromises it. Losing policy consistency and losing correlation are the drawbacks of the decentralized model, so they are exactly what the change is meant to fix.',
+        'A shared console makes it easier to coordinate five terminals, but it also gives one service authority over all five. Consider separately whether staff could manage policy during an outage and whether local devices would keep enforcing existing rules.',
     },
   ],
 };

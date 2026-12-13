@@ -516,8 +516,14 @@ const sp3m4: Module = {
         'To terminate TLS connections for internet-facing web applications',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A load balancer selects an application server for each client request. Here the concern is accountability for administrative sessions, regardless of demand.',
+        'A hardened intermediary can concentrate access checks and audit records for administrators. The destination system still needs its own permissions.',
+        'A cache saves bandwidth by serving stored responses. Reusing an earlier response would not help establish who made a management change.',
+        'A public HTTPS endpoint can handle encryption for a website. The jump server serves operators who manage systems, a different audience from website visitors.',
+      ],
       explain:
-        'A jump server funnels all administrative sessions through one hardened host where strong authentication, logging and session recording can be enforced, shrinking the number of paths into critical systems. Terminating TLS for public web applications is the tempting distractor, but that is the job of a reverse proxy sitting in the DMZ.',
+        'Identify the person starting the connection. An administrator needs a controlled route to manage a system. A jump server gives the organization a place to verify access and record administrative activity before the administrator works on the destination.',
     },
     {
       id: 'sp3m4q2',
@@ -531,8 +537,14 @@ const sp3m4: Module = {
         'Fail-closed, so that traffic stops rather than passing uninspected',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Keeping the service reachable is attractive during a repair. Passing requests without inspection would break the one guarantee the policy requires.',
+        'An exception during busy hours would protect revenue at the expense of inspection. The policy covers every hour of operation.',
+        'A tap supplies a copy for observation. Even a healthy device watching that copy cannot decide whether the original request reaches the database.',
+        'Closing the path preserves the inspection requirement during a fault. Plan separately for availability so a failure need not interrupt the entire service.',
+      ],
       explain:
-        'When protecting regulated data the policy prioritises confidentiality over uptime, so a failed device must block traffic instead of letting it through unexamined. Fail-open is the tempting distractor because it preserves availability, but here uninspected access to payment data is precisely the outcome the policy forbids.',
+        'Translate the policy into a decision for an outage. If the device cannot inspect a request, that request cannot be approved. A redundant firewall could preserve service if it continues to enforce the same policy.',
     },
     {
       id: 'sp3m4q3',
@@ -546,8 +558,14 @@ const sp3m4: Module = {
         'It must run on the same host as the protected server and be fail-open',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Inline placement gives the sensor a decision point on the live path. Enabling prevention supplies the action to take at that point.',
+        'A tap delivers a copy. Discarding that copy would affect the evidence available to the analyst while leaving delivery of the original unchanged.',
+        'A signature can identify a pattern in a DMZ. Neither the location nor a pattern match establishes that the device will enforce a blocking decision.',
+        'Host controls can protect an individual machine. Fail-open describes what happens during a fault and says little about the action configured for a match during normal service.',
+      ],
       explain:
-        'Only traffic that physically traverses the device can be dropped, and only an appliance allowed to act on sessions will drop it, so inline plus active is the requirement. A tap in passive mode is the classic distractor: it sees a copy of the traffic and can alert, but the original packets have already reached their destination.',
+        'For a network sensor to stop the original traffic itself, two things must be true. Traffic must pass through the sensor and its policy must authorize a blocking action. An alert alone establishes only that something was detected.',
     },
     {
       id: 'sp3m4q4',
@@ -561,8 +579,14 @@ const sp3m4: Module = {
         'A reverse proxy placed in front of the terminal operating system',
       ],
       answer: 2,
+      choiceExplanations: [
+        'An inline firewall can enforce policy immediately, but the original request travels through the inspection device and depends on its forwarding behavior.',
+        'A fail-closed IPS deliberately stops forwarding when it cannot inspect. That protects enforcement at the cost of the continuity requested here.',
+        'A sensor receiving a copy can analyze traffic independently. If it falls behind, monitoring may lose visibility without making production requests wait for analysis.',
+        'A reverse proxy must receive the client request and contact the application. Even a fast proxy becomes part of the service path.',
+      ],
       explain:
-        'A tap or mirror port gives the sensor a copy of the traffic, so the production path is untouched and a sensor failure cannot stop anything. An inline IPS configured fail-closed is the most tempting wrong answer because it sounds cautious, yet fail-closed guarantees exactly the interruption the manager wants to avoid.',
+        'Imagine the sensor takes a full second to analyze one request. Would the user have to wait that extra second? With a mirrored feed the production request need not wait for the monitoring sensor. The requirement concerns the effect of the sensor on delivery. The tap or switch still needs appropriate capacity and installation planning.',
     },
     {
       id: 'sp3m4q5',
@@ -576,8 +600,14 @@ const sp3m4: Module = {
         'A load balancer inside the OT segment',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A forward proxy represents internal clients as they contact external sites. The portal needs an intermediary representing a server to outside visitors.',
+        'A jump server concentrates management access for authorized operators. Portal visitors need ordinary web service, not an administrative session.',
+        'The DMZ provides a separate zone for the public entry point. The reverse proxy can terminate client TLS and evaluate requests before forwarding them.',
+        'Some load balancers also act as reverse proxies. A device described only as balancing operational traffic gives no assurance of public web placement or TLS inspection.',
+      ],
       explain:
-        'A reverse proxy sits in front of published servers in the DMZ, accepts inbound connections from untrusted clients, terminates TLS and forwards only sanctioned requests to the hidden backend. A forward proxy is the tempting distractor because both are proxies, but a forward proxy handles outbound traffic from internal users rather than inbound traffic from the internet.',
+        'Read the request from the public visitor toward the private application. A reverse proxy can serve as the public HTTPS endpoint and relay permitted requests to the application. Inspection rules and protection for the internal connection must be configured separately.',
     },
     {
       id: 'sp3m4q6',
@@ -591,8 +621,14 @@ const sp3m4: Module = {
         'Ease of deployment, because zones are quicker to install',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A boundary between zones can restrict contact to approved services. A problem in one group then has fewer direct consequences for the others.',
+        'Liability can be allocated by agreement with a provider. Redrawing a network diagram changes connectivity without changing contract terms.',
+        'Zones can have different availability needs. Whether a device forwards during a fault is a separate policy decision for each boundary.',
+        'Separating functions can take extra planning because legitimate dependencies must be identified. Deployment speed is a poor measure of the protection achieved.',
+      ],
       explain:
-        'Security zones place a control point between groups of different trust levels so that compromising one system does not grant a path to the rest, which directly shrinks the reachable attack surface. Ease of deployment is the tempting distractor, but segmentation usually makes deployment harder, not easier, and that is not why it is done.',
+        'Group assets by function and the communication they require. Publishing a website gives visitors a reason to reach the web service. It gives them no reason to communicate with a process controller. Enforcing policy between zones preserves that distinction.',
     },
     {
       id: 'sp3m4q7',
@@ -601,8 +637,14 @@ const sp3m4: Module = {
         'Which appliance distributes incoming requests across a pool of equivalent servers and removes failing nodes from rotation?',
       choices: ['Intrusion detection system', 'Jump server', 'Forward proxy', 'Load balancer'],
       answer: 3,
+      choiceExplanations: [
+        'An IDS can report unusual activity and may alert staff to a problem. Choosing which healthy application instance serves the next request is a different responsibility.',
+        'A jump server provides a route for system administrators. They may use it to repair a failed instance, but clients still need a service that assigns requests.',
+        'A forward proxy makes requests on behalf of clients. Here one published service must choose among its own equivalent destinations.',
+        'The load balancer combines request distribution with a view of member health. With healthy alternatives available it can stop assigning work to a failing member.',
+      ],
       explain:
-        'A load balancer spreads live traffic across active nodes and uses health checks to stop sending requests to a server that is not responding, supporting both scaling and high availability. A forward proxy is the tempting distractor because it also stands between clients and servers, but it controls outbound user access rather than distributing inbound load.',
+        'A pool of equivalent servers allows a single service to keep accepting requests when one member is unhealthy. A load balancer selects among eligible members and uses health information to update that set. Check the product policy separately if every member fails.',
     },
     {
       id: 'sp3m4q8',
@@ -616,8 +658,14 @@ const sp3m4: Module = {
         'Active devices operate at layer 7 and passive devices operate at layer 3',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A virtual appliance can enforce a decision, and a physical appliance can simply observe. Packaging tells you where the software runs.',
+        'An active control can intervene directly. A passive control can still produce valuable alerts for a person or another system to act on.',
+        'Failure behavior answers what happens when the device cannot operate normally. Activity here concerns what a functioning control is authorized to do.',
+        'A device can observe or enforce policy at several protocol layers. Recognizing application content alone does not establish that the device will act.',
+      ],
       explain:
-        'The active and passive attributes describe whether the device is allowed to act on traffic, so an active device drops or rewrites sessions and a passive one only records and raises alerts. Linking the attributes to failure modes is the tempting distractor: failure mode is a separate configuration choice that only applies to devices carrying production traffic.',
+        'Ask what happens after a match. Reporting the event gives someone evidence to review. Taking an enforcement action can change the outcome of the transaction. This distinction is separate from how the product is packaged or where it runs.',
     },
   ],
 };
