@@ -1,19 +1,21 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { isOptionalSection, sectionById, sectionsOf } from '../data/course';
+import { isOptionalSection, sectionById } from '../data/courseProgress';
+import { GLOSSARY_BY_TRACK } from '../data/studyAids';
 import { PageTitle } from '../components/Bits';
-import { useTrack } from '../lib/useTrack';
+import { useTrackCatalog } from '../components/Layout';
 import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
   const [filter, setFilter] = useState<string | null>(null);
-  const track = useTrack();
+  const track = useTrackCatalog();
+  const glossary = GLOSSARY_BY_TRACK[track.id];
 
   const entries = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return track.glossary.filter(
+    return glossary.filter(
       (e) =>
         (!filter || e.sectionId === filter) &&
         (!q ||
@@ -21,7 +23,7 @@ export default function GlossaryPage() {
           (e.ca ?? '').toLowerCase().includes(q) ||
           e.def.toLowerCase().includes(q)),
     ).sort((a, b) => a.term.localeCompare(b.term));
-  }, [query, filter, track]);
+  }, [query, filter, glossary]);
 
   return (
     <div className="print-area">
@@ -46,16 +48,18 @@ export default function GlossaryPage() {
             className="w-56 rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-cyan-400"
           />
           <button
+            aria-pressed={filter === null}
             onClick={() => setFilter(null)}
             className={`rounded-full px-3 py-1.5 text-xs font-semibold ${!filter ? 'bg-cyan-500 text-ink-950' : 'bg-ink-800 text-slate-400 hover:bg-ink-700'}`}
           >
             Todas
           </button>
-          {sectionsOf(track.id)
+          {track.sections
             .filter((s) => s.boss !== null || isOptionalSection(s.id))
             .map((s) => (
               <button
                 key={s.id}
+                aria-pressed={filter === s.id}
                 onClick={() => setFilter(filter === s.id ? null : s.id)}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${filter === s.id ? 'bg-cyan-500 text-ink-950' : 'bg-ink-800 text-slate-400 hover:bg-ink-700'}`}
               >
@@ -69,7 +73,7 @@ export default function GlossaryPage() {
             🖨️ Imprimir índice
           </button>
         </div>
-        <div className="mb-4 text-xs text-slate-500">
+        <div role="status" className="mb-4 text-xs text-slate-400">
           {entries.length} términos
         </div>
       </div>
@@ -81,13 +85,18 @@ export default function GlossaryPage() {
         </h1>
       </div>
 
+      {entries.length === 0 && (
+        <p className="no-print text-sm text-slate-300">
+          No hay términos que coincidan. Prueba otra búsqueda o cambia la sección.
+        </p>
+      )}
       <div className="space-y-2">
         {entries.map((e) => {
           const sec = sectionById(e.sectionId);
           return (
             <div
               key={e.term}
-              className="rounded-lg border border-ink-700 bg-ink-900 px-4 py-2.5 print:break-inside-avoid print:rounded-none print:border-x-0 print:border-t-0 print:px-0"
+              className="rounded-lg border border-ink-700 bg-ink-900 px-4 py-2.5 [overflow-wrap:anywhere] print:break-inside-avoid print:rounded-none print:border-x-0 print:border-t-0 print:px-0"
             >
               <div className="flex items-baseline gap-2">
                 <span className="font-semibold text-cyan-300 print:text-black">

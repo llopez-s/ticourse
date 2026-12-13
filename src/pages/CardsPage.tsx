@@ -3,9 +3,9 @@ import { useStore } from '../lib/store';
 import { buildQueue, isMature, NEW_PER_DAY, reviewHint } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import type { Grade } from '../lib/types';
-import { sectionById } from '../data/course';
+import { sectionById } from '../data/courseProgress';
+import { FLASHCARDS_BY_TRACK } from '../data/studyAids';
 import { PageTitle, Panel, StatBox } from '../components/Bits';
-import { useTrack } from '../lib/useTrack';
 
 const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
   { g: 0, label: 'Otra vez', cls: 'border-rose-500/50 text-rose-300 hover:bg-rose-950/40' },
@@ -18,8 +18,8 @@ export default function CardsPage() {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const gradeCard = useStore((s) => s.gradeCard);
-  const track = useTrack();
-  const cards = track.flashcards;
+  const trackId = useStore((s) => s.track);
+  const cards = FLASHCARDS_BY_TRACK[trackId];
   const today = todayStr();
 
   const [queue, setQueue] = useState<string[] | null>(null);
@@ -119,7 +119,7 @@ export default function CardsPage() {
           <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400">
             Pregunta
           </div>
-          <h1 ref={prompt} tabIndex={-1} lang={track.id === 'opo' ? 'es' : 'en'}
+          <h1 ref={prompt} tabIndex={-1} lang={trackId === 'opo' ? 'es' : 'en'}
             className={`scroll-mt-40 break-words text-lg font-medium leading-relaxed text-slate-100 ${
               revealed ? '' : 'min-h-28'
             }`}
@@ -131,7 +131,7 @@ export default function CardsPage() {
               <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
                 Respuesta
               </div>
-              <p ref={answer} tabIndex={-1} lang={track.id === 'opo' ? 'es' : 'en'} className="scroll-mt-40 break-words text-lg font-medium leading-relaxed text-cyan-100">
+              <p ref={answer} tabIndex={-1} lang={trackId === 'opo' ? 'es' : 'en'} className="scroll-mt-40 break-words text-lg font-medium leading-relaxed text-cyan-100">
                 {card.back}
               </p>
             </div>
@@ -177,7 +177,7 @@ export default function CardsPage() {
       <PageTitle
         kicker="Spaced repetition"
         title="🃏 Flashcards"
-        sub={`Intenta recordar la respuesta antes de verla. Cada día puedes estudiar hasta ${NEW_PER_DAY} cartas nuevas entre todos los cursos y repasar las pendientes.${track.id === 'opo' ? '' : ' En inglés, como el examen.'}`}
+        sub={`Intenta recordar la respuesta antes de verla. Cada día puedes estudiar hasta ${NEW_PER_DAY} cartas nuevas entre todos los cursos y repasar las pendientes.${trackId === 'opo' ? '' : ' En inglés, como el examen.'}`}
       />
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">

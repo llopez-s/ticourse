@@ -10,8 +10,6 @@ import type {
 } from '../lib/types';
 import { RANKS, type Rank } from '../lib/xp';
 import { GCTI_LABS, type LabMeta } from './labs';
-import { FLASHCARDS as GCTI_FLASHCARDS } from './flashcards';
-import { GLOSSARY as GCTI_GLOSSARY } from './glossary';
 import { GCTI_SECTIONS } from './course-gcti';
 import { S1_MODULES } from './s1';
 import { S2_MODULES } from './s2';
@@ -34,33 +32,24 @@ import { SP4_MODULES } from './secplus/sp4';
 import { SP5_MODULES } from './secplus/sp5';
 import { SP6_MODULES } from './secplus/sp6';
 import { SP7_MODULES } from './secplus/sp7';
-import { SP7_FLASHCARDS, SP7_GLOSSARY } from './secplus/sp7-cards';
-import { SP_FLASHCARDS } from './secplus/flashcards';
-import { SP_GLOSSARY } from './secplus/glossary';
 import { SP_LABS } from './secplus/labs';
 import { SP_PLACEMENT } from './secplus/placement';
 import { OP_DOMAIN_WEIGHTS, OP_DOMAINS, OP_RANKS, OP_SECTIONS } from './opo/sections';
 import { OP1_MODULES } from './opo/op1';
 import { OP2_MODULES } from './opo/op2';
 import { OP5_MODULES } from './opo/op5';
-import { OP5_FLASHCARDS, OP5_GLOSSARY } from './opo/op5-cards';
 import { OP3_MODULES } from './opo/op3';
 import { OP4_MODULES } from './opo/op4';
 import { OP6_MODULES } from './opo/op6';
-import { OP1_FLASHCARDS, OP1_GLOSSARY } from './opo/op1-cards';
-import { OP2_FLASHCARDS, OP2_GLOSSARY } from './opo/op2-cards';
-import { OP3_FLASHCARDS, OP3_GLOSSARY } from './opo/op3-cards';
-import { OP4_FLASHCARDS, OP4_GLOSSARY } from './opo/op4-cards';
-import { OP6_FLASHCARDS, OP6_GLOSSARY } from './opo/op6-cards';
 import { OP_LABS } from './opo/labs';
 import { OPO_BANK } from './opo/bank';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { OP_SUPUESTOS } from './opo/supuestos/meta';
 import { withPracticalExpansion } from './practical';
-import { PRACTICAL_CARDS, PRACTICAL_GLOSSARY } from './practical/study-aids';
 import { withTrainingReview } from './security/training-review';
 import { withProducedVideos } from './security/produced-video-blocks';
-import { ACRONYM_CARDS, ACRONYM_GLOSSARY, withAcronymExpansion } from './secplus/acronyms';
+import { withAcronymExpansion } from './secplus/acronyms';
+import { FLASHCARDS_BY_TRACK, GLOSSARY_BY_TRACK } from './studyAids';
 
 export type { TrackId };
 
@@ -139,8 +128,8 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     // The placement questions and the GCTI bank are written apart from the
     // lesson quizzes, so they are the reserved questions for the mock.
     examBank: [...GCTI_PLACEMENT.flatMap((b) => b.questions), ...GCTI_BANK],
-    flashcards: [...GCTI_FLASHCARDS, ...PRACTICAL_CARDS.gcti],
-    glossary: [...GCTI_GLOSSARY, ...PRACTICAL_GLOSSARY.gcti],
+    flashcards: FLASHCARDS_BY_TRACK.gcti,
+    glossary: GLOSSARY_BY_TRACK.gcti,
     labs: GCTI_LABS,
     ranks: RANKS,
     exam: {
@@ -179,8 +168,8 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
       ...SP7_MODULES,
     ].map(withPracticalExpansion).map(withTrainingReview).map(withProducedVideos).map(withAcronymExpansion),
     placement: SP_PLACEMENT,
-    flashcards: [...SP_FLASHCARDS, ...PRACTICAL_CARDS.secplus, ...ACRONYM_CARDS, ...SP7_FLASHCARDS],
-    glossary: [...SP_GLOSSARY, ...PRACTICAL_GLOSSARY.secplus, ...ACRONYM_GLOSSARY, ...SP7_GLOSSARY],
+    flashcards: FLASHCARDS_BY_TRACK.secplus,
+    glossary: GLOSSARY_BY_TRACK.secplus,
     labs: SP_LABS,
     ranks: SP_RANKS,
     exam: {
@@ -211,8 +200,8 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     sections: OP_SECTIONS,
     modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES],
     placement: [],
-    flashcards: [...OP1_FLASHCARDS, ...OP2_FLASHCARDS, ...OP3_FLASHCARDS, ...OP4_FLASHCARDS, ...OP5_FLASHCARDS, ...OP6_FLASHCARDS],
-    glossary: [...OP1_GLOSSARY, ...OP2_GLOSSARY, ...OP3_GLOSSARY, ...OP4_GLOSSARY, ...OP5_GLOSSARY, ...OP6_GLOSSARY],
+    flashcards: FLASHCARDS_BY_TRACK.opo,
+    glossary: GLOSSARY_BY_TRACK.opo,
     labs: OP_LABS,
     ranks: OP_RANKS,
     exam: {
