@@ -135,23 +135,39 @@ export function projectSearch(scope: SearchScope) {
 export type SearchData = { name: string; rows: ReturnType<typeof projectSearch> };
 
 /** Prepare this track on its first non-empty search and reuse it for subsequent queries. */
-export function createCourseSearch(scope: SearchScope | SearchData): (query: string) => CourseSearchResult[] {
+export function createCourseSearch(scope: SearchScope | SearchData) {
   let index: IndexedItem[] | undefined;
   let previous: { terms: string[]; matches: IndexedItem[] } | undefined;
   const excerpts = new Map<string, { text: string; normalized: string }>();
 
-  return (query) => {
+  // Build each row once. A query arriving early completes the same index
+  // synchronously, so it always searches the full track in the original order.
+  const partial: IndexedItem[] = [];
+  function prepare(budget = Infinity) {
+    if (index) return true;
+    if (!('rows' in scope)) {
+      index = buildIndex(scope);
+      return true;
+    }
+    const stop = performance.now() + budget;
+    while (partial.length < scope.rows.length) {
+      const { item, fields, excerptText } = scope.rows[partial.length];
+      partial.push(indexItem(item, fields.map(f => indexField(f.text, f.weight, f.to)), excerptText));
+      if (budget !== Infinity && performance.now() >= stop) return false;
+    }
+    index = partial;
+    return true;
+  }
+
+  function search(query: string): CourseSearchResult[] {
     const terms = [...new Set(normalize(query).trim().split(/\s+/).filter(Boolean))];
     if (terms.length === 0) return [];
 
-    index ??= 'rows' in scope
-      ? scope.rows.map(({ item, fields, excerptText }) =>
-          indexItem(item, fields.map(f => indexField(f.text, f.weight, f.to)), excerptText))
-      : buildIndex(scope);
+    prepare();
     // A longer term can only match items that matched the substring already typed.
     const candidates = previous?.terms.every((part) => terms.some((term) => term.includes(part)))
       ? previous.matches
-      : index;
+      : index!;
     const matches: IndexedItem[] = [];
     const results: CourseSearchResult[] = [];
     for (const candidate of candidates) {
@@ -191,7 +207,8 @@ export function createCourseSearch(scope: SearchScope | SearchData): (query: str
 
     previous = { terms, matches };
     return results.sort((a, b) => b.score - a.score || kindOrder[a.kind] - kindOrder[b.kind] || a.title.localeCompare(b.title));
-  };
+  }
+  return Object.assign(search, { prepare });
 }
 
 /** Search only the chosen track's study material, with one result per item. */

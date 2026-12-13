@@ -7,11 +7,17 @@ const { chromium } = require('playwright');
     servers.push({ outDir, server: await preview({build:{outDir},preview:{host:'127.0.0.1'}}) });
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
-    for (let i=0; i<5; i++) {
+    for (let i=0; i<Number(process.env.ROUNDS || 7); i++) {
       for (const route of ['exam','quiz/op1m1','search','cards','glossary']) {
       for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
         const p = await browser.newPage({viewport:{width:390,height:844}});
         await p.addInitScript(() => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track:'opo'}})));
+        await p.addInitScript(() => {
+          window.tasks = [];
+          new PerformanceObserver(list => {
+            for (const task of list.getEntries()) window.tasks.push([Math.round(task.startTime), Math.round(task.duration)]);
+          }).observe({type:'longtask',buffered:true});
+        });
         await p.route('https://**', r => r.abort());
         const client = await p.context().newCDPSession(p);
         await client.send('Network.enable');
@@ -39,7 +45,22 @@ const { chromium } = require('playwright');
         }
         const cost = await p.evaluate(t => new Promise(resolve =>
           requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), start);
-        console.log(outDir, route, metrics, cost);
+        const second = await p.evaluate(() => performance.now());
+        if (route === 'search' || route === 'glossary') {
+          await control.fill('TCP');
+          await p.waitForFunction(() => location.hash.includes('q=TCP') && document.querySelector('main')?.innerText.includes('TCP'));
+        } else if (route === 'cards') {
+          await p.getByRole('button',{name:'Mostrar respuesta'}).click();
+        } else {
+          await p.locator('main button[aria-pressed]').nth(1).click();
+        }
+        const subsequent = await p.evaluate(t => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), second);
+        const tasks = await p.evaluate(() => window.tasks);
+        const [ready, transferred, encoded, bytes, names] = metrics.split(' ');
+        console.log(JSON.stringify({version:servers.findIndex(s=>s.outDir===outDir), round:i+1, route,
+          ready:+ready, transferred:+transferred, encoded:+encoded, decoded:+bytes, modules:names.split(','),
+          requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');
         const budget = { 'quiz/op1m1': 500000, cards: 1100000, glossary: 1100000 }[route];
         if (budget && (Number(decoded) > budget || modules.split(',').includes('tracks'))) {
