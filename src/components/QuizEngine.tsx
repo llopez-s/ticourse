@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
@@ -74,6 +74,7 @@ export default function QuizEngine({
   const [timeLeft, setTimeLeft] = useState(timeLimitSec ?? 0);
   const [deadline] = useState(() => timeLimitSec ? Date.now() + timeLimitSec * 1000 : null);
   const finishedRef = useRef(false);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
   const placement = mode === 'placement';
   const immediateFeedback = mode === 'quiz' || mode === 'boss';
   const pendingAnswers = useRef<{ ok: boolean; conf: Conf; combo: number }[]>([]);
@@ -183,6 +184,10 @@ export default function QuizEngine({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft]);
 
+  useLayoutEffect(() => {
+    if (result) resultHeading.current?.focus();
+  }, [result]);
+
   if (!q && !result) return null;
 
   // ------------------------------------------------------------------ result
@@ -191,7 +196,7 @@ export default function QuizEngine({
     const passed = result.pct >= passPct;
     const penalised = mode === 'exam' && !!penalty;
     return (
-      <div className="animate-pop-in">
+      <div className="animate-pop-in" data-quiz-result>
         <div
           className={`mb-6 rounded-2xl border p-6 text-center ${
             passed
@@ -199,7 +204,9 @@ export default function QuizEngine({
               : 'border-rose-500/50 bg-rose-950/30'
           }`}
         >
-          <div className="text-5xl font-black text-slate-50">{result.pct}%</div>
+          <h2 ref={resultHeading} tabIndex={-1} className="scroll-mt-32 text-5xl font-black text-slate-50">
+            <span className="sr-only">Resultado </span>{result.pct}%
+          </h2>
           <div className="mt-1 text-sm text-slate-300">
             {penalised ? (
               <>

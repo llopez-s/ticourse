@@ -20,7 +20,7 @@ function Toast({ t, onDone }: { t: ToastMsg; onDone: () => void }) {
     const amt = t.amount ?? 0;
     return (
       <div
-        className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-2.5 shadow-lg ${STYLES.xp}`}
+        className={`animate-toast-in flex items-center gap-3 rounded-xl border px-4 py-2.5 shadow-lg ${STYLES.xp}`}
       >
         <span
           className={`font-mono text-lg font-bold ${amt >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}
@@ -34,7 +34,7 @@ function Toast({ t, onDone }: { t: ToastMsg; onDone: () => void }) {
 
   return (
     <div
-      className={`animate-toast-in pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg ${STYLES[t.kind]}`}
+      className={`animate-toast-in flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg ${STYLES[t.kind]}`}
     >
       {t.icon && <span className="text-xl leading-none">{t.icon}</span>}
       <div className="min-w-0">
@@ -49,7 +49,7 @@ export default function Toasts() {
   const list = useToasts((s) => s.list);
   const remove = useToasts((s) => s.remove);
   return (
-    <div className="no-print pointer-events-none fixed bottom-4 right-4 z-50 flex w-80 max-w-[90vw] flex-col gap-2">
+    <div className="toast-stack no-print pointer-events-none fixed bottom-4 right-4 z-50 flex w-80 max-w-[90vw] flex-col gap-2">
       {list.map((t) => (
         <Toast key={t.id} t={t} onDone={() => remove(t.id)} />
       ))}
