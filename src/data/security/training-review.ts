@@ -76,6 +76,6 @@ export function reviewTrainingQuestion(q:Question,lessonId:string):Question {
   const choices=BALANCED[q.id]??q.choices.map((c,i)=>i===q.answer?(CONCISE[q.id]??c):c);
   const requirement=choices[q.answer];
   return {...q,choices,reviewed:'2026-10-28',cognitiveLevel:UNDERSTANDING_ONLY.has(q.id)?'understand':'apply',objectiveIds:objectiveForLesson(lessonId).map(o=>o.id),
-    choiceExplanations:choices.map((c,i)=>i===q.answer?q.explain:`“${c}” does not meet the specific requirement addressed by “${requirement}”. ${q.explain}`)};
+    choiceExplanations:q.choiceExplanations ?? choices.map((c,i)=>i===q.answer?q.explain:`“${c}” does not meet the specific requirement addressed by “${requirement}”. ${q.explain}`)};
 }
 export const withTrainingReview=(m:Module):Module=>/^sp[1-5]$/.test(m.sectionId)?{...m,quiz:m.quiz.map(q=>reviewTrainingQuestion(q,m.id))}:m;

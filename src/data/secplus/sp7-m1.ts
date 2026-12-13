@@ -51,6 +51,10 @@ export const SP7M1: Module = {
       t: 'p',
       md: 'Dos lecturas útiles. La primera: **gobierno, riesgo y cumplimiento (dominio 5) pierde seis puntos** y el dominio 1 gana cuatro, así que el examen se inclina hacia los conceptos y las amenazas. La segunda: **Operaciones sigue siendo el dominio más pesado** (27%), por lo que lo que ya has trabajado en la sección 4 conserva casi todo su valor. Y fíjate en el nombre del dominio 2: pasa de «Mitigations» a «Attacks», y en el SY0-801 las técnicas de mitigación cuelgan del objetivo 4.1.',
     },
+    {
+      t: 'p',
+      md: '**Prueba de clasificación.** Una revisión descubre que faltan ajustes de seguridad en diez equipos. ¿Qué estudiarías para medir la distancia entre la configuración real y la exigida? En V8, el análisis de brechas se estudia en 5.5. Si ahora te piden aplicar los ajustes para reducir el riesgo, pasa a 4.1. El mismo caso cambia de objetivo al pasar de evaluar a intervenir. Si preparas el 701, conserva la numeración de tu temario.',
+    },
     { t: 'h', text: 'Lo que cambia de sitio' },
     {
       t: 'p',

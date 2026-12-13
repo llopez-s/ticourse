@@ -255,6 +255,12 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         'Al responsable de la seguridad',
         'Al comité de seguridad de la organización',
       ],
+      choiceExplanations: [
+        "La operación del sistema no atribuye la decisión sobre su categoría.",
+        "El responsable de la información aporta la valoración que corresponde a su ámbito. Esa valoración es una entrada.",
+        "El artículo 41 separa la valoración de información y servicios de la determinación de categoría que corresponde a seguridad.",
+        "El comité puede coordinar el trabajo. La norma asigna expresamente esta decisión a una función concreta.",
+      ],
       answer: 2,
       explain:
         'El artículo 41.2 atribuye la determinación de la categoría al responsable o responsables de la seguridad, con base en las valoraciones del apartado 1. El responsable de la información tienta porque interviene, pero su facultad es valorar (41.1), igual que la del responsable del servicio. El responsable del sistema implanta y opera, y el comité no aparece en el artículo 41.',
@@ -268,6 +274,12 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         'Confidencialidad, integridad, disponibilidad, acceso y conservación',
         'Confidencialidad, integridad, disponibilidad, autenticidad y no repudio',
         'Acceso, confidencialidad, integridad, trazabilidad, autenticidad, disponibilidad y conservación',
+      ],
+      choiceExplanations: [
+        "Anota el impacto de perder cada propiedad por separado. La trazabilidad permite reconstruir quién actuó.",
+        "Acceso y conservación desplazan dos dimensiones que sí exige el anexo I, autenticidad y trazabilidad.",
+        "El no repudio puede apoyarse en evidencias, pero no sustituye a la trazabilidad en la lista.",
+        "Añadir acceso y conservación amplía indebidamente el conjunto de cinco dimensiones del ENS.",
       ],
       answer: 0,
       explain:

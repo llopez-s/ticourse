@@ -217,6 +217,12 @@ export const OP6_M1: Module = {
         'Seis principios, en los artículos 6 a 11',
         'Quince principios, en los artículos 13 a 27',
       ],
+      choiceExplanations: [
+        "El artículo 12 ya trata de política y requisitos. Contar un artículo por principio desplaza el límite.",
+        "El artículo 5 enumera siete principios. El 10 reúne vigilancia continua y reevaluación periódica, de ahí los seis artículos de desarrollo.",
+        "Seis es el número de artículos de desarrollo. Cuenta las letras del artículo 5 para obtener los principios.",
+        "Ese intervalo desarrolla requisitos mínimos. Revisa la diferencia entre capítulos II y III.",
+      ],
       answer: 1,
       explain:
         'El artículo 5 enumera siete principios, letras a) a g), y se desarrollan en seis artículos, del 6 al 11, porque el 10 junta la vigilancia continua y la reevaluación periódica. Contar seis principios es el error de quien cuenta artículos en lugar de letras; el artículo 12 ya es la política de seguridad. Quince y los artículos 13 a 27 corresponden a los requisitos mínimos, no a los principios.',
@@ -231,6 +237,12 @@ export const OP6_M1: Module = {
         'Deben ser distintos, pero el responsable de la seguridad debe depender del responsable del sistema para conocer la operación diaria',
         'Pueden ser la misma persona siempre que lo apruebe el comité de seguridad, sin más requisitos',
         'Deben ser distintos y el responsable del sistema debe depender jerárquicamente del de la seguridad',
+      ],
+      choiceExplanations: [
+        "La separación preserva la independencia de ambas funciones. Repasa también las condiciones excepcionales y las medidas compensatorias del 13.3.",
+        "Conocer la operación requiere coordinación. Subordinar seguridad a sistemas compromete la separación exigida.",
+        "Un acuerdo por sí solo no justifica la excepción ni sustituye las garantías compensatorias.",
+        "Invertir la cadena de mando sigue creando dependencia entre los dos responsables.",
       ],
       answer: 0,
       explain:

@@ -252,6 +252,12 @@ Ejemplo 2 · 10.20.8.141/26
       prompt:
         'Un servidor del CPD del Consorcio tiene la dirección 10.20.77.200/21. ¿Cuál es la dirección de difusión de su subred?',
       choices: ['10.20.77.255', '10.20.79.255', '10.20.80.255', '10.20.72.255'],
+      choiceExplanations: [
+        "El final del tercer octeto 77 sería válido para un /24. Aquí quedan tres bits de host en ese octeto.",
+        "El salto es ocho. El bloque que contiene 77 empieza en 72 y acaba en 79. Pon todos los bits de host a uno.",
+        "80 ya inicia el bloque siguiente. Para hallar la difusión resta una dirección al inicio de ese bloque.",
+        "72 marca el inicio del bloque. También deben ponerse a uno los bits de host del tercer octeto.",
+      ],
       answer: 1,
       explain:
         'Un /21 es la máscara 255.255.248.0: el tamaño de bloque en el tercer octeto es 256 − 248 = 8 y las redes empiezan en 64, 72, 80… El 77 cae en el bloque que empieza en 72, así que la red es 10.20.72.0, la siguiente es 10.20.80.0 y la difusión, una dirección antes, 10.20.79.255. La opción 10.20.77.255 tienta porque sería la difusión con un /24, pero con /21 es una dirección de host como cualquier otra.',
@@ -261,6 +267,12 @@ Ejemplo 2 · 10.20.8.141/26
       domain: 'Redes de comunicaciones',
       prompt: '¿Cuántas direcciones de host utilizables ofrece una subred con máscara 255.255.252.0?',
       choices: ['1022', '1024', '510', '2046'],
+      choiceExplanations: [
+        "Quedan diez bits de host. De las 1024 combinaciones, reserva red y difusión.",
+        "1024 cuenta todas las direcciones. La pregunta pide las asignables a equipos.",
+        "510 corresponde a nueve bits de host, como en un /23.",
+        "2046 exigiría once bits de host y una máscara /21.",
+      ],
       answer: 0,
       explain:
         'La máscara 255.255.252.0 es un /22, que deja 32 − 22 = 10 bits de host: 2^10 = 1024 direcciones, menos la de red y la de difusión, 1022 utilizables. El 1024 es el distractor clásico, porque es el total de direcciones del bloque y no las que se pueden asignar; 510 corresponde a un /23 y 2046 a un /21.',
@@ -271,6 +283,12 @@ Ejemplo 2 · 10.20.8.141/26
       prompt:
         'La red 10.20.16.0/24 se divide en subredes /27. ¿A qué subred pertenece el equipo 10.20.16.100?',
       choices: ['10.20.16.64/27', '10.20.16.100/27', '10.20.16.128/27', '10.20.16.96/27'],
+      choiceExplanations: [
+        "El bloque que empieza en 64 termina en 95. Comprueba el extremo superior antes de elegir.",
+        "100 identifica un equipo. Una red /27 empieza en un múltiplo de 32.",
+        "128 es el límite inicial del bloque siguiente.",
+        "Con cinco bits de host el salto es 32. El intervalo 96–127 contiene la dirección buscada.",
+      ],
       answer: 3,
       explain:
         'Un /27 tiene la máscara 255.255.255.224 y un tamaño de bloque de 256 − 224 = 32, así que las subredes empiezan en 0, 32, 64, 96, 128… El 100 queda entre 96 y 127, luego la subred es 10.20.16.96/27, con hosts de .97 a .126 y difusión .127. La opción 10.20.16.64/27 acaba en .95 y no llega; 10.20.16.100 no es una dirección de red porque 100 no es múltiplo de 32.',
@@ -286,6 +304,12 @@ Ejemplo 2 · 10.20.8.141/26
         '2001:db8:0:0:a0::1',
         '2001:db8::a:0:0:1',
       ],
+      choiceExplanations: [
+        "Dos compresiones dobles dejan ambiguo cuántos ceros faltan en cada hueco.",
+        "En caso de empate comprime la primera serie más larga. Elimina solo ceros iniciales de cada grupo.",
+        "Comprimir la segunda serie conserva el valor pero incumple el desempate de la RFC 5952.",
+        "El cero final de a0 tiene valor posicional. Suprimirlo cambia la dirección.",
+      ],
       answer: 1,
       explain:
         'Se quitan los ceros a la izquierda de cada grupo (0db8 → db8, 00a0 → a0) y se sustituye por «::» una sola secuencia de grupos a cero. Aquí hay dos secuencias de la misma longitud, y la RFC 5952 manda abreviar la primera: 2001:db8::a0:0:0:1. La opción 2001:db8:0:0:a0::1 representa la misma dirección, pero abrevia la segunda secuencia y por eso no es la forma canónica; la que lleva dos «::» es inválida y la que escribe «a» en lugar de «a0» ha quitado un cero de la derecha y es otra dirección.',
@@ -296,6 +320,12 @@ Ejemplo 2 · 10.20.8.141/26
       prompt:
         'El Consorcio quiere anunciar con una sola ruta las ocho redes consecutivas que van de 10.20.16.0/24 a 10.20.23.0/24, sin incluir ninguna otra. ¿Qué prefijo resumido debe usar?',
       choices: ['10.20.16.0/22', '10.20.16.0/20', '10.20.16.0/21', '10.20.16.0/23'],
+      choiceExplanations: [
+        "Un /22 solo reúne cuatro redes /24. Quedaría fuera la mitad.",
+        "Un /20 abarca dieciséis /24 e incluiría redes ajenas al anuncio.",
+        "Ocho bloques requieren tres bits. Resta tres a 24 y comprueba que 16 está alineado a un salto de ocho.",
+        "Un /23 agrupa dos /24. Revisa cuántas veces hay que duplicar el tamaño.",
+      ],
       answer: 2,
       explain:
         'Ocho redes /24 son 2^3, así que el resumen quita tres bits al prefijo: /21. En el tercer octeto, 16 es 0001 0000 y 23 es 0001 0111: comparten los cinco primeros bits, que sumados a los 16 bits de los dos primeros octetos dan /21. Un /21 tiene un tamaño de bloque de 8 y 16 es múltiplo de 8, luego 10.20.16.0/21 cubre exactamente de 10.20.16.0 a 10.20.23.255. El /20 tienta porque también las contiene, pero llega hasta 10.20.31.255 y anunciaría ocho redes de más; el /22 solo cubre de la 16 a la 19.',

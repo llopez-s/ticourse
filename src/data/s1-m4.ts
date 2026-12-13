@@ -308,6 +308,12 @@ export const S1M4: Module = {
         'Planning & Direction',
         'Evaluation & Feedback',
       ],
+      choiceExplanations: [
+        "Collection needs a question to guide source selection.",
+        "Production interprets inputs against the requirement already agreed.",
+        "Direction identifies the decision and information needs. Trace the first task back to its consumer.",
+        "Feedback revises priorities throughout the cycle. It presupposes a need against which to judge performance.",
+      ],
       answer: 2,
       explain:
         'Planning & Direction sets the requirements, the collection plan and the tasking; without it nobody knows what to collect. Collection is the usual trap: it is the first category that touches data, but it depends on the plan.',
@@ -341,6 +347,12 @@ export const S1M4: Module = {
         'To rate each analyst\'s output against the production targets of the team',
         'To turn finished reports into machine-readable feeds for automated blocking',
       ],
+      choiceExplanations: [
+        "An archive preserves work but cannot tell whether it helped a decision.",
+        "Check relevance and gaps throughout the process so collection can change while there is still time.",
+        "An individual performance score measures a person rather than satisfaction of the requirement.",
+        "Changing a report format need not change what the team learns from the consumer.",
+      ],
       answer: 1,
       explain:
         'Evaluation and feedback runs throughout the process to see whether it serves the consumer, so requirements, sensors or products can be corrected early. Archiving and feed conversion are useful tasks, but they do not evaluate anything.',
@@ -357,6 +369,12 @@ export const S1M4: Module = {
         'Dissemination failure: the feed data reaches the wrong audience',
         'Collection without direction: Planning & Direction never happened',
         'Analysis failure: analysts lack the skills to exploit the feeds',
+      ],
+      choiceExplanations: [
+        "Faster parsing would still leave twelve streams without a purpose.",
+        "Choosing a delivery channel assumes the team knows who needs the result.",
+        "Ask which decision each feed supports. Without that link, there is no principled way to prioritize collection.",
+        "More analysts might handle the volume but cannot infer a missing requirement from volume alone.",
       ],
       answer: 2,
       explain:

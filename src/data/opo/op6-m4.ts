@@ -273,6 +273,12 @@ export const OP6_M4: Module = {
         'No necesita ningún procedimiento de conformidad por ser la categoría inferior',
         'Con una auditoría realizada directamente por el CCN',
       ],
+      choiceExplanations: [
+        "La certificación obligatoria corresponde a las categorías superiores. Revisa el régimen específico de BÁSICA.",
+        "En BÁSICA se puede declarar conformidad a partir de la autoevaluación. La certificación sigue disponible de forma voluntaria.",
+        "La categoría inferior simplifica el procedimiento y mantiene la obligación de demostrar conformidad.",
+        "El artículo 38 no impone que el CCN audite directamente cada sistema BÁSICO.",
+      ],
       answer: 1,
       explain:
         'El artículo 38 reserva la auditoría para la certificación a las categorías MEDIA y ALTA; a la BÁSICA le basta una autoevaluación que termina en una declaración de la conformidad, y puede certificarse si la entidad quiere. La tercera opción tienta porque el anexo III dice que la BÁSICA «no necesita auditoría», pero sí necesita la autoevaluación documentada.',
@@ -287,6 +293,12 @@ export const OP6_M4: Module = {
         'Al menos cada dos años, con una prórroga de un mes',
         'Al menos cada tres años, con una prórroga de tres meses',
         'Al menos cada dos años, con una prórroga de tres meses',
+      ],
+      choiceExplanations: [
+        "Una revisión anual puede ser más frecuente de lo exigido. El margen excepcional tampoco llega a seis meses.",
+        "El intervalo ordinario es correcto. La ampliación excepcional prevista puede superar un mes.",
+        "Tres años exceden el intervalo ordinario. La prórroga no cambia la cadencia general.",
+        "Distingue la auditoría ordinaria al menos bienal de la extensión excepcional de hasta tres meses por fuerza mayor.",
       ],
       answer: 3,
       explain:

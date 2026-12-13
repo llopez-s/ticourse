@@ -198,6 +198,12 @@ const sp1m1: Module = {
   quiz: [
     {
       id: 'sp1m1q1',
+      choiceExplanations: [
+        "A corrective control restores a system after a problem. The controller still lacks the patch.",
+        "A directive tells people what to do. The scenario describes measures already operating.",
+        "The missing patch is the clue. The team reduces the same risk through substitute controls.",
+        "Segmentation can prevent some connections. The question asks why the team chose this combination while patching is unavailable.",
+      ],
       domain: 'General Security Concepts',
       prompt:
         'A utility company operates a legacy SCADA controller that cannot be patched or replaced this year. The security team deploys network-based monitoring and strict segmentation around it. Which control type BEST describes these measures?',

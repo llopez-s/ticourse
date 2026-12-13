@@ -301,6 +301,12 @@ SVI
         'A las 16:00, con un DHCPREQUEST en unidifusión a DHCP1',
         'A las 15:00, con un DHCPDISCOVER por difusión',
       ],
+      choiceExplanations: [
+        "La hora corresponde a T1, pero la difusión se reserva para la revinculación si falla la renovación.",
+        "La mitad de ocho horas son cuatro. A las 13 se intenta renovar directamente con quien concedió la dirección.",
+        "Las siete horas transcurridas sitúan al cliente en T2 con los valores por defecto. Ya intentó renovar antes.",
+        "DISCOVER inicia la búsqueda de ofertas. Con una concesión activa se intenta prolongarla mediante REQUEST.",
+      ],
       answer: 1,
       explain:
         'T1 es por defecto 0,5 de la concesión: 4 horas después, a las 13:00, el cliente pasa a RENEWING y pide la renovación en unidifusión al servidor que se la concedió. La difusión a cualquier servidor tienta, pero es propia de REBINDING, que empieza en T2 = 0,875 × 8 = 7 h, a las 16:00. En ninguno de los dos estados se envía un DHCPDISCOVER.',
@@ -315,6 +321,12 @@ SVI
         'DHCPNAK',
         'DHCPDECLINE',
         'DHCPRELEASE',
+      ],
+      choiceExplanations: [
+        "El orden de DORA no codifica la opción 53. ACK tiene valor 5.",
+        "NAK lleva el valor 6 y procede del servidor que rechaza la petición.",
+        "El valor 4 indica que el cliente rechaza la dirección ofrecida, por ejemplo tras detectar un conflicto.",
+        "RELEASE devuelve una concesión que ya no se necesita. Su valor es 7.",
       ],
       answer: 2,
       explain:

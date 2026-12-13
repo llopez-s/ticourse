@@ -291,6 +291,12 @@ export const OP6_M6: Module = {
         'El artículo 27',
         'El artículo 32',
       ],
+      choiceExplanations: [
+        "La vigilancia y la reevaluación aportan información para mejorar. El artículo 10 las formula como principios.",
+        "El artículo 14 se centra en el análisis y la gestión de riesgos.",
+        "El 27 exige actualización y mejora continua del proceso integral de seguridad. Repasa el cierre del ciclo de gestión.",
+        "El informe sobre el estado de la seguridad permite conocer la situación, pero no es el precepto de mejora continua.",
+      ],
       answer: 2,
       explain:
         'El artículo 27 desarrolla el requisito mínimo ñ), «Mejora continua del proceso de seguridad», último de la lista del artículo 12.6. El artículo 10 tienta porque habla de vigilancia continua y reevaluación periódica, pero son principios básicos, no el requisito de mejora. El 14 es el análisis y gestión de riesgos y el 32, el informe del estado de la seguridad.',
@@ -305,6 +311,12 @@ export const OP6_M6: Module = {
         'org.2, Normativa de seguridad',
         'org.3, Procedimientos de seguridad',
         'org.4, Proceso de autorización',
+      ],
+      choiceExplanations: [
+        "La política fija el marco general, los objetivos y las responsabilidades.",
+        "La normativa concreta qué uso se considera correcto y qué obligaciones tiene cada usuario.",
+        "Los procedimientos explican cómo ejecutar una tarea paso a paso. La pregunta pide reglas de uso.",
+        "La autorización establece quién da permiso para determinadas actuaciones. No sustituye a las normas generales.",
       ],
       answer: 1,
       explain:

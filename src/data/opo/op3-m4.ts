@@ -225,6 +225,12 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
         'TCP 4460',
         'UDP 319',
       ],
+      choiceExplanations: [
+        "Acertar el puerto no basta. NTP intercambia datagramas y mide el retardo de cada intercambio.",
+        "El servidor NTP recibe las consultas de hora en UDP 123. Separa la sincronización de la negociación de claves.",
+        "TCP 4460 corresponde al establecimiento de claves de NTS, previo al intercambio horario protegido.",
+        "UDP 319 identifica mensajes de evento de PTP, otro protocolo de sincronización.",
+      ],
       answer: 1,
       explain:
         'La RFC 5905 dice que el paquete NTP es un datagrama UDP y fija el puerto 123. TCP 123 tienta porque la IANA reserva el 123 en ambos transportes, pero el protocolo viaja por UDP. TCP 4460 es el de NTS-KE, el establecimiento de claves de NTS, y el 319 es uno de los puertos de PTP.',
@@ -238,6 +244,12 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
         'Que el servidor es primario y está conectado a un receptor GPS',
         'Que el servidor es un reloj de referencia',
         'Que el servidor no está sincronizado',
+      ],
+      choiceExplanations: [
+        "El último estrato secundario sincronizado es 15. El siguiente valor ya señala una condición especial.",
+        "Un servidor primario anuncia estrato 1, con independencia de que utilice GPS.",
+        "Un reloj de referencia se sitúa conceptualmente en el nivel cero de la jerarquía.",
+        "16 avisa de falta de sincronización. Antes de calcular distancias, comprueba los valores reservados.",
       ],
       answer: 3,
       explain:

@@ -351,6 +351,12 @@ export const S1M5: Module = {
         'PIRs are classified requirements that only cleared analysts may read',
         'PIRs are permanent standing questions that never need periodic review',
       ],
+      choiceExplanations: [
+        "Priority depends on the decision at stake, regardless of actor type.",
+        "The decision maker identifies a need important enough to direct scarce resources. Review how requirements are ranked.",
+        "Classification controls access to the question. It says nothing about urgency.",
+        "A standing need can have low priority. Duration and priority are separate attributes.",
+      ],
       answer: 1,
       explain:
         'In JP 2-0 a PIR is an intelligence requirement stated as a priority; the commander designates it and it receives increased support and priority in resource allocation. PIRs are not limited to any actor type, and they are updated or eliminated as the situation changes, so "never reviewed" is wrong.',
@@ -368,6 +374,12 @@ export const S1M5: Module = {
         '"Which intrusion sets stealing aerospace IP use supplier access, and how would we see it?"',
         '"Collect every indicator from phishing campaigns against European aerospace firms."',
       ],
+      choiceExplanations: [
+        "A broad survey gives the SOC no criterion for selecting entry points.",
+        "A yes or no answer about danger still leaves the monitoring order unresolved.",
+        "The question ties relevant actors and entry methods to a concrete monitoring choice. Test a PIR by imagining its answer.",
+        "Collecting indicators specifies an activity without identifying the uncertainty to resolve.",
+      ],
       answer: 2,
       explain:
         'The best PIR is the one tied to the pending decision: it names the entry vector and asks how Meridian would observe it, which is exactly what the SOC prioritisation needs. The worldwide APT question is a topic with no decision behind it; the ransomware/insider option bundles unrelated topics; "collect every indicator" is a collection order, not a question.',
@@ -383,6 +395,12 @@ export const S1M5: Module = {
         'The IR retainer, deciding which incidents will be outsourced to a provider',
         'The SOC shift schedule, staffing alert triage around the clock',
         'Report formatting, choosing a template for each consumer audience',
+      ],
+      choiceExplanations: [
+        "Convert each information gap into source, task and deadline. This is the bridge from requirements to collection.",
+        "An incident response contract governs support arrangements, not which evidence is missing.",
+        "Staffing determines capacity but does not specify what to observe.",
+        "Presentation choices come after identifying the information the consumer needs.",
       ],
       answer: 0,
       explain:
@@ -401,6 +419,12 @@ export const S1M5: Module = {
         'Request for information',
         'Standing requirement',
       ],
+      choiceExplanations: [
+        "An ad hoc request ends when the immediate question is resolved.",
+        "A gap describes missing knowledge. The scenario emphasizes continued demand for updates.",
+        "An RFI can initiate work, but the enduring obligation is the distinguishing clue.",
+        "A standing requirement survives the first answer. Review how often the consumer needs it refreshed.",
+      ],
       answer: 3,
       explain:
         'A permanent question reviewed periodically is a standing requirement. An RFI, by JP 2-0\'s definition, is a specific, time-sensitive ad hoc requirement, distinct from standing requirements; a collection gap is a requirement with no source.',
@@ -417,6 +441,12 @@ export const S1M5: Module = {
         'Its weekly cadence is too slow to support tactical blocking decisions',
         'It bundles several broad topics and attaches no decision to any of them',
         'It should be routed to the SOC, which owns day-to-day detection work',
+      ],
+      choiceExplanations: [
+        "Naming groups can narrow scope when their relevance is clear.",
+        "Weekly delivery may suit the decision. Changing frequency alone leaves the scope open.",
+        "Separate the topics and ask what action each answer would change. That turns a broad request into testable needs.",
+        "Reassigning the request leaves the receiving team with the same ambiguity.",
       ],
       answer: 2,
       explain:

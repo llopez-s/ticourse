@@ -224,6 +224,12 @@ destino 10.21.0.5
         'Por core3, porque una ruta estática tiene menor distancia administrativa que una aprendida por OSPF',
         'Por wan0, porque ninguna ruta específica contiene la dirección',
       ],
+      choiceExplanations: [
+        "El /22 cubre del 40 al 43. Descartado ese intervalo, el /16 gana al prefijo por defecto.",
+        "El tercer octeto 44 ya está en el siguiente bloque de cuatro.",
+        "La preferencia entre fuentes no puede hacer coincidir una ruta cuyo intervalo excluye el destino.",
+        "El /16 sí incluye 10.20.44.1. La ruta por defecto queda como último recurso.",
+      ],
       answer: 0,
       explain:
         'El prefijo 10.20.40.0/22 abarca de 10.20.40.0 a 10.20.43.255, de modo que 10.20.44.1 queda fuera por una sola subred. Las entradas que la contienen son el /16 y la ruta por defecto, y gana el /16 por ser más largo. La distancia administrativa no pinta nada aquí: solo se compara entre rutas hacia el mismo prefijo, y estas tres son prefijos distintos.',

@@ -215,6 +215,12 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
         'La capa de aplicación de TCP/IP agrupa sesión, presentación y aplicación de OSI',
         'La capa de enlace de TCP/IP equivale solo a la capa física de OSI',
       ],
+      choiceExplanations: [
+        "Internet se ocupa del direccionamiento y encaminamiento. El transporte conserva su propia capa.",
+        "La sesión queda por encima del transporte en OSI. En TCP/IP sus funciones se resuelven en aplicación.",
+        "Al comparar los modelos, agrupa las tres capas superiores de OSI en la aplicación de TCP/IP.",
+        "El enlace incluye el acceso al medio y las tramas. Reducirlo a señales físicas deja esas funciones fuera.",
+      ],
       answer: 2,
       explain:
         'En TCP/IP no existen capas de sesión ni de presentación separadas: sus funciones quedan dentro de la capa de aplicación, que cubre las capas 5, 6 y 7 de OSI. La opción de la capa de enlace tienta porque esa capa sí agrupa dos de OSI, pero son la física y la de enlace de datos, no solo la física. Las capas de transporte e internet se corresponden una a una con las capas 4 y 3.',

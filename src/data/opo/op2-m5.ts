@@ -344,6 +344,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         '8 bytes, con un Type de 2 bytes y un Value de 6, y forma una dirección VPN-IPv4 de 12 bytes',
         '8 bytes que identifican la VPN de destino, y sustituyen a la dirección IPv4 al cruzar la troncal',
       ],
+      choiceExplanations: [
+        "La dirección IPv4 aporta cuatro octetos por separado. Faltaría espacio para el distinguidor completo.",
+        "Los seis octetos de valor van precedidos por el tipo. Sin él se pierde la interpretación del formato.",
+        "El RD suma dos octetos de tipo y seis de valor. Junto a IPv4 forma doce octetos VPN-IPv4.",
+        "Distinguir prefijos solapados y seleccionar qué rutas importar son funciones diferentes. Repasa RD y RT.",
+      ],
       answer: 2,
       explain:
         'La RFC 4364 §4.1 y §4.2 fijan un RD de 8 bytes (Type de 2 y Value de 6) que, con los 4 bytes de la IPv4, forma una dirección VPN-IPv4 de 12 bytes. La última opción tienta por el tamaño correcto, pero el RD no identifica la VPN de destino: eso lo hacen los Route Targets.',
@@ -358,6 +364,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Que el RD de la ruta coincida con el RD configurado en la VRF',
         'Que la etiqueta exterior de la ruta sea la misma que usa el túnel hacia el PE',
         'Que el CE de la sede haya anunciado esa misma ruta por OSPF',
+      ],
+      choiceExplanations: [
+        "Compara los destinos de ruta recibidos con la política de importación de la VRF. Basta una coincidencia para ser candidata.",
+        "El RD distingue direcciones repetidas. Dos sedes pueden importar rutas con RD diferentes.",
+        "La etiqueta exterior sirve al transporte de paquetes. La elegibilidad se decide en el plano de control.",
+        "El PE aplica su política de importación sin esperar que el CE anuncie ese mismo destino.",
       ],
       answer: 0,
       explain:
