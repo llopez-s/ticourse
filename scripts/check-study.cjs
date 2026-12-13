@@ -38,18 +38,39 @@ async function run(browser, base, track, width) {
         await page.waitForFunction(t=>document.querySelector('main [role=status]')?.innerText.includes(t),term);
         if (width === 390 || width === 1366)
           await page.screenshot({path:require('node:path').join(require('node:os').tmpdir(),'search-'+track+width+'.png')});
+        const filter = page.getByRole('button',{name:/^Lecciones/});
+        await filter.press('Enter');
+        await page.locator('main button[aria-pressed=true]').filter({hasText:'Lecciones'}).waitFor();
+        assert.ok(await filter.evaluate(el=>el.getBoundingClientRect().height>=44));
         const href = await link.getAttribute('href');
-        await link.click();
+        await link.press('Enter');
         await page.locator('.search-target').waitFor();
         assert.equal(await page.evaluate(()=>location.hash),href);
         await page.goBack();
         await ready.waitFor();
         assert.equal(await ready.inputValue(),term);
+        assert.equal(await filter.getAttribute('aria-pressed'),'true');
+        await page.locator('main a:focus').waitFor();
+        assert.equal(await page.locator('main a:focus').getAttribute('href'),href);
+        assert.ok(await page.locator('main a:focus').evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+        }));
+        if (track==='opo' && [390,1366].includes(width))
+          await page.screenshot({path:require('node:path').join(require('node:os').tmpdir(),'back-search-'+width+'.png')});
         await ready.fill('zzzzxyznoresult');
         await page.waitForFunction(() => location.hash.includes('zzzzxyz'));
         await page.reload({waitUntil:'domcontentloaded'});
         await ready.waitFor();
         assert.equal(await ready.inputValue(), 'zzzzxyznoresult');
+        assert.equal(await filter.getAttribute('aria-pressed'),'true');
+        const clear = page.getByRole('button',{name:'Borrar',exact:true});
+        assert.ok(await clear.evaluate(el=>el.getBoundingClientRect().height>=44));
+        await clear.press('Enter');
+        await page.waitForFunction(()=>location.hash.endsWith('/search'));
+        assert.ok(await ready.evaluate(el=>el===document.activeElement));
+        await ready.fill(term);
+        await page.locator('main button[aria-pressed=true]').filter({hasText:'Todo'}).waitFor();
       } else if (track !== 'secplus') {
         await ready.click();
         await page.locator('main button[aria-pressed]').first().waitFor();
