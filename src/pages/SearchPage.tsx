@@ -51,6 +51,15 @@ function Search({ track }: { track: SearchData }) {
 
   const ready = query.trim().length >= 2;
   const search = useMemo(() => createCourseSearch(track), [track]);
+  useEffect(() => {
+    if (ready) return;
+    let timer: number;
+    function slice() {
+      if (!search.prepare(4)) timer = window.setTimeout(slice, 8);
+    }
+    timer = window.setTimeout(slice, 0);
+    return () => window.clearTimeout(timer);
+  }, [ready, search]);
   const results = useMemo(
     () => ready ? search(query) : [],
     [search, query, ready],

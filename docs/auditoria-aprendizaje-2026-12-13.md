@@ -352,3 +352,34 @@ Cobertura inicial y final iguales en este lote. Sin errores deterministas. 500 p
 La [ficha oficial de V8](https://www.comptia.org/en-us/certifications/security/v8/) indica lanzamiento el 17 de noviembre de 2026. El [documento de objetivos](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf) consultado es versión 2.0. Al revisar 5.1 a 5.3 hay que distinguir las normas y procedimientos, el análisis de riesgo con su responsable y el seguimiento contractual de terceros. La mera aparición del término riesgo en operaciones no acredita cobertura de estos objetivos.
 
 Verificación local con 730 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Los 21 recorridos probaron recarga, corrección, acierto inmediato, respuesta en blanco y conservación de las métricas. El Sprint de Redes mantuvo el cuaderno vacío hasta finalizar con 40 en blanco y permitió repasar tres. Sin diferencias en los 275 recursos audiovisuales. Capturas de [móvil](lectura-local/notes-390.png) y [escritorio](lectura-local/notes-1366.png).
+
+## Preparación de búsqueda y comparación reproducible
+
+[PR 190](https://github.com/llopez-s/ticourse/pull/190) integrada en [dfd7e27e](https://github.com/llopez-s/ticourse/commit/dfd7e27e). [Actions y Pages](https://github.com/llopez-s/ticourse/actions/runs/49124127122) correctos. En producción se repitieron los 21 recorridos del cuaderno y el Sprint de 40 en blanco con sesión de tres.
+
+El primer uso normalizaba 2348 campos de Redes en el hilo principal, unía sus textos, filtraba términos, calculaba pesos, preparaba extractos y ordenaba. La interfaz monta todas las coincidencias. En Chromium CPU ×2, nueve índices nuevos con DNS dieron 39 resultados y una mediana de 101 ms frente a 2 ms al repetir la misma consulta sin interfaz (scripts/profile-index.cjs). Esta diferencia incluye cachés de extractos, candidatos y calentamiento. No identifica por sí sola el origen de los 370 ms de otra serie histórica.
+
+Se adelanta parte del trabajo en intervalos de unos 4 ms con pausas de 8 ms, comprobando el presupuesto tras cada fila. Al consultar se completa lo pendiente en orden. Se cancela la preparación al salir. Se mantiene la caché del filtro anterior y de extractos por contenido. Sin trabajador adicional ni duplicación del texto normalizado descargado. Hay pruebas de equivalencia de todos los resultados en frío, a mitad de preparación y con índice listo. La disponibilidad inicial y las consultas posteriores requieren seguimiento.
+
+### Comparación 5820e774 frente al lote de búsqueda sobre dfd7e27e
+
+Builds de producción en directorios separados con las mismas dependencias. Chromium a 390 × 844, CPU ×2, 8 Mbps y 50 ms de latencia, caché desactivada y perfil temporal de Redes. Sin pruebas ni compilaciones de TICourse simultáneas. Ocho pares y cuatro adicionales por dispersión, orden invertido en vueltas pares. Fijar ROUNDS en 12 y ejecutar node scripts/measure-study.cjs ruta-base/dist dist con Playwright en NODE_PATH y CH apuntando a Chromium. Redirigir la salida a un archivo y pasarlo a node scripts/summarize-study.mjs. [Serie original](lectura-local/mediciones.jsonl).
+
+Tiempos en ms como mediana / p75 / mínimo–máximo / rango intercuartílico. JS cuenta peticiones hasta la disponibilidad por clic de prueba. Primera acción hasta dos frames tras Sprint, DNS o primer botón de quiz o tarjetas. Segunda acción con otra opción, Mostrar respuesta o TCP. Última columna con suma de duraciones de tareas largas observadas desde la navegación hasta la segunda acción. Incluye Playwright y variaciones del equipo. No es INP.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 12 | 273520 | 874774 | 7 | 2800/2988/2211–3249/707 | 401.5/442/208–542/100 | 122/143/93–196/43 | 799/982/469–1015/257 |
+| exam | Nueva | 12 | 275544 | 879416 | 8 | 2528/2652/1780–3084/226 | 399.5/411/260–536/72 | 127/130/99–255/18 | 727.5/792/465–907/213 |
+| quiz/op1m1 | Base | 12 | 139662 | 433245 | 7 | 2505.5/2843/1737–3006/604 | 149.5/155/113–225/14 | 144.5/178/113–321/48 | 517/532/266–911/199 |
+| quiz/op1m1 | Nueva | 12 | 141555 | 437892 | 8 | 2675.5/2825/1813–3244/429 | 158/171/107–576/35 | 149/162/98–211/49 | 497.5/558/252–720/102 |
+| search | Base | 12 | 459587 | 1558868 | 5 | 2566.5/2677/2117–2897/342 | 805/898/664–1027/167 | 136.5/143/93–187/25 | 965/1123/701–1382/227 |
+| search | Nueva | 12 | 461158 | 1563252 | 5 | 2623/2785/2177–3209/525 | 765.5/868/541–985/294 | 154/163/114–180/38 | 981.5/1087/612–1268/214 |
+| cards | Base | 12 | 369782 | 1084420 | 4 | 2452.5/2684/2115–3673/477 | 252/303/205–385/79 | 216/229/165–312/32 | 750/834/654–1083/136 |
+| cards | Nueva | 12 | 371185 | 1088418 | 4 | 2593/2693/2166–4201/328 | 257.5/304/227–316/65 | 225/231/177–260/34 | 757/879/634–1276/205 |
+| glossary | Base | 12 | 369205 | 1082661 | 4 | 4883.5/5142/2645–5550/1840 | 408/976/285–1801/651 | 214.5/227/116–246/51 | 748/819/499–1375/140 |
+| glossary | Nueva | 12 | 370610 | 1086659 | 4 | 4977/5132/3345–5999/1127 | 319.5/379/214–1688/75 | 235.5/271/95–379/128 | 768/922/576–1540/299 |
+
+En búsqueda la primera acción baja 39,5 ms, con rango intercuartílico de 294 ms. La disponibilidad empeora 56,5 ms y la segunda acción 17,5 ms. No se demuestra una mejora general ni una recuperación de los 370 ms. Los bytes incluyen los dos lotes de recuperación. Examen y quiz añaden una petición de cargadores compartidos con el cuaderno. Búsqueda mantiene lessonText y la proyección activa, tarjetas y glosario mantienen studyAids. Los tres presupuestos decodificados se cumplen. El coste de renderizado y ordenación por separado queda pendiente de instrumentación.
+
+733 pruebas aprobadas y una omitida, TypeScript y compilación correctos. 42 entradas en Chromium con interrupción de las descargas a 320 px, navegación atrás, escritura rápida, enlace de bloque, recarga y conservación de la nota ficticia. SHA-256 sin diferencias en los 275 recursos. [Móvil](lectura-local/search-opo390.png) y [escritorio](lectura-local/search-gcti1366.png).

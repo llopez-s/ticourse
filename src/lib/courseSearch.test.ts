@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TRACKS } from '../data/tracks';
-import { createCourseSearch, searchCourse } from './courseSearch';
+import { createCourseSearch, searchCourse, projectSearch } from './courseSearch';
 
 describe('course search', () => {
   it('reuses the index while matching across fields and preserving the first tied block', () => {
@@ -50,4 +50,19 @@ describe('course search', () => {
       to: '/glossary?q=Conmutador%20(switch)',
     }));
   });
+});
+
+it.each(['opo', 'secplus', 'gcti'] as const)('searches every row during incremental preparation in %s', track => {
+  const data = { name: track, rows: projectSearch(TRACKS[track]) };
+  const expected = createCourseSearch(data);
+  const partial = createCourseSearch(data);
+  const warm = createCourseSearch(data);
+  expect(partial.prepare(0)).toBe(false);
+  expect(warm.prepare()).toBe(true);
+  for (const q of ['DNS', 'DN', 'cifrado', 'análisis', 'analysis', 'TCP/IP', 'acceso remoto', 'zzz-no-match', 'DNS']) {
+    const results = expected(q);
+    expect(partial(q)).toEqual(results);
+    expect(warm(q)).toEqual(results);
+  }
+  expect(partial.prepare(0)).toBe(true);
 });

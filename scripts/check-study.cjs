@@ -31,6 +31,20 @@ async function run(browser, base, track, width) {
       }
       await ready.waitFor();
       if (route === 'search') {
+        const term = {gcti:'Sherman Kent',opo:'DNS',secplus:'security'}[track];
+        await ready.pressSequentially(term);
+        const link = page.locator('main a[href*="?block="]').first();
+        await link.waitFor();
+        await page.waitForFunction(t=>document.querySelector('main [role=status]')?.innerText.includes(t),term);
+        if (width === 390 || width === 1366)
+          await page.screenshot({path:require('node:path').join(require('node:os').tmpdir(),'search-'+track+width+'.png')});
+        const href = await link.getAttribute('href');
+        await link.click();
+        await page.locator('.search-target').waitFor();
+        assert.equal(await page.evaluate(()=>location.hash),href);
+        await page.goBack();
+        await ready.waitFor();
+        assert.equal(await ready.inputValue(),term);
         await ready.fill('zzzzxyznoresult');
         await page.waitForFunction(() => location.hash.includes('zzzzxyz'));
         await page.reload({waitUntil:'domcontentloaded'});
