@@ -360,7 +360,13 @@ export const OP5_M5: Module = {
       ],
       answer: 0,
       explain:
-        'La 63B-4 §3.1.1.2 fija 15 como factor único y 8 dentro de MFA (SHALL). El 64 es la longitud máxima que se debe admitir como mínimo (SHOULD), no un mínimo exigido. La guía prohíbe las reglas de composición y el cambio periódico, y el 12 es la directiva del Consorcio, no una cifra de NIST.',
+        "La SP 800-63B-4 distingue dos usos. Si se puede acceder solo con contraseña, exige al menos 15 caracteres. Si siempre forma parte de MFA, permite bajar el mínimo hasta 8. La organización puede exigir más.",
+      choiceExplanations: [
+        "Comprueba si existe alguna vía de acceso con la contraseña como único factor. En ese caso rige el mínimo de 15. La excepción de 8 requiere que siempre se combine con otro factor.",
+        "Ocho caracteres pueden bastar dentro de MFA. Imponer tipos de caracteres no compensa una longitud insuficiente cuando se usa solo la contraseña.",
+        "Los 12 caracteres de una política interna no fijan el mínimo de la guía. Además, NIST desaconseja la caducidad rutinaria y exige cambiar la contraseña si hay indicios de compromiso.",
+        "El 64 se refiere a la longitud que se recomienda admitir como mínimo para el límite superior. Poder elegir una frase de 64 caracteres no obliga a todo el personal a escribir una tan larga.",
+      ],
     },
     {
       id: 'op5m5q2',
@@ -375,7 +381,13 @@ export const OP5_M5: Module = {
       ],
       answer: 2,
       explain:
-        'La 63B-4 §3.1.3.3 y §3.2.9 hacen de la telefonía (SMS o voz) el único autenticador restringido: se puede aceptar con esas condiciones, no está prohibido. El correo SHALL NOT usarse como fuera de banda, así que no son equivalentes. Los 10 minutos son la validez de un código fuera de banda y nada de lo que se teclea es resistente al phishing.',
+        "La SP 800-63B-4 clasifica el uso de la red telefónica pública para autenticación fuera de banda como restringido. Su aceptación requiere evaluar y asumir los riesgos y prever cómo sustituirlo.",
+      choiceExplanations: [
+        "Una prohibición absoluta impediría ofrecer SMS incluso junto a métodos alternativos. La guía permite su uso con condiciones y exige valorar el riesgo.",
+        "Aunque ambos mensajes llegan a otro buzón o dispositivo, NIST excluye el correo electrónico de la autenticación fuera de banda. Un aviso por correo tiene otra finalidad.",
+        "Hay que ofrecer una alternativa sin esa restricción que satisfaga el nivel requerido, informar del riesgo y documentar la transición por si el método deja de admitirse.",
+        "La caducidad limita el tiempo útil de un código. La resistencia al phishing exige además una vinculación verificable con el servicio o el canal de autenticación.",
+      ],
     },
     {
       id: 'op5m5q3',
@@ -390,7 +402,13 @@ export const OP5_M5: Module = {
       ],
       answer: 3,
       explain:
-        'La 63B-4 §2.3 dice que los autenticadores sincronizables SHALL NOT usarse en AAL3, porque sus claves son exportables por naturaleza (§3.2.13). Las otras tres opciones encajan con AAL3: autenticador criptográfico multifactor, o de un factor más contraseña o biométrico, con clave no exportable y FIPS 140 nivel 1 o superior.',
+        "Busca una incompatibilidad expresa. AAL3 exige una clave privada no exportable y protección mediante hardware. La sincronización entre dispositivos requiere poder exportar la clave y queda excluida por la SP 800-63B-4, apartado 2.3.",
+      choiceExplanations: [
+        "El nivel 1 global de FIPS 140 es el mínimo de validación indicado. Esa característica por sí sola no acredita AAL3, pero tampoco descarta una llave que reúna las demás condiciones.",
+        "Un autenticador multifactor resistente al phishing puede servir si cumple también los requisitos de protección de la clave y validación. La pregunta pide el caso incompatible en todo supuesto.",
+        "La contraseña puede aportar el segundo factor junto al autenticador criptográfico. Hay que comprobar además la resistencia al phishing y el resto de requisitos de AAL3.",
+        "La distinción importante es si la clave privada puede salir de su dispositivo. La exclusión afecta a las claves sincronizables, no a todas las credenciales de acceso sin contraseña.",
+      ],
     },
     {
       id: 'op5m5q4',
@@ -405,7 +423,13 @@ export const OP5_M5: Module = {
       ],
       answer: 0,
       explain:
-        'T = ⌊(1 800 000 059 − 0) / 30⌋ = 60 000 001, porque 60 000 001 × 30 = 1 800 000 030 y el siguiente múltiplo es 1 800 000 060. La RFC 6238 §4 redondea hacia abajo, no al más cercano, y el paso por defecto es de 30 s; los 60 s son una opción de algunos tokens de Microsoft.',
+        "La RFC 6238 cuenta intervalos completos. T = ⌊(tiempo Unix − T0) / X⌋. Al dividir 1 800 000 059 entre 30 se obtienen 60 000 001 intervalos y sobran 29 segundos. Falta un segundo para pasar al contador siguiente.",
+      choiceExplanations: [
+        "Puedes comprobarlo multiplicando 60 000 001 por 30. El resultado es 1 800 000 030, el inicio del intervalo que contiene el instante de la pregunta.",
+        "El resto de 29 segundos invita a redondear hacia arriba. Ese contador comenzaría en 1 800 000 060, todavía en el futuro.",
+        "La hora Unix está en segundos. El contador mide cuántos pasos de duración X han transcurrido desde T0. Solo coincidirían numéricamente con pasos de un segundo y origen cero.",
+        "Con ventanas de un minuto se contarían 30 000 000 intervalos completos. El enunciado fija ventanas de medio minuto, por lo que hay que usar 30 como divisor.",
+      ],
     },
     {
       id: 'op5m5q5',
@@ -419,7 +443,13 @@ export const OP5_M5: Module = {
       ],
       answer: 1,
       explain:
-        'WebAuthn L3 (Recommendation del 25-8-2026) llama passkey a la credencial detectable y marca «resident key» como DEPRECATED. La Level 4 es solo un primer borrador público. La credencial queda ligada al RP ID con el que se registró, que es lo que la hace resistente al phishing, y la prueba de presencia no es verificación del usuario.',
+        "El glosario de WebAuthn Level 3 denomina passkey a una credencial detectable por el cliente. La terminología anterior persiste en nombres de la API por compatibilidad. Distingue el nombre de una propiedad del término recomendado en documentación.",
+      choiceExplanations: [
+        "El 15 de septiembre de 2026 se publicó el primer borrador público de Level 4. En la cabecera del W3C figura como borrador, mientras que Level 3 es recomendación desde el 25 de agosto de 2026.",
+        "Una credencial detectable permite al cliente ofrecer la cuenta correspondiente al servicio. Los nombres heredados que contienen resident siguen apareciendo en la API.",
+        "Sincronizar una clave entre dispositivos facilita usarla para el mismo servicio. La credencial sigue vinculada al identificador de la parte que confía en ella, conocido como RP ID.",
+        "Tocar una llave puede confirmar que hay alguien presente. Para verificar al usuario hace falta una comprobación adicional, por ejemplo un PIN local o una verificación biométrica.",
+      ],
     },
     {
       id: 'op5m5q6',
@@ -434,7 +464,13 @@ export const OP5_M5: Module = {
       ],
       answer: 2,
       explain:
-        'La NISTIR 7316 §3.4 y §5.2: la estática impide asignar roles mutuamente excluyentes (cajero y supervisor de cajero) y la dinámica impide activarlos a la vez en una sesión. La herencia es el modelo jerárquico, otro de los cuatro. Objetos y operaciones son conjuntos del RBAC núcleo, no tipos de separación.',
+        "Pregunta en qué momento se impone la incompatibilidad. La separación estática impide asignar ciertos roles a la misma persona. La dinámica puede permitir que los tenga y restringe cuáles activa juntos en una sesión.",
+      choiceExplanations: [
+        "Un objeto puede ser una factura y una operación, aprobarla. Ambos forman parte del permiso. La separación de funciones se ocupa de quién reúne o ejerce esos permisos.",
+        "RBAC admite ambos tipos de restricción. Para distinguirlos basta examinar las asignaciones y las sesiones, sin cambiar a otro modelo de acceso.",
+        "Imagina dos roles incompatibles, caja y supervisión. Con separación estática no puedes tener ambos. Con separación dinámica podrías tenerlos asignados y activar solo uno por sesión.",
+        "La herencia explica cómo un rol recibe permisos de otro. La separación de funciones restringe combinaciones que provocarían un conflicto de intereses.",
+      ],
     },
     {
       id: 'op5m5q7',
@@ -449,7 +485,13 @@ export const OP5_M5: Module = {
       ],
       answer: 3,
       explain:
-        'La SP 800-162 §3 asigna al PAP (Policy Administration Point) la creación y gestión de políticas. El PDP las evalúa para decidir, el PEP aplica la decisión y el PIP aporta los atributos. El PDP tienta porque trabaja con las políticas, pero las evalúa, no las administra.',
+        "En ABAC conviene distinguir cuatro tareas. El PAP administra la regla, el PIP aporta información, el PDP decide y el PEP hace efectiva la decisión. Si cambia la regla escrita, busca la función de administración.",
+      choiceExplanations: [
+        "El PEP puede impedir que se abra un expediente tras recibir una denegación. Aplicar esa decisión es distinto de redactar la política.",
+        "El PIP proporciona atributos, por ejemplo el departamento de una persona. Cambiar un dato de personal no modifica la norma que exige pertenecer a un departamento.",
+        "El PDP evalúa la petición con las políticas y los atributos disponibles. Su producto es una decisión para esa petición.",
+        "El PAP es la interfaz de administración. Aquí se crearía, por ejemplo, la regla que limita la consulta de nóminas al personal autorizado.",
+      ],
     },
     {
       id: 'op5m5q8',
@@ -464,7 +506,13 @@ export const OP5_M5: Module = {
       ],
       answer: 3,
       explain:
-        'Según Microsoft, el acceso condicional requiere Entra ID P1 y las directivas basadas en riesgo son de ID Protection, función de P2. El modo solo informe evalúa pero no aplica nada. Las cuentas de emergencia deben ser solo de la nube, ni federadas ni sincronizadas. Y se aplica después de la autenticación del primer factor; Microsoft dice que no es la primera defensa contra la denegación de servicio.',
+        "Microsoft sitúa el acceso condicional general en Entra ID P1. Si la directiva depende del riesgo de inicio de sesión o de usuario, incorpora ID Protection, una función de P2. Comprueba qué señal usa la regla antes de elegir la licencia.",
+      choiceExplanations: [
+        "El modo solo informe permite estudiar qué habría ocurrido. Un resultado que predice un bloqueo no significa que esa política lo haya aplicado.",
+        "La recomendación de Microsoft es mantener las cuentas de emergencia en la nube y sin dependencia del directorio local. Así se preserva una vía de recuperación si falla la infraestructura local.",
+        "La evaluación de acceso condicional se produce después de la autenticación del primer factor. La protección inicial frente a una denegación de servicio corresponde a otros controles.",
+        "Una regla general y otra que depende del riesgo pueden parecer idénticas al usuario. El requisito adicional de P2 procede de la señal de riesgo que aporta ID Protection.",
+      ],
     },
   ],
 };

@@ -70,7 +70,10 @@ async function task(browser, base, track, id, width) {
     assert.deepEqual(actual.sort(),expected.sort(),id);
     assert.equal(count,bank.length);
   }
-  const comparison = page.locator('main details').first();
+  const comparisons = page.locator('main details');
+  const comparison = id === 'sp4m8'
+    ? comparisons.filter({hasText:'Proofing establishes who a person is'})
+    : comparisons.first();
   const summary=comparison.locator('summary');
   async function checkSummary(){
     const visible=await summary.evaluate(el=>{
@@ -107,6 +110,12 @@ async function task(browser, base, track, id, width) {
   const server = process.argv[2] ? null : await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser = await chromium.launch({executablePath:process.env.CH});
   try {
+    if (process.env.REVIEW_EVIDENCE === 'identity') {
+      for (const width of [320,390,1366,360,768,1024,1920])
+        for (const [track,id] of [['opo','op5m5'],['secplus','sp4m8']])
+          await task(browser, process.argv[2] || server.resolvedUrls.local[0],track,id,width);
+      return;
+    }
     if (process.env.REVIEW_EVIDENCE) {
       for (const width of [320,390,1366,360,768,1024,1920])
         for (const id of ['s2m3','s2m4'])
