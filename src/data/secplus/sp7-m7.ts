@@ -284,11 +284,44 @@ export const SP7M7: Module = {
       title: 'Tarea breve',
       md: 'En tres líneas: quién decide, quién aporta hechos y a quién se notifica en una extorsión como la del ejemplo.',
     },
+    { t: 'h', text: 'Del 701 al 801 · un proveedor, tres decisiones (5.1–5.3)' },
+    {
+      t: 'p',
+      md: 'El puerto contrata la gestión de citas. Si ya estudiaste gobierno en el 701, recupera esas herramientas. En el 801 el objetivo 5.1 reúne los documentos, el 5.2 sigue el riesgo y el 5.3 incluye el seguimiento del proveedor. El número del objetivo identifica el temario, no una fase obligatoria del proceso.',
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Antes de leer la solución',
+      md: 'Una caída cuesta 8.000 € y se estima una cada cuatro años. El contrato fija una disponibilidad mensual del 99,9 %. ¿Dónde buscarías los pasos para recuperar las citas? ¿Qué pérdida anual anotarías? ¿Qué pedirías al proveedor para comprobar el último mes?',
+    },
+    {
+      t: 'p',
+      md: '**5.1 · Identifica el documento por la decisión.** La política exige proteger las citas. El estándar interno fija una copia diaria como mínimo. El plan de recuperación establece prioridades y responsables. Para ejecutar la restauración busca el procedimiento (runbook), con los pasos y la comprobación de que vuelven a verse las citas. La frecuencia de copia por sí sola no indica cómo restaurar.',
+    },
+    {
+      t: 'p',
+      md: '**5.2 · Expresa la frecuencia por año.** La pérdida por incidente (SLE) es 8.000 €. Una vez cada cuatro años equivale a 1 ÷ 4 = 0,25 sucesos al año (ARO). La pérdida anual esperada (ALE) es 8.000 × 0,25 = **2.000 €/año**. Es una media a largo plazo. En un año concreto se podrían perder 8.000 €. Registra quién responde del riesgo, la mitigación propuesta y cuándo se revisará el riesgo residual.',
+    },
+    {
+      t: 'p',
+      md: '**5.3 · Pide evidencias del periodo.** El 99,9 % es la meta (SLO). Consulta en el acuerdo (SLA) qué se mide, qué se excluye y qué ocurre si se incumple. Solicita el informe mensual y contrástalo con tus registros. En 30 días de servicio continuo, sin exclusiones y midiendo por tiempo, el margen es 30 × 24 × 60 × 0,001 = **43,2 minutos**. Una caída de 50 minutos lo supera. La propuesta comercial inicial no acredita el servicio prestado.',
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Cambia un dato y vuelve a decidir',
+      md: 'Si el proveedor reduce a la mitad la duración de cada caída, ¿se reduce también a la mitad la ALE? Solo si la pérdida por incidente cae en esa proporción y la frecuencia se mantiene. Comprueba si hay costes fijos antes de aceptar la estimación.',
+    },
     {
       t: 'links',
       title: 'Complementa',
       items: [
         { label: 'Objetivos del SY0-801 publicados por CompTIA (v2.0)', href: 'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf' },
+        { label: 'Base del 701 · Políticas, estándares y procedimientos', href: '/learn/sp5m1' },
+        { label: 'Base del 701 · Análisis de riesgos', href: '/learn/sp5m3' },
+        { label: 'Base del 701 · Registro y tratamiento', href: '/learn/sp5m4' },
+        { label: 'Base del 701 · Contratos y seguimiento de terceros', href: '/learn/sp5m5' },
         { label: 'Change management: proceso, implicaciones técnicas y documentación', href: '/learn/sp1m5' },
         { label: 'Respuesta a incidentes: proceso, pruebas, RCA y threat hunting', href: '/learn/sp4m10' },
         { label: 'Auditorías, evaluaciones y penetration testing', href: '/learn/sp5m7' },

@@ -1,0 +1,171 @@
+# Alertópolis · Cómo volver al estudio y comprobar lo aprendido
+
+13 de diciembre de 2026 · [Abrir la aplicación](https://llopez-s.github.io/ticourse/) · [Auditoría y datos experimentales](auditoria-aprendizaje-2026-12-13.md)
+
+## Qué cambia para el alumno
+
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 160 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+
+| Fricción reproducida | Prioridad | Respuesta y límite |
+|---|---|---|
+| Al recargar op1m1 se volvía de 1.800 px al inicio | P0 | Botón para retomar por bloque y opción de volver al principio |
+| Tras confirmar un fallo y recargar quedaba la estadística sin la alternativa elegida | P0 | Cuaderno local e historial a partir de la nueva versión |
+| Para recuperar un error había que volver a encontrar la pregunta | P0 | Un reintento o series de hasta 3, 5 y 10 con balance y acceso a la lección |
+| Una explicación remitía a «la última opción» después de barajar | P1 | 25 revisiones y comprobación automática del lenguaje de posición |
+| El panel desbordaba a 598 px en 320 con texto doble y el caso del simulacro exigía desplazamiento lateral | P1 | Ajuste de cabecera, grupos, tablas y texto preformateado |
+
+### Lectura y panel
+
+Se almacena una referencia por lección e itinerario, con huella de contenido y contexto de encabezado para tolerar cambios. Si un bloque deja de existir la recuperación puede ser aproximada. El guardado agrupa eventos (450 ms) y vacía lo pendiente al salir. El cierre abrupto del proceso puede impedir el último guardado. El panel conserva la recomendación de lección pendiente cuando se consulta material anterior. Una apertura ordinaria ofrece retomar, el enlace específico del panel lo hace directamente. Los destinos explícitos de búsqueda y vídeo tienen prioridad. Los controles intermedios deben responderse de nuevo.
+
+### Qué recuerda el cuaderno
+
+El quiz común registra al confirmar. Los exámenes comunes de GCTI y Redes registran al entregar, incluidos blancos. No se recuperan respuestas sin confirmar, exámenes abandonados ni errores anteriores sin registro. Los formularios independientes de Security+, los jefes y las pruebas de nivel quedan fuera. El cuaderno conserva el último fallo o blanco y contadores por pregunta, con índice de opción original y control de cambios. Se puede filtrar por sección y lección, consultar las alternativas, practicar y volver al contenido. Un acierto inmediato permite practicar. Para salir de pendientes hacen falta dos aciertos espaciados con vencimiento y al menos 24 horas desde el último intento o consulta de la solución en el cuaderno. Se reutiliza el cálculo de intervalos de las tarjetas sin escribir en su historial. Es una señal de práctica, no una prueba de dominio.
+
+### Compatibilidad y riesgos
+
+Datos locales separados del progreso, versionados por itinerario, sin cuenta adicional ni seguimiento. Límites de 150 marcas y 64.000 caracteres para lectura, 400 preguntas y 200.000 caracteres para errores por itinerario. Las funciones pueden perder persistencia si el navegador bloquea las escrituras o agota la cuota. No se migran registros desconocidos. No hay fusión entre pestañas ni traslado automático al cambiar de dispositivo, perfil o navegador. Borrar los datos del sitio elimina estos registros. Para retirar la función basta volver al código anterior, sin restaurar la base de progreso.
+
+## Cómo interpretar las cifras
+
+- La media de secciones con jefe y lecciones usa lectura (40 %), mejores resultados de quiz (30 %), laboratorios (15 %) y jefe (15 %, máximo del componente al alcanzar 80). Se redistribuye el peso de componentes ausentes. Las convalidaciones cuentan como lecciones hechas y se toma la mayor puntuación entre convalidación y mejor quiz. Una nota alta antigua puede ocultar un fallo reciente.
+- La preparación independiente de Security+ exige fundamentos con al menos 80 %, dos formularios diferentes aptos separados por al menos siete días desde sus inicios, terminados en los últimos 30 días, sin ayuda, exposición previa ni importación. Exige 90 ítems evaluados a tiempo, al menos 85 % global, 80 % práctico y en cada dominio, sin errores críticos. No equivale al baremo oficial.
+- Una tarjeta madura tiene intervalo de al menos 21 días. El cupo de tarjetas nuevas es de 10 diarias. La racha compartida cuenta actividad registrada incluso con cero XP y puede consumir una protección ante un día perdido. XP, misiones y logros describen actividad. Las repeticiones del cuaderno no elevan el XP ni las mejores notas.
+- Se mantienen fórmulas, criterios, almacenamiento histórico y sincronización. Una métrica de práctica reciente que sustituya a la mejor nota requeriría decidir ventana, ponderación y compatibilidad.
+
+## Evidencias
+
+[Lectura móvil](lectura-local/reading-390.png) · [Escritorio](lectura-local/reading-1366.png) · [Corrección móvil](lectura-local/opo-review-390.png) · [Corrección de escritorio](lectura-local/opo-review-1366.png)
+
+[Cuaderno móvil](lectura-local/notes-390.png) · [Cuaderno de escritorio](lectura-local/notes-1366.png) · [Zoom nativo](lectura-local/zoom-quiz.png) · [Simulacro](lectura-local/form320.png)
+
+### Explicaciones por sección
+
+Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan por separado los textos que todavía contienen la fórmula genérica identificada. La ausencia de esa frase no certifica calidad.
+
+| Banco | Total por sección | Antes | Después |
+|---|---|---|---|
+| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 0, 10, 21, 22 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 6, 23, 9, 3, 22 |
+| Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 23, 60, 52, 85, 26, 0 |
+
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 170 preguntas de GCTI y 183 de Redes sin explicación por alternativa. Primera prioridad editorial para GCTI S2 y Redes S5. Las 246 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+
+### Rendimiento reproducible
+
+Los [datos por ejecución](lectura-local/mediciones.jsonl) corresponden al lote de búsqueda previo a las ampliaciones editoriales. Con Playwright externo en NODE_PATH, Chromium en CH y ROUNDS=12, ejecutar `node scripts/measure-study.cjs ruta-base/dist ruta-candidata/dist` sin otras pruebas o compilaciones. La [auditoría](auditoria-aprendizaje-2026-12-13.md) detalla tamaño decodificado, transferencias, peticiones, dependencias, tiempos, dispersión y tareas largas.
+
+| Indicador | Base 5820e774 | Lote de búsqueda |
+|---|---:|---:|
+| JS transferido examen, bytes | 273.520 | 275.544 |
+| JS transferido búsqueda, bytes | 459.587 | 461.158 |
+| Buscador utilizable, mediana ms | 2.566,5 | 2.623 |
+| Primera interacción, mediana ms | 805 | 765,5 |
+| Rango intercuartílico de la primera interacción, ms | 167 | 294 |
+| Segunda interacción, mediana ms | 136,5 | 154 |
+
+La preparación inicial del índice tiene un coste medible. La prueba aislada con DNS y CPU ralentizada al doble dio 101 ms en frío y 2 ms en repetición. La diferencia de medianas de la primera interacción queda dentro de la dispersión. Los datos no permiten atribuir los 370 ms históricos a una causa única ni afirmar una aceleración reproducible.
+
+### Entregas y trazabilidad
+
+Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/5820e774) tras revisar #185–188. Cada fila enlaza el cambio, su integración en main y la ejecución de Pages.
+
+| Lote | PR | Integración | Actions |
+|---|---|---|---|
+| Lectura | [#189](https://github.com/llopez-s/ticourse/pull/189) | [0f797b79](https://github.com/llopez-s/ticourse/commit/0f797b79) | [49122289551](https://github.com/llopez-s/ticourse/actions/runs/49122289551) |
+| Cuaderno | [#190](https://github.com/llopez-s/ticourse/pull/190) | [dfd7e27e](https://github.com/llopez-s/ticourse/commit/dfd7e27e) | [49124127122](https://github.com/llopez-s/ticourse/actions/runs/49124127122) |
+| Búsqueda | [#191](https://github.com/llopez-s/ticourse/pull/191) | [cc59f669](https://github.com/llopez-s/ticourse/commit/cc59f669) | [49125892793](https://github.com/llopez-s/ticourse/actions/runs/49125892793) |
+| Security+ | [#192](https://github.com/llopez-s/ticourse/pull/192) | [e47a6454](https://github.com/llopez-s/ticourse/commit/e47a6454) | [49126972150](https://github.com/llopez-s/ticourse/actions/runs/49126972150) |
+| GCTI | [#193](https://github.com/llopez-s/ticourse/pull/193) | [1ae35610](https://github.com/llopez-s/ticourse/commit/1ae35610) | [49127809054](https://github.com/llopez-s/ticourse/actions/runs/49127809054) |
+| Redes y ENS | [#194](https://github.com/llopez-s/ticourse/pull/194) | [786018aa](https://github.com/llopez-s/ticourse/commit/786018aa) | [49129177552](https://github.com/llopez-s/ticourse/actions/runs/49129177552) |
+| Accesibilidad | [#195](https://github.com/llopez-s/ticourse/pull/195) | [cd9de6a8](https://github.com/llopez-s/ticourse/commit/cd9de6a8) | [49130758705](https://github.com/llopez-s/ticourse/actions/runs/49130758705) |
+
+
+## Qué aporta el complemento SY0-801
+
+El 13 de diciembre se consultaron la [ficha V8](https://www.comptia.org/en-us/certifications/security/v8/), la [transición de V7](https://www.comptia.org/en-us/certifications/security/) y los [objetivos V8 v2.0](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf). V8 figura en inglés desde el 17 de noviembre de 2026, con retirada estimada tres años después del lanzamiento. Para V7 se indican el 11 de junio de 2027 en inglés y el 13 de agosto de 2027 para traducciones. Confirmar con CompTIA antes de reservar. Se mantienen por separado evaluación y material histórico del 701.
+
+Esta clasificación se limita al complemento. **Cubierto** indica desarrollo del conjunto enumerado y oportunidad de práctica. **Parcial** indica desarrollo de una parte. **Mencionado** indica orientación o términos aislados. **Ausente** indica que falta desarrollo propio. M identifica la lección, Q una pregunta del quiz numerada en el orden de autor antes de barajar y T/G los temas de tarjetas y glosario. Son ejemplos de correspondencia temática. No se asignan equivalencias oficiales.
+
+| Objetivo | Estado | Evidencia y límite |
+|---|---|---|
+| 1.1 | Parcial | M1–2, principios y efectos sobre datos. Faltan categorías de control |
+| 1.2 | Parcial | M7 Q1 y T/G, reversión frente a corrección de un cambio |
+| 1.3 | Mencionado | M6 Q3 y T/G, cifrado de extremo a extremo |
+| 2.1 | Mencionado | M1 Q4, traslado de conceptos |
+| 2.2 | Ausente | Falta una comparación de actores |
+| 2.3 | Parcial | M4 Q1 y T/G, comunicaciones y navegador |
+| 2.4 | Parcial | M5 Q1–5 y T/G, errores de software |
+| 2.5 | Parcial | M4 Q5 y T/G, interpretación de anomalías |
+| 2.6 | Cubierto | M2, los 13 términos del mapa previo, Q1–8 y T/G sobre IA, sesgo y privacidad |
+| 3.1 | Mencionado | M6, contexto de arquitectura sin comparación completa |
+| 3.2 | Parcial | M6 Q1–2, T/G sobre dispositivos y aplicaciones |
+| 3.3 | Parcial | M6 Q4–6, T/G sobre roles, conservación y tratamiento de datos |
+| 3.4 | Parcial | M6 Q7–8, T/G sobre escalado, copias y recuperación |
+| 4.1 | Parcial | M1 Q1 y M5, cambio de ubicación y ejemplos de controles |
+| 4.2 | Mencionado | M6, glosario de inventario de dispositivos. Falta ciclo completo |
+| 4.3 | Parcial | M7 Q2–4 y T/G, identificación y prioridad |
+| 4.4 | Parcial | M3–4, señales y anomalías. Faltan comparaciones de herramientas |
+| 4.5 | Parcial | M5 Q6–8 y T/G, cuentas y acceso |
+| 4.6 | Parcial | M3 Q1–8 y T/G, automatización y evaluación de resultados |
+| 4.7 | Parcial | M7 Q5–6 y T/G, decisiones y responsables de notificar |
+| 4.8 | Parcial | M4 Q5, análisis de evidencias. Falta variedad de fuentes |
+| 5.1 | Parcial | Antes ausente. Caso M7, distinguir procedimiento de plan y estándar |
+| 5.2 | Parcial | Antes ausente. Caso M7, pérdida anual, responsable y revisión |
+| 5.3 | Parcial | Antes ausente. Caso M7, contraste del informe con el acuerdo |
+| 5.4 | Mencionado | M6 Q4 y T/G, roles de datos sin programa de cumplimiento |
+| 5.5 | Parcial | M7 Q7 y T/G, marcos de referencia para evaluar |
+| 5.6 | Parcial | M4 y M7 Q8 y T/G, práctica correctiva y medición |
+
+Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp5m3, sp5m4 y sp5m5 del 701. Siguen sin tarjetas, preguntas calificadas ni glosario propios en el complemento. Las cifras del caso son ficticias. Para distinguir objetivo de servicio de acuerdo contractual se contrastó también [Google SRE](https://sre.google/sre-book/service-level-objectives/).
+
+## Validación y límites
+
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En esta entrega hay 735 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+
+Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
+
+| Recorrido | Evidencia y alcance |
+|---|---|
+| reading, notebook, quiz | 21 combinaciones por recorrido. Recarga, teclado, recuperación, pruebas con datos anteriores y elección tras barajar |
+| switch | 7 anchos, tres itinerarios, visita a una lección terminada, convalidación y mejor nota conservadas tras recarga |
+| study | 42 combinaciones, incluye descarga interrumpida en 320 y vuelta al resultado |
+| lessons | 28 lecciones de GCTI, 49 de Security+ y 33 de Redes. Carga, título, extensión de página a 320 px y errores de ejecución. No equivale a realizar todos los ejercicios |
+| reading-access | 24 vistas, árbol accesible y axe sin infracciones detectadas en la muestra ordinaria. Al duplicar la letra no desborda el documento. Se permite desplazamiento local de tablas |
+| zoom | 8 rutas al 200 % mediante chrome.tabs.setZoom con extensión y perfil temporales. Área efectiva horizontal de 683 × 384 |
+| assessment y practice | Formulario A, tres tipos de pregunta en siete anchos, foco y comprobación con elementFromPoint. Tres laboratorios y un supuesto en siete anchos con ensayo de interacción. Axe en 320 y 1366 |
+
+La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integración. El almacenamiento lleno, corrupto, desactivado o incompatible y los intervalos se simulan en pruebas de lógica. No se cruzó cada condición con cada dispositivo. El lector de pantalla real y el teclado virtual siguen pendientes. No se han medido beneficios educativos ni validado todos los avisos de XP y logros mientras se navega.
+
+## Estado y próxima intervención
+
+| Objetivo | Estado al redactar | Próximo paso |
+|---|---|---|
+| 0. Base y auditoría | Completado y verificado en producción | Conservar 5820e774 para comparar |
+| 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
+| 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
+| 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
+| 2.1 Security+ | Parcialmente completado | 246 correcciones pendientes |
+| 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
+| 3. Panel | Parcialmente completado | Validar orientación con curso terminado y alta carga de repaso |
+| 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
+| 5. Accesibilidad | Parcialmente completado | Pendiente de validación con usuarios reales, voz, avisos y dispositivos táctiles |
+| 6. Búsqueda | Parcialmente completado | Medir en equipo estable. Causa exacta de la diferencia histórica sin aislar |
+| 7. SY0-801 | Implementado y pendiente de verificación en Pages al cerrar este documento | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
+| 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
+| 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
+| 10–13. Entrega | Verificación de la última publicación pendiente al redactar | El mensaje de entrega recoge la última ejecución de Pages |
+
+**Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
+
+
+## Medición de cierre y capturas del caso
+
+[Datos finales](lectura-local/mediciones-finales.jsonl) de 12 pares por ruta, primero ocho y luego cuatro por la variación observada. La última tabla de la auditoría desglosa las 120 ejecuciones. Medición en Redes y ENS, 390 × 844, CPU ralentizada al doble, latencia de 50 ms y descarga de 1.000.000 bytes/s.
+
+- Búsqueda pasa de 459.587 a 461.341 bytes transferidos. La primera interacción pasa de 804 a 693,5 ms de mediana, con p75 de 831 a 779 ms. La segunda pasa de 132,5 a 128 ms. La mediana de la suma por ejecución de disponibilidad y primera interacción pasa de 3.240,5 a 2.875,5 ms, pero su p75 pasa de 3.356 a 3.374 ms. El índice de Redes sigue siendo la dependencia específica principal. No se puede garantizar una mejora en todos los dispositivos.
+- Examen pasa de 273.520 a 284.781 bytes y de siete a ocho peticiones JS. La primera interacción pasa de 381 a 415,5 ms. Quiz, Flashcards y Glosario quedan en 441.495, 1.088.835 y 1.087.076 bytes decodificados, dentro de los límites de 500.000, 1.100.000 y 1.100.000.
+- **Posible regresión del glosario**. Primera interacción de 611 a 1.188,5 ms, con rango intercuartílico final de 1.439 ms. La suma por ejecución hasta la primera interacción pasa de 3.851,5 a 4.251 ms de mediana. Se cargan index, main, GlossaryPage y studyAids en ambas versiones. El filtro ordena entradas y presenta la lista completa inicialmente. El script espera que aparezca DNS y dos cuadros de animación, pero DNS ya puede estar en la lista inicial. Se necesita comprobar el cambio de recuento y separar el renderizado inicial de la consulta antes de atribuir la diferencia al filtro.
+
+[Caso móvil](lectura-local/case801-390.png) · [Caso de escritorio](lectura-local/case801-1366.png) · [Abrir lección opcional](https://llopez-s.github.io/ticourse/#/learn/sp7m7)
