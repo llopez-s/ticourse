@@ -1,5 +1,5 @@
 import { expect, it, vi, afterEach } from 'vitest';
-import { matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
+import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
 
 const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
@@ -55,4 +55,18 @@ it('a solution shown today invalidates immediate recall even after several days'
     recordMistakes('gcti',0,[{q,chosen:1}]);
     expect(notebook('gcti',0)?.[0].schedule.reps).toBe(0);
   } finally { vi.useRealTimers(); }
+});
+
+it('prioritizes due recall and recurrent errors without reordering history', () => {
+  const day = 86400000;
+  const miss = updateMistake(undefined, q, 0, 0, '2026-01-01')!;
+  const recent = {m:{...miss,attempted:day+1,misses:4}};
+  const older = {m:miss};
+  const repeated = {m:{...miss,attempted:day,misses:2}};
+  const history = [recent,older,repeated];
+  expect(reviewQueue(history, 2*day, '2026-01-03')).toEqual([repeated,older,recent]);
+  expect(history).toEqual([recent,older,repeated]);
+  expect(isReviewDue(recent.m, 2*day, '2026-01-03')).toBe(false);
+  expect(isReviewDue({...miss,schedule:{...miss.schedule,reps:2}}, 2*day, '2026-01-03')).toBe(false);
+  expect(isReviewDue({...miss,schedule:{...miss.schedule,due:'2026-01-04'}}, 2*day, '2026-01-03')).toBe(false);
 });

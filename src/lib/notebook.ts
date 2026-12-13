@@ -14,6 +14,19 @@ export interface Mistake {
   schedule: CardState;
 }
 
+export function isReviewDue(m: Mistake, now: number, today: string) {
+  return m.schedule.reps < 2 && today >= m.schedule.due && now - m.attempted >= 86400000;
+}
+
+// Choose due recall before immediate practice. Within each group, revisit
+// recurring errors first, then the least recently attempted questions.
+export function reviewQueue<T extends { m: Mistake }>(rows: T[], now: number, today: string) {
+  return [...rows].sort(({m:a}, {m:b}) =>
+    Number(isReviewDue(b, now, today)) - Number(isReviewDue(a, now, today)) ||
+    Number(b.misses >= 2) - Number(a.misses >= 2) ||
+    a.attempted - b.attempted);
+}
+
 function signature(q: Question) {
   let n = 0;
   for (const c of JSON.stringify([q.prompt, q.choices, q.answer])) n = (Math.imul(n, 31) + c.charCodeAt(0)) | 0;
