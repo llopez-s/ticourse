@@ -33,10 +33,7 @@ interface Props {
   mode: 'quiz' | 'boss' | 'exam' | 'placement';
   adversary?: string;
   timeLimitSec?: number;
-  /**
-   * Exam mode only. Seeds the choice order, so each attempt shows the options
-   * in a new order; without it the order is fixed per question.
-   */
+  /** Quiz and exam attempts keep one order from the prompt through review. */
   attemptSeed?: string;
   /** Exam mode only: points lost per wrong answer; enables «Dejar en blanco». */
   penalty?: number;
@@ -114,7 +111,7 @@ export default function QuizEngine({
           q.id,
           shuffle(
             q.choices.map((_, i) => i),
-            mode === 'exam' && attemptSeed
+            attemptSeed
               ? `${q.id}-${attemptSeed}`
               : `${q.id}-${questions.length}-${mode}`,
           ),
@@ -337,8 +334,8 @@ export default function QuizEngine({
                     Comparar todas las opciones
                   </summary>
                   <ul lang={questionLang(r.q)} className="space-y-2">
-                    {r.q.choices.map((choice, i) => (
-                      <li key={i}><strong>{choice}:</strong> {r.q.choiceExplanations?.[i]}</li>
+                    {choiceOrders.get(r.q.id)!.map(i => (
+                      <li key={i}><strong>{r.q.choices[i]}:</strong> {r.q.choiceExplanations?.[i]}</li>
                     ))}
                   </ul>
                 </details>

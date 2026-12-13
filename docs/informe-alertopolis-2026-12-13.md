@@ -96,6 +96,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Títulos de vídeo | [#208](https://github.com/llopez-s/ticourse/pull/208) | [3101435e](https://github.com/llopez-s/ticourse/commit/3101435e) | [49147906790](https://github.com/llopez-s/ticourse/actions/runs/49147906790) |
 | Redes de operador | [#209](https://github.com/llopez-s/ticourse/pull/209) | [e28dfde4](https://github.com/llopez-s/ticourse/commit/e28dfde4) | [49149765373](https://github.com/llopez-s/ticourse/actions/runs/49149765373) |
 | Referencias del banco | [#210](https://github.com/llopez-s/ticourse/pull/210) | [6224107b](https://github.com/llopez-s/ticourse/commit/6224107b) | [49150662481](https://github.com/llopez-s/ticourse/actions/runs/49150662481) |
+| Atribución y confianza | [#211](https://github.com/llopez-s/ticourse/pull/211) | [e57d7617](https://github.com/llopez-s/ticourse/commit/e57d7617) | [49152091150](https://github.com/llopez-s/ticourse/actions/runs/49152091150) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -170,7 +171,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #210 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #211 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -327,3 +328,11 @@ La PR #210 superó 21 recorridos en Pages y la validación del auditor con el ca
 El alumno puede comparar dos agrupaciones de casos y comprobar si una contiene a la otra o si solo comparten parte de sus casos. En atribución se separa la confianza en el vínculo de la confianza en cada hecho. La corrección de STIX aclara que, aunque el ejemplo incluye la confianza de la relación, el campo es opcional.
 
 [Agrupaciones en móvil](lectura-local/s4m4-review-390.png) · [STIX en escritorio](lectura-local/s4m5-review-1366.png).
+
+## Reintentos del quiz y orden de las opciones
+
+La PR #211 completó los 14 recorridos de atribución en Pages. Al probar dos intentos seguidos en esa versión, 25 de 25 preguntas conservaron las mismas posiciones de respuesta. En cambio, al abrir «Comparar todas las opciones», las 46 comparaciones con explicación individual volvían al orden del banco y ninguna coincidía en orden con la pregunta presentada. Cada texto seguía asociado a la alternativa correcta.
+
+El quiz común ahora vuelve a barajar las alternativas al reintentar. Una combinación particular puede repetirse por azar. En la corrección se mantiene el orden que el alumno acaba de ver. Se siguen usando los índices originales para guardar el error y puntuar. Las fórmulas, los enunciados, los identificadores, las respuestas aceptadas y los datos históricos se mantienen. El cambio reduce la posibilidad de usar la posición como atajo sistemático. Falta medir con personas si mejora el recuerdo.
+
+En la muestra local cambiaron de orden 25 de 25 preguntas y se mantuvo el orden en las 46 comparaciones. [Pregunta de Redes](lectura-local/order-op2m4.png) · [Comparación del mismo intento](lectura-local/order-review-op2m4.png).
