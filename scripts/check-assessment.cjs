@@ -25,8 +25,11 @@ const assert = require('node:assert/strict');
         const prompt = document.querySelector('legend');
         const rect = prompt.getBoundingClientRect();
         const clock = document.querySelector('[aria-label="Tiempo restante"]');
+        const flag = [...document.querySelectorAll('button')].find(el => el.innerText === 'Marcar para revisar');
+        const mark = flag.getBoundingClientRect();
         const time = clock.getBoundingClientRect();
-        return document.elementFromPoint(rect.left + 5, rect.top + 5) === prompt &&
+        return flag.contains(document.elementFromPoint(mark.left + 5, mark.top + 5)) &&
+          document.elementFromPoint(rect.left + 5, rect.top + 5) === prompt &&
           clock.contains(document.elementFromPoint(time.left + 5, time.top + 5));
       }, null, {timeout: 5000});
       console.log(width, await legend.boundingBox());
