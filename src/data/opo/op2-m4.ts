@@ -216,6 +216,12 @@ export const OP2_M4: Module = {
         'Que la VPN MPLS obliga a cada sede a tener un sistema autónomo propio',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Una VPN IP del operador puede transportar direcciones privadas. Traducirlas cambiaría el direccionamiento y dejaría igual la regla que mantiene ociosa la segunda línea.',
+        'Imagina que aumentan las pérdidas sin llegar a caer el enlace. El respaldo tradicional sigue esperando. Una política de SD-WAN puede elegir otro camino para la voz y mantener allí donde están las transferencias menos sensibles.',
+        'El propio supuesto ya usa IPsec por Internet cuando falla el acceso principal. La diferencia está en cuándo se aprovecha esa capacidad.',
+        'El número de sistema autónomo importa en ciertos intercambios BGP. Una sede también puede anunciar sus redes al operador de otra forma y seguir teniendo el mismo problema de respaldo.',
+      ],
       explain:
         'La SD-WAN usa a la vez varios subyacentes, privados o públicos (Transport Augmentation en la RFC 10090), y elige el camino de cada aplicación según la política y el rendimiento medido. Eso resuelve justo las dos pegas del respaldo clásico: la línea ociosa y la decisión de todo o nada. Las VPN MPLS admiten direcciones privadas, IPsec cruza Internet sin problema y nada obliga a un AS por sede.',
     },
@@ -230,6 +236,12 @@ export const OP2_M4: Module = {
         'El túnel punto a punto entre dos Edges',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Piensa en la factura de una fibra que da salida a Internet. Ese acceso aporta la conectividad pública sobre la que pueden viajar varios túneles.',
+        'La VPN puede contratarse a una empresa que presta servicios al público y aun así conectar solo sedes autorizadas. MEF clasifica el alcance del servicio contratado.',
+        'En un esquema, marca el límite donde se entrega el servicio al cliente. Ese punto es la UNI. El UCS es la conectividad que sostiene el servicio.',
+        'Dos equipos de borde pueden establecer un túnel usando la fibra. Si cambian de túnel, el acceso a Internet puede seguir siendo el mismo UCS.',
+      ],
       explain:
         'MEF 70.2 llama UCS (Underlay Connectivity Service) a cada servicio subyacente sobre el que se presta la SD-WAN, y distingue el Public, que es un acceso a Internet, del Private, que es cualquier otro, como una VPN IP privada o Carrier Ethernet. El túnel punto a punto entre dos Edges es la TVC, y la interfaz con el cliente es la del lado del cliente del Edge.',
     },
@@ -244,6 +256,12 @@ export const OP2_M4: Module = {
         'Porque solo admite una sede por cliente',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Las etiquetas sí intervienen en el transporte por la troncal. Para clasificar el modelo desde la sede importa con quién intercambia información de encaminamiento el cliente.',
+        'El aislamiento de rutas permite separar clientes. La confidencialidad del contenido requeriría una garantía adicional y tampoco determina la relación entre los encaminadores.',
+        'Dibuja sede, operador y sede. El CE entrega sus rutas al PE próximo y el operador distribuye la información necesaria hasta el otro extremo. El cliente se ahorra construir su propia malla entre sedes.',
+        'Precisamente se quieren comunicar varias sedes. Añadir una oficina exige conectarla al operador, sin concertar una relación nueva entre su CE y cada CE remoto.',
+      ],
       explain:
         'La RFC 4364 lo explica en su introducción: el CE intercambia rutas con el PE, no con los CE remotos, y el cliente no tiene que gestionar una troncal virtual. En una SD-WAN, en cambio, los Edges montan túneles entre sí y forman una superposición propia, gestionada por el proveedor del servicio o por la organización. La VPN MPLS sí usa etiquetas, no cifra por sí misma y une muchas sedes.',
     },
@@ -258,6 +276,12 @@ export const OP2_M4: Module = {
         'La RFC 10090, en su apartado de terminología',
       ],
       answer: 3,
+      choiceExplanations: [
+        'MEF 70.2 sirve para identificar el servicio que recibe el abonado y sus atributos. Para reconocer el sistema que administra la superposición hay que buscar la terminología de la arquitectura.',
+        'El marco SASE combina conectividad y funciones de seguridad. Que una solución SASE incorpore SD-WAN explica la asociación, pero la definición solicitada corresponde al documento sobre la propia SD-WAN.',
+        'Un PE participa en la distribución de rutas de una VPN del operador. Ser el vecino del cliente en ese modelo no lo convierte en el gestor de la superposición SD-WAN.',
+        'La pista es «sistema lógico». La sección 2 de la RFC 10090 describe una función que puede incluir un reflector de rutas. No exige identificarla con una caja física concreta.',
+      ],
       explain:
         'La RFC 10090 define el controlador como el sistema lógico que gestiona la superposición, que puede incluir un Route Reflector, y define también el ZTP. MEF 70.2 nombra controladores y orquestadores como parte de la red del proveedor, pero no los define. Mplify 117.1 trata de SASE y la RFC 4364 no habla de SD-WAN.',
     },
@@ -272,6 +296,12 @@ export const OP2_M4: Module = {
         'Disponibilidad mensual del servicio, tiempo medio de reparación y tiempo de aprovisionamiento de una sede',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Dos circuitos con la misma velocidad contratada pueden dar una experiencia muy distinta en una llamada. La capacidad y los cambios de ruta aportan contexto, pero falta medir qué les sucede a los paquetes.',
+        'En un solo sentido pregunta cuánto tardan los paquetes, cuánto varía ese tiempo y qué fracción se pierde. Si se envían 200 y llegan 196, la pérdida es 4/200, un 2 %.',
+        'El tiempo de ida y vuelta mezcla dos trayectos que pueden ser muy distintos. Una demora en el regreso bastaría para aumentar esa cifra aunque la ida funcionara bien.',
+        'Estos plazos ayudan a evaluar la operación del proveedor. Una línea disponible todo el mes podría entregar los paquetes con variaciones de retardo que entrecortasen la voz.',
+      ],
       explain:
         'MEF 70.2 fija One-Way Mean Packet Delay, One-Way Mean Packet Delay Variation (lo que se suele llamar jitter) y One-Way Packet Loss Ratio, las tres en un sentido. Son las mismas magnitudes que la RFC 10090 cita para el Performance-Based Forwarding. Los umbrales con los que se cambia de camino no los fija la norma.',
     },
@@ -286,8 +316,14 @@ export const OP2_M4: Module = {
         'De la RFC 4364, que define la clase de servicio de la voz y la pérdida que tolera',
       ],
       answer: 2,
+      choiceExplanations: [
+        'MEF permite expresar umbrales en la política e ilustra valores concretos. Un ejemplo numérico del documento no obliga a todas las redes a usar ese porcentaje para voz.',
+        'BGP puede comunicar información útil para elegir caminos. Saber cómo se transmite esa información no permite deducir cuánta pérdida acepta una llamada.',
+        'Dos clientes pueden medir la pérdida del mismo modo y elegir límites distintos. Busca el valor en la política acordada y su aplicación en el producto. La norma define cómo expresar el criterio.',
+        'La RFC 4364 explica cómo separar y distribuir rutas de VPN. La pertenencia de una ruta a una VPN no especifica la calidad que necesita una aplicación de voz.',
+      ],
       explain:
-        'MEF 70.2 define las métricas y que los caminos se eligen según la política, y la RFC 10090 describe el reenvío según el rendimiento, pero ninguna fija a partir de qué pérdida o qué retardo se cambia de camino. Ese valor es del fabricante o de quien escribe la política, y hay que presentarlo como tal.',
+        'Distingue la métrica, la posibilidad de establecer un límite y el valor elegido. MEF 70.2 incluye umbrales de ejemplo para la selección de caminos. No prescribe un porcentaje universal para voz. La política y el producto determinan el valor aplicado.',
     },
     {
       id: 'op2m4q7',
@@ -300,6 +336,12 @@ export const OP2_M4: Module = {
         'Que obliga a usar AH en lugar de ESP para poder leer el identificador',
       ],
       answer: 0,
+      choiceExplanations: [
+        'La clave es que varios servicios pueden compartir la misma asociación de seguridad. Una identificación interior permite distinguirlos incluso cuando comparten el transporte protegido.',
+        'El SPI ayuda al receptor a identificar la asociación de seguridad. Si dos segmentos la comparten, conocer esa asociación todavía deja dos destinos lógicos posibles.',
+        'Proteger en común los paquetes resuelve la confidencialidad del transporte. Al recibirlos sigue haciendo falta saber a qué segmento pertenece cada uno.',
+        'AH proporciona autenticación e integridad. Cambiar la protección de la cabecera no añade un identificador de servicio para separar varios segmentos.',
+      ],
       explain:
         'La RFC 10090 indica que, para llevar el identificador de la VPN SD-WAN dentro de un túnel IPsec, hace falta otra encapsulación, como GRE (RFC 2784) o VXLAN (RFC 7348), dentro de ESP. La segmentación en sí se apoya en VRF y en el Route Target, como en la RFC 4364. Nada en la RFC propone usar AH ni reutilizar el SPI.',
     },
@@ -314,6 +356,12 @@ export const OP2_M4: Module = {
         'Mplify 117.1 amplía el SASE de Gartner, ZTNA tiene dos definiciones y SSE no se define en las fuentes',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La confianza cero aporta principios para decidir cada acceso. Que un producto los aplique no implica que la guía de arquitectura de NIST normalice todas las siglas comerciales relacionadas.',
+        'MEF 70.2 trata los atributos del servicio SD-WAN. SSE es una denominación del ámbito de la seguridad y no el número de una revisión que sustituya a ese documento.',
+        'El acceso remoto es un buen ejemplo para reconocer la acepción más estrecha. Mplify incluye también accesos desde otras ubicaciones, por lo que leer solo el caso remoto deja fuera parte de su alcance.',
+        'Compara el alcance de las definiciones en el apéndice de Mplify. El acceso remoto queda como un caso particular de ZTNA. La observación sobre SSE se limita al conjunto de fuentes citado en la lección.',
+      ],
       explain:
         'Mplify 117.1 dice que amplía el concepto SASE de Gartner. Para ZTNA, cita la definición de Gartner, como sustituto de la VPN de acceso remoto, y propone la suya, más amplia, para todo acceso en cualquier lugar. La SP 800-207 no usa la palabra ZTNA, y SSE no aparece definido ni en Mplify 117.1 ni en ninguna otra fuente leída.',
     },

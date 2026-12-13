@@ -387,6 +387,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Ninguna: las rutas de cada VPN solo están en los PE con sedes de esa VPN',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La VRF permite que el borde consulte la tabla adecuada aunque dos clientes utilicen la misma dirección. La función de tránsito del P no necesita resolver esa ambigüedad.',
+        'Llevar todos los prefijos de cliente al protocolo interior haría crecer la troncal con cada sede nueva. La RFC 4364 separa la conectividad entre equipos del operador de las rutas privadas.',
+        'Un Route Target interviene al decidir qué rutas se importan en una VRF. Para reenviar un paquete en tránsito el P consulta la etiqueta de transporte.',
+        'Prueba a añadir una subred a una sede sin cambiar el camino entre los PE. Los bordes interesados necesitan conocerla. Los P intermedios ya saben llegar al borde de salida y no necesitan una entrada para la nueva subred.',
+      ],
       explain:
         'La RFC 4364 §1.5 dice que los P no mantienen información por VPN; solo la tienen los PE de esa VPN. Además, la §7 prohíbe filtrar las rutas de las sedes al protocolo interior de la troncal. Los P reenvían mirando solo la etiqueta exterior.',
     },
@@ -402,6 +408,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Es la red transeuropea TESTA de la Comisión Europea, con otro nombre',
       ],
       answer: 1,
+      choiceExplanations: [
+        'La comunidad autónoma puede proporcionar acceso a las entidades locales. Ese papel territorial es compatible con que la red interconecte administraciones de toda España.',
+        'El artículo 13 identifica a los interlocutores y el grado de obligación. Si un ayuntamiento intercambia datos con otra administración, piensa en la vía preferente de comunicación interadministrativa.',
+        'Una persona que presenta una solicitud en la sede electrónica y dos organismos que se intercambian datos participan en comunicaciones distintas. El precepto regula la segunda relación.',
+        'Una conexión con las instituciones europeas requiere interoperar con otras redes. Poder llegar a ellas desde SARA no convierte la infraestructura española en la red europea.',
+      ],
       explain:
         'El artículo 13 del Real Decreto 4/2010 establece el uso preferente de la red de comunicaciones de las administraciones públicas españolas, también para conectarse con las instituciones de la UE y otros Estados miembros, y dice que «La Red SARA prestará» esa red. No sustituye a Internet para la ciudadanía, y TESTA es la red de la Comisión, que ninguna fuente leída identifica con la Red SARA.',
     },
@@ -417,6 +429,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'A través de la red sTESTA, que es el punto de presencia de las administraciones locales en la Red SARA',
       ],
       answer: 2,
+      choiceExplanations: [
+        'El área de conexión es propia de quien proporciona acceso directo. Antes de diseñar una para el ayuntamiento, consulta la categoría que le asigna la norma como entidad local.',
+        'El operador puede aportar el circuito físico. La solicitud administrativa de incorporación corresponde al proveedor de acceso asignado por la NTI.',
+        'Empieza por la naturaleza del organismo. Al ser una entidad local, el ayuntamiento solicita la conexión al PAS de su comunidad autónoma, aunque tenga contratadas sus propias comunicaciones.',
+        'La dimensión europea explica que aparezca sTESTA en el temario. Para una entidad local el primer interlocutor es territorial, incluso si después necesita un servicio europeo.',
+      ],
       explain:
         'La NTI §II.3 asigna las entidades locales al PAS de su comunidad autónoma, y la §II.4 dice que todo órgano usuario final entra a través de un PAS y le pide a él la conexión. Son PAS los ministerios, las comunidades y ciudades autónomas y los órganos constitucionales, no las entidades locales; sTESTA es otro tipo de punto de presencia, el europeo.',
     },
@@ -432,8 +450,14 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'EVPN no aprende direcciones MAC, porque solo transporta rutas IP',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Observa cómo un PE se entera de una MAC situada detrás de otro PE. En EVPN puede recibir un anuncio BGP. En VPLS aprende al observar la dirección de origen de las tramas que llegan por el pseudocable.',
+        'Un PE de EVPN sí puede observar tramas para aprender direcciones locales. La comparación cambia cuando la dirección está en otra sede. Además, VPLS admite señalización LDP.',
+        'Señalizar que existe un servicio y comunicar dónde está una MAC son tareas diferentes. Que BGP intervenga en la señalización de un VPLS no significa que anuncie las MAC de ese servicio.',
+        'El nombre de ruta MAC/IP puede sugerir que se necesita una dirección IP. EVPN permite anunciar la MAC por sí sola para el reenvío Ethernet.',
+      ],
       explain:
-        'La RFC 7432 §4 dice que en EVPN el aprendizaje de MAC entre PE va por el plano de control (BGP multiprotocolo), no por el de datos como en VPLS, y eso permite repartir carga con varios PE activos. La segunda opción tienta porque la RFC 4761 usa BGP, pero para autodescubrir PE y señalizar, no para aprender MAC. EVPN tiene MAC-VRF: sí aprende MAC.',
+        'La comparación se refiere al aprendizaje remoto entre PE. La RFC 7432 §9 distingue el aprendizaje local, que puede hacerse observando tramas, del remoto mediante BGP. En VPLS se aprende la MAC de origen al recibir tráfico desde otro PE.',
     },
     {
       id: 'op2m5q7',
@@ -447,6 +471,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'Split horizon: un PE no debe reenviar lo que llega por un pseudocable a otro de la misma malla',
       ],
       answer: 3,
+      choiceExplanations: [
+        'En una LAN es habitual construir un árbol y bloquear enlaces. La malla completa de pseudocables ya proporciona un trayecto directo entre cada par de PE y usa otra regla para evitar copias circulantes.',
+        'El distinguidor de ruta permite diferenciar prefijos coincidentes. No conserva un historial de los equipos que ha atravesado una trama Ethernet.',
+        'El ESI identifica un segmento Ethernet en EVPN. Aquí se pregunta por una malla VPLS señalizada mediante LDP, donde la decisión depende del origen de la trama.',
+        'Imagina tres PE. Si uno envía una difusión a los otros dos, ambos la reciben directamente. Reenviarla de nuevo entre ellos duplicaría la entrega. Cada receptor puede entregarla localmente sin repetirla hacia la malla.',
+      ],
       explain:
         'La RFC 4762 §4.4 combina la malla completa con la regla de split horizon: un PE MUST NOT reenviar de un pseudocable a otro de la misma malla. Así no hace falta árbol de expansión en el proveedor. El RD es de las VPN con BGP, no de VPLS-LDP, y el ESI pertenece a EVPN.',
     },
@@ -462,6 +492,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
         'No, porque en una VPN MPLS el CE no intercambia rutas con nadie y todo se configura con estáticas en el PE',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Que las oficinas se comuniquen entre sí describe el servicio. Los túneles internos del proveedor pueden unir sus propios equipos de borde sin que el cliente tenga que crear túneles entre oficinas.',
+        'Desde una sede, identifica al vecino que le proporciona las rutas. Es el borde del operador. Si se abre otra oficina, los CE existentes no necesitan establecer una relación directa con el nuevo CE.',
+        'Con eBGP el vecino sigue siendo el PE próximo. Cambiar el protocolo en ese enlace no cambia los extremos ni crea una malla entre clientes.',
+        'Las rutas estáticas son una posibilidad para sedes sencillas. La sección 7 también admite intercambios dinámicos entre cliente y proveedor, de modo que el modelo no exige configurarlas en todas las sedes.',
+      ],
       explain:
         'La RFC 4364 §1.2 dice que el CE es par del PE, no de los CE de otras sedes, y que la VPN «is NOT an "overlay"»: el cliente no gestiona una troncal virtual. La SD-WAN sí es una superposición. El CE sí puede intercambiar rutas con el PE (RIP, OSPF, BGP o estáticas, §7), sea cual sea el protocolo elegido.',
     },
