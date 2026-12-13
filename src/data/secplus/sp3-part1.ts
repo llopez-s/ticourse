@@ -192,8 +192,14 @@ const sp3m1: Module = {
         'Datacentre power, cooling and fire suppression',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Even when a vendor supplies the sign-in system, the customer still approves accounts and permissions. Look for decisions the organization must make about its own users and data.',
+        'These tasks belong to the people operating the underlying facility and hosts. Renting a virtual machine gives the customer control of the guest without transferring ownership of the physical equipment.',
+        'A team running its own virtual machines often does all three. Try the same answer for a hosted email product, where the supplier maintains the application and its runtime.',
+        'An organization with a private server room must plan for heat and power loss. A tenant buying a public cloud service relies on the operator for those building services.',
+      ],
       explain:
-        'The responsibility matrix moves the operating system, runtime and application between the parties depending on the model, but data, identities and configuration are always the customer duty. Operating system and runtime maintenance is the tempting answer because it belongs to the customer in IaaS, yet it shifts to the provider in PaaS, SaaS and serverless.',
+        'Use a hosted payroll service as the test case. The provider runs the software, but the employer still decides which records belong there, who can view them and how its tenant is configured.',
     },
     {
       id: 'sp3m1q3',
@@ -207,8 +213,14 @@ const sp3m1: Module = {
         'Defining the infrastructure as code in versioned templates',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Moving to functions changes who operates the servers. Two teams can still configure those functions differently unless they share a reviewed definition.',
+        'The supplier would manage more of the software. That does not give the customer a version history of how each environment was configured.',
+        'Splitting an application changes the boundaries between components. Each component could still be deployed by hand and end up with different settings.',
+        'A reviewer can compare two revisions before approval. After deployment, the approved revision provides a reference for detecting drift and deciding whether to reverse or accept a change.',
+      ],
       explain:
-        'Infrastructure as code expresses the environment as reviewable, versioned text, which makes deployments repeatable and eliminates configuration drift. Microservices is the tempting distractor because it is also a modernization step, but decomposing an application changes how it is built, not how consistently the infrastructure is provisioned.',
+        'A versioned definition gives reviewers a record of the intended state. Compare deployed resources with that definition to find later changes. A template alone cannot prevent every manual edit.',
     },
     {
       id: 'sp3m1q4',
@@ -222,8 +234,14 @@ const sp3m1: Module = {
         'Templates only affect the environment in which they were first executed',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A template can be valid in its language while expressing the wrong policy. Syntax checks and approval of the intended access are separate reviews.',
+        'One shared definition feeds many deployments. A defect in the common module can therefore explain the same unintended setting in otherwise independent environments.',
+        'Drift means the running state differs from the intended state. Here a server could match the template perfectly and still violate the intended policy.',
+        'A one-off manual change might remain local. The clue is that forty builds use the same module, so its effects can extend beyond the first environment.',
+      ],
       explain:
-        'The strength of IaC, deploying identical environments from one definition, is also its main danger: one bad line becomes forty identical exposures in a single run. Saying that drift prevention stops the mistake from reaching production confuses two ideas, because IaC guarantees that environments match the template, not that the template is correct.',
+        'A repeatable process can repeat a mistake just as faithfully as a good decision. Check which environments actually used the affected revision and whether their settings differ.',
     },
     {
       id: 'sp3m1q5',
@@ -237,8 +255,14 @@ const sp3m1: Module = {
         'The function requires a dedicated hypervisor that the team must harden',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A managed function service takes care of the underlying operating system. Maintaining a custom application dependency is a different responsibility that can remain with the developer.',
+        'Some platforms support monitoring extensions. Installing a traditional host agent for each invocation assumes control of a persistent machine that the service may never expose.',
+        'A daily report might only read one dataset. Permission to modify every dataset would grant the function authority beyond its purpose, even if it runs for only a second.',
+        'A dedicated host may matter when choosing infrastructure. Here the team has moved a job to a managed function and does not administer its virtualization layer.',
+      ],
       explain:
-        'Serverless removes the servers, so what remains under customer control is the code and the identity the function assumes, and an execution role granted more rights than needed converts any code weakness into wide data access. Building a patching schedule is the classic trap answer, since the provider maintains the operating system and runtime for serverless workloads.',
+        'The provider still operates servers. The application team decides what the function may do when it runs. Match the permissions of its execution role to its actual task.',
     },
     {
       id: 'sp3m1q6',
@@ -252,8 +276,14 @@ const sp3m1: Module = {
         'Microservices remove the need for authentication, since the API gateway validates every user once',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Separating booking from billing helps if their permissions are separate too. Each new service boundary also requires a way to verify the caller and decide which operations it may request.',
+        'Counting lines of code misses the number of interfaces and the privileges shared between components. Several small services with the same broad access can have a large combined impact.',
+        'A private network can limit connectivity. It cannot tell the billing service which other service is making a particular request or whether that request is permitted.',
+        'The gateway sees incoming traffic. When one service calls another later, the receiving service may still need an independent authorization decision.',
+      ],
       explain:
-        'Independent services reduce the blast radius of a single compromise, yet every internal function call becomes a network API that must be authenticated and monitored. Trusting east-west traffic because it stays internal is exactly the assumption that lets an attacker pivot freely once inside, which is why service-to-service authentication is required.',
+        'A smaller service can have narrower permissions and a smaller failure boundary. Calls between services also introduce interfaces where identity and access must be checked.',
     },
     {
       id: 'sp3m1q7',
@@ -267,8 +297,14 @@ const sp3m1: Module = {
         'Loss of data sovereignty over the analytics dataset',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Lock-in concerns the cost or difficulty of changing suppliers. This audit could find the same discrepancy even if the applications were easy to move.',
+        'The internal domain and the cloud tenant enforce different requirements. Check which system makes each sign-in decision and test the effective policy in both places.',
+        'A change to the virtualization layer could affect workloads, but the evidence here concerns which identity checks a person must pass.',
+        'Questions of sovereignty concern the legal authority over data. The finding gives no information about where records are held or which jurisdiction governs them.',
+      ],
       explain:
-        'A hybrid environment has two management planes with their own identity models, and security depends on applying equivalent policy in both, which is precisely what failed here. Vendor lock-in is a real hybrid concern but describes difficulty leaving a provider, not a gap between the rules enforced on each side.',
+        'Compare what the same employee must do to sign in to each environment. A written company policy has little effect on a tenant where the requirement is never applied.',
     },
   ],
 };
