@@ -162,7 +162,7 @@ export default function CardsPage() {
         </div>
         <button
           onClick={() => setQueue(null)}
-          className="mt-4 text-xs text-slate-400 hover:text-slate-300"
+          className="mt-4 min-h-11 px-2 text-sm text-slate-300 hover:text-slate-100"
         >
           ← Salir de la sesión
         </button>

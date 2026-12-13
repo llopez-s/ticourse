@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useToasts, type ToastMsg } from '../lib/store';
 
 const STYLES: Record<ToastMsg['kind'], string> = {
@@ -45,11 +46,26 @@ function Toast({ t, onDone }: { t: ToastMsg; onDone: () => void }) {
   );
 }
 
-export default function Toasts() {
+// Avoid covering the answer, navigation or timer. App provides both slots
+// so the active one can follow the task without shifting it on dismissal.
+export default function Toasts({ after = false }: { after?: boolean }) {
+  const { pathname } = useLocation();
+  const inline = /^\/(cards|learn|lab|supuesto|security)(\/|$)/.test(pathname);
+  if (inline !== after) return null;
+  return <RewardStack inline={inline} />;
+}
+
+function RewardStack({ inline }: { inline: boolean }) {
   const list = useToasts((s) => s.list);
   const remove = useToasts((s) => s.remove);
   return (
-    <div className="toast-stack no-print pointer-events-none fixed bottom-4 right-4 z-50 flex w-80 max-w-[90vw] flex-col gap-2">
+    <div
+      aria-live="polite"
+      aria-relevant="additions text"
+      className={`toast-stack no-print pointer-events-none flex flex-col gap-2 ${inline
+        ? 'mx-auto max-w-xl empty:hidden mt-4'
+        : 'fixed bottom-4 right-4 z-50 w-80 max-w-[90vw]'}`}
+    >
       {list.map((t) => (
         <Toast key={t.id} t={t} onDone={() => remove(t.id)} />
       ))}
