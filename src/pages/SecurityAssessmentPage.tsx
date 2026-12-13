@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { EXAM_FORMS } from '../data/security/exams';
 import { FOUNDATION_EXIT } from '../data/security/foundations';
@@ -30,11 +30,41 @@ export default function SecurityAssessmentPage() {
         return; const tick = () => setNow(Date.now()); const timer = setInterval(tick, 1000); document.addEventListener('visibilitychange', tick); return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); }; }, [active]);
     useEffect(() => { if (!attempt || !active || !form || now < attempt.deadline || attempt.revision !== form.revision)
         return; update(s => ({ ...s, attempts: s.attempts.map(a => a.id === attempt.id ? finishLearningAttempt(a, form, now) : a) })); }, [attempt, active, form, now, update]);
+    const toolbar = useRef<HTMLDivElement>(null);
+    const itemHeader = useRef<HTMLDivElement>(null);
     const question = useRef<HTMLDivElement>(null);
+    // The mobile header and the exam clock can both wrap. Reserve their
+    // actual heights for native keyboard scrolling as well as item changes.
+    useLayoutEffect(() => {
+        if (!attempt) return;
+        const header = document.querySelector('header');
+        const bar = toolbar.current;
+        const root = document.documentElement;
+        const previous = root.style.scrollPaddingTop;
+        const measure = () => {
+            const top = header?.offsetHeight ?? 0;
+            if (bar) {
+                bar.style.top = top + 'px';
+                bar.style.position = top + bar.offsetHeight < window.innerHeight / 2 ? 'sticky' : 'static';
+            }
+            const clock = bar?.style.position === 'sticky' ? bar.offsetHeight : 0;
+            root.style.scrollPaddingTop = (top + clock + 12) + 'px';
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        if (header) observer.observe(header);
+        if (bar) observer.observe(bar);
+        window.addEventListener('resize', measure);
+        return () => {
+            root.style.scrollPaddingTop = previous;
+            observer.disconnect();
+            window.removeEventListener('resize', measure);
+        };
+    }, [attempt?.id, active]);
     useEffect(() => {
         const legend = question.current?.querySelector('legend');
         legend?.focus({ preventScroll: true });
-        legend?.scrollIntoView({ block: 'start' });
+        itemHeader.current?.scrollIntoView({ block: 'start' });
     }, [attempt?.id, index]);
     if (!form)
         return <Panel>Evaluación no encontrada. <Link to="/security/study?view=exam">Ver formas disponibles</Link></Panel>;
@@ -58,9 +88,9 @@ export default function SecurityAssessmentPage() {
     return <div><Link className="text-cyan-300 underline" to="/security/study?view=exam">← Evaluaciones y evidencias</Link><PageTitle kicker={finished ? 'Revisión explicada en español' : 'Evaluación en curso'} title={form.title} sub={finished ? `${attempt.overall === undefined ? 'Sin nota' : `${Math.round(attempt.overall)}%`} · ${attempt.exposedBefore ? 'repetición' : 'primera exposición'}${attempt.helps.length ? ' · con ayudas' : ''}${attempt.imported ? ' · importado como práctica' : ''}` : `${form.items.length} elementos · ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')} restantes`}/>
     {storageError ? <p className="mb-4 text-amber-200" role="alert">{storageError}</p> : null}
     {attempt.revision !== form.revision ? <Panel>El contenido de este intento pertenece a otra revisión. Su historial se conserva; comienza un intento de la versión actual para practicar.<button className={`${learningButton} ml-3`} onClick={start}>Nueva versión</button></Panel> : <>
-    {finished ? <Panel className="mb-5"><div className="flex flex-wrap gap-4 text-sm text-slate-300">{Object.entries(attempt.domains ?? {}).map(([d, v]) => <p key={d}>Dominio {d}: <strong className="text-slate-100">{Math.round(v)}%</strong></p>)}{attempt.practical !== undefined ? <p>Práctico: <strong>{Math.round(attempt.practical)}%</strong></p> : null}</div><p className="mt-3 text-xs text-slate-400">Estos porcentajes describen este intento; no equivalen a puntos del examen oficial. Cada PBQ aporta un elemento normalizado y ofrece crédito parcial por criterios.</p><button className={`${learningButton} mt-4`} onClick={start}>{running ? 'Volver al intento en curso' : 'Repetir para practicar'}</button></Panel> : <div className="sticky top-16 z-10 mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-cyan-500/40 bg-ink-950/95 p-3"><span className="font-mono text-lg text-cyan-200" aria-label="Tiempo restante">{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</span><span className="text-xs text-slate-400">{answered.size}/{form.items.length} con respuesta</span><button className={`${learningButton} ml-auto`} onClick={help}>{attempt.helps.length ? 'Ayuda registrada' : 'He consultado ayuda'}</button></div>}
+    {finished ? <Panel className="mb-5"><div className="flex flex-wrap gap-4 text-sm text-slate-300">{Object.entries(attempt.domains ?? {}).map(([d, v]) => <p key={d}>Dominio {d}: <strong className="text-slate-100">{Math.round(v)}%</strong></p>)}{attempt.practical !== undefined ? <p>Práctico: <strong>{Math.round(attempt.practical)}%</strong></p> : null}</div><p className="mt-3 text-xs text-slate-400">Estos porcentajes describen este intento; no equivalen a puntos del examen oficial. Cada PBQ aporta un elemento normalizado y ofrece crédito parcial por criterios.</p><button className={`${learningButton} mt-4`} onClick={start}>{running ? 'Volver al intento en curso' : 'Repetir para practicar'}</button></Panel> : <div ref={toolbar} className="z-10 mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-cyan-500/40 bg-ink-950/95 p-3"><span className="font-mono text-lg text-cyan-200" aria-label="Tiempo restante">{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</span><span className="text-xs text-slate-400">{answered.size}/{form.items.length} con respuesta</span><button className={`${learningButton} ml-auto`} onClick={help}>{attempt.helps.length ? 'Ayuda registrada' : 'He consultado ayuda'}</button></div>}
     <details className="mb-5" open={finished}><summary className="cursor-pointer text-sm font-semibold text-cyan-200">{finished ? 'Revisar resultados por elemento' : 'Navegar y revisar preguntas marcadas'}</summary><nav aria-label="Elementos de la evaluación" className="mt-3 flex flex-wrap gap-2">{form.items.map((q, i) => <button key={q.id} className={`min-w-10 rounded-lg border px-2 py-2 text-xs ${i === selected ? 'border-cyan-300 bg-cyan-950 text-cyan-100' : attempt.flagged.includes(q.id) ? 'border-amber-400 text-amber-100' : 'border-ink-600 text-slate-300'}`} aria-label={`Elemento ${i + 1}${attempt.flagged.includes(q.id) ? ' marcado' : ''}${answered.has(q.id) ? ' respondido' : ''}`} aria-current={i === selected ? 'step' : undefined} onClick={() => { setIndex(i); setConfirmFinish(false); }}>{i + 1}{attempt.flagged.includes(q.id) ? ' ★' : answered.has(q.id) ? ' ·' : ''}</button>)}</nav></details>
-    <Panel><div className="mb-4 flex items-center justify-between gap-4"><span className="font-mono text-xs text-cyan-400">{selected + 1}/{form.items.length} · {item.kind === 'pbq' ? 'PBQ' : item.kind === 'multiple' ? 'MULTIPLE SELECT' : 'SINGLE SELECT'}</span>{!finished ? <button className="min-h-10 text-sm text-amber-200 underline" onClick={flag}>{attempt.flagged.includes(item.id) ? 'Quitar marca' : 'Marcar para revisar'}</button> : null}</div><div ref={question} className="min-w-0 [overflow-wrap:anywhere]"><LearningItemInput key={`${attempt.id}-${item.id}`} item={item} answer={answer} onChange={change} disabled={locked} shuffleSeed={attempt.id} language={form.id === 'foundation-exit' ? 'es' : 'en'}/></div>{finished ? <LearningFeedback item={item} answer={answer}/> : null}</Panel>
+    <Panel><div ref={itemHeader} className="mb-4 flex items-center justify-between gap-4"><span className="font-mono text-xs text-cyan-400">{selected + 1}/{form.items.length} · {item.kind === 'pbq' ? 'PBQ' : item.kind === 'multiple' ? 'MULTIPLE SELECT' : 'SINGLE SELECT'}</span>{!finished ? <button className="min-h-10 text-sm text-amber-200 underline" onClick={flag}>{attempt.flagged.includes(item.id) ? 'Quitar marca' : 'Marcar para revisar'}</button> : null}</div><div ref={question} className="min-w-0 [overflow-wrap:anywhere]"><LearningItemInput key={`${attempt.id}-${item.id}`} item={item} answer={answer} onChange={change} disabled={locked} shuffleSeed={attempt.id} language={form.id === 'foundation-exit' ? 'es' : 'en'}/></div>{finished ? <LearningFeedback item={item} answer={answer}/> : null}</Panel>
     <div className="my-5 flex flex-wrap gap-3"><button className={learningButton} disabled={selected === 0} onClick={() => { setIndex(i => i - 1); setConfirmFinish(false); }}>Anterior</button><button className={learningButton} disabled={selected === form.items.length - 1} onClick={() => { setIndex(i => i + 1); setConfirmFinish(false); }}>Siguiente</button>{!finished ? <button className={`${learningButton} ml-auto`} onClick={() => setConfirmFinish(true)}>Preparar entrega</button> : null}</div>
     {confirmFinish && !finished ? <Panel className="border-amber-500/40"><p className="text-sm text-slate-300">Al entregar se revelará la corrección. Los elementos sin respuesta puntúan cero. Si has usado ayuda externa, regístrala antes de entregar.</p><div className="mt-4 flex flex-wrap gap-3"><button className={learningButton} onClick={help}>Registrar ayuda externa</button><button className={learningButton} onClick={finish}>Entregar y ver corrección</button><button className={learningButton} onClick={() => setConfirmFinish(false)}>Seguir revisando</button></div></Panel> : null}
     </>}
