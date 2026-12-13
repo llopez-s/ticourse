@@ -419,3 +419,26 @@ Se ajustaron los grupos del panel y el contraste, la cabecera deja de fijarse si
 734 pruebas y una omitida, TypeScript y build correctos. SHA-256 de 275 recursos idénticos entre public y dist. Con Playwright y axe-core externos, scripts/check-reading-access.cjs recorre 24 vistas, tres itinerarios por dos anchuras por cuatro páginas. Cero infracciones devueltas por axe a tamaño ordinario en la muestra y anchura de documento ajustada al duplicar la letra. scripts/check-zoom.cjs usa una extensión temporal y comprueba zoom real 2 en ocho rutas, 1366 × 768 pasa a 683 × 384. scripts/check-assessment.cjs recorre PBQ, selección única y múltiple del formulario A en siete anchos y comprueba la primera línea con elementFromPoint. scripts/check-practice.cjs cubre cuatro rutas por siete anchos con ensayo de clic y dos tamaños con axe. Lectura, cuaderno y quiz común pasaron 21 casos cada uno durante el lote.
 
 Se inspeccionaron árbol accesible, idioma, teclado y foco. No había NVDA ni lector activo en la sesión. Narrador de Windows está disponible en el escritorio compartido, sin una sesión auditiva aislada. Quedan pendientes voz real, cambios de pronunciación, teclado virtual físico, avisos transitorios simultáneos y formularios B y C. No inferir conformidad completa de estas muestras.
+
+### De SY0-701 a SY0-801 · octava entrega
+
+La PR #195 superó el despliegue y las pruebas de producción de zoom nativo, texto ampliado, axe, prácticas y simulacro. scripts/check-switch.cjs comprobó en Pages que tras visitar una lectura antigua y cambiar de itinerario por teclado se conserva una convalidación de 93, una nota de 86 y la lección completada. Al recargar se ofrece la tercera lección en los siete anchos.
+
+Se incorpora el ejercicio de documentación, valoración y seguimiento contractual al final de sp7m7 sin modificar el vídeo ni los bloques históricos. El [informe](informe-alertopolis-2026-12-13.md) detalla las fuentes, fechas y la clasificación de los 27 objetivos. [Móvil](lectura-local/case801-390.png) y [escritorio](lectura-local/case801-1366.png). TypeScript, build, 735 pruebas y una omitida. scripts/check-lessons.cjs con CASE801=1 comprueba las 110 rutas a 320 px y el nuevo caso en siete tamaños. Se conserva la separación con el quiz calificable y el programa principal.
+
+### Comparación de cierre
+
+[Datos de las doce parejas adicionales](lectura-local/mediciones-finales.jsonl). Mismos parámetros y alternancia que en el lote de búsqueda. Dos directorios de build, base histórica y versión con todos los cambios. La comparación agrega los costes de los distintos lotes y se mantiene separada de las doce parejas anteriores. Tiempos en ms, mediana / p75 / rango / rango intercuartílico. La última columna suma duraciones por ejecución. El JSONL incluye nombres de módulos y tareas individuales.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 12 | 273520 | 874774 | 7 | 2570.5/2724/1589–2755/840 | 381/464/201–554/230 | 128/131/81–180/49 | 726.5/861/346–948/359 |
+| exam | Nueva | 12 | 284781 | 908896 | 8 | 2288.5/2504/1655–2893/408 | 415.5/458/149–511/209 | 119/139/80–191/57 | 671/743/287–882/189 |
+| quiz/op1m1 | Base | 12 | 139662 | 433245 | 7 | 2239.5/2653/1537–2729/695 | 130/134/76–177/24 | 139/156/98–248/52 | 407/464/265–637/146 |
+| quiz/op1m1 | Nueva | 12 | 142803 | 441495 | 8 | 2121.5/2529/1582–2863/607 | 126.5/140/99–172/26 | 145.5/163/97–194/49 | 423/466/256–638/152 |
+| search | Base | 12 | 459587 | 1558868 | 5 | 2405.5/2527/1757–2743/426 | 804/831/287–989/341 | 132.5/147/72–185/62 | 987/1087/459–1162/345 |
+| search | Nueva | 12 | 461341 | 1563669 | 5 | 2223/2577/1578–2786/818 | 693.5/779/269–928/292 | 128/158/62–213/77 | 797.5/920/254–1128/508 |
+| cards | Base | 12 | 369782 | 1084420 | 4 | 2196.5/2435/1415–3022/732 | 218/283/172–438/106 | 187/210/98–369/96 | 630/762/268–919/349 |
+| cards | Nueva | 12 | 371369 | 1088835 | 4 | 2404/2610/1281–2732/795 | 227.5/246/136–276/85 | 181.5/231/102–262/116 | 661.5/798/239–823/370 |
+| glossary | Base | 12 | 369205 | 1082661 | 4 | 2948/3825/1621–4933/1855 | 611/1172/198–1774/903 | 112/197/70–258/107 | 732/747/264–1487/353 |
+| glossary | Nueva | 12 | 370794 | 1087076 | 4 | 3295/3374/1866–4169/1192 | 1188.5/1707/133–1961/1439 | 181/214/66–287/130 | 753.5/810/301–1268/253 |
