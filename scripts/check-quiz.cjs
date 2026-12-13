@@ -53,6 +53,11 @@ async function task(browser, base, track, id, width) {
   await enter(comparison.locator('summary'));
   assert.equal(await comparison.locator('li').count(), 4);
   assert.equal(await comparison.locator('ul').getAttribute('lang'), lang);
+  if (process.env.SHOTS && [390,1366].includes(width)) {
+    await comparison.evaluate(el => el.scrollIntoView({block:'center'}));
+    await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+track+'-review-'+width+'.png'});
+  }
+  await fits();
   await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
   await page.waitForURL('**/learn/' + id);
   await page.reload({waitUntil:'domcontentloaded'});
