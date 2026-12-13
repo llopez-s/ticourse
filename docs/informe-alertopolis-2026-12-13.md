@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 274 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y ofrece repasos cortos. La cobertura de explicaciones específicas aumenta en 287 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,9 +48,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 9, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 36, 70, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 30, 63, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 181 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 161 de Redes sin explicación por alternativa. Prioridad editorial para Redes S4 y S5 y para GCTI S3 y S2. Las 168 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -97,6 +97,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Redes de operador | [#209](https://github.com/llopez-s/ticourse/pull/209) | [e28dfde4](https://github.com/llopez-s/ticourse/commit/e28dfde4) | [49149765373](https://github.com/llopez-s/ticourse/actions/runs/49149765373) |
 | Referencias del banco | [#210](https://github.com/llopez-s/ticourse/pull/210) | [6224107b](https://github.com/llopez-s/ticourse/commit/6224107b) | [49150662481](https://github.com/llopez-s/ticourse/actions/runs/49150662481) |
 | Atribución y confianza | [#211](https://github.com/llopez-s/ticourse/pull/211) | [e57d7617](https://github.com/llopez-s/ticourse/commit/e57d7617) | [49152091150](https://github.com/llopez-s/ticourse/actions/runs/49152091150) |
+| Orden de reintento | [#212](https://github.com/llopez-s/ticourse/pull/212) | [18462993](https://github.com/llopez-s/ticourse/commit/18462993) | [49154578116](https://github.com/llopez-s/ticourse/actions/runs/49154578116) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -162,7 +163,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 181 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 168 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -171,7 +172,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #211 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #212 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -336,3 +337,13 @@ La PR #211 completó los 14 recorridos de atribución en Pages. Al probar dos in
 El quiz común ahora vuelve a barajar las alternativas al reintentar. Una combinación particular puede repetirse por azar. En la corrección se mantiene el orden que el alumno acaba de ver. Se siguen usando los índices originales para guardar el error y puntuar. Las fórmulas, los enunciados, los identificadores, las respuestas aceptadas y los datos históricos se mantienen. El cambio reduce la posibilidad de usar la posición como atajo sistemático. Falta medir con personas si mejora el recuerdo.
 
 En la muestra local cambiaron de orden 25 de 25 preguntas y se mantuvo el orden en las 46 comparaciones. [Pregunta de Redes](lectura-local/order-op2m4.png) · [Comparación del mismo intento](lectura-local/order-review-op2m4.png).
+
+## Security+ · Nube y automatización
+
+La PR #212 superó la prueba de reintentos en Pages con cambios de orden en 25/25 preguntas y correspondencia en las 46 comparaciones. Se verificaron 21 recorridos del quiz y 21 del cuaderno, un Sprint con 40 omisiones y sesiones de 3, 5 y 10. En la primera ejecución del quiz se agotaron 15 segundos esperando el control de respuesta de Redes a 320 px. Pasó la matriz al repetirla con ese mismo límite. Otras tres repeticiones por itinerario a 320 px tampoco reprodujeron el fallo ni registraron errores de página o peticiones fallidas. La causa inicial queda sin determinar.
+
+La siguiente revisión sustituye 13 correcciones genéricas de Security+ y añade 52 explicaciones por alternativa. Los dos quizzes cubiertos suman 14 preguntas y una de ellas ya tenía correcciones específicas. Quedan 168 de las 306 preguntas señaladas inicialmente, con 30 pendientes en arquitectura y 63 en operaciones.
+
+En el caso de las plantillas, el alumno puede distinguir un servidor que concuerda con una definición errónea de otro que se ha desviado de una definición correcta. En el caso de la automatización se distingue entre observar una desviación y cambiar el resultado.
+
+[Nube en móvil](lectura-local/sp3m1-review-390.png) · [Automatización en escritorio](lectura-local/sp4m9-review-1366.png).

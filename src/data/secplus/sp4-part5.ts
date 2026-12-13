@@ -165,8 +165,14 @@ const sp4m9: Module = {
         'It guarantees that no vulnerabilities will be found in future scans',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Faster builds may save staff time. Licensing depends on the agreement and the units being charged for, even when every installation is identical.',
+        'The template describes the starting point. A later manual change can still move a server away from that baseline.',
+        'If ten technicians used to interpret one instruction differently, applying one reviewed definition gives all ten builds the same starting rule. A mistake in that definition would also be repeated.',
+        'A future review may identify a new problem in software that was approved at build time. Repeatability cannot guarantee that a baseline will remain adequate.',
+      ],
       explain:
-        'The core security value of automation is consistency: every system is built identically from the approved baseline, so the variation that manual builds introduce disappears. Removing the need to monitor is the tempting distractor because automation does reduce workload, but a consistent build says nothing about what happens after deployment, and monitoring for drift and new threats is still required.',
+        'Follow the first hour of a new server. Applying the same approved baseline removes variation caused by technicians skipping different checklist items. Later changes still need monitoring.',
     },
     {
       id: 'sp4m9q2',
@@ -180,8 +186,14 @@ const sp4m9: Module = {
         'A backup copy of orchestration scripts kept in a separate repository',
       ],
       answer: 0,
+      choiceExplanations: [
+        'For example, a workflow can refuse a request outside the permitted regions or return a resource to an approved state. In both cases the policy changes what happens.',
+        'The literal meaning is useful for imagining a boundary. In this context that boundary applies to automated decisions, while a rack barrier limits physical access.',
+        'A report can support a detective guardrail in a broader framework. The wording here gives no automatic response, which makes the enforcement example the stronger match among these choices.',
+        'Keeping a separate copy helps recover lost scripts. It does not evaluate whether an action proposed by a running script fits the approved policy.',
+      ],
       explain:
-        'Guard rails are preventive automated controls: they block a non-compliant configuration from taking effect, or roll it back automatically when it appears. The scheduled violation report is the tempting distractor because it addresses the same standards, but it is a detective control that only tells you about the problem after the insecure configuration has been live.',
+        'Look for a policy that affects what an automated workflow may do. This example emphasizes enforcement. Some frameworks also use the term guardrail for controls that only detect and report deviations.',
     },
     {
       id: 'sp4m9q3',
@@ -195,8 +207,14 @@ const sp4m9: Module = {
         'The platform becomes a single point of failure and a high-value privileged target',
       ],
       answer: 3,
+      choiceExplanations: [
+        'A team might lose practice over time. That longer-term training concern does not account for the immediate dependency shared by all the workflows.',
+        'More automation may change event volume. A capacity problem would need evidence about actual rates and processing limits, which the scenario does not supply.',
+        'Implementation and upkeep cost money. A cost comparison also needs the time saved, the frequency of use and the impact of errors avoided.',
+        'Imagine the platform unavailable on the day a new employee joins and another leaves. Both processes are affected by the same outage, and the platform requires permissions across both.',
+      ],
       explain:
-        'Concentrating provisioning, escalation and containment in one platform means that its outage halts those functions and its compromise grants an attacker broad privileged control, so it needs the protection of a critical, highly privileged system. Cost is the tempting distractor because orchestration does carry real build and maintenance expense, but that is a budgeting concern, and it is not always higher than the manual process for frequent repeatable tasks.',
+        'Several critical workflows now rely on one platform with wide authority. Consider both the work that would stop during an outage and the reach of a mistaken action.',
     },
     {
       id: 'sp4m9q4',
@@ -210,8 +228,14 @@ const sp4m9: Module = {
         'Scaling securely',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A large number of interacting parts can be hard to understand. Even one short script can have this problem when nobody owns it or records why it changed.',
+        'A supported workflow needs an owner, change history and a way to verify continued compatibility. The recurring breakage shows what the team pays for postponing that work.',
+        'The former engineer may once have been the only person with the necessary knowledge. The continuing failures now follow interface changes and missing maintenance, even years after departure.',
+        'Scaling would be the main issue if the nightly run failed as the workload grew. The stated trigger is a change in the external interface.',
+      ],
       explain:
-        'Undocumented, unowned and unmaintained automation is technical debt, and the question of who will keep it working as the environment changes is exactly what ongoing supportability means. Complexity is the tempting distractor because the scripts are certainly hard to work with, but complexity describes an intricate workflow, whereas the defining problem here is abandonment: no owner, no documentation, no maintenance.',
+        'Each change to the vendor interface creates work that nobody has planned or documented. The repeated cost of recovering the original intent is a symptom of accumulated maintenance debt.',
     },
     {
       id: 'sp4m9q5',
@@ -225,8 +249,14 @@ const sp4m9: Module = {
         'Ticket creation, improving employee retention',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Build tests can shorten the time between a code change and feedback to a developer. This clock starts with an account decision in a live system.',
+        'Provisioning prepares resources in a desired state. The goal here concerns an existing user and the duration of continued access.',
+        'Disabling further sign-ins and ending existing access address different parts of the same outcome. The target is a shorter reaction time. Actual enforcement can depend on the application.',
+        'Opening a case quickly improves the record of the event. An open ticket alone leaves the user access decision pending, and retention is unrelated to the 35-minute measure.',
+      ],
       explain:
-        'Cutting access automatically is the enabling and disabling services and access use case, and shortening the gap between detection and containment is exactly the reaction time benefit. Ticket creation is the tempting distractor because a ticket is certainly generated as part of the response, but opening a case does not revoke anything, and employee retention is unrelated to the containment speed being measured here.',
+        'The starting event is confirmation of a problem and the desired outcome is removal of access. Measure the delay until access actually ends, including active sessions, rather than when a ticket opens.',
     },
     {
       id: 'sp4m9q6',
@@ -240,8 +270,14 @@ const sp4m9: Module = {
         'Security groups',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A failed automated check can halt the pipeline before the artifact is promoted. That connection between test result and release eligibility identifies this use case.',
+        'A pipeline may need its own account to run, but creating that account would not evaluate the software being built.',
+        'A failed check might also notify a reviewer. Escalation decides who needs to know, while the build rule decides whether the change can progress.',
+        'A security group controls permitted network traffic in many cloud environments. The release condition here depends on the content of a software change.',
+      ],
       explain:
-        'Running static analysis and dependency checks automatically as part of the build, with the power to fail the release, is the continuous integration and testing use case. Escalation is the tempting distractor because both involve automated decisions inside a workflow, but escalation routes an unattended or worsening incident to the right people, whereas this scenario is about gating software before deployment.',
+        'The key event is a build that cannot proceed to release until checks pass. The check is part of integrating a change, with its result used to enforce the release decision.',
     },
     {
       id: 'sp4m9q7',
@@ -255,8 +291,14 @@ const sp4m9: Module = {
         'Document and stabilise the manual procedure first, then evaluate whether the task is frequent and repeatable enough to justify automating it',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Automation can apply a rule consistently even when the rule is wrong. With no agreed procedure, the team lacks a reliable test for the result.',
+        'Personal copies would preserve the original disagreements in several versions of code. The next regulatory update would have to be interpreted and checked separately in each one.',
+        'An approved calculation may be an excellent candidate for automation even if exceptions still require human review. Regulation alone does not determine suitability.',
+        'Document the common steps and test them against agreed examples. Keeping the changing rules distinct from the stable steps makes future reviews easier.',
+      ],
       explain:
-        'Automation pays off on frequent, repeatable, well-defined tasks, so the correct sequence is to stabilise and document the procedure before deciding whether the build and maintenance cost is justified. Automating immediately is the tempting distractor because consistency is indeed the main benefit of automation, but encoding an undefined and constantly changing process just produces brittle scripts that become technical debt.',
+        'Ask two analysts to reconcile the same sample and explain any differences. Agree on the expected outcome, exceptions and owner before encoding the stable steps.',
     },
   ],
 };
