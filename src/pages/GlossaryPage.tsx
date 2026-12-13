@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { isOptionalSection, sectionById } from '../data/courseProgress';
 import { GLOSSARY_BY_TRACK } from '../data/studyAids';
 import { PageTitle } from '../components/Bits';
@@ -8,10 +8,23 @@ import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
   const [params, setParams] = useSearchParams();
+  const action = useNavigationType();
   const query = params.get('q') ?? '';
+  const [inputValue, setInputValue] = useState(query);
   const [filter, setFilter] = useState<string | null>(null);
   const track = useTrackCatalog();
   const glossary = GLOSSARY_BY_TRACK[track.id];
+
+  // Preserve keystrokes while the router applies URL replacements in a transition.
+  // Links and browser history still supply the query when navigating to this page.
+  useEffect(() => {
+    if (action !== 'REPLACE') setInputValue(query);
+  }, [action, query]);
+
+  const updateQuery = (value: string) => {
+    setInputValue(value);
+    setParams(value ? { q: value } : {}, { replace: true });
+  };
 
   const entries = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -41,8 +54,8 @@ export default function GlossaryPage() {
         />
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <input
-            value={query}
-            onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+            value={inputValue}
+            onChange={(event) => updateQuery(event.currentTarget.value)}
             placeholder="Buscar término…"
             aria-label="Buscar término en el glosario"
             className="w-56 rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-cyan-400"
@@ -74,7 +87,7 @@ export default function GlossaryPage() {
           </button>
         </div>
         <div role="status" className="mb-4 text-xs text-slate-400">
-          {entries.length} términos
+          {entries.length} {entries.length === 1 ? 'término' : 'términos'}
         </div>
       </div>
 
