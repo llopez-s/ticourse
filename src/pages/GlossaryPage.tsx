@@ -26,17 +26,50 @@ export default function GlossaryPage() {
     setParams(value ? { q: value } : {}, { replace: true });
   };
 
+  const sorted = useMemo(
+    () => [...glossary].sort((a, b) => a.term.localeCompare(b.term)),
+    [glossary],
+  );
   const entries = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return glossary.filter(
+    return sorted.filter(
       (e) =>
         (!filter || e.sectionId === filter) &&
         (!q ||
           e.term.toLowerCase().includes(q) ||
           (e.ca ?? '').toLowerCase().includes(q) ||
           e.def.toLowerCase().includes(q)),
-    ).sort((a, b) => a.term.localeCompare(b.term));
-  }, [query, filter, glossary]);
+    );
+  }, [query, filter, sorted]);
+
+  // A keystroke updates inputValue before the router commits the query.
+  // Keep the existing tree for that render, including the complete print index.
+  const cards = useMemo(() => entries.map((e) => {
+    const sec = sectionById(e.sectionId);
+    return (
+      <div
+        key={e.term}
+        className="rounded-lg border border-ink-700 bg-ink-900 px-4 py-2.5 [overflow-wrap:anywhere] print:break-inside-avoid print:rounded-none print:border-x-0 print:border-t-0 print:px-0"
+      >
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="font-semibold text-cyan-300 print:text-black">
+            {e.term}
+          </span>
+          {e.ca ? (
+            <span lang="ca" className="text-xs text-slate-400 print:text-black">
+              cat. {e.ca}
+            </span>
+          ) : null}
+          <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-500">
+            S{sec?.num}
+          </span>
+        </div>
+        <p className="mt-0.5 text-sm leading-relaxed text-slate-300">
+          {e.def}
+        </p>
+      </div>
+    );
+  }), [entries]);
 
   return (
     <div className="print-area">
@@ -58,7 +91,7 @@ export default function GlossaryPage() {
             onChange={(event) => updateQuery(event.currentTarget.value)}
             placeholder="Buscar término…"
             aria-label="Buscar término en el glosario"
-            className="w-56 rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-200 placeholder-slate-500 outline-none focus:border-cyan-400"
+            className="w-56 min-w-0 max-w-full rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-200 placeholder-slate-400 outline-none focus:border-cyan-400"
           />
           <button
             aria-pressed={filter === null}
@@ -104,32 +137,7 @@ export default function GlossaryPage() {
         </p>
       )}
       <div className="space-y-2">
-        {entries.map((e) => {
-          const sec = sectionById(e.sectionId);
-          return (
-            <div
-              key={e.term}
-              className="rounded-lg border border-ink-700 bg-ink-900 px-4 py-2.5 [overflow-wrap:anywhere] print:break-inside-avoid print:rounded-none print:border-x-0 print:border-t-0 print:px-0"
-            >
-              <div className="flex items-baseline gap-2">
-                <span className="font-semibold text-cyan-300 print:text-black">
-                  {e.term}
-                </span>
-                {e.ca ? (
-                  <span lang="ca" className="text-xs text-slate-400 print:text-black">
-                    cat. {e.ca}
-                  </span>
-                ) : null}
-                <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-500">
-                  S{sec?.num}
-                </span>
-              </div>
-              <p className="mt-0.5 text-sm leading-relaxed text-slate-300">
-                {e.def}
-              </p>
-            </div>
-          );
-        })}
+        {cards}
       </div>
     </div>
   );
