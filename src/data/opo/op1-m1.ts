@@ -230,6 +230,12 @@ El último fragmento es el único con MF = 0 y desplazamiento distinto de 0.`,
         'MAC de la puerta de enlace e IP de la puerta de enlace',
         'MAC de difusión e IP del servidor',
       ],
+      choiceExplanations: [
+        'La puerta de enlace recibe la trama y el servidor es el destino IP. Repasa la diferencia entre salto y destino.',
+        'La MAC del servidor serviría en la misma red local. Compara los primeros 24 bits de las dos IP.',
+        'Cambiar la IP al valor de la puerta de enlace dirigiría el paquete al propio router. Solo necesitas su MAC para este salto.',
+        'La difusión permite preguntar por la MAC mediante ARP. Distingue esa consulta de la trama de datos posterior.',
+      ],
       answer: 0,
       explain:
         'Con máscara /24, 10.20.72.10 no pertenece a la subred 10.20.10.0, así que el puesto entrega la trama a su puerta de enlace: MAC de destino la del encaminador e IP de destino la del servidor, que no cambia en todo el trayecto. La opción con la MAC del servidor tienta porque sería la correcta si ambos equipos estuvieran en la misma subred. La MAC de difusión solo se usa en la petición ARP previa, no en el paquete de datos.',

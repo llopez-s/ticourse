@@ -19,7 +19,7 @@ async function task(browser, base, track, id, width) {
   await page.goto(base, { waitUntil: 'domcontentloaded' });
   await enter(link('learn/' + id));
   const section = id.split('m')[0];
-  await enter(page.locator('main a[href="#/section/' + section + '"]').last());
+  await enter(page.locator('main a.font-mono[href="#/section/' + section + '"]').last());
   await enter(link('quiz/' + id));
   const lang = track === 'opo' ? 'es' : 'en';
   let count = 0;
@@ -36,7 +36,7 @@ async function task(browser, base, track, id, width) {
     if ((await group.innerText()).includes('Incorrecto')) assert.match(await group.innerText(), /Correcta:/);
     await fits();
     if (count === 1 && [320,390].includes(width) && process.env.SHOTS)
-      await page.screenshot({path: process.env.SHOTS + '/' + track + width + '.png'});
+      await page.screenshot({animations:'disabled',path: process.env.SHOTS + '/' + track + width + '.png'});
     await page.keyboard.press('Tab');
     const next = await page.locator(':focus').innerText();
     assert.match(next, /Siguiente|Ver resultado/);
@@ -46,10 +46,14 @@ async function task(browser, base, track, id, width) {
   }
   await page.locator('h2:focus').waitFor();
   await fits();
+  const comparison = page.locator('main details').first();
+  await enter(comparison.locator('summary'));
+  assert.equal(await comparison.locator('li').count(), 4);
+  assert.equal(await comparison.locator('ul').getAttribute('lang'), lang);
   await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
   await page.waitForURL('**/learn/' + id);
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.locator('main a[href="#/section/' + section + '"]').last().waitFor();
+  await page.locator('main a.font-mono[href="#/section/' + section + '"]').last().waitFor();
   await fits();
   const best = await page.evaluate(() => JSON.parse(localStorage.getItem('intelforge-v1')).state.quizBest);
   assert.equal(best.s2m1, 87);

@@ -2,7 +2,7 @@ import type { Module } from '../../lib/types';
 
 /**
  * sp7m5 — Código, repositorios y credenciales.
- * Complemento opcional del borrador de objetivos SY0-801 (v2.0): 2.4, 4.1, 4.5 y 3.2.
+ * Complemento opcional del documento de objetivos SY0-801 (v2.0): 2.4, 4.1, 4.5 y 3.2.
  * Todas las comprobaciones son opcionales; el quiz de la lección no entra en el
  * simulacro del SY0-701.
  * Ejemplos ficticios: ningún valor es una credencial real ni un hecho del canon de Halden.
@@ -33,7 +33,7 @@ export const SP7M5: Module = {
     },
     {
       t: 'p',
-      md: 'No repetimos lo que ya está en el 701. TOC/TOU y malicious update ya los viste en la lección sp2m4 y aquí se repasan con la mirada del código; los buckets públicos y la cadena de suministro están en sp2m5, el ciclo de vida de la identidad, el permission creep y el SSO en sp4m8, y los secretos en infraestructura como código en sp3m1. Aquí nos quedamos con lo que el borrador del 801 nombra de forma explícita y que conviene tener claro.',
+      md: 'No repetimos lo que ya está en el 701. TOC/TOU y malicious update ya los viste en la lección sp2m4 y aquí se repasan con la mirada del código; los buckets públicos y la cadena de suministro están en sp2m5, el ciclo de vida de la identidad, el permission creep y el SSO en sp4m8, y los secretos en infraestructura como código en sp3m1. Aquí nos quedamos con lo que el PDF del 801 nombra de forma explícita y que conviene tener claro.',
     },
     { t: 'h', text: 'Primera mitad: código y repositorios' },
     {
@@ -170,7 +170,7 @@ export const SP7M5: Module = {
     { t: 'h', text: 'Race conditions: TOC/TOU' },
     {
       t: 'p',
-      md: 'Una **race condition** ocurre cuando el resultado depende del orden en que se ejecutan dos operaciones que compiten. La versión que nombra el borrador del 801, y que ya viste en sp2m4, es **time-of-check / time-of-use**: el programa comprueba una condición (**TOC**, time-of-check) y actúa sobre ella un instante después (**TOU**, time-of-use). Si el recurso cambia en ese hueco, la comprobación ya no vale. Piensa en un portero que mira tu entrada, se da la vuelta, y para cuando te deja pasar ya tienes otra entrada en la mano.',
+      md: 'Una **race condition** ocurre cuando el resultado depende del orden en que se ejecutan dos operaciones que compiten. La versión que nombra el PDF del 801, y que ya viste en sp2m4, es **time-of-check / time-of-use**: el programa comprueba una condición (**TOC**, time-of-check) y actúa sobre ella un instante después (**TOU**, time-of-use). Si el recurso cambia en ese hueco, la comprobación ya no vale. Piensa en un portero que mira tu entrada, se da la vuelta, y para cuando te deja pasar ya tienes otra entrada en la mano.',
     },
     {
       t: 'code',
@@ -302,7 +302,7 @@ export const SP7M5: Module = {
     },
     {
       t: 'p',
-      md: 'La última fila es la misma idea trasladada a la nube (en el borrador del 801 el nombre explícito es gMSA): quitar al humano de la gestión del secreto. Una cuenta bien gestionada con permisos excesivos sigue siendo un riesgo, por eso el siguiente tema es el alcance.',
+      md: 'La última fila es la misma idea trasladada a la nube (en el PDF del 801 el nombre explícito es gMSA): quitar al humano de la gestión del secreto. Una cuenta bien gestionada con permisos excesivos sigue siendo un riesgo, por eso el siguiente tema es el alcance.',
     },
     {
       t: 'check',
@@ -327,7 +327,7 @@ export const SP7M5: Module = {
     },
     {
       t: 'p',
-      md: 'El **privilege creep** (también *permission creep*) es la acumulación silenciosa de permisos. Nace de lo cotidiano: alguien cambia de puesto y conserva los accesos del anterior, recibe un permiso temporal para una incidencia y nadie lo retira, o se le añade "por si acaso" a un grupo. Con los años, una cuenta ordinaria acaba reuniendo un poder que nadie aprobó de una sola vez. Es difícil de ver porque cada paso era razonable por separado. En el 701 lo viste en sp4m8 con el nombre de permission creep; el borrador del 801 lo llama privilege creep.',
+      md: 'El **privilege creep** (también *permission creep*) es la acumulación silenciosa de permisos. Nace de lo cotidiano: alguien cambia de puesto y conserva los accesos del anterior, recibe un permiso temporal para una incidencia y nadie lo retira, o se le añade "por si acaso" a un grupo. Con los años, una cuenta ordinaria acaba reuniendo un poder que nadie aprobó de una sola vez. Es difícil de ver porque cada paso era razonable por separado. En el 701 lo viste en sp4m8 con el nombre de permission creep; el PDF del 801 lo llama privilege creep.',
     },
     {
       t: 'table',

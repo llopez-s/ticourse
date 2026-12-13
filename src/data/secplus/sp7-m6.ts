@@ -1,7 +1,7 @@
 import type { Module } from '../../lib/types';
 
 /**
- * sp7m6 — Arquitectura y datos (optional SY0-801 supplement; draft objectives 3.2, 3.3, 3.4).
+ * sp7m6 — Arquitectura y datos (optional SY0-801 supplement; published objectives 3.2, 3.3, 3.4).
  * Original wording; nothing is copied from CompTIA's document. Optional checks only.
  */
 export const SP7M6: Module = {
@@ -10,7 +10,7 @@ export const SP7M6: Module = {
   title: 'Arquitectura y datos',
   minutes: 25,
   objectives: [
-    'Explicar las tres piezas de una Zero Trust architecture que destaca el borrador (user authentication, device management, application access control) y qué protege y qué no cada una',
+    'Explicar las tres piezas de una Zero Trust architecture que destaca el PDF (user authentication, device management, application access control) y qué protege y qué no cada una',
     'Situar Security Service Edge, end-to-end encrypted messaging y out-of-band management dentro de una arquitectura segura, con su límite principal',
     'Distinguir los seis roles de protección de datos (data owner, data custodian, data steward, data operator, data controller, data subprocessor)',
     'Recorrer el data management life cycle y comparar deidentification, data transpose, masking, tokenization, hashing, encryption y obfuscation',
@@ -26,14 +26,14 @@ export const SP7M6: Module = {
     },
     {
       t: 'p',
-      md: 'Los objetivos 3.2, 3.3 y 3.4 del borrador son los de **arquitectura**, **protección de datos** y **resiliencia**. Si has estudiado el Dominio 3 del 701, gran parte te sonará: Zero Trust, VPN, clasificación, backups, RTO. Lo que cambia es el **énfasis** y la lista de nombres. Esta lección recoge solo lo que el borrador pone en primer plano y que conviene mirar con calma, en tres partes: arquitectura, datos y resiliencia. En cada una aparece el mismo ejemplo de fondo: la Autoridad Portuaria de Halden, tratada de forma genérica, sin ningún dato nuevo de su historia.',
+      md: 'Los objetivos 3.2, 3.3 y 3.4 del PDF son los de **arquitectura**, **protección de datos** y **resiliencia**. Si has estudiado el Dominio 3 del 701, gran parte te sonará: Zero Trust, VPN, clasificación, backups, RTO. Lo que cambia es el **énfasis** y la lista de nombres. Esta lección recoge solo lo que el PDF pone en primer plano y que conviene mirar con calma, en tres partes: arquitectura, datos y resiliencia. En cada una aparece el mismo ejemplo de fondo: la Autoridad Portuaria de Halden, tratada de forma genérica, sin ningún dato nuevo de su historia.',
     },
 
     // ---------------------------------------------------------------- Parte 1
     { t: 'h', text: 'Parte 1 · Arquitectura: Zero Trust y comunicación segura' },
     {
       t: 'p',
-      md: 'La **Zero Trust architecture** parte de una idea que ya conoces del 701 (sp1m3): ninguna petición es de confianza por venir de «dentro» de la red; cada acceso se decide con evidencia. El borrador la descompone en tres piezas que conviene tener separadas en la cabeza, porque cada una responde a una pregunta distinta.',
+      md: 'La **Zero Trust architecture** parte de una idea que ya conoces del 701 (sp1m3): ninguna petición es de confianza por venir de «dentro» de la red; cada acceso se decide con evidencia. El PDF la descompone en tres piezas que conviene tener separadas en la cabeza, porque cada una responde a una pregunta distinta.',
     },
     {
       t: 'p',
@@ -41,7 +41,7 @@ export const SP7M6: Module = {
     },
     {
       t: 'p',
-      md: '**Device management** responde a «¿desde qué equipo?». El borrador nombra dos ejes. La **health** (salud) es el estado actual del dispositivo: parches, cifrado de disco, EDR activo, configuración conforme. El **inventory** (inventario) es saber que el dispositivo existe y es nuestro. Protege contra el equipo comprometido o no gestionado que se cuela con credenciales válidas. Su límite es doble: lo que no está en el inventario no se puede evaluar, y la salud se mide en un instante, de modo que un equipo puede comprometerse justo después de pasar la comprobación.',
+      md: '**Device management** responde a «¿desde qué equipo?». El PDF nombra dos ejes. La **health** (salud) es el estado actual del dispositivo: parches, cifrado de disco, EDR activo, configuración conforme. El **inventory** (inventario) es saber que el dispositivo existe y es nuestro. Protege contra el equipo comprometido o no gestionado que se cuela con credenciales válidas. Su límite es doble: lo que no está en el inventario no se puede evaluar, y la salud se mide en un instante, de modo que un equipo puede comprometerse justo después de pasar la comprobación.',
     },
     {
       t: 'p',
@@ -94,7 +94,7 @@ export const SP7M6: Module = {
     { t: 'h', text: 'Parte 2 · Datos: roles, ciclo de vida y técnicas' },
     {
       t: 'p',
-      md: 'En el 701 ya viste owner, custodian y steward (los dos primeros en sp3m6, los tres en sp5m2) y también controller y processor (sp5m2). El borrador del 801 nombra seis roles: owner, custodian, steward, controller, data operator y data subprocessor. El borrador solo da los nombres, sin definir ninguno; owner, custodian, steward y controller tienen un sentido asentado (el que viste en el 701), pero data operator y data subprocessor no aparecían en el 701 y vienen del lenguaje de la protección de datos personales y apuntan a una cadena de responsabilidad que sale de la organización. Una advertencia: los nombres cambian de una norma o empresa a otra, así que usa esta tabla como mapa de preguntas («¿quién decide?», «¿quién opera?», «¿quién responde?») más que como definición legal.',
+      md: 'En el 701 ya viste owner, custodian y steward (los dos primeros en sp3m6, los tres en sp5m2) y también controller y processor (sp5m2). El PDF del 801 nombra seis roles: owner, custodian, steward, controller, data operator y data subprocessor. El PDF solo da los nombres, sin definir ninguno; owner, custodian, steward y controller tienen un sentido asentado (el que viste en el 701), pero data operator y data subprocessor no aparecían en el 701 y vienen del lenguaje de la protección de datos personales y apuntan a una cadena de responsabilidad que sale de la organización. Una advertencia: los nombres cambian de una norma o empresa a otra, así que usa esta tabla como mapa de preguntas («¿quién decide?», «¿quién opera?», «¿quién responde?») más que como definición legal.',
     },
     {
       t: 'table',
@@ -103,14 +103,14 @@ export const SP7M6: Module = {
         ['**Data owner**', 'Él: clasificación, quién accede, cuánto se conserva', 'Delega en otros', 'Ante la organización, de que el dato esté bien gobernado'],
         ['**Data custodian**', 'No decide el qué: aplica lo que fija el owner', 'Almacenamiento, copias, cifrado y accesos concedidos', 'De que los controles técnicos funcionen'],
         ['**Data steward**', 'Definiciones, calidad y reglas de uso del dato', 'Catálogo, metadatos, corrección de errores', 'De que el dato sea coherente y se entienda igual en todas partes'],
-        ['**Data operator**', 'Nada: sigue instrucciones', 'Trata el dato en su trabajo diario, a menudo por cuenta de otro (el borrador no lo define; en algunas normas equivale al processor)', 'De usarlo según las reglas y el procedimiento'],
+        ['**Data operator**', 'Nada: sigue instrucciones', 'Trata el dato en su trabajo diario, a menudo por cuenta de otro (el PDF no lo define; en algunas normas equivale al processor)', 'De usarlo según las reglas y el procedimiento'],
         ['**Data controller**', 'Para qué se tratan los datos personales y con qué medios', 'Directamente o a través de terceros', 'Ante el regulador y las personas afectadas'],
         ['**Data subprocessor**', 'Nada propio: trabaja por encargo de un processor', 'Parte del tratamiento, en nombre del processor que lo contrata', 'Ante el processor que lo contrata, por contrato'],
       ],
     },
     {
       t: 'p',
-      md: 'En Halden, imagina un conjunto de registros de mercancías. La dirección responsable del negocio es el **data owner**; el equipo de infraestructura es el **data custodian** (guarda, copia, cifra); una persona de operaciones que mantiene el catálogo de campos y corrige códigos mal escritos es la **data steward**; el personal de aduanas que introduce declaraciones es **data operator**. El borrador no define este rol: en algunas normas «operator» es sinónimo de processor, y en otras es quien maneja el dato a diario. Si el examen lo define, manda su definición. Si el registro incluye datos de personas, la Autoridad actúa como **data controller**; un proveedor logístico que trata esos datos por encargo es su **processor** (el término del 701), y la empresa de análisis en la nube a la que ese proveedor subcontrata una parte es un **data subprocessor**. La confusión que más se repite en el 701 es esta: el custodian guarda, el steward da sentido, el owner decide.',
+      md: 'En Halden, imagina un conjunto de registros de mercancías. La dirección responsable del negocio es el **data owner**; el equipo de infraestructura es el **data custodian** (guarda, copia, cifra); una persona de operaciones que mantiene el catálogo de campos y corrige códigos mal escritos es la **data steward**; el personal de aduanas que introduce declaraciones es **data operator**. El PDF no define este rol: en algunas normas «operator» es sinónimo de processor, y en otras es quien maneja el dato a diario. Si el examen lo define, manda su definición. Si el registro incluye datos de personas, la Autoridad actúa como **data controller**; un proveedor logístico que trata esos datos por encargo es su **processor** (el término del 701), y la empresa de análisis en la nube a la que ese proveedor subcontrata una parte es un **data subprocessor**. La confusión que más se repite en el 701 es esta: el custodian guarda, el steward da sentido, el owner decide.',
     },
     {
       t: 'check',
@@ -130,7 +130,7 @@ export const SP7M6: Module = {
     { t: 'h', text: 'El ciclo de vida del dato' },
     {
       t: 'p',
-      md: 'El **data management life cycle** del borrador tiene cinco etapas. La utilidad práctica es preguntarse, en cada una, qué se puede romper y qué control lo evita.',
+      md: 'El **data management life cycle** del PDF tiene cinco etapas. La utilidad práctica es preguntarse, en cada una, qué se puede romper y qué control lo evita.',
     },
     {
       t: 'table',
@@ -150,7 +150,7 @@ export const SP7M6: Module = {
     { t: 'h', text: 'Técnicas para proteger el dato' },
     {
       t: 'p',
-      md: 'El borrador nombra ocho técnicas. Cinco las conoces de sp3m6 (masking, hashing, tokenization, encryption y obfuscation); las nuevas en el listado son **filtering**, **deidentification** y **data transpose**. La deidentification quita o altera los identificadores de un conjunto de datos para que no se pueda enlazar con una persona concreta, mediante supresión, generalización (la fecha exacta pasa a «la semana») o sustitución. Su límite es la reidentificación: cruzando datos «anónimos» con otras fuentes, a veces se vuelve a la persona. Sobre el **data transpose**, el documento lo nombra sin definirlo; aquí lo tratamos en su sentido habitual de **reordenar** el contenido (permutar posiciones de caracteres o de campos, o intercambiar filas y columnas) de modo que el original solo se reconstruye con la regla. Si el examen lo define de otra manera, manda su definición. Para ordenar todo, compara por la pregunta que más importa: ¿se puede volver al valor original?',
+      md: 'El PDF nombra ocho técnicas. Cinco las conoces de sp3m6 (masking, hashing, tokenization, encryption y obfuscation); las nuevas en el listado son **filtering**, **deidentification** y **data transpose**. La deidentification quita o altera los identificadores de un conjunto de datos para que no se pueda enlazar con una persona concreta, mediante supresión, generalización (la fecha exacta pasa a «la semana») o sustitución. Su límite es la reidentificación: cruzando datos «anónimos» con otras fuentes, a veces se vuelve a la persona. Sobre el **data transpose**, el documento lo nombra sin definirlo; aquí lo tratamos en su sentido habitual de **reordenar** el contenido (permutar posiciones de caracteres o de campos, o intercambiar filas y columnas) de modo que el original solo se reconstruye con la regla. Si el examen lo define de otra manera, manda su definición. Para ordenar todo, compara por la pregunta que más importa: ¿se puede volver al valor original?',
     },
     {
       t: 'table',
@@ -163,7 +163,7 @@ export const SP7M6: Module = {
         ['**Obfuscation**', 'Hace el dato difícil de entender, sin garantía criptográfica', 'Depende; a menudo sí', 'Disuasión, código, ofuscar campos'],
         ['**Deidentification**', 'Quita o generaliza identificadores', 'Por diseño, no (con riesgo de reidentificación)', 'Compartir datos con investigadores'],
         ['**Data transpose**', 'Reordena el contenido según una regla', 'Sí, si se conoce la regla', 'Capa ligera de ocultación'],
-        ['**Filtering**', 'Deja pasar o retiene datos según criterios (nueva en el listado; el borrador no la define)', 'No aplica', 'Evitar que salgan campos sensibles'],
+        ['**Filtering**', 'Deja pasar o retiene datos según criterios (nueva en el listado; el PDF no la define)', 'No aplica', 'Evitar que salgan campos sensibles'],
       ],
     },
     {
@@ -184,11 +184,11 @@ export const SP7M6: Module = {
     { t: 'h', text: 'Manejo del dato y cumplimiento' },
     {
       t: 'p',
-      md: 'El **data handling** es lo que se hace con el dato en su día a día. **Marking and labeling** pone la clasificación a la vista, en el documento y en sus metadatos, para que las personas y las herramientas de DLP sepan qué hacer sin adivinar. El **geofencing** restringe el acceso o el tratamiento según la ubicación geográfica, por ejemplo bloqueando accesos a un expediente desde fuera de ciertos países. El borrador nombra **data location** y **data placement** sin definirlos; la lectura habitual es esta: la data location es dónde está físicamente el dato, que importa por la jurisdicción y las normas de residencia, y la data placement, en qué sistema, zona o nivel de almacenamiento se coloca dentro de esa ubicación, de modo que el dato más sensible quede en el sitio mejor protegido. Si el examen los define de otra manera, manda su definición. El borrador menciona también los **endpoints**: un dato bien gobernado en el servidor se escapa si se copia a un portátil sin cifrar.',
+      md: 'El **data handling** es lo que se hace con el dato en su día a día. **Marking and labeling** pone la clasificación a la vista, en el documento y en sus metadatos, para que las personas y las herramientas de DLP sepan qué hacer sin adivinar. El **geofencing** restringe el acceso o el tratamiento según la ubicación geográfica, por ejemplo bloqueando accesos a un expediente desde fuera de ciertos países. El PDF nombra **data location** y **data placement** sin definirlos; la lectura habitual es esta: la data location es dónde está físicamente el dato, que importa por la jurisdicción y las normas de residencia, y la data placement, en qué sistema, zona o nivel de almacenamiento se coloca dentro de esa ubicación, de modo que el dato más sensible quede en el sitio mejor protegido. Si el examen los define de otra manera, manda su definición. El PDF menciona también los **endpoints**: un dato bien gobernado en el servidor se escapa si se copia a un portátil sin cifrar.',
     },
     {
       t: 'p',
-      md: 'Por último, el **compliance** cambia según el tipo de dato. El borrador lista categorías, no leyes concretas; los ejemplos de la tabla son orientativos y dependen de la jurisdicción.',
+      md: 'Por último, el **compliance** cambia según el tipo de dato. El PDF lista categorías, no leyes concretas; los ejemplos de la tabla son orientativos y dependen de la jurisdicción.',
     },
     {
       t: 'table',
@@ -205,14 +205,14 @@ export const SP7M6: Module = {
     },
 
     // ---------------------------------------------------------------- Parte 3
-    { t: 'h', text: 'Parte 3 · Resiliencia: lo que el borrador destaca' },
+    { t: 'h', text: 'Parte 3 · Resiliencia: lo que el PDF destaca' },
     {
       t: 'p',
-      md: 'Sitios hot, warm y cold, load balancing, clustering, UPS y generadores ya están en sp3m7, y también el capacity planning, las cuatro pruebas de recuperación y las pruebas de restauración; RTO, RPO, MTTR y MTBF los viste en el BIA de sp5m4. Lo que el borrador añade de verdad en esta parte son el **autoscaling** y la **immutability** de las copias; lo demás se repasa porque cambia de objetivo o de agrupación. El **autoscaling** añade o retira instancias automáticamente según la demanda: protege la disponibilidad ante picos, como la llegada simultánea de varios buques, sin pagar capacidad ociosa. Sus límites: tarda en arrancar las instancias nuevas, encaja peor con servicios con estado, como una base de datos, que tienen que replicar ese estado, y un ataque de denegación de servicio puede disparar la factura, porque el sistema escala para atender tráfico que no debería existir.',
+      md: 'Sitios hot, warm y cold, load balancing, clustering, UPS y generadores ya están en sp3m7, y también el capacity planning, las cuatro pruebas de recuperación y las pruebas de restauración; RTO, RPO, MTTR y MTBF los viste en el BIA de sp5m4. Lo que el PDF añade de verdad en esta parte son el **autoscaling** y la **immutability** de las copias; lo demás se repasa porque cambia de objetivo o de agrupación. El **autoscaling** añade o retira instancias automáticamente según la demanda: protege la disponibilidad ante picos, como la llegada simultánea de varios buques, sin pagar capacidad ociosa. Sus límites: tarda en arrancar las instancias nuevas, encaja peor con servicios con estado, como una base de datos, que tienen que replicar ese estado, y un ataque de denegación de servicio puede disparar la factura, porque el sistema escala para atender tráfico que no debería existir.',
     },
     {
       t: 'p',
-      md: 'En las copias de seguridad, el borrador subraya **retention**, **scope**, **immutability** y **restoration testing**. La **retention** es cuánto tiempo se conserva cada copia: equilibra poder volver atrás con el coste y con las obligaciones de borrado. El **scope** es qué cubre la copia, es decir, qué sistemas, datos y entornos entran y cuáles quedan fuera; lo que no está en el alcance no se puede restaurar. La **immutability** impide modificar o borrar una copia durante un periodo fijado (almacenamiento tipo WORM o bloqueo de objetos): protege frente al ransomware y frente a un administrador con credenciales robadas, que no pueden cifrar ni borrar las copias (en el modo estricto, que ni un administrador puede levantar). Su límite: también conserva inmutable un dato erróneo o infectado, cuesta espacio y puede chocar con obligaciones de borrado. El **restoration testing** demuestra que la copia se puede restaurar de verdad y en el tiempo prometido; una copia que nadie ha restaurado es una hipótesis. Su límite: probar una muestra pequeña no garantiza restaurar todo en un día malo.',
+      md: 'En las copias de seguridad, el PDF subraya **retention**, **scope**, **immutability** y **restoration testing**. La **retention** es cuánto tiempo se conserva cada copia: equilibra poder volver atrás con el coste y con las obligaciones de borrado. El **scope** es qué cubre la copia, es decir, qué sistemas, datos y entornos entran y cuáles quedan fuera; lo que no está en el alcance no se puede restaurar. La **immutability** impide modificar o borrar una copia durante un periodo fijado (almacenamiento tipo WORM o bloqueo de objetos): protege frente al ransomware y frente a un administrador con credenciales robadas, que no pueden cifrar ni borrar las copias (en el modo estricto, que ni un administrador puede levantar). Su límite: también conserva inmutable un dato erróneo o infectado, cuesta espacio y puede chocar con obligaciones de borrado. El **restoration testing** demuestra que la copia se puede restaurar de verdad y en el tiempo prometido; una copia que nadie ha restaurado es una hipótesis. Su límite: probar una muestra pequeña no garantiza restaurar todo en un día malo.',
     },
     {
       t: 'p',
@@ -257,7 +257,7 @@ export const SP7M6: Module = {
     },
     {
       t: 'p',
-      md: 'Para las **pruebas**, el borrador nombra tres que ya conoces de sp3m7 (el tabletop exercise pasa a la preparación de la respuesta a incidentes, 4.7): el **failover** pasa de verdad el servicio al sistema secundario; la **simulation** ensaya un escenario con el equipo, sin tocar producción; y el **parallel processing** ejecuta el entorno de recuperación a la vez que producción, para comparar resultados sin cortar el servicio. De menor a mayor riesgo para producción: simulación, procesamiento en paralelo, failover. La elección depende de cuánto pueda arriesgarse la organización en la prueba.',
+      md: 'Para las **pruebas**, el PDF nombra tres que ya conoces de sp3m7 (el tabletop exercise pasa a la preparación de la respuesta a incidentes, 4.7): el **failover** pasa de verdad el servicio al sistema secundario; la **simulation** ensaya un escenario con el equipo, sin tocar producción; y el **parallel processing** ejecuta el entorno de recuperación a la vez que producción, para comparar resultados sin cortar el servicio. De menor a mayor riesgo para producción: simulación, procesamiento en paralelo, failover. La elección depende de cuánto pueda arriesgarse la organización en la prueba.',
     },
     {
       t: 'p',

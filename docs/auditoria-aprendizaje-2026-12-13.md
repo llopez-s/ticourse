@@ -153,3 +153,44 @@ En Pages, a 320 px, al responder en QuizEngine el botón se transformaba en Sigu
 Aceptación y resultado local con scripts/check-quiz.cjs (Playwright externo, tras npm run build). Desde Continuar, abrir la sección desde la lección, entrar al quiz, elegir con Enter, tabular a Responder y pulsar Enter. El grupo enfocado tiene nombre de veredicto, descripción con explicación y, si falla, respuesta correcta escrita. Tab alcanza Siguiente, que enfoca la nueva pregunta. El resultado enfoca su título. Repasar identifica la pregunta y devuelve a la lección. Los textos del banco llevan en en GCTI y Security+ y es en Redes y ENS. No se revela la solución durante una prueba ciega.
 
 21/21 combinaciones en Chromium temporal, primeros módulos de las tres pistas a 320, 360, 390, 768, 1024, 1366 y 1920 px. Sin desbordamiento en corrección, revisión y regreso. Perfil v3 con 87 en s2m1 conservado tras recargar junto a la nueva nota. Árbol accesible, atributos lang y foco DOM comprobados. Narrador está instalado en Windows pero el Chromium sin interfaz no ofrece sesión de voz interactiva. Queda oír pronunciación, pausas y navegación real en dispositivo. 704 pruebas pasan y una se omite. TypeScript y build correctos. Sin medición de retención ni cambios en vídeo o sincronización.
+
+## Mapa del complemento · SY0-801 V8
+
+[Objetivos de CompTIA, versión 2.0, pp. 4–23](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf). M1–M7 corresponden a sp7m1–sp7m7. M1 orienta sobre las cinco ponderaciones y traslados. Una mención no acredita dominio. La última columna indica práctica adicional para quien prepare V8, fuera del alcance exigible al complemento. El SY0-701 mantiene sus propias pruebas.
+
+| Objetivo | Lección y alcance observado | Qué falta o conviene distinguir |
+|---|---|---|
+|1.1|M1 principios, M2 tríada CIA|Comparar categorías de control|
+|1.2|M7 gestión del cambio y fail forward|Elegir con evidencia entre continuar y revertir|
+|1.3|M6 menciona cifrado y hash|Falta recorrido por soluciones criptográficas|
+|2.1|M1 sitúa la priorización|Practicar valoración de amenazas|
+|2.2|Sin desarrollo propio|Relacionar actores y motivaciones|
+|2.3|M4 mensajes, navegador y señales|Ampliar a vectores físicos|
+|2.4|M2 modelos, M5 código y repositorios|Añadir casos de sistemas sin soporte|
+|2.5|M4 indicadores y caso QR|Comparar hipótesis ante un indicador aislado|
+|2.6|M2 cubre los 13 términos del PDF|Distinguir riesgos del modelo y de la aplicación|
+|3.1|M6 contexto arquitectónico|Comparar modelos de despliegue|
+|3.2|M5 cuentas, M6 Zero Trust, SSE y gestión|Aplicar a un diseño con fallos|
+|3.3|M6 roles, ciclo y tratamiento|El PDF enumera data transpose y operator sin definición unívoca. Las interpretaciones docentes son ejemplos|
+|3.4|M6 copias, escalado y métricas|Practicar selección de sitios y redundancia|
+|4.1|M1 reubicación, M5 controles de código|Ampliar a controles de red|
+|4.2|Sin desarrollo propio|Inventario y retirada de activos|
+|4.3|M7 identificación, prioridad e informes|Cerrar el ciclo con verificación|
+|4.4|M3 anomalías, M4 señales|Comparar herramientas de monitorización|
+|4.5|M5 passkeys y cuentas de emergencia|Distinguir de los aspectos arquitectónicos de 3.2|
+|4.6|M3 automatización, límites e IA|Elegir resultados medibles por escenario|
+|4.7|M7 negociación y notificación|La enumeración no obliga a negociar en todo incidente|
+|4.8|M4 caso de investigación|Contrastar fuentes y artefactos independientes|
+|5.1|Sin desarrollo propio|Distinguir artefactos de gobierno|
+|5.2|Sin desarrollo propio|Ejercitar valoración y tratamiento de riesgo|
+|5.3|Sin desarrollo propio|Evaluar terceros|
+|5.4|M1 y M6 roles de datos|Separar responsabilidad de cumplimiento y custodia|
+|5.5|M1 gap analysis, M7 fuentes y alcance|Diseñar una evaluación completa|
+|5.6|M4 fraude por correo, M7 formación y métricas|Evaluar eficacia con casos comparables|
+
+Reproducción y aceptación. Leer objetivos y comprobaciones de las siete lecciones y repasar tarjetas. Se mezclaban referencias a un borrador con el documento publicado. Se unifica la referencia en ambos idiomas salvo la advertencia histórica del vídeo. La regresión de sp7 comprueba el texto y las pruebas de aislamiento mantienen el bloque opcional. No se modificaron grabaciones.
+
+Muestra intencional de inicio, sin atribuir tasas de fallo. GCTI s1m1q2 (GCTI-5, aplicación) distingue registro, recuento y juicio. s1m1q3 (GCTI-1, aplicación) ya explica la incertidumbre. Redes op1m1q1 (comprensión, capas) y q3 (cálculo, fragmentación) ya explican distractores. En op1m1q2 (aplicación, siguiente salto) faltaba explicar la opción que sustituye ambas direcciones. En Redes el nivel es valoración editorial. Se añaden cuatro razones distintas por pregunta en s1m1q2 y op1m1q2, accesibles en Comparar todas las opciones. Conservar respuesta e identificador. [RFC 1122 §3.3.1](https://www.rfc-editor.org/rfc/rfc1122#section-3.3.1) y [RFC 791 §3.1](https://www.rfc-editor.org/rfc/rfc791#section-3.1).
+
+[PR 183](https://github.com/llopez-s/ticourse/pull/183) y [despliegue](https://github.com/llopez-s/ticourse/actions/runs/49104379288) correctos. Repetidos los 21 recorridos en Pages.
+Resultado local del lote editorial. Siete lecciones abiertas a 320 px sin desbordamiento. Comparación de cuatro opciones, idioma y persistencia comprobados en los 21 recorridos. 705 pruebas aprobadas y una omitida con cuatro procesos tras un timeout local del índice imprimible. Build verificado sin vistas previas concurrentes.

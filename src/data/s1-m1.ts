@@ -336,6 +336,12 @@ export const S1M1: Module = {
       prompt:
         'A SIEM dashboard at Meridian shows: "4,212 failed logons from 18 source IPs in the last hour." With no further analysis attached, this is BEST classified as:',
       choices: ['Intelligence', 'Information', 'An assessment', 'Raw data'],
+      choiceExplanations: [
+        'Intelligence would explain what the pattern means for a decision. A count alone leaves that question open.',
+        'The dashboard has grouped events into a count. Review the step from individual observations to information.',
+        'An assessment would make a judgment about the pattern. The dashboard gives no judgment about cause or significance.',
+        'One login event would be raw data. The total by source is already processed. Review aggregation.',
+      ],
       answer: 1,
       explain:
         'Correlated facts answering a factual question ("how many, from where") are information. There is no analytic judgment or decision support yet, so it is neither intelligence nor an assessment. Raw data would be the individual logon events before the SIEM counted and grouped them.',
