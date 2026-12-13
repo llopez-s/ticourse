@@ -64,7 +64,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (!process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -83,6 +83,8 @@ async function task(browser, base, track, id, width) {
     sp4m11: 'establish authenticity',
     op4m2: 'conexiones teniendo en cuenta',
     op4m4: 'dos minutos y medio',
+    sp3m2: 'own operating system kernel',
+    sp3m4: 'receiving a copy',
     sp3m1: 'reference for detecting drift',
     sp4m9: 'detective guardrail',
     sp4m8: 'Proofing establishes who a person is',
@@ -149,6 +151,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        architecture: [['secplus','sp3m2'],['secplus','sp3m4']],
         cloud: [['secplus','sp3m1'],['secplus','sp4m9']],
         attribution: [['gcti','s4m4'],['gcti','s4m5']],
         identity: [['opo','op5m5'],['secplus','sp4m8']],

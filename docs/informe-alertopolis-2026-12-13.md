@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 317 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 332 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -50,9 +50,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 22 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 11, 22 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 30, 47, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 60, 15, 47, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 152 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 143 preguntas de GCTI y 147 de Redes sin explicación por alternativa. Prioridad editorial para Redes S5 y S6 y para GCTI S3 y S2. Las 137 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -106,6 +106,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Regreso a la búsqueda | [#216](https://github.com/llopez-s/ticourse/pull/216) | [579066c1](https://github.com/llopez-s/ticourse/commit/579066c1) | [49163032843](https://github.com/llopez-s/ticourse/actions/runs/49163032843) |
 | Reparto y recuperación del servicio | [#217](https://github.com/llopez-s/ticourse/pull/217) | [a80b0364](https://github.com/llopez-s/ticourse/commit/a80b0364) | [49165558146](https://github.com/llopez-s/ticourse/actions/runs/49165558146) |
 | Retomar una serie del cuaderno | [#218](https://github.com/llopez-s/ticourse/pull/218) | [ff679da3](https://github.com/llopez-s/ticourse/commit/ff679da3) | [49167005188](https://github.com/llopez-s/ticourse/actions/runs/49167005188) |
+| Retomar desde el panel | [#219](https://github.com/llopez-s/ticourse/pull/219) | [fdb7a56f](https://github.com/llopez-s/ticourse/commit/fdb7a56f) | [49168154467](https://github.com/llopez-s/ticourse/actions/runs/49168154467) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -171,7 +172,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 152 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 137 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -180,7 +181,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 7. SY0-801 | Caso publicado y verificado en Pages | Caso 5.1–5.3 y mapa de 27 objetivos. Complemento parcial |
 | 8. Recorrido de los cursos | Parcialmente completado | Profundizar en abandono de formularios, exámenes interrumpidos y final de sección |
 | 9. Audiovisual | Completado en repositorio y compilación | Mantener control de hashes |
-| 10–13. Entrega | Publicación verificada hasta #218 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #219 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -426,3 +427,11 @@ La PR #218 superó en producción 21 recorridos de reanudación, 21 del cuaderno
 El panel indica la siguiente pregunta de la serie y permite abrirla con una sola acción. Si quedan lecturas, la sugerencia de lección conserva su lugar. Si ya están cubiertas, la serie interrumpida ocupa el primer lugar. Un repaso terminado ofrece consultar el resumen sin desplazar la próxima actividad. La disponibilidad definitiva se comprueba al abrir el cuaderno con el banco actualizado.
 
 [Panel móvil](lectura-local/plan-resume-390.png) · [Panel de escritorio](lectura-local/plan-resume-1366.png).
+
+## Security+ · Aislamiento y funciones de red
+
+La PR #219 completó 63 recorridos de panel y reanudación en Pages. El siguiente lote revisa 15 preguntas y 60 alternativas de sp3m2 y sp3m4. En Arquitectura quedan 15 correcciones genéricas de 53. En total se han revisado 169 de las 306 pendientes al inicio y quedan 137.
+
+La corrección de virtualización contrasta la firma de la imagen con la separación de entornos al ejecutarla. La de supervisión distingue los efectos sobre el servicio de los efectos sobre la visibilidad de los datos. El ejemplo de un entorno aislado presenta una hipótesis de investigación e indica qué información falta para establecer la causa.
+
+[Aislamiento en móvil](lectura-local/sp3m2-review-390.png) · [Supervisión en escritorio](lectura-local/sp3m4-review-1366.png).
