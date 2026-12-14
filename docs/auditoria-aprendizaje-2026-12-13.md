@@ -1021,3 +1021,44 @@ En 7765c6c9 las doce preguntas de s1m6 tenían corrección general y ninguna inc
 Se siguió la clasificación de [Hutchins, Cloppert y Amin, p. 3](https://sustainability.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/LM-White-Paper-Intel-Driven-Defense.pdf#page=3). Para metadatos de flujo se contrastaron [RFC 3954](https://www.rfc-editor.org/rfc/rfc3954.html), [RFC 7011](https://www.rfc-editor.org/rfc/rfc7011.html) y [el registro IPFIX](https://www.iana.org/assignments/ipfix/). La visibilidad de las solicitudes en un proxy HTTP depende tanto del [destino de la petición](https://www.rfc-editor.org/rfc/rfc9112.html#section-3.2.2) como del [formato del registro](https://www.squid-cache.org/Doc/config/logformat/). Para correlación y alcance se utilizaron [la documentación de Zeek](https://docs.zeek.org/en/v7.2.2/logs/dns.html), [los eventos de Sysmon](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events), [el evento 4688 de Windows](https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4688) y [RFC 3227, reloj y volatilidad](https://www.rfc-editor.org/rfc/rfc3227.html).
 
 834 pruebas aprobadas y una omitida. TypeScript, compilación y auditoría sin errores deterministas. Los 879 enunciados, alternativas, soluciones y objetivos mantienen su huella. Los 275 archivos audiovisuales coinciden. REVIEW_EVIDENCE=retention en scripts/check-quiz.cjs verifica a siete anchos que el banco completo mantiene las 48 relaciones entre opciones y explicaciones después de barajar. Al inspeccionar la primera captura se detectó que el ejemplo móvil variaba con el orden. Ahora se elige el cálculo de 125 días y se comprueba mediante elementFromPoint la visibilidad de los extremos de cada explicación en las capturas a 390 y 1366 px.
+
+
+## PR #251 · Evitar aciertos espaciados tras recuperar una solución
+
+Con 1f2e2e57 en Pages se simuló un fallo de tres días de antigüedad en op1m1, s1m1 y sp1m1. La recarga mostraba la respuesta confirmada pero mantenía attempted sin cambios. Al repetir de inmediato la solución en el cuaderno, las tres preguntas sumaban una repetición. Se conserva la fórmula de espaciado y se aplica la regla de consulta que ya tenía el cuaderno. No se recalculan intentos históricos.
+
+La recuperación de la corrección y el regreso a la pestaña con la corrección abierta actualizan la hora de consulta. En los resultados del quiz de lección se agrupan las soluciones que alcanzan el 50 % de intersección con el viewport. Solo se actualizan filas existentes con identificador y firma compatibles en el itinerario de la lección. Si no cambia ninguna, se evita la escritura. No se guardan coordenadas ni eventos de navegación y no se envía información al servidor.
+
+La intersección es una aproximación. Puede contar un vistazo al desplazarse, no detecta toda superposición ni una relectura si se mantiene la misma pantalla abierta. Sin IntersectionObserver se conserva la protección al recuperar la corrección pero falta la de la lista final. Esta intervención no modifica simulacros, pruebas de nivel ni jefes.
+
+Se ejecutaron 835 pruebas con éxito y una quedó omitida. TypeScript y compilación correctos. Las pruebas unitarias cubren el milisegundo anterior a las 24 horas, el límite, el retroceso del reloj y una solución de otra versión. En Chromium se usaron check-quiz-recall, check-quiz-resume, check-notebook, check-quiz y check-interruption con los tres itinerarios y siete anchos. Pasaron 110 recorridos locales, además del Sprint en blanco y los repasos. Se verificaron el foco, el punto central del aviso con elementFromPoint y su asociación mediante aria-describedby. Las capturas de 390 y 1366 px se inspeccionaron visualmente. Falta prueba auditiva. Se mantienen la huella de las 879 preguntas y los 275 recursos audiovisuales.
+
+### Medición frente a 1f2e2e57
+
+Compilaciones separadas en tic-before251 y dist. Se utilizó scripts/measure-study.cjs con ROUNDS=24 y ROUTES=exam,exam-gcti,quiz/op1m1,search,cards,glossary. La primera invocación se detuvo antes de abrir Chromium por una ruta errónea del ejecutable. Se corrigió para usar la misma revisión 1248. No se ejecutaron pruebas ni compilaciones durante la comparación. Los [registros por carga](lectura-local/mediciones-1f2e2e57-pr251.jsonl) incluyen dependencias, orden y tareas largas. La tabla se regenera con scripts/summarize-study.mjs y muestra mediana, p75, rango y recorrido intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 205610 | 644541 | 8 | 1264.5/1308/950–1412/132 | 135/151/105–211/30 | 66/67/64–99/2 | 153.5/216/67–355/100 |
+| exam | Nueva | 24 | 206146 | 645998 | 8 | 1258/1320/890–1400/232 | 136/154/104–209/34 | 66/81/63–100/16 | 212.5/236/0–342/103 |
+| exam-gcti | Base | 24 | 239130 | 728176 | 8 | 1297/1463/1210–1653/194 | 133.5/137/89–196/20 | 66/66/64–82/1 | 164/222/0–313/122 |
+| exam-gcti | Nueva | 24 | 239666 | 729633 | 8 | 1315.5/1385/966–1682/151 | 122.5/137/105–161/17 | 66/67/64–83/2 | 144.5/198/0–245/78 |
+| quiz/op1m1 | Base | 24 | 148373 | 455783 | 8 | 1191.5/1256/891–1519/208 | 85.5/95/54–105/30 | 67/97/63–115/32 | 126/155/0–278/94 |
+| quiz/op1m1 | Nueva | 24 | 148928 | 457274 | 8 | 1177/1254/915–1349/202 | 81.5/86/54–114/18 | 66.5/98/64–99/33 | 92.5/145/0–260/86 |
+| search | Base | 24 | 465446 | 1574507 | 5 | 1359/1452/1188–1749/176 | 173/197/133–372/43 | 100/130/64–274/48 | 210/237/56–531/108 |
+| search | Nueva | 24 | 465505 | 1574673 | 5 | 1302/1460/1197–1557/211 | 177/207/128–276/56 | 107.5/131/63–167/34 | 208.5/245/104–377/108 |
+| cards | Base | 24 | 375164 | 1099000 | 4 | 1235.5/1283/1033–1358/116 | 100.5/127/71–212/40 | 83/99/80–130/17 | 131/215/0–287/149 |
+| cards | Nueva | 24 | 375225 | 1099171 | 4 | 1216.5/1253/1058–1631/74 | 102/130/71–199/45 | 83/84/81–163/2 | 118.5/206/0–379/144 |
+| glossary | Base | 24 | 374614 | 1097312 | 4 | 1475/1559/1125–2128/262 | 165/394/68–515/288 | 65/67/48–113/3 | 132/209/0–443/138 |
+| glossary | Nueva | 24 | 374672 | 1097478 | 4 | 1489.5/1566/1225–2272/235 | 130.5/371/85–558/269 | 65/66/31–130/2 | 161/242/57–383/133 |
+
+El quiz añade 555 bytes de transferencia. La mediana de la diferencia por pareja fue +13 ms para la disponibilidad y 0 ms en ambas interacciones. En búsqueda la primera interacción tuvo una diferencia emparejada de −18,5 ms con recorrido intercuartílico de 66 ms. Las medianas por versión fueron 173 y 177 ms. No se puede afirmar una mejora estable. Se mantienen los tres presupuestos y quedan 829 bytes decodificados de margen en tarjetas. Se ampliaron los casos con mayor dispersión en la primera interacción del glosario y en el tiempo de tareas largas del examen de Redes con [otros 24 pares por ruta](lectura-local/extra-pr251.jsonl).
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| glossary | Base | 24 | 374614 | 1097312 | 4 | 1534.5/1612/1203–2119/307 | 144.5/414/83–514/297 | 64/66/33–83/3 | 155/227/0–406/165 |
+| glossary | Nueva | 24 | 374672 | 1097478 | 4 | 1515/1682/1208–2031/270 | 147.5/382/82–595/275 | 65/80/48–98/17 | 173.5/232/0–359/138 |
+| exam | Base | 24 | 205610 | 644541 | 8 | 1276.5/1301/913–1397/170 | 142.5/149/113–188/27 | 66/81/64–83/16 | 166.5/192/60–241/69 |
+| exam | Nueva | 24 | 206146 | 645998 | 8 | 1236/1314/929–1402/253 | 156.5/174/107–199/42 | 66/81/64–98/16 | 180.5/233/51–365/118 |
+
+En la segunda serie la mediana de la primera interacción del glosario pasó de 144,5 a 147,5 ms. En el examen las tareas largas aumentaron en las dos series, de 153,5 a 212,5 ms y de 166,5 a 180,5 ms. Conviene aislar la carga del motor compartido en un equipo estable antes de atribuirle una causa.
