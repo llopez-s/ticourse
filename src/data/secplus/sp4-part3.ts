@@ -508,8 +508,14 @@ const sp4m6: Module = {
         'SNMP trap history from the access switch',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Quarantine records explain which files the antivirus isolated. A workstation can exchange traffic for months without triggering a single quarantine.',
+        'A collector can group retained flows by remote address and sum the relevant byte counters. Direction matters if the report separates uploads from downloads.',
+        'A benchmark report could show whether logging was enabled. Passing that check provides no history of the actual conversations.',
+        'A switch may signal a busy interface through a trap. Even an accurate interface total combines destinations that the analyst needs to distinguish.',
+      ],
       explain:
-        'Flow data is compact enough to keep for months and records exactly the peers, ports, times and volumes needed to reconstruct who talked to whom. SNMP traps are the plausible network-flavoured distractor, but they report device state and threshold events rather than the conversations a host had.',
+        'Start with the three fields the analyst needs: remote address, time and volume. Check that the collector retained the whole quarter and whether sampling affects the totals. A byte count alone cannot identify a document.',
     },
     {
       id: 'sp4m6q2',
@@ -523,8 +529,14 @@ const sp4m6: Module = {
         'Log aggregation, because a SIEM reconstructs file contents from the correlated events',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A software assessment may inventory the database product. Knowing which database was installed tells you neither the query nor the result sent.',
+        'Interface statistics can corroborate an increase in traffic. The counter advances regardless of which customer records contributed to that increase.',
+        'A complete capture may preserve the actual records if the payload is readable and interpretable. With encryption, even a complete capture can contain only ciphertext for the application data.',
+        'A SIEM could correlate an export audit event with the transfer. If the sources supplied only flow summaries, aggregation cannot recreate the missing rows.',
+      ],
       explain:
-        'Only full packet capture preserves the content of the traffic, so it is the source that could show which records travelled, assuming the session was not encrypted. A SIEM correlates events from many systems and is invaluable for scoping the incident, but it works with log entries and never reconstructs the payload that crossed the wire.',
+        'Distinguish evidence of volume from evidence of content. An outbound total of 40 GB does not identify a single row or prove theft. The best available choice assumes the captured data can be read. If TLS protected it, consult authorized application or database audit records for corroboration.',
     },
     {
       id: 'sp4m6q3',
@@ -580,8 +592,14 @@ const sp4m6: Module = {
         'DLP, which inspects configuration files before they are changed',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A flow record could show traffic to a management server even when the host still has an incorrect setting. It carries no benchmark evaluation rules.',
+        'SCAP defines common formats for configuration checks. For example, two compatible tools can evaluate the same approved rule for a timeout against each server.',
+        'Polling may retrieve an individual setting. Vendors still need a shared definition of the expected value, applicability and pass criteria to judge compliance consistently.',
+        'DLP can restrict where sensitive configuration files travel. Keeping a file inside the organization says nothing about whether its settings match the approved profile.',
+      ],
       explain:
-        'SCAP standardizes how configuration checks and results are expressed, so a benchmark written once can be evaluated by different scanners and the outcomes compared. SNMP is the distractor that also involves polling devices, but it reports operational state and thresholds rather than whether a host complies with a hardening baseline.',
+        'The key constraint is repeatability across different products. Separate the approved benchmark, which defines the desired state, from the shared specifications that let compatible tools interpret the checks. Confirm that the products support the same content version and profile.',
     },
     {
       id: 'sp4m6q6',

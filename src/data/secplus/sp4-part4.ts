@@ -200,8 +200,14 @@ const sp4m7: Module = {
         'A DMARC record published with a reject policy',
       ],
       answer: 3,
+      choiceExplanations: [
+        'SPF checks authorization for the envelope identity. Tightening that list can disrupt legitimate senders while leaving the visible From domain unchecked.',
+        'A selector locates a signing key. Increasing key strength does not require the signing domain to align with the address the supplier sees.',
+        'A local attachment rule covers mail passing through that gateway. It cannot tell suppliers how to handle a message delivered directly to them, including a plain text invoice.',
+        'DMARC connects the visible author domain to authenticated identities. Publishing p=reject gives receiving systems a policy for failures, without guaranteeing rejection at every receiver.',
+      ],
       explain:
-        'DMARC is the only one of the three that requires the domain in the visible From header to align with the domain validated by SPF or DKIM, and the only one that tells receivers what to do when that check fails. Tightening SPF is the tempting distractor, but a spoofed message can pass SPF on the attacker\'s own sending domain while still displaying the port authority address, so SPF alone never closes this gap.',
+        'Compare the visible From domain with the domains authenticated by SPF and DKIM. One aligned pass is enough for DMARC. When neither aligns and passes, a reject policy signals how the owner regards that mail. The receiver makes the final decision. An outside supplier could legitimately send aligned mail.',
     },
     {
       id: 'sp4m7q2',
@@ -230,8 +236,14 @@ const sp4m7: Module = {
         'A web filter with content categorisation',
       ],
       answer: 0,
+      choiceExplanations: [
+        'NAC can use device compliance information to decide admission. A laptop with unknown status can stay on a restricted network until its posture is verified.',
+        'DLP might stop a confidential spreadsheet from leaving later. The requirement applies before the laptop handles any business data.',
+        'A file monitor can report that a protected file changed. That evidence alone neither establishes the full device posture nor controls network admission.',
+        'A web filter can restrict destinations after connection. An unmanaged laptop that never opens a browser must still face the admission check.',
+      ],
       explain:
-        'NAC evaluates both the identity and the posture of a device before granting access, and can drop a non-compliant machine into a remediation or quarantine VLAN. DLP is the tempting distractor because it also blocks things, but it governs sensitive data leaving the organisation and has no say in whether a device is admitted to the network.',
+        'Look for the point at which the policy must act. Even a verified contractor can bring an unassessed laptop. Admission to production depends on evidence about the device before access is granted.',
     },
     {
       id: 'sp4m7q4',
@@ -245,8 +257,14 @@ const sp4m7: Module = {
         'An updated IPS signature set',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A DNS log can place a lookup near the incident. A lookup can occur without any write to the server configuration.',
+        'An unusual login can suggest whose activity deserves review. Behavioural anomalies alone cannot show whether a particular file changed.',
+        'File integrity monitoring compares protected files with a baseline or records change events. A retained event can link the affected path to an observed time.',
+        'New prevention signatures can help classify future traffic. Updating them after containment cannot reconstruct a history of local edits.',
+      ],
       explain:
-        'FIM stores a cryptographic baseline of critical files and alerts on any deviation, so it provides both the fact of the change and its timestamp. User behaviour analytics is the tempting distractor because it also detects anomalies, but it models how accounts behave rather than recording the state of individual files.',
+        'Ask which evidence names the exact file and records a change. Check whether monitoring covered the path during the incident and how timestamps were collected. A difference first observed during a scheduled check gives a time window, not necessarily the instant of the edit.',
     },
     {
       id: 'sp4m7q5',
@@ -275,8 +293,14 @@ const sp4m7: Module = {
         'SELinux enforcing mandatory access control',
       ],
       answer: 3,
+      choiceExplanations: [
+        'A host firewall can limit network connections. A local file read by an already running process need not involve any network traffic.',
+        'Monitoring the web root may reveal a changed page. Reading an unrelated file can leave its contents unchanged, and the monitor does not mediate that read.',
+        'Owner permissions can restrict access by user and group. The clue is an additional policy decision based on the service and object labels, independent of what the owner permits.',
+        'In enforcing mode SELinux checks whether policy allows the service domain to perform the requested operation on the file type. A permissive mode would log a policy denial without enforcing it.',
+      ],
       explain:
-        'SELinux applies a mandatory policy based on labels that neither the file owner nor a privileged process can override, so a compromised service stays confined to its domain. Tightening discretionary permissions is the tempting distractor, but under DAC the owner, and anything running as that owner, can still change or bypass those permissions.',
+        'Separate permission to reach a service from permission to read a local file. A process may satisfy ordinary Unix permissions and still be denied by mandatory policy. The question assumes suitable labels, a restrictive policy and enforcement enabled.',
     },
     {
       id: 'sp4m7q7',
@@ -290,8 +314,14 @@ const sp4m7: Module = {
         'Directly on the internet-facing router with a public address',
       ],
       answer: 0,
+      choiceExplanations: [
+        'A screened subnet gives the portal its own zone. The internal boundary can deny direct access by default while allowing only specifically approved dependencies.',
+        'Port forwarding can publish a server. Placing it on the internal LAN leaves its local connectivity to neighbouring systems outside that inbound rule.',
+        'Restricting incoming sources may suit an administration interface. Hosting a public portal in the management zone puts it alongside systems that require stronger separation.',
+        'A public address provides reachability. Running the application on the routing device combines the public workload with a critical network function and creates no separate service zone.',
+      ],
       explain:
-        'A screened subnet is an intermediate zone reachable from the internet whose policy denies it access back into the internal network, so compromising the portal does not extend to internal systems. Port forwarding to an internal host is the tempting distractor because it also publishes the service, but the server itself would still sit inside the internal network, which is precisely the exposure the requirement wants to avoid.',
+        'Draw the two paths separately: visitors reaching the portal and the portal reaching internal systems. The design must constrain the second path even when the first is open for business. Review any necessary back-end exceptions individually.',
     },
     {
       id: 'sp4m7q8',
@@ -677,8 +707,14 @@ const sp4m8: Module = {
         'An OAuth refresh token issued at logon',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A password-derived key can be involved at initial sign-in. The file server receives proof for its own service without needing the password hash.',
+        'The ticket-granting service accepts the TGT with an authenticator and issues a service ticket. This lets the user open the share without another password prompt.',
+        'A signed assertion can support federated single sign-on. Here the issuing service is the Kerberos KDC and the requested credential is specific to the file service.',
+        'A refresh token can obtain a new OAuth access token from an authorization server. The similar experience of staying signed in does not identify the protocol.',
+      ],
       explain:
-        'At logon the KDC issues a ticket-granting ticket; for each service the client presents that TGT to the ticket-granting service and receives a service ticket, which it then hands to the file server, so the password never crosses the network. The password hash option is the tempting distractor because pass-the-hash attacks reuse hashes, but the whole point of Kerberos is that clients prove identity with tickets rather than sending credentials to each server.',
+        'Follow the recipient at each step. After sign-in, the client can use its ticket-granting ticket at the KDC to request a ticket for the file service. It presents that service ticket to the file server. Access to an individual folder still depends on permissions.',
     },
     {
       id: 'sp4m8q10',
