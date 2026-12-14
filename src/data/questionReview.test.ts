@@ -30,3 +30,20 @@ it('keeps all question targets inside the correct lesson and its published video
     }));
   }
 });
+
+it.each([
+  ['sp2m2q6', 'Supply chain', 'vectores-halden'],
+  ['sp2m4q5', 'Sistema operativo', undefined],
+  ['sp2m4q7', 'Vulnerabilidades de aplicación', undefined],
+  ['sp2m5q2', 'Cloud', 'vulnerabilidades-halden'],
+  ['sp2m5q3', 'Supply chain', undefined],
+  ['sp2m5q5', 'Misconfiguración', undefined],
+  ['sp2m5q6', 'Misconfiguración', 'vulnerabilidades-halden'],
+  ['sp2m5q7', 'Supply chain', undefined],
+  ['sp2m6q5', 'Los nueve tipos', 'malware-halden'],
+] as const)('reviews the appropriate section and attached media for %s', (id, topic, videoId) => {
+  const mod = TRACKS.secplus.modules.find(m => m.id === id.split('q')[0])!;
+  const target = mod.quiz.find(q => q.id === id)!.reviewTarget!;
+  expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
+  expect(target.videoId).toBe(videoId);
+});

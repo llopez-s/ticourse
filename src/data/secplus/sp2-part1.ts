@@ -493,13 +493,20 @@ const sp2m2: Module = {
     },
     {
       id: 'sp2m2q6',
+      reviewTarget: { block: 12, label: 'Confianza en proveedores', videoId: 'vectores-halden' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A monitoring software vendor is breached and the attacker inserts malicious code into a signed product update that thousands of customers install automatically. From the perspective of those customers, which threat vector was exploited?',
       choices: ['Supply chain', 'Removable device', 'Unsupported application', 'Default credentials'],
       answer: 0,
+      choiceExplanations: [
+        'The common link is the upstream vendor. One release reached many customers through their normal purchasing and maintenance relationship.',
+        'An update could travel on a USB drive. Here the shared event is publication by the vendor, with no evidence of a physical handoff.',
+        'End of support would explain why a fix never arrives. These customers received an update and the contents of that release caused the harm.',
+        'Account settings might matter in a separate investigation at the supplier. The question asks how the release reached customers, whose account settings are unknown.',
+      ],
       explain:
-        'The customers were compromised through a trusted vendor and its legitimate update channel, which is the software supply chain vector. Unsupported application is the tempting distractor, but the product was fully supported and up to date; the trust in the vendor was what the attacker abused.',
+        'Trace the delivery route from the customer back to the supplier. Thousands of sites received the same release through a dependency they trusted. A valid signature can cover a harmful build.',
     },
     {
       id: 'sp2m2q7',
