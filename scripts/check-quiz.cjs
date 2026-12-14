@@ -101,7 +101,8 @@ async function task(browser, base, track, id, width) {
     sp2m8: 'disposition history',
     sp3m3: 'incorrect values',
     sp4m1: 'running one',
-    sp4m2: 'selection rule',
+    sp3m5: 'the filter at the corporate VPN gateway',
+    sp4m2: process.env.REVIEW_EVIDENCE === 'connectivity' ? 'earlier SAE sessions' : 'selection rule',
     sp3m2: 'own operating system kernel',
     sp3m4: 'receiving a copy',
     s5m3: 'STRICT suffix',
@@ -174,6 +175,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        connectivity: [['secplus','sp3m5'],['secplus','sp4m2']],
         signature: [['opo','op6m7']],
         ens: [['opo','op6m1'],['opo','op6m6']],
         balance: [['secplus','sp1m7'],['secplus','sp2m8'],['secplus','sp4m2'],['secplus','sp4m9']],

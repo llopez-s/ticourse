@@ -435,8 +435,14 @@ const sp4m2: Module = {
         'A review of the RADIUS authentication logs for the last quarter',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A controller assessment could inform a maintenance plan. A report on software and configuration cannot show signal strength at the far end of the terminal.',
+        'A wireless site survey relates radio conditions to physical locations. Compare the predicted heat map with field measurements while industrial equipment is running.',
+        'Testing access controls on the guest network would address an authorization question. The planning team needs radio coverage and interference data before that network opens.',
+        'RADIUS records can explain past authentication decisions. They say little about areas where a new client would receive too little signal to connect.',
+      ],
       explain:
-        'A site survey measures real signal propagation and interference on site, and the heat map turns those measurements into a visual picture of dead zones and coverage that escapes the perimeter. A penetration test can confirm that an outsider can associate, but it is performed after deployment and tells you nothing about where to place antennas or how to set transmit power.',
+        'Before choosing access point locations, ask what evidence can be plotted on a floor plan. Coverage and interference vary with location and with the equipment operating nearby.',
     },
     {
       id: 'sp4m2q2',
@@ -446,12 +452,18 @@ const sp4m2: Module = {
       choices: [
         'It removes the need for a passphrase by authenticating devices with their MAC address',
         'It hides the network name so that the SSID cannot be discovered',
-        'SAE replaces the pre-shared key handshake, defeating offline dictionary attacks on a captured handshake and adding forward secrecy',
+        'SAE provides resistance to offline guessing and forward secrecy while retaining the four-way handshake',
         'It moves authentication to a RADIUS server, giving each user a separate identity',
       ],
       answer: 2,
+      choiceExplanations: [
+        'SAE still uses a password. Recognizing a device address is a different admission policy and does not provide the cryptographic assurance of SAE.',
+        'The SSID identifies a wireless network. Changing whether its name is advertised does not alter how the client and access point agree on keys.',
+        'SAE improves resistance to offline password guessing and provides forward secrecy. Later disclosure of the password alone does not reveal the keys used for earlier SAE sessions.',
+        'Individual identities verified through RADIUS are typical of enterprise Wi-Fi. Personal mode retains a shared password while changing how it is used.',
+      ],
       explain:
-        'WPA3 personal replaces the WPA2 four-way handshake with SAE, so capturing the exchange no longer lets an attacker crack the passphrase offline, and past traffic stays protected if the passphrase is later discovered. Per-user identity through RADIUS is the tempting distractor because it is a genuine wireless improvement, but that is what enterprise mode provides, not what distinguishes WPA3 personal from WPA2 personal.',
+        'Separate password authentication from session key setup. WPA3-Personal uses Simultaneous Authentication of Equals (SAE) to establish a shared master key. The four-way handshake still follows to derive and install traffic keys.',
     },
     {
       id: 'sp4m2q3',
@@ -465,8 +477,14 @@ const sp4m2: Module = {
         'MAC address filtering, because only known hardware addresses are permitted to associate',
       ],
       answer: 0,
+      choiceExplanations: [
+        'In certificate-based EAP-TLS the client and server each prove possession of the private key for their certificate. The client can authenticate without a reusable network password.',
+        'A TLS tunnel protects the inner password exchange in this PEAP configuration. The client still uses a password, although PEAP can also carry other authentication methods.',
+        'A strong shared passphrase is useful for a personal network. It does not give each managed device an individual certificate identity through 802.1X.',
+        'An address allow list can help apply inventory policy. Matching a device address gives no proof that the device holds a private key issued for its identity.',
+      ],
       explain:
-        'EAP-TLS requires certificates on both ends, which removes credentials from the equation entirely and authenticates the server to the client as well as the client to the server. PEAP is the reasonable runner-up and much easier to roll out, but it still relies on a password inside the tunnel and on the client correctly validating the server certificate, so it is weaker than mutual certificate authentication.',
+        'The internal PKI is the useful clue. It can issue credentials to both sides of the wireless exchange. Certificates are credentials, and each side must validate the identity and trust chain of its peer.',
     },
     {
       id: 'sp4m2q4',
