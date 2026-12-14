@@ -59,7 +59,14 @@ export function matchesRevision(id: string, previous: number, current: number) {
   return !!change && previous === change[0] && current === change[1];
 }
 
-export function updateMistake(previous: Mistake | undefined, q: Question, chosen: number, now: number, today: string): Mistake | undefined {
+// The answer may be committed long before a timed assessment releases its results.
+// This timestamp lives only in the open attempt, never in the stored notebook.
+export type Confirmation = { time: number; day: string };
+
+export function updateMistake(
+  previous: Mistake | undefined, q: Question, chosen: number, now: number, today: string,
+  confirmed?: Confirmation,
+): Mistake | undefined {
   const prior = previous && matches(previous, q) ? previous : undefined;
   if (chosen !== q.answer) return {
     id: q.id, signature: prior?.signature ?? signature(q), chosen,
@@ -68,7 +75,8 @@ export function updateMistake(previous: Mistake | undefined, q: Question, chosen
     last: now, attempted: now, immediate: false, schedule: review(undefined, 0, today),
   };
   if (!prior) return;
-  const spaced = now - prior.attempted >= 86400000 && today >= prior.schedule.due;
+  const spaced = (confirmed?.time ?? now) - prior.attempted >= 86400000
+    && (confirmed?.day ?? today) >= prior.schedule.due;
   return {
     ...prior, attempted: now, immediate: !spaced,
     schedule: spaced ? review(prior.schedule, 4, today) : prior.schedule,
@@ -154,12 +162,12 @@ function markSolutions(track: TrackId, generation: number, shown: (m: Mistake) =
   return !changed || write(track, {...snapshot, rows});
 }
 
-export function recordMistakes(track: TrackId, generation: number, answers: {q: Question; chosen: number}[]) {
+export function recordMistakes(track: TrackId, generation: number, answers: {q: Question; chosen: number; confirmed?: Confirmation}[]) {
   const snapshot = read(track, generation);
   if (!snapshot) return false;
   const map = new Map(snapshot.rows.map(m => [m.id, m]));
-  for (const {q, chosen} of answers) {
-    const next = updateMistake(map.get(q.id), q, chosen, Date.now(), todayStr());
+  for (const {q, chosen, confirmed} of answers) {
+    const next = updateMistake(map.get(q.id), q, chosen, Date.now(), todayStr(), confirmed);
     if (next) map.set(q.id, next);
   }
   const rows = [...map.values()].sort((a,b) => b.last - a.last).slice(0,400);

@@ -1,10 +1,10 @@
 import type { QuizStep } from '../lib/lessonDraft';
-import { recordMistakes, reviewPath, revealQuestions } from '../lib/notebook';
+import { recordMistakes, reviewPath, revealQuestions, type Confirmation } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question, TrackId } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
-import { shuffle } from '../lib/util';
+import { shuffle, todayStr } from '../lib/util';
 import { fmtPoints, netScore, penaltyLabel, reviewRows } from '../lib/examScore';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
@@ -26,11 +26,11 @@ export interface QuizResult {
   maxCombo: number;
   domains: Record<string, { n: number; c: number }>;
   /** chosen = -1 for a question left blank or not reached before time ran out. */
-  review: { q: Question; chosen: number; ok: boolean }[];
+  review: { q: Question; chosen: number; ok: boolean; confirmed?: Confirmation }[];
 }
 
 interface Props {
-  lessonTrack?: TrackId;
+  reviewTrack?: TrackId;
   resume?: QuizStep;
   onStep?: (step: QuizStep) => void;
   questions: Question[];
@@ -52,7 +52,7 @@ const fmtTime = (s: number) =>
   `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default function QuizEngine({
-  lessonTrack, resume, onStep,
+  reviewTrack, resume, onStep,
   questions,
   mode,
   adversary,
@@ -97,46 +97,60 @@ export default function QuizEngine({
   // A restored correction is a new exposure, never another graded answer.
   const recoveredAnswer = resume?.submitted && submitted && idx === resume.idx;
   useLayoutEffect(() => {
-    if (!lessonTrack || mode !== 'quiz' || !submitted || result) return;
+    if (!reviewTrack || mode !== 'quiz' || !submitted || result) return;
     const shown = () => {
-      if (!document.hidden && !revealQuestions(lessonTrack, generationAtMount, [q]))
+      if (!document.hidden && !revealQuestions(reviewTrack, generationAtMount, [q]))
         setSaveFailed(true);
     };
     if (recoveredAnswer) shown();
     document.addEventListener('visibilitychange', shown);
     return () => document.removeEventListener('visibilitychange', shown);
-  }, [lessonTrack, mode, submitted, result, recoveredAnswer, generationAtMount, q]);
+  }, [reviewTrack, mode, submitted, result, recoveredAnswer, generationAtMount, q]);
 
   // A paused attempt can span days. Only solutions brought into view in the
   // final review should postpone recall, not every earlier answer in the quiz.
   const solutions = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!lessonTrack || !result || mode !== 'quiz' || !solutions.current || typeof IntersectionObserver === 'undefined') return;
+  useLayoutEffect(() => {
+    if (!reviewTrack || !result || !solutions.current || typeof IntersectionObserver === 'undefined') return;
     const visible = new Set<string>();
-    const mark = (ids: Set<string>) => {
-      if (document.hidden || !ids.size) return;
-      const seen = questions.filter(question => ids.has(question.id));
-      if (!revealQuestions(lessonTrack, generationAtMount, seen)) setSaveFailed(true);
+    // Batch scrolling through a long exam. Flush before leaving, including
+    // transitions to the notebook that read local storage on their first render.
+    const pending = new Set<string>();
+    let timer: number | undefined;
+    const flush = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      if (!pending.size) return;
+      const seen = questions.filter(question => pending.has(question.id));
+      pending.clear();
+      if (!revealQuestions(reviewTrack, generationAtMount, seen)) setSaveFailed(true);
     };
     const observer = new IntersectionObserver(entries => {
-      const shown = new Set<string>();
       for (const entry of entries) {
         const id = (entry.target as HTMLElement).dataset.solution!;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
           visible.add(id);
-          shown.add(id);
+          if (!document.hidden) pending.add(id);
         } else visible.delete(id);
       }
-      mark(shown);
+      if (pending.size && timer === undefined) timer = window.setTimeout(flush, 250);
     }, { threshold: 0.5 });
     solutions.current.querySelectorAll('[data-solution]').forEach(node => observer.observe(node));
-    const onReturn = () => mark(visible);
+    const onReturn = () => {
+      if (!document.hidden) visible.forEach(id => pending.add(id));
+      flush();
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('click', flush, true);
     document.addEventListener('visibilitychange', onReturn);
     return () => {
       observer.disconnect();
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('click', flush, true);
+      flush();
       document.removeEventListener('visibilitychange', onReturn);
     };
-  }, [lessonTrack, mode, result, questions, missedOnly, generationAtMount]);
+  }, [reviewTrack, mode, result, questions, missedOnly, generationAtMount]);
 
   // XP, achievements and the combo counter would reveal correct answers during
   // a blind assessment. Credit submitted answers when the attempt ends or exits.
@@ -221,7 +235,7 @@ export default function QuizEngine({
         .map((qq) => ({ q: qq, chosen: -1, ok: false })),
     ];
     const r = buildResult(full);
-    if (mode === 'exam' && !recordMistakes(useStore.getState().track, generationAtMount, full)) setSaveFailed(true);
+    if (mode === 'exam' && !recordMistakes(reviewTrack ?? useStore.getState().track, generationAtMount, full)) setSaveFailed(true);
     setResult(r);
     onFinish(r);
   }
@@ -295,7 +309,8 @@ export default function QuizEngine({
           <div className="mt-1 text-sm text-slate-300">
             {mode === 'exam' ? (
               <>
-                {result.correct} aciertos · {result.wrong} fallos · {result.blank} en blanco ·{' '}
+                {result.correct} {result.correct === 1 ? 'acierto' : 'aciertos'} ·{' '}
+                {result.wrong} {result.wrong === 1 ? 'fallo' : 'fallos'} · {result.blank} en blanco ·{' '}
                 {penalised ? (
                   <>nota neta {fmtPoints(result.points)}/{result.total}</>
                 ) : (
@@ -337,6 +352,9 @@ export default function QuizEngine({
           <div className="my-4">
             {saveFailed && <p role="status">No se pudo guardar el intento en el cuaderno local.</p>}
             <Link to="/errors" className="text-cyan-300 underline">Abrir cuaderno de errores</Link>
+            {mode === 'exam' && <p className="mt-2 text-sm text-slate-300">
+              Puedes practicar ahora. Para que un acierto cuente como espaciado, espera al menos 24 horas desde que viste la solución y respeta la fecha de repaso del cuaderno.
+            </p>}
           </div>
         )}
         {resultExtra?.(result)}
@@ -393,7 +411,7 @@ export default function QuizEngine({
                   {r.chosen >= 0 ? <span lang={questionLang(r.q)}>{md(r.q.choices[r.chosen])}</span> : '(en blanco)'}
                 </div>
               )}
-              <div className="text-xs text-emerald-300" data-solution={mode === 'quiz' ? r.q.id : undefined}>
+              <div className="text-xs text-emerald-300" data-solution={reviewTrack ? r.q.id : undefined}>
                 Correcta: <span lang={questionLang(r.q)}>{md(r.q.choices[r.q.answer])}</span>
               </div>
               <div className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -437,8 +455,9 @@ export default function QuizEngine({
     if (immediateFeedback) setLastDelta(recordAnswer(ok, conf, { combo: newCombo }));
     else pendingAnswers.current.push({ ok, conf, combo: newCombo });
     if (mode === 'quiz' && useStore.getState().resetGeneration === generationAtMount)
-      setSaveFailed(!recordMistakes(useStore.getState().track, generationAtMount, [{ q, chosen }]));
-    const rev = [...review, { q, chosen, ok }];
+      setSaveFailed(!recordMistakes(reviewTrack ?? useStore.getState().track, generationAtMount, [{ q, chosen }]));
+    const confirmed = mode === 'exam' ? { time: Date.now(), day: todayStr() } : undefined;
+    const rev = [...review, { q, chosen, ok, confirmed }];
     setReview(rev);
     if (mode === 'exam' || placement) {
       // no per-question reveal: the whole review comes at the end

@@ -145,6 +145,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Protección de cuadernos | [#255](https://github.com/llopez-s/ticourse/pull/255) | [c797fce7](https://github.com/llopez-s/ticourse/commit/c797fce7) | [49229041782](https://github.com/llopez-s/ticourse/actions/runs/49229041782) |
 | Proveedores y soporte | [#256](https://github.com/llopez-s/ticourse/pull/256) | [7c928ff4](https://github.com/llopez-s/ticourse/commit/7c928ff4) | [49231046822](https://github.com/llopez-s/ticourse/actions/runs/49231046822) |
 | Comparar hipótesis y evaluar indicios | [#257](https://github.com/llopez-s/ticourse/pull/257) | [46133be7](https://github.com/llopez-s/ticourse/commit/46133be7) | [49233023411](https://github.com/llopez-s/ticourse/actions/runs/49233023411) |
+| Historial del examen común | [#258](https://github.com/llopez-s/ticourse/pull/258) | [3a634c5a](https://github.com/llopez-s/ticourse/commit/3a634c5a) | [49237800143](https://github.com/llopez-s/ticourse/actions/runs/49237800143) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -186,7 +187,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #258 hay 867 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #259 hay 869 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -222,7 +223,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #257 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #258 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -980,3 +981,9 @@ La PR #256 superó 28 recorridos en Pages. El siguiente lote añade seis correcc
 La PR #257 pasó 42 recorridos en Pages. El cambio siguiente protege también Atrás y Adelante en el historial de la aplicación. Si cancelas, conservas la pregunta, la opción elegida y el tiempo que quede. Si aceptas, sales sin nota y la actividad de las respuestas confirmadas se registra una sola vez. No se guarda una copia del examen. Sigue siendo necesario terminarlo en la pestaña actual.
 
 [Redes en móvil](lectura-local/history-opo-390.png) · [GCTI en escritorio](lectura-local/history-gcti-1366.png).
+
+## Cuándo cuenta un acierto del simulacro como repaso espaciado
+
+La PR #258 superó 91 recorridos en Pages. El siguiente cambio aplica las 24 horas y la fecha prevista al momento en que confirmaste la respuesta. Si respondes diez minutos antes de cumplir el plazo, entregar más tarde no convierte ese acierto en uno espaciado. Si vuelves días después a consultar las soluciones, el cuaderno aplaza el repaso de las preguntas que has vuelto a ver. Puedes practicar de inmediato. Ni consultar la solución ni reintentar en el cuaderno modifica tu nota.
+
+[Resultado en móvil](lectura-local/exam-recall-opo-390.png) · [Resultado en escritorio](lectura-local/exam-recall-gcti-1366.png).

@@ -1426,3 +1426,52 @@ Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva 
 | cards | 115 | 226 | -9.5 / 202 / 25 | 0 / 38 / 20 | 0 / 4 / 19 | -2.5 / 194 / 24 | -29.5 / 145 / 29 |
 | glossary | 114 | 228 | -22 / 244 / 30 | 17.5 / 169 / 17 | 0 / 18 / 21 | -26 / 167 / 26 | 39.5 / 144 / 18 |
 | glossary (repetición) | 114 | 228 | 22 / 247 / 21 | -2.5 / 88 / 26 | -1 / 18 / 26 | -1.5 / 121 / 24 | -6 / 202 / 27 |
+
+## PR #259 · Momento del acierto y exposición a soluciones en los exámenes
+
+En 3a634c5a se reprodujeron dos casos en los Sprint de Redes y GCTI, en Chromium a 390 px con datos ficticios. El primer acierto, confirmado 23 h 50 min después de un error previo y registrado al vencer el examen 46 minutos simulados después de empezar, elevaba el contador de aciertos espaciados de 0 a 1. Al mostrar su solución tres días después en el resultado, la última exposición del cuaderno no cambiaba.
+
+La confirmación se conserva en memoria con la hora y la fecha local. Al acabar, la aplicación comprueba el intervalo y el día previsto en ese instante de respuesta. El registro del intento, la planificación posterior y la entrega siguen produciéndose al finalizar. No se persiste un nuevo campo ni se envía información durante el simulacro. No se recalculan intentos históricos. Las fórmulas de nota, XP, progreso y repetición espaciada permanecen iguales.
+
+El examen usa el mismo criterio visual que el quiz para volver a mostrar una solución. Cuando al menos la mitad de la respuesta correcta entra en el área visible, se aplaza la siguiente oportunidad de recuperación espaciada de esa pregunta si coincide la firma del contenido. Las escrituras del desplazamiento se agrupan en intervalos de 250 ms y se vacían al salir, ocultar la página o pulsar un control. Al volver a la pestaña se actualizan las respuestas que siguen visibles. Es una aproximación visual mediante IntersectionObserver. No mide atención, lectura auditiva ni recuerdo y no se aplica a los simulacros independientes de Security+. Sin ese observador se mantiene la fecha de entrega.
+
+869 pruebas aprobadas, una omitida, TypeScript y compilación correctos. Las 879 preguntas mantienen la huella 186df60d03b00b529ae86be155fb43875076dd21c564a1971eea9be33befc050 y coinciden 275 archivos audiovisuales. scripts/check-exam-recall.cjs contrasta la opción barajada con el banco del propio despliegue. Incluye una respuesta correcta, una errónea y las demás en blanco. Tras avanzar tres días se muestra una corrección, se simula el regreso a la pestaña dos días después y se reintenta. Se comprueba que la pregunta fuera de vista, la nota, la actividad, los XP y las tarjetas no cambian. La inspección visual inicial detectó «1 aciertos». Se corrigió el singular en resultados e historial y se exige «1 acierto · 1 fallo» en la regresión. En conjunto, check-exam-recall, check-quiz-recall, check-notebook, check-full-exam, check-interruption y check-exam-history cubren 105 recorridos en siete anchos y un Sprint adicional con sesiones de 3, 5 y 10.
+
+
+### Medición frente a 3a634c5a
+
+[576 cargas](lectura-local/mediciones-3a634c5a-pr259.jsonl) más [192 de repetición](lectura-local/mediciones-repeticion-pr259.jsonl). Dos compilaciones separadas, 48 pares alternados por ruta y serie en Chromium a 390 × 844, sin caché, CPU ×2, 1 MB/s y 50 ms de latencia. Sin pruebas intensivas ni compilaciones concurrentes del proyecto. Los módulos de cada ruta figuran en los registros. Cada tiempo indica mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+Ambos exámenes suman 254 bytes transferidos. La primera interacción difiere en −9 ms en Redes y +15 ms en GCTI por pareja de mediana. En la repetición de búsqueda ambas medianas son de 214,5 ms y el glosario acumula 46,5 ms más de tareas largas por pareja de mediana, con rango intercuartílico de 235 ms. La dispersión impide atribuir una mejora estable. Se respetan los presupuestos con un margen de 2.848 bytes en tarjetas y 4.539 en glosario.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 48 | 205898 | 644803 | 8 | 1287.5/1484/912–2358/402 | 176/223/105–432/72 | 80/83/63–131/18 | 263.5/357/53–610/178 |
+| exam | Nueva | 48 | 206152 | 645537 | 8 | 1235.5/1422/942–2401/380 | 164/205/104–501/54 | 81/82/64–123/17 | 253.5/330/0–794/176 |
+| exam-gcti | Base | 48 | 240665 | 732365 | 8 | 1488/1642/893–2699/283 | 148/191/104–463/64 | 67/82/64–131/17 | 246/322/0–796/137 |
+| exam-gcti | Nueva | 48 | 240919 | 733099 | 8 | 1422.5/1572/987–3081/302 | 168.5/213/89–453/77 | 81/83/64–148/17 | 239/358/0–979/169 |
+| quiz/op1m1 | Base | 48 | 148299 | 455367 | 8 | 1245.5/1393/873–2991/310 | 92/104/55–191/25 | 98/114/64–228/19 | 167.5/211/0–680/85 |
+| quiz/op1m1 | Nueva | 48 | 148533 | 456056 | 8 | 1212/1398/915–3449/333 | 89.5/100/54–242/18 | 98/99/64–177/33 | 142/191/0–914/107 |
+| search | Base | 48 | 464812 | 1572616 | 5 | 1540/1731/1237–3027/358 | 213.5/357/136–845/186 | 131.5/182/66–526/83 | 322.5/451/83–1265/258 |
+| search | Nueva | 48 | 464868 | 1572653 | 5 | 1511.5/1774/1245–3141/401 | 217.5/277/122–708/115 | 132/163/64–340/64 | 320/413/52–1028/210 |
+| cards | Base | 48 | 374533 | 1097115 | 4 | 1240.5/1396/967–2139/275 | 124.5/143/70–293/33 | 99/114/80–192/31 | 230.5/292/50–734/135 |
+| cards | Nueva | 48 | 374588 | 1097152 | 4 | 1257.5/1451/954–2462/337 | 130/148/70–276/42 | 99/116/81–209/32 | 220.5/315/51–789/174 |
+| glossary | Base | 48 | 373980 | 1095424 | 4 | 1727.5/2023/1314–4215/489 | 155.5/373/83–933/269 | 81/98/48–181/33 | 208/373/0–1667/239 |
+| glossary | Nueva | 48 | 374037 | 1095461 | 4 | 1724.5/1921/1204–3658/478 | 213.5/458/85–957/339 | 80/98/49–214/33 | 210.5/332/55–979/196 |
+| search (repetición) | Base | 48 | 464812 | 1572616 | 5 | 1462.5/1622/1230–2082/274 | 214.5/297/114–394/130 | 131.5/163/65–232/48 | 273/372/66–681/163 |
+| search (repetición) | Nueva | 48 | 464868 | 1572653 | 5 | 1446.5/1647/1252–2006/282 | 214.5/265/116–544/79 | 132.5/166/66–396/66 | 268/402/72–699/210 |
+| glossary (repetición) | Base | 48 | 373980 | 1095424 | 4 | 1635/1985/1204–3291/562 | 216.5/409/87–1194/282 | 66/82/62–146/17 | 198/293/50–866/151 |
+| glossary (repetición) | Nueva | 48 | 374037 | 1095461 | 4 | 1657/1849/1208–2572/312 | 177/411/86–1303/280 | 80.5/82/48–169/18 | 228.5/290/0–842/151 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| exam | 254 | 734 | -3.5 / 296 / 25 | -9 / 67 / 28 | 0 / 30 / 21 | -7.5 / 337 / 25 | -1.5 / 121 / 25 |
+| exam-gcti | 254 | 734 | -29 / 411 / 27 | 15 / 67 / 19 | 1 / 10 / 12 | -11.5 / 383 / 25 | 17 / 146 / 20 |
+| quiz/op1m1 | 234 | 689 | -1 / 380 / 24 | -2 / 20 / 27 | 0 / 32 / 23 | 7.5 / 339 / 22 | -18.5 / 79 / 33 |
+| search | 56 | 37 | -24.5 / 263 / 24 | -5.5 / 169 / 25 | 0.5 / 80 / 23 | -40.5 / 344 / 27 | -53 / 154 / 29 |
+| cards | 55 | 37 | -28.5 / 411 / 26 | 5.5 / 49 / 22 | 0 / 20 / 18 | -4.5 / 402 / 25 | -18 / 151 / 25 |
+| glossary | 57 | 37 | -89.5 / 389 / 27 | 17.5 / 211 / 20 | 1 / 34 / 21 | 53.5 / 303 / 21 | -47.5 / 236 / 27 |
+| search (repetición) | 56 | 37 | -3 / 168 / 24 | 1 / 83 / 23 | 3 / 66 / 22 | 19 / 195 / 22 | -18 / 146 / 26 |
+| glossary (repetición) | 57 | 37 | -18.5 / 566 / 25 | -17.5 / 199 / 25 | 0 / 32 / 23 | -11 / 311 / 25 | 46.5 / 235 / 16 |

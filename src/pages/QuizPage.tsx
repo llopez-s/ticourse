@@ -70,7 +70,7 @@ function Quiz({ mod, bank }: { mod: CatalogModule; bank: Question[] }) {
       )}
       {failed && <p role="status">No se puede guardar este intento en la pestaña. Si recargas, podrías perder respuestas.</p>}
       <QuizEngine
-        lessonTrack={trackOf(mod.sectionId)}
+        reviewTrack={trackOf(mod.sectionId)}
         resume={resume?.step}
         onStep={save}
         key={attempt}

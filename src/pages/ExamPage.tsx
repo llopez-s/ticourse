@@ -85,6 +85,7 @@ function Exam({ track }: { track: ExamScope }) {
           key={attempt}
           questions={questions}
           mode="exam"
+          reviewTrack={track.id}
           timeLimitSec={config.minutes * 60}
           attemptSeed={seed}
           penalty={penalty}
@@ -137,7 +138,7 @@ function Exam({ track }: { track: ExamScope }) {
                 onClick={() => setConfig(null)}
                 className="mt-4 rounded-lg border border-ink-600 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-ink-800"
               >
-                ← Volver al hub del examen
+                ← Volver al inicio del examen
               </button>
             </Panel>
           )}
@@ -234,7 +235,7 @@ function Exam({ track }: { track: ExamScope }) {
                       <td className="py-2 pr-4 text-slate-400">
                         {e.correct}/{e.total}
                         {e.penalty && e.wrong !== undefined
-                          ? ` · ${e.wrong} fallos · ${e.blank ?? 0} en blanco`
+                          ? ` · ${e.wrong} ${e.wrong === 1 ? 'fallo' : 'fallos'} · ${e.blank ?? 0} en blanco`
                           : ''}
                       </td>
                       <td className="py-2 text-xs text-slate-400">
