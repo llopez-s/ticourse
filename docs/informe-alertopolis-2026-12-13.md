@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 414 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 432 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -47,12 +47,12 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
-| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 28, 12, 10, 36, 40 |
+| GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 42, 12, 14, 36, 40 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 38 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 48, 3, 38, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 125 preguntas de GCTI y 116 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 104 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 107 preguntas de GCTI y 116 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 104 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -124,6 +124,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Repaso por concepto | [#234](https://github.com/llopez-s/ticourse/pull/234) | [132b5174](https://github.com/llopez-s/ticourse/commit/132b5174) | [49189415467](https://github.com/llopez-s/ticourse/actions/runs/49189415467) |
 | Descarga del repaso y búsqueda histórica | [#235](https://github.com/llopez-s/ticourse/pull/235) | [2af7f24c](https://github.com/llopez-s/ticourse/commit/2af7f24c) | [49192727833](https://github.com/llopez-s/ticourse/actions/runs/49192727833) |
 | Cuaderno sin espacio y aciertos espaciados | [#236](https://github.com/llopez-s/ticourse/pull/236) | [ed5f13a7](https://github.com/llopez-s/ticourse/commit/ed5f13a7) | [49194925922](https://github.com/llopez-s/ticourse/actions/runs/49194925922) |
+| Accesibilidad del cuaderno | [#237](https://github.com/llopez-s/ticourse/pull/237) | [189abbdd](https://github.com/llopez-s/ticourse/commit/189abbdd) | [49196161670](https://github.com/llopez-s/ticourse/actions/runs/49196161670) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -165,7 +166,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #237 hay 804 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #238 hay 805 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -201,7 +202,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #236 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #237 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -792,3 +793,13 @@ Antes, al recorrer una lista de tres errores con tecnología de asistencia se en
 Las correcciones desplegables tienen un área táctil de al menos 44 píxeles de alto. Se comprobó el idioma del área temática, del enunciado y de las opciones, la navegación con teclado y el acceso al resumen. Las comprobaciones del árbol y del idioma declarado no validan la pronunciación. Se mantiene pendiente un recorrido auditivo en español e inglés.
 
 [Corrección en móvil](lectura-local/notebook-access-normal-390.png) · [Texto al 200 %](lectura-local/notebook-access-text-390.png) · [Zoom nativo al 200 %](lectura-local/notebook-access-zoom-1366.png).
+
+## GCTI · Qué se puede concluir con la información disponible
+
+En producción la PR #237 superó 107 recorridos y el Sprint adicional. En el cuaderno se ensayaron 33 configuraciones de accesibilidad y 165 análisis con axe, con texto al 200 %, zoom nativo al 200 %, teclado y árbol de accesibilidad. La validación auditiva real está pendiente. En local pasaron TypeScript, la compilación, 804 pruebas con una omitida y la verificación de los 275 recursos audiovisuales.
+
+Se han revisado 18 preguntas de cuatro lecciones. Por ejemplo, si en marzo solo se dispone de registros de 30 días, una búsqueda sin resultados no permite responder por todo el periodo desde noviembre. La corrección pide dibujar los dos intervalos y declarar expresamente cuál queda sin observar. En otro caso, dos proveedores podrían repetir el mismo informe. El alumno debe distinguir la cantidad de suscripciones de la cantidad de testimonios independientes.
+
+La primera sección pasa de 28 a 42 de 71 y la tercera, de 10 a 14 de 46. GCTI suma 144 de 251. Quedan completas las comparaciones de las doce preguntas de requisitos y prioridades y las diez de evaluación de fuentes de la primera lección de la sección 3.
+
+[Límites temporales en móvil](lectura-local/s1m5-review-390.png) · [Independencia de fuentes en escritorio](lectura-local/s3m1-review-1366.png).

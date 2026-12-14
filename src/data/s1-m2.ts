@@ -326,8 +326,14 @@ export const S1M2: Module = {
         'Because threats are defined by nation-state sponsorship, not by the tools they use',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A control can affect the outcome of an incident. Its success rate is a separate question, and the scenario gives no evidence for a near-universal blocking rate.',
+        'A tool describes what an actor can do. To apply the full model, ask what that actor wants and whether it has an opportunity in this particular setting.',
+        'A vendor name makes references to a sample easier to compare. The underlying capability existed before anyone assigned a label.',
+        'A financially motivated group can have intent, capability and opportunity without a state sponsor. Sponsorship helps characterize the actor.',
+      ],
       explain:
-        'Tools are capabilities; a threat needs a human adversary with intent and opportunity, which is why CTI tracks actors and behaviors, not just files. The EDR option fails because blocking is a defensive outcome, not part of what defines a threat: a tool that evades EDR would still be only a capability.',
+        'Use the course model for an intentional adversary. A file tells you something about capability. Judging the threat to a specific organization also requires a reason to target it and an opportunity to act.',
     },
     {
       id: 's1m2q3',
@@ -359,8 +365,14 @@ export const S1M2: Module = {
         'The asset component: which systems and data the organization owns',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Knowing which actors have a reason to target the organization helps the committee judge the plausibility of the scenario. The other inputs still matter for the final estimate.',
+        'A technical assessment describes weaknesses in the environment. Intelligence can help prioritize those findings, but it does not replace the assessment.',
+        'A business impact analysis estimates consequences such as lost production. An actor assessment alone cannot tell you the cost of a day of downtime.',
+        'An inventory identifies systems, data and owners. The intelligence team uses that inventory to relate external reporting to the organization.',
+      ],
       explain:
-        'CTI supplies evidence about real adversaries (who, why, how), and Hutchins, Cloppert and Amin describe intelligence-driven defense as mitigating the threat component, while conventional tools focus on vulnerability. "Vulnerability" is the trap: knowing which flaws real actors exploit is still knowledge about the threat.',
+        'Imagine a committee asking who might cause harm, which conditions make that possible and what the business could lose. The distinctive contribution of threat intelligence is evidence about the actors, their objectives and their capabilities.',
     },
     {
       id: 's1m2q5',
@@ -392,8 +404,14 @@ export const S1M2: Module = {
         'Attribution: confidence in who sponsors the actor',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Existing access to the supplier portal already supplies the opportunity in the scenario. The question is whether collecting this information serves the group.',
+        'The described technical resources are evidence of capability. Having those resources does not give the data value to the sponsor.',
+        'The gap is the reason to pursue this particular data. The stated collection goals give the analyst evidence against current interest in it.',
+        'Confidence in sponsorship describes how certain the assessment is. It is separate from the three conditions being assessed.',
+      ],
       explain:
-        'Capability and opportunity exist; what is missing is intent, because your assets do not serve the actor\'s goals. Opportunity is the trap because the portal access looks alarming, but access is exactly what the group already has.',
+        'In the model used here, intent is specific to the target and objective. A group can be highly motivated to collect one kind of information and have little interest in another. Reassess the conclusion if its priorities change.',
     },
     {
       id: 's1m2q7',
@@ -426,8 +444,14 @@ export const S1M2: Module = {
         'Knowing its own environment, to judge which groups can harm it',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Independent reporting can corroborate an external claim. Even perfect agreement among providers leaves the relevance to this company unresolved.',
+        'A platform can reduce processing time. It cannot infer which business services the company depends on from a list of indicators alone.',
+        'Sponsorship can illuminate motives in a specific assessment. Requiring a government sponsor for every group would also misclassify actors with other motivations.',
+        'Understanding local priorities and exposure lets the team explain why a report matters here. For example, a supplier dependency may make one sector report especially relevant.',
+      ],
       explain:
-        'Lee\'s first requirement is knowing which adversaries have opportunity, capability and intent against you, which needs knowledge of your own environment. More reports are the tempting answer, but no volume of reporting tells the team which groups can reach it.',
+        'The number of reports tells you how much external information the team has. To prioritize it, connect the business functions and assets that matter locally to the actors and objectives described in those reports.',
     },
     {
       id: 's1m2q9',
@@ -443,8 +467,14 @@ export const S1M2: Module = {
         'Consequence: what you would lose',
       ],
       answer: 2,
+      choiceExplanations: [
+        'The tools are described as stable. A new sector in the victim list is weak evidence of a change in technical ability.',
+        'The company has kept the same exposure. Nothing in the scenario establishes a new local opportunity.',
+        'The choice of victims is evidence of a shift in targeting. It raises the relevance to this supplier without proving the group has selected this particular firm.',
+        'A disclosure could cause harm, but estimating how much requires information about the business. The new evidence concerns victim selection.',
+      ],
       explain:
-        'Eliminate first: the toolset is the same (capability unchanged) and your exposure is the same (opportunity unchanged), so the component that moved is intent: the group now wants to hit your sector. Capability is the trap because the group is attacking new victims, but with the tools it already had.',
+        'Hold the stated facts constant and identify the new observation. The group now selects victims in the same sector as the company. That changes the assessment of target interest even if its financial motive is unchanged.',
     },
     {
       id: 's1m2q10',
@@ -460,8 +490,14 @@ export const S1M2: Module = {
         'Which commercial feeds carry the largest number of indicators today',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Checking the completeness of a technical report could improve confidence in it. The committee would still lack an assessment of who is likely to act.',
+        'A profile of relevant actors connects their goals and capabilities to the organization. That evidence helps the committee judge which scenarios deserve attention.',
+        'A week of lost output is an impact estimate. The business analysis already covers that part of the decision.',
+        'Indicator volume is a property of the information supply. A long list could describe activity unrelated to any service in the plan.',
+      ],
       explain:
-        'The scanner covers vulnerability and the BIA covers consequence; what is missing is the threat component, which CTI informs and which intelligence-driven defense adds to conventional tools. Finding missed systems is the plausible trap, but it is still vulnerability work that the scanner input already owns.',
+        'Check which part of the assessment is missing. The technical team has reported system conditions and the business has estimated impact. The committee still needs a reasoned judgment about the threat sources most relevant to those conditions.',
     },
     {
       id: 's1m2q11',
