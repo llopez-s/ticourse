@@ -37,6 +37,8 @@ export interface Question {
   cognitiveLevel?: 'understand' | 'apply' | 'analyze';
   objectiveIds?: string[];
   choiceExplanations?: string[];
+  /** A verified lesson heading. Only show a video here if it covers this topic. */
+  reviewTarget?: { block: number; label: string; videoId?: string };
 }
 
 /** One placement-test block: a whole exam domain, worth one section. */
