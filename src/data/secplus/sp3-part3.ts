@@ -257,8 +257,14 @@ SPLIT TUNNEL — solo lo corporativo entra en el tunel
         'In an 802.1X deployment, a laptop is plugged into an access switch, which forwards the credentials to a RADIUS server that approves or denies them. Which role does the access switch play?',
       choices: ['Supplicant', 'Authentication server', 'Authenticator', 'Certificate authority'],
       answer: 2,
+      choiceExplanations: [
+        'The laptop is the supplicant. It presents its identity to request access, even though its messages travel through the switch.',
+        'The RADIUS server evaluates the identity and returns the decision. Forwarding the exchange does not make the switch the decision maker.',
+        'The switch is the authenticator because it controls access through the port and applies the outcome returned by RADIUS.',
+        'A certificate authority issues certificates. An organization can use those certificates for network access without making each switch an issuer.',
+      ],
       explain:
-        'The device that controls the physical port and relays EAP messages between the client and RADIUS is the authenticator. Authentication server is the tempting distractor, but that is the RADIUS server, which makes the accept or reject decision; the switch only enforces whatever it is told.',
+        'In this 802.1X example, separate the device asking for access, the device controlling the port and the service evaluating the identity. The switch can enforce a decision made elsewhere.',
     },
     {
       id: 'sp3m5q3',
@@ -272,8 +278,14 @@ SPLIT TUNNEL — solo lo corporativo entra en el tunel
         'Internet traffic bypasses corporate inspection while the same laptop is attached to the internal network',
       ],
       answer: 3,
+      choiceExplanations: [
+        'A full tunnel can send public web traffic through a central filter. Inspection still depends on which controls the organization has enabled there.',
+        'The VPN still protects traffic selected for the tunnel. Selecting fewer destinations for that route does not change how those connections are encrypted.',
+        'The internal subnets are precisely the destinations assigned to the VPN. The file server can remain reachable under the usual access policy.',
+        'Public web requests miss the filter at the corporate VPN gateway while internal access remains active. A separate endpoint or cloud filter could still inspect those requests.',
+      ],
       explain:
-        'This is a split tunnel: corporate traffic is still encrypted and reachable, but internet traffic never passes through the organisation\'s filtering, DLP or logging, and the same host bridges an uninspected internet session with the internal network. The first option describes a full tunnel, the design that deliberately forces every packet through the gateway so it can be inspected.',
+        'Trace two destinations from the same laptop. A connection to an internal file server takes the VPN, while a public website uses the local internet connection. This routing choice is called split tunneling.',
     },
     {
       id: 'sp3m5q4',
@@ -287,8 +299,14 @@ SPLIT TUNNEL — solo lo corporativo entra en el tunel
         'SD-WAN with no other change',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Secure access service edge combines wide-area connectivity with cloud-delivered security. Policy can follow an employee who moves from a branch to a home office.',
+        'A mesh connects sites securely. Connecting every pair of gateways still leaves the question of which service applies web policy to a home worker.',
+        'A local appliance can consolidate protection at a terminal. Someone working from home may never use that terminal or its filtering appliance.',
+        'SD-WAN can centrally manage paths over cheaper links. Path selection alone leaves the cloud security and individual user requirements unresolved.',
+      ],
       explain:
-        'SASE combines SD-WAN connectivity with cloud-delivered security services applied by user identity, which covers branch sites and remote workers under a single policy. SD-WAN alone is the closest distractor, because it does solve the cheap-links and central-policy part, but it provides no cloud security stack, which is half of what the requirement asks for.',
+        'Halden wants to change both the links between sites and the place where policy is enforced. Check whether a home worker and a terminal employee can receive the same identity-based protection without routing both through headquarters.',
     },
     {
       id: 'sp3m5q5',
@@ -317,8 +335,14 @@ SPLIT TUNNEL — solo lo corporativo entra en el tunel
         'A load balancer with TLS offload',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A web application firewall protects a web application from problematic requests. The ferry office also needs protection for outbound browsing and a VPN endpoint.',
+        'A unified threat management appliance can combine the requested functions. Check the specific model, subscriptions and capacity with the features enabled.',
+        'A TAP can feed a detection system a copy of traffic. Observing that copy supplies alerts but leaves filtering, blocking and VPN termination to other components.',
+        'A balancer can handle TLS processing for application servers. That solves a server workload problem while leaving the users without the requested web filtering and antivirus.',
+      ],
       explain:
-        'A UTM bundles firewall, IPS, antivirus, web filtering and VPN into one appliance, which is precisely what a small site with minimal staff and space needs. The WAF is the tempting distractor because it is also a security appliance, but it protects only web applications and would leave every other stated requirement unmet.',
+        'Here the constraint is operational. A small site needs a manageable set of security services at one internet edge. Compare how much of the service list each product can deliver in one unit.',
     },
     {
       id: 'sp3m5q7',
@@ -332,8 +356,14 @@ SPLIT TUNNEL — solo lo corporativo entra en el tunel
         'A jump server placed in the DMZ',
       ],
       answer: 0,
+      choiceExplanations: [
+        'With a site-to-site IPsec VPN the gateways handle the protected connection for the permitted networks. Workstations use their existing network stacks.',
+        'A remote access client suits an individual away from the office. Here deploying a client to every workstation conflicts with the explicit installation constraint.',
+        'A reverse proxy could make a headquarters application available to the terminal. Publishing an application falls short of routing between the networks.',
+        'A jump server gives an operator a place to start an administrative session. It does not provide general connectivity between the two sites.',
+      ],
       explain:
-        'A site-to-site VPN is built once between the two gateways and encrypts traffic transparently for every host behind them, so nothing is installed on the workstations. The remote access VPN is the tempting distractor because it also encrypts the traffic, but it requires a client on each machine and is designed for individual users rather than for joining two networks.',
+        'Identify the two ends of the connection. Halden needs routing between entire sites, with the gateways taking responsibility for protection across the internet. The two sites can keep distinct subnets.',
     },
     {
       id: 'sp3m5q8',
