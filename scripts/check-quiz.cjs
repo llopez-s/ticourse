@@ -136,6 +136,8 @@ async function task(browser, base, track, id, width) {
     sp3m4: 'receiving a copy',
     s5m3: 'STRICT suffix',
     s5m4: 'does not establish guilt',
+    op5m1: 'hexadecimal 2A',
+    op5m3: 'ventana de renovación de siete días',
     op5m2: 'esquema común',
     op5m4: 'recomendación de diseño para producción',
     sp3m1: 'reference for detecting drift',
@@ -168,7 +170,16 @@ async function task(browser, base, track, id, width) {
     // Centering a tall expanded list can move its summary behind the header.
     await summary.evaluate(el => window.scrollBy({top:el.getBoundingClientRect().top-135,behavior:'instant'}));
     await checkSummary();
-    await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'});
+    const shot = {animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'};
+    if (process.env.REVIEW_EVIDENCE === 'accounts' && ['op5m1','op5m3'].includes(id)) {
+      const readable = await comparison.evaluate(el => [...el.querySelectorAll('li')].every(li => {
+        const r = li.getBoundingClientRect();
+        return r.left >= 0 && r.right <= innerWidth && li.scrollWidth <= li.clientWidth + 1 &&
+          [r.top+3,r.bottom-3].every(y => li.contains(document.elementFromPoint(r.left+4,y)));
+      }));
+      assert.ok(readable, 'Obscured explanation '+id+' '+width);
+      await comparison.screenshot(shot);
+    } else await page.screenshot(shot);
   }
   if (id === 'sp4m8') {
     const links = comparison.locator('..').getByRole('link',{name:/^Ver vídeo/});
@@ -245,6 +256,7 @@ async function task(browser, base, track, id, width) {
         operations: [['secplus','sp3m3'],['secplus','sp4m1'],['secplus','sp4m2']],
         architecture: [['secplus','sp3m2'],['secplus','sp3m4']],
         dissemination: [['gcti','s5m3'],['gcti','s5m4']],
+        accounts: [['opo','op5m1'],['opo','op5m2'],['opo','op5m3'],['opo','op5m4'],['opo','op5m5']],
         directory: [['opo','op5m2'],['opo','op5m4']],
         cloud: [['secplus','sp3m1'],['secplus','sp4m9']],
         attribution: [['gcti','s4m4'],['gcti','s4m5']],

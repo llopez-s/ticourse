@@ -446,8 +446,14 @@ Respuesta
         'Envía una notificación de desconexión con `strongerAuthRequired`',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El cliente indica la versión que desea usar. Si el servidor no la admite, la RFC 4511 prescribe protocolError para ese Bind. Una conversación con otra versión requeriría una decisión posterior del cliente.',
+        'La negociación automática es propia de otros protocolos. Aquí el cliente ha indicado una versión concreta y una respuesta de éxito daría por aceptada la petición tal como llegó.',
+        'El código 7 sería pertinente si ambas partes entendieran la versión solicitada pero el servidor no admitiera el método elegido para autenticarse.',
+        'La necesidad de una protección de autenticación más fuerte sería otro problema. El enunciado ya identifica la incompatibilidad que explica la respuesta, la versión 2.',
+      ],
       explain:
-        'La RFC 4511 §4.2 dice que no hay negociación de versión y que, si el servidor no admite la pedida, responde `protocolError`. El código 7 es para un método de autenticación no admitido, no una versión. La notificación de desconexión con `strongerAuthRequired` indica que la asociación de seguridad ha fallado.',
+        'Antes de interpretar el código de respuesta, localiza qué parte de la petición ha rechazado el servidor. La versión de LDAP y el método de autenticación son campos distintos de la misma operación.',
     },
     {
       id: 'op5m1q4',
@@ -461,8 +467,14 @@ Respuesta
         '`(!(ana*))`, para negar la búsqueda por subcadenas',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Aunque una aplicación acepte un carácter como parte de un nombre, el lenguaje del filtro le puede dar un significado especial. Validar el nombre y codificarlo para el filtro son tareas diferentes.',
+        'Una barra seguida del propio símbolo parece una convención familiar. La representación textual de filtros LDAP requiere dos dígitos hexadecimales después de la barra invertida.',
+        'El asterisco tiene el valor hexadecimal 2A. Representar ese octeto con el escape del filtro permite conservar el carácter literal en vez de pedir una coincidencia por subcadena.',
+        'Negar una condición invierte qué entradas la satisfacen. Aquí se necesita mantener la condición de igualdad y representar fielmente el dato escrito.',
+      ],
       explain:
-        'La RFC 4515 §3 exige escapar en el valor `*` como `\\2a`, `(` como `\\28`, `)` como `\\29`, la barra invertida como `\\5c` y el nulo como `\\00`. Sin escapar, `ana*` es una búsqueda por subcadenas. La barra delante del carácter es la forma de escapar de los DN (RFC 4514), no de los filtros, y `!` niega un filtro entero, no escapa un valor.',
+        'Distingue el dato escrito por la persona de los símbolos que utiliza el filtro para expresar una condición. Si el dato contiene un carácter reservado, la aplicación debe conservar su valor literal al representarlo en el filtro.',
     },
     {
       id: 'op5m1q5',
@@ -476,8 +488,14 @@ Respuesta
         'El no autenticado da por autenticada a la persona sin contraseña si su DN existe en el directorio',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El estado de autorización resultante coincide, pero las peticiones se distinguen por el contenido del campo de nombre. Por eso la norma les da nombres distintos.',
+        'El anónimo deja ambos campos vacíos. En el no autenticado se aporta un nombre sin prueba de identidad. Incluso cuando la operación tiene éxito, la autorización sigue siendo anónima.',
+        'SASL dispone de mecanismos propios. La distinción del ejercicio se establece dentro del método simple sin necesidad de cambiar a SASL.',
+        'Que exista una entrada en el directorio permite identificar de quién se habla. No prueba quién hace la petición. Una aplicación no debe interpretar una contraseña vacía como una autenticación personal válida.',
+      ],
       explain:
-        'La RFC 4513 §5.1.1 define el anónimo con nombre y contraseña vacíos, y §5.1.2 el no autenticado con DN y contraseña vacía; el resultado es anónimo y el DN solo queda en las trazas. Los dos son mecanismos del método simple, no SASL. La última opción describe justo el error que la RFC señala como riesgo (§6.3.1).',
+        'Separa el nombre que se declara de la identidad que se ha comprobado. La RFC 4513 distingue dos formas del método simple. Si se aceptan, ninguna acredita que quien envió el mensaje sea una persona concreta.',
     },
     {
       id: 'op5m1q6',
@@ -491,8 +509,14 @@ Respuesta
         'Que el segundo Bind sustituyó al primero: para buscar hace falta otro Bind como `svc-nominas` u otra sesión',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Los permisos de los dos participantes no se acumulan. Si el segundo Bind falla, tampoco se recuperan automáticamente los permisos que había antes de iniciarlo.',
+        'La operación Unbind termina la sesión LDAP. El nombre puede sugerir que deshace el último paso, pero no existe una pila de identidades anteriores a la que volver.',
+        'Una remisión indica que la operación debe continuar en otro lugar del directorio. Un cambio de identidad no implica por sí mismo que la información solicitada haya cambiado de ubicación.',
+        'La aplicación debe distinguir el contexto de búsqueda del contexto de la persona. Tras el segundo Bind ya no puede dar por activa su identidad inicial para la siguiente búsqueda.',
+      ],
       explain:
-        'Un Bind nuevo sustituye la autenticación anterior (RFC 4511 §4.2.1). Unbind no deshace un Bind: cierra la sesión entera (§4.3), por eso la segunda opción tienta pero no es así. Una sesión LDAP no acumula identidades, y `referral` indica que otro servidor podría atender la operación, nada que ver con la identidad.',
+        'Dibuja una línea temporal para una sola conexión. Cada Bind inicia una nueva comprobación de identidad y deja atrás el estado de autorización previo. La pregunta presupone que las búsquedas de la aplicación requieren su identidad de servicio.',
     },
     {
       id: 'op5m1q7',
@@ -506,8 +530,14 @@ Respuesta
         'Es indiferente: StartTLS protege también los mensajes enviados antes',
       ],
       answer: 0,
+      choiceExplanations: [
+        'En una conexión LDAP ordinaria se solicita StartTLS y se completa la negociación antes del Bind. La protección cubre así el intercambio de autenticación en esa misma conexión.',
+        'El servidor puede negociar TLS sin conocer aún la identidad LDAP de la persona. Hacer primero el Bind dejaría ese intercambio fuera de la protección que se pretende establecer.',
+        'El puerto 636 se asocia habitualmente con TLS desde el inicio. La protección establecida en una conexión no se traslada a otra que se abra en un puerto distinto.',
+        'TLS protege los mensajes que se envían una vez establecida la capa segura. No puede cambiar cómo viajaron mensajes que ya se entregaron.',
+      ],
       explain:
-        'La RFC 4513 §3.1.1 dice que, si va a haber Bind y StartTLS, se haga primero StartTLS. Un Bind previo enviaría la contraseña en claro, y TLS no protege lo que ya pasó. StartTLS es una operación de la sesión abierta en el 389; el 636 es la conexión con TLS desde el principio, que solo registra IANA.',
+        'Piensa en el instante a partir del cual cada mensaje queda protegido. La petición StartTLS inicia la transición. Antes de enviar información sensible la aplicación debe comprobar que la negociación ha terminado correctamente y que confía en el servidor.',
     },
     {
       id: 'op5m1q8',
