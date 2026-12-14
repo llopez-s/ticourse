@@ -4,7 +4,7 @@ import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
+import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, matches, notebook, revealQuestions, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
 import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
@@ -81,7 +81,7 @@ function Solution({ row, chosen }: { row: Row; chosen: number }) {
     {chosen !== q.answer && <p>Tu respuesta · {chosen < 0 ? 'En blanco' : <span lang={lang}>{md(q.choices[chosen])}</span>}</p>}
     {chosen >= 0 && chosen !== q.answer && q.choiceExplanations &&
       <p lang={lang}>{md(q.choiceExplanations[chosen])}</p>}
-    <p className="text-emerald-200">Correcta · <span lang={lang}>{md(q.choices[q.answer])}</span></p>
+    <p data-solution={q.id} className="text-emerald-200">Correcta · <span lang={lang}>{md(q.choices[q.answer])}</span></p>
     <p lang={lang}>{md(q.explain)}</p>
     <Related row={row} />
   </div>;
@@ -127,6 +127,48 @@ function Notebook({ track, generation, questions }: {
     el?.focus({ preventScroll: true });
     el?.scrollIntoView({ block: 'center' });
   }, [session, index, chosen]);
+
+  const container = useRef<HTMLDivElement>(null);
+  // A solution may stay open for days. Recheck only the answers actually in
+  // view when returning to the tab or scrolling back to an old correction.
+  useEffect(() => {
+    const root = container.current;
+    if (!root || !list?.length) return;
+    const seen = new Map(list.map(m => [m.id, m.attempted]));
+    const targets = () => root.querySelectorAll<HTMLElement>('[data-solution]');
+    function refresh(elements: HTMLElement[]) {
+      if (document.hidden || generation !== useStore.getState().resetGeneration) return;
+      const exposed: Question[] = [];
+      const now = Date.now();
+      for (const el of elements) {
+        const id = el.dataset.solution;
+        if (!id || !seen.has(id) || now - seen.get(id)! < 60000 || el.closest('details:not([open])')) continue;
+        const rect = el.getBoundingClientRect();
+        const height = Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top);
+        const item = questions.get(id);
+        if (!item || rect.height <= 0 || height < rect.height / 2) continue;
+        const center = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (el.contains(center)) exposed.push(item.q);
+      }
+      if (!exposed.length) return;
+      const ok = revealQuestions(track, generation, exposed);
+      setFailed(!ok);
+      setRetried(false);
+      if (ok || hasNotebookDraft(track, generation)) setList(notebook(track, generation));
+    }
+    const resume = () => refresh(Array.from(targets()));
+    const observer = typeof IntersectionObserver === 'undefined' ? null :
+      new IntersectionObserver(entries => refresh(entries.filter(e => e.intersectionRatio >= 0.5)
+        .map(e => e.target as HTMLElement)), {threshold: 0.5});
+    targets().forEach(el => observer?.observe(el));
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('pageshow', resume);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('pageshow', resume);
+    };
+  }, [track, generation, list, questions, filter, section, lesson, session, index, chosen]);
 
   const selected = rows.filter(r => (!section || r.section === section) && (!lesson || r.lesson === lesson));
   const now = Date.now();
@@ -174,7 +216,7 @@ function Notebook({ track, generation, questions }: {
     heading.current?.focus();
   }
   const lastResult = row && currentMistake(row);
-  return <div className="space-y-4 [overflow-wrap:anywhere] text-slate-200">
+  return <div ref={container} className="space-y-4 [overflow-wrap:anywhere] text-slate-200">
     <h1 className="text-2xl font-bold" ref={heading} tabIndex={-1}>
       {row ? 'Repaso · ' + (index + 1) + ' de ' + session.length : session.length ? 'Resultado del repaso' : 'Cuaderno de errores'}
     </h1>
@@ -232,7 +274,7 @@ function Notebook({ track, generation, questions }: {
       </section>}
       {saved.review && !paused && <p role="status">La serie guardada contiene preguntas que han cambiado o ya no están disponibles. Puedes iniciar otra.</p>}
       <p>El historial detallado empieza con esta versión en este navegador. Incluye quizzes de lección y exámenes comunes finalizados. El repaso no da XP ni cambia tus notas.</p>
-      <p>Para confirmar un recuerdo, acierta en dos repasos espaciados. Deja al menos 24 horas desde tu último intento o consulta de la solución y espera la fecha indicada.</p>
+      <p>Para confirmar un recuerdo, acierta en dos repasos espaciados. Espera la fecha indicada y deja al menos 24 horas desde tu último intento. Si vuelves a ver la solución, el plazo vuelve a empezar.</p>
       {list && list.length > rows.length && <p>Hay preguntas actualizadas o retiradas. Se omiten para evitar mostrar una corrección equivocada.</p>}
       <div className="grid gap-3 md:grid-cols-3">
         <select aria-label="Sección" className="min-w-0 bg-slate-800 p-3" value={section} onChange={e => {setReading([]); setSection(e.target.value); setLesson('');}}>
@@ -269,7 +311,7 @@ function Notebook({ track, generation, questions }: {
             }
             return;
           }
-          const ok = reveal(track, generation, r.m.id);
+          const ok = revealQuestions(track, generation, [r.q]);
           setFailed(!ok);
           setRetried(false);
           if (filter === 'due') setReading(ids => [...ids, r.m.id]);

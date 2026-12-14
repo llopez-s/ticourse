@@ -1,5 +1,25 @@
 // Run against the last production build with Playwright available on NODE_PATH.
 const { chromium } = require('playwright');
+
+// Synthetic unanswered questions from the actual build, without a prior page
+// visit that would warm the cache. Use ROUTES=errors to exercise the notebook.
+async function notebookRows(outDir) {
+  const { join } = require('node:path');
+  const { pathToFileURL } = require('node:url');
+  const dir = join(outDir,'assets');
+  const banks = require('node:fs').readdirSync(dir).filter(f=>/^quiz-op1m[12]-.*[.]js$/.test(f)).sort();
+  const questions = [];
+  for (const bank of banks) questions.push(...(await import(pathToFileURL(join(dir,bank)).href)).default);
+  if (questions.length < 10) throw Error('Expected at least ten questions');
+  return questions.slice(0,10).map(q=>{
+    let signature = 0;
+    for (const c of JSON.stringify([q.prompt,q.choices,q.answer]))
+      signature = (Math.imul(signature,31)+c.charCodeAt(0))|0;
+    return {id:q.id,signature,chosen:-1,misses:0,blanks:1,last:1,attempted:1,immediate:false,
+      schedule:{reps:0,interval:0,lapses:0,ease:2.3,due:'2025-01-01'}};
+  });
+}
+
 (async () => {
   // Re-run the old DNS wait criterion on the same pair of builds. ABBA
   // balances it against the alternating build order in each four-round set.
@@ -23,6 +43,8 @@ const { chromium } = require('playwright');
         const legacy = replay && (i%4 === 0 || i%4 === 3);
         const p = await browser.newPage({viewport:{width:390,height:844}});
         await p.addInitScript(track => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track}})),track);
+        if (route === 'errors') await p.addInitScript(rows =>
+          localStorage.setItem('alertopolis-errors-v1-opo',JSON.stringify({generation:0,rows})),await notebookRows(outDir));
         await p.addInitScript(() => {
           window.tasks = [];
           new PerformanceObserver(list => {
@@ -37,7 +59,8 @@ const { chromium } = require('playwright');
         await client.send('Emulation.setCPUThrottlingRate',{rate:2});
         const stopTrace = process.env.STUDY_TRACE === '1' ? await require('./study-trace.cjs').startTrace(client,p) : null;
         await p.goto(server.resolvedUrls.local[0]+'#/'+route,{waitUntil:'domcontentloaded'});
-        const control = route==='exam' ? p.getByRole('button',{name:/Sprint/}) :
+        const control = route==='errors' ? p.locator('main article summary').first() :
+          route==='exam' ? p.getByRole('button',{name:/Sprint/}) :
           p.locator(route.startsWith('quiz')?'main button[aria-pressed]':
             route==='cards'?'main button:visible':'main input').first();
         await control.click({trial:true,timeout:60000});
@@ -73,6 +96,10 @@ const { chromium } = require('playwright');
           } else await query('DNS');
         } else {
           await control.click();
+          if (route === 'errors') {
+            await p.locator('main details[open] p.text-emerald-200').waitFor();
+            if (await p.locator('main article').count() !== 10) throw Error('Incomplete notebook');
+          }
           if (route === 'exam') await p.locator('main button[aria-pressed]').first().waitFor();
         }
         const cost = await p.evaluate(t => new Promise(resolve =>
@@ -85,6 +112,9 @@ const { chromium } = require('playwright');
         const second = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
           await query('TCP');
+        } else if (route === 'errors') {
+          await p.getByRole('button',{name:'Reintentar pregunta 1',exact:true}).click();
+          await p.locator('main button[lang]').first().waitFor();
         } else if (route === 'cards') {
           await p.getByRole('button',{name:'Mostrar respuesta'}).click();
         } else {

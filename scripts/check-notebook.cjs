@@ -60,11 +60,39 @@ async function task(browser, base, track, id, width) {
   await article.locator('summary').press('Enter');
   await page.waitForFunction(()=>!document.querySelector('main article'));
   assert.ok(await type.evaluate(el=>document.activeElement===el));
+  const shift = async days => {
+    const time = Date.now() + days * 86400000;
+    await page.clock.setFixedTime(new Date(time));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    return time;
+  };
   await type.selectOption('pending');
+  const closed = (await rows())[0].attempted;
+  await shift(3);
+  assert.equal((await rows())[0].attempted,closed,'closed correction changed');
   await article.locator('summary').press('Enter');
   assert.match(await article.innerText(),/Tu respuesta/);
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).rows[0].attempted > JSON.parse(localStorage.getItem(k)).rows[0].last,key);
   const correct = await article.locator('p.text-emerald-200 span').innerText();
+  const showAnswer = async () => {
+    await page.locator('main p.text-emerald-200').first().evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.waitForFunction(()=>{
+      const el = document.querySelector('main p.text-emerald-200');
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    });
+  };
+  await showAnswer();
+  const back = await shift(6);
+  assert.equal((await rows())[0].attempted,back,'return to visible solution');
+  await page.setViewportSize({width,height:320});
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>document.querySelector('main p.text-emerald-200').getBoundingClientRect().top > innerHeight);
+  const away = await shift(7);
+  assert.equal((await rows())[0].attempted,back,'offscreen correction changed');
+  await showAnswer();
+  await page.waitForFunction(([k,time])=>JSON.parse(localStorage.getItem(k)).rows[0].attempted===time,[key,away]);
+  await page.setViewportSize({width,height:760});
   await press('Reintentar');
   const choice = page.locator('main button[lang]');
   await choice.first().waitFor();
@@ -75,6 +103,12 @@ async function task(browser, base, track, id, width) {
   await fit();
   assert.equal((await rows())[0].schedule.reps,0);
   assert.equal((await rows())[0].immediate,true);
+  await showAnswer();
+  const revisit = await shift(9);
+  assert.equal((await rows())[0].attempted,revisit,'return to review feedback');
+  assert.equal((await rows())[0].schedule.reps,0);
+  if (track==='opo' && [390,1366].includes(width))
+    await page.screenshot({path:path.join(os.tmpdir(),'return-feedback-'+width+'.png'),animations:'disabled'});
   await press('Ver resumen');
   await page.getByText(/Has acertado toda la serie/).waitFor();
   await press('Volver al cuaderno');
