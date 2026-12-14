@@ -61,3 +61,20 @@ it.each([
   expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
   expect(target.videoId).toBe(videoId);
 });
+
+it.each([
+  ['sp2m2q2', 'Mensajes, imágenes', undefined],
+  ['sp2m3q1', 'BEC y pretexting', undefined],
+  ['sp2m3q4', 'Los principios', undefined],
+  ['sp2m3q8', 'La familia phishing', undefined],
+  ['sp2m6q1', 'Los nueve tipos', undefined],
+  ['sp2m6q2', 'Los nueve tipos', undefined],
+  ['sp2m6q8', 'Indicadores generales', undefined],
+  ['sp2m7q6', 'Ataques criptográficos', undefined],
+  ['sp2m8q1', 'Segmentación', undefined],
+] as const)('reviews the appropriate section and attached media for %s', (id, topic, videoId) => {
+  const mod = TRACKS.secplus.modules.find(m => m.id === id.split('q')[0])!;
+  const target = mod.quiz.find(q => q.id === id)!.reviewTarget!;
+  expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
+  expect(target.videoId).toBe(videoId);
+});

@@ -218,13 +218,20 @@ GET /gate/viewdoc?file=%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fshadow   403     0
     },
     {
       id: 'sp2m7q6',
+      reviewTarget: { block: 9, label: 'Integridad del documento' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A security researcher demonstrates two different PDF files that produce identical SHA-1 hashes, meaning a digital signature on one would also validate the other. Which type of cryptographic attack does this demonstrate?',
       choices: ['Downgrade', 'Credential replay', 'Collision', 'Injection'],
       answer: 2,
+      choiceExplanations: [
+        'An older algorithm is in use, but there is no evidence that a system was made to switch from a stronger choice.',
+        'The repeated value is a document digest. The example contains no previously accepted sign-in information presented a second time.',
+        'Two different documents yield the same digest under the same hash function. Two copies of a single document would lack the crucial difference in inputs.',
+        'Both documents are treated as data to be hashed. Neither is described as changing the instructions interpreted by an application.',
+      ],
       explain:
-        'Two distinct inputs producing the same hash is by definition a collision, which undermines any signature or integrity check built on that hash function. Downgrade is the tempting distractor because SHA-1 is a weak algorithm, but downgrade refers to forcing a weaker negotiation, not to finding matching hashes.',
+        'Compare the actual inputs and the digests separately. Equal digests alone do not prove that two files are identical. For the same signature to verify, the digest used by the verifier must match for the signed content.',
     },
     {
       id: 'sp2m7q7',
@@ -402,6 +409,7 @@ const sp2m8: Module = {
   quiz: [
     {
       id: 'sp2m8q1',
+      reviewTarget: { block: 1, label: 'Límites entre zonas' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A ransomware infection on a single receptionist workstation spread within minutes to file servers, the HR database, and the badge management system, all of which were on the same subnet. Which mitigation would have BEST limited the spread?',
@@ -412,8 +420,14 @@ const sp2m8: Module = {
         'Changing default passwords',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Restricting communication between reception, HR and building systems can contain an incident while allowing required business traffic.',
+        'Disk protection is valuable if someone takes an offline drive. It places no boundary between running services on different machines.',
+        'Removing unnecessary applications can lower exposure on one computer. It leaves the communication paths to other departments unchanged.',
+        'Unique credentials are good account hygiene. There is no evidence that shared factory settings connected these incidents across departments.',
+      ],
       explain:
-        'The harm came from unrestricted lateral movement across a flat network, which segmentation directly constrains. Encryption at rest is the tempting distractor because ransomware involves encryption, but disk encryption protects data from a thief who steals the drive, not from malware running on a live, authenticated system.',
+        'Draw a boundary around reception and ask which services it actually needs. For containment, the important property is an enforced policy between zones. Merely labelling separate groups of machines is insufficient.',
     },
     {
       id: 'sp2m8q2',

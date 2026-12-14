@@ -505,6 +505,7 @@ const sp2m6: Module = {
   quiz: [
     {
       id: 'sp2m6q1',
+      reviewTarget: { block: 1, label: 'Acceso y confidencialidad' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'Users at a shipping company report that their documents now have a .locked extension and a text file demands payment in cryptocurrency. The attackers also claim to have copied the files and threaten to publish them. Which malware type and technique are described?',
@@ -515,18 +516,31 @@ const sp2m6: Module = {
         'Rootkit using boot-level hiding',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A threat to publish documents raises a confidentiality concern, but it supplies no evidence that anyone recorded keystrokes.',
+        'There are two sources of pressure on the victim, recovering access to files and keeping information private. Both matter even if a backup is available.',
+        'Many affected documents can belong to a single user. Counting changed files tells you little about whether software replicated between hosts.',
+        'A changed filename is visible to the user. Nothing about the demand or extension identifies a change to the boot process.',
+      ],
       explain:
-        'Encryption with a ransom demand is ransomware, and adding the threat to publish stolen data is the double extortion variant, which is designed to pressure victims even when they have backups. Spyware is the tempting distractor because data was stolen, but spyware collects information silently rather than encrypting files and demanding payment.',
+        'Separate loss of access from risk of disclosure. A usable backup may restore work but cannot settle whether copies exist elsewhere. Record the publication threat as a claim until independent evidence confirms a transfer.',
     },
     {
       id: 'sp2m6q2',
+      reviewTarget: { block: 1, label: 'Función real del programa' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'An employee installs what appears to be a free PDF converter. Shortly afterward, the endpoint begins maintaining a persistent outbound connection to an unknown server and the attacker can browse the file system remotely. Which malware type is this?',
       choices: ['Worm', 'Logic bomb', 'Bloatware', 'Remote access trojan'],
       answer: 3,
+      choiceExplanations: [
+        'A connection to one server establishes communication. A worm classification would need evidence of self-replication.',
+        'Installing a program before the symptoms appeared establishes a timeline. No particular date or condition is shown to trigger a dormant action.',
+        'An unwanted utility might waste disk space or slow the machine. Those nuisances do not explain another person gaining control of files.',
+        'The advertised converter masks an unauthorised remote-control function. The disguise explains the trojan classification and remote browsing identifies its role.',
+      ],
       explain:
-        'Software that pretends to be useful so the user installs it, and then hands remote control to an attacker, is a trojan of the RAT variety. A worm is the tempting distractor because of the network connection, but a worm spreads by itself and does not rely on the user installing a disguised program.',
+        'Separate what the employee intended to install from what someone else can now do. Remote file browsing without permission is much stronger evidence than a persistent network connection alone.',
     },
     {
       id: 'sp2m6q3',
@@ -602,6 +616,7 @@ const sp2m6: Module = {
     },
     {
       id: 'sp2m6q8',
+      reviewTarget: { block: 9, label: 'Consumo de recursos' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A monitoring dashboard shows that an application server\'s CPU has been at 98% for two days. The process responsible is not part of the approved software inventory and communicates with a mining pool on the internet. Which indicator is present and what is the MOST likely activity?',
@@ -612,8 +627,14 @@ const sp2m6: Module = {
         'Account lockout caused by brute force',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A slow service may still be accessible. There is no report of files becoming unreadable or a demand for their return.',
+        'The processor is busy for days and the unapproved program contacts a mining pool. Together these observations favour unauthorised mining over a normal workload.',
+        'An unusual destination can look like a location alert. Impossible travel compares sign-ins for the same identity across time and distance.',
+        'Authentication failures can create load, but an account lockout requires evidence about sign-in attempts or account state. The dashboard identifies a compute-heavy process.',
+      ],
       explain:
-        'Sustained CPU usage by an unknown process talking to a mining pool is resource consumption, and the activity is cryptomining, where the attacker monetizes the victim\'s hardware. Resource inaccessibility is the tempting distractor because the server may become slow, but nothing has been made unavailable or encrypted; the server is simply being overused.',
+        'High CPU use alone can reflect a scheduled calculation. Compare the process with the approved inventory and its expected work before assigning a cause.',
     },
   ],
 };
