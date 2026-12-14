@@ -163,6 +163,7 @@ const sp2m3: Module = {
   quiz: [
     {
       id: 'sp2m3q1',
+      reviewTarget: { block: 7, label: 'Verificación de pagos' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A payroll assistant receives an email that appears to come from the port authority\'s managing director, who is "traveling and unreachable by phone", asking for an urgent transfer to a new supplier account. The sending domain differs from the real one by a single character. Which attack is being attempted?',
@@ -173,8 +174,14 @@ const sp2m3: Module = {
         'Disinformation',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A familiar website could expose its regular visitors to risk. This request arrived directly in the payroll inbox.',
+        'The urgency resembles a fraudulent text alert, but a message in an email inbox is still email even when read on a phone.',
+        'The sender claims executive authority to redirect a business payment. An imitation address can support this fraud without access to the genuine mailbox.',
+        'The travel story may be deliberately false. Its immediate purpose is to get a transfer approved, which a general label for misleading information leaves out.',
+      ],
       explain:
-        'An executive identity used to pressure finance into a payment to a new account is business email compromise, here supported by a look-alike domain. Smishing is wrong because the channel is email, and a watering hole would involve a compromised website rather than a direct request.',
+        'Follow the requested change to the payment process. Verify new bank details through a contact already on file. The email alone cannot establish that the real director lost control of an account.',
     },
     {
       id: 'sp2m3q2',
@@ -198,13 +205,20 @@ const sp2m3: Module = {
     },
     {
       id: 'sp2m3q4',
+      reviewTarget: { block: 4, label: 'Presión del grupo' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A phishing email states: "Over 90% of your department has already completed the new compliance form; you are one of the last three pending." Which social engineering principle is the message PRIMARILY exploiting?',
       choices: ['Intimidation', 'Consensus', 'Scarcity', 'Authority'],
       answer: 1,
+      choiceExplanations: [
+        'Being singled out can feel uncomfortable. The message names no penalty or threat for failing to act.',
+        'The claimed majority supplies a social norm. The reader is being asked to follow peers who supposedly complied.',
+        'Three people still have a task to do. Nobody says that only three opportunities remain available.',
+        'A compliance task sounds official, but the stated reason to act comes from colleagues, without an order from a senior official.',
+      ],
       explain:
-        'Claiming that nearly everyone else has already acted is social proof, which the exam labels consensus. Scarcity is the tempting distractor because of the "last three" wording, but scarcity concerns a limited supply of something desirable, not pressure to conform to what peers did.',
+        'Ask what the number measures. A count of colleagues who acted is evidence about group behaviour. It tells you nothing about whether the form is legitimate.',
     },
     {
       id: 'sp2m3q5',
@@ -255,13 +269,20 @@ const sp2m3: Module = {
     },
     {
       id: 'sp2m3q8',
+      reviewTarget: { block: 1, label: 'Destinatario del correo' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A carefully written email references a real pending lawsuit and asks the port authority\'s chief financial officer to open a "court filing" attachment. Only the CFO received it. Which term BEST describes this attack?',
       choices: ['Smishing', 'Watering hole', 'Brand impersonation', 'Whaling'],
       answer: 3,
+      choiceExplanations: [
+        'A court alert might arrive by text. The question explicitly places the filing in an email attachment.',
+        'This category concerns a site regularly visited by a group. The evidence describes one recipient and a directly delivered document.',
+        'A reference to a lawsuit can sound official without copying the identity of a particular organisation. No imitated brand is established.',
+        'The finance chief is the only recipient and the litigation is specific to the organisation. That makes this executive targeting, a narrow form of spear phishing.',
+      ],
       explain:
-        'A highly targeted phishing message aimed at a senior executive is whaling. Spear phishing would be the generic label for any targeted phishing, but when the exam highlights that the recipient is a top executive, whaling is the more precise and therefore best answer.',
+        'Distinguish the person named in a message from its intended recipient. A senior title in the signature alone would say little about who was singled out. Verify unexpected legal correspondence through an established contact.',
     },
   ],
 };

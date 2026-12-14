@@ -443,13 +443,20 @@ const sp2m2: Module = {
     },
     {
       id: 'sp2m2q2',
+      reviewTarget: { block: 1, label: 'Canal del mensaje' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A customs officer receives a text message claiming a container release fee is overdue and containing a link to a payment page that harvests her credentials. Which threat vector was used?',
       choices: ['File-based', 'Voice call', 'Message-based', 'Image-based'],
       answer: 2,
+      choiceExplanations: [
+        'A document sent for review could make a file the carrier. Here the officer received a web address in ordinary text.',
+        'A phone can receive both speech and written messages. There is no conversation with a caller about the fee.',
+        'The payment request travels in a text message. The website is where the link leads, even if it looks like an official portal.',
+        'A logo on the payment page would be a visual detail at the destination. The officer received no image carrying the request.',
+      ],
       explain:
-        'SMS is one of the channels in the message-based vector, alongside email and instant messaging. File-based would require an attachment to be opened, and here the attack relies on a link delivered in a message.',
+        'Separate the delivery channel from the destination. The fee request reached the officer by SMS. Check a disputed charge through the official service independently of the link.',
     },
     {
       id: 'sp2m2q3',

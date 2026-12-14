@@ -28,13 +28,13 @@ async function task(browser, base, track, id, width) {
     await enter(link('quiz/' + id));
   }
   const lang = track === 'opo' ? 'es' : 'en';
-  const targeted = ['suppliers','reasoning'].includes(process.env.REVIEW_EVIDENCE);
+  const targeted = ['suppliers','reasoning','indicators'].includes(process.env.REVIEW_EVIDENCE);
   let targets = [];
   if (targeted) {
     const file = require('node:fs').readdirSync('dist/assets').find(f=>f.startsWith('quiz-'+id+'-'));
     const bank = (await import('../dist/assets/'+file)).default;
     targets = bank.filter(q=>q.reviewTarget);
-    assert.equal(targets.length, {sp2m2:1,sp2m4:2,sp2m5:5,sp2m6:1,s1m3:1,s4m3:1,s4m4:3,s4m5:1}[id]);
+    assert.equal(targets.length, {sp2m2:2,sp2m3:3,sp2m4:2,sp2m5:5,sp2m6:4,sp2m7:1,sp2m8:1,s1m3:1,s4m3:1,s4m4:3,s4m5:1}[id]);
   }
   let count = 0;
   while (++count < 40) {
@@ -115,7 +115,9 @@ async function task(browser, base, track, id, width) {
   const comparisons = page.locator('main details');
   const balanced = {sp1m7:'A regular publication interval',sp2m8:'restoring the approved timeout',
     sp4m2:'A managed work profile',sp4m9:'release eligibility'};
-  const example = process.env.REVIEW_EVIDENCE === 'balance' ? balanced[id] : {
+  const indicators = {sp2m2:'web address in ordinary text',sp2m3:'social norm',sp2m6:'mining pool. Together',
+    sp2m7:'difference in inputs',sp2m8:'Restricting communication'};
+  const example = process.env.REVIEW_EVIDENCE === 'indicators' ? indicators[id] : process.env.REVIEW_EVIDENCE === 'balance' ? balanced[id] : {
     sp4m10: 'test it during the next exercise',
     sp4m11: 'establish authenticity',
     op1m3: 'los dos accesos P4 y P5',
@@ -193,6 +195,17 @@ async function task(browser, base, track, id, width) {
   if (process.env.SHOTS && [390,1366].includes(width)) {
     // Centering a tall expanded list can move its summary behind the header.
     await summary.evaluate(el => window.scrollBy({top:el.getBoundingClientRect().top-135,behavior:'instant'}));
+    if (process.env.REVIEW_EVIDENCE === 'indicators') {
+      await comparison.evaluate(el=>{
+        const top = el.parentElement.getBoundingClientRect().top;
+        const bottom = el.getBoundingClientRect().bottom;
+        window.scrollBy({top:Math.max(top-100,bottom-innerHeight+18),behavior:'instant'});
+      });
+      assert.ok(await comparison.evaluate(el=>[...el.querySelectorAll('li')].every(li=>{
+        const r=li.getBoundingClientRect();
+        return [r.top+3,r.bottom-3].every(y=>li.contains(document.elementFromPoint(r.left+4,y)));
+      })), 'Covered explanation '+id+' '+width);
+    }
     await checkSummary();
     const shot = {animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'};
     if (id === 's1m6' || (process.env.REVIEW_EVIDENCE === 'accounts' && ['op5m1','op5m3'].includes(id))) {
@@ -303,6 +316,7 @@ async function task(browser, base, track, id, width) {
         protocols: [['opo','op3m3'],['opo','op3m5'],['opo','op3m6']],
         retention: [['gcti','s1m6']],
         reasoning: [['gcti','s1m3'],['gcti','s4m3'],['gcti','s4m4'],['gcti','s4m5']],
+        indicators: [['secplus','sp2m2'],['secplus','sp2m3'],['secplus','sp2m6'],['secplus','sp2m7'],['secplus','sp2m8']],
         suppliers: [['secplus','sp2m2'],['secplus','sp2m4'],['secplus','sp2m5'],['secplus','sp2m6']],
         evidence: [['secplus','sp4m6'],['secplus','sp4m7'],['secplus','sp4m8']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],
