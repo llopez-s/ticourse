@@ -181,3 +181,31 @@ it('postpones only matching visible solutions without regrading or backdating', 
     expect(notebook('secplus',0)).toEqual([seen,second]);
   } finally { vi.useRealTimers(); }
 });
+
+it('uses the time and local date of the confirmed answer for delayed exam credit', () => {
+  const start = Date.UTC(2026, 3, 5, 23, 45);
+  const end = start + 30 * 60000;
+  const day = 86400000;
+  const confirmed = { time: start, day: '2026-04-05' };
+  const miss = updateMistake(undefined, q, 0, start - day + 1, '2026-04-04')!;
+  const early = updateMistake(miss, q, 1, end, '2026-04-06', confirmed)!;
+  expect(early).toEqual({ ...miss, attempted: end, immediate: true });
+  const due = { ...miss, attempted: start - day };
+  const onTime = updateMistake(due, q, 1, end, '2026-04-06', confirmed)!;
+  expect(onTime.schedule.reps).toBe(1);
+  expect(onTime.attempted).toBe(end);
+  const tomorrow = { ...due, schedule: { ...due.schedule, due: '2026-04-06' } };
+  expect(updateMistake(tomorrow, q, 1, end, '2026-04-06', confirmed)?.immediate).toBe(true);
+});
+
+it('keeps exam confirmation times out of storage and preserves omissions and errors', () => {
+  const values = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem:(k:string)=>values.get(k)??null, setItem:values.set.bind(values) });
+  const other = { ...q, id: 's1m1q2' };
+  const confirmed = { time: Date.now() - 60000, day: '2026-04-05' };
+  recordMistakes('gcti', 0, [{ q, chosen: 0, confirmed }, { q: other, chosen: -1 }]);
+  const rows = notebook('gcti', 0)!;
+  expect(rows.find(m=>m.id===q.id)).toMatchObject({ misses: 1, blanks: 0, chosen: 0 });
+  expect(rows.find(m=>m.id===other.id)).toMatchObject({ misses: 0, blanks: 1, chosen: -1 });
+  expect([...values.values()][0]).not.toContain('confirmed');
+});
