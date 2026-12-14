@@ -1,6 +1,14 @@
 // Run against the last production build with Playwright available on NODE_PATH.
 const { chromium } = require('playwright');
 (async () => {
+  // Re-run the old DNS wait criterion on the same pair of builds. ABBA
+  // balances it against the alternating build order in each four-round set.
+  const replay = process.env.REPLAY_SEARCH === '1';
+  if (replay && (process.env.ROUTES !== 'search' || process.argv.length !== 4 ||
+      !Number.isInteger(Number(process.env.ROUNDS)) || Number(process.env.ROUNDS) < 4 ||
+      Number(process.env.ROUNDS) % 4 !== 0)) {
+    throw Error('Replay requires ROUTES=search, two builds and ROUNDS divisible by four');
+  }
   const { preview } = await import('vite');
   const servers = [];
   for (const outDir of process.argv.length > 2 ? process.argv.slice(2) : ['dist'])
@@ -12,6 +20,7 @@ const { chromium } = require('playwright');
       const route = scenario === 'exam-gcti' ? 'exam' : scenario;
       const track = scenario === 'exam-gcti' ? 'gcti' : 'opo';
       for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
+        const legacy = replay && (i%4 === 0 || i%4 === 3);
         const p = await browser.newPage({viewport:{width:390,height:844}});
         await p.addInitScript(track => localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track}})),track);
         await p.addInitScript(() => {
@@ -55,13 +64,21 @@ const { chromium } = require('playwright');
         };
         const start = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
-          await query('DNS');
+          if (legacy) {
+            await control.fill('DNS');
+            await p.waitForFunction(() => document.querySelector('main')?.innerText.toLowerCase().includes('dns'));
+          } else await query('DNS');
         } else {
           await control.click();
           if (route === 'exam') await p.locator('main button[aria-pressed]').first().waitFor();
         }
         const cost = await p.evaluate(t => new Promise(resolve =>
           requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), start);
+        // Check the state *after* timing so the historical wait itself is unchanged.
+        const committed = replay ? await p.evaluate(() =>
+          new URLSearchParams(location.hash.split('?')[1]).get('q') === 'DNS' &&
+          document.querySelector('main [role=status]')?.textContent.includes('39 resultados para «DNS»') &&
+          !!document.querySelector('main a[href*="?block="]')) : undefined;
         const second = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
           await query('TCP');
@@ -76,6 +93,7 @@ const { chromium } = require('playwright');
         const [ready, transferred, encoded, bytes, names] = metrics.split(' ');
         console.log(JSON.stringify({version:servers.findIndex(s=>s.outDir===outDir), round:i+1, route:scenario,
           ready:+ready, transferred:+transferred, encoded:+encoded, decoded:+bytes, modules:names.split(','),
+          ...(replay ? {wait:legacy?'text':'results',committed:!!committed} : {}),
           requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');
         const budget = { 'quiz/op1m1': 500000, cards: 1100000, glossary: 1100000 }[route];

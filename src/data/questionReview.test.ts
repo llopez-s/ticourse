@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { reviewPath } from '../lib/questionReview';
+import { reviewPath } from '../lib/notebook';
 import { TRACKS } from './tracks';
 import { VIDEO_INVENTORY } from './security/video-inventory';
 

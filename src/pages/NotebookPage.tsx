@@ -1,11 +1,10 @@
-import { reviewPath } from '../lib/questionReview';
 import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, type Mistake } from '../lib/notebook';
+import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
 import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';

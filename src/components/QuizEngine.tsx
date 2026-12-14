@@ -1,5 +1,4 @@
-import { reviewPath } from '../lib/questionReview';
-import { recordMistakes } from '../lib/notebook';
+import { recordMistakes, reviewPath } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question } from '../lib/types';
