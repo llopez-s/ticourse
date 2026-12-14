@@ -218,8 +218,14 @@ const sp2m3: Module = {
         'Increase the password length requirement for finance staff',
       ],
       answer: 0,
+      choiceExplanations: [
+        'An independent check tests whether the request is genuine. A separate approver limits the ability of any one person to release funds without review.',
+        'Endpoint protection can help with malicious files. A fraudulent payment instruction can be ordinary text that a person acts on voluntarily.',
+        'Encrypting outgoing mail protects its contents in transit. It does not confirm who authorized an incoming request or where the money should go.',
+        'Longer passwords can improve account protection. The scenario does not establish that the assistant lost control of an account, and the payment workflow would still rely on one message.',
+      ],
       explain:
-        'BEC contains no malicious code, so the effective defense is procedural: confirm the request through a known channel and require a second approver. Antivirus is the tempting distractor because it sounds like a security upgrade, but there is no malware for it to detect in a plain-text payment request.',
+        'Trace the payment decision. Confirm the request with the executive using contact details from an independent directory, then require a second authorized person to approve the transfer. Two people relying on the same unverified message could repeat the same mistake.',
     },
     {
       id: 'sp2m3q6',
@@ -228,8 +234,14 @@ const sp2m3: Module = {
         'A crane operator shares a social media post claiming that the port authority\'s badge system was hacked, sincerely believing it to be true. The claim is false. How should this activity be classified?',
       choices: ['Disinformation', 'Pretexting', 'Misinformation', 'Impersonation'],
       answer: 2,
+      choiceExplanations: [
+        'This classification requires deliberate deception. The original author might have that intent, but the operator sincerely believes the story.',
+        'A pretext is a fabricated situation used to persuade someone to act. The operator is described as repeating a claim without inventing a role or request.',
+        'The claim is false and this person shares it believing it to be true. Those two facts support misinformation even if the consequences are serious.',
+        'Impersonation would involve posing as another person or organization. Sharing a story about the port authority does not imply speaking on its behalf.',
+      ],
       explain:
-        'False information spread by someone who believes it is true is misinformation. Disinformation is the tempting distractor, but it requires deliberate intent to deceive, which the scenario explicitly rules out.',
+        'Judge the specific act of sharing. Two people can spread the same false claim with different intentions. The original author might know it is false while a colleague passes it on in good faith.',
     },
     {
       id: 'sp2m3q7',
