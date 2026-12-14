@@ -225,8 +225,14 @@ impacto de negocio. Ordenar la cola por puntuación es el error clásico.`,
         'CVSS is proprietary, so its scores cannot be compared between different vendors',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Even a perfectly stable score would omit local consequences if the team used only base metrics. Frequency of updates misses the central objection.',
+        'Applications can receive CVSS scores too. The category of software does not explain why two organizations might choose different priorities.',
+        'CVSS Base describes intrinsic severity. Threat and Environmental metrics can refine the assessment, and the owner must still weigh exposure and business consequences.',
+        'FIRST publishes the scoring method openly. When comparing reports, check the version and metric groups used before interpreting a difference.',
+      ],
       explain:
-        'The base score describes how bad exploitation would be without knowing anything about your environment, so an isolated asset with a 9.8 can legitimately rank below an internet-facing asset with a 7.5 and a public exploit. Claiming the scores are incomparable between vendors misses the point, because CVSS is an open standard whose whole purpose is comparability; the limitation is that it is severity, not risk.',
+        'Compare a spare training system with a service that coordinates every shipment. Equal base scores can coexist with very different costs of disruption. Check which CVSS metrics the team used before ranking the work.',
     },
     {
       id: 'sp4m5q4',
@@ -255,8 +261,14 @@ impacto de negocio. Ordenar la cola por puntuación es el error clásico.`,
         'Replace the vulnerability scanner with one that does not report unsupported devices',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Removing the record would make the next review harder. The clinic still depends on the same equipment for care.',
+        'Insurance might reimburse some expenses after a loss. It cannot keep imaging available for a patient during an outage.',
+        'Interim safeguards reduce risk during continued use. An exception with an end date brings the decision back for review even if the manufacturer says nothing.',
+        'A quieter report would change what management sees. The device would still run exactly the same certified configuration.',
+      ],
       explain:
-        'When the vulnerability cannot be removed, the expected answer is to make it impractical to reach and to keep the residual risk visible through a formal, expiring exception. Insurance is the plausible-sounding alternative because it addresses consequences, but it transfers financial impact rather than reducing the likelihood that the device is compromised.',
+        'The clinic needs a decision it can revisit. Record why the appliance must stay available, who accepts the remaining risk and when to review the alternatives if an update still does not exist.',
     },
     {
       id: 'sp4m5q6',
@@ -270,8 +282,14 @@ impacto de negocio. Ordenar la cola por puntuación es el error clásico.`,
         'Written confirmation that the affected system is not internet-facing',
       ],
       answer: 0,
+      choiceExplanations: [
+        'The record connects authority to a reason and a limited period. It also names the safeguards that a reviewer can check before renewal.',
+        'A ticket gives traceability. Finding an issue does not by itself give the analyst authority to accept the business consequences.',
+        'A vendor release is a useful trigger for early review. If the release never comes, the note supplies no independent deadline or accountable owner.',
+        'Limited connectivity can support the justification. A statement about network location alone records neither a decision nor its duration.',
+      ],
       explain:
-        'An exception is a deliberate business decision, so it needs someone with the authority to accept the risk, interim controls, and an end date that forces the decision to be revisited. Letting the discovering analyst approve it fails on two counts: the analyst does not own the business risk, and an open-ended acceptance with no expiry quietly becomes permanent.',
+        'Imagine a reviewer opening the file six months later. Can they identify the decision maker, reconstruct the trade-off, check the safeguards and tell whether the approval is still valid? Exact documentation rules vary by organization.',
     },
     {
       id: 'sp4m5q7',
@@ -300,8 +318,14 @@ impacto de negocio. Ordenar la cola por puntuación es el error clásico.`,
         'It has transferred part of the financial impact, while the technical vulnerability remains exactly as exploitable',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Even a covered outage can involve deductibles and limits. Payment terms also leave the legacy software unchanged.',
+        'An insurer evaluates whether to offer coverage. That decision cannot establish that the technical issue has been fixed.',
+        'Monitoring may be a condition of coverage. The port had already introduced that safeguard before buying the policy.',
+        'The insurer takes on an agreed share of covered costs. The port still has to operate and restore the service if it stops.',
+      ],
       explain:
-        'Insurance is a risk transfer mechanism: it changes who absorbs part of the loss, not whether an attacker can still exploit the flaw. Treating it as a compensating control is the seductive error, because compensating controls must actually reduce the likelihood or the impact of exploitation on the system itself, which a policy document does not do.',
+        'Ask two questions separately. What changes the chance or duration of disruption? Who pays for a covered loss? The policy mainly answers the second question.',
     },
   ],
 };
@@ -514,8 +538,14 @@ const sp4m6: Module = {
         'Poor reporting, addressed by producing weekly dashboards for management',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Alert fatigue fits the repeated dismissal of whole batches. Review low-value notifications with analysts and verify that important cases still reach them.',
+        'Longer retention helps someone reconstruct an older incident. It gives the team no extra attention for the next hundred arrivals.',
+        'More assessments might find additional issues. The observed failure happens after information has already reached the team.',
+        'A dashboard can expose workload trends to managers. Producing a chart leaves the daily review burden unchanged.',
+      ],
       explain:
-        'Bulk-closing alerts is the textbook symptom of alert fatigue, and the remedy is tuning the rules that generate noise so the remaining alerts are worth reading. Extending retention or adding scans would increase the amount of data the same overloaded team has to process, which makes the underlying problem worse rather than better.',
+        'Follow an alert from arrival to a decision. Bulk acknowledgement breaks that sequence before anyone evaluates the evidence. After changes, check whether staff can investigate important cases, even if the queue looks shorter.',
     },
     {
       id: 'sp4m6q4',
@@ -529,8 +559,14 @@ const sp4m6: Module = {
         'It normalizes and correlates events from different sources so that related activity across systems raises a single alert',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Retention depends on capacity and policy. A simple archive can hold more years of records than an analytics platform.',
+        'Collection methods vary with the source. A SIEM can accept forwarded records and still rely on agents for other systems.',
+        'Encryption protects confidentiality. Integrity also needs a mechanism to detect changes, and either kind of storage can implement such protection.',
+        'Normalization gives equivalent fields a common meaning. Correlation then relates events across systems, for example by account and time.',
+      ],
       explain:
-        'Central storage alone gives you a bigger pile of text, whereas a SIEM parses events into a common format and correlates them across sources so that a firewall denial, a successful logon and a new account creation become one detection. Long retention is the tempting answer because SIEMs do store data, but retention is the job of archiving and is not what makes the platform useful operationally.',
+        'Imagine payroll records a user as employee_id while another service uses account. A central folder preserves both files. Analysis requires a way to interpret the fields and decide whether the events belong together.',
     },
     {
       id: 'sp4m6q5',
