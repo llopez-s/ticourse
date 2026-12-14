@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','op6m7','sp2m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -84,6 +84,18 @@ async function task(browser, base, track, id, width) {
     const actual = await page.locator('main details li').allTextContents();
     assert.deepEqual(actual.sort(),expected.sort(),id);
     assert.equal(count,bank.length);
+    if (id === 'sp4m2') {
+      for (const q of bank) {
+        const card = page.locator('main details').filter({hasText:q.choiceExplanations[0]}).locator('..');
+        const index = Number(q.id.split('q')[1]);
+        const block = [1,4,4,9,9,14,14][index-1];
+        const link = card.getByRole('link',{name:/^Repasar/});
+        assert.equal(await link.getAttribute('href'),'#/learn/sp4m2?block='+block);
+        const videos = card.getByRole('link',{name:/^Ver vídeo/});
+        assert.equal(await videos.count(),block===4?1:0);
+        if (block===4) assert.equal(await videos.getAttribute('href'),'#/learn/sp4m2?video=wifi-halden&start=0');
+      }
+    }
   }
   const comparisons = page.locator('main details');
   const balanced = {sp1m7:'A regular publication interval',sp2m8:'restoring the approved timeout',
@@ -115,7 +127,9 @@ async function task(browser, base, track, id, width) {
     s4m4: 'Compare the cases both reports include',
     s4m5: 'STIX 2.1 makes confidence optional',
   }[id];
-  const comparison = example ? comparisons.filter({hasText:example}) : comparisons.first();
+  const comparison = process.env.REVIEW_EVIDENCE === 'topics' && id === 'sp4m2'
+    ? page.getByRole('link',{name:/Repasar .*Seguridad de las cookies/}).locator('../..').locator('details')
+    : example ? comparisons.filter({hasText:example}) : comparisons.first();
   const summary=comparison.locator('summary');
   async function checkSummary(){
     const visible=await summary.evaluate(el=>{
@@ -155,9 +169,28 @@ async function task(browser, base, track, id, width) {
       await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/video-links-'+width+'.png'});
   }
   await fits();
-  await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
-  await page.waitForURL('**/learn/' + id);
+  if (id === 'sp4m2') {
+    const link = page.getByRole('link',{name:/Repasar .*Seguridad de las cookies/});
+    await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    assert.ok(await link.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.height>=44 && el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    }));
+    await enter(link);
+    await page.waitForURL('**/learn/sp4m2?block=14');
+    const target = page.locator('.search-target:focus');
+    await target.waitFor();
+    assert.match(await target.innerText(),/Seguridad de aplicaciones/);
+    assert.ok(await target.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left+8,r.top+8));
+    }));
+  } else {
+    await enter(page.getByRole('link', {name: /Repasar .*pregunta/}));
+    await page.waitForURL('**/learn/' + id);
+  }
   await page.reload({waitUntil:'domcontentloaded'});
+  if (id === 'sp4m2') await page.locator('.search-target:focus').filter({hasText:'Seguridad de aplicaciones'}).waitFor();
   await page.locator('main a.font-mono[href="#/section/' + section + '"]').last().waitFor();
   await fits();
   const best = await page.evaluate(() => JSON.parse(localStorage.getItem('intelforge-v1')).state.quizBest);
@@ -175,6 +208,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        topics: [['secplus','sp4m2'],['secplus','sp4m8']],
         connectivity: [['secplus','sp3m5'],['secplus','sp4m2']],
         signature: [['opo','op6m7']],
         ens: [['opo','op6m1'],['opo','op6m6']],

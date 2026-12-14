@@ -1,3 +1,4 @@
+import { reviewPath } from '../lib/questionReview';
 import { recordMistakes } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -351,7 +352,7 @@ export default function QuizEngine({
                 </details>
               ) : null}
               {!placement && /q\d+$/.test(r.q.id) && (
-                <ReviewLinks lessonId={r.q.id.replace(/q\d+$/, '')} objectives={r.q.objectiveIds} number={number} />
+                <ReviewLinks lessonId={r.q.id.replace(/q\d+$/, '')} target={r.q.reviewTarget} objectives={r.q.objectiveIds} number={number} />
               )}
             </div>
           ))}
@@ -619,22 +620,25 @@ export default function QuizEngine({
   );
 }
 
-function ReviewLinks({ lessonId, objectives, number }: {
+function ReviewLinks({ lessonId, target, objectives, number }: {
+  target?: Question['reviewTarget'];
   lessonId: string;
   objectives?: readonly string[];
   number: number;
 }) {
-  const videos = VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === lessonId);
+  const videos = VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === lessonId &&
+    (!target || target.videoId === v.id));
   const style = 'inline-flex min-h-11 max-w-full items-center text-cyan-300 underline';
   return (
     <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-      <Link className={style} to={`/learn/${lessonId}`}>
-        {objectives ? 'Repasar objetivo ' + objectives.join(', ') : 'Repasar la lección'}
+      <Link className={style} to={reviewPath(lessonId, target)}>
+        {target ? 'Repasar · ' + target.label : objectives ? 'Repasar objetivo ' + objectives.join(', ') : 'Repasar la lección'}
+        {target && objectives && <span className="ml-1"> (objetivo {objectives.join(', ')})</span>}
         <span className="sr-only"> de la pregunta {number}</span>
       </Link>
       {videos.map(v => (
         <Link key={v.id} className={style} to={`/learn/${lessonId}?video=${v.id}&start=0`}>
-          Ver vídeo · {v.title}
+          {target ? 'Ver vídeo' : 'Ver vídeo de la lección'} · {v.title}
         </Link>
       ))}
     </div>

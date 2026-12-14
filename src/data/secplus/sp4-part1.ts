@@ -425,6 +425,7 @@ const sp4m2: Module = {
   quiz: [
     {
       id: 'sp4m2q1',
+      reviewTarget: { block: 1, label: 'Cobertura y mapa de señal' },
       domain: 'Security Operations',
       prompt:
         'Before deploying access points across a new container terminal, a network team wants to know where coverage will be weak, where signal will leak past the fence, and which industrial equipment causes interference. Which activity provides this information?',
@@ -446,6 +447,7 @@ const sp4m2: Module = {
     },
     {
       id: 'sp4m2q2',
+      reviewTarget: { block: 4, label: 'Autenticación Wi-Fi', videoId: 'wifi-halden' },
       domain: 'Security Operations',
       prompt:
         'Which improvement does WPA3 personal mode provide over WPA2 personal mode?',
@@ -467,6 +469,7 @@ const sp4m2: Module = {
     },
     {
       id: 'sp4m2q3',
+      reviewTarget: { block: 4, label: 'Autenticación Wi-Fi', videoId: 'wifi-halden' },
       domain: 'Security Operations',
       prompt:
         'An organization with an existing internal PKI wants the STRONGEST 802.1X authentication method for its wireless network. Which option should it choose, and why?',
@@ -488,6 +491,7 @@ const sp4m2: Module = {
     },
     {
       id: 'sp4m2q4',
+      reviewTarget: { block: 9, label: 'Modelos de movilidad' },
       domain: 'Security Operations',
       prompt:
         'A port authority wants employees to be able to pick a phone, but only from a short list of models that the organization buys, owns and manages in full. Which deployment model matches this requirement?',
@@ -509,6 +513,7 @@ const sp4m2: Module = {
     },
     {
       id: 'sp4m2q5',
+      reviewTarget: { block: 9, label: 'Gestión de dispositivos' },
       domain: 'Security Operations',
       prompt:
         'Employees use personal smartphones to read corporate email. Management wants to protect company data on those devices without taking control of personal photos and messages. Which solution BEST meets the requirement?',
@@ -530,6 +535,7 @@ const sp4m2: Module = {
     },
     {
       id: 'sp4m2q6',
+      reviewTarget: { block: 14, label: 'Validación de entradas' },
       domain: 'Security Operations',
       prompt:
         'A cargo declaration portal validates the container number field with JavaScript in the browser. A tester submits a crafted request directly to the API and injects unexpected characters that reach the database query. What is the correct conclusion?',
@@ -540,11 +546,18 @@ const sp4m2: Module = {
         'The database should be moved behind a VPN so that only internal systems can query it',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A rate limit measures how often declarations arrive. A single mistyped container number can be within that limit and still be invalid.',
+        'Browser feedback is useful to the person filling in the form. Removing it would delay the warning without adding a check at the service.',
+        'The receiving service should verify the expected format and business rules before accepting the value. For example, an identifier with a missing digit should produce a clear field error.',
+        'A VPN changes which systems can communicate with the database. It cannot determine whether a container identifier on an authorized declaration is well formed.',
+      ],
       explain:
-        'Anything enforced only in the browser is advisory, because an attacker sends requests directly to the endpoint and never executes your JavaScript, so validation has to happen server side with an allow-list. Removing client-side validation altogether goes too far: it is still useful for usability and immediate feedback, it simply must never be the security boundary.',
+        'Separate immediate feedback from the decision to accept a declaration. A browser can help someone correct a typo. The service responsible for the official record must enforce the field rules for every submission.',
     },
     {
       id: 'sp4m2q7',
+      reviewTarget: { block: 14, label: 'Seguridad de las cookies' },
       domain: 'Security Operations',
       prompt:
         'Which cookie attribute prevents a session cookie from being read by JavaScript running in the page, limiting the impact of a cross-site scripting flaw?',
@@ -555,8 +568,14 @@ const sp4m2: Module = {
         'Domain',
       ],
       answer: 0,
+      choiceExplanations: [
+        'HttpOnly keeps the value out of the cookie interface exposed to page scripts. The browser can still include the cookie in eligible HTTP requests.',
+        'Secure concerns transport. It restricts transmission to secure connections such as HTTPS, so it can be combined with a separate rule about script access.',
+        'SameSite governs when the browser includes a cookie in a cross-site context. Think about the site that initiated a request rather than the ability to read a value on the page.',
+        'Domain defines which hosts may receive the cookie. Limiting the set of eligible hosts addresses delivery scope and leaves script visibility to a different attribute.',
+      ],
       explain:
-        'HttpOnly tells the browser that the cookie is available to HTTP requests only, so injected script cannot read it and cannot exfiltrate the session token. Secure is the tempting neighbour because it also protects the cookie, but it restricts transmission to HTTPS and does nothing to stop script in the page from reading the value.',
+        'Identify the operation the question asks about. Reading a value in page code, sending it over a protected connection and deciding which destinations receive it are separate browser decisions.',
     },
   ],
 };

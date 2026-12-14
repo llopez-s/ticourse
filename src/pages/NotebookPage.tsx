@@ -1,3 +1,4 @@
+import { reviewPath } from '../lib/questionReview';
 import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import quizzes from 'virtual:course-quiz-loaders';
@@ -59,7 +60,7 @@ function LoadNotebook({ track, generation }: { track: TrackId; generation: numbe
 
 function Related({ row }: { row: Row }) {
   const mod = row.lesson && moduleById(row.lesson);
-  if (mod) return <Link className="text-cyan-300 underline" to={'/learn/' + mod.id}>{mod.title}</Link>;
+  if (mod) return <Link className="text-cyan-300 underline" to={reviewPath(mod.id, row.q.reviewTarget)}>{row.q.reviewTarget?.label ?? mod.title}</Link>;
   return <Link className="text-cyan-300 underline" to={row.section ? '/section/' + row.section : '/search'}>Repasar {row.q.domain}</Link>;
 }
 

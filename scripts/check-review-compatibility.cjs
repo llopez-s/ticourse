@@ -32,6 +32,12 @@ const assert=require('node:assert/strict');
       assert.equal(saved.misses,1);
       assert.equal(saved.signature,signature);
       assert.equal(saved.chosen,chosen);
+      if (id==='sp4m2q5') {
+        const lesson = page.getByRole('link',{name:'Gestión de dispositivos'}).first();
+        assert.equal(await lesson.getAttribute('href'),'#/learn/sp4m2?block=9');
+        await lesson.press('Enter');
+        await page.locator('.search-target:focus').filter({hasText:'Movilidad'}).waitFor();
+      }
       console.log('legacy',id,'ok');
       await page.context().close();
     }
