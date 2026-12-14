@@ -462,6 +462,7 @@ Corrección: parameterized queries (prepared statements).
     },
     {
       id: 'sp2m4q5',
+      reviewTarget: { block: 12, label: 'Fin de soporte' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'The vendor of the badge readers used at the port gates announces that the readers\' embedded operating system will receive no further security updates. Replacement is scheduled for next year. Which statement BEST describes the current risk and the appropriate short-term response?',
@@ -472,8 +473,14 @@ Corrección: parameterized queries (prepared statements).
         'The devices are vulnerable to SQL injection; deploy a web application firewall',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A newly discovered flaw and a discontinued product are different facts. A support notice alone tells us nothing about discovery of a particular flaw.',
+        'The update commitment has ended. Limit exposure during the remaining service period and keep the replacement date in view. Isolation cannot restore vendor maintenance.',
+        'A legacy product can still have a maintenance contract. Here the vendor has expressly withdrawn security updates, even if the readers still work.',
+        'A web application firewall addresses certain web requests. The notice concerns maintenance of an embedded operating system across its entire remaining life.',
+      ],
       explain:
-        'A product that no longer receives vendor updates is end-of-life, and any new flaw will never be patched, so isolation plus compensating controls is the correct interim strategy. Zero-day is the tempting distractor, but that term refers to a specific unpatched flaw being exploited, not to a product losing support.',
+        'Read the support notice as a date on a risk timeline. The gap runs from the last supported release to replacement. Assign an owner to interim controls and review whether they remain effective until retirement.',
     },
     {
       id: 'sp2m4q6',
@@ -492,6 +499,7 @@ Corrección: parameterized queries (prepared statements).
     },
     {
       id: 'sp2m4q7',
+      reviewTarget: { block: 1, label: 'Actualizaciones de software' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'Attackers gain access to the build server of a company that supplies the port authority\'s customs-declaration software. The next official update, digitally signed by the vendor, installs a backdoor on every customer that applies it. Which vulnerability type does this scenario illustrate?',
@@ -502,8 +510,14 @@ Corrección: parameterized queries (prepared statements).
         'Race condition',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Customers installed an official release containing unwanted code. Compare the package as signed with what the publisher intended to ship.',
+        'A browser returning submitted content in a web response would point toward reflection. Customers here have an installed software release in common.',
+        'A memory boundary error could affect a program after installation. Nothing in the account attributes the common outcome to how the program manages memory.',
+        'A timing fault would make the result depend on the relative order of operations. The decisive dependency here is which release customers installed.',
+      ],
       explain:
-        'A legitimate, signed update mechanism turned into a delivery channel for malware is the malicious update vulnerability, a supply chain problem at the application level. The other options describe flaws in how an application handles input or timing, none of which involve a poisoned distribution channel.',
+        'Separate the delivery relationship from the item delivered. The supplier relationship explains the route. The question asks which item caused the harm. A signature can establish integrity since signing even when the release was already harmful.',
     },
   ],
 };

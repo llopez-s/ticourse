@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 574 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 583 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -50,9 +50,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 54, 12, 14, 36, 40 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 39, 40, 46, 40, 38, 55 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 48, 3, 18, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 39, 3, 18, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 95 preguntas de GCTI y 6 de Redes sin explicación por alternativa. Prioridad editorial para Redes S3 y para GCTI S3 y S2. Las 84 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 95 preguntas de GCTI y 6 de Redes sin explicación por alternativa. Prioridad editorial para Redes S3 y para GCTI S3 y S2. Las 75 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -142,6 +142,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Servicios de red y continuidad del quiz | [#252](https://github.com/llopez-s/ticourse/pull/252) | [713757c0](https://github.com/llopez-s/ticourse/commit/713757c0) | [49217981846](https://github.com/llopez-s/ticourse/actions/runs/49217981846) |
 | Cabecera y tareas largas | [#253](https://github.com/llopez-s/ticourse/pull/253) | [425c590a](https://github.com/llopez-s/ticourse/commit/425c590a) | [49222762779](https://github.com/llopez-s/ticourse/actions/runs/49222762779) |
 | Recuperación de supuestos | [#254](https://github.com/llopez-s/ticourse/pull/254) | [cc826aeb](https://github.com/llopez-s/ticourse/commit/cc826aeb) | [49225030463](https://github.com/llopez-s/ticourse/actions/runs/49225030463) |
+| Protección de cuadernos | [#255](https://github.com/llopez-s/ticourse/pull/255) | [c797fce7](https://github.com/llopez-s/ticourse/commit/c797fce7) | [49229041782](https://github.com/llopez-s/ticourse/actions/runs/49229041782) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -183,7 +184,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #255 hay 847 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #256 hay 857 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -207,7 +208,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 84 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 75 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -219,7 +220,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #254 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #255 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -959,3 +960,9 @@ En la PR #253 pasaron 119 recorridos en producción. Ahora puedes volver a una c
 En la PR #254 pasaron 83 recorridos en producción. Si dos pestañas trabajan en un mismo cuaderno, la que detecte una copia más reciente avisa y mantiene sus cambios solo en memoria. Si el navegador se queda sin espacio, puedes liberarlo y pulsar «Reintentar guardado». Si el cuaderno es ilegible o su versión es desconocida, se conserva intacto. Mantén abierta la pestaña con cambios sin guardar. En los laboratorios puedes exportar el trabajo. En los supuestos puedes descargar el informe al terminar.
 
 [Conflicto en móvil](lectura-local/case-conflict-390.png) · [Conflicto en escritorio](lectura-local/case-conflict-1366.png).
+
+## Security+ · Proveedores, responsabilidad y soporte
+
+La PR #255 superó 153 recorridos en Pages. El siguiente lote añade nueve correcciones con 36 explicaciones por alternativa. Distingue la confianza en un proveedor de la integridad del producto y la gestión de cuentas del alojamiento de una aplicación. Tanto el cuaderno como el quiz enlazan con el apartado correspondiente. Las correcciones genéricas de la sección 2 pasan de 48 a 39 sobre 60 y las del curso de 84 a 75 sobre 306.
+
+[Procedencia del equipo en móvil](lectura-local/sp2m5-review-390.png) · [Fin del soporte en escritorio](lectura-local/sp2m4-review-1366.png).

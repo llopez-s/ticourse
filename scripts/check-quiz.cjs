@@ -28,9 +28,24 @@ async function task(browser, base, track, id, width) {
     await enter(link('quiz/' + id));
   }
   const lang = track === 'opo' ? 'es' : 'en';
+  const suppliers = process.env.REVIEW_EVIDENCE === 'suppliers';
+  let targets = [];
+  if (suppliers) {
+    const file = require('node:fs').readdirSync('dist/assets').find(f=>f.startsWith('quiz-'+id+'-'));
+    const bank = (await import('../dist/assets/'+file)).default;
+    targets = bank.filter(q=>q.reviewTarget);
+    assert.equal(targets.length, {sp2m2:1,sp2m4:2,sp2m5:5,sp2m6:1}[id]);
+  }
   let count = 0;
   while (++count < 40) {
-    await enter(page.locator('main button[aria-pressed][lang=' + lang + ']'));
+    const choices = page.locator('main button[aria-pressed][lang=' + lang + ']');
+    await choices.first().waitFor();
+    const prompt = suppliers ? await page.locator('main').innerText() : '';
+    const target = targets.find(q=>prompt.includes(q.prompt));
+    if (target) {
+      const wrong = target.choices[(target.answer+1)%target.choices.length];
+      await enter(page.getByRole('button',{name:wrong,exact:true}));
+    } else await enter(choices);
     for (let i = 0; i < 12 && await page.locator(':focus').innerText() !== 'Responder'; i++)
       await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').innerText(), 'Responder');
@@ -125,6 +140,10 @@ async function task(browser, base, track, id, width) {
     op6m6: process.env.REVIEW_EVIDENCE === 'compliance' ? 'delegar el envío' : 'cada año',
     op6m7: 'El certificado cualificado acredita',
     sp2m1: 'working hypothesis',
+    sp2m2: 'upstream vendor',
+    sp2m4: 'remaining service period',
+    sp2m5: 'Discovery weeks later',
+    sp2m6: 'approved corporate baseline',
     sp2m3: 'believing it to be true',
     sp2m8: 'disposition history',
     sp3m3: 'incorrect values',
@@ -204,7 +223,38 @@ async function task(browser, base, track, id, width) {
       await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/video-links-'+width+'.png'});
   }
   await fits();
-  if (id === 'sp4m2') {
+  if (suppliers) {
+    const href=q=>'#/learn/'+id+'?block='+q.reviewTarget.block;
+    for(const q of targets){
+      const card=page.locator('main details').filter({hasText:q.choiceExplanations[0]}).locator('..');
+      assert.equal(await card.getByRole('link',{name:/^Repasar/}).getAttribute('href'),href(q));
+      const video=card.getByRole('link',{name:/^Ver vídeo/});
+      const vid=q.reviewTarget.videoId;
+      assert.equal(await video.count(),vid?1:0);
+      if(vid)assert.equal(await video.getAttribute('href'),'#/learn/'+id+'?video='+vid+'&start=0');
+    }
+    const jump=async(link,q)=>{
+      await enter(link);
+      await page.waitForURL('**/'+href(q).slice(2));
+      const block=page.locator('.search-target:focus');
+      await block.waitFor();
+      assert.ok(await block.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.left+8,r.top+8));
+      }));
+      await fits();
+    };
+    const q=targets[0];
+    await jump(page.locator('main a[href="'+href(q)+'"]'),q);
+    await page.goto(base+'#/errors');
+    for(const item of targets){
+      const article=page.locator('#error-'+item.id).locator('..');
+      await enter(article.locator('summary'));
+      await article.locator('a[href="'+href(item)+'"]').waitFor();
+    }
+    const last=targets.at(-1);
+    await jump(page.locator('#error-'+last.id).locator('..').locator('a[href="'+href(last)+'"]'),last);
+  } else if (id === 'sp4m2') {
     const link = page.getByRole('link',{name:/Repasar .*Seguridad de las cookies/});
     await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     assert.ok(await link.evaluate(el=>{
@@ -250,6 +300,7 @@ async function task(browser, base, track, id, width) {
         networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],
         protocols: [['opo','op3m3'],['opo','op3m5'],['opo','op3m6']],
         retention: [['gcti','s1m6']],
+        suppliers: [['secplus','sp2m2'],['secplus','sp2m4'],['secplus','sp2m5'],['secplus','sp2m6']],
         evidence: [['secplus','sp4m6'],['secplus','sp4m7'],['secplus','sp4m8']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],
         priorities: [['gcti','s1m2'],['gcti','s1m4'],['gcti','s1m5'],['gcti','s3m1']],
