@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 443 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 464 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -48,11 +48,11 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | Banco | Total por sección | Antes | Después |
 |---|---|---|---|
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 42, 12, 14, 36, 40 |
-| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 38 |
+| Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 39, 20, 23, 23, 26, 38 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
 | Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 48, 3, 27, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 107 preguntas de GCTI y 116 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 93 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 107 preguntas de GCTI y 95 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S3 y para GCTI S3 y S2. Las 93 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -128,6 +128,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Prioridades de GCTI | [#238](https://github.com/llopez-s/ticourse/pull/238) | [0b663b53](https://github.com/llopez-s/ticourse/commit/0b663b53) | [49197538778](https://github.com/llopez-s/ticourse/actions/runs/49197538778) |
 | Decisiones operativas de Security+ | [#239](https://github.com/llopez-s/ticourse/pull/239) | [e0cc1830](https://github.com/llopez-s/ticourse/commit/e0cc1830) | [49198695762](https://github.com/llopez-s/ticourse/actions/runs/49198695762) |
 | Protección de respuestas de Security+ | [#240](https://github.com/llopez-s/ticourse/pull/240) | [4bf62139](https://github.com/llopez-s/ticourse/commit/4bf62139) | [49199904132](https://github.com/llopez-s/ticourse/actions/runs/49199904132) |
+| Posición en las evaluaciones de Security+ | [#241](https://github.com/llopez-s/ticourse/pull/241) | [50e724a1](https://github.com/llopez-s/ticourse/commit/50e724a1) | [49200918052](https://github.com/llopez-s/ticourse/actions/runs/49200918052) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -169,7 +170,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #241 hay 819 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #242 hay 820 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -205,7 +206,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #240 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #241 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -829,3 +830,12 @@ La pestaña conserva ahora la respuesta y la marca juntas mientras falla la escr
 En la PR #240 pasaron los 70 recorridos en producción. Con el cambio siguiente, al recargar o volver a una evaluación independiente en curso se recupera la última pregunta visitada. El mensaje indica su número y recuerda que el reloj sigue corriendo. El alumno puede elegir otra desde «Navegar y revisar preguntas marcadas». Una nueva evaluación empieza por la primera pregunta. El marcador es local al navegador y se guarda por separado para cada forma y para la salida de fundamentos.
 
 [Reanudación en móvil](lectura-local/position-security-390.png) · [Reanudación en escritorio](lectura-local/position-security-1366.png).
+
+
+## Redes y ENS · Cómo comprobar una decisión de red
+
+La PR #241 superó 77 recorridos en Pages. El siguiente lote añade 21 preguntas con comparaciones específicas. La primera sección pasa de 18 a 39 de 40. Encaminamiento y WAN y wifi alcanzan ocho de ocho cada una. En conmutación queda pendiente op1m3q7. El itinerario alcanza 169 de 264, frente a las 31 iniciales.
+
+En el ejercicio de selección de ruta se propone eliminar primero las redes que no contienen el destino. Un /26 que empieza en 192 queda descartado para una dirección terminada en 150. Se puede practicar cambiando solo ese destino a 80 y comprobando por qué ahora gana el /24. En el caso de alimentación del punto de acceso se comparan los 22 W exigidos con la potencia disponible al final del cable. La corrección calcula el margen por equipo y recuerda comprobar el presupuesto del conjunto.
+
+[Prefijos en móvil](lectura-local/op1m4-review-390.png) · [Potencia en escritorio](lectura-local/op1m5-review-1366.png).

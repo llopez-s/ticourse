@@ -210,8 +210,14 @@ destino 10.21.0.5
         'Un encaminador tiene estas rutas: 0.0.0.0/0 por wan0; 10.20.0.0/16 por core0; 10.20.12.0/24 por core1; 10.20.12.128/25 por core2; 10.20.12.192/26 por lan3. ¿Por qué interfaz sale un paquete con destino 10.20.12.150?',
       choices: ['Por core0', 'Por core1', 'Por core2', 'Por lan3'],
       answer: 2,
+      choiceExplanations: [
+        'El /16 abarca todas las direcciones que empiezan por 10.20. Sería útil para muchas redes de la organización, pero en esta tabla hay coincidencias que fijan también el tercer octeto.',
+        'La red /24 cubre de 10.20.12.0 a 10.20.12.255. Para un destino acabado en 80 ganaría esta ruta. El 150 cae además en la mitad superior.',
+        'Un /25 deja siete bits libres, así que cada bloque contiene 128 direcciones. El que empieza en 128 termina en 255. Incluye el 150 y ningún prefijo más largo de la tabla lo contiene.',
+        'El bloque de 64 direcciones que empieza en 192 acaba en 255. Aunque /26 fija más bits que /25, el valor 150 queda por debajo de su límite inferior.',
+      ],
       explain:
-        'La dirección 10.20.12.150 está dentro de 10.20.12.128/25 (de .128 a .255), que es el prefijo más largo que la contiene, así que sale por core2. La opción lan3 tienta porque el /26 es todavía más específico, pero 10.20.12.192/26 empieza en .192 y la dirección .150 queda fuera. El /24 y el /16 también la contienen, pero tienen menos bits de red.',
+        'Haz dos pasadas por la tabla. Primero elimina las redes que no contienen el destino. Después elige entre las que quedan la que fija más bits. Una ruta por defecto solo ganaría si faltara una coincidencia más concreta.',
     },
     {
       id: 'op1m4q2',
@@ -246,8 +252,14 @@ destino 10.21.0.5
         'Ninguna, hasta que la administradora elimine uno de los dos protocolos del encaminador',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Dos saltos y veinte unidades de coste miden cosas distintas. Una métrica de RIP más baja que otra de RIP sí ayudaría a escoger entre esas dos rutas.',
+        'En Cisco, con los valores indicados, una distancia menor representa mayor preferencia. OSPF gana por 110 frente a 120, aunque su coste tenga un número mayor.',
+        'Para justificar el reparto habría que demostrar que la plataforma considera equivalentes ambos caminos. Aquí la distancia administrativa ya separa las dos fuentes.',
+        'El encaminador puede aprender rutas por varios protocolos. La preferencia local resuelve cuál se instala sin tener que desactivar el resto.',
+      ],
       explain:
-        'Cuando dos protocolos distintos anuncian el mismo prefijo, decide la distancia administrativa, y en Cisco la de OSPF (110) es menor que la de RIP (120). Comparar 2 con 20 es la trampa: los saltos de RIP y el coste de OSPF son unidades distintas y no se pueden comparar. El reparto de tráfico entre varias rutas se da con métricas iguales dentro de un mismo protocolo.',
+        'Las dos fuentes anuncian exactamente 10.20.40.0/22. En este equipo se compara la preferencia local por la fuente. Si el enunciado cambiara a dos caminos de RIP, sí tendría sentido contar saltos.',
     },
     {
       id: 'op1m4q4',
@@ -261,8 +273,14 @@ destino 10.21.0.5
         'Con una distancia administrativa mayor que 110, por ejemplo 130',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La distancia 1 daría preferencia a la ruta estática incluso en condiciones normales. El enlace pensado para emergencias pasaría a ser el principal.',
+        'Un empate deja sin expresar la preferencia por la fibra. Para obtener una reserva inequívoca hace falta que la fuente estática tenga peor distancia.',
+        'Una ruta más específica se usaría para los destinos que cubre aunque la fibra siguiera operativa. Cambiar la máscara altera a qué destinos afecta la decisión.',
+        'Con 130 la estática queda detrás de 110 para la misma red. Cuando desaparece la ruta OSPF, la estática puede instalarse si su siguiente salto sigue disponible.',
+      ],
       explain:
-        'Una ruta estática flotante lleva una distancia administrativa superior a la del protocolo al que respalda: con 130 pierde frente a OSPF (110) mientras la fibra funciona y entra en la tabla sola cuando la ruta de OSPF desaparece. Con la distancia por defecto (1) ganaría siempre la estática y el tráfico iría de forma permanente por el respaldo. Un prefijo más largo tendría el mismo efecto indeseado, porque el prefijo más largo se impone a cualquier otra consideración.',
+        'Prueba tu diseño con la fibra disponible y después con la ruta OSPF retirada. Una ruta estática flotante debe cubrir el mismo prefijo, perder la primera comparación y seguir disponible en la segunda.',
     },
     {
       id: 'op1m4q5',
@@ -276,8 +294,14 @@ destino 10.21.0.5
         'DR R2 y BDR R1',
       ],
       answer: 0,
+      choiceExplanations: [
+        'R4 destaca con prioridad 5. Para la reserva quedan R1 y R2 con prioridad 1. Al comparar sus identificadores, la terminación 9 supera a la 1.',
+        'La terminación 200 es la mayor de todas, pero la prioridad cero excluye a R3 antes de comparar identificadores.',
+        'R4 sí puede ser designado. La misma condición de elegibilidad se aplica a la reserva, de modo que R3 tampoco puede ocupar ese puesto.',
+        'R2 supera a R1 en el desempate. Esa comparación solo ordena a los dos candidatos de prioridad 1 y deja fuera a R4, que tiene prioridad 5.',
+      ],
       explain:
-        'Primero cuenta la prioridad: R4 tiene la más alta (5) y es el DR. Para el BDR empatan R1 y R2 con prioridad 1, y desempata el Router ID más alto, el de R2. R3 tienta porque tiene el Router ID mayor de todos, pero con prioridad 0 no participa en la elección.',
+        'El arranque conjunto sitúa el problema en una elección inicial. Primero elimina a quienes no son elegibles. Entre los demás compara la prioridad más alta y, solo para desempatar, el identificador más alto. Una elección ya establecida sería un caso distinto.',
     },
     {
       id: 'op1m4q6',
@@ -291,8 +315,14 @@ destino 10.21.0.5
         'VRRP, con una IP virtual compartida entre los dos operadores',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Las áreas ayudan a organizar el encaminamiento interno de una organización. Separar áreas no expresa la relación entre el sistema autónomo del cliente y los de sus proveedores.',
+        'Anunciar la máscara permite distinguir prefijos de distinta longitud. Esa capacidad también resulta útil dentro de una red y por sí sola no resuelve las políticas entre operadores.',
+        'Cada sesión externa permite anunciar el prefijo propio a un operador y recibir rutas de él. El Consorcio puede aplicar preferencias locales al elegir por dónde enviar tráfico.',
+        'Una dirección virtual permite a equipos de una subred seguir usando la misma puerta de enlace si cambia el encaminador activo. Los proveedores aún necesitarían aprender el bloque público.',
+      ],
       explain:
-        'Intercambiar rutas entre sistemas autónomos distintos y aplicar una política de salida es exactamente el trabajo de BGP, mediante sesiones eBGP con cada operador. OSPF tienta porque es el protocolo que ya se usa dentro, pero es un protocolo interior: sus áreas son una división interna, no una frontera entre organizaciones. VRRP da redundancia a la puerta de enlace de una subred y no anuncia prefijos a nadie.',
+        'Subraya quién administra cada red. El Consorcio y los dos operadores toman decisiones independientes. El problema exige intercambiar información de alcance entre sistemas autónomos y aplicar políticas propias de salida.',
     },
     {
       id: 'op1m4q7',
@@ -305,8 +335,14 @@ destino 10.21.0.5
         'OSPF va directamente sobre IP, con el número de protocolo 89',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El 89 sí identifica OSPF, pero aparece en la cabecera IP. Buscarlo entre los puertos de una cabecera TCP supone añadir una capa que aquí no existe.',
+        'El 179 es el puerto de escucha de BGP. La sesión usa el flujo fiable y ordenado de TCP, por lo que cambiarlo a UDP altera la asociación.',
+        'El valor 520 ni siquiera cabe en un campo de ocho bits, cuyo máximo es 255. RIPv2 emplea ese número como puerto UDP.',
+        'En un paquete OSPFv2 el campo Protocolo de IPv4 contiene 89. Tras la cabecera IP se encuentra la de OSPF sin pasar por TCP ni UDP.',
+      ],
       explain:
-        'OSPF no usa TCP ni UDP: se encapsula directamente en IP con el número de protocolo 89. La primera opción es el distractor habitual, porque convierte ese 89 en un puerto de TCP. BGP sí usa el puerto 179, pero de TCP, y RIPv2 usa el puerto 520 de UDP.',
+        'Antes de memorizar un número, escribe el nombre del campo donde aparece. En IPv4 el campo Protocolo tiene ocho bits. Los puertos de TCP y UDP tienen dieciséis. Esa diferencia ya permite detectar una de las confusiones.',
     },
     {
       id: 'op1m4q8',
@@ -320,8 +356,14 @@ destino 10.21.0.5
         'A y B quedan los dos como maestros y se reparten el tráfico',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Mantener a B después del regreso sería coherente si se hubiera desactivado la expropiación. El enunciado solo cambia las prioridades.',
+        'Al dejar de recibir anuncios de A, B asume el servicio tras vencer el temporizador. Cuando vuelve A, su prioridad 120 supera a 100 y la expropiación predeterminada le permite recuperar el papel activo.',
+        'Los equipos usan la dirección virtual como puerta de enlace. El cambio de dispositivo responsable de esa dirección es precisamente lo que evita reconfigurar cada equipo.',
+        'Dos grupos virtuales distintos podrían repartirse entre los equipos. El supuesto describe un único grupo, con un responsable activo en situación estable.',
+      ],
       explain:
-        'Al dejar de recibir los anuncios de A, B pasa a maestro y atiende la IP y la MAC virtuales, así que los equipos no notan el cambio ni hay que tocar su configuración. Cuando A vuelve con prioridad 120, mayor que la de B, recupera el papel porque VRRP tiene la expropiación activada por defecto. La primera opción tienta porque sí existen protocolos de este tipo en los que hay que activarla a mano.',
+        'Dibuja tres momentos, antes del apagado, durante la ausencia y después del regreso. La sustitución por fallo y la recuperación del puesto por mayor prioridad son decisiones distintas. La RFC 9568 llama activo al equipo que aquí se denomina maestro.',
     },
   ],
 };

@@ -253,8 +253,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Fibra oscura con DWDM desde cada oficina hasta la sede',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El operador puede intercambiar las rutas de las sedes dentro de la VPN y dar trato diferenciado a la voz. La garantía de retardo debe figurar en el contrato. Las etiquetas MPLS por sí solas no la aseguran.',
+        'Una malla ofrece caminos directos, pero en este diseño el organismo tendría que gestionar las 78 relaciones. Cifrar los datos tampoco fija el retardo de Internet.',
+        'Una línea dedicada puede dar prestaciones previsibles. Contratar una por cada pareja vuelve a plantear el problema de las 78 conexiones y su gestión.',
+        'La fibra y la multiplexación aportan capacidad óptica hacia la central. Aún habría que organizar el tráfico entre oficinas y contratar o gestionar la calidad de la voz.',
+      ],
       explain:
-        'La VPN de capa 3 MPLS da conectividad de todas con todas con un solo acceso por sede, y el operador garantiza clases de servicio de extremo a extremo. La malla IPsec sobre Internet también conecta todas las sedes, pero Internet es de mejor esfuerzo y no hay retardo garantizado; con trece sedes, la malla de líneas dedicadas exigiría 78 circuitos.',
+        'Cuenta también la sede central. Con trece sedes habría 13 × 12 / 2 = 78 parejas. El organismo quiere delegar esa conectividad y contratar un límite de retardo. Comprueba siempre qué mide y garantiza el acuerdo de servicio.',
     },
     {
       id: 'op1m5q3',
@@ -267,8 +273,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Porque una radio no puede oír el canal mientras transmite y no detecta la colisión',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Ethernet compartida también utilizó detección de colisiones sobre cobre. La diferencia relevante es la capacidad de detectar una colisión mientras se emite.',
+        'Dos estaciones pueden iniciar la transmisión a la vez. La espera aleatoria reduce esa probabilidad sin llegar a eliminarla.',
+        'Muchas transmisiones unicast sí se confirman, a veces por bloques. Si falta la confirmación, el emisor puede reintentar sin saber si hubo una colisión u otra causa de pérdida.',
+        'La señal de la propia radio dificulta distinguir otra emisión simultánea. Escuchar el medio y esperar un intervalo aleatorio antes de transmitir ayuda a reducir esa coincidencia.',
+      ],
       explain:
-        'La radio es semidúplex: mientras transmite no puede oír el canal, así que detectar colisiones es imposible y solo cabe intentar evitarlas con la escucha previa y la espera aleatoria. La opción de que no necesita confirmaciones dice justo lo contrario de la realidad: como no se detectan colisiones, CSMA/CA exige un ACK por cada trama unidifusión.',
+        'Piensa en una estación wifi convencional. Puede escuchar antes de transmitir, pero durante su propia emisión no puede detectar de forma fiable qué ha recibido el destinatario. Por eso intenta evitar coincidencias y después busca indicios de entrega.',
     },
     {
       id: 'op1m5q4',
@@ -282,8 +294,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'A = 1, B = 5, C = 9, D = 14',
       ],
       answer: 1,
+      choiceExplanations: [
+        'De 1 a 3 hay solo dos pasos de 5 MHz. Los centros quedan separados 10 MHz y buena parte de dos canales de 20 MHz se solapa.',
+        'Los vecinos usan canales separados del plan 1, 6 y 11. La repetición del canal 1 se reserva para A y D, que están fuera del alcance mutuo según el supuesto.',
+        'Un único canal evita el solapamiento parcial entre canales contiguos. A cambio, cada pareja de vecinos tendría que turnarse para utilizar el mismo tiempo de aire.',
+        'La secuencia parece aprovechar más espectro, pero introduce el canal 14, que no está disponible en España. El plan debe ajustarse al dominio regulatorio de la instalación.',
+      ],
       explain:
-        'Solo hay tres canales sin solapamiento en 2,4 GHz (1, 6 y 11), así que el cuarto AP reutiliza el canal del más lejano: A y D comparten el 1 porque no se oyen. La serie 1-3-5-7 parece repartir mejor, pero esos canales se solapan parcialmente y generan interferencia de canal adyacente; el canal 14 no está permitido en Europa.',
+        'Dibuja solo las parejas que se oyen, A con B, B con C y C con D. Con canales habituales de 20 MHz en 2,4 GHz, comprueba la separación de frecuencias entre vecinos. Se puede reutilizar un canal en los extremos que no se oyen.',
     },
     {
       id: 'op1m5q5',
@@ -297,8 +315,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Itinerancia tardía decidida por el cliente: activar 802.11k/v/r y revisar solapamiento de celdas y potencias',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Un presupuesto de alimentación insuficiente podría limitar un punto de acceso. El patrón descrito depende de la asociación que conserva el teléfono mientras se desplaza.',
+        'Un teléfono puede cambiar de canal al pasar a otro punto de acceso. Reunirlos en uno solo aumentaría la competencia por el medio sin corregir la decisión tardía del cliente.',
+        'La longitud del nombre podría importar ante una incompatibilidad concreta. Aquí los teléfonos ya se asocian y el corte aparece al desplazarse entre celdas.',
+        'Con clientes compatibles, 802.11k informa de vecinos, 802.11v permite sugerir una transición y 802.11r agiliza el cambio. El cliente sigue decidiendo, por lo que también interesa revisar la cobertura entre celdas.',
+      ],
       explain:
-        'La cobertura es buena y el cliente no cambia de AP a tiempo: es el cliente pegajoso, porque la decisión de itinerar es suya. 802.11k y 802.11v le dan información y sugerencias, y 802.11r acorta la transición. Poner todos los AP en el mismo canal tienta porque evitaría explorar canales, pero haría que todas las celdas compitieran por el mismo medio.',
+        'Separa cobertura de itinerancia. La pista es que existe buena señal de otro punto de acceso y aun así el teléfono sigue asociado al anterior. Observa cuándo decide cambiar y cuánto dura la transición.',
     },
     {
       id: 'op1m5q6',
@@ -311,8 +335,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'El mecanismo de itinerancia rápida entre los puntos de acceso de una misma WLAN corporativa',
       ],
       answer: 0,
+      choiceExplanations: [
+        'En el controlador, el puerto UDP 5246 recibe el canal de control y el 5247 corresponde al canal de datos. Recuerda qué viaja por cada canal al interpretar un diagrama.',
+        'La arquitectura MPLS de la RFC 3031 trata del reenvío mediante etiquetas. Podría formar parte del transporte entre sedes sin definir cómo se gestiona un punto de acceso.',
+        'La alimentación por Ethernet se especifica en IEEE 802.3. Un punto de acceso puede recibir energía antes de establecer ninguna comunicación IP con el controlador.',
+        'La transición rápida entre puntos de acceso se asocia a 802.11r. Que un controlador participe en la gestión de la red no convierte ese mecanismo en CAPWAP.',
+      ],
       explain:
-        'La RFC 5415 especifica CAPWAP, con canal de control en UDP 5246 protegido con DTLS y canal de datos en UDP 5247. La arquitectura MPLS es la RFC 3031; PoE y la itinerancia rápida no son RFC, sino estándares del IEEE (802.3af/at/bt y 802.11r).',
+        'Identifica los dos extremos de la comunicación antes de buscar un puerto. En CAPWAP son el punto de terminación inalámbrica y su controlador. En itinerancia el protagonista sería el dispositivo que cambia de punto de acceso.',
     },
     {
       id: 'op1m5q7',
@@ -326,8 +356,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'Pasar obligatoriamente a 802.3bt tipo 4, el único estándar PoE que supera los 20 W',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Los 30 W en origen corresponden al tipo 2. El tipo 1 de 802.3af ofrece hasta 15,4 W en origen, por debajo de lo que pide el equipo incluso antes de descontar pérdidas.',
+        'Un cable con menor resistencia puede reducir las pérdidas. Ni siquiera una pérdida de cero vatios permitiría que una fuente de 15,4 W cubriera un consumo de 22 W.',
+        'Con 802.3at de tipo 2 y cableado adecuado se dispone de 25,5 W en el receptor. Al restar los 22 W exigidos quedan 3,5 W de margen por equipo.',
+        'El tipo 4 aportaría capacidad adicional, útil para consumos mayores. Basta encontrar el primer nivel que cubra los 22 W en destino y el tipo 2 ya los alcanza.',
+      ],
       explain:
-        '802.3af garantiza solo 12,95 W en el equipo alimentado (15,4 W en el puerto), insuficiente para 22 W. 802.3at garantiza 25,5 W en el PD, que cubre el consumo. 802.3bt también serviría, pero no es obligatorio ni el único que pasa de 20 W; la cifra de 30 W corresponde al puerto de 802.3at, no a 802.3af.',
+        'Anota por separado la potencia que ofrece el puerto y la que se garantiza al final del cable. Compara los 22 W de consumo máximo con esta última cifra y comprueba además el presupuesto total del conmutador para todos los puntos de acceso.',
     },
     {
       id: 'op1m5q8',
@@ -340,8 +376,14 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
         'A una versión de 802.11ax con cifrado reforzado',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Los canales de 320 MHz son una pista de Wi-Fi 7 y 802.11be. La ampliación de Wi-Fi 6 a otra banda llegó antes de esa generación.',
+        'Wi-Fi 6E extiende el uso de 802.11ax a 6 GHz. Para aprovecharlo deben admitir esa banda tanto el punto de acceso como el cliente y debe estar autorizada en la región.',
+        '802.11ac se asocia a Wi-Fi 5 en 5 GHz. Que un equipo de esa época también ofreciera 2,4 GHz podía deberse a otra radio con otra norma.',
+        'La banda de 6 GHz tiene requisitos de seguridad propios. Comprobar solo el cifrado también incluiría redes en otras bandas que emplean la misma protección.',
+      ],
       explain:
-        'Wi-Fi 6E es 802.11ax extendido a la banda de 6 GHz: la misma enmienda que Wi-Fi 6, con espectro nuevo. 802.11be es Wi-Fi 7, que tienta porque también usa 6 GHz, y 802.11ac (Wi-Fi 5) nunca ha trabajado en 2,4 GHz.',
+        'Lee por separado la generación y la banda de frecuencias. Dos dispositivos pueden utilizar 802.11ax y solo uno de ellos ser compatible con una red que emita exclusivamente en 6 GHz.',
     },
   ],
 };
