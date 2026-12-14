@@ -284,8 +284,14 @@ export const OP5_M3: Module = {
         '`KRB_AS_REQ`, tipo 10',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El tipo 13 responde a una petición al servicio de concesión de tickets. Es una fase posterior a la obtención inicial del TGT en el dominio del ejemplo.',
+        'El servicio de autenticación devuelve el primer TGT en la respuesta AS. La tabla de mensajes de la RFC 4120 asigna el número 11 a KRB_AS_REP.',
+        'El intercambio AP corresponde a la relación con una aplicación. Una respuesta del servidor de aplicación tiene otro propósito que la concesión del ticket inicial.',
+        'El tipo 10 sí pertenece al intercambio inicial. La diferencia es el sentido de la comunicación, porque ese mensaje sale del cliente y el enunciado pide el que recibe.',
+      ],
       explain:
-        'El TGT llega en la respuesta del servicio de autenticación, `KRB_AS_REP`, tipo 11 (RFC 4120 §3.1 y §7.5.7). `KRB_TGS_REP` (13) entrega tickets de servicio, `KRB_AP_REP` (15) es la respuesta opcional del servidor con autenticación mutua y `KRB_AS_REQ` (10) es la petición, no la respuesta.',
+        'Clasifica el mensaje por su función y su dirección. El caso pide la respuesta del servicio de autenticación inicial. En los nombres de Kerberos, REQ identifica una petición y REP la respuesta correspondiente.',
     },
     {
       id: 'op5m3q2',
@@ -314,8 +320,14 @@ export const OP5_M3: Module = {
         '5 minutos, igual que la holgura de reloj que admite el KDC',
       ],
       answer: 0,
+      choiceExplanations: [
+        'La directiva predeterminada de Microsoft indica diez horas de vigencia y una ventana de renovación de siete días. La ventana no convierte el ticket inicial en un ticket válido durante siete días seguidos.',
+        'Un día y una semana aparecen en el apartado 8.2 de la RFC 4120 como recomendaciones. El supuesto remite a los valores predeterminados del dominio de Windows, que pueden ser más restrictivos.',
+        'La expiración está prevista desde la emisión. Un ticket puede llegar al final de su vigencia aunque nadie haya cambiado ninguna contraseña.',
+        'La tolerancia entre relojes se mide en minutos para admitir pequeñas diferencias de hora entre equipos. Ese margen no expresa el tiempo durante el que vale el ticket de usuario.',
+      ],
       explain:
-        'Las fichas de Microsoft (valor del fabricante, directiva Kerberos de Windows) dan 10 horas para el ticket de usuario, 7 días para su renovación y 600 minutos para el ticket de servicio. La RFC 4120 §8.2 da 1 día y 1 semana como valores recomendados, no impuestos. Los 5 minutos de la RFC son la vida mínima recomendada y la holgura, no la vida máxima.',
+        'Dibuja dos plazos distintos para el ticket de usuario. Uno limita la vigencia del ticket emitido y otro fija hasta cuándo puede renovarse si cumple las condiciones. La pregunta utiliza los valores de la directiva del dominio.',
     },
     {
       id: 'op5m3q4',
@@ -328,8 +340,14 @@ export const OP5_M3: Module = {
         'Lo retiró la RFC 6649 junto con DES, y la RFC 4757 que lo definía sigue vigente',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Que un sistema antiguo admita un algoritmo por compatibilidad no lo convierte en un requisito universal de interoperabilidad. La referencia posterior trata expresamente el tipo 23.',
+        'Una recomendación antigua debe leerse junto con los documentos que la actualizan. La RFC 8429 formula una recomendación explícita en sentido contrario para RC4-HMAC.',
+        'La RFC 8429 desaconseja implementar o desplegar el tipo 23 con la expresión SHOULD NOT. También sitúa la RFC 4757 en la categoría histórica. Son dos datos relacionados pero distintos.',
+        'La RFC 6649 trataba el caso de DES. Atribuirle la decisión sobre RC4 mezcla dos revisiones de la criptografía de Kerberos publicadas en momentos diferentes.',
+      ],
       explain:
-        'La RFC 8429 (BCP 218) desaconseja 3DES (5, 7, 16) y RC4-HMAC (23) y pasa la 4757 a HISTORIC. El obligatorio de la 4120 es AES256-CTS-HMAC-SHA1-96, y lo que la 4120 dejaba como SHOULD eran DES y 3DES, ya corregidos. La 6649 retiró DES y RC4-HMAC-EXP (24), no RC4-HMAC (23).',
+        'Cuando una pregunta pide el estado actual de un algoritmo, consulta las actualizaciones de la norma original. Distingue la recomendación de uso del algoritmo del estado documental de la RFC que lo describía.',
     },
     {
       id: 'op5m3q5',
@@ -343,8 +361,14 @@ export const OP5_M3: Module = {
         'Ninguna: el retiro empieza en la fase 2, con IAKerb y Local KDC',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El anuncio de desuso abarcó a toda la familia. Convertir ese anuncio en una retirada simultánea de todas las versiones adelanta el alcance del cambio.',
+        'La actualización de noviembre de 2024 identifica a NTLMv1 como la versión retirada en esos dos productos. LANMAN y NTLMv2 figuran en desuso. Eso no garantiza que la política local permita utilizarlos.',
+        'La retirada concreta afecta a la primera versión. Microsoft distingue la continuidad temporal de NTLMv2 del desarrollo activo de nuevas características.',
+        'Una hoja de ruta puede describir cambios que aún están por llegar. Para estas versiones de Windows ya existe una entrada específica de retirada y no hay que esperar al final del plan.',
+      ],
       explain:
-        'La actualización de noviembre de 2024 de las páginas de funciones en desuso retira NTLMv1 desde Windows 11 24H2 y Windows Server 2025; todas las versiones están en desuso desde junio de 2024, pero NTLMv2 y LANMAN siguen funcionando. IAKerb y Local KDC son la fase 2 anunciada en el blog de Microsoft, y deshabilitar NTLM de red por defecto es la fase 3, sin fecha.',
+        'Lee el historial de cambios de Microsoft por versión de producto. Una función en desuso puede seguir presente mientras se prepara su retirada. La compatibilidad efectiva de un equipo también depende de su directiva.',
     },
     {
       id: 'op5m3q6',
@@ -358,8 +382,14 @@ export const OP5_M3: Module = {
         'Firma LDAP exigida y enlace de canal en «When supported», con auditoría',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Una actualización puede conservar configuraciones anteriores. Usar esos valores como referencia de una instalación nueva pasa por alto el cambio de valores predeterminados.',
+        'Always para el enlace de canal sería más estricto con los clientes que carecen de soporte. La política inicial de un despliegue nuevo sí exige firma, pero no establece ese modo de enlace.',
+        'Exigir firma no transforma el método simple en uno firmado. Para proteger un Bind simple se necesita TLS. El número de puerto por sí solo no prueba que exista esa protección.',
+        'En un despliegue nuevo se exige firma y el enlace de canal se establece en When supported con auditoría. La segunda política distingue a los clientes según admitan esa función.',
+      ],
       explain:
-        'Según Microsoft, Windows Server 2025 exige la firma LDAP por defecto en despliegues nuevos y pone el enlace de canal en «When supported» con auditoría activa. «Never» y la firma opcional son lo de 2022 o anterior. La firma solo se aplica a sesiones SASL sin TLS: no protege los binds simples, que necesitan TLS.',
+        'Separa dos ajustes. La firma comprueba la integridad de los mensajes LDAP y el enlace de canal vincula la autenticación con la conexión TLS. El supuesto pide los valores iniciales de un despliegue nuevo, sin directivas heredadas.',
     },
     {
       id: 'op5m3q7',
@@ -373,8 +403,14 @@ export const OP5_M3: Module = {
         'Solo se puede usar con cuentas del grupo Protected Users, que es el único cuyos miembros admiten delegación entre dominios',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Desde Windows Server 2012 se puede situar la decisión en el recurso de destino. Esa distribución de responsabilidades permite que intervengan servicios de dominios distintos.',
+        'El enfoque clásico sitúa la administración en el lado del servicio de entrada. La expresión «basada en recursos» señala el cambio de perspectiva hacia quien administra el destino.',
+        'La ausencia de límites de destino describe la delegación sin restricciones. En el modelo del caso importa precisamente que el responsable del recurso pueda acotar la confianza.',
+        'Protected Users restringe la delegación de las cuentas protegidas. Ese grupo no es un requisito para que dos servicios de dominios distintos puedan relacionarse.',
+      ],
       explain:
-        'En la basada en recursos decide el propietario del recurso, en la cuenta del destino, y funciona entre dominios (desde Windows Server 2012). La configuración por un administrador del dominio en la cuenta de entrada es la restringida clásica (S4U2Proxy). La alternativa insegura es la delegación sin restricciones, y los miembros de Protected Users no se pueden delegar.',
+        'La pregunta trata de quién controla la decisión de delegar. En el modelo basado en recursos, el servicio que recibe la petición conserva la capacidad de decidir qué servicios pueden actuar en nombre de una persona.',
     },
     {
       id: 'op5m3q8',
@@ -388,8 +424,14 @@ export const OP5_M3: Module = {
         'Solo `svc-nominas`, porque el grupo rota su contraseña automáticamente y las `adm-*` perderían el inicio de sesión sin conexión',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La categoría del sistema ayuda a decidir qué medidas aplicar. No clasifica una cuenta como personal o de servicio ni sustituye las condiciones de uso del grupo.',
+        'El grupo está pensado para proteger cuentas de usuario. Microsoft desaconseja precisamente incorporar las cuentas de equipo a este grupo.',
+        'Las cuentas personales de administración son candidatas tras comprobar su compatibilidad. La aplicación de nóminas usa una cuenta de servicio, que Microsoft indica mantener fuera de Protected Users.',
+        'La rotación automática es una característica de las cuentas de servicio administradas. Añadir una cuenta a un grupo de protección de usuarios no la convierte en una cuenta de servicio administrada.',
+      ],
       explain:
-        'Protected Users impide NTLM, DES y RC4 en la preautenticación, la delegación y la renovación del TGT más allá de 4 horas, y Microsoft pide expresamente no añadir cuentas de servicio ni de equipo. Encaja con cuentas de administración como las `adm-*`. La rotación automática de contraseñas es cosa de las cuentas de servicio administradas (gMSA), no de este grupo.',
+        'Clasifica las cuentas según quién las utiliza. Una persona que administra sistemas y una aplicación que se ejecuta de forma automática tienen necesidades distintas. El prefijo del nombre solo sirve como pista en este ejemplo.',
     },
   ],
 };
