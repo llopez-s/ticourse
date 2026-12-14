@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['s1m6','sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory','infrastructure','continuityOpo'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['op3m3','op3m5','s1m6','sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory','infrastructure','continuityOpo'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -117,8 +117,9 @@ async function task(browser, base, track, id, width) {
     op2m3: '2 + 3 × 2',
     op3m1: 'faltan datos necesarios',
     op3m2: 'punto de delegación',
-    op3m3: 'recomienda usar el 546',
-    op3m6: '134 − 128 = 6',
+    op3m3: process.env.REVIEW_EVIDENCE === 'protocols' ? 'límite de saltos' : 'recomienda usar el 546',
+    op3m5: 'identificador de grupo transporta',
+    op3m6: process.env.REVIEW_EVIDENCE === 'protocols' ? 'autenticador de 192 bits' : '134 − 128 = 6',
     op6m3: 'R3 con R5',
     op6m4: 'un mes para presentar',
     op6m6: process.env.REVIEW_EVIDENCE === 'compliance' ? 'delegar el envío' : 'cada año',
@@ -247,6 +248,7 @@ async function task(browser, base, track, id, width) {
         services: [['opo','op3m1'],['opo','op3m2'],['opo','op3m3'],['opo','op3m6']],
         compliance: [['opo','op6m3'],['opo','op6m4'],['opo','op6m6']],
         networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],
+        protocols: [['opo','op3m3'],['opo','op3m5'],['opo','op3m6']],
         retention: [['gcti','s1m6']],
         evidence: [['secplus','sp4m6'],['secplus','sp4m7'],['secplus','sp4m8']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],

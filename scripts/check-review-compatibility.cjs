@@ -13,6 +13,7 @@ const assert=require('node:assert/strict');
       ['secplus','sp4m2q5',-1332817145,/MDM enrollment with a selectively/],
       ['secplus','sp4m9q6',1644690296,/Continuous integration with testing/],
       ['gcti','s5m4q9',1726519192,/Publish specific allegations/],
+      ['opo','op3m6q3',333594,/authPriv con HMAC-SHA-256 .*AES-128/,1],
       ['opo','op5m4q3',383734704,/Que recomienda al menos 3 agentes/],
       ['opo','op5m4q4',-205503354,/El perfil excluye HTTP Redirect/],
     ]){
@@ -37,6 +38,24 @@ const assert=require('node:assert/strict');
         assert.equal(await lesson.getAttribute('href'),'#/learn/sp4m2?block=9');
         await lesson.press('Enter');
         await page.locator('.search-target:focus').filter({hasText:'Movilidad'}).waitFor();
+      }
+      if (id==='op3m6q3') {
+        await page.goto((process.argv[2]||server.resolvedUrls.local[0])+'#/quiz/op3m6');
+        const choices=page.locator('main button[lang][aria-pressed]');
+        await choices.nth(1).press('Enter');
+        const labels=await choices.allInnerTexts();
+        await page.evaluate(()=>{
+          const key='alertopolis:quiz:v1:op3m6';
+          const attempt=JSON.parse(sessionStorage.getItem(key));
+          const pair=attempt.revision.find(([qid])=>qid==='op3m6q3');
+          if (pair[1]!==1975858213) throw Error('Unexpected quiz revision');
+          pair[1]=333594;
+          sessionStorage.setItem(key,JSON.stringify(attempt));
+        });
+        await page.reload();
+        await page.getByText(/Intento recuperado/).waitFor();
+        assert.deepEqual(await choices.allInnerTexts(),labels);
+        assert.equal(await choices.nth(1).getAttribute('aria-pressed'),'true');
       }
       console.log('legacy',id,'ok');
       await page.context().close();

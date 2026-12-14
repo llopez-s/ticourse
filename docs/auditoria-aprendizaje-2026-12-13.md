@@ -1062,3 +1062,48 @@ El quiz añade 555 bytes de transferencia. La mediana de la diferencia por parej
 | exam | Nueva | 24 | 206146 | 645998 | 8 | 1236/1314/929–1402/253 | 156.5/174/107–199/42 | 66/81/64–98/16 | 180.5/233/51–365/118 |
 
 En la segunda serie la mediana de la primera interacción del glosario pasó de 144,5 a 147,5 ms. En el examen las tareas largas aumentaron en las dos series, de 153,5 a 212,5 ms y de 166,5 a 180,5 ms. Conviene aislar la carga del motor compartido en un equipo estable antes de atribuirle una causa.
+
+
+## PR #252 · Servicios de red y continuidad de las preguntas revisadas
+
+En 3b6a8aa2 faltaba el desglose de op3m3q8, op3m5q3 a op3m5q8 y op3m6q3. Se añadieron 32 explicaciones específicas y se revisaron las ocho correcciones generales. También se eliminaron referencias relativas a la posición que perdían sentido al barajar las alternativas.
+
+En op3m6q3, «algoritmos de RFC vigentes» permitía defender la alternativa de la RFC 3414 original, que también describe autenticación y privacidad. Ahora el enunciado excluye expresamente sus algoritmos originales y exige que cada variante corresponda al documento citado. La clave permanece en el índice 2, contando desde cero. Se conserva el error previo mediante la equivalencia exacta de las firmas 333594 y 1975858213. El borrador de lección acepta las mismas equivalencias revisadas que el cuaderno y comprueba el identificador y la posición de cada pregunta. No acepta una clave distinta ni cambios de orden no revisados.
+
+Para DHCP se compararon [la política de confianza de Cisco](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html), [las rutas de la opción 121](https://www.rfc-editor.org/rfc/rfc3442.html) y [los saltos del agente de retransmisión](https://www.rfc-editor.org/rfc/rfc1542.html). El 407 y los túneles se verificaron en [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). Se distinguieron los registros IANA de [8080](https://www.iana.org/assignments/service-names-port-numbers?search=8080) y [3128](https://www.iana.org/assignments/service-names-port-numbers?search=3128) de la [convención de Squid](https://www.squid-cache.org/Doc/config/http_port/). Se contrastaron el [borrador histórico de WPAD](https://datatracker.ietf.org/doc/html/draft-ietf-wrec-wpad-01), el [registro DHCP de IANA](https://www.iana.org/assignments/bootp-dhcp-parameters) y la [interpretación de listas PAC en navegadores](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling/Proxy_Auto-Configuration_PAC_file).
+
+El puerto de autenticación se contrastó con [RFC 2865](https://www.rfc-editor.org/rfc/rfc2865.html) y el de contabilidad con [RFC 2866](https://www.rfc-editor.org/rfc/rfc2866.html). Para la VLAN se confrontaron los [atributos RADIUS de RFC 3580](https://www.rfc-editor.org/rfc/rfc3580.html#section-3.31) con la [opción 82 de DHCP](https://www.rfc-editor.org/rfc/rfc3046.html). Para SNMPv3 se distinguieron el [nivel de seguridad](https://www.rfc-editor.org/rfc/rfc3411.html), los [protocolos originales](https://www.rfc-editor.org/rfc/rfc3414.html), [SHA-2](https://www.rfc-editor.org/rfc/rfc7860.html) y [AES con clave de 128 bits](https://www.rfc-editor.org/rfc/rfc3826.html).
+
+837 pruebas aprobadas y una omitida. TypeScript, compilación y auditoría sin errores deterministas. Sustituyendo en memoria solo el enunciado nuevo por el anterior se reproduce la huella SHA-256 fe43738673c670e0e8e6e5edbd47bdf2ead58ec41f6281855a21dad621da3e34 de los 879 enunciados, opciones, claves y objetivos. Coinciden los 275 recursos audiovisuales. En Chromium, REVIEW_EVIDENCE=protocols con check-quiz cubrió tres lecciones a siete anchos. Se inspeccionaron las capturas a 390 y 1366 px. check-review-compatibility cubrió nueve casos, incluido el borrador anterior de op3m6. check-quiz-resume y check-notebook añadieron 47 recorridos y el Sprint de 40 preguntas en blanco con repasos de 3, 5 y 10.
+
+### Medición frente a 3b6a8aa2
+
+Se alternaron 24 pares por ruta con scripts/measure-study.cjs para exam, exam-gcti, quiz/op1m1, search, cards y glossary, usando los directorios tic-before252 y dist sin pruebas ni compilaciones concurrentes. Los [registros de cada carga](lectura-local/mediciones-3b6a8aa2-pr252.jsonl) incluyen dependencias y tareas largas. La tabla de scripts/summarize-study.mjs presenta mediana, p75, rango y recorrido intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 206146 | 645998 | 8 | 1203.5/1260/921–1412/246 | 152/171/89–211/34 | 66/81/64–98/16 | 165.5/231/52–298/111 |
+| exam | Nueva | 24 | 206186 | 646046 | 8 | 1226/1262/855–1375/227 | 146/153/109–209/19 | 66/80/63–99/15 | 210.5/264/55–435/122 |
+| exam-gcti | Base | 24 | 239666 | 729633 | 8 | 1341/1400/1130–1623/141 | 135.5/150/88–209/31 | 66/67/62–99/2 | 166.5/224/0–316/107 |
+| exam-gcti | Nueva | 24 | 239706 | 729681 | 8 | 1332/1465/1003–1623/221 | 135.5/154/103–201/34 | 66.5/81/64–83/16 | 200/225/63–333/98 |
+| quiz/op1m1 | Base | 24 | 148928 | 457274 | 8 | 1121/1244/926–1389/232 | 82/95/55–126/23 | 66/98/64–99/33 | 119.5/134/0–219/65 |
+| quiz/op1m1 | Nueva | 24 | 149032 | 457471 | 8 | 1105.5/1241/902–1458/270 | 84.5/93/54–128/18 | 66.5/98/64–100/33 | 118/168/0–288/101 |
+| search | Base | 24 | 465505 | 1574673 | 5 | 1355/1478/1226–1605/189 | 191.5/230/122–322/65 | 106/131/66–196/49 | 226/289/67–360/148 |
+| search | Nueva | 24 | 465544 | 1574721 | 5 | 1352.5/1429/1225–1615/130 | 173/198/135–276/47 | 98.5/115/67–210/32 | 198.5/232/56–296/106 |
+| cards | Base | 24 | 375225 | 1099171 | 4 | 1206.5/1302/930–1412/228 | 116.5/124/71–142/26 | 83/98/81–117/16 | 193.5/233/0–324/106 |
+| cards | Nueva | 24 | 375264 | 1099219 | 4 | 1240/1278/999–1341/155 | 107/117/72–150/15 | 84/99/81–132/16 | 153.5/231/55–314/108 |
+| glossary | Base | 24 | 374672 | 1097478 | 4 | 1520/1732/1157–2153/364 | 130/167/85–491/64 | 66/81/32–166/32 | 167/279/50–480/217 |
+| glossary | Nueva | 24 | 374711 | 1097526 | 4 | 1561.5/1635/1237–2079/200 | 129/163/69–476/70 | 64/66/48–98/3 | 171.5/289/0–787/171 |
+
+El quiz añade 104 bytes de transferencia. La mediana de la diferencia por pareja fue −20 ms para la disponibilidad y +7,5 ms y 0 ms en las dos interacciones. En búsqueda la primera interacción tuvo una diferencia emparejada de −18,5 ms con recorrido intercuartílico de 77 ms. No se puede afirmar una mejora estable. Se mantienen los tres presupuestos y quedan 781 bytes decodificados de margen en tarjetas. En los exámenes de Redes y GCTI el tiempo de tareas largas tuvo una diferencia emparejada de +15 y +33 ms con recorridos intercuartílicos de 145 y 101 ms. Se ampliaron los dos exámenes y el glosario con [otros 24 pares por ruta](lectura-local/extra-pr252.jsonl).
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| glossary | Base | 24 | 374672 | 1097478 | 4 | 1520/1695/1264–1974/240 | 122/155/82–595/68 | 65.5/80/49–97/16 | 133/222/54–450/153 |
+| glossary | Nueva | 24 | 374711 | 1097526 | 4 | 1533/1600/1103–2047/245 | 125/261/87–493/160 | 65/68/32–81/5 | 135/215/0–365/137 |
+| exam | Base | 24 | 206146 | 645998 | 8 | 1228.5/1273/906–1456/236 | 142.5/158/117–216/30 | 66/80/64–99/15 | 187.5/230/53–298/115 |
+| exam | Nueva | 24 | 206186 | 646046 | 8 | 1241.5/1284/897–1409/191 | 143/161/115–189/38 | 66/67/64–83/2 | 196/226/113–249/77 |
+| exam-gcti | Base | 24 | 239666 | 729633 | 8 | 1271.5/1335/947–1607/124 | 126/144/88–318/26 | 66/67/64–95/2 | 136.5/197/0–385/100 |
+| exam-gcti | Nueva | 24 | 239706 | 729681 | 8 | 1276/1324/1064–1624/98 | 124.5/137/104–196/21 | 66/67/64–83/2 | 166.5/240/0–331/126 |
+
+En la segunda serie la mediana del tiempo de tareas largas pasó de 187,5 a 196 ms en Redes y de 136,5 a 166,5 ms en GCTI. La dirección del cambio se mantuvo, pero su tamaño varió y no se ha aislado una causa. Conviene estudiar las tareas de arranque de ambos exámenes.

@@ -1,5 +1,5 @@
 import type { Conf, Question } from './types';
-import { signature } from './notebook';
+import { matchesRevision, signature } from './notebook';
 import { shuffle } from './util';
 
 export interface QuizStep {
@@ -17,7 +17,7 @@ const valid = (q: Question, i: number) => Number.isInteger(i) && i >= 0 && i < q
 // of the profile and never needs to merge two concurrent attempts.
 export function lessonDraft(id: string, generation: number, bank: Question[]) {
   const key = 'alertopolis:quiz:v1:' + id;
-  const revision = bank.map(q => [q.id, signature(q)]);
+  const revision = bank.map(q => [q.id, signature(q)] as const);
   let previous: string | null = null;
   let initial: { seed: string; step: QuizStep } | undefined;
   let blocked = false;
@@ -27,7 +27,12 @@ export function lessonDraft(id: string, generation: number, bank: Question[]) {
     if (previous.length > 4096) throw Error();
     const d = JSON.parse(previous);
     if (d.v !== 1 || !Number.isSafeInteger(d.generation) || d.generation < 0 || d.generation > generation) throw Error();
-    if (d.generation !== generation || JSON.stringify(d.revision) !== JSON.stringify(revision)) return;
+    if (d.generation !== generation) return;
+    if (!Array.isArray(d.revision)) throw Error();
+    if (d.revision.length !== revision.length || !revision.every(([qid, current], i) => {
+      const pair = d.revision[i];
+      return Array.isArray(pair) && pair.length === 2 && pair[0] === qid && matchesRevision(qid, pair[1], current);
+    })) return;
     const { seed, answers, chosen, conf, submitted } = d;
     if (typeof seed !== 'string' || seed.length > 100 || !Array.isArray(answers) ||
         typeof submitted !== 'boolean' || !['low', 'med', 'high'].includes(conf)) throw Error();
