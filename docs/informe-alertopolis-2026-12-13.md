@@ -122,6 +122,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Firma electrónica y sellos de tiempo | [#232](https://github.com/llopez-s/ticourse/pull/232) | [d4ed4840](https://github.com/llopez-s/ticourse/commit/d4ed4840) | [49187288838](https://github.com/llopez-s/ticourse/actions/runs/49187288838) |
 | Conectividad e identidad | [#233](https://github.com/llopez-s/ticourse/pull/233) | [dab95877](https://github.com/llopez-s/ticourse/commit/dab95877) | [49188179126](https://github.com/llopez-s/ticourse/actions/runs/49188179126) |
 | Repaso por concepto | [#234](https://github.com/llopez-s/ticourse/pull/234) | [132b5174](https://github.com/llopez-s/ticourse/commit/132b5174) | [49189415467](https://github.com/llopez-s/ticourse/actions/runs/49189415467) |
+| Descarga del repaso y búsqueda histórica | [#235](https://github.com/llopez-s/ticourse/pull/235) | [2af7f24c](https://github.com/llopez-s/ticourse/commit/2af7f24c) | [49192727833](https://github.com/llopez-s/ticourse/actions/runs/49192727833) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -163,7 +164,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #235 hay 801 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #236 hay 804 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -199,7 +200,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #234 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #235 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -614,7 +615,7 @@ En Pages con 52042053 se reprodujeron tres problemas con un perfil ficticio de G
 
 Ahora un aviso indica si la aplicación no puede leer o guardar el progreso. Cuando falla una escritura, la corrección sigue disponible. Si vuelve a haber espacio, el siguiente cambio intenta guardar todo el progreso general en memoria. Si no se pudo leer al iniciar o la estructura es incompatible, se evita escribir sobre el perfil. El inicio rápido y la aplicación usan la misma comprobación. Se mantienen los datos de las versiones anteriores compatibles.
 
-El cuaderno y la marca de lectura tienen sus propios avisos y límites. No se reconstruyen los errores que no pudieron escribirse. No se garantiza recuperar el trabajo en memoria si se cierra la pestaña antes de que el guardado se haya restablecido. Se ha ensayado el guardado local sin configurar sincronización. No se ha modificado la sincronización remota.
+El cuaderno y la marca de lectura tienen sus propios avisos y límites. En la PR #231 no se reconstruían los errores que no pudieron escribirse. La PR #236 conserva en la pestaña los cambios que siguen a una lectura válida y una escritura fallida. No se garantiza recuperar el trabajo en memoria si se cierra la pestaña antes de que el guardado se haya restablecido. Se ha ensayado el guardado local sin configurar sincronización. No se ha modificado la sincronización remota.
 
 [Aviso en móvil](lectura-local/quota-390.png) · [Aviso y corrección de escritorio](lectura-local/quota-1366.png).
 
@@ -768,3 +769,15 @@ Respecto a 5820e774, el examen de Redes transfirió 68.659 bytes menos y el de G
 La búsqueda transfirió 5.274 bytes más. La primera interacción pasó de 199 a 170 ms de mediana en esta serie. Dentro de cada par, la diferencia mediana fue −33 ms, con rango intercuartílico de 75 ms y 16 mejoras de 24. La segunda interacción apenas cambió (+0,5 ms de mediana por par). La serie de la PR #231 había dado −2,5 ms en la primera, por lo que la magnitud de la diferencia no se mantiene estable.
 
 Los tamaños decodificados de quiz, tarjetas y glosario fueron 451.551, 1.097.437 y 1.095.744 bytes. Permanecen dentro de sus presupuestos. El margen más estrecho, en tarjetas, es de 2.563 bytes.
+
+## Cuaderno · Recuperar espacio sin confundir práctica con recuerdo
+
+En la PR #235 se comprobaron en producción 106 recorridos y el Sprint adicional. El quiz y ambos exámenes volvieron a ocho peticiones de JavaScript. Pasaron 801 pruebas con una omitida, TypeScript, la compilación y los 275 recursos audiovisuales.
+
+En los tres itinerarios se reprodujo el mismo problema con una pregunta pendiente y un acierto espaciado previo. Si el navegador no podía guardar que el alumno había visto la solución y recuperaba espacio antes de responder, el acierto inmediato se contabilizaba como segundo acierto espaciado. La pregunta desaparecía de «Por consolidar».
+
+Ahora, si el navegador pudo leer el cuaderno pero falló la escritura, la pestaña conserva una copia temporal por itinerario. El panel avisa de los cambios pendientes. En el cuaderno se puede pulsar «Guardar cambios del cuaderno» o seguir practicando. La próxima escritura intentará guardar el conjunto actualizado. Volver al panel y entrar de nuevo en el cuaderno mantiene el aviso. **Recargar o cerrar la pestaña antes de guardar puede perder esos cambios.** La copia temporal no viaja a otra pestaña ni dispositivo. Si otra pestaña ya modificó el cuaderno, se detiene el reintento para no sustituir su contenido.
+
+Después de acertar, se indica si fue práctica inmediata o recuerdo espaciado. El resumen muestra la próxima fecha de las preguntas pendientes. Tras dos aciertos espaciados propone explicar el concepto con otro ejemplo. Las fórmulas, el historial de notas y los XP se mantienen. La clasificación refleja los intentos registrados y no demuestra por sí sola el aprendizaje.
+
+[Aviso y reintento en móvil](lectura-local/review-full-390.png) · [Acierto de práctica en escritorio](lectura-local/practice-credit-1366.png) · [Resumen tras dos aciertos espaciados](lectura-local/spaced-summary-390.png).

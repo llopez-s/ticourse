@@ -74,12 +74,25 @@ export function updateMistake(previous: Mistake | undefined, q: Question, chosen
 const key = (track: TrackId) => 'alertopolis-errors-v1-' + track;
 const natural = (n: number) => Number.isSafeInteger(n) && n >= 0;
 
-export function notebook(track: TrackId, generation: number): Mistake[] | null {
+// At most one bounded draft per track in this tab. The saved source must
+// still match byte for byte before a retry can replace it.
+type Draft = { generation: number; base: string | null; rows: Mistake[] };
+const drafts = new Map<TrackId, Draft>();
+
+export function hasNotebookDraft(track: TrackId, generation: number) {
+  return drafts.get(track)?.generation === generation;
+}
+
+function read(track: TrackId, generation: number): Draft | null {
   try {
     // A newer reset must never look like an empty notebook to a stale writer.
     if (!natural(generation) || Number(localStorage.getItem(PROFILE_RESET_STORAGE_KEY)) > generation) return null;
     const raw = localStorage.getItem(key(track));
-    if (raw === null) return [];
+    const draft = drafts.get(track);
+    if (draft && draft.generation > generation) return null;
+    if (draft && draft.generation === generation) return draft.base === raw ? draft : null;
+    if (draft) drafts.delete(track);
+    if (raw === null) return {generation,base:raw,rows:[]};
     if (raw.length > 200000) return null;
     const value = JSON.parse(raw);
     if (!natural(value.generation) || value.generation > generation || !Array.isArray(value.rows) || value.rows.length > 400 ||
@@ -87,34 +100,52 @@ export function notebook(track: TrackId, generation: number): Mistake[] | null {
         Number.isSafeInteger(m.chosen) && m.chosen >= -1 && typeof m.immediate === 'boolean' &&
         [m.misses, m.blanks, m.last, m.attempted, m.schedule.reps, m.schedule.interval, m.schedule.lapses].every(natural) &&
         Number.isFinite(m.schedule.ease) && /^\d{4}-\d{2}-\d{2}$/.test(m.schedule.due))) return null;
-    return value.generation === generation ? value.rows : [];
+    return {generation,base:raw,rows:value.generation === generation ? value.rows : []};
   } catch { return null; }
 }
 
-function write(track: TrackId, generation: number, rows: Mistake[]) {
+export function notebook(track: TrackId, generation: number): Mistake[] | null {
+  return read(track,generation)?.rows ?? null;
+}
+
+function write(track: TrackId, draft: Draft) {
+  const { generation, rows } = draft;
+  const raw = JSON.stringify({ generation, rows });
+  if (raw.length > 200000) return false;
   try {
-    const raw = JSON.stringify({ generation, rows });
-    if (raw.length > 200000) return false;
     localStorage.setItem(key(track), raw);
+    drafts.delete(track);
     return true;
-  } catch { return false; }
+  } catch {
+    // Even when the device is full, an answer just shown must not earn
+    // spaced credit on the next attempt in this tab.
+    drafts.set(track, draft);
+    return false;
+  }
+}
+
+export function retryNotebook(track: TrackId, generation: number) {
+  const draft = read(track, generation);
+  return !!draft && drafts.get(track) === draft && write(track, draft);
 }
 
 export function reveal(track: TrackId, generation: number, id: string) {
-  const rows = notebook(track, generation);
-  if (!rows) return false;
-  return write(track, generation, rows.map(m => m.id === id ? { ...m, attempted: Date.now() } : m));
+  const snapshot = read(track, generation);
+  if (!snapshot) return false;
+  const rows = snapshot.rows.map(m => m.id === id ? { ...m, attempted: Date.now() } : m);
+  return write(track, {...snapshot, rows});
 }
 
 export function recordMistakes(track: TrackId, generation: number, answers: {q: Question; chosen: number}[]) {
-  const rows = notebook(track, generation);
-  if (!rows) return false;
-  const map = new Map(rows.map(m => [m.id, m]));
+  const snapshot = read(track, generation);
+  if (!snapshot) return false;
+  const map = new Map(snapshot.rows.map(m => [m.id, m]));
   for (const {q, chosen} of answers) {
     const next = updateMistake(map.get(q.id), q, chosen, Date.now(), todayStr());
     if (next) map.set(q.id, next);
   }
-  return write(track, generation, [...map.values()].sort((a,b) => b.last - a.last).slice(0,400));
+  const rows = [...map.values()].sort((a,b) => b.last - a.last).slice(0,400);
+  return write(track, {...snapshot, rows});
 }
 
 export function reviewPath(lessonId: string, target?: Question['reviewTarget']) {
