@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','sp2m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['sp3m3','op6m1','op6m7','sp2m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -95,6 +95,7 @@ async function task(browser, base, track, id, width) {
     op4m4: 'dos minutos y medio',
     op6m1: 'regla de independencia',
     op6m6: 'cada año',
+    op6m7: 'El certificado cualificado acredita',
     sp2m1: 'working hypothesis',
     sp2m3: 'believing it to be true',
     sp2m8: 'disposition history',
@@ -173,6 +174,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        signature: [['opo','op6m7']],
         ens: [['opo','op6m1'],['opo','op6m6']],
         balance: [['secplus','sp1m7'],['secplus','sp2m8'],['secplus','sp4m2'],['secplus','sp4m9']],
         judgment: [['secplus','sp2m1'],['secplus','sp2m3'],['secplus','sp2m8']],

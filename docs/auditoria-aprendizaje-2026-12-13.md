@@ -803,3 +803,11 @@ La PR #231 comprueba la versión y los contenedores principales antes de hidrata
 En local pasaron 792 pruebas, con una omitida, TypeScript y compilación. Se compararon por SHA-256 los 275 recursos publicados de vídeo con la salida local sin WAV, 121.222.599 bytes. En Chromium se comprobaron 105 escenarios de almacenamiento en los tres itinerarios a 320, 360, 390, 768, 1024, 1366 y 1920 px. El guion `scripts/check-storage.cjs` incluye cuota agotada y recuperada, acceso denegado, perfil dañado, versión futura y cuaderno dañado. Se inspeccionaron las capturas a 390 y 1366. Además pasaron siete cambios de itinerario, tres comprobaciones con pestañas anteriores al reinicio y 21 recorridos por cada función de lectura, cuaderno y quiz, con un Sprint adicional de 40 omisiones y series de 3, 5 y 10.
 
 La comparación de descargas y tiempos frente a 5820e774 se detalla en el [informe](informe-alertopolis-2026-12-13.md) y en los [datos de 288 cargas](lectura-local/mediciones-5820e774-pr231.jsonl).
+
+## Firma electrónica y servicios de confianza
+
+En la compilación anterior las ocho preguntas de op6m7 tenían una explicación global y ninguna disponía de justificación individual de las alternativas. Se añadieron 32 comparaciones, manteniendo las ocho respuestas y la huella conjunta de las 879 preguntas, alternativas, soluciones y objetivos. Las correcciones separan la firma de una persona, la autenticación del portal, el origen de un documento y la constancia de su fecha.
+
+Se contrastaron los artículos 3, 20, 25, 35 y 41 de [eIDAS](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A02014R0910-20241018), 4 y 16 de la [Ley 6/2020](https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046), 38, 41 y 42 de la [Ley 40/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566) y 9 y 11 de la [Ley 39/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565).
+
+En local pasaron TypeScript, la compilación, 793 pruebas con una omitida y la comparación de 275 recursos audiovisuales. Se recorrió el quiz de Redes en siete anchos de Chromium con teclado, comprobación del foco y comparación del texto visible de cada opción con su explicación tras barajar. Se inspeccionaron las capturas a 390 y 1366 px.
