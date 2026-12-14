@@ -406,8 +406,14 @@ SVI
         'Es un Internet Standard desde 2003, y por eso cualquier servidor DHCP puede ser socio de un Windows Server',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La RFC 3074 describe un algoritmo para distribuir la carga entre servidores. Saber a quién le toca responder no resuelve cómo mantener sincronizada la información de una concesión.',
+        'La RFC 8156 define la conmutación por error de DHCPv6. La existencia de esa norma no amplía automáticamente una relación de Windows Server creada para ámbitos IPv4.',
+        'Microsoft remite al borrador de 2003 al describir los estados de su implementación. El reparto por mitades es configurable y TCP 647 es el puerto que usa el producto para la comunicación entre socios.',
+        'Un borrador que expiró no adquirió categoría de estándar por el paso del tiempo. Dos productos que implementen DHCPv4 para clientes pueden diferir en la coordinación entre servidores.',
+      ],
       explain:
-        'La conmutación por error de DHCPv4 nunca llegó a RFC: el draft-ietf-dhc-failover-12 caducó en 2003, y Microsoft se basa en él con sus propios valores (load balance 50:50 por defecto, reserva del 5 % en hot standby, TCP 647). La RFC 3074 tienta porque sí la usa Microsoft, pero solo define el algoritmo de reparto por hash (0–255), no el protocolo. La RFC 8156 es solo para DHCPv6, y la conmutación por error de Microsoft no admite ámbitos IPv6.',
+        'Separa el reparto de solicitudes de la coordinación de concesiones. La pregunta describe el funcionamiento de Windows Server para IPv4. El porcentaje se puede configurar. El puerto TCP 647 también figura en el registro de IANA, así que utilizarlo no es una particularidad exclusiva del fabricante.',
     },
     {
       id: 'op3m3q7',
@@ -421,8 +427,14 @@ SVI
         'La norma vigente es la RFC 8415, y el servidor escucha en el puerto 546',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El Solicit se dirige al grupo local ff02::1:2. La RFC 9915 exige como destino UDP 547 y recomienda usar el 546 como origen del cliente. Ese último matiz distingue una recomendación de una obligación.',
+        'DHCPDISCOVER, la difusión limitada y el puerto 67 encajan en el inicio de DHCPv4. El anuncio de encaminador del caso pertenece a IPv6.',
+        'El grupo ff05::1:3 permite que un agente llegue a servidores con alcance de sitio. La pregunta sitúa el envío inicial en el cliente, que busca ayuda en su propio enlace.',
+        'La RFC 9915 sustituyó a la 8415. Además, el 546 es el puerto de escucha del cliente, mientras que los servidores y agentes escuchan en el 547.',
+      ],
       explain:
-        'Con M = 1 hay direcciones por DHCPv6. Según la RFC 9915, el cliente escucha en el 546, los servidores y relays en el 547, y el cliente envía su Solicit a la multidifusión de enlace ff02::1:2, porque en IPv6 no hay difusión. La última opción tienta con dos errores reales: la 8415 está obsoleta desde la 9915 y el 546 es el puerto del cliente. La multidifusión ff05::1:3 es la que usan los relays para llegar a los servidores, y el 547 es el puerto de servidores y relays.',
+        'La marca M indica que hay direcciones disponibles mediante DHCPv6. Para el cliente del ejercicio, sigue el primer mensaje desde el equipo hasta los servidores o agentes de retransmisión de su enlace. No confundas esa indicación con la selección del encaminador predeterminado.',
     },
     {
       id: 'op3m3q8',

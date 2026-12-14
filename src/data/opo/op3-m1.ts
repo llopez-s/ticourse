@@ -392,8 +392,14 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
         '10.72.20.10.in-addr.arpa',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El sufijo corresponde a IPv4, pero los octetos siguen en orden directo. Leerlos al revés para recuperar la dirección daría 10.72.20.10, que es otro equipo.',
+        'Has invertido bien los octetos. El árbol ip6.arpa se reserva para IPv6, donde se invierten dígitos hexadecimales individuales.',
+        'El dominio de la zona debe quedar a la derecha del nombre consultado. La inversión afecta a los octetos de la dirección, no al orden de las etiquetas del sufijo.',
+        'Al leer 10.72.20.10 de derecha a izquierda se recupera 10.20.72.10. El sufijo in-addr.arpa sitúa la consulta PTR en el árbol inverso adecuado.',
+      ],
       explain:
-        'La resolución inversa de IPv4 cuelga de in-addr.arpa con los octetos al revés, porque el DNS lee de lo concreto a lo general y en una dirección IPv4 lo general va a la izquierda: 10.20.72.10 se busca como 10.72.20.10.in-addr.arpa. Escribir los octetos en su orden normal es el error más frecuente. ip6.arpa es el árbol de la inversa de IPv6.',
+        'Escribe los octetos en cuatro casillas y léelas de derecha a izquierda. En este ejemplo ambos extremos son 10, así que comprueba sobre todo el intercambio de 20 y 72. Después añade el sufijo de la zona inversa de IPv4.',
     },
     {
       id: 'op3m1q8',
@@ -407,8 +413,14 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
         'El servidor la envía entera en un solo datagrama, porque el límite de 512 octetos solo se aplica a las consultas',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Dividir 1400 entre 512 sugiere tres partes. DNS no define una secuencia de tres respuestas UDP para recomponer este mensaje. La fragmentación de IP es otro mecanismo.',
+        'El bit TC avisa al resolutor de que faltan datos necesarios. Al repetir la consulta por TCP al puerto 53 puede recibir una respuesta que supere el límite clásico de UDP.',
+        'REFUSED expresa que el servidor rechaza la operación por su política. Aquí está dispuesto a responder y el problema es cuánto cabe en el mensaje.',
+        'El límite clásico también afecta a la respuesta. Para admitir mensajes UDP más grandes, el resolutor puede anunciar su capacidad mediante EDNS, que el supuesto excluye.',
+      ],
       explain:
-        'Sin EDNS, un mensaje DNS por UDP no pasa de 512 octetos; si la respuesta no cabe, se trunca y se marca con TC, y el cliente repite por TCP en el mismo puerto 53. Partirla en varios datagramas tienta, pero la RFC 1035 no reparte un mensaje entre datagramas: lo que no cabe se trunca. Refused es la negativa por política, por ejemplo a una transferencia, y el límite afecta a cualquier mensaje UDP, no solo a las consultas.',
+        'El ejercicio supone que los datos necesarios para responder superan los 512 octetos admitidos por UDP sin EDNS. Si solo sobrara información adicional prescindible, el servidor podría omitirla sin marcar truncamiento. Esa distinción figura en la sección 9 de la RFC 2181.',
     },
   ],
 };

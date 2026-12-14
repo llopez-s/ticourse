@@ -286,8 +286,14 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'La reenvía con RD = 1 a los resolutores del operador, que consiguen la respuesta del proveedor',
       ],
       answer: 3,
+      choiceExplanations: [
+        'NXDOMAIN comunica que el nombre consultado no existe. No encontrarlo entre las zonas que administra DC1 solo indica que hay que buscar la respuesta en otra parte.',
+        'Una remisión sería útil para un resolutor que siguiera por sí mismo la cadena de delegaciones. El puesto ha encargado la resolución a su DNS interno.',
+        'Una transferencia proporciona una copia de la zona para mantener otro servidor de esa zona. El puesto solo necesita resolver un nombre y DC1 no está actuando como secundario del proveedor.',
+        'DC1 pide al reenviador que complete la resolución. RD a uno expresa esa petición de recursión. El operador puede obtener la respuesta y devolverla sin que el puesto deba consultar a cada servidor.',
+      ],
       explain:
-        'DC1 y DC2 resuelven lo de `ad.arcedo.example` y reenvían lo demás a los resolutores del operador; el reenviador manda la consulta con RD = 1 porque quiere la respuesta, no una remisión. NXDOMAIN tienta porque el nombre no está en su zona, pero no ser autoritativo no significa que el nombre no exista. Ningún proveedor autoriza transferencias de zona a cualquiera.',
+        'Recupera dos datos de la lección. DC1 atiende la zona interna ad.arcedo.example y tiene configurados reenviadores para los nombres externos. El caso supone que tampoco hay una respuesta válida en caché. Sin conocer esa configuración, saber que DC1 no es autoritativo sería insuficiente.',
     },
     {
       id: 'op3m2q4',
@@ -301,8 +307,14 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'Un registro PTR de `10.20.72.11`',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Un MX también identifica servidores y permite expresar preferencias, pero su finalidad es seleccionar los destinos del correo del dominio.',
+        'El registro SRV combina el servicio LDAP, el transporte TCP y el ámbito de los controladores de dominio. El resultado proporciona el servidor de destino y el puerto de LDAP, normalmente 389.',
+        'Un registro A daría una dirección IPv4 si ya se conociera el nombre. El dominio puede tener varios controladores y no existe la regla de que ese alias identifique siempre al principal.',
+        'Una consulta inversa parte de una dirección conocida para buscar un nombre. Al arrancar, el cliente todavía está averiguando qué servidores ofrecen el servicio.',
+      ],
       explain:
-        'Active Directory publica sus controladores con registros SRV bajo `_msdcs`, y el de LDAP da el destino y el puerto 389. El registro A tienta por el nombre, pero no hay ningún nombre fijo que apunte a «el» controlador: por eso se usan SRV con prioridad y peso. MX es del correo y PTR de la resolución inversa.',
+        'Distingue dos preguntas. Para localizar un servicio hacen falta el nombre del servidor y el puerto. Una vez conocido el servidor, se puede resolver su nombre a una dirección IP.',
     },
     {
       id: 'op3m2q5',
@@ -315,8 +327,14 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'IQUERY (1)',
       ],
       answer: 2,
+      choiceExplanations: [
+        'NOTIFY avisa a otros servidores de que puede haber cambios que comprobar. La notificación no contiene por sí misma la orden de añadir o eliminar un registro.',
+        'QUERY sirve para consultar la información existente. Leer un registro después de modificarlo sería una consulta, pero la modificación requiere otra operación.',
+        'El código 5 identifica UPDATE. La RFC 2136 permite incluir condiciones previas y los cambios solicitados para una zona, por ejemplo añadir un registro si se cumple una condición.',
+        'IQUERY era una operación histórica de consulta inversa. Tampoco es el mecanismo actual para buscar un PTR, que se consulta mediante QUERY.',
+      ],
       explain:
-        'La RFC 2136 define el OPCODE UPDATE, con valor 5, y sus secciones Zone, Prerequisite, Update y Additional Data. NOTIFY (4) tienta porque también tiene que ver con cambios en una zona, pero lo envía el primario para avisar a los secundarios de que el SOA ha cambiado (RFC 1996); no modifica nada.',
+        'Clasifica el propósito del mensaje antes de buscar el número en el registro de IANA. Preguntar por un dato, solicitar una modificación y avisar de un cambio ya realizado son operaciones distintas.',
     },
     {
       id: 'op3m2q6',
@@ -329,8 +347,14 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'Está definido en la RFC 2845, que sigue siendo la referencia vigente para autenticar transferencias',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Los dos extremos comparten un secreto con el que calculan y verifican un código de autenticación. El tipo 250 acompaña al mensaje y no forma parte del contenido persistente de la zona.',
+        'Una firma RRSIG protege un conjunto de registros que otros pueden validar con una clave pública. TSIG parte de un acuerdo entre los participantes en el intercambio.',
+        'Poder detectar que el mensaje se alteró no impide que alguien lea su contenido. El código de autenticación por sí solo no cifra los datos.',
+        'La RFC 2845 es una referencia histórica útil para reconocer TSIG en documentación antigua. La RFC 8945 la sustituyó y es la que cita el supuesto.',
+      ],
       explain:
-        'TSIG autentica la transacción con un secreto que comparten los dos extremos; su registro, de tipo 250, es un meta-registro que no se almacena en la zona. La segunda opción tienta por la palabra «firma», pero confunde TSIG con DNSSEC, que usa pares de claves. TSIG autentica, no cifra, y la 2845 está obsoleta: hoy rige la 8945.',
+        'Separa el mensaje que intercambian dos servidores de los datos que la zona publica para terceros. TSIG permite comprobar la autenticidad e integridad del intercambio. Si también se necesita confidencialidad, hay que resolver ese requisito por separado.',
     },
     {
       id: 'op3m2q7',
@@ -343,8 +367,14 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         'En la zona padre; contiene un resumen de un registro DNSKEY de la zona hija',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Una firma de un conjunto de registros se publica como RRSIG. El propósito del DS es enlazar dos niveles de la delegación.',
+        'La prueba de inexistencia mediante nombres ordenados recuerda a NSEC. El caso pregunta cómo reconocer una clave de la zona delegada, no cómo probar que falta un nombre.',
+        'Un validador puede partir de un ancla de confianza pública. La clave privada permanece bajo control de quien firma y no se distribuye a los resolutores.',
+        'El padre publica el DS en el punto de delegación. El validador compara su resumen con el que calcula a partir del nombre y los datos de la DNSKEY candidata de la hija.',
+      ],
       explain:
-        'El DS (tipo 43) solo aparece en el lado padre de una delegación y guarda el resumen de un DNSKEY de la hija: es el eslabón que une las dos zonas en la cadena de confianza. La firma de cada conjunto de registros es el RRSIG, y la cadena de nombres para negar la existencia es NSEC. Ninguna clave privada sale nunca de quien firma: el resolutor solo maneja claves públicas o sus resúmenes.',
+        'Imagina el paso de una zona padre a una hija. El validador ya confía en los datos firmados del padre y necesita reconocer una clave pública de la hija. El registro DS proporciona ese vínculo.',
     },
     {
       id: 'op3m2q8',
