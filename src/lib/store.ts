@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { profileStorage } from './profileStorage';
 import { persist } from 'zustand/middleware';
 import { useSyncStore } from './syncStore';
 import { PROFILE_RESET_STORAGE_KEY, PROFILE_STORAGE_KEY, readProfileResetNotice } from './storageKeys';
@@ -512,6 +513,7 @@ export const useStore = create<Store>()(
     }),
     {
       name: PROFILE_STORAGE_KEY,
+      storage: profileStorage(),
       version: PROGRESS_VERSION,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version) as Store,
