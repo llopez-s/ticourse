@@ -43,16 +43,20 @@ const wordingChanges = new Map<string, [number, number]>([
   ['sp4m2q5', [-1332817145, -1738057218]],
   ['sp4m9q6', [1644690296, 1738967130]],
   ['s5m4q9', [1726519192, -1708240334]],
+  ['op3m6q3', [333594, 1975858213]],
   ['op5m4q3', [383734704, 1230147514]],
   ['op5m4q4', [-205503354, -2132705481]],
 ]);
 
 export function matches(m: Mistake, q: Question) {
   if (m.id !== q.id || m.chosen >= q.choices.length) return false;
-  const current = signature(q);
-  if (m.signature === current) return true;
-  const change = wordingChanges.get(q.id);
-  return !!change && m.signature === change[0] && current === change[1];
+  return matchesRevision(q.id, m.signature, signature(q));
+}
+
+export function matchesRevision(id: string, previous: number, current: number) {
+  if (previous === current) return true;
+  const change = wordingChanges.get(id);
+  return !!change && previous === change[0] && current === change[1];
 }
 
 export function updateMistake(previous: Mistake | undefined, q: Question, chosen: number, now: number, today: string): Mistake | undefined {

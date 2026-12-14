@@ -331,7 +331,7 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
       id: 'op3m6q3',
       domain: 'Servicios de red',
       prompt:
-        'El Consorcio exige SNMPv3 con autenticación y cifrado usando algoritmos de RFC vigentes. ¿Qué configuración cumple?',
+        'El Consorcio exige SNMPv3 con autenticación y cifrado. Descarta los algoritmos originales de la RFC 3414 y exige que cada algoritmo esté definido en la RFC que se cita junto a él. ¿Qué configuración cumple ambos requisitos?',
       choices: [
         'Nivel authNoPriv con HMAC-SHA-256 (RFC 7860) y AES-128 (RFC 3826)',
         'Nivel authPriv con HMAC-MD5-96 y DES-CBC, los de la RFC 3414 original',
@@ -339,8 +339,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'Nivel authPriv con HMAC-SHA-256 (RFC 7860) y AES-256 (RFC 3826)',
       ],
       answer: 2,
+      choiceExplanations: [
+        'authNoPriv permite verificar autenticidad e integridad sin confidencialidad. Aunque se mencione AES entre las capacidades disponibles, ese nivel deja los datos sin cifrar.',
+        'La combinación original de la RFC 3414 puede proporcionar autenticación y privacidad. El requisito que la descarta es la exclusión expresa de esos algoritmos, no la ausencia de cifrado.',
+        'authPriv activa las dos protecciones. La RFC 7860 define el protocolo basado en HMAC con SHA-256 y autenticador de 192 bits. La RFC 3826 especifica AES en modo CFB con clave de 128 bits.',
+        'El tamaño de clave puede parecer preferible, pero la RFC 3826 especifica una clave de 128 bits. Que un fabricante ofrezca AES-256 no permite atribuir esa variante a dicho documento.',
+      ],
       explain:
-        'Para autenticar y cifrar hace falta el nivel authPriv; la RFC 7860 obliga a implementar HMAC-SHA-256 y la RFC 3826 define AES con clave de 128 bits en modo CFB. La última opción tienta, pero la RFC 3826 solo define AES-128. La primera usa algoritmos correctos en un nivel que no cifra, y MD5 y DES son los algoritmos antiguos de la RFC 3414.',
+        'Revisa por separado el nivel de protección del mensaje y los protocolos elegidos. Que un equipo admita AES no implica que lo use en todos los mensajes. Además, hay que comprobar la variante exacta que define cada documento.',
     },
     {
       id: 'op3m6q4',

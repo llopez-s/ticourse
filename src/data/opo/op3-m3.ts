@@ -448,8 +448,14 @@ SVI
         'DHCP snooping: solo los puertos de confianza (el troncal hacia distribución) originan mensajes de servidor a cliente',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Una concesión más corta adelanta la renovación. El equipo doméstico sigue conectado y el cambio de duración no decide qué servidor puede responder.',
+        'La opción 121 contiene rutas sin clase. Si una respuesta incluye también la opción de encaminador, un cliente compatible ignora esa opción de la misma respuesta. Eso no valida quién la envió.',
+        'El límite de saltos restringe el reenvío de solicitudes entre redes. Aquí el puesto y el equipo doméstico comparten VLAN y pueden comunicarse sin pasar por el agente de retransmisión.',
+        'DHCP snooping permite descartar ofertas y confirmaciones de servidor que entran por puertos de usuario. En este diseño las respuestas legítimas llegan por el enlace de confianza hacia distribución.',
+      ],
       explain:
-        'El DHCP snooping, cuyo equivalente normativo es SAVI-DHCP (RFC 7513), solo deja que los puertos de confianza originen OFFER y ACK; el del encaminador doméstico no lo es, así que sus ofertas se descartan. La opción 121 tienta porque hace ignorar la opción 3, pero solo dentro de la respuesta de un mismo servidor, no frente a un servidor ajeno. Acortar la concesión no impide que el falso conteste, y el umbral de hops solo afecta a las peticiones que pasan por el relay.',
+        'La pista es que hay dos equipos que contestan en la misma red local. El conmutador conoce el puerto por el que entra cada respuesta y puede aplicar ahí la política de confianza. Cambiar los parámetros de DHCP1 solo afecta a los mensajes de DHCP1.',
     },
   ],
 };
