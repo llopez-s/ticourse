@@ -685,6 +685,8 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
       },
       {
         id: 's4m3q5',
+        objectiveIds: ['GCTI-1'],
+        reviewTarget: { block: 2, label: 'Hipótesis en competencia', videoId: 'ach-matriz' },
         domain: 'Analysis',
         prompt:
           'Which evidence item has the HIGHEST diagnosticity between "state espionage" and "ransomware affiliate" hypotheses?',
@@ -695,8 +697,14 @@ H1 seguiría siendo la menos inconsistente por E2+E3.`,
           'Activity clustered on weekdays during working hours in a single time zone',
         ],
         answer: 2,
+        choiceExplanations: [
+          'A tailored approach to engineers fits interest in their work. It also fits an attempt to reach valuable business systems for financial gain.',
+          'The same capabilities could serve either goal. Even a detailed account of how someone moved through a system may reveal little about their ultimate purpose.',
+          'Six months without a demand or visible disruption weighs against prompt monetization if reporting was reliable. Delayed demands or an abandoned effort remain possible.',
+          'Regular hours may suggest an organized work schedule. Paid operators under either hypothesis could keep the same hours, so the schedule separates them poorly.',
+        ],
         explain:
-          'Long quiet collection without monetization is strongly inconsistent with ransomware economics — it discriminates. Phishing/PowerShell/weekdays fit both.',
+          'Ask which observation would be substantially less expected under one explanation. Negative evidence matters only when the team had a reasonable chance to observe the missing event. Neither hypothesis is proved by this record.',
       },
       {
         choiceExplanations: [
@@ -1059,6 +1067,8 @@ un weaponizer o cert compartido.`,
       },
       {
         id: 's4m4q6',
+        objectiveIds: ['GCTI-2'],
+        reviewTarget: { block: 4, label: 'Criterios de agrupación' },
         domain: 'Analysis',
         prompt:
           'Which combination BEST justifies merging two internally tracked clusters?',
@@ -1069,11 +1079,19 @@ un weaponizer o cert compartido.`,
           'Similar group names in vendor reports, plus overlapping shared-hosting IPs used in both campaigns',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A long history of similar activity looks persuasive. Repeating a pattern common to many teams in one sector adds little evidence of a shared origin.',
+          'Several distinct features converge. Check that they come from independent observations and that one common supplier cannot account for the entire pattern.',
+          'A popular assessment deserves a reading. Ten reposts of one analysis still provide a single source, and the original inclusion criteria need review.',
+          'Names can reflect one vendor borrowing another label. Shared hosting adds tenants to the same address without establishing a relationship between them.',
+        ],
         explain:
-          'Merges demand convergent, rare, multi-vertex evidence — not commodity tooling or rumor.',
+          'Compare two explanations for the overlap. Could unrelated groups using the same services produce these similarities? Favor distinct lines of support and record what would cause the team to split the cluster again.',
       },
       {
         id: 's4m4q7',
+        objectiveIds: ['GCTI-2'],
+        reviewTarget: { block: 4, label: 'Revisar una agrupación' },
         domain: 'Analysis',
         prompt:
           'Which single NEW piece of evidence would most justify merging Cluster-A and Cluster-B?',
@@ -1084,11 +1102,19 @@ un weaponizer o cert compartido.`,
           'B registering one domain at NameFlow LLC, the registrar that A favors',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A second overlap is less impressive when the same large service explains both. These observations may be dependent.',
+          'A rare match previously restricted to one cluster would justify reassessment. Establish that it is genuinely distinctive and seek independent support before merging.',
+          'The sector already overlaps. Adding a common quarter narrows the dates, but many unrelated teams could still be active in that industry at once.',
+          'A single transaction with the same registrar provides little context. Its value depends partly on how common the registrar is among unrelated customers.',
+        ],
         explain:
-          'A shared bespoke weaponizer or reused actor-controlled cert is a strong, rare, multi-vertex link. More shared-hosting overlap or sector match stays weak.',
+          'The question asks which new observation most changes the assessment. Distinguish a reason to reopen a decision from enough evidence to reverse it. The original cases shared only weak similarities.',
       },
       {
         id: 's4m4q8',
+        objectiveIds: ['GCTI-2'],
+        reviewTarget: { block: 4, label: 'Pesar los indicios' },
         domain: 'Analysis',
         prompt:
           'All of the following are valid reasons to keep A and B separate EXCEPT:',
@@ -1099,8 +1125,14 @@ un weaponizer o cert compartido.`,
           'Overlap limited to one shared-hosting IP and the same target sector',
         ],
         answer: 2,
+        choiceExplanations: [
+          'Distinctive differences support keeping separate records while the team investigates. One group could change tools, so this is a provisional judgment.',
+          'Divergent patterns across the two records give a reason to preserve the distinction. A change of supplier could explain some differences.',
+          'A genuinely shared, uncommon certificate would add a positive link. It would merit review of shared services and other explanations before any decision to combine records.',
+          'A busy hosting service and a broad sector can connect unrelated cases by chance. That weak overlap leaves the burden of proof for merging unmet.',
+        ],
         explain:
-          'A reused self-signed cert across servers is a genuine strong link — it argues FOR a merge, not against. The others are weak overlaps or genuine differences that justify separation.',
+          'Read EXCEPT as a request for the observation that changes the direction of the argument. Treat each proposed fact as hypothetical. The original case did not establish a shared certificate.',
       },
       {
         id: 's4m4q9',
@@ -1350,6 +1382,8 @@ un weaponizer o cert compartido.`,
       },
       {
         id: 's4m5q3',
+        objectiveIds: ['GCTI-1', 'GCTI-2'],
+        reviewTarget: { block: 11, label: 'Pistas engañosas', videoId: 'atribucion-cuadro' },
         domain: 'Analysis',
         prompt:
           'An actor plants another group\'s leaked tool and foreign-language strings. This deception is MOST likely to fool analysis that:',
@@ -1360,8 +1394,14 @@ un weaponizer o cert compartido.`,
           'Considers victimology sustained across many campaigns and several years',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Evidence spanning several years gives a basis for comparison beyond the present incident. It still needs scrutiny for common suppliers and repeated reporting.',
+          'Anchoring turns an early impression into a conclusion. Apparently different clues from a single source can repeat the same error and create unwarranted confidence.',
+          'Mapping relationships gives the analyst other claims to test. A diagram alone cannot rescue an assessment if every link depends on the same assumption.',
+          'A history of affected organizations offers a separate comparison when independently documented. Shared interests can still explain overlap.',
+        ],
         explain:
-          'False flags target shallow analysis. Structured methods stress-test exactly the evidence deception manipulates.',
+          'Separate the origin of an artifact from the identity of its current user. Ask what evidence would still support the conclusion if the most conspicuous clue were misleading.',
       },
       {
         id: 's4m5q4',

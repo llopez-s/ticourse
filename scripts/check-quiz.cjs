@@ -28,19 +28,19 @@ async function task(browser, base, track, id, width) {
     await enter(link('quiz/' + id));
   }
   const lang = track === 'opo' ? 'es' : 'en';
-  const suppliers = process.env.REVIEW_EVIDENCE === 'suppliers';
+  const targeted = ['suppliers','reasoning'].includes(process.env.REVIEW_EVIDENCE);
   let targets = [];
-  if (suppliers) {
+  if (targeted) {
     const file = require('node:fs').readdirSync('dist/assets').find(f=>f.startsWith('quiz-'+id+'-'));
     const bank = (await import('../dist/assets/'+file)).default;
     targets = bank.filter(q=>q.reviewTarget);
-    assert.equal(targets.length, {sp2m2:1,sp2m4:2,sp2m5:5,sp2m6:1}[id]);
+    assert.equal(targets.length, {sp2m2:1,sp2m4:2,sp2m5:5,sp2m6:1,s1m3:1,s4m3:1,s4m4:3,s4m5:1}[id]);
   }
   let count = 0;
   while (++count < 40) {
     const choices = page.locator('main button[aria-pressed][lang=' + lang + ']');
     await choices.first().waitFor();
-    const prompt = suppliers ? await page.locator('main').innerText() : '';
+    const prompt = targeted ? await page.locator('main').innerText() : '';
     const target = targets.find(q=>prompt.includes(q.prompt));
     if (target) {
       const wrong = target.choices[(target.answer+1)%target.choices.length];
@@ -169,8 +169,10 @@ async function task(browser, base, track, id, width) {
     s1m6: '125 days',
     s1m5: 'cannot speak for December',
     s3m1: 'one original report',
-    s4m4: 'Compare the cases both reports include',
-    s4m5: 'STIX 2.1 makes confidence optional',
+    s1m3: 'Selective interest in one programme',
+    s4m3: 'if reporting was reliable',
+    s4m4: process.env.REVIEW_EVIDENCE === 'reasoning' ? 'before merging' : 'Compare the cases both reports include',
+    s4m5: process.env.REVIEW_EVIDENCE === 'reasoning' ? 'unwarranted confidence' : 'STIX 2.1 makes confidence optional',
   }[id];
   const comparison = process.env.REVIEW_EVIDENCE === 'topics' && id === 'sp4m2'
     ? page.getByRole('link',{name:/Repasar .*Seguridad de las cookies/}).locator('../..').locator('details')
@@ -223,7 +225,7 @@ async function task(browser, base, track, id, width) {
       await page.screenshot({animations:'disabled',path:process.env.SHOTS+'/video-links-'+width+'.png'});
   }
   await fits();
-  if (suppliers) {
+  if (targeted) {
     const href=q=>'#/learn/'+id+'?block='+q.reviewTarget.block;
     for(const q of targets){
       const card=page.locator('main details').filter({hasText:q.choiceExplanations[0]}).locator('..');
@@ -300,6 +302,7 @@ async function task(browser, base, track, id, width) {
         networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],
         protocols: [['opo','op3m3'],['opo','op3m5'],['opo','op3m6']],
         retention: [['gcti','s1m6']],
+        reasoning: [['gcti','s1m3'],['gcti','s4m3'],['gcti','s4m4'],['gcti','s4m5']],
         suppliers: [['secplus','sp2m2'],['secplus','sp2m4'],['secplus','sp2m5'],['secplus','sp2m6']],
         evidence: [['secplus','sp4m6'],['secplus','sp4m7'],['secplus','sp4m8']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],
