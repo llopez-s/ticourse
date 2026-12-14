@@ -185,16 +185,17 @@ function validAnswer(value: unknown): boolean {
     return Array.isArray(value) ? value.every(x => typeof x === 'string') : !!value && typeof value === 'object' && Object.values(value).every(x => typeof x === 'string');
 }
 
+export function parseLearning(raw: string | null): LearningSnapshot {
+    if (raw === null) return freshLearning();
+    const parsed = JSON.parse(raw) as LearningSnapshot;
+    importLearning(freshLearning(), parsed); // Validate structure without changing local provenance.
+    return { ...freshLearning(), ...parsed };
+}
+
 export function restoreLearning(): LearningSnapshot {
     try {
-        const raw = localStorage.getItem(LEARNING_KEY);
-        if (!raw)
-            return freshLearning();
-        const parsed = JSON.parse(raw) as LearningSnapshot;
-        importLearning(freshLearning(), parsed); // Validate structure without changing local provenance.
-        return { ...freshLearning(), ...parsed };
-    }
-    catch {
+        return parseLearning(localStorage.getItem(LEARNING_KEY));
+    } catch {
         return freshLearning();
     }
 }
