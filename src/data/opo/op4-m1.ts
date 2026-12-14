@@ -212,7 +212,7 @@ los dos puntos únicos de fallo.`,
         ],
         answer: 1,
         explain:
-          'Dos nodos más el testigo suman tres votos; con un nodo caído quedan dos de tres, más de la mitad, y el clúster sigue. La primera opción describe lo que podría pasar sin testigo si el nodo caído fuera el que conserva el voto, que es justo lo que el testigo evita. Dos nodos dando servicio por separado sería el cerebro dividido, y el testigo solo vota: no ejecuta el servicio.',
+          'Dos nodos más el testigo suman tres votos; con un nodo caído quedan dos de tres, más de la mitad, y el clúster sigue. Que el clúster se detenga es lo que podría pasar sin testigo si el nodo caído fuera el que conserva el voto, que es justo lo que el testigo evita. Dos nodos dando servicio por separado sería el cerebro dividido, y el testigo solo vota: no ejecuta el servicio.',
       },
     },
     { t: 'h', text: 'El caso del Consorcio' },

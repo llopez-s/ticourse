@@ -256,7 +256,7 @@ export const OP5_M2: Module = {
         ],
         answer: 2,
         explain:
-          'Microsoft lo dice expresamente: Exigido es una propiedad del vínculo y tiene precedencia sobre el bloqueo de herencia, que es propiedad del contenedor (valor del fabricante: Microsoft). La primera opción tienta porque el bloqueo corta las GPO superiores, pero no las de vínculo exigido. Los roles FSMO no intervienen en qué GPO se aplica.',
+          'Microsoft lo dice expresamente: Exigido es una propiedad del vínculo y tiene precedencia sobre el bloqueo de herencia, que es propiedad del contenedor (valor del fabricante: Microsoft). Pensar que el bloqueo de herencia deja fuera esa GPO tienta porque el bloqueo corta las GPO superiores, pero no las de vínculo exigido. Los roles FSMO no intervienen en qué GPO se aplica.',
       },
     },
     { t: 'h', text: 'Contraseñas y bloqueo: valor por defecto frente a decisión del Consorcio' },

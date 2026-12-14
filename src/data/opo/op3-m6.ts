@@ -134,7 +134,7 @@ en 300 s, varias vueltas que la resta no ve.`,
         ],
         answer: 0,
         explain:
-          'Los tres niveles de la RFC 3411 son noAuthNoPriv, authNoPriv y authPriv: el intermedio autentica (con integridad del mensaje) pero no cifra. Para cifrar hace falta authPriv. La segunda opción invierte el nombre: «Priv» es la privacidad, y no existe un nivel con cifrado sin autenticación. Tampoco equivale a una comunidad, que no autentica al usuario de verdad.',
+          'Los tres niveles de la RFC 3411 son noAuthNoPriv, authNoPriv y authPriv: el intermedio autentica (con integridad del mensaje) pero no cifra. Para cifrar hace falta authPriv. Decir que cifra sin autenticar invierte el nombre: «Priv» es la privacidad, y no existe un nivel con cifrado sin autenticación. Tampoco equivale a una comunidad, que no autentica al usuario de verdad.',
       },
     },
     { t: 'h', text: 'Syslog: el formato de la RFC 5424' },
@@ -325,7 +325,7 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
       ],
       answer: 1,
       explain:
-        'En SNMPv1 y SNMPv2c la comunidad es una palabra que viaja en claro en cada mensaje: capturarla basta para leer y, con la de escritura, cambiar la configuración. La tercera opción tienta porque DES aparece en SNMPv3 (USM, RFC 3414), pero las comunidades no se cifran con nada. SNMPv2c sí admite SetRequest, y las peticiones van al 161.',
+        'En SNMPv1 y SNMPv2c la comunidad es una palabra que viaja en claro en cada mensaje: capturarla basta para leer y, con la de escritura, cambiar la configuración. Pensar que van cifradas con DES tienta porque DES aparece en SNMPv3 (USM, RFC 3414), pero las comunidades no se cifran con nada. SNMPv2c sí admite SetRequest, y las peticiones van al 161.',
     },
     {
       id: 'op3m6q3',

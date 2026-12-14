@@ -161,7 +161,7 @@ Puesto  ->  proxy  (repite la petición)
         ],
         answer: 3,
         explain:
-          'WPAD es un borrador IETF de 1999 que caducó sin convertirse en RFC, y el número 252 se acordó de manera informal; en la IANA queda dentro del rango reservado para uso privado. La primera opción tienta porque la 252 es, de hecho, la que usan los clientes, pero eso no la convierte en estándar. La 42 es la opción de servidores NTP.',
+          'WPAD es un borrador IETF de 1999 que caducó sin convertirse en RFC, y el número 252 se acordó de manera informal; en la IANA queda dentro del rango reservado para uso privado. Dar la 252 por asignada en la IANA tienta porque es, de hecho, la que usan los clientes, pero eso no la convierte en estándar. La 42 es la opción de servidores NTP.',
       },
     },
     { t: 'h', text: 'Relés y reenvío: la misma idea en varias capas' },

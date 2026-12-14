@@ -184,7 +184,7 @@ Regla: alguna dimensión en MEDIO y ninguna en ALTO  ->  categoría MEDIA
         ],
         answer: 3,
         explain:
-          'El artículo 41 separa dos facultades: valorar corresponde a los responsables de la información o de los servicios (41.1) y determinar la categoría, al responsable de la seguridad (41.2). La tercera opción tienta porque esos responsables sí intervienen, pero solo valoran. El responsable del sistema implanta y opera; no le corresponde ninguna de las dos cosas.',
+          'El artículo 41 separa dos facultades: valorar corresponde a los responsables de la información o de los servicios (41.1) y determinar la categoría, al responsable de la seguridad (41.2). Atribuir esa decisión a los responsables de la información y del servicio tienta porque sí intervienen, pero solo valoran. El responsable del sistema implanta y opera; no le corresponde ninguna de las dos cosas.',
       },
     },
     { t: 'h', text: 'Declaración de Aplicabilidad y perfiles de cumplimiento específicos' },

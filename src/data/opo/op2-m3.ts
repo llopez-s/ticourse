@@ -131,7 +131,7 @@ export const OP2_M3: Module = {
         ],
         answer: 2,
         explain:
-          'La SP 800-77r1 §7.2.1.2 dice «strongly discouraged» y la SP 800-46r2 §3.3.3 «should consider disabling» en redes no fiables. La SP 800-207 va en sentido contrario a la primera opción: quiere que el equipo remoto llegue a los recursos sin pasar por la red corporativa. Ninguna lo hace obligatorio ni coinciden las tres.',
+          'La SP 800-77r1 §7.2.1.2 dice «strongly discouraged» y la SP 800-46r2 §3.3.3 «should consider disabling» en redes no fiables. La SP 800-207 no pide que todo acceso pase por la red corporativa, sino lo contrario: quiere que el equipo remoto llegue a los recursos sin pasar por ella. Ninguna lo hace obligatorio ni coinciden las tres.',
       },
     },
     { t: 'h', text: 'Autenticación, MFA y el ENS' },

@@ -241,7 +241,7 @@ R-014: un ransomware cifra el servidor de planificación de grúas del muelle no
       ],
       answer: 1,
       explain:
-        'SLE = €600,000 × 0.20 = €120,000 and ALE = €120,000 × 0.5 = €60,000, so paying €75,000 a year to remove €60,000 of expected annual loss destroys value unless something outside the calculation justifies it, such as a legal duty or personal safety. The first option is tempting because €120,000 really does come out of the analysis, but it is the cost of a single event, and the only figure comparable with an annual price is the ALE.',
+        'SLE = €600,000 × 0.20 = €120,000 and ALE = €120,000 × 0.5 = €60,000, so paying €75,000 a year to remove €60,000 of expected annual loss destroys value unless something outside the calculation justifies it, such as a legal duty or personal safety. Justifying the package with the €120,000 figure is tempting because that number really does come out of the analysis, but it is the cost of a single event, and the only figure comparable with an annual price is the ALE.',
     },
     {
       id: 'sp5m3q5',
@@ -300,7 +300,7 @@ R-014: un ransomware cifra el servidor de planificación de grúas del muelle no
       ],
       answer: 1,
       explain:
-        'The exposure factor expresses how much of the asset one event destroys, which is why it is multiplied by the asset value to obtain the SLE. The first option is the trap because both values appear in the same chain of calculations, but frequency per year is the ARO, and swapping the two produces an ALE that is wrong by orders of magnitude.',
+        'The exposure factor expresses how much of the asset one event destroys, which is why it is multiplied by the asset value to obtain the SLE. The number of times per year is the trap because both values appear in the same chain of calculations, but frequency per year is the ARO, and swapping the two produces an ALE that is wrong by orders of magnitude.',
     },
   ],
 };
@@ -506,7 +506,7 @@ const sp5m4: Module = {
       ],
       answer: 2,
       explain:
-        'MTTR is what recovery actually costs in time and RTO is what the business can tolerate, so five hours against a two-hour objective is a documented gap that must be closed with automation, standby capacity or a different architecture. The last option sounds methodologically careful, but comparing the two is exactly how an organization discovers whether its continuity plan is achievable rather than aspirational.',
+        'MTTR is what recovery actually costs in time and RTO is what the business can tolerate, so five hours against a two-hour objective is a documented gap that must be closed with automation, standby capacity or a different architecture. Refusing to compare an objective with an observation sounds methodologically careful, but comparing the two is exactly how an organization discovers whether its continuity plan is achievable rather than aspirational.',
     },
     {
       id: 'sp5m4q5',
@@ -551,7 +551,7 @@ const sp5m4: Module = {
       ],
       answer: 2,
       explain:
-        'Mean time between failures measures how long equipment runs before it breaks and mean time to repair measures how long it takes to bring it back, so nine months is the MTBF and six hours the MTTR. The second option simply swaps the two, which is the confusion the exam is testing, and it is worth noting that the MTBF is also the natural input for estimating the ARO of that failure.',
+        'Mean time between failures measures how long equipment runs before it breaks and mean time to repair measures how long it takes to bring it back, so nine months is the MTBF and six hours the MTTR. Calling nine months the MTTR and six hours the MTBF simply swaps the two, which is the confusion the exam is testing, and it is worth noting that the MTBF is also the natural input for estimating the ARO of that failure.',
     },
     {
       id: 'sp5m4q8',

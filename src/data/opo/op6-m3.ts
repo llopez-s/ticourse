@@ -106,7 +106,7 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         ],
         answer: 1,
         explain:
-          'La tercera columna de `op.cont.2` dice «D»: se mira el nivel de disponibilidad, no la categoría. Con D MEDIO la celda dice «n.a.»; solo con D ALTO aplica. La primera opción tienta porque mezcla las dos vías, pero la categoría solo gobierna las medidas marcadas «Categoría». Con D MEDIO sí se exige `op.cont.1` Análisis de impacto.',
+          'La tercera columna de `op.cont.2` dice «D»: se mira el nivel de disponibilidad, no la categoría. Con D MEDIO la celda dice «n.a.»; solo con D ALTO aplica. Responder que la categoría ALTA arrastra todas las medidas tienta porque mezcla las dos vías, pero la categoría solo gobierna las medidas marcadas «Categoría». Con D MEDIO sí se exige `op.cont.1` Análisis de impacto.',
       },
     },
     { t: 'h', text: 'Compensatorias, adicionales y complementarias' },
@@ -164,7 +164,7 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         ],
         answer: 1,
         explain:
-          'El apartado 6 del anexo II fija BÁSICA → L2, MEDIA → L3 y ALTA → L4. La tercera opción tienta porque L5 es el nivel más alto del modelo, pero ninguna categoría lo exige. El mínimo sí depende de la categoría: es lo que ese apartado regula.',
+          'El apartado 6 del anexo II fija BÁSICA → L2, MEDIA → L3 y ALTA → L4. Pedir L5 al sistema de categoría ALTA tienta porque L5 es el nivel más alto del modelo, pero ninguna categoría lo exige. El mínimo sí depende de la categoría: es lo que ese apartado regula.',
       },
     },
     { t: 'h', text: 'Los códigos que más se citan' },
@@ -207,7 +207,7 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         ],
         answer: 2,
         explain:
-          'La celda de nivel BAJO de `op.acc.6` es «+ [R1 o R2 o R3 o R4] + R8 + R9»: se elige un mecanismo y, además, R8 (doble factor para acceso desde o a través de zonas no controladas) y R9 (acceso remoto). La segunda opción tienta porque R1 es una de las opciones del corchete, pero R8 y R9 se suman siempre. R5 Registro aparece desde MEDIO.',
+          'La celda de nivel BAJO de `op.acc.6` es «+ [R1 o R2 o R3 o R4] + R8 + R9»: se elige un mecanismo y, además, R8 (doble factor para acceso desde o a través de zonas no controladas) y R9 (acceso remoto). Quedarse solo con la contraseña tienta porque R1 es una de las opciones del corchete, pero R8 y R9 se suman siempre. R5 Registro aparece desde MEDIO.',
       },
     },
     {

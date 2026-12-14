@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { ReactNode } from 'react';
 import type { Conf, Question, TrackId } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
-import { shuffle, todayStr } from '../lib/util';
+import { choiceOrder, todayStr } from '../lib/util';
 import { fmtPoints, netScore, penaltyLabel, reviewRows } from '../lib/examScore';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
@@ -179,12 +179,7 @@ export default function QuizEngine({
       new Map(
         questions.map((q) => [
           q.id,
-          shuffle(
-            q.choices.map((_, i) => i),
-            attemptSeed
-              ? `${q.id}-${attemptSeed}`
-              : `${q.id}-${questions.length}-${mode}`,
-          ),
+          choiceOrder(q, attemptSeed || `${questions.length}-${mode}`),
         ]),
       ),
     [questions, mode, attemptSeed],

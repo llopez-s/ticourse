@@ -102,7 +102,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
         ],
         answer: 1,
         explain:
-          'La RFC 2782 lo dice sin rodeos: el destino de un SRV no puede ser un alias, así que tiene que ser el nombre que tiene el registro A. La primera opción tienta porque «al final resuelve», pero la norma no lo permite. El destino de un SRV es un nombre, no una dirección IP.',
+          'La RFC 2782 lo dice sin rodeos: el destino de un SRV no puede ser un alias, así que tiene que ser el nombre que tiene el registro A. Dar por bueno el alias tienta porque «al final resuelve», pero la norma no lo permite. El destino de un SRV es un nombre, no una dirección IP.',
       },
     },
     { t: 'h', text: 'Actualización dinámica (DDNS) y TSIG' },
@@ -389,7 +389,7 @@ dc2.ad.arcedo.example.                         IN    A    10.20.72.12
       ],
       answer: 1,
       explain:
-        'Un resolutor que atiende a casi cualquier cliente es un resolutor abierto (RFC 9499), y sirve para amplificar: el atacante le manda consultas pequeñas con el origen falsificado y DC1 responde con mucho más a la víctima. La tercera opción describe algo real, pero no tiene que ver con abrir la recursión a Internet. La zona `arcedo.example` ni siquiera está en DC1.',
+        'Un resolutor que atiende a casi cualquier cliente es un resolutor abierto (RFC 9499), y sirve para amplificar: el atacante le manda consultas pequeñas con el origen falsificado y DC1 responde con mucho más a la víctima. Que las consultas internas viajen sin cifrar hasta DC1 es algo real, pero no tiene que ver con abrir la recursión a Internet. La zona `arcedo.example` ni siquiera está en DC1.',
     },
   ],
 };
