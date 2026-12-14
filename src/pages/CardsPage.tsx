@@ -14,6 +14,9 @@ const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
   { g: 5, label: 'Fácil', cls: 'border-emerald-500/50 text-emerald-300 hover:bg-emerald-950/40' },
 ];
 
+// A display choice, not progress: local, tiny, never synced.
+const EXPLAIN_KEY = 'alertopolis:cards:v1:explain';
+
 export default function CardsPage() {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
@@ -25,6 +28,10 @@ export default function CardsPage() {
   const [queue, setQueue] = useState<string[] | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(0);
+  // Session-only: which cards needed a second try, for the closing summary.
+  const [again, setAgain] = useState<string[]>([]);
+  // Same queue and same scheduling; only the instruction before the answer changes.
+  const [explain, setExplain] = useState(() => { try { return localStorage.getItem(EXPLAIN_KEY) === '1'; } catch { return false; } });
 
   const prompt = useRef<HTMLHeadingElement>(null);
   const answer = useRef<HTMLParagraphElement>(null);
@@ -61,6 +68,7 @@ export default function CardsPage() {
   const start = () => {
     setQueue([...pending.due, ...pending.fresh]);
     setDone(0);
+    setAgain([]);
     setRevealed(false);
   };
 
@@ -78,6 +86,15 @@ export default function CardsPage() {
             <p className="mt-2 text-sm text-slate-400">
               Has hecho {done} repasos. Las próximas fechas dependen de cómo has valorado cada carta.
             </p>
+            {again.length > 0 && (
+              <div className="mt-3 text-left text-sm text-slate-300" data-cards-again>
+                <p>{again.length === 1 ? 'Una carta necesitó' : `${again.length} cartas necesitaron`} más de un intento. Volverán pronto:</p>
+                <ul className="mt-1 list-disc pl-5">
+                  {again.slice(0, 5).map(id => <li key={id}>{cardById.get(id)?.front}</li>)}
+                </ul>
+                {again.length > 5 && <p className="mt-1 text-xs text-slate-400">y {again.length - 5} más.</p>}
+              </div>
+            )}
             <button
               onClick={() => setQueue(null)}
               className="mt-5 rounded-lg bg-emerald-500 px-5 py-2 text-sm font-bold text-ink-950 hover:bg-emerald-400"
@@ -94,6 +111,7 @@ export default function CardsPage() {
 
     const grade = (g: Grade) => {
       gradeCard(currentId, g);
+      if (g === 0) setAgain(list => list.includes(currentId) ? list : [...list, currentId]);
       setQueue((q) => {
         if (!q) return q;
         const rest = q.slice(1);
@@ -137,6 +155,11 @@ export default function CardsPage() {
             </div>
           )}
 
+          {!revealed && explain && (
+            <p className="mb-3 border-l-2 border-cyan-400 pl-3 text-sm text-slate-200" data-cards-explain>
+              Antes de mirar: dilo con tus palabras, pon un ejemplo y piensa con qué se suele confundir.
+            </p>
+          )}
           {!revealed ? (
             <button
               onClick={() => setRevealed(true)}
@@ -194,6 +217,14 @@ export default function CardsPage() {
         />
         <StatBox icon="🧠" value={matureCount} label="Maduras (≥21d)" />
       </div>
+
+      <label className="mb-4 flex min-h-11 items-center gap-2 text-sm text-slate-200">
+        <input
+          type="checkbox" className="h-5 w-5 accent-cyan-400" checked={explain}
+          onChange={e => { setExplain(e.target.checked); try { localStorage.setItem(EXPLAIN_KEY, e.target.checked ? '1' : '0'); } catch { /* display choice only */ } }}
+        />
+        Modo comprensión: explicar y poner un ejemplo antes de ver la respuesta
+      </label>
 
       {total > 0 ? (
         <button

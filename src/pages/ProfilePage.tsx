@@ -16,6 +16,7 @@ import { useTrackCatalog } from '../components/Layout';
 import type { Conf } from '../lib/types';
 import { Bar, PageTitle, Panel, StatBox } from '../components/Bits';
 import SyncPanel from '../components/SyncPanel';
+import { EvidencePanel } from '../components/EvidencePanel';
 import { formatGrade } from '../components/supuestos/SupuestoCard';
 
 function Heatmap() {
@@ -205,6 +206,8 @@ export default function ProfilePage() {
           </div>
         </Panel>
       )}
+
+      <EvidencePanel />
 
       <div className="mb-5 grid gap-4 md:grid-cols-2">
         <Panel>
