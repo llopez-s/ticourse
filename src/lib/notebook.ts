@@ -28,7 +28,7 @@ export function reviewQueue<T extends { m: Mistake }>(rows: T[], now: number, to
     a.attempted - b.attempted);
 }
 
-function signature(q: Question) {
+export function signature(q: Question) {
   let n = 0;
   for (const c of JSON.stringify([q.prompt, q.choices, q.answer])) n = (Math.imul(n, 31) + c.charCodeAt(0)) | 0;
   return n;

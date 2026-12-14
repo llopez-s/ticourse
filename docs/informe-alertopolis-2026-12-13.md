@@ -134,6 +134,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Servicios de red | [#244](https://github.com/llopez-s/ticourse/pull/244) | [1553ce85](https://github.com/llopez-s/ticourse/commit/1553ce85) | [49204395384](https://github.com/llopez-s/ticourse/actions/runs/49204395384) |
 | Infraestructuras de comunicaciones | [#245](https://github.com/llopez-s/ticourse/pull/245) | [c0ca0518](https://github.com/llopez-s/ticourse/commit/c0ca0518) | [49205528514](https://github.com/llopez-s/ticourse/actions/runs/49205528514) |
 | Balanceo y alta disponibilidad | [#246](https://github.com/llopez-s/ticourse/pull/246) | [86344f7f](https://github.com/llopez-s/ticourse/commit/86344f7f) | [49206696742](https://github.com/llopez-s/ticourse/actions/runs/49206696742) |
+| Redes y ENS · Identidad corporativa | [#247](https://github.com/llopez-s/ticourse/pull/247) | [45325845](https://github.com/llopez-s/ticourse/commit/45325845) | [49207983812](https://github.com/llopez-s/ticourse/actions/runs/49207983812) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -175,7 +176,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #247 hay 825 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #248 hay 832 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -211,7 +212,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #246 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #247 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -889,3 +890,12 @@ La PR #246 superó 35 recorridos en producción. La sección de identidad pasa d
 En el caso de Kerberos se propone dibujar dos plazos. Un ticket que dura diez horas no sigue siendo válido durante siete días por el hecho de que se pueda renovar en ese intervalo. En LDAP se distingue entre declarar un nombre y acreditar una identidad. El ejercicio de compatibilidad explica por qué el servidor devuelve un error de protocolo cuando no admite la versión solicitada.
 
 [Representación de datos en móvil](lectura-local/op5m1-review-390.png) · [Plazos de Kerberos en escritorio](lectura-local/op5m3-review-1366.png).
+
+
+## Recuperar un quiz de lección
+
+En la PR #247 se verificaron los 35 recorridos de Redes en Pages. Antes del cambio siguiente, recargar un quiz en cualquiera de los tres itinerarios descartaba incluso la explicación que el alumno estaba leyendo. Ahora, al volver a ese quiz en la misma pestaña, se recuperan la pregunta, el orden de las alternativas, la confianza y la selección. Si ya se respondió, vuelve a aparecer la corrección con el foco y la respuesta bloqueada. Para descartar el intento se puede elegir «Empezar de nuevo» y confirmar. Los XP, las respuestas contabilizadas y el cuaderno se conservan.
+
+El borrador termina al ver el resultado. No hay que contar con recuperarlo tras cerrar la pestaña, reiniciar el perfil o cambiar de dispositivo. Si las preguntas han cambiado, se inicia un intento compatible con el nuevo contenido. La función se limita al quiz de lección. Los exámenes cronometrados tienen sus propias reglas.
+
+[Vista móvil](lectura-local/quiz-resume-390.png) · [Escritorio](lectura-local/quiz-resume-1366.png)

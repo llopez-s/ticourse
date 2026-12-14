@@ -1,3 +1,4 @@
+import type { QuizStep } from '../lib/lessonDraft';
 import { recordMistakes, reviewPath } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -29,6 +30,8 @@ export interface QuizResult {
 }
 
 interface Props {
+  resume?: QuizStep;
+  onStep?: (step: QuizStep) => void;
   questions: Question[];
   mode: 'quiz' | 'boss' | 'exam' | 'placement';
   adversary?: string;
@@ -48,6 +51,7 @@ const fmtTime = (s: number) =>
   `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default function QuizEngine({
+  resume, onStep,
   questions,
   mode,
   adversary,
@@ -64,13 +68,13 @@ export default function QuizEngine({
   const recordAnswer = useStore((s) => s.recordAnswer);
   const [generationAtMount] = useState(() => useStore.getState().resetGeneration);
 
-  const [idx, setIdx] = useState(0);
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [conf, setConf] = useState<Conf>('med');
-  const [submitted, setSubmitted] = useState(false);
+  const [idx, setIdx] = useState(resume?.idx ?? 0);
+  const [chosen, setChosen] = useState<number | null>(resume?.chosen ?? null);
+  const [conf, setConf] = useState<Conf>(resume?.conf ?? 'med');
+  const [submitted, setSubmitted] = useState(resume?.submitted ?? false);
   const [lastDelta, setLastDelta] = useState<number | null>(null);
-  const [combo, setCombo] = useState(0);
-  const [review, setReview] = useState<QuizResult['review']>([]);
+  const [combo, setCombo] = useState(resume?.combo ?? 0);
+  const [review, setReview] = useState<QuizResult['review']>(resume?.review ?? []);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [timeLeft, setTimeLeft] = useState(timeLimitSec ?? 0);
   const [deadline] = useState(() => timeLimitSec ? Date.now() + timeLimitSec * 1000 : null);
@@ -81,6 +85,12 @@ export default function QuizEngine({
   const placement = mode === 'placement';
   const immediateFeedback = mode === 'quiz' || mode === 'boss';
   const pendingAnswers = useRef<{ ok: boolean; conf: Conf; combo: number }[]>([]);
+
+  useLayoutEffect(() => {
+    if (onStep && !result &&
+        useStore.getState().resetGeneration === generationAtMount)
+      onStep({ idx, chosen, conf, submitted, review, combo });
+  }, [onStep, idx, chosen, conf, submitted, review, combo, result, generationAtMount]);
 
   // XP, achievements and the combo counter would reveal correct answers during
   // a blind assessment. Credit submitted answers when the attempt ends or exits.
@@ -208,9 +218,15 @@ export default function QuizEngine({
       // The sticky header and the former submit position can hide part of the text.
       const target = submitted ? feedback.current : prompt.current;
       target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const reveal = () => target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // PageContent resets the scroll after child layout effects on route entry.
+      if (resume && idx === resume.idx && submitted === resume.submitted) {
+        const frame = requestAnimationFrame(reveal);
+        return () => cancelAnimationFrame(frame);
+      }
+      reveal();
     }
-  }, [idx, submitted, result]);
+  }, [idx, submitted, result, resume]);
 
   if (!q && !result) return null;
 

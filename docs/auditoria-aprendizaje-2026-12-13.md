@@ -966,3 +966,40 @@ En 86344f7f faltaban comparaciones individuales en 14 preguntas de identidad. Se
 - Las fichas de [Windows](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features) y [Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server) distinguen la retirada de NTLMv1 del desuso de la familia. En op5m3q5 se matiza que la disponibilidad efectiva depende también de la directiva del equipo.
 
 Pasaron TypeScript, la compilación, 825 pruebas con una omitida, 275 comparaciones audiovisuales y 35 recorridos locales en Chromium con REVIEW_EVIDENCE=accounts. En op5m1 y op5m3 se comprobó a 390 y 1366 px que cada alternativa de la comparación seleccionada cabe a lo ancho y que elementFromPoint alcanza tanto su primera como su última línea. Se inspeccionaron las capturas del bloque desplegado. La huella de las 879 preguntas con opciones, soluciones y objetivos se mantiene en fe43738673c670e0e8e6e5edbd47bdf2ead58ec41f6281855a21dad621da3e34. El validador no encontró errores deterministas.
+
+
+## PR #248 · Recarga del quiz de lección
+
+En 45325845, al recargar s1m1, sp1m1 y op1m1 se perdía la selección y reaparecía «Responder» incluso tras confirmar. El efecto de navegación al inicio de la página podía ocultar la corrección recuperada. La prueba detectó el fallo con elementFromPoint y se reprodujo a 390 px con la corrección de Redes a 803 px del borde superior en 800 px de alto. Se revela después de restablecer el desplazamiento de la ruta.
+
+Se usa sessionStorage con clave alertopolis:quiz:v1 por identificador de lección, exclusivo de cada itinerario, y hasta 4096 caracteres por lección. Se comprueban generación, orden, firmas del banco, selección y respuestas. Se reconstruye la corrección con índices originales sin volver a llamar a recordAnswer. No se repite el aviso efímero de XP. Si falla la escritura se intenta quitar el borrador propio que ha quedado obsoleto y se avisa. Si se pierde acceso al almacenamiento, no se puede garantizar esa retirada. Duplicar una pestaña puede copiar su estado, sin coordinación posterior. El borrador y la persistencia del perfil no forman una transacción. No se modifican la sincronización ni las fórmulas.
+
+832 pruebas aprobadas y una omitida. TypeScript y compilación correctos. check-quiz-resume.cjs comprueba en 21 combinaciones selección, confianza, corrección visible, siguiente pregunta, descarte o resultado y ausencia de doble registro. Añade cuatro fallos de almacenamiento y un recorrido atrás y adelante entre itinerarios. Se inspeccionaron capturas a 390 y 1366 px. check-quiz.cjs y check-interruption.cjs añaden 42 recorridos. Se mantienen los 879 enunciados, alternativas, soluciones y objetivos, sin errores deterministas. Coinciden 275 archivos audiovisuales por SHA-256.
+
+### Medición frente a 45325845
+
+Compilaciones separadas en tic-before248 y dist, sin compilar ni lanzar pruebas en paralelo. Se ejecutó measure-study.cjs con ROUNDS=24 y ROUTES=exam,exam-gcti,quiz/op1m1,search,cards,glossary. Se repitió solo glossary en otra serie de 24 pares. [Datos de las seis rutas](lectura-local/mediciones-45325845-pr248.jsonl) y [segunda serie del glosario](lectura-local/glosario-pr248.jsonl). Los registros incluyen dependencias y tareas largas. Se puede regenerar cada tabla con summarize-study.mjs. Las columnas temporales muestran mediana, p75, rango y recorrido intercuartílico en ms.
+
+El quiz añade 1249 bytes de transferencia. La mediana de la diferencia emparejada de disponibilidad fue −48 ms con recorrido intercuartílico de 392 ms. Para la primera interacción fue −3,5 ms en quiz y +4,5 ms en búsqueda. No se infiere una mejora estable. Se respetan los presupuestos. A Flashcards le quedan 1000 bytes.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 205435 | 644178 | 8 | 1252/1295/925–1488/124 | 136.5/163/105–268/36 | 66/81/64–98/16 | 203.5/223/57–347/103 |
+| exam | Nueva | 24 | 205600 | 644541 | 8 | 1279/1301/882–1389/105 | 147/169/104–227/50 | 65.5/81/64–99/16 | 160.5/225/70–322/104 |
+| exam-gcti | Base | 24 | 238955 | 727813 | 8 | 1303.5/1423/1133–1554/187 | 131/137/88–213/18 | 66/82/65–98/17 | 163/239/57–322/171 |
+| exam-gcti | Nueva | 24 | 239120 | 728176 | 8 | 1308/1397/1222–1655/138 | 120.5/146/88–211/29 | 66/82/64–84/17 | 177.5/227/0–310/113 |
+| quiz/op1m1 | Base | 24 | 147116 | 453106 | 8 | 1208/1243/900–1441/178 | 80/87/54–123/17 | 66/98/65–99/33 | 130/152/62–235/64 |
+| quiz/op1m1 | Nueva | 24 | 148365 | 455783 | 8 | 1148/1228/879–1449/183 | 81.5/94/53–106/28 | 66/99/63–100/34 | 63.5/158/0–258/101 |
+| search | Base | 24 | 465433 | 1574498 | 5 | 1346/1414/1185–1654/136 | 172/206/132–251/64 | 115/132/64–164/34 | 201/253/57–340/128 |
+| search | Nueva | 24 | 465436 | 1574507 | 5 | 1338/1353/1188–1599/51 | 173/212/135–250/48 | 101/131/66–164/34 | 176.5/244/104–350/123 |
+| cards | Base | 24 | 375151 | 1098996 | 4 | 1236/1274/1001–1356/141 | 117/129/69–155/34 | 83.5/99/67–131/16 | 192.5/248/50–336/118 |
+| cards | Nueva | 24 | 375152 | 1099000 | 4 | 1219.5/1295/1011–1467/158 | 103/122/71–161/32 | 83.5/98/79–100/16 | 128.5/190/0–389/123 |
+| glossary | Base | 24 | 374600 | 1097303 | 4 | 1602.5/1716/1197–2430/357 | 133.5/198/89–438/85 | 66/82/50–116/18 | 141/247/0–522/165 |
+| glossary | Nueva | 24 | 374604 | 1097312 | 4 | 1477/1833/1189–2778/572 | 251.5/297/84–559/167 | 66/80/50–113/16 | 143/229/51–891/154 |
+
+En el glosario las medianas de primera interacción pasan de 133,5 a 251,5 ms en la primera serie y de 121,5 a 119,5 ms en la segunda. La ralentización no se reproduce de forma estable.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| glossary | Base | 24 | 374600 | 1097303 | 4 | 1461/1525/1211–1743/255 | 121.5/329/86–504/229 | 65/66/47–83/17 | 150/287/0–409/221 |
+| glossary | Nueva | 24 | 374604 | 1097312 | 4 | 1446/1497/1149–1679/238 | 119.5/280/86–631/180 | 64/65/45–97/16 | 112.5/230/0–335/169 |
