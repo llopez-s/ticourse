@@ -1475,3 +1475,57 @@ Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva 
 | glossary | 57 | 37 | -89.5 / 389 / 27 | 17.5 / 211 / 20 | 1 / 34 / 21 | 53.5 / 303 / 21 | -47.5 / 236 / 27 |
 | search (repetición) | 56 | 37 | -3 / 168 / 24 | 1 / 83 / 23 | 3 / 66 / 22 | 19 / 195 / 22 | -18 / 146 / 26 |
 | glossary (repetición) | 57 | 37 | -18.5 / 566 / 25 | -17.5 / 199 / 25 | 0 / 32 / 23 | -11 / 311 / 25 | 46.5 / 235 / 16 |
+
+
+## PR #260 · Volver a una solución abierta del cuaderno
+
+En la versión 336e9f90 se abrió la corrección de un error ficticio de una lección en cada itinerario. A 390 px en Chromium, tras adelantar tres días el reloj y simular el regreso a la pestaña con la respuesta correcta visible, repetir la respuesta dio un acierto espaciado en los tres casos. La apertura inicial del desplegable ya actualizaba la fecha, pero el regreso al texto abierto no lo hacía.
+
+NotebookPage mantiene el registro de apertura explícita y comprueba la firma de la pregunta. Al volver a la página o pestaña y al entrar de nuevo en pantalla, comprueba si al menos la mitad de la altura de la respuesta correcta está a la vista y su centro pertenece al texto según elementFromPoint. Omite las correcciones cerradas. Esta comprobación complementaria agrupa las respuestas visibles y omite las vistas en el último minuto para limitar escrituras. No hay temporizador continuo ni datos personales. Sin IntersectionObserver se conservan apertura y regreso a la página o pestaña. Es una aproximación visual que puede omitir textos muy altos o parcialmente cubiertos. No detecta la atención, ni mide una lectura auditiva. No se modifica la planificación de las tarjetas, la nota, la sincronización ni la estructura almacenada.
+
+En scripts/check-notebook.cjs se comprueban la fecha sin cambio al volver con el desplegable cerrado, la actualización tras volver a la respuesta visible, la conservación de la fecha con la respuesta fuera de pantalla a 320 px de altura y su actualización al desplazarla de nuevo hasta el centro. Se reintenta con teclado y se verifica cero aciertos espaciados, la indicación de práctica y el regreso días después a la explicación de la serie. Se contrastan XP, notas, tarjetas y exámenes antes y después.
+
+En local pasaron 869 pruebas, una omitida, TypeScript y compilación. Se mantienen las 879 preguntas con la huella de la PR #259 y coinciden 275 archivos audiovisuales. En Chromium se comprobaron 108 recorridos con perfiles temporales. Cuaderno, cuota y reanudación suman 63 en los tres itinerarios y siete anchos. Se añaden 33 configuraciones de accesibilidad con axe, teclado, ampliación de texto y zoom nativo, nueve revisiones compatibles y tres bancos barajados. Se hizo además un Sprint con 40 preguntas en blanco y series de 3, 5 y 10. Se revisaron las capturas a 390 y 1366 px.
+
+
+
+### Medición frente a 336e9f90
+
+[672 cargas](lectura-local/mediciones-336e9f90-pr260.jsonl) más [192 de repetición](lectura-local/mediciones-repeticion-pr260.jsonl). ROUNDS=48 y ROUTES=errors,exam,exam-gcti,quiz/op1m1,search,cards,glossary en scripts/measure-study.cjs. Repetición con ROUTES=errors,glossary. Dos compilaciones separadas en orden alternado, sin otras pruebas intensivas del proyecto, Chromium a 390 × 844, CPU ×2, sin caché, 1 MB/s, 50 ms de latencia. Cada tiempo indica mediana, p75, mínimo–máximo y rango intercuartílico en ms. Los registros incluyen los módulos descargados.
+
+El nuevo escenario errors prepara diez preguntas en blanco con las firmas de los bancos de op1m1 y op1m2 sin calentar la caché. Se mide hasta poder pulsar «Ver corrección», después hasta mostrar la solución y por último hasta poder ver las opciones del reintento. El cuaderno suma 537 bytes transferidos sin añadir peticiones. La disponibilidad presenta diferencias por pareja de +2,5 y +52,5 ms de mediana con rangos intercuartílicos de 324 y 302 ms. Al abrir la solución las diferencias son −3,5 y +2,5 ms. Conviene seguir midiendo la carga en un equipo estable. El glosario mantiene una dispersión elevada. El margen decodificado es de 43.999 bytes en quiz, 2.903 en tarjetas y 4.595 en glosario.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| errors | Base | 48 | 138768 | 407254 | 8 | 1230/1342/921–1630/268 | 89.5/111/55–195/40 | 81/82/57–130/2 | 223.5/272/81–611/84 |
+| errors | Nueva | 48 | 139305 | 408424 | 8 | 1261.5/1343/927–1577/267 | 88.5/103/56–149/32 | 82/83/60–112/4 | 237.5/291/70–418/111 |
+| exam | Base | 48 | 206152 | 645537 | 8 | 1100.5/1236/885–1916/264 | 156/175/112–294/35 | 66/81/64–131/16 | 164.5/215/56–520/87 |
+| exam | Nueva | 48 | 206128 | 645482 | 8 | 1103.5/1252/904–1679/267 | 152.5/170/104–350/37 | 66/81/64–99/16 | 172.5/230/0–471/110 |
+| exam-gcti | Base | 48 | 240919 | 733099 | 8 | 1284/1361/999–1607/186 | 135.5/162/100–222/43 | 66/67/64–109/2 | 169.5/213/55–324/86 |
+| exam-gcti | Nueva | 48 | 240895 | 733044 | 8 | 1254/1334/968–2022/245 | 138/159/88–246/39 | 66/81/63–83/16 | 185/233/53–344/100 |
+| quiz/op1m1 | Base | 48 | 148533 | 456056 | 8 | 1103/1239/887–1641/241 | 80.5/90/52–193/20 | 66/98/64–148/33 | 129/164/0–269/85 |
+| quiz/op1m1 | Nueva | 48 | 148513 | 456001 | 8 | 1106.5/1219/929–1741/194 | 83/93/54–116/19 | 66/98/64–115/33 | 123/148/0–344/79 |
+| search | Base | 48 | 464868 | 1572653 | 5 | 1384.5/1459/1196–1767/153 | 168/197/121–331/50 | 115.5/132/66–234/34 | 202.5/256/54–552/125 |
+| search | Nueva | 48 | 464845 | 1572598 | 5 | 1376/1468/1175–1888/149 | 171.5/203/133–309/44 | 114.5/132/65–188/33 | 188.5/224/69–421/79 |
+| cards | Base | 48 | 374588 | 1097152 | 4 | 1161/1301/981–1502/234 | 108/124/69–147/36 | 83/98/65–117/15 | 159/203/0–364/132 |
+| cards | Nueva | 48 | 374566 | 1097097 | 4 | 1175.5/1263/977–1417/188 | 112/136/70–159/46 | 83/83/80–132/1 | 149.5/210/0–394/90 |
+| glossary | Base | 48 | 374037 | 1095461 | 4 | 1534/1644/1148–2602/322 | 130/376/71–609/273 | 65/80/48–140/16 | 195.5/324/0–600/199 |
+| glossary | Nueva | 48 | 374013 | 1095405 | 4 | 1563.5/1743/1124–2432/430 | 139.5/227/82–565/121 | 65/79/47–116/16 | 123.5/207/0–663/137 |
+| errors (repetición) | Base | 48 | 138768 | 407254 | 8 | 1204.5/1339/954–1579/289 | 92/103/56–122/44 | 81/82/62–113/3 | 235/283/69–454/132 |
+| errors (repetición) | Nueva | 48 | 139305 | 408424 | 8 | 1241/1323/948–2030/216 | 95.5/104/55–149/30 | 82/96/64–131/17 | 205/255/93–494/113 |
+| glossary (repetición) | Base | 48 | 374037 | 1095461 | 4 | 1561.5/1657/1217–2182/261 | 133.5/173/69–525/70 | 65/80/32–98/17 | 157.5/240/0–634/179 |
+| glossary (repetición) | Nueva | 48 | 374013 | 1095405 | 4 | 1530.5/1670/1125–1861/243 | 133/288/70–773/184 | 65/66/47–116/2 | 138/209/0–675/145 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| errors | 537 | 1170 | 2.5 / 324 / 22 | -3.5 / 23 / 28 | 0 / 19 / 21 | -16 / 340 / 25 | -5 / 134 / 25 |
+| exam | -24 | -55 | 7.5 / 138 / 21 | -1 / 39 / 25 | 0 / 2 / 19 | 0 / 162 / 24 | -6 / 120 / 25 |
+| exam-gcti | -24 | -55 | -31.5 / 267 / 30 | -3 / 42 / 25 | 0 / 2 / 16 | -40.5 / 225 / 27 | 15.5 / 130 / 19 |
+| quiz/op1m1 | -20 | -55 | 16 / 148 / 21 | 1 / 32 / 23 | 0 / 34 / 16 | 15.5 / 147 / 20 | -4.5 / 104 / 26 |
+| search | -23 | -55 | 3.5 / 140 / 23 | 1 / 54 / 21 | 0.5 / 52 / 23 | 27.5 / 189 / 19 | 3.5 / 115 / 21 |
+| cards | -22 | -55 | 3 / 176 / 23 | 8 / 33 / 19 | 0 / 16 / 20 | -11 / 194 / 25 | -1 / 120 / 25 |
+| glossary | -24 | -56 | 37 / 289 / 22 | -4.5 / 216 / 25 | -0.5 / 28 / 24 | -11 / 231 / 25 | -72 / 191 / 34 |
+| errors (repetición) | 537 | 1170 | 52.5 / 302 / 21 | 2.5 / 38 / 18 | 2 / 17 / 18 | 62.5 / 316 / 20 | -15.5 / 121 / 26 |
+| glossary (repetición) | -24 | -56 | -13.5 / 278 / 25 | 3 / 92 / 22 | 0 / 30 / 23 | 0 / 224 / 24 | -4 / 160 / 24 |
