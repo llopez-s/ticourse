@@ -256,8 +256,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         '75 medidas, en marco organizativo, marco operacional y marco físico',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Los tres nombres encajan, pero el total se puede descartar sumando las filas de cada bloque. Si te salen más, revisa si has contado también las cabeceras o los refuerzos.',
+        'Hay 4 medidas organizativas, 33 operacionales y 36 de protección. La suma 4 + 33 + 36 da 73. Los prefijos org, op y mp permiten localizar cada grupo en la tabla.',
+        'La cifra coincide. Una medida compensatoria describe cómo se cubre el riesgo al sustituir otra medida, no una sección del catálogo que tenga su propio prefijo.',
+        'La protección física es solo una parte del bloque mp. También pertenecen a él, por ejemplo, la protección de la información y la de los servicios.',
+      ],
       explain:
-        'La tabla del anexo II tiene 73 medidas: 4 del marco organizativo, 33 del operacional y 36 de protección. La tercera opción tienta porque acierta la cifra, pero compensatorias y complementarias no son bloques de la tabla: las compensatorias sustituyen medidas (artículo 28.3) y las complementarias solo existen para información clasificada (artículo 2.2). La cifra de 114 no sale del ENS.',
+        'Para reconstruir la cifra, cuenta en la tabla del anexo II solo las filas con una medida identificada por un código numérico final. Un encabezado como op.cont agrupa medidas y los refuerzos añaden requisitos a una medida existente.',
     },
     {
       id: 'op6m3q2',
@@ -271,8 +277,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'El artículo 28.3, si se justifica que protegen igual o mejor y las aprueba formalmente el responsable de la seguridad',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El artículo 2 delimita a quién se aplica el esquema. Añadir una protección complementaria tampoco equivale a demostrar que otra puede sustituirse.',
+        'La distribución de funciones ayuda a identificar a los participantes. Que el responsable del sistema pueda implantar la solución técnica no le atribuye la aprobación formal del conjunto.',
+        'El apartado 2 explica cómo se formaliza la selección de medidas. El supuesto exige dar un paso adicional, justificar por qué se reemplaza una de las que correspondían.',
+        'La comparación debe demostrar protección al menos equivalente frente al riesgo concreto. El responsable de la seguridad aprueba formalmente el conjunto documentado, incluida la correspondencia con el anexo.',
+      ],
       explain:
-        'Las medidas compensatorias que sustituyen a una del anexo II están en el artículo 28.3: justificación de que protegen «igual o mejor» y aprobación formal del responsable de la seguridad. El artículo 13.3 tienta porque también menciona medidas compensatorias, pero para la excepción a la separación entre responsable de la seguridad y del sistema, no para sustituir medidas. El 28.2 regula la Declaración de Aplicabilidad, que firma el responsable de la seguridad, y el 2.2 trata la información clasificada.',
+        'Para justificar la sustitución, enlaza cada medida original con la que cubre su riesgo en la Declaración de Aplicabilidad. El artículo 28.3 exige documentar la comparación y seguir satisfaciendo los principios básicos y los requisitos mínimos del ENS.',
     },
     {
       id: 'op6m3q3',
@@ -281,8 +293,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'Según el apartado 6 del anexo II, ¿qué nivel mínimo de madurez se exige a un sistema de categoría MEDIA?',
       choices: ['L3, Proceso definido', 'L2, Reproducible pero intuitivo', 'L4, Gestionado y medible', 'L5, Optimizado'],
       answer: 0,
+      choiceExplanations: [
+        'En L3 el proceso está definido y documentado. Por ejemplo, distintos equipos pueden consultar cómo coordinar una intervención sin depender de que coincidan las mismas personas.',
+        'L2 permite repetir prácticas aunque parte del conocimiento siga siendo informal. Es el mínimo de la categoría BÁSICA y deja sin cubrir la documentación que exige el siguiente nivel.',
+        'Usar métricas sistemáticamente para gestionar la eficacia caracteriza L4. Un sistema de categoría MEDIA puede llegar a él, aunque el anexo lo fija como mínimo para ALTA.',
+        'L5 añade optimización e innovación continua. Si se pregunta por el mínimo, escoger el nivel más avanzado confunde una aspiración con el umbral exigido.',
+      ],
       explain:
-        'El apartado 6 del anexo II fija BÁSICA → L2, MEDIA → L3 y ALTA → L4. L2 tienta porque es el mínimo de la categoría inferior, y L4 porque es el de la superior; L5 no lo exige ninguna categoría.',
+        'Busca el mínimo que debe alcanzar cada medida aplicable. La escala de madurez describe cómo se trabaja. La categoría del sistema fija el umbral. Un sistema puede superar ese umbral sin cambiar de categoría.',
     },
     {
       id: 'op6m3q4',
@@ -296,8 +314,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'Ninguna, porque las medidas de continuidad se exigen por categoría y no por dimensión',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Las cuatro filas se activan juntas al llegar a disponibilidad ALTO. En MEDIO cambia solo la primera, por lo que leer el bloque como una unidad lleva a exigir de más.',
+        'El plan organiza las actuaciones ante una interrupción. Antes hace falta valorar qué daño causaría y qué elementos son críticos. La tabla distingue expresamente esas dos tareas.',
+        'El análisis de impacto de op.cont.1 relaciona la duración de una interrupción con sus consecuencias. Es la única fila de continuidad marcada como aplicable en la columna MEDIO.',
+        'Si la tabla indicase Categoría, habría que buscar BÁSICA, MEDIA o ALTA. Aquí la D remite a una dimensión concreta y ya se conoce su nivel.',
+      ],
       explain:
-        'Las cuatro medidas op.cont se exigen por la dimensión D. Con D MEDIO solo aplica op.cont.1 Análisis de impacto; Plan de continuidad, Pruebas periódicas y Medios alternativos son «n.a.» salvo con D ALTO. La primera opción tienta porque el análisis de impacto sí empieza en MEDIO, pero el resto exige ALTO. La última opción falla porque la tercera columna de esas filas dice «D», no «Categoría».',
+        'En las cuatro filas de op.cont aparece la letra D. Sigue la columna de disponibilidad MEDIO. Que los datos sean de salud puede influir en otras dimensiones, pero no cambia la disponibilidad que da el enunciado.',
     },
     {
       id: 'op6m3q5',
@@ -310,8 +334,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'Copias de seguridad, exigida por disponibilidad desde el nivel BAJO',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Integridad y autenticidad sí orientan hacia la firma electrónica. Esa descripción pertenece a mp.info.3, una fila antes de la solicitada.',
+        'La T de la fila mp.info.4 remite a trazabilidad. Solo la columna ALTO activa la medida en la tabla general. Un sello permite aportar evidencia temporal sobre la información.',
+        'El nombre encaja, pero la categoría global puede ser MEDIA por otra dimensión. Para esta fila hay que mirar exclusivamente el nivel de trazabilidad.',
+        'Las copias de seguridad ayudan a recuperar información y dependen de la disponibilidad. Su código es mp.info.6, aunque también pertenezcan al grupo de protección de la información.',
+      ],
       explain:
-        'mp.info.4 es Sellos de tiempo y se rige por la trazabilidad: «n.a.» en BAJO y MEDIO, aplica solo en ALTO. La tercera opción tienta porque acierta el nombre, pero esta medida no va por categoría. La primera describe bien mp.info.3 Firma electrónica, y la cuarta, mp.info.6 Copias de seguridad: son las medidas vecinas, no mp.info.4.',
+        'Relaciona primero el objetivo con la dimensión. Acreditar cuándo ocurrió algo ayuda a reconstruir la secuencia de hechos. Localiza después la fila de sellos de tiempo y comprueba en qué columna empieza a exigirse.',
     },
     {
       id: 'op6m3q6',
@@ -325,8 +355,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'La Unidad de Seguridad de la Información, como responsable de la seguridad',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El equipo que mantiene el sistema antiguo puede explicar sus limitaciones y aportar pruebas. Esa responsabilidad operativa no le concede por sí misma la facultad de aprobar la sustitución.',
+        'La Gerencia puede determinar las necesidades de protección de la información. Aquí ya se conocen esas necesidades y se decide si otra solución permite satisfacerlas.',
+        'Si hay datos personales, el delegado puede asesorar sobre sus implicaciones. La pregunta se refiere a la aprobación que exige el ENS para compensar una medida.',
+        'El artículo 28.3 atribuye la aprobación al responsable de la seguridad. En el Consorcio ese papel corresponde a la Unidad de Seguridad de la Información, que debe revisar la equivalencia documentada.',
+      ],
       explain:
-        'El artículo 28.3 atribuye la aprobación formal de las medidas compensatorias al responsable de la seguridad, que en el Consorcio es la Unidad de Seguridad de la Información. La jefatura del Servicio de Informática tienta porque es quien propone e implanta la alternativa, pero el ENS separa precisamente seguridad y sistema. La Gerencia valora la información y el DPD asesora en protección de datos; ninguno aprueba compensatorias.',
+        'Separa tres tareas del expediente. Informática propone una alternativa, se documenta la equivalencia del riesgo cubierto y el órgano competente aprueba el conjunto. Para identificarlo, busca el papel asignado en la política del Consorcio.',
     },
     {
       id: 'op6m3q7',
@@ -340,8 +376,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'R2, R3 y R4 son opcionales y solo R5 es obligatorio',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Si fueran acumulativos, la tabla sumaría los refuerzos por separado. La numeración identifica requisitos y por sí sola no indica que uno incluya a los anteriores.',
+        'La disyunción termina al cerrar el corchete. Elegir únicamente R5 dejaría sin satisfacer la selección exigida dentro del grupo.',
+        'Por ejemplo, R3 con R5 satisface la expresión junto con la base. También se puede elegir R2 o R4 en lugar de R3. En los tres casos se mantiene R5.',
+        'Hay libertad para escoger dentro del grupo, pero no para omitirlo entero. R5 añade requisitos de registro e información al usuario que se suman a la opción elegida.',
+      ],
       explain:
-        'Los corchetes con «o» obligan a elegir uno de los refuerzos de la lista, y lo que va fuera con «+» se suma siempre: uno de R2, R3 o R4, más R5 Registro. La primera opción falla dos veces: el corchete no pide los tres y el apartado 2.5 advierte que los refuerzos «no siempre son incrementales entre sí». La cuarta tienta porque R5 sí es obligatorio, pero elegir uno del corchete también lo es.',
+        'Conserva los requisitos de base. Después lee los corchetes como un grupo de alternativas y comprueba qué queda fuera. Para verificar tu interpretación, ensaya dos combinaciones, R3 con R5 y R3 sin R5.',
     },
     {
       id: 'op6m3q8',
@@ -355,8 +397,14 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
         'La medida con un tiempo de retención de los registros fijado por el propio anexo',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Con trazabilidad BAJO se aplica el registro básico. Entre otros datos debe permitir identificar al usuario o entidad, el momento, el tipo de evento y su resultado.',
+        'Los cuatro refuerzos aparecen en la columna de trazabilidad MEDIO. Una categoría MEDIA por otra dimensión no basta para activar esa columna.',
+        'La fila ya dice que se aplica en BAJO. Subir el nivel amplía los requisitos de registro, en vez de empezar a registrar únicamente al llegar a ALTO.',
+        'El refuerzo R3 pide documentar la retención cuando corresponde. No establece una duración universal y tampoco se activa en la columna BAJO del supuesto.',
+      ],
       explain:
-        'op.exp.8 se rige por la dimensión T: con trazabilidad BAJO la celda dice «aplica», sin refuerzos. La segunda opción tienta porque «+ R1 + R2 + R3 + R4» es lo que figura en la columna central, pero esa columna se lee aquí como nivel MEDIO de T, no como categoría MEDIA. El anexo pide documentar el tiempo de retención (R3), pero no fija ninguno.',
+        'Tapa por un momento la categoría MEDIA y lee la tercera columna de op.exp.8. La letra T indica que manda la trazabilidad. Recupera el nivel BAJO del supuesto y comprueba qué añade su celda a los requisitos de base.',
     },
   ],
 };
