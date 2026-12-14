@@ -49,3 +49,5 @@ Otra prueba recorre cuatro semillas por pregunta con la misma función que usa e
 `scripts/audit-feedback.mjs` usa ahora el mismo detector. Antes marcaba «opción 4» de DHCP en op3m3q5 y op3m4q8 como posición.
 
 **Límites.** El detector reconoce formas de redacción, no intención: una explicación que diga «la que habla de X» sin ordinal pasa aunque X esté mal descrito. La correspondencia entre cada frase nueva y su opción se revisó leyendo las 33 preguntas, no con una prueba.
+
+**Comprobaciones.** TypeScript y compilación de producción correctos. Suite completa con dos trabajadores: 67 archivos, 894 pruebas aprobadas y una omitida (889 anteriores más las cinco nuevas). Una primera ejecución falló con `ERR_MODULE_NOT_FOUND` sobre archivos de `node_modules` que existen en disco; al repetirla sin otros procesos pasó. En Chromium, con un perfil vacío sobre la compilación local, se completaron los quizzes sp5m3 y sp5m4: las opciones aparecen barajadas, la corrección de sp5m4q4 y sp5m4q7 muestra la frase nueva y la pantalla de resultado no contiene «first/second/last option».
