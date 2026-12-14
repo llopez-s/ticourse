@@ -1,3 +1,5 @@
+// 2026-12-14: written for the common exam before it was stored locally. Its GCTI and Redes y ENS
+// steps expect the old «leave and lose the attempt» prompts; use check-exam-recovery.cjs for those.
 // After npm run build, use Playwright with isolated contexts and synthetic progress.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');

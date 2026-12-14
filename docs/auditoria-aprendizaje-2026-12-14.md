@@ -51,3 +51,21 @@ Otra prueba recorre cuatro semillas por pregunta con la misma función que usa e
 **Límites.** El detector reconoce formas de redacción, no intención: una explicación que diga «la que habla de X» sin ordinal pasa aunque X esté mal descrito. La correspondencia entre cada frase nueva y su opción se revisó leyendo las 33 preguntas, no con una prueba.
 
 **Comprobaciones.** TypeScript y compilación de producción correctos. Suite completa con dos trabajadores: 67 archivos, 894 pruebas aprobadas y una omitida (889 anteriores más las cinco nuevas). Una primera ejecución falló con `ERR_MODULE_NOT_FOUND` sobre archivos de `node_modules` que existen en disco; al repetirla sin otros procesos pasó. En Chromium, con un perfil vacío sobre la compilación local, se completaron los quizzes sp5m3 y sp5m4: las opciones aparecen barajadas, la corrección de sp5m4q4 y sp5m4q7 muestra la frase nueva y la pantalla de resultado no contiene «first/second/last option».
+
+## Lote 2 · Recuperación de exámenes interrumpidos
+
+**Problema reproducido.** En el examen común (GCTI y Redes y ENS) una recarga, un cierre de pestaña o un cambio de itinerario perdían el intento: la semilla y el reloj vivían solo en memoria. Security+ no estaba afectado, porque sus formularios ya guardan el intento por su cuenta.
+
+**Qué cambia.**
+
+- `src/lib/examDraft.ts` guarda el intento en `localStorage` con la clave `alertopolis:exam:v1:<itinerario>`, aparte del progreso (`intelforge-v1`), fuera de la exportación y de la sincronización. Versión 1, máximo 24.000 caracteres, un intento por itinerario. Contiene semilla, hora límite absoluta, firma de cada pregunta y la opción elegida; no contiene qué respuestas son correctas ni explicaciones.
+- El reloj es la hora límite original: al continuar no se reinicia. Si el tiempo se agotó fuera, al abrirlo se corrige con las respuestas confirmadas y el resto cuenta en blanco.
+- La página del examen muestra el intento guardado con dos acciones: continuar en la pregunta exacta o descartar sin nota (con confirmación). No se puede empezar otro examen del mismo itinerario mientras exista uno guardado.
+- Una sola nota: antes de corregir, la pestaña comprueba que el intento guardado sigue siendo suyo y lo borra. Si otra pestaña lo continuó, entregó o descartó, esta se detiene y avisa sin registrar nada.
+- Si una actualización cambió alguna pregunta del intento (firma distinta), no se corrige ni se borra: se explica y se ofrece descartarlo. Un registro que esta versión no sabe leer tampoco se toca.
+- Si el navegador no deja guardar, el examen sigue y lo dice; en ese caso se mantiene el aviso de salida anterior.
+- «Resetear progreso» borra también los intentos guardados.
+
+**Límites.** El XP de las respuestas ya confirmadas se abona al salir de la página, como antes; si el navegador se cierra de golpe sin ese evento, ese XP no se abona (nunca se duplica). El intento no viaja entre dispositivos. `check-interruption.cjs` y `check-exam-history.cjs` describen el comportamiento anterior para estos dos itinerarios y llevan una nota.
+
+**Comprobaciones.** 14 pruebas unitarias del borrador. `scripts/check-exam-recovery.cjs` en Chromium (Playwright 1.65, perfiles nuevos, respuestas ficticias) sobre la compilación local: GCTI y Redes a 320, 390 y 1366 px — recarga sin diálogo, misma pregunta y misma hora límite, segunda pestaña real que toma el intento, tiempo agotado, una sola entrada en el historial, XP igual tras recargar, registro ilegible conservado, sin desbordamiento horizontal.

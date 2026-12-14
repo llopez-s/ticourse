@@ -1,5 +1,5 @@
 import type { Conf, Question } from './types';
-import { matchesRevision, signature } from './notebook';
+import { matchesRevision, signature, type Confirmation } from './notebook';
 import { shuffle } from './util';
 
 export interface QuizStep {
@@ -7,7 +7,7 @@ export interface QuizStep {
   chosen: number | null;
   conf: Conf;
   submitted: boolean;
-  review: { q: Question; chosen: number; ok: boolean }[];
+  review: { q: Question; chosen: number; ok: boolean; confirmed?: Confirmation }[];
   combo: number;
 }
 
