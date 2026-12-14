@@ -126,6 +126,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Cuaderno sin espacio y aciertos espaciados | [#236](https://github.com/llopez-s/ticourse/pull/236) | [ed5f13a7](https://github.com/llopez-s/ticourse/commit/ed5f13a7) | [49194925922](https://github.com/llopez-s/ticourse/actions/runs/49194925922) |
 | Accesibilidad del cuaderno | [#237](https://github.com/llopez-s/ticourse/pull/237) | [189abbdd](https://github.com/llopez-s/ticourse/commit/189abbdd) | [49196161670](https://github.com/llopez-s/ticourse/actions/runs/49196161670) |
 | Prioridades de GCTI | [#238](https://github.com/llopez-s/ticourse/pull/238) | [0b663b53](https://github.com/llopez-s/ticourse/commit/0b663b53) | [49197538778](https://github.com/llopez-s/ticourse/actions/runs/49197538778) |
+| Decisiones operativas de Security+ | [#239](https://github.com/llopez-s/ticourse/pull/239) | [e0cc1830](https://github.com/llopez-s/ticourse/commit/e0cc1830) | [49198695762](https://github.com/llopez-s/ticourse/actions/runs/49198695762) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -167,7 +168,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #239 hay 806 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #240 hay 813 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -203,7 +204,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #238 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #239 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -811,3 +812,12 @@ La primera sección pasa de 28 a 42 de 71 y la tercera, de 10 a 14 de 46. GCTI s
 La PR #238 superó los 28 recorridos previstos en producción. La siguiente revisión abarca once preguntas de sp4m1, sp4m5 y sp4m6. Quedan 27 de 85 correcciones genéricas en la sección 4. En el conjunto de Security+ se han sustituido 213 de las 306 iniciales. La puntuación base de CVSS sirve para comparar gravedad. Al priorizar, el alumno debe comprobar qué métricas se han incluido y valorar las consecuencias para el servicio. Otra pregunta le pide revisar una excepción seis meses después y averiguar qué ocurriría si el proveedor nunca publicase la actualización esperada.
 
 [Plazos en tiempo real en móvil](lectura-local/sp4m1-review-390.png) · [Revisión de la excepción en escritorio](lectura-local/sp4m5-review-1366.png).
+
+
+## Security+ · Conservar respuestas cuando se llena el almacenamiento
+
+La PR #239 pasó los 21 recorridos previstos en producción. En la forma A del simulacro independiente se reprodujo además un problema de pérdida de trabajo. Tras fallar el guardado de una respuesta, marcar esa misma pregunta para revisarla hacía desaparecer la selección. Al disponer de espacio de nuevo, el simulacro guardaba la marca y cero respuestas.
+
+La pestaña conserva ahora la respuesta y la marca juntas mientras falla la escritura. El alumno puede liberar espacio y pulsar «Reintentar guardado». Si la copia de partida ya cambió en otra pestaña, se protege la copia guardada y se ofrece acceso a «Mi cuaderno de Security+» para exportar. Importar una copia cuenta como práctica según las reglas existentes. El reloj sigue corriendo. El aviso del navegador al salir depende del navegador y no garantiza recuperar cambios si se cierra el proceso.
+
+[Guardado pendiente en móvil](lectura-local/quota-security-390.png) · [Guardado pendiente en escritorio](lectura-local/quota-security-1366.png).

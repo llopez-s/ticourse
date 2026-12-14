@@ -874,3 +874,18 @@ En 0b663b53 quedaban 38 preguntas con corrección genérica en la sección 4. Se
 Fuentes consultadas para la configuración y los tiempos de respuesta de equipos industriales, [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) y [SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final). Para priorización, tratamiento del riesgo y excepciones se revisaron [FIRST CVSS 4.0](https://www.first.org/cvss/v4.0/user-guide), [NIST IR 8286B](https://csrc.nist.gov/pubs/ir/8286/b/upd1/final) y [CSF 2.0, ID.RA-06 y 07](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf). Para la correlación y revisión de alertas se contrastaron [SP 800-92](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf) y [la guía de Microsoft](https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts).
 
 Pasaron TypeScript, la compilación, 806 pruebas con una omitida, los 275 recursos audiovisuales por SHA-256 y 21 recorridos en Chromium con REVIEW_EVIDENCE=exceptions. Se inspeccionaron capturas a 390 y 1366 px. La huella conjunta de las 879 preguntas, alternativas, objetivos y soluciones sigue siendo fe43738673c670e0e8e6e5edbd47bdf2ead58ec41f6281855a21dad621da3e34. El validador no encontró errores deterministas.
+
+
+## PR #240 · Conservar el trabajo en la evaluación independiente
+
+En e0cc1830, con un perfil ficticio de Chromium en Pages, se simuló un fallo de cuota solo para alertopolis-security-learning-v1 después de iniciar la forma A. La primera respuesta se perdió al marcar la pregunta. La combinación de datos daba preferencia a la copia anterior del navegador incluso después de una escritura fallida.
+
+Ahora se conserva el estado pendiente en memoria y se compara la copia leída con la que sirvió de base al cambio antes de reintentar. Una versión desconocida, un fallo inicial de lectura o datos ilegibles impiden escribir sobre ese cuaderno. La comparación y la escritura son operaciones separadas. No se garantiza atomicidad entre pestañas ni se reconstruyen respuestas que ya se perdieron. No se añadieron datos al perfil sincronizado, campos al fichero de evidencias ni cambios de puntuación.
+
+Pasaron 813 pruebas con una omitida, TypeScript, la compilación y los 275 recursos audiovisuales. En Chromium se usaron los siete anchos en tres pruebas.
+
+- scripts/check-security-quota.cjs cubre las formas A, B y C y la salida de fundamentos. En 28 recorridos se comprueban respuesta, marca, identificador y hora límite tras guardar y recargar. A 390 px se cancela una recarga real en cada evaluación. Se comprobó el botón por teclado y con elementFromPoint. Se revisaron las capturas y axe a 390 y 1366 px en la forma A.
+- scripts/check-assessment.cjs recorre tres tipos de pregunta en cada simulacro, con 21 combinaciones y seis comprobaciones axe.
+- scripts/check-interruption.cjs verifica en 14 combinaciones los exámenes comunes y en siete el acceso independiente desde Security+.
+
+Se observó además que al recargar desde el segundo elemento se vuelve al primero. La conservación de la posición se evalúa por separado.
