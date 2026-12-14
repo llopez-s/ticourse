@@ -60,7 +60,7 @@ function LoadNotebook({ track, generation }: { track: TrackId; generation: numbe
 function Related({ row }: { row: Row }) {
   const mod = row.lesson && moduleById(row.lesson);
   if (mod) return <Link className="text-cyan-300 underline" to={reviewPath(mod.id, row.q.reviewTarget)}>{row.q.reviewTarget?.label ?? mod.title}</Link>;
-  return <Link className="text-cyan-300 underline" to={row.section ? '/section/' + row.section : '/search'}>Repasar {row.q.domain}</Link>;
+  return <Link className="text-cyan-300 underline" to={row.section ? '/section/' + row.section : '/search'}>Repasar <span lang={row.q.id.startsWith('op') ? 'es' : 'en'}>{row.q.domain}</span></Link>;
 }
 
 function ReviewStatus({ mistake }: { mistake?: Mistake }) {
@@ -186,7 +186,7 @@ function Notebook({ track, generation, questions }: {
     {saved.unavailable && <p role="alert">No se puede actualizar la serie guardada. Puedes seguir practicando aquí. Si tienes otra pestaña abierta, recarga antes de retomar el repaso.</p>}
     {row ? <>
       <p lang={track === 'opo' ? 'es' : 'en'}>{md(row.q.prompt)}</p>
-      {chosen === undefined ? <div className="grid gap-3">
+      {chosen === undefined ? <div role="group" aria-label={`Respuestas de la pregunta ${index + 1}`} className="grid gap-3">
         {order.map(i => <button key={i} className={secondary} lang={track === 'opo' ? 'es' : 'en'} onClick={() => answer(i)}>{md(row.q.choices[i])}</button>)}
         <button className={secondary} onClick={() => answer(-1)}>Dejar en blanco</button>
       </div> : <>
@@ -209,7 +209,7 @@ function Notebook({ track, generation, questions }: {
           ? 'Cada pregunta tiene dos aciertos espaciados. Prueba a explicar los conceptos con un ejemplo distinto.'
           : 'Para comprobar qué recuerdas sin pistas, espera al próximo repaso de cada pregunta pendiente.'}</p>}
       {session.map((r,i) => <div key={r.q.id} className="space-y-2 border-t border-slate-600 pt-3">
-        <strong>{answers[i] === r.q.answer ? 'Acierto' : answers[i] < 0 ? 'En blanco' : 'Por reforzar'} · {r.q.domain}</strong>
+        <h2 className="font-bold">Pregunta {i + 1} · {answers[i] === r.q.answer ? 'Acierto' : answers[i] < 0 ? 'En blanco' : 'Por reforzar'} · <span lang={track === 'opo' ? 'es' : 'en'}>{r.q.domain}</span></h2>
         <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p>
         <ReviewStatus mistake={currentMistake(r)} />
         <Related row={r} />
@@ -254,11 +254,12 @@ function Notebook({ track, generation, questions }: {
         {!paused && [3,5,10].filter(n => n <= queue.length || (n === 3 && queue.length > 0)).map(n =>
           <button key={n} className={n === 3 ? primary : secondary} onClick={() => start(queue.slice(0,n))}>Repasar {Math.min(n, queue.length)}</button>)}
       </div>
-      {visible.map(r => <article key={r.q.id} className="space-y-3 rounded-xl border border-slate-600 p-4">
-        <p className="text-sm text-cyan-200">{r.q.domain} · {new Date(r.m.last).toLocaleDateString('es')} · {r.m.misses} {r.m.misses === 1 ? 'fallo' : 'fallos'} · {r.m.blanks} en blanco</p>
+      {visible.map((r,i) => <article key={r.q.id} aria-labelledby={`error-${r.q.id}`} className="space-y-3 rounded-xl border border-slate-600 p-4">
+        <h2 id={`error-${r.q.id}`} className="font-bold">Pregunta {i + 1} · <span lang={track === 'opo' ? 'es' : 'en'}>{r.q.domain}</span></h2>
+        <p className="text-sm text-cyan-200">{new Date(r.m.last).toLocaleDateString('es')} · {r.m.misses} {r.m.misses === 1 ? 'fallo' : 'fallos'} · {r.m.blanks} en blanco</p>
         <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p>
         <ReviewStatus mistake={r.m} />
-        {!paused && <button className={secondary} onClick={() => start([r])}>Reintentar</button>}
+        {!paused && <button className={secondary} onClick={() => start([r])}>Reintentar<span className="sr-only"> pregunta {i + 1}</span></button>}
         <details onToggle={event => {
           if (useStore.getState().resetGeneration !== generation) return;
           if (!event.currentTarget.open) {
@@ -273,7 +274,7 @@ function Notebook({ track, generation, questions }: {
           setRetried(false);
           if (filter === 'due') setReading(ids => [...ids, r.m.id]);
           if (ok || hasNotebookDraft(track, generation)) setList(notebook(track, generation));
-        }}><summary className="cursor-pointer py-2 text-cyan-300">Ver corrección</summary>
+        }}><summary className="min-h-11 cursor-pointer py-3 text-cyan-300">Ver corrección<span className="sr-only"> de la pregunta {i + 1}</span></summary>
           {reading.includes(r.m.id) && <p className="mt-2 text-sm text-amber-200">Has visto la solución. Al cerrar, la pregunta saldrá de «Para hoy» y seguirá en «Por consolidar».</p>}
           <Solution row={r} chosen={r.m.chosen} />
         </details>
