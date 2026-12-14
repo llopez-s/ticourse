@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory','infrastructure'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -109,6 +109,9 @@ async function task(browser, base, track, id, width) {
     op4m2: 'conexiones teniendo en cuenta',
     op4m4: 'dos minutos y medio',
     op6m1: 'regla de independencia',
+    op2m1: 'valorar un núcleo',
+    op2m2: '20 + 8 + 37 = 65',
+    op2m3: '2 + 3 × 2',
     op3m1: 'faltan datos necesarios',
     op3m2: 'punto de delegación',
     op3m3: 'recomienda usar el 546',
@@ -223,6 +226,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        infrastructure: [['opo','op2m1'],['opo','op2m2'],['opo','op2m3']],
         services: [['opo','op3m1'],['opo','op3m2'],['opo','op3m3'],['opo','op3m6']],
         compliance: [['opo','op6m3'],['opo','op6m4'],['opo','op6m6']],
         networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],

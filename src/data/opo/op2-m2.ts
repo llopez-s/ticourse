@@ -297,8 +297,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'El protocolo IP 47 y TCP 443',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El 500 recuerda a IKE, aunque en este intercambio se usa UDP. Además, el número de protocolo 51 corresponde a AH y el caso pide ESP.',
+        'La negociación habitual llega al puerto UDP 500. Los datos protegidos con ESP nativo se identifican con el número 50 en la cabecera IP. Ese 50 no es un puerto.',
+        'La RFC 7296 permite usar el 4500 incluso sin NAT. El error está en dar por obligatoria la encapsulación UDP en todas las conexiones y suponer que basta en el escenario de ESP nativo.',
+        'El número de protocolo 47 identifica GRE y el puerto TCP 443 se suele asociar a HTTPS. Son referencias conocidas de otros mecanismos de transporte.',
+      ],
       explain:
-        'IKE va por **UDP 500** (RFC 7296 §2.23) y ESP es el **protocolo IP 50** (RFC 4303). El 4500 solo hace falta si hay NAT o si se decide usarlo desde el principio; sin NAT, ESP va directo sobre IP. El 51 es AH y el 47 es GRE; el TCP 443 aparece en NIST solo como salida de último recurso en redes que bloquean UDP.',
+        'Dibuja dos filas, una para la negociación y otra para los datos. El ejercicio supone el inicio habitual de IKE por UDP 500 y ESP nativo, sin encapsulación UDP adicional. Distingue los puertos de transporte de los números de protocolo de IP.',
     },
     {
       id: 'op2m2q2',
@@ -312,8 +318,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Que él mismo está detrás de un NAT; desde ahí IKE y ESP van por UDP 4500, con ESP encapsulado',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La oficina es el origen del mensaje, pero el dato que no coincide corresponde al destino. Cambiar a AH tampoco resuelve la modificación de campos de dirección por un traductor.',
+        'La comprobación sirve para reconocer cambios de dirección o puerto durante el trayecto. Una discrepancia por sí sola no demuestra que el mensaje sea falso.',
+        'Para razonar sobre la dirección de la oficina habría que mirar los avisos de origen. Además, la continuación propuesta ignora la traducción detectada.',
+        'El receptor central está detrás de la traducción que revela la comparación. Con NAT-T se continúa por UDP 4500, donde también puede transportarse ESP encapsulado.',
+      ],
       explain:
-        'Según la RFC 7296 §2.23, si no casa el *hash* de destino, el **receptor** está detrás de un NAT (si no casa el de origen, lo está el emisor). Quien detecta el NAT debe pasar todo lo siguiente al **UDP 4500**, y con NAT los dos encapsulan ESP en UDP; la encapsulación **nunca** se hace en el 500. AH no sirve: no cruza NAT.',
+        'Escribe quién recibe el aviso y qué extremo describe el nombre del campo. La oficina calcula el valor para el destino y el encaminador central lo compara con su propia dirección y puerto. El caso presupone que ambos admiten NAT-T.',
     },
     {
       id: 'op2m2q3',
@@ -327,8 +339,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Tres, porque la cookie sustituye a la respuesta de IKE_SA_INIT',
       ],
       answer: 0,
+      choiceExplanations: [
+        'La primera pareja termina con el aviso. La segunda repite la petición inicial con la cookie y recibe la respuesta de inicio. La tercera completa la autenticación. Tres parejas suman seis mensajes.',
+        'Cuatro mensajes bastan para el caso básico sin este reintento. La cookie se devuelve en una nueva petición inicial, antes de llegar al intercambio de autenticación.',
+        'Algunos métodos EAP añaden rondas de autenticación. Recibir una cookie en la fase inicial no selecciona ese método ni obliga a utilizarlo.',
+        'Tres es el número de parejas del ejemplo. La respuesta con la cookie todavía no aporta todo lo que hace falta para dar por terminado el inicio.',
+      ],
       explain:
-        'Con COOKIE (RFC 7296 §2.6) el iniciador recibe la cookie, repite IKE_SA_INIT con ella y solo entonces sigue con IKE_AUTH: **6 mensajes** en vez de 4. Los **8** son el ejemplo mínimo con EAP (§2.16), otro caso distinto. En IKEv2 todo son pares petición/respuesta, así que un número impar no puede ser.',
+        'Cuenta peticiones y respuestas por parejas. En el caso sencillo de la pregunta hay un aviso de cookie, un único reintento y autenticación sin rondas adicionales. Un intercambio completo aporta dos mensajes.',
     },
     {
       id: 'op2m2q4',
@@ -342,8 +360,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Un INFORMATIONAL vacío antes de cada reclave',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Derivar material distinto a partir de SK_d y valores nuevos permite obtener claves diferentes. Esa diferencia por sí sola no aporta un intercambio independiente para la asociación hija.',
+        'La cookie pertenece a la gestión de la petición inicial. Devolverla no crea un nuevo secreto compartido para los datos de la asociación hija.',
+        'Un intercambio Diffie-Hellman nuevo añade al cálculo un secreto que procede de esa renovación. Los campos KE transportan las contribuciones públicas necesarias para acordarlo.',
+        'Un intercambio informativo vacío puede comprobar que el otro extremo sigue disponible. Saber que responde y acordar material criptográfico nuevo son tareas distintas.',
+      ],
       explain:
-        'La RFC 7296 (§1.3 y §2.17) dice que la petición de CREATE_CHILD_SA **puede** llevar un KE para un DH adicional, y que eso es lo que da mayor PFS a la SA hija. Sin KE, las claves salen de `SK_d` y de los *nonces*, que es justo lo que tienta: creer que derivar de `SK_d` ya basta. La COOKIE es una defensa contra inundaciones y el INFORMATIONAL vacío, una comprobación de vida.',
+        'Compara las dos expresiones de derivación de claves de la sección 2.17 de la RFC 7296. Ambas incorporan valores nuevos de las partes. La diferencia relevante para el requisito adicional es si interviene también un secreto recién acordado.',
     },
     {
       id: 'op2m2q5',
@@ -357,8 +381,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Se aplica a los dos extremos el valor por defecto de vida que fija la RFC 7296',
       ],
       answer: 1,
+      choiceExplanations: [
+        'En IKEv1 se negociaban duraciones. La RFC 7296 destaca precisamente que en IKEv2 cada extremo aplica sus propios límites, de modo que la diferencia no impide por sí sola establecer la asociación.',
+        'Los límites son locales. En condiciones normales, el extremo con la duración menor solicita antes la renovación para mantener el tráfico sin esperar al límite del otro.',
+        'Ser iniciador determina quién envía la primera petición. No da a ese equipo autoridad para imponer la duración local de la asociación al otro extremo.',
+        'Una guía de producto puede proponer tiempos predeterminados. La RFC no resuelve la diferencia sustituyendo ambas configuraciones por una duración común.',
+      ],
       explain:
-        'La RFC 7296 §2.8 marca la diferencia con IKEv1: allí la vida se negociaba; en IKEv2 **no**. Cada lado aplica su política y reclava el de vida más corta. La avería por «vidas que no coinciden» es de IKEv1. Y ninguna RFC fija un valor por defecto de vida: es política local o del fabricante.',
+        'Imagina que una oficina quiere renovar a los 45 minutos y la central a los 60. Si ambas siguen activas y solo manda el tiempo, la oficina llegará antes a su umbral. Esta comparación presupone que se quiere conservar la conexión.',
     },
     {
       id: 'op2m2q6',
@@ -372,8 +402,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Grupo Diffie-Hellman 1 (768 bits)',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La tabla de cifrado de la RFC 8247 incluye AES-CBC entre los algoritmos que deben implementarse. Que un producto deba admitirlo no implica que deba elegirse para toda conexión.',
+        'La función basada en SHA-256 figura como obligatoria de implementar en la tabla de funciones seudoaleatorias. Su misión es distinta de la del grupo empleado para acordar el secreto.',
+        'La idoneidad de una clave compartida depende de su gestión y de la política aplicable. La referencia citada no establece una prohibición general de ese método de autenticación.',
+        'El grupo MODP de 768 bits figura con la indicación MUST NOT en la tabla de grupos. El número 1 identifica al grupo y los 768 bits indican el tamaño de su módulo.',
+      ],
       explain:
-        'En la RFC 8247 §2.4 el grupo **1** es **MUST NOT** (y 2 y 5, SHOULD NOT); el obligatorio es el **14**. `ENCR_AES_CBC` y `PRF_HMAC_SHA2_256` son **MUST** en IKEv2, y la clave compartida (*Shared Key Message Integrity Code*) también es **MUST** (§3.1). Que AES-CBC sea «viejo» tienta, pero sigue siendo obligatorio por compatibilidad.',
+        'Separa las funciones de los elementos de la propuesta. Hay un cifrador, una función seudoaleatoria, un método de autenticación y un grupo de intercambio de claves. La pregunta pide una prohibición expresa en las referencias citadas.',
     },
     {
       id: 'op2m2q7',
@@ -382,8 +418,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'Supón MTU de 1500 en el acceso de respaldo, cabeceras IPv4 de 20 octetos, NAT-T activo (UDP de 8) y ESP en modo túnel con AES-GCM-16 con su sobrecarga máxima de 37 octetos. ¿Qué tamaño de paquete IP interior queda con esas cifras?',
       choices: ['1435 octetos', '1443 octetos', '1395 octetos', '1472 octetos'],
       answer: 0,
+      choiceExplanations: [
+        'IPv4 exterior, UDP y ESP suman 20 + 8 + 37 = 65 octetos. Al restar 65 a la MTU de 1500 quedan 1435 octetos para el paquete interior completo.',
+        'El cálculo 1500 − 20 − 37 da 1443. Sería el presupuesto con esos mismos supuestos sin los ocho octetos de UDP que introduce NAT-T.',
+        'Al quitar otros 20 octetos de IPv4 interior y 20 de TCP sin opciones se llega a 1395. Esa cifra estimaría la carga útil TCP, una unidad distinta de la pedida.',
+        'El resultado 1472 sale de retirar la cabecera IP exterior y UDP. Todavía incluye los 37 octetos reservados para ESP en este ejemplo.',
+      ],
       explain:
-        '1500 − 20 (IPv4 exterior) − 8 (UDP de NAT-T, RFC 3948) − 37 (ESP con AES-GCM-16, RFC 4106 §7) = **1435**. El 1443 olvida el UDP de NAT-T. El 1395 es el MSS de TCP, que resta además 20 de IPv4 interior y 20 de TCP. El 1472 resta la IP y el UDP pero se olvida de ESP.',
+        'Anota qué debe quedar al terminar. El paquete IP interior incluye su propia cabecera. Para calcular el espacio disponible, resta únicamente lo que se añade por fuera de él y utiliza la sobrecarga máxima que fija el enunciado.',
     },
     {
       id: 'op2m2q8',
@@ -397,8 +439,14 @@ Un puesto que envía un paquete de 1500 con DF activo:
         'GRE sin IPsec entre las pasarelas, porque GRE ya protege el tráfico que encapsula',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Una interfaz de túnel puede facilitar la administración en determinados productos. La RFC 4301 describe la arquitectura de IPsec sin imponer esa interfaz virtual como mecanismo universal.',
+        'Una política que abarca todas las direcciones facilita añadir redes. Precisamente por su amplitud, cambiar una ruta puede ampliar también el tráfico admitido sin revisar los límites deseados.',
+        'Una política con subredes concretas expresa qué tráfico queda dentro del acuerdo entre las pasarelas. El encaminamiento sigue siendo necesario para la conectividad, pero no es el único criterio que delimita el alcance de la protección.',
+        'GRE permite transportar otro paquete dentro de una cabecera adicional. La encapsulación por sí misma no aporta las garantías criptográficas que motivan el uso de IPsec.',
+      ],
       explain:
-        'NIST SP 800-77r1 §6.5 recomienda la VPN **por política** con subredes concretas, aunque exija más gestión: en la de ruta, con su política habitual `0.0.0.0/0`, si las rutas de los dos lados no casan el tráfico puede ir cifrado en un sentido y no en el otro, o salir en claro. La VTI **no** está en ninguna RFC: es término de fabricante. Y GRE no ofrece confidencialidad (RFC 2784).',
+        'Distingue la decisión de por dónde enviar un paquete de la decisión sobre qué tráfico debe quedar protegido. La sección 6.5 de la guía de NIST compara la facilidad de gestión con el alcance que tendría un cambio de rutas.',
     },
   ],
 };
