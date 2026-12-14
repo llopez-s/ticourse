@@ -363,8 +363,14 @@ los dos puntos únicos de fallo.`,
         'Desactivar el quórum, porque con dos nodos provoca el cerebro dividido',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Conservar el propio voto solo serviría si ese voto bastase para formar mayoría. Microsoft muestra que, sin testigo, el resultado de una caída brusca depende de cuál de los dos nodos sobreviva.',
+        'Un camino adicional reduce la posibilidad de perder comunicación. El número de enlaces no añade participantes a la votación que decide si el clúster puede seguir funcionando.',
+        'Mientras el testigo siga accesible, el nodo superviviente suma su voto al del testigo. Dos votos de tres son mayoría tanto si falla el primer nodo como si falla el segundo.',
+        'Si se pierde la comunicación, cada lado podría creerse autorizado a continuar. El quórum sirve precisamente para impedir que dos grupos incompatibles tomen decisiones al mismo tiempo.',
+      ],
       explain:
-        'Microsoft recomienda configurar siempre un testigo: con dos nodos y testigo hay tres votos, y el superviviente de una caída conserva mayoría. Sin testigo, uno de dos no es más de la mitad, y si cae el nodo que vota el clúster cae, así que la primera opción es falsa. El quórum se cuenta en votos, no en enlaces, y es precisamente lo que evita el cerebro dividido, no lo que lo provoca.',
+        'Ensaya por separado la caída inesperada de cada nodo. Sin testigo, el quórum dinámico puede dejar un único voto efectivo. Si se pierde precisamente el nodo que lo tenía, que el otro siga encendido no basta para continuar.',
     },
     {
       choiceExplanations: [

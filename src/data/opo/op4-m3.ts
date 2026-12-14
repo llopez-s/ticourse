@@ -255,8 +255,14 @@ Versión 2 (binaria):
         'Usar una IP virtual compartida por varios servidores',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Contar conexiones abiertas solo requiere observar el estado de las conexiones. Un balanceador de transporte puede usar ese recuento sin conocer el contenido de cada solicitud.',
+        'El nombre puede estar visible en el saludo sin descifrar HTTP. Además, con un saludo cifrado mediante ECH, el nombre exterior puede diferir del solicitado. Ver un nombre no demuestra que se pueda leer la ruta.',
+        'Al terminar TLS, el balanceador puede interpretar la ruta y las cabeceras HTTP. Así puede enviar la portada y el catálogo a grupos distintos aunque ambos compartan dominio.',
+        'La dirección virtual da a los clientes un destino común. Para repartir las conexiones recibidas en esa dirección basta trabajar con datos de red y transporte.',
+      ],
       explain:
-        'La ruta, las cabeceras y las cookies van dentro de la petición HTTP cifrada: solo las ve quien termina TLS. El SNI tienta, pero viaja en el saludo TLS y un equipo de capa 4 puede leerlo sin descifrar (en HAProxy, req.ssl_sni en modo TCP). Los algoritmos de reparto y la IP virtual son propios de cualquier balanceador, también de capa 4.',
+        'Compara dos solicitudes al mismo dominio, una para la portada y otra para el catálogo. Pueden viajar por la misma conexión. Para elegir destinos distintos según la ruta hay que interpretar la petición HTTP protegida por TLS.',
     },
     {
       id: 'op4m3q2',
@@ -270,8 +276,14 @@ Versión 2 (binaria):
         'proto',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El parámetro for identifica al cliente que se conectó al intermediario. Conocer esa identidad de red no indica si la conexión utilizó HTTP o HTTPS.',
+        'El parámetro by describe la interfaz del intermediario que recibió la petición. Una misma interfaz podría atender conexiones de distintos protocolos.',
+        'El parámetro host conserva el nombre de destino solicitado, que puede ser idéntico al acceder por HTTP y por HTTPS.',
+        'El parámetro proto permite expresar el esquema recibido por el proxy. En el ejemplo, proto=https conserva la información del tramo del navegador aunque el último tramo sea HTTP.',
+      ],
       explain:
-        'proto (§5.4) lleva el protocolo, típicamente http o https, y sirve cuando el proxy hace la descarga del cifrado (*crypto offloader*, §5.4). for (§5.2) identifica al cliente; by (§5.1) es la interfaz del proxy por la que entró la petición, y host (§5.3) el valor original de la cabecera Host.',
+        'Imagina un navegador que usa HTTPS y un proxy que entrega la petición al servidor por HTTP. El servidor ve su propio tramo de red. Para reconstruir el esquema del tramo anterior necesita un dato adicional.',
     },
     {
       id: 'op4m3q3',
@@ -285,8 +297,14 @@ Versión 2 (binaria):
         'Solo puede contener direcciones IPv4; para IPv6 hay que usar Forwarded',
       ],
       answer: 0,
+      choiceExplanations: [
+        'La RFC 7239 normaliza Forwarded. X-Forwarded-For es una convención extendida y la aplicación debe limitar la confianza a la información que aporten intermediarios de confianza por un canal adecuado.',
+        'Aparecer al principio de una lista indica una posición, no quién verificó esa información. Además, la cabecera que especifica la RFC tiene otro nombre.',
+        'La versión textual de PROXY intercambia información al inicio de una conexión. X-Forwarded-For es una cabecera asociada a una petición HTTP.',
+        'Ambas formas pueden representar IPv6. Lo que cambia es la sintaxis de las direcciones, una diferencia importante al interpretar registros que proceden de productos distintos.',
+      ],
       explain:
-        'La RFC 7239 §1 llama a X-Forwarded-For «non-standard» y §8.1 avisa de que cualquier nodo, incluido el cliente, puede alterar estas cabeceras. La segunda opción tienta porque mezcla la RFC correcta con un uso equivocado: el primer elemento puede venir inventado. El protocolo PROXY no es una cabecera HTTP, y X-Forwarded-For admite también IPv6, como en el ejemplo de conversión de la RFC.',
+        'Separa el nombre de la cabecera de la procedencia de los datos. Incluso con un formato normalizado, una aplicación necesita saber qué intermediarios han participado y qué parte de la información puede atribuirles.',
     },
     {
       id: 'op4m3q4',
@@ -300,8 +318,14 @@ Versión 2 (binaria):
         'La versión del protocolo HTTP que usan los balanceadores entre sí para intercambiar el estado',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Forwarded es la cabecera de la RFC 7239. Sirve para trasladar datos del recorrido de una petición HTTP, mientras que PROXY también puede acompañar a otros protocolos.',
+        'La versión 2 utiliza un encabezado binario previo a los datos de la conexión. Permite comunicar las direcciones originales al receptor sin que el intermediario tenga que interpretar las peticiones HTTP.',
+        'El formato legible corresponde a la versión 1. La versión 2 tiene otra representación y el receptor debe estar preparado para interpretar el protocolo acordado.',
+        'El número de versión pertenece al protocolo PROXY. HTTP/2 tiene su propia especificación y el intercambio de estado entre balanceadores es una tarea diferente.',
+      ],
       explain:
-        'La v2 es binaria (firma fija de 12 bytes) y la v1 es de texto, con un máximo de 107 caracteres; las dos son de la especificación de HAProxy Technologies, no del IETF. La tercera opción tienta porque mezcla datos reales de la v1 con dos errores: no es un estándar y el receptor no debe autodetectarla, sino esperarla por configuración y solo de fuentes conocidas. Forwarded sí es la cabecera de la RFC 7239, pero eso es HTTP, no el protocolo PROXY.',
+        'Pregunta cuándo se transmite la información. Los datos originales de una conexión se pueden comunicar una vez al abrirla. Una cabecera HTTP, en cambio, pertenece a cada solicitud que viaje por esa conexión.',
     },
     {
       id: 'op4m3q5',
@@ -315,8 +339,14 @@ Versión 2 (binaria):
         'Que muchos usuarios comparten unas pocas direcciones tras un NAT y la persistencia los manda al mismo miembro',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Un cambio en los identificadores de TLS podría importar si ese fuera el criterio de reparto. El supuesto especifica que se utiliza la dirección de origen.',
+        'La duración de una cookie afecta a la continuidad cuando esa cookie determina el destino. Aquí la agrupación se produce aunque los navegadores no compartan ningún dato.',
+        'Host identifica el servicio solicitado. Que todos visiten el mismo dominio no implica que todos tengan la misma dirección de origen.',
+        'La traducción de direcciones puede concentrar muchas personas detrás de pocas IP visibles. El balanceador conserva la afinidad para cada IP y, sin distinguir a sus usuarios, concentra también su carga.',
+      ],
       explain:
-        'Con NAPT (RFC 3022 §2.2) muchos equipos comparten una dirección; para la persistencia por IP son un único cliente y van al mismo servidor. AWS lo advierte en su NLB, y con ip_hash de NGINX el efecto crece porque usa solo los tres primeros octetos. Lo de TLS 1.3 afecta a la persistencia por identificador de sesión TLS, y la cookie al método por cookie, no al de IP. Que el Host sea igual es normal si es un solo sitio.',
+        'Antes de contar usuarios, cuenta cuántos valores distintos de la clave de afinidad ve el balanceador. Por ejemplo, cien personas que salen por una misma dirección pública pueden parecer un solo grupo.',
     },
     {
       id: 'op4m3q6',
@@ -330,8 +360,14 @@ Versión 2 (binaria):
         'Las dos son iguales; prefix es el nombre antiguo de insert, que se mantiene por compatibilidad',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Con insert, el balanceador aporta la cookie de persistencia cuando hace falta. Con prefix, combina el identificador de servidor con el valor que entrega la aplicación.',
+        'La caducidad responde a cuánto tiempo se conserva un dato. Los nombres de estos modos describen cómo se incorpora la información de afinidad y no fijan una duración de siete días.',
+        'Esa descripción intercambia los papeles. El modo que necesita una cookie previa de la aplicación para añadirle un prefijo es precisamente prefix.',
+        'Si fueran alias, ambos podrían utilizarse igual en una aplicación que no emite cookies. En ese caso insert puede generar el dato de afinidad y prefix carece de un valor al que añadirlo.',
+      ],
       explain:
-        'insert crea una cookie del balanceador (de sesión, no se guarda en disco); prefix aprovecha la cookie de la aplicación y le antepone el identificador del servidor. La tercera opción invierte los papeles: la cookie de la aplicación se aprovecha en prefix y en rewrite. Los 7 días no salen de HAProxy: son la caducidad de la cookie AWSALB del ALB de AWS.',
+        'Compara qué ocurre con una cookie que la aplicación ya genera. Una modalidad de HAProxy aporta un dato independiente y la otra añade la información de afinidad al valor que ya existe. La diferencia se aprecia aunque la visita dure solo un minuto.',
     },
     {
       id: 'op4m3q7',
@@ -345,8 +381,14 @@ Versión 2 (binaria):
         'Activar el protocolo PROXY entre el balanceador y los servidores',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La dirección de origen podría permanecer igual durante la avería. Elegir otro destino según esa dirección no copia allí el contenido que tenía el servidor caído.',
+        'Una cookie de afinidad todavía vigente puede recordar el destino original. Prolongar su duración no conserva las variables almacenadas únicamente en la memoria de ese destino.',
+        'Con un almacén compartido disponible, otra instancia puede recuperar el estado ya guardado y continuar la visita. El propio almacén necesita una estrategia de disponibilidad.',
+        'El protocolo PROXY comunica información de la conexión original. No transporta la cesta ni las demás variables que mantiene la aplicación.',
+      ],
       explain:
-        'Mientras la sesión viva en la memoria de un servidor, se pierde con él, sea cual sea el método de persistencia; con una sesión compartida los servidores no tienen estado y la caída de uno no desconecta a nadie (aunque el almacén tiene que estar también en alta disponibilidad). Cambiar a IP de origen tienta, pero solo cambia cómo se reconoce al cliente, no dónde está la sesión. La caducidad de la cookie y el protocolo PROXY no tienen nada que ver con dónde se guardan los datos.',
+        'Piensa en una cesta de compra que solo existe en memoria en un servidor. Distingue la pista que indica a qué servidor volver del lugar en el que se guardan los artículos. Tras una avería importa qué información sigue accesible.',
     },
     {
       id: 'op4m3q8',
@@ -360,8 +402,14 @@ Versión 2 (binaria):
         'Porque el grupo www está detrás del NAT de los 200 puestos de la sede',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El atributo Secure influye en el envío de una cookie por una conexión segura. El número de puerto por sí solo no determina que la aplicación necesite afinidad.',
+        'En la sede, volver a la misma instancia permite encontrar el estado que guarda en memoria. Para la página informativa cualquier miembro puede atender la siguiente petición con independencia del anterior.',
+        'La RFC 6265 describe las cookies de HTTP. La categoría de un sistema en el ENS pertenece a otro marco y no es una clasificación que esa RFC utilice para prohibirlas.',
+        'Compartir una dirección de salida podría afectar a un reparto basado en IP. La diferencia entre los grupos del caso se explica por lo que guarda cada aplicación entre peticiones.',
+      ],
       explain:
-        'La persistencia solo hace falta si el servidor guarda estado del usuario: la sede lo guarda en memoria, la web informativa no, y por eso esta se reparte por menos conexiones. El puerto 80 es el que usan WEB1 y WEB2 detrás del ADC, que ya ha terminado TLS, y no impide nada. La RFC 6265 no dice nada de categorías del ENS, y el PAT de los 200 puestos afecta a su salida a Internet, no a cómo se reparte el grupo www.',
+        'Haz una prueba mental con dos peticiones consecutivas atendidas por servidores diferentes. Si la segunda necesita datos que solo conserva el primero, el reparto necesita tener en cuenta ese estado. Aplica la prueba a la sede y a la web informativa por separado.',
     },
   ],
 };
