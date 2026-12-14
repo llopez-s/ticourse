@@ -4,7 +4,7 @@ import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
+import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
 import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
@@ -63,11 +63,22 @@ function Related({ row }: { row: Row }) {
   return <Link className="text-cyan-300 underline" to={row.section ? '/section/' + row.section : '/search'}>Repasar {row.q.domain}</Link>;
 }
 
+function ReviewStatus({ mistake }: { mistake?: Mistake }) {
+  if (!mistake) return null;
+  if (mistake.schedule.reps >= 2) return <p>Dos aciertos espaciados · Sin repaso pendiente</p>;
+  const eligible = Math.max(mistake.attempted + 86400000, new Date(mistake.schedule.due + 'T00:00:00').getTime());
+  // Avoid displaying an earlier minute than the actual 24-hour boundary.
+  const next = new Date(Math.ceil(eligible / 60000) * 60000);
+  const label = mistake.schedule.reps ? 'Un acierto espaciado' : mistake.immediate ? 'Acierto de práctica' : 'Por consolidar';
+  return <p>{label} · {eligible <= Date.now() ? 'Disponible para repasar' :
+    'Próximo repaso desde ' + next.toLocaleString('es', {dateStyle:'short',timeStyle:'short'})}</p>;
+}
+
 function Solution({ row, chosen }: { row: Row; chosen: number }) {
   const { q } = row;
   const lang = q.id.startsWith('op') ? 'es' : 'en';
   return <div className="space-y-3 py-3">
-    <p>Tu respuesta · {chosen < 0 ? 'En blanco' : <span lang={lang}>{md(q.choices[chosen])}</span>}</p>
+    {chosen !== q.answer && <p>Tu respuesta · {chosen < 0 ? 'En blanco' : <span lang={lang}>{md(q.choices[chosen])}</span>}</p>}
     {chosen >= 0 && chosen !== q.answer && q.choiceExplanations &&
       <p lang={lang}>{md(q.choiceExplanations[chosen])}</p>}
     <p className="text-emerald-200">Correcta · <span lang={lang}>{md(q.choices[q.answer])}</span></p>
@@ -104,7 +115,8 @@ function Notebook({ track, generation, questions }: {
     clean.delete('resume');
     setParams(clean, {replace:true});
   }, [params, setParams]);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(() => hasNotebookDraft(track, generation));
+  const [retried, setRetried] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLHeadingElement>(null);
   const row = session[index];
@@ -128,6 +140,8 @@ function Notebook({ track, generation, questions }: {
   // Opening a solution postpones credit, but it must remain readable until closed.
   const available = filter === 'due' ? visible.filter(r => isReviewDue(r.m, now, today)) : visible;
   const queue = reviewQueue(available, now, today);
+  const currentMistake = (item: Row) => list?.find(m => m.id === item.q.id);
+  const allSpaced = session.every(item => (currentMistake(item)?.schedule.reps ?? 0) >= 2);
   const firstMiss = session.find((item, i) => answers[i] !== item.q.answer);
   function pause() {
     setSession([]);
@@ -143,18 +157,32 @@ function Notebook({ track, generation, questions }: {
   }
   function answer(i: number) {
     if (chosen !== undefined || !row || useStore.getState().resetGeneration !== generation) return;
-    if (!recordMistakes(track, generation, [{q: row.q, chosen: i}])) setFailed(true);
-    else {
-      setList(notebook(track, generation));
-      setSaved(saveReview(track, generation, saved, session, [...answers, i]));
-    }
+    const ok = recordMistakes(track, generation, [{q: row.q, chosen: i}]);
+    setFailed(!ok);
+    setRetried(false);
+    setList(notebook(track, generation));
+    if (ok) setSaved(saveReview(track, generation, saved, session, [...answers, i]));
     setAnswers([...answers, i]);
   }
+  function retry() {
+    const ok = retryNotebook(track, generation);
+    setList(notebook(track, generation));
+    setRetried(true);
+    setFailed(!ok);
+    if (!ok) return;
+    if (session.length) setSaved(saveReview(track, generation, saved, session, answers));
+    heading.current?.focus();
+  }
+  const lastResult = row && currentMistake(row);
   return <div className="space-y-4 [overflow-wrap:anywhere] text-slate-200">
     <h1 className="text-2xl font-bold" ref={heading} tabIndex={-1}>
       {row ? 'Repaso · ' + (index + 1) + ' de ' + session.length : session.length ? 'Resultado del repaso' : 'Cuaderno de errores'}
     </h1>
-    {(failed || !list) && <p role="alert">No se puede guardar el cuaderno en este navegador. El progreso general se gestiona aparte.</p>}
+    {failed && list && hasNotebookDraft(track, generation) ? <div className="space-y-2 rounded-xl border border-amber-500 p-3">
+      <p role="alert">{retried ? 'Los cambios siguen sin guardarse.' : 'Cambios del cuaderno sin guardar.'} Solo están en esta pestaña. Revisa el espacio o los permisos y vuelve a guardar antes de recargar o cerrar.</p>
+      <button className={secondary} onClick={retry}>Guardar cambios del cuaderno</button>
+    </div> : failed || !list ? <p role="alert">No se puede actualizar el cuaderno. Comprueba el almacenamiento y si otra pestaña ha cambiado los datos. El progreso general se gestiona aparte.</p>
+      : retried && <p role="status">Cambios del cuaderno guardados.</p>}
     {saved.unavailable && <p role="alert">No se puede actualizar la serie guardada. Puedes seguir practicando aquí. Si tienes otra pestaña abierta, recarga antes de retomar el repaso.</p>}
     {row ? <>
       <p lang={track === 'opo' ? 'es' : 'en'}>{md(row.q.prompt)}</p>
@@ -163,17 +191,28 @@ function Notebook({ track, generation, questions }: {
         <button className={secondary} onClick={() => answer(-1)}>Dejar en blanco</button>
       </div> : <>
         <h2 tabIndex={-1} ref={feedback} className="text-xl font-bold">{chosen === row.q.answer ? 'Acierto' : chosen < 0 ? 'En blanco' : 'Incorrecto'}</h2>
+        {chosen === row.q.answer && lastResult && <p role="status" className="text-sm text-cyan-200">
+          {lastResult.immediate
+            ? 'Acierto de práctica. Aún no cuenta como acierto espaciado. Espera al próximo repaso sin consultar la solución.'
+            : lastResult.schedule.reps >= 2 ? 'Ya has conseguido dos aciertos espaciados.' : 'Primer acierto espaciado. Queda otro repaso para consolidar.'}
+        </p>}
         <Solution row={row} chosen={chosen} />
-        <button className={primary} onClick={() => setIndex(index + 1)}>{index + 1 < session.length ? 'Siguiente' : 'Ver resumen'}</button>
       </>}
-      {!failed && !saved.unavailable && <button className={secondary} onClick={pause}>Pausar repaso</button>}
+      <div className="flex flex-wrap gap-3">
+        {chosen !== undefined && <button className={primary} onClick={() => setIndex(index + 1)}>{index + 1 < session.length ? 'Siguiente' : 'Ver resumen'}</button>}
+        {!failed && !saved.unavailable && <button className={secondary} onClick={pause}>Pausar repaso</button>}
+      </div>
     </> : session.length ? <>
       <p>Has acertado {session.filter((r,i) => r.q.answer === answers[i]).length} de {session.length}.</p>
       {firstMiss ? <p>Empieza por <Related row={firstMiss} />. Explica qué pista te faltó antes de volver a intentarlo.</p>
-        : <p>Has acertado toda la serie. Vuelve en la fecha indicada en el cuaderno para comprobar qué recuerdas sin pistas.</p>}
+        : <p>Has acertado toda la serie. {allSpaced
+          ? 'Cada pregunta tiene dos aciertos espaciados. Prueba a explicar los conceptos con un ejemplo distinto.'
+          : 'Para comprobar qué recuerdas sin pistas, espera al próximo repaso de cada pregunta pendiente.'}</p>}
       {session.map((r,i) => <div key={r.q.id} className="space-y-2 border-t border-slate-600 pt-3">
         <strong>{answers[i] === r.q.answer ? 'Acierto' : answers[i] < 0 ? 'En blanco' : 'Por reforzar'} · {r.q.domain}</strong>
-        <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p><Related row={r} />
+        <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p>
+        <ReviewStatus mistake={currentMistake(r)} />
+        <Related row={r} />
       </div>)}
       <button className={primary} onClick={() => start([])}>Volver al cuaderno</button>
     </> : <>
@@ -218,7 +257,7 @@ function Notebook({ track, generation, questions }: {
       {visible.map(r => <article key={r.q.id} className="space-y-3 rounded-xl border border-slate-600 p-4">
         <p className="text-sm text-cyan-200">{r.q.domain} · {new Date(r.m.last).toLocaleDateString('es')} · {r.m.misses} {r.m.misses === 1 ? 'fallo' : 'fallos'} · {r.m.blanks} en blanco</p>
         <p lang={track === 'opo' ? 'es' : 'en'}>{md(r.q.prompt)}</p>
-        <p>{r.m.schedule.reps >= 2 ? 'Dos aciertos espaciados' : r.m.schedule.reps ? 'Un acierto espaciado' : r.m.immediate ? 'Acierto de práctica' : 'Por consolidar'} · Próximo repaso desde {new Date(Math.max(r.m.attempted + 86400000, new Date(r.m.schedule.due + 'T00:00:00').getTime())).toLocaleString('es', {dateStyle:'short',timeStyle:'short'})}</p>
+        <ReviewStatus mistake={r.m} />
         {!paused && <button className={secondary} onClick={() => start([r])}>Reintentar</button>}
         <details onToggle={event => {
           if (useStore.getState().resetGeneration !== generation) return;
@@ -229,11 +268,11 @@ function Notebook({ track, generation, questions }: {
             }
             return;
           }
-          if (!reveal(track, generation, r.m.id)) setFailed(true);
-          else {
-            if (filter === 'due') setReading(ids => [...ids, r.m.id]);
-            setList(notebook(track, generation));
-          }
+          const ok = reveal(track, generation, r.m.id);
+          setFailed(!ok);
+          setRetried(false);
+          if (filter === 'due') setReading(ids => [...ids, r.m.id]);
+          if (ok || hasNotebookDraft(track, generation)) setList(notebook(track, generation));
         }}><summary className="cursor-pointer py-2 text-cyan-300">Ver corrección</summary>
           {reading.includes(r.m.id) && <p className="mt-2 text-sm text-amber-200">Has visto la solución. Al cerrar, la pregunta saldrá de «Para hoy» y seguirá en «Por consolidar».</p>}
           <Solution row={r} chosen={r.m.chosen} />

@@ -375,8 +375,8 @@ export default function QuizEngine({
     setCombo(newCombo);
     if (immediateFeedback) setLastDelta(recordAnswer(ok, conf, { combo: newCombo }));
     else pendingAnswers.current.push({ ok, conf, combo: newCombo });
-    if (mode === 'quiz' && useStore.getState().resetGeneration === generationAtMount &&
-      !recordMistakes(useStore.getState().track, generationAtMount, [{ q, chosen }])) setSaveFailed(true);
+    if (mode === 'quiz' && useStore.getState().resetGeneration === generationAtMount)
+      setSaveFailed(!recordMistakes(useStore.getState().track, generationAtMount, [{ q, chosen }]));
     const rev = [...review, { q, chosen, ok }];
     setReview(rev);
     if (mode === 'exam' || placement) {

@@ -1,6 +1,6 @@
 import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { expect, it, vi, afterEach } from 'vitest';
-import { isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
+import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
 
 const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
@@ -85,4 +85,73 @@ it('rejects stale answers and reveals even before the tab processes a reset even
   expect(notebook('gcti',3)).toEqual([]);
   expect(recordMistakes('gcti',3,[{q,chosen:-1}])).toBe(true);
   expect(notebook('gcti',3)?.[0]).toMatchObject({blanks:1,misses:0});
+});
+
+function quota() {
+  const values = new Map<string,string>();
+  let full = false;
+  vi.stubGlobal('localStorage', {
+    getItem: (key:string) => values.get(key) ?? null,
+    setItem(key:string, value:string) {
+      if (full) throw new DOMException('Full', 'QuotaExceededError');
+      values.set(key, value);
+    },
+  });
+  return {values, fill: () => { full = true; }, restore: () => { full = false; }};
+}
+
+it('does not consolidate a just-revealed solution if the reveal failed to persist', () => {
+  const disk = quota();
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2026-01-01T10:00:00Z'));
+    recordMistakes('opo',0,[{q,chosen:0}]);
+    vi.setSystemTime(new Date('2026-01-03T10:00:00Z'));
+    recordMistakes('opo',0,[{q,chosen:1}]);
+    const prior = new Map(disk.values);
+    vi.setSystemTime(new Date('2026-01-06T10:00:00Z'));
+    disk.fill();
+    expect(reveal('opo',0,q.id)).toBe(false);
+    expect(disk.values).toEqual(prior);
+    expect(hasNotebookDraft('opo',0)).toBe(true);
+    expect(isReviewDue(notebook('opo',0)![0],Date.now(),'2026-01-06')).toBe(false);
+    expect(retryNotebook('opo',0)).toBe(false);
+    disk.restore();
+    expect(recordMistakes('opo',0,[{q,chosen:1}])).toBe(true);
+    expect(hasNotebookDraft('opo',0)).toBe(false);
+    expect(notebook('opo',0)?.[0]).toMatchObject({immediate:true,schedule:{reps:1}});
+    vi.setSystemTime(new Date('2026-01-07T10:00:00Z'));
+    recordMistakes('opo',0,[{q,chosen:1}]);
+    expect(notebook('opo',0)?.[0]).toMatchObject({immediate:false,schedule:{reps:2}});
+  } finally { vi.useRealTimers(); }
+});
+
+it('retries the bounded draft once without replaying mistakes or changing another track', () => {
+  const disk = quota();
+  disk.fill();
+  expect(recordMistakes('secplus',0,[{q,chosen:0},{q,chosen:-1}])).toBe(false);
+  expect(notebook('secplus',0)?.[0]).toMatchObject({misses:1,blanks:1,chosen:-1});
+  expect(notebook('opo',0)).toEqual([]);
+  expect(disk.values.size).toBe(0);
+  disk.restore();
+  expect(retryNotebook('secplus',0)).toBe(true);
+  expect(retryNotebook('secplus',0)).toBe(false);
+  expect(notebook('secplus',0)?.[0]).toMatchObject({misses:1,blanks:1});
+  expect(disk.values.size).toBe(1);
+});
+
+it('protects another tab and discards a draft across a profile reset', () => {
+  const disk = quota();
+  disk.fill();
+  recordMistakes('gcti',0,[{q,chosen:0}]);
+  const remote = JSON.stringify({generation:0,rows:[]});
+  disk.values.set('alertopolis-errors-v1-gcti',remote);
+  disk.restore();
+  expect(retryNotebook('gcti',0)).toBe(false);
+  expect(recordMistakes('gcti',0,[{q,chosen:-1}])).toBe(false);
+  expect(disk.values.get('alertopolis-errors-v1-gcti')).toBe(remote);
+  disk.values.set(PROFILE_RESET_STORAGE_KEY,'1');
+  expect(retryNotebook('gcti',0)).toBe(false);
+  expect(notebook('gcti',1)).toEqual([]);
+  expect(hasNotebookDraft('gcti',0)).toBe(false);
 });

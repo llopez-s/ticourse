@@ -1,5 +1,5 @@
 import { readReview } from '../lib/reviewSession';
-import { isReviewDue, notebook } from '../lib/notebook';
+import { hasNotebookDraft, isReviewDue, notebook } from '../lib/notebook';
 import { bookmarks } from '../lib/reading';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
@@ -305,6 +305,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
           {series && !continueSeries ? seriesLabel : 'Cuaderno de errores'}
           <span className="block text-slate-300">{pending
             ? `${pending.length} por consolidar · ${due} para hoy` : 'Almacenamiento no disponible'}</span>
+          {hasNotebookDraft(track.id, s.resetGeneration) && <span className="block text-amber-200">Cambios sin guardar en esta pestaña</span>}
           {!series && !!pending?.length && <span className="block text-xs text-slate-400">{pending.length === 1 ? 'Reintentar una pregunta' : `Repaso breve · hasta ${Math.min(3, pending.length)} preguntas`}</span>}
         </Link>
         <Link to={drill ? '/exam' : '/cards'} className="rounded-xl border border-ink-600 p-4 text-sm text-cyan-200 hover:bg-ink-800">
