@@ -137,6 +137,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Redes y ENS · Identidad corporativa | [#247](https://github.com/llopez-s/ticourse/pull/247) | [45325845](https://github.com/llopez-s/ticourse/commit/45325845) | [49207983812](https://github.com/llopez-s/ticourse/actions/runs/49207983812) |
 | Recuperación del quiz de lección | [#248](https://github.com/llopez-s/ticourse/pull/248) | [259797b4](https://github.com/llopez-s/ticourse/commit/259797b4) | [49210643532](https://github.com/llopez-s/ticourse/actions/runs/49210643532) |
 | Límites de la evidencia en Security+ | [#249](https://github.com/llopez-s/ticourse/pull/249) | [7765c6c9](https://github.com/llopez-s/ticourse/commit/7765c6c9) | [49211702088](https://github.com/llopez-s/ticourse/actions/runs/49211702088) |
+| Alcance de las fuentes en GCTI | [#250](https://github.com/llopez-s/ticourse/pull/250) | [1f2e2e57](https://github.com/llopez-s/ticourse/commit/1f2e2e57) | [49212530123](https://github.com/llopez-s/ticourse/actions/runs/49212530123) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -178,7 +179,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #250 hay 834 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #251 hay 835 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -214,7 +215,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #249 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #250 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -915,3 +916,12 @@ Se completaron los 68 recorridos en Pages de la PR #248. En el siguiente lote se
 La PR #249 pasó los 21 recorridos previstos en Pages. El siguiente lote completa las doce preguntas de s1m6. Por ejemplo, si el periodo que se quiere estudiar abarca 125 días y la fuente más antigua solo conserva 90, faltan unos 35 días. La corrección señala a qué fuentes y fechas se puede aplicar la conclusión. Se explican también los límites de los contadores de tráfico, la correlación de registros y la diferencia entre la hora de un evento y la de su recepción.
 
 GCTI alcanza 156 de 251 preguntas con razonamiento por alternativa. La primera sección pasa de 42 a 54 de 71. [Comparación en móvil](lectura-local/s1m6-review-390.png) · [Comparación en escritorio](lectura-local/s1m6-review-1366.png)
+
+
+## Consultar una corrección después de varios días
+
+Tras los siete recorridos publicados de s1m6, se reprodujo en los tres itinerarios un problema con la recuperación del quiz. Si el alumno volvía a ver una solución después de tres días y la repetía inmediatamente en el cuaderno, obtenía un acierto espaciado. Ahora ese acierto cuenta como práctica. Para que cuente como espaciado hay que dejar pasar al menos 24 horas desde la consulta y esperar la fecha de repaso. Se conserva cualquier acierto espaciado anterior.
+
+La corrección recuperada incluye este recordatorio. Al revisar los resultados del quiz de lección, el cuaderno también tiene en cuenta las soluciones que entran en pantalla. Abrir la lista no aplaza todas las preguntas. Se mantienen los fallos, las notas, la calibración y los XP. La aplicación no puede saber si el alumno leyó la respuesta ni medir su recuerdo real.
+
+[Corrección recuperada a 390 px](lectura-local/recall-390.png) · [Corrección a 1366 px](lectura-local/recall-1366.png)

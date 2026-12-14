@@ -1,6 +1,6 @@
 import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { expect, it, vi, afterEach } from 'vitest';
-import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, matches, notebook, reveal, recordMistakes, updateMistake } from './notebook';
+import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, matches, notebook, reveal, revealQuestions, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
 
 const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
@@ -154,4 +154,30 @@ it('protects another tab and discards a draft across a profile reset', () => {
   expect(retryNotebook('gcti',0)).toBe(false);
   expect(notebook('gcti',1)).toEqual([]);
   expect(hasNotebookDraft('gcti',0)).toBe(false);
+});
+
+it('postpones only matching visible solutions without regrading or backdating', () => {
+  const values = new Map<string,string>();
+  const setItem = vi.fn((k:string,v:string) => values.set(k,v));
+  vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem});
+  const other = {...q, id:'s1m1q2'};
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2026-03-01T10:00:00Z'));
+    recordMistakes('secplus',0,[{q,chosen:0},{q:other,chosen:-1}]);
+    const [first, second] = notebook('secplus',0)!;
+    vi.setSystemTime(new Date('2026-03-05T10:00:00Z'));
+    revealQuestions('secplus',0,[{...q,answer:0}]);
+    expect(setItem).toHaveBeenCalledTimes(1);
+    revealQuestions('secplus',0,[q]);
+    const now = Date.now();
+    const seen = {...first,attempted:now};
+    expect(notebook('secplus',0)).toEqual([seen,second]);
+    expect(updateMistake(seen,q,1,now+86400000-1,'2026-03-06')?.immediate).toBe(true);
+    expect(updateMistake(seen,q,1,now+86400000,'2026-03-06')?.schedule.reps).toBe(1);
+    vi.setSystemTime(now-60000);
+    revealQuestions('secplus',0,[q]);
+    expect(setItem).toHaveBeenCalledTimes(2);
+    expect(notebook('secplus',0)).toEqual([seen,second]);
+  } finally { vi.useRealTimers(); }
 });

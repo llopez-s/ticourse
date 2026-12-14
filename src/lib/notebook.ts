@@ -130,10 +130,24 @@ export function retryNotebook(track: TrackId, generation: number) {
 }
 
 export function reveal(track: TrackId, generation: number, id: string) {
+  return markSolutions(track, generation, m => m.id === id);
+}
+
+export function revealQuestions(track: TrackId, generation: number, questions: Question[]) {
+  return markSolutions(track, generation, m => questions.some(q => q.id === m.id && matches(m, q)));
+}
+
+function markSolutions(track: TrackId, generation: number, shown: (m: Mistake) => boolean) {
   const snapshot = read(track, generation);
   if (!snapshot) return false;
-  const rows = snapshot.rows.map(m => m.id === id ? { ...m, attempted: Date.now() } : m);
-  return write(track, {...snapshot, rows});
+  const now = Date.now();
+  let changed = false;
+  const rows = snapshot.rows.map(m => {
+    if (m.attempted >= now || !shown(m)) return m;
+    changed = true;
+    return { ...m, attempted: now };
+  });
+  return !changed || write(track, {...snapshot, rows});
 }
 
 export function recordMistakes(track: TrackId, generation: number, answers: {q: Question; chosen: number}[]) {

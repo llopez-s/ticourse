@@ -1,8 +1,8 @@
 import type { QuizStep } from '../lib/lessonDraft';
-import { recordMistakes, reviewPath } from '../lib/notebook';
+import { recordMistakes, reviewPath, revealQuestions } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Conf, Question } from '../lib/types';
+import type { Conf, Question, TrackId } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
 import { shuffle } from '../lib/util';
 import { fmtPoints, netScore, penaltyLabel, reviewRows } from '../lib/examScore';
@@ -30,6 +30,7 @@ export interface QuizResult {
 }
 
 interface Props {
+  lessonTrack?: TrackId;
   resume?: QuizStep;
   onStep?: (step: QuizStep) => void;
   questions: Question[];
@@ -51,7 +52,7 @@ const fmtTime = (s: number) =>
   `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default function QuizEngine({
-  resume, onStep,
+  lessonTrack, resume, onStep,
   questions,
   mode,
   adversary,
@@ -92,6 +93,51 @@ export default function QuizEngine({
       onStep({ idx, chosen, conf, submitted, review, combo });
   }, [onStep, idx, chosen, conf, submitted, review, combo, result, generationAtMount]);
 
+  const q = questions[idx];
+  // A restored correction is a new exposure, never another graded answer.
+  const recoveredAnswer = resume?.submitted && submitted && idx === resume.idx;
+  useLayoutEffect(() => {
+    if (!lessonTrack || mode !== 'quiz' || !submitted || result) return;
+    const shown = () => {
+      if (!document.hidden && !revealQuestions(lessonTrack, generationAtMount, [q]))
+        setSaveFailed(true);
+    };
+    if (recoveredAnswer) shown();
+    document.addEventListener('visibilitychange', shown);
+    return () => document.removeEventListener('visibilitychange', shown);
+  }, [lessonTrack, mode, submitted, result, recoveredAnswer, generationAtMount, q]);
+
+  // A paused attempt can span days. Only solutions brought into view in the
+  // final review should postpone recall, not every earlier answer in the quiz.
+  const solutions = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!lessonTrack || !result || mode !== 'quiz' || !solutions.current || typeof IntersectionObserver === 'undefined') return;
+    const visible = new Set<string>();
+    const mark = (ids: Set<string>) => {
+      if (document.hidden || !ids.size) return;
+      const seen = questions.filter(question => ids.has(question.id));
+      if (!revealQuestions(lessonTrack, generationAtMount, seen)) setSaveFailed(true);
+    };
+    const observer = new IntersectionObserver(entries => {
+      const shown = new Set<string>();
+      for (const entry of entries) {
+        const id = (entry.target as HTMLElement).dataset.solution!;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          visible.add(id);
+          shown.add(id);
+        } else visible.delete(id);
+      }
+      mark(shown);
+    }, { threshold: 0.5 });
+    solutions.current.querySelectorAll('[data-solution]').forEach(node => observer.observe(node));
+    const onReturn = () => mark(visible);
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onReturn);
+    };
+  }, [lessonTrack, mode, result, questions, missedOnly, generationAtMount]);
+
   // XP, achievements and the combo counter would reveal correct answers during
   // a blind assessment. Credit submitted answers when the attempt ends or exits.
   const creditAnswers = useCallback(() => {
@@ -130,7 +176,6 @@ export default function QuizEngine({
     [questions, mode, attemptSeed],
   );
 
-  const q = questions[idx];
   const total = questions.length;
   const correctCount = review.filter((r) => r.ok).length;
   const allowedWrong = total - Math.ceil(total * 0.8);
@@ -326,7 +371,7 @@ export default function QuizEngine({
             </span>
           </div>
         )}
-        <div className="space-y-3">
+        <div className="space-y-3" ref={solutions}>
           {rows.map(({ answer: r, number }) => (
             <div
               key={r.q.id}
@@ -348,7 +393,7 @@ export default function QuizEngine({
                   {r.chosen >= 0 ? <span lang={questionLang(r.q)}>{md(r.q.choices[r.chosen])}</span> : '(en blanco)'}
                 </div>
               )}
-              <div className="text-xs text-emerald-300">
+              <div className="text-xs text-emerald-300" data-solution={mode === 'quiz' ? r.q.id : undefined}>
                 Correcta: <span lang={questionLang(r.q)}>{md(r.q.choices[r.q.answer])}</span>
               </div>
               <div className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -576,7 +621,7 @@ export default function QuizEngine({
             tabIndex={-1}
             role="group"
             aria-labelledby="answer-verdict"
-            aria-describedby="answer-reason"
+            aria-describedby={recoveredAnswer ? 'recall-notice answer-reason' : 'answer-reason'}
             className={`scroll-mt-32 animate-pop-in mt-4 rounded-lg border px-4 py-3 text-sm ${
               chosen === q.answer
                 ? 'border-emerald-500/40 bg-emerald-950/30'
@@ -593,6 +638,9 @@ export default function QuizEngine({
                 </span>
               )}
             </div>
+            {recoveredAnswer && <div id="recall-notice" className="mb-2 text-slate-200">
+              Has vuelto a ver la solución. Si la pregunta está pendiente en el cuaderno, espera al menos 24 horas y respeta la fecha de repaso para que el acierto cuente como espaciado.
+            </div>}
             <div id="answer-reason">
               {chosen !== q.answer && (
                 <p className="mb-2 text-emerald-200">Correcta: <span lang={questionLang(q)}>{md(q.choices[q.answer])}</span></p>

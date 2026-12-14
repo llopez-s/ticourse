@@ -1,7 +1,7 @@
 import { lessonDraft, type QuizStep } from '../lib/lessonDraft';
 import { lazy, useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { moduleById, sectionById } from '../data/courseProgress';
+import { moduleById, sectionById, trackOf } from '../data/courseProgress';
 import loaders from 'virtual:course-quiz-loaders';
 import type { CatalogModule } from '../data/courseCatalog';
 import type { Question } from '../lib/types';
@@ -70,6 +70,7 @@ function Quiz({ mod, bank }: { mod: CatalogModule; bank: Question[] }) {
       )}
       {failed && <p role="status">No se puede guardar este intento en la pestaña. Si recargas, podrías perder respuestas.</p>}
       <QuizEngine
+        lessonTrack={trackOf(mod.sectionId)}
         resume={resume?.step}
         onStep={save}
         key={attempt}
