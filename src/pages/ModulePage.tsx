@@ -26,6 +26,12 @@ export default function ModulePage({ mod, content }: { mod: CatalogModule; conte
     [content],
   );
 
+  // Long lessons get a way to jump to a section; the target is focused and outlined on arrival.
+  const headings = useMemo(
+    () => content.blocks.flatMap((b, index) => b.t === 'h' ? [{ index, text: b.text }] : []),
+    [content],
+  );
+
   const section = sectionById(mod.sectionId);
   const completed = !!lessons[mod.id];
   const convalidated = !completed && exemptActive({ exempt }, mod.id);
@@ -69,6 +75,25 @@ export default function ModulePage({ mod, content }: { mod: CatalogModule; conte
               ))}
             </ul>
           </Panel>
+
+          {headings.length >= 4 && (
+            <details className="mb-6 rounded-xl border border-ink-700 bg-ink-900 px-4" data-lesson-contents>
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-slate-100">
+                En esta lección · {headings.length} apartados
+              </summary>
+              <nav aria-label="Apartados de la lección">
+                <ol className="mb-3 list-decimal pl-5 text-sm marker:text-slate-500">
+                  {headings.map(h => (
+                    <li key={h.index}>
+                      <Link replace to={`/learn/${mod.id}?block=${h.index}`} className="inline-flex min-h-11 items-center text-cyan-300 underline">
+                        {h.text}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
 
           {convalidated && (
             <Panel className="mb-6 border-cyan-500/40 bg-cyan-950/20 text-sm text-cyan-100">
