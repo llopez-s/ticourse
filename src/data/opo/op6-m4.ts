@@ -316,8 +316,14 @@ export const OP6_M4: Module = {
         'Notificarlo al CCN-CERT como incidente de seguridad',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Se audita el sistema modificado. Para calcular la siguiente ordinaria se toma como referencia la realización de la extraordinaria, aunque la última ordinaria sea reciente.',
+        'Restar ocho meses a veinticuatro da dieciséis. La cuenta sería útil si siguiera vigente el calendario anterior, pero omite el cambio que obliga a revisar el sistema.',
+        'La extensión de tres meses está prevista ante impedimentos de fuerza mayor ajenos a la entidad. La integración prevista de una plataforma no acredita por sí sola tal impedimento.',
+        'Un cambio de arquitectura puede exigir revisar las medidas sin que se haya producido un incidente. El caso plantea cómo verificar la nueva configuración del sistema.',
+      ],
       explain:
-        'Una modificación sustancial obliga a una auditoría extraordinaria, y el artículo 31 dice que esta reinicia el cómputo de los dos años. Esperar a la ordinaria tienta porque el sistema está dentro de plazo, pero el plazo de dos años no cubre los cambios sustanciales. La prórroga solo cabe por fuerza mayor, y un cambio planificado no es un incidente.',
+        'El artículo 31.1 pide valorar si la modificación sustancial puede repercutir en las medidas de seguridad exigidas. El caso presupone esa repercusión al integrar la plataforma. En un expediente real habría que justificarla, pues la mera novedad de una aplicación no basta.',
     },
     {
       id: 'op6m4q4',
@@ -331,8 +337,14 @@ export const OP6_M4: Module = {
         'Comunicar el resultado al CCN mediante la herramienta INES en 72 horas',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La comprobación extraordinaria de las medidas correctoras corresponde al dictamen desfavorable que no puede resolverse mediante un plan. Aquí la instrucción sí admite esa vía.',
+        'Esperar a la próxima ordinaria dejaría a la certificadora sin una propuesta que evaluar en el plazo intermedio que establece la instrucción.',
+        'La entidad titular tiene como máximo un mes para presentar el plan a la certificadora. El plazo se refiere a esa entrega y no fija una fecha común para terminar todas las acciones.',
+        'INES recoge información sobre el estado de la seguridad. Una comunicación por esa herramienta no entrega a la certificadora el plan sobre los hallazgos de esta auditoría.',
+      ],
       explain:
-        'La ITS de Auditoría da un mes como máximo para presentar el Plan de Acciones Correctivas cuando el dictamen es favorable con no conformidades. La auditoría extraordinaria en seis meses es la consecuencia del dictamen desfavorable, que es lo que se confunde. INES es la herramienta del informe del estado de la seguridad, no de las auditorías.',
+        'Lee el dictamen completo. La palabra favorable no borra los hallazgos. Identifica qué documento se entrega, a quién y en qué plazo. Presentar una propuesta de corrección y haber resuelto todos los hallazgos son hitos diferentes.',
     },
     {
       id: 'op6m4q5',
@@ -346,8 +358,14 @@ export const OP6_M4: Module = {
         'Solo se presenta cuando la auditoría ordinaria tiene un dictamen desfavorable',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Dos años es la referencia ordinaria de auditoría. Aquí se pide la comunicación periódica de indicadores y la herramienta prevista para ella es INES.',
+        'La instrucción atribuye la comunicación mediante INES al responsable de seguridad o a quien este delegue. Debe realizarse al menos una vez al año, aunque no haya incidentes.',
+        'Las incidencias son solo una parte de la situación de un sistema. Las entidades también aportan información sobre sus propias variables de seguridad.',
+        'Un dictamen adverso puede motivar correcciones, pero el seguimiento del estado de seguridad incluye también entidades con resultados favorables.',
+      ],
       explain:
-        'La ITS de Informe del Estado de la Seguridad encarga al responsable de la seguridad comunicar, al menos con carácter anual, el estado de las principales variables mediante INES. La primera opción tienta porque mezcla piezas reales de otros procedimientos: los dos años son de la auditoría, LUCIA es la herramienta de notificación de incidentes, y el artículo 32 no fija ninguna periodicidad.',
+        'Separa el informe general de los datos que lo alimentan. El artículo 32 describe cómo se coordina la recogida y consolidación. La instrucción técnica concreta quién comunica los datos de cada entidad, por qué medio y con qué frecuencia mínima.',
     },
     {
       id: 'op6m4q6',
@@ -361,8 +379,14 @@ export const OP6_M4: Module = {
         'En el momento en que se produzca',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Un plazo de 72 horas daría margen para demorar el primer aviso. El apartado que rige esta comunicación al CCN exige actuar desde el primer momento.',
+        'La lista incluye tres niveles. ALTO ya está dentro del grupo obligatorio aunque aún haya otros dos niveles de mayor impacto.',
+        'La posibilidad de ampliar información después del aviso no convierte esa secuencia de plazos en la regla del apartado IV.3. El ejercicio tampoco sitúa al Consorcio en el régimen de operadores esenciales.',
+        'El impacto ALTO activa la comunicación inmediata. No se espera a cerrar la investigación para efectuar el aviso exigido por esta instrucción.',
+      ],
       explain:
-        'El artículo 33.2 obliga a las entidades del sector público a notificar al CCN los incidentes de impacto significativo «de acuerdo con la correspondiente Instrucción Técnica de Seguridad». La ITS de Notificación (apartado IV) considera significativos los niveles ALTO, MUY ALTO y CRÍTICO y exige notificarlos al CCN «en el momento en que se produzcan». Las 72 horas son el plazo del RGPD para la autoridad de control (y el de NIS2 para la notificación del incidente). Los plazos de 24/48 horas y 20 días son del anexo del RD 43/2021 para el nivel CRÍTICO y obligan a OSE y PSD, no al Consorcio.',
+        'Subraya el destinatario y la instrucción citada. El supuesto trata de una entidad pública que comunica al CCN un incidente ya clasificado. Para resolverlo hay que aplicar el umbral y el momento del apartado IV.3 de la ITS de Notificación.',
     },
     {
       id: 'op6m4q7',
@@ -376,8 +400,14 @@ export const OP6_M4: Module = {
         'Al ESPDEF-CERT',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El apartado 7 sitúa a INCIBE-CERT como primer destinatario para la prestadora privada. Este equipo lo traslada inmediatamente al CCN-CERT, que también recibe la información.',
+        'El Consorcio tiene obligaciones propias como entidad pública. Trasladar sin más su vía de comunicación a la contratista pasa por alto el apartado específico para proveedores privados.',
+        'La naturaleza privada de la empresa no demuestra que haya una brecha de datos personales. Si la hubiera, se valorarían además las obligaciones correspondientes de protección de datos.',
+        'El artículo contempla la intervención de Defensa bajo condiciones específicas de impacto en ese ámbito. El mantenimiento de oficinas comarcales no aporta ese dato.',
+      ],
       explain:
-        'El artículo 33.7 dirige a las entidades privadas que prestan servicios al sector público hacia el INCIBE-CERT, que lo traslada al CCN-CERT. Notificar directamente al CCN-CERT tienta porque el servicio es del Consorcio, pero esa vía es la de las propias entidades públicas (art. 33.2). La AEPD solo entra si hay datos personales, y el ESPDEF-CERT es el equipo de referencia de Defensa.',
+        'En el artículo 33 hay que identificar quién comunica. El servicio beneficia a una entidad pública, pero la pregunta se refiere a la empresa privada que lo presta. Dibuja el recorrido del aviso desde esa empresa.',
     },
     {
       id: 'op6m4q8',

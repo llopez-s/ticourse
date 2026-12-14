@@ -334,8 +334,14 @@ export const OP6_M6: Module = {
         'Con la periodicidad que fija el artículo 32 del real decreto, que es trimestral',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Una comunicación anual alcanza el mínimo. La expresión «al menos» permite actualizar los datos con más frecuencia si la organización lo necesita.',
+        'Una entidad que enviara datos solo en las auditorías ordinarias bienales podría dejar un año sin comunicar sus variables. Cada obligación tiene su calendario.',
+        'Un envío semestral cubriría el mínimo con dos comunicaciones por año. La pregunta pide la frecuencia menos exigente que permite la instrucción.',
+        'El artículo 32 ordena la recogida y el tratamiento de la información. Atribuirle una frecuencia trimestral confunde un posible calendario de gestión con el mínimo de la instrucción.',
+      ],
       explain:
-        'La ITS (apartado III.2) obliga a comunicarlo «al menos con carácter anual», y la medida op.mon.2 habla del «informe anual requerido por el artículo 32». Los dos años son el plazo de la auditoría ordinaria (art. 31), no del informe. Y el artículo 32 no fija ninguna periodicidad, ni trimestral ni otra.',
+        'Localiza la acción que se repite. Aquí se comunican variables del estado de la seguridad. Para su frecuencia mínima consulta el apartado III.2 de la instrucción de informe del estado, aunque la entidad tenga otros calendarios internos.',
     },
     {
       id: 'op6m6q4',
@@ -349,8 +355,14 @@ export const OP6_M6: Module = {
         'org.4, que incluye la utilización de servicios de terceros bajo contrato o convenio',
       ],
       answer: 3,
+      choiceExplanations: [
+        'La política asigna responsabilidades y fija el marco general. No equivale al permiso particular para incorporar una plataforma al centro.',
+        'Un procedimiento puede explicar quién tramita la solicitud y cómo hacerlo. Incluso con el procedimiento escrito puede faltar la decisión sobre este servicio.',
+        'La normativa puede indicar qué usos están permitidos a docentes y alumnos. Aquí se pregunta por el acto previo que habilita el servicio para el centro.',
+        'El punto org.4.8 incluye expresamente el uso de servicios de terceros. La existencia de un contrato identifica el supuesto que debe pasar por el proceso de autorización.',
+      ],
       explain:
-        'org.4.8 incluye en el proceso formal de autorizaciones la «utilización de servicios de terceros, bajo contrato o convenio, concesión, encargo, etc.». La normativa (org.2) y los procedimientos (org.3) regularán después cómo se usa la plataforma, pero el permiso previo para que entre en el sistema es el proceso de autorización.',
+        'Imagina que la plataforma ya se ha contratado y hay un manual de uso. Todavía queda decidir si puede incorporarse al sistema. La pista del caso es que debe existir una decisión formal antes de utilizar el servicio externo.',
     },
     {
       id: 'op6m6q5',
@@ -364,8 +376,14 @@ export const OP6_M6: Module = {
         'El delegado de protección de datos',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Informática puede aportar inventarios y datos de operación. Disponer de esos datos no atribuye automáticamente a su jefatura la comunicación institucional.',
+        'La Unidad de Seguridad de la Información ejerce la función de responsable de seguridad. La instrucción permite delegar el envío por INES, pero no se menciona que lo haya hecho.',
+        'La Gerencia decide sobre las necesidades de protección de la información. Esa función difiere de comunicar las variables del estado de seguridad de los sistemas.',
+        'El delegado de protección de datos puede asesorar cuando se trata información personal. Su nombramiento no implica una delegación para realizar el envío de INES.',
+      ],
       explain:
-        'La ITS de Informe del Estado (apartado III.3) atribuye la comunicación al responsable de la seguridad, mediante INES, y en el Consorcio ese papel lo tiene la Unidad de Seguridad de la Información. El responsable del sistema tienta porque gestiona la operación y tiene muchos de los datos, pero no es quien informa. El DPD asesora en protección de datos, no en el estado del ENS.',
+        'Resuelve el caso en dos pasos. Busca en el apartado III.3 de la instrucción el papel encargado del envío y después consulta a qué unidad lo asigna el Consorcio. El supuesto no indica una delegación concreta.',
     },
     {
       id: 'op6m6q6',
@@ -378,8 +396,14 @@ export const OP6_M6: Module = {
         'La 27002:2022 sustituyó a la 27001, que dejó de estar vigente en 2022',
       ],
       answer: 0,
+      choiceExplanations: [
+        'ISO/IEC 27001 contiene los requisitos frente a los que se puede certificar el sistema de gestión. ISO/IEC 27002 ofrece orientación sobre controles que pueden apoyar ese trabajo.',
+        'La guía con más detalle de controles puede parecer la mejor lista para certificar. La certificación del sistema de gestión evalúa además cuestiones como liderazgo, planificación y mejora, recogidas en 27001.',
+        'Que el ENS y las normas ISO compartan prácticas no convierte ambas publicaciones en una doble certificación obligatoria. El cumplimiento del ENS se evalúa con arreglo a su propio marco.',
+        'El año identifica la edición de cada documento. Son dos referencias complementarias con propósitos distintos, de modo que publicar una nueva edición de la guía no retira la norma de requisitos.',
+      ],
       explain:
-        'La 27001 da los requisitos del SGSI, que es lo que se certifica, y la 27002 orienta sobre los controles. Intercambiarlas es el error típico. El RD 311/2022 no menciona ninguna norma ISO, así que no las hace obligatorias: son voluntarias. Y cada una sustituyó a su propia edición de 2013, no la una a la otra.',
+        'Identifica qué quiere hacer la organización. Si va a demostrar que su sistema de gestión cumple requisitos, necesita una referencia de evaluación. Si quiere entender cómo implantar un control, le interesa una guía de aplicación.',
     },
     {
       id: 'op6m6q7',
