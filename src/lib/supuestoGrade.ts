@@ -92,6 +92,8 @@ export interface SupuestoRun {
   startedAt: string;
   finishedAt?: string;
   phaseIndex: number;
+  /** Last submitted practice phase while its locked correction is open. */
+  reviewingPhase?: string;
   /** Ids of submitted phases, in order. */
   submitted: string[];
   answers: Record<string, TaskAnswer>;

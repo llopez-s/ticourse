@@ -11,10 +11,11 @@ export function submitPhase(s: Supuesto, run: SupuestoRun, now: Date = new Date(
   const phase = s.phases[run.phaseIndex];
   if (!phase || run.finishedAt !== undefined || run.submitted.includes(phase.id)) return run;
   const submitted = [...run.submitted, phase.id];
+  const next = run.mode === 'practice' ? { ...run, reviewingPhase: phase.id } : run;
   const last = run.phaseIndex >= s.phases.length - 1;
   return last
-    ? { ...run, submitted, finishedAt: now.toISOString() }
-    : { ...run, submitted, phaseIndex: run.phaseIndex + 1 };
+    ? { ...next, submitted, finishedAt: now.toISOString() }
+    : { ...next, submitted, phaseIndex: run.phaseIndex + 1 };
 }
 
 /** Records that a task's hint was seen (once). Exam mode has no hints. */
@@ -41,4 +42,18 @@ export function newDocIds(s: Supuesto, run: SupuestoRun): string[] {
     submitted: run.submitted.filter((id) => id !== prevPhase),
   }).map((d) => d.id);
   return visibleDocs(s, run).map((d) => d.id).filter((id) => !before.includes(id));
+}
+
+// Old workbooks without a marker keep the phase they originally resumed on.
+export function reviewIndex(s: Supuesto, run: SupuestoRun): number | null {
+  if (run.mode !== 'practice' || !run.reviewingPhase || run.selfDone || run.recorded) return null;
+  const index = run.finishedAt === undefined ? run.phaseIndex - 1 : s.phases.length - 1;
+  return s.phases[index]?.id === run.reviewingPhase && run.submitted.at(-1) === run.reviewingPhase
+    ? index : null;
+}
+
+export function closeReview(run: SupuestoRun): SupuestoRun {
+  if (!run.reviewingPhase) return run;
+  const { reviewingPhase: _reviewingPhase, ...next } = run;
+  return next;
 }

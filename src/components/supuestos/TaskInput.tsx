@@ -127,9 +127,9 @@ export default function TaskInput({ task, value, onChange, docs, disabled }: {
       const a = asRecord(value);
       const set = (key: string, v: string) => onChange({ ...a, [key]: v });
       return (
-        <fieldset disabled={disabled} className="min-w-0">
+        <fieldset className="min-w-0">
           {legend}
-          <div className="overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label="Tabla de respuestas" className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-cyan-400">
             <table className="w-full min-w-[32rem] border-collapse text-sm">
               <thead>
                 <tr>
@@ -147,7 +147,7 @@ export default function TaskInput({ task, value, onChange, docs, disabled }: {
                       const key = r.id + '.' + f.id;
                       return (
                         <td key={f.id} className="p-2">
-                          <select
+                          <select disabled={disabled}
                             aria-label={r.label + ': ' + f.label}
                             value={a[key] ?? ''}
                             onChange={(e) => set(key, e.target.value)}

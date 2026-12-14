@@ -14,7 +14,7 @@ export default function SelfAssessment({ s, run, onToggle, onDone }: {
   const written = s.phases.flatMap((p) => p.tasks).filter((t): t is Written => t.kind === 'written');
   return (
     <section aria-labelledby="self-title" className="rounded-xl border border-cyan-500/30 bg-ink-900 p-5">
-      <h2 id="self-title" className="text-lg font-bold text-slate-50">Autoevaluación</h2>
+      <h2 tabIndex={-1} id="self-title" className="text-lg font-bold text-slate-50">Autoevaluación</h2>
       <p className="mt-1 text-sm text-slate-400">
         Las respuestas redactadas no se corrigen solas. Compara la tuya con la respuesta modelo y marca, con honestidad,
         los criterios que cumple. Cada criterio suma sus puntos a la nota.

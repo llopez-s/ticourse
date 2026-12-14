@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { metaOf, type Supuesto } from './supuesto';
 import { freshRun } from './supuestoGrade';
-import { applyHint, needsSelfAssessment, newDocIds, submitPhase, workspaceIdentity } from './supuestoFlow';
+import { closeReview, reviewIndex, applyHint, needsSelfAssessment, newDocIds, submitPhase, workspaceIdentity } from './supuestoFlow';
 
 // Local fixture: four phases, a document gated by f2 and one written task.
 const task = (id: string) => ({
@@ -100,5 +100,30 @@ describe('newDocIds', () => {
     expect(newDocIds(s, run)).toEqual([]);
     run = submitPhase(s, run);
     expect(newDocIds(s, run)).toEqual(['d-acta']);
+  });
+});
+
+describe('practice corrections in the local case workbook', () => {
+  it('restores a locked review without submitting again and clears it on advance', () => {
+    const run = submitPhase(s, freshRun('practice', t0));
+    const saved = JSON.parse(JSON.stringify(run));
+    expect(reviewIndex(s, saved)).toBe(0);
+    expect(closeReview(saved)).toEqual({...freshRun('practice',t0),phaseIndex:1,submitted:['f1']});
+    expect(reviewIndex(s,closeReview(saved))).toBeNull();
+    expect(reviewIndex(s,{...saved,reviewingPhase:'f2'})).toBeNull();
+    expect(reviewIndex(s,{...saved,submitted:[]})).toBeNull();
+  });
+  it('restores the last correction before self-assessment without changing the finish time', () => {
+    let run = freshRun('practice',t0);
+    run = s.phases.reduce(current => submitPhase(s, closeReview(current), t0), run);
+    expect(reviewIndex(s,run)).toBe(3);
+    expect(reviewIndex(s,{...run,recorded:true})).toBeNull();
+    expect(reviewIndex(s,{...run,selfDone:true})).toBeNull();
+    expect(closeReview(run).finishedAt).toEqual(run.finishedAt);
+  });
+  it('never restores a solution in a timed case, even if a marker exists', () => {
+    const exam = submitPhase(s, freshRun('exam',t0));
+    expect(exam.reviewingPhase).toBeUndefined();
+    expect(reviewIndex(s,{...exam,reviewingPhase:'f1'})).toBeNull();
   });
 });
