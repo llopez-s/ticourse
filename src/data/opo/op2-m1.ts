@@ -289,8 +289,14 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'Que hay que convertir DIST1 y DIST2 en conmutadores de capa 2 para que el núcleo haga todo el encaminamiento',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Las funciones de acceso, distribución y núcleo pueden organizarse en dos niveles físicos. Compartir equipo para dos funciones mantiene la jerarquía del diseño.',
+        'El bloque actual puede asumir también la función de núcleo. Al unir al menos tres distribuciones, Cisco aconseja valorar un núcleo separado. Es un criterio de diseño que debe contrastarse con el crecimiento y la capacidad previstos.',
+        'La planta conecta a los usuarios. Que allí se origine mucho tráfico no convierte a cada equipo de acceso en un buen punto para interconectar las distribuciones del campus.',
+        'La distribución puede seguir encaminando entre las VLAN de su bloque aunque se añada un núcleo. Centralizar ese trabajo obligaría a transportar tráfico local fuera del bloque sin una razón indicada en el caso.',
+      ],
       explain:
-        'La guía de Cisco presenta el diseño de dos niveles (núcleo colapsado) como adecuado para LAN pequeñas y recomienda núcleo dedicado cuando hay **al menos tres** distribuciones; la sede tiene un único bloque de distribución. Decir que sin núcleo el modelo no vale es el error tentador: la propia guía admite que un edificio se apañe con acceso y distribución. Pasar la distribución a capa 2 rompería la frontera capa 2 / capa 3 y agrandaría los dominios de fallo.',
+        'Cuenta bloques de distribución, no equipos. DIST1 y DIST2 forman una pareja que atiende al mismo bloque. Para decidir si separas el núcleo, dibuja primero qué bloques tendría que interconectar y qué capacidad necesitarían.',
     },
     {
       choiceExplanations: [
@@ -326,8 +332,14 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'Las que fija la RFC 7938 para cualquier red: N/M en todos los tramos',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Los ejemplos de Cisco llegan a 20:1 en acceso y a 4:1 hacia el núcleo. El segundo tramo concentra tráfico de varios grupos y el ejemplo le reserva más capacidad relativa.',
+        'Los dos cocientes aparecen en la guía, pero al invertirlos se concede menos capacidad relativa justo al tramo que agrega las distribuciones.',
+        'Una relación 1:1 puede ser apropiada cuando se necesita transmitir a plena carga simultáneamente. Con demanda intermitente, dimensionar según el uso previsto permite compartir capacidad.',
+        'La expresión N/M ayuda a calcular el cociente de puertos de igual velocidad en la topología de centro de datos de la RFC 7938. La pregunta solicita valores observados en campus, no la fórmula.',
+      ],
       explain:
-        'La guía de Cisco (valor del fabricante, no norma) habla de hasta **20:1** en el acceso y hasta **4:1** entre distribución y núcleo: cuanto más arriba, menos sobresuscripción, porque cada enlace agrega más usuarios. Invertir las cifras es la trampa. La RFC 7938 da la fórmula N/M para un Clos de CPD, no unos valores para un campus, y la sobresuscripción es una decisión consciente, no un error.',
+        'Lee la relación como capacidad agregada de bajada dividida por capacidad de subida. Si 200 Gbit/s de acceso comparten 10 Gbit/s de subida, el cociente es 20. Que ese diseño baste depende de cuántos usuarios transmitan simultáneamente.',
     },
     {
       choiceExplanations: [
@@ -385,8 +397,14 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'Agrupar con LACP los enlaces del contratista para que no compartan troncal',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El identificador distingue las VLAN. Un número más alto no establece una frontera de encaminamiento ni una prioridad de aislamiento.',
+        'Una VRF proporciona una tabla independiente para la red del contratista. Para mantener la separación también hay que controlar qué rutas se intercambian entre tablas. La separación no garantiza inmunidad ante cualquier error de configuración.',
+        'El árbol de expansión evita bucles entre puentes. Un camino de capa 3 entre dos interfaces podría seguir funcionando aunque el árbol esté perfectamente calculado.',
+        'LACP agrupa enlaces para ofrecer capacidad y redundancia. Que las redes utilicen cables distintos no cambia por sí mismo la tabla que consulta el encaminador.',
+      ],
       explain:
-        'Con las SVI en la misma tabla de rutas, el conmutador encamina entre esas VLAN en cuanto no hay un filtro: la VLAN separa la difusión, no el encaminamiento. Una **VRF** da a la red del contratista su propia tabla de rutas y de reenvío (la idea de la RFC 4364 §3), de modo que no ve las rutas internas aunque comparta el equipo. Cambiar el número de VLAN no cambia nada, y el árbol de expansión y LACP resuelven bucles y capacidad, no aislamiento.',
+        'Localiza el recurso que aún comparten las redes. Las VLAN ya separan la difusión, pero las interfaces virtuales consultan una tabla de rutas común. La decisión solicitada afecta a la capa de red.',
     },
     {
       id: 'op2m1q8',
@@ -400,8 +418,14 @@ Relación = 48 / 40 = 1,2  →  1,2:1`,
         'Se exige en BÁSICA y MEDIA, y en ALTA se sustituye por la medida de perímetro seguro',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La fila de perímetro seguro se aplica en las tres categorías. La de separación de flujos tiene una progresión propia, por lo que copiar la fila de perímetro altera el resultado.',
+        'R2 junto con R4 es una combinación admisible en ALTA, pero también se puede elegir R3 junto con R4. Además, la tabla ya exige separación en MEDIA.',
+        'En BÁSICA la fila no se activa. En MEDIA se elige entre R1, R2 y R3. En ALTA desaparece la posibilidad de elegir R1 y se añade R4 a la alternativa elegida entre R2 y R3.',
+        'Las medidas mp.com.1 y mp.com.4 tienen filas distintas. En ALTA coinciden ambas obligaciones, de modo que implantar la de perímetro no elimina la de separación.',
+      ],
       explain:
-        'Según la tabla de aplicación del RD 311/2022, `mp.com.4` es **n.a.** en BÁSICA, **+ [R1 o R2 o R3]** en MEDIA y **+ [R2 o R3] + R4** en ALTA. «Solo en ALTA» tienta porque en BÁSICA no aplica, pero olvida que en MEDIA ya se exige. La que aplica en todas las categorías es `mp.com.1` «Perímetro seguro», que no sustituye a esta.',
+        'Busca la fila mp.com.4 en el anexo II del ENS. La columna de referencia dice Categoría. Lee las alternativas entre corchetes como una elección y suma el refuerzo que aparezca fuera de ellos.',
     },
   ],
 };

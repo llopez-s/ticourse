@@ -300,8 +300,14 @@ export const OP2_M3: Module = {
         'Solo el intercambio IKE_SA_INIT, que va en claro',
       ],
       answer: 1,
+      choiceExplanations: [
+        'El trayecto entre el cliente y la pasarela es precisamente el que cubre la VPN de acceso remoto. Son los dos extremos del túnel descrito.',
+        'La pasarela retira la protección de este túnel antes de reenviar el tráfico a la red interior. Ese tramo puede tener otras protecciones, pero no las hereda de la VPN que ya terminó.',
+        'Una protección hasta el propio servidor sería posible si este fuera el extremo de la asociación. En la arquitectura del supuesto el extremo es la pasarela.',
+        'El intercambio inicial es una fase de la negociación, no un tramo de la ruta. La pregunta trata de los paquetes de la aplicación una vez establecido el túnel.',
+      ],
       explain:
-        'La SP 800-77r1 §2.4.2 describe la VPN entre el equipo del usuario y la pasarela, y señala que no protege el tramo entre la pasarela y los servidores interiores. El tramo equipo–pasarela es justo el que cifra. La tercera opción tienta porque se piensa en la VPN como cifrado total, pero termina en la pasarela.',
+        'Dibuja tres puntos, el equipo remoto, la pasarela y el servidor. Marca dónde empieza y termina la asociación de IPsec. Que una aplicación use además su propio cifrado es una cuestión distinta.',
     },
     {
       id: 'op2m3q2',
@@ -315,8 +321,14 @@ export const OP2_M3: Module = {
         '2: EAP va entero dentro de IKE_SA_INIT',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Hay dos mensajes de inicio y tres parejas de autenticación. La suma 2 + 3 × 2 da ocho mensajes. La última pareja completa la autenticación después del éxito de EAP.',
+        'Cuatro mensajes bastan para un ejemplo sencillo con una sola pareja de autenticación. En el diagrama con EAP todavía quedan comunicaciones después de la primera respuesta de IKE_AUTH.',
+        'Un aviso de cookie puede añadir un reintento al inicio. Esa circunstancia es independiente de las rondas EAP que se están contando en este ejemplo.',
+        'Los dos primeros mensajes permiten preparar la protección del intercambio posterior. En el diagrama, la primera aparición de EAP está en una respuesta de autenticación.',
+      ],
       explain:
-        'La RFC 7296 §2.16 da 8 mensajes en el ejemplo mínimo con EAP (IKE_SA_INIT ×1 e IKE_AUTH ×3). Cuatro es el intercambio inicial sin EAP y seis el caso con COOKIE: ambos tientan porque también son cifras de la RFC. EAP va en IKE_AUTH, no en IKE_SA_INIT.',
+        'En el diagrama de la sección 2.16 de la RFC 7296 cuenta las flechas, no los renglones que ocupa cada mensaje. El ejemplo utiliza un método EAP mínimo. Otros métodos pueden necesitar más rondas.',
     },
     {
       id: 'op2m3q3',
@@ -329,8 +341,14 @@ export const OP2_M3: Module = {
         'DTLS 1.3 adapta TLS 1.3 a datagramas sobre UDP y no existe DTLS 1.1',
       ],
       answer: 3,
+      choiceExplanations: [
+        'TCP ofrece un flujo ordenado de bytes. Es una asociación habitual con TLS, pero elimina la distinción entre datagramas que motiva la adaptación de DTLS.',
+        'DTLS puede proteger aplicaciones muy distintas. Para averiguar el puerto de un servicio concreto hay que consultar el protocolo o el producto que utiliza DTLS.',
+        'La versión inmediatamente anterior fue DTLS 1.2. La confusión puede venir de que DTLS 1.0 tomó como referencia TLS 1.1.',
+        'La RFC 9147 adapta TLS 1.3 al transporte por datagramas, habitualmente UDP. La secuencia de versiones de DTLS pasa de 1.0 a 1.2 y después a 1.3.',
+      ],
       explain:
-        'La RFC 9147 define DTLS 1.3 como TLS 1.3 para datagramas, sobre UDP, sin protección de orden; DTLS 1.1 no existe porque se saltó para igualar la numeración con TLS. No asigna puerto: el de una VPN DTLS es valor del fabricante. TCP es el transporte de TLS, no de DTLS.',
+        'Piensa en una aplicación que recibe mensajes independientes y tolera que alguno se pierda. DTLS conserva ese modelo al proteger los datagramas. Para ordenar las versiones consulta la secuencia de DTLS por separado de la de TLS.',
     },
     {
       id: 'op2m3q4',
@@ -343,8 +361,14 @@ export const OP2_M3: Module = {
         'Funciona sobre TCP y renueva claves una vez al día',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Que el puerto 51820 aparezca en ejemplos de configuración no lo convierte en un requisito de una RFC. La referencia de este ejercicio es la especificación del propio proyecto.',
+        'IKEv2 permite escoger entre propuestas durante la negociación. WireGuard fija la combinación criptográfica de su protocolo y evita esa selección en cada saludo.',
+        'Los 120 segundos corresponden al umbral de renovación y los 180 al límite de aceptación por tiempo. Una conexión sin tráfico no implica un intercambio periódico exacto cada dos minutos.',
+        'WireGuard transporta sus mensajes sobre UDP. La escala de tiempo de las constantes del protocolo es de minutos, muy inferior a una jornada.',
+      ],
       explain:
-        'WireGuard no es una RFC, carece a propósito de agilidad criptográfica y su documento técnico (§6.1) fija Rekey-After-Time en 120 s y Reject-After-Time en 180 s. El 51820 solo aparece en ejemplos, no como valor normativo. Va siempre sobre UDP y renueva claves cada pocos minutos.',
+        'Busca las dos constantes en la sección 6.1 del documento técnico. Una señala cuándo iniciar la renovación según el uso de la sesión y la otra limita la aceptación de claves antiguas. No son dos duraciones alternativas que el usuario deba elegir.',
     },
     {
       id: 'op2m3q5',
@@ -358,8 +382,14 @@ export const OP2_M3: Module = {
         'Ninguno: la SP 800-46r2 lo recomienda precisamente en redes públicas, para no saturar la VPN',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Una parte del tráfico queda fuera de la supervisión de la pasarela corporativa. NIST también advierte de que el equipo podría conectar inadvertidamente redes con distintos niveles de confianza.',
+        'Elegir qué destinos pasan por el túnel cambia el encaminamiento. No ordena por sí mismo cambiar el transporte de la VPN ni su puerto.',
+        'La frecuencia de reautenticación puede depender de una política de sesión. El hecho de mantener dos caminos de salida no establece un temporizador de treinta minutos.',
+        'Reducir la carga de la pasarela puede ser una ventaja de rendimiento. La guía pide valorar la exposición del dispositivo a redes de distinta confianza, especialmente en un entorno público.',
+      ],
       explain:
-        'La SP 800-46r2 §3.3.3 dice que el túnel dividido impide examinar parte del tráfico y puede convertir el equipo en puente entre redes, y que en redes no fiables conviene plantearse desactivarlo. Los 30 minutos son la reautenticación por inactividad de §3.3.1, sin relación con el túnel dividido. Lo contrario de recomendarlo en redes públicas es lo que dice la guía.',
+        'Sigue por separado una petición destinada a la empresa y una petición web que sale por la conexión local. El riesgo depende de qué caminos coinciden en el equipo y dónde se aplican los controles de la organización.',
     },
     {
       id: 'op2m3q6',
@@ -373,8 +403,14 @@ export const OP2_M3: Module = {
         'En ningún nivel: R8 es una recomendación sin carácter obligatorio',
       ],
       answer: 2,
+      choiceExplanations: [
+        'R6 y R7 sí se añaden en la columna ALTO. Si sigues R8 hacia la izquierda verás que ya estaba exigido en las columnas anteriores.',
+        'El registro R5 aparece al llegar a MEDIO. La obligación de aplicar doble factor en la situación descrita ya existía antes de añadir ese registro.',
+        'R8 y R9 están en las tres columnas. Desde BAJO, si el acceso se realiza desde una zona no controlada o pasa por ella, R8 exige doble factor mediante R2, R3 o R4.',
+        'Que el requisito dependa de una circunstancia no lo convierte en voluntario. La circunstancia que lo activa está expresamente incluida en el enunciado.',
+      ],
       explain:
-        'La fila de op.acc.6 incluye R8 y R9 ya en BAJO, y se mantienen en MEDIO y ALTO. R5 Registro se añade desde MEDIO y R6 y R7 solo en ALTO, por eso las otras dos opciones tientan: confunden R8 con los refuerzos que sí dependen del nivel.',
+        'Compara la fila op.acc.6 de usuarios de la organización con la de usuarios externos antes de leer los refuerzos. R8 se refiere al contexto del acceso. Una persona de la organización puede conectarse desde una zona que esta no controla.',
     },
     {
       id: 'op2m3q7',
@@ -387,8 +423,14 @@ export const OP2_M3: Module = {
         'La SP 800-207 no usa el término; ZTNA viene de analistas y fabricantes',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Evaluar el acceso a un recurso según una política puede cambiar cómo se presta el acceso remoto. La publicación no prescribe reemplazar cada VPN por un servicio concreto.',
+        'El punto de aplicación de políticas es una función arquitectónica. Puede estar alojado en distintos entornos sin que la ubicación cambie por sí sola el nombre de la función.',
+        'La sección 3.2.2 presenta el despliegue basado en enclaves. Es una pista directa para descartar que el documento excluya ese modelo.',
+        'La SP 800-207 emplea ZT para confianza cero y ZTA para su arquitectura. La etiqueta ZTNA pertenece al vocabulario del sector. Para comparar ofertas conviene preguntar qué recursos y políticas cubre cada una.',
+      ],
       explain:
-        'El término ZTNA no aparece en la SP 800-207. Mplify 117.1 lo define como acceso solo por política explícita en cualquier lugar y cita a Gartner, cuya definición lo ha convertido en sinónimo de sustituto de la VPN; por eso la primera opción tienta, pero esa lectura no es de NIST. El PEP es un componente con nombre propio, y el enclave es uno de los modelos de la guía.',
+        'Distingue la arquitectura de confianza cero de los nombres comerciales de servicios de acceso. Para atribuir una definición a NIST comprueba el vocabulario de la publicación concreta y los modelos que admite.',
     },
     {
       id: 'op2m3q8',
@@ -402,8 +444,14 @@ export const OP2_M3: Module = {
         'Solo puede usarse dentro de una VPN IPsec, que es la que hace de intermediario',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Conectar el cliente al equipo de destino sin pasar por otro servidor describe el modelo directo. El puerto por sí solo no identifica la arquitectura.',
+        'El intermediario autentica y maneja la comunicación entre dos conexiones separadas. En el modelo descrito llega a tratar datos sin cifrar entre ellas, de ahí su importancia para la confidencialidad.',
+        'Un cortafuegos de paso puede observar datos de la conexión, pero para leer el contenido cifrado necesitaría acceso adicional. El servidor intermedio sí termina las conexiones del modelo.',
+        'Una VPN puede proteger parte del trayecto. Su papel como transporte es diferente del servidor que media entre las dos sesiones de escritorio remoto.',
+      ],
       explain:
-        'La SP 800-46r2 §2.2.3 describe el modelo indirecto con un servidor intermedio que autentica y ve el tráfico, y por eso su seguridad es crítica. La conexión directa al equipo es el otro modelo, y el 3389 es un valor de Microsoft. La misma guía advierte que, con cifrado de extremo a extremo, los cortafuegos no ven el contenido.',
+        'Dibuja las conexiones de la sesión y localiza dónde termina cada una. En el modelo indirecto que describe NIST hay dos conexiones y un servidor de confianza entre ambas. Eso explica por qué importa tanto su protección.',
     },
   ],
 };
