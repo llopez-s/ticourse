@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -103,6 +103,9 @@ async function task(browser, base, track, id, width) {
   const example = process.env.REVIEW_EVIDENCE === 'balance' ? balanced[id] : {
     sp4m10: 'test it during the next exercise',
     sp4m11: 'establish authenticity',
+    op1m3: 'los dos accesos P4 y P5',
+    op1m4: '128 direcciones',
+    op1m5: '3,5 W de margen',
     op4m2: 'conexiones teniendo en cuenta',
     op4m4: 'dos minutos y medio',
     op6m1: 'regla de independencia',
@@ -214,6 +217,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],
         priorities: [['gcti','s1m2'],['gcti','s1m4'],['gcti','s1m5'],['gcti','s3m1']],
         topics: [['secplus','sp4m2'],['secplus','sp4m8']],

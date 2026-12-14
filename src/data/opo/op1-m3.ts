@@ -245,8 +245,14 @@ interfaz G0.20
         '10 bits; del 1 al 1022',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Los 16 bits corresponden al campo de control completo. Si se dedicaran todos al identificador, no quedaría espacio para la prioridad ni para DEI.',
+        'El código cero permite indicar prioridad sin asignar un VID y el 4095 está reservado. Al retirar ambos extremos quedan 4094 identificadores posibles.',
+        'El intervalo de 0 a 4095 describe lo que permiten doce bits. Sus dos extremos tienen un significado especial y no se asignan como VLAN ordinarias.',
+        'Con diez bits sí saldrían 1024 combinaciones. El error está en el reparto inicial de los bits del campo de control.',
+      ],
       explain:
-        'El VID ocupa 12 de los 32 bits de la etiqueta, lo que da 4096 valores. El 0 identifica una trama que solo lleva prioridad y el 4095 está reservado, así que se pueden usar del 1 al 4094. La opción «del 0 al 4095» tienta porque es el rango matemático de 12 bits, pero ignora los dos valores reservados; los 16 bits corresponden al TPID.',
+        'Dibuja los 16 bits de información de control de la etiqueta. La prioridad ocupa tres y el indicador DEI ocupa uno. Los doce restantes admiten 4096 códigos. Hay que distinguir cuántos códigos caben y cuántos sirven para identificar una VLAN.',
     },
     {
       id: 'op1m3q2',
@@ -261,8 +267,14 @@ interfaz G0.20
         'La inunda por P4, P5 y P24, porque en la VLAN 10 no conoce esa dirección',
       ],
       answer: 3,
+      choiceExplanations: [
+        'P24 participará en el envío, pero la entrada aprendida en la VLAN 20 no permite elegirlo como único destino para una trama de la VLAN 10.',
+        'La misma dirección podría aparecer también en la VLAN 10. Que aún no se haya aprendido allí es un caso normal de destino desconocido.',
+        'Para pasar por un encaminador el emisor tendría que dirigirle la trama. Una búsqueda MAC sin coincidencias no convierte al conmutador en puerta de enlace.',
+        'De los puertos que transportan la VLAN 10 se excluye P3, por donde llegó la trama. Quedan los dos accesos P4 y P5 y el troncal P24, todos dentro de esa VLAN.',
+      ],
       explain:
-        'La tabla se consulta por la pareja VLAN y MAC. La trama entra por un puerto de la VLAN 10 y en esa VLAN no hay ninguna entrada para la dirección de destino, de modo que se trata como unidifusión desconocida y se inunda por todos los puertos de la VLAN 10 menos el de entrada, incluido el troncal. Reenviarla solo por P24 es el distractor que más tienta, pero esa entrada pertenece a la VLAN 20 y un conmutador nunca pasa tramas de una VLAN a otra en capa 2.',
+        'Escribe la clave de búsqueda completa antes de decidir los puertos de salida. En este ejercicio se busca la pareja VLAN 10 y MAC terminada en 2c. La entrada que parece coincidir empieza por VLAN 20.',
     },
     {
       id: 'op1m3q3',
@@ -277,8 +289,14 @@ interfaz G0.20
         'SW-C, porque tiene la dirección MAC más alta de los tres conmutadores',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El valor 4096 de SW-C es menor que 32768. La elección queda resuelta antes de llegar al campo de dirección.',
+        'La dirección acabada en 03 desempataría entre SW-B y SW-A. Para que también venciera a SW-C habría que igualar las prioridades.',
+        'Los anuncios iniciales permiten descubrir candidatos. Un puente que recibe un identificador superior en preferencia actualiza su elección aunque haya anunciado el suyo antes.',
+        'El nombre del equipo coincide por casualidad. Si la prioridad fuera idéntica en todos, la MAC más alta perdería el desempate.',
+      ],
       explain:
-        'El puente raíz es el de menor identificador de puente, y en ese identificador la prioridad va delante de la MAC: 4096 es menor que 32768, así que gana SW-C sin llegar a comparar direcciones. SW-B tienta porque tiene la MAC más baja, pero la MAC solo desempata entre prioridades iguales; habría sido raíz si los tres conservaran la prioridad por defecto.',
+        'Compara los identificadores de puente de izquierda a derecha dentro de la misma instancia. Detente en el primer campo diferente. Prueba después a igualar las tres prioridades y observa cuándo sí cambia el resultado.',
     },
     {
       id: 'op1m3q4',
@@ -291,8 +309,14 @@ interfaz G0.20
         'Activo y pasivo',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Bloqueo y escucha distinguían fases del STP clásico. RSTP reúne las situaciones sin aprendizaje ni reenvío en el estado de descarte.',
+        'Un puerto raíz indica el camino elegido hacia el puente raíz. Su función puede seguir siendo la misma mientras cambia su estado de aprendizaje a reenvío.',
+        'En descarte no se aprende ni se reenvía tráfico de usuario. En aprendizaje ya se actualiza la tabla MAC. En reenvío se hacen ambas cosas.',
+        'Activo y pasivo describen, por ejemplo, quién inicia la negociación de LACP. No permiten expresar la fase en que ya se aprende pero aún no se reenvía.',
+      ],
       explain:
-        'RSTP reduce los estados a tres: descarte (que reúne deshabilitado, bloqueo y escucha del STP original), aprendizaje y reenvío. La primera opción son los estados de STP 802.1D. La segunda es la trampa clásica: raíz, designado, alternativo y de respaldo son roles de puerto, no estados. Activo y pasivo son modos de LACP.',
+        'Para identificar un estado, pregunta si el puerto aprende direcciones y si reenvía tramas de usuario. Para identificar una función, pregunta qué lugar ocupa el puerto en el árbol.',
     },
     {
       id: 'op1m3q5',
@@ -307,8 +331,14 @@ interfaz G0.20
         'RSTP mantiene el troncal en estado de descarte',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Con máscara /24 ambos equipos pertenecen a 10.20.10.0. El emisor intenta localizar directamente al vecino y no necesita pasar por otra red.',
+        'La VLAN nativa indicada es 999 en ambos extremos. Su coincidencia resuelve cómo tratar tráfico sin etiqueta, pero no concede paso a todas las demás VLAN.',
+        'Las pruebas locales funcionan porque no cruzan el troncal. Al llegar al enlace entre plantas la VLAN 10 queda fuera de la lista 20, 30 y 99.',
+        'Un puerto en descarte podría interrumpir tráfico. Aquí ya se conoce una restricción que impediría el paso incluso con el puerto en reenvío.',
+      ],
       explain:
-        'Los dos equipos comparten subred y VLAN, y funcionan dentro de su planta, luego el fallo está en el camino entre conmutadores: el troncal solo transporta las VLAN 20, 30 y 99, y las tramas de la VLAN 10 se quedan en cada planta. La VLAN nativa tienta porque es otra avería típica de troncales, pero el enunciado dice que es la 999 en ambos extremos. Si el troncal estuviera en descarte, tampoco pasarían las demás VLAN y nada del enunciado lo indica.',
+        'Sigue una solicitud ARP de un PC al otro. Debe atravesar el enlace entre plantas dentro de la VLAN 10. Comprueba qué VLAN admite cada extremo antes de atribuir el fallo a la configuración IP.',
     },
     {
       id: 'op1m3q6',
@@ -323,8 +353,14 @@ interfaz G0.20
         'Activar RSTP en el enlace troncal para que converja más deprisa',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Con una interfaz virtual por VLAN, un conmutador de capa 3 con capacidad suficiente puede encaminar el tráfico local internamente. Así se evita el trayecto de ida y vuelta al equipo externo.',
+        'Otra subinterfaz permite atender otra red lógica. Todas seguirían compartiendo el mismo enlace físico de 1 Gbit/s que ya está saturado.',
+        'Una red plana evitaría algunos saltos a costa de perder la separación entre grupos y ampliar el dominio de difusión. El objetivo es comunicar las VLAN conservando esa separación.',
+        'El tiempo de convergencia importa cuando cambia la topología. El problema medido aparece con el enlace estable y bajo carga continua.',
+      ],
       explain:
-        'Con un conmutador de capa 3 el paso entre VLAN se resuelve dentro del propio equipo, sin que cada paquete tenga que entrar y salir por un mismo enlace hacia un encaminador externo. Añadir subinterfaces es lo que ya se hace y tienta por continuidad, pero mantiene el cuello de botella: todas comparten el mismo enlace físico. Una sola VLAN elimina el encaminamiento a costa de un dominio de difusión enorme y sin separación entre usuarios y servidores.',
+        'Dibuja el recorrido de una copia entre dos VLAN. Los datos salen hacia el encaminador externo y regresan por el enlace compartido. El enunciado aporta una medida decisiva, la saturación del troncal.',
     },
     {
       id: 'op1m3q7',
@@ -354,8 +390,14 @@ interfaz G0.20
         'LACP solo funciona si los cuatro enlaces pertenecen a VLAN distintas',
       ],
       answer: 1,
+      choiceExplanations: [
+        'STP ve el grupo correctamente formado como un puerto lógico. El bloqueo de caminos redundantes sería relevante si los enlaces se presentaran por separado.',
+        'Mantener cada flujo en un miembro ayuda a conservar el orden. Ese miembro ofrece 10 Gbit/s de capacidad nominal y deja otros enlaces disponibles para conversaciones diferentes.',
+        'Cuatro por diez da 40 Gbit/s agregados por sentido. Alcanzar esa cifra con una sola conversación exigiría otro mecanismo de reparto. LACP por sí solo no lo garantiza.',
+        'Los miembros de un troncal agregado deben tener configuraciones compatibles. Asignar una VLAN diferente a cada cable impediría tratarlos como caminos equivalentes.',
+      ],
       explain:
-        'La agregación de enlaces (802.1AX) presenta los cuatro enlaces como uno solo ante el árbol de expansión, que por eso no bloquea ninguno, y reparte la carga por flujo para no desordenar las tramas de una conversación. La capacidad total llega a 40 Gbit/s solo con muchos flujos simultáneos. La opción de los 40 Gbit/s por transferencia es la que más tienta y es justo el malentendido habitual sobre los LAG.',
+        'Distingue capacidad agregada de velocidad por flujo. Con la distribución habitual por flujo, cuatro conversaciones independientes podrían utilizar enlaces distintos. También pueden coincidir varias en un mismo miembro.',
     },
   ],
 };
