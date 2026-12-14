@@ -34,9 +34,14 @@ function signature(q: Question) {
   return n;
 }
 
-// Reviewed corrections to the text of the correct option only. Both signatures
+// Reviewed wording changes that preserve option identity and order. Both signatures
 // pin the precise versions, including the prompt, distractors and answer index.
 const wordingChanges = new Map<string, [number, number]>([
+  ['sp1m7q4', [-58624328, 1279878134]],
+  ['sp1m7q6', [-753986897, 632886576]],
+  ['sp2m8q3', [1718978176, 1152453378]],
+  ['sp4m2q5', [-1332817145, -1738057218]],
+  ['sp4m9q6', [1644690296, 1738967130]],
   ['s5m4q9', [1726519192, -1708240334]],
   ['op5m4q3', [383734704, 1230147514]],
   ['op5m4q4', [-205503354, -2132705481]],
