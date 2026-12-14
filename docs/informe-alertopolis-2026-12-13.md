@@ -4,7 +4,7 @@
 
 ## Qué cambia para el alumno
 
-En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 432 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
+En el panel puedes elegir el siguiente paso del itinerario o retomar un bloque de lectura. El cuaderno recupera respuestas confirmadas desde esta versión y permite pausar y retomar repasos cortos. La cobertura de explicaciones específicas aumenta en 443 preguntas. En los recorridos con datos ficticios se ha observado recuperación de estado y navegación. Falta medir retención, comprensión y tiempos de estudio con personas.
 
 | Fricción reproducida | Prioridad | Respuesta y límite |
 |---|---|---|
@@ -50,9 +50,9 @@ Cada celda sigue el orden de las secciones del curso. En Security+ se cuentan po
 | GCTI, 1–5 | 71, 50, 46, 42, 42 | 11, 0, 3, 9, 8 | 42, 12, 14, 36, 40 |
 | Redes y ENS, 1–6 | 40, 40, 48, 40, 40, 56 | 9, 2, 10, 2, 0, 8 | 18, 20, 23, 23, 26, 38 |
 | Security+, 1–5 y 7 | 51, 60, 53, 85, 59, 56 | 364/364 con campos | 364/364 con campos |
-| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 48, 3, 38, 6, 0 |
+| Security+, genéricas | 1–5 y 7 | 50, 60, 52, 85, 59, 0 | 9, 48, 3, 27, 6, 0 |
 
-El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 107 preguntas de GCTI y 116 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 104 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
+El validador `node scripts/audit-feedback.mjs` separa errores de estructura de alertas de revisión editorial. Quedan 107 preguntas de GCTI y 116 de Redes sin explicación por alternativa. Prioridad editorial para Redes S6 y S1 y para GCTI S3 y S2. Las 93 genéricas de Security+ pendientes requieren una revisión individual, incluida la posible ambigüedad de las alternativas.
 
 ### Rendimiento reproducible
 
@@ -125,6 +125,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Descarga del repaso y búsqueda histórica | [#235](https://github.com/llopez-s/ticourse/pull/235) | [2af7f24c](https://github.com/llopez-s/ticourse/commit/2af7f24c) | [49192727833](https://github.com/llopez-s/ticourse/actions/runs/49192727833) |
 | Cuaderno sin espacio y aciertos espaciados | [#236](https://github.com/llopez-s/ticourse/pull/236) | [ed5f13a7](https://github.com/llopez-s/ticourse/commit/ed5f13a7) | [49194925922](https://github.com/llopez-s/ticourse/actions/runs/49194925922) |
 | Accesibilidad del cuaderno | [#237](https://github.com/llopez-s/ticourse/pull/237) | [189abbdd](https://github.com/llopez-s/ticourse/commit/189abbdd) | [49196161670](https://github.com/llopez-s/ticourse/actions/runs/49196161670) |
+| Prioridades de GCTI | [#238](https://github.com/llopez-s/ticourse/pull/238) | [0b663b53](https://github.com/llopez-s/ticourse/commit/0b663b53) | [49197538778](https://github.com/llopez-s/ticourse/actions/runs/49197538778) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -166,7 +167,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #238 hay 805 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #239 hay 806 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -190,7 +191,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.1 Lectura | Completado y verificado en producción | Observar si se encuentra la opción de retomar |
 | 1.2–1.3 Cuaderno y sesiones del quiz común | Completado y verificado en producción | Probar recuerdo diferido con alumnos |
 | 1.4 Protección local | Completado y verificado en producción en los recorridos indicados | Sincronización de estos registros pendiente de decisión |
-| 2.1 Security+ | Parcialmente completado | 104 correcciones pendientes |
+| 2.1 Security+ | Parcialmente completado | 93 correcciones pendientes |
 | 2.2–2.4 Otros bancos y auditor automático | Parcialmente completado | Mínimos de 50 y 50 publicados. Ampliar objetivos explícitos y verificar alertas humanas |
 | 3. Panel | Parcialmente completado | Probados cuatro perfiles. Pendiente comprobar la elección de actividad con alumnos |
 | 4. Métricas | Parcialmente completado | Cambios de fórmula pendientes de decisión |
@@ -202,7 +203,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #237 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #238 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -803,3 +804,10 @@ Se han revisado 18 preguntas de cuatro lecciones. Por ejemplo, si en marzo solo 
 La primera sección pasa de 28 a 42 de 71 y la tercera, de 10 a 14 de 46. GCTI suma 144 de 251. Quedan completas las comparaciones de las doce preguntas de requisitos y prioridades y las diez de evaluación de fuentes de la primera lección de la sección 3.
 
 [Límites temporales en móvil](lectura-local/s1m5-review-390.png) · [Independencia de fuentes en escritorio](lectura-local/s3m1-review-1366.png).
+
+
+## Security+ · Decisiones operativas y revisión de excepciones
+
+La PR #238 superó los 28 recorridos previstos en producción. La siguiente revisión abarca once preguntas de sp4m1, sp4m5 y sp4m6. Quedan 27 de 85 correcciones genéricas en la sección 4. En el conjunto de Security+ se han sustituido 213 de las 306 iniciales. La puntuación base de CVSS sirve para comparar gravedad. Al priorizar, el alumno debe comprobar qué métricas se han incluido y valorar las consecuencias para el servicio. Otra pregunta le pide revisar una excepción seis meses después y averiguar qué ocurriría si el proveedor nunca publicase la actualización esperada.
+
+[Plazos en tiempo real en móvil](lectura-local/sp4m1-review-390.png) · [Revisión de la excepción en escritorio](lectura-local/sp4m5-review-1366.png).

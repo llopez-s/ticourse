@@ -176,8 +176,14 @@ const sp4m1: Module = {
         'Deploy an endpoint detection and response agent to every camera',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A monthly review may reveal drift later. The port already knows which factory setting needs attention today.',
+        'Support helps when a device needs servicing. Even a long contract leaves the factory password in place at installation.',
+        'Replacing the published password removes a known shared credential. Applying the baseline also gives the port consistent settings to verify across all forty devices.',
+        'An agent might add visibility on supported hardware. The question gives no evidence that these cameras can run one, and installation would leave the password unchanged.',
+      ],
       explain:
-        'Default credentials on an internet-reachable management interface are the single most exploited weakness in IoT deployments, so removing them and applying the documented baseline is the first and cheapest control. Adding the devices to the scan schedule is worth doing later, but a scan only reports the exposure that already exists instead of closing it.',
+        'Separate commissioning from ongoing maintenance. A camera should meet the approved configuration before the port puts it into service. A web interface alone tells you nothing about public internet access.',
     },
     {
       id: 'sp4m1q2',
@@ -212,8 +218,14 @@ const sp4m1: Module = {
         'Apply compensating controls: tighten segmentation around the system and monitor traffic to and from it',
       ],
       answer: 3,
+      choiceExplanations: [
+        'An urgent fix can be justified after a safety review. Here the proposed change lacks certification and would cost the port vendor support for the gates.',
+        'Stopping service can be necessary in an emergency. Permanent disconnection assumes the port can abandon the operational function indefinitely.',
+        'A support restriction explains why one remedy is unavailable. It gives the risk owner no reason to reject all interim safeguards.',
+        'Segmentation limits unnecessary contact with the controller and monitoring helps the team notice deviations while a supported change is pending. The underlying defect remains.',
+      ],
       explain:
-        'Operational technology prioritizes availability and safety and often cannot be patched on the defender timetable, so the expected answer is compensating controls that reduce exposure without touching the system. Disconnecting it permanently is tempting because it sounds maximally safe, but cutting off the connectivity the process depends on is an availability decision the security team is not entitled to make unilaterally.',
+        'Draw a timeline ending at the vendor review. During the wait, reduce exposure, document the remaining risk and set a date to revisit a supported fix. Eleven months is a constraint on planning, not automatic permission to wait.',
     },
     {
       id: 'sp4m1q4',
@@ -227,8 +239,14 @@ const sp4m1: Module = {
         'Restricting the device to the minimum set of running services',
       ],
       answer: 1,
+      choiceExplanations: [
+        'An unused port can exist on a switch, a server or a laptop. Its presence says little about who signs in each morning.',
+        'Keeping routine work under a standard account limits what everyday applications can change. Administrative tasks can use a separate authorized context.',
+        'Protecting management traffic is valuable even on equipment with no interactive employee desktop.',
+        'A short list of necessary services benefits servers too. A dedicated server may have an even narrower purpose than a laptop.',
+      ],
       explain:
-        'Removing local administrator rights targets the workstation problem directly, because most endpoint malware relies on the interactive user being able to install or modify software. Disabling unused ports and minimizing services are genuine hardening steps, but they apply across servers and network devices too, so they are not what distinguishes workstation hardening.',
+        'Picture an employee reading mail and editing documents. Which decision depends most on the privileges that person needs for ordinary work? The word “most” matters because several controls apply to multiple device classes.',
     },
     {
       id: 'sp4m1q5',
@@ -263,8 +281,14 @@ const sp4m1: Module = {
         'Installing a host intrusion prevention agent and running weekly offline backups to tape',
       ],
       answer: 0,
+      choiceExplanations: [
+        'IAM and MFA govern access to the account. Regional logging and private storage address resources that may exist independently of any virtual machine.',
+        'Disk protection is useful on many hosts. A screen lock is a particularly strong clue that the author is thinking of an interactive device.',
+        'The reference to physical switch ports points toward equipment managed directly by its owner. A cloud customer usually manages logical networking.',
+        'Host protection and backup planning also apply in the cloud. This pair leaves the provider account and its resource permissions unaddressed.',
+      ],
       explain:
-        'Cloud hardening happens in the control plane, so identity and permissions, logging coverage and the exposure of storage services are the levers that matter most. Full-disk encryption and antivirus describe endpoint hardening: they are real controls, but they say nothing about the misconfigurations that cause the majority of cloud incidents.',
+        'Look for decisions made in a provider account. A virtual machine may need ordinary host protection too, but that alone says little about storage permissions or which regions have audit records.',
     },
     {
       id: 'sp4m1q7',
@@ -278,8 +302,14 @@ const sp4m1: Module = {
         'It is correct, provided the agent is configured to scan only once a week outside working hours',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A uniform policy helps administration. It cannot establish how long this agent might interrupt a time-critical task on this controller.',
+        'Isolation and external monitoring can limit exposure without adding untested work to the control loop. Check the timing budget before considering software on the controller.',
+        'Predictable scheduling describes when a task runs. It gives no assurance that every program and configuration is trustworthy.',
+        'Weekly execution reduces frequency. A single run during crane operation could still exceed a deadline.',
+      ],
       explain:
-        'A real-time operating system is built to guarantee predictable timing, and an agent that consumes CPU unpredictably can violate that guarantee and endanger the process being controlled, so segmentation and passive monitoring are the appropriate compensating controls. Claiming that an RTOS cannot be attacked is the dangerous distractor: these platforms are targeted precisely because they are rarely updated and rarely monitored.',
+        'A crane controller must finish each control cycle on time. Compare worst-case delay with the deadline, even when average CPU use looks low. Validate any change with the equipment supplier.',
     },
   ],
 };
