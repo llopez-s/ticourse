@@ -1,5 +1,6 @@
+import { canLeaveExam, listenForExamExit } from '../lib/examExit';
 import { pinnedHeaderHeight } from '../lib/header';
-import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useProfileIssue } from '../lib/profileStorage';
 import { useStore } from '../lib/store';
@@ -77,13 +78,6 @@ function GroupLabel({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
-}
-
-// HashRouter navigation does not unload the document. Read the mounted
-// exam marker at the moment of navigation, before changing the active track.
-function canLeaveExam() {
-  return !document.querySelector('[data-unsaved-exam]') ||
-    window.confirm('¿Salir del examen sin terminar? Perderás este intento y no se guardará la nota. Pulsa Cancelar para seguir respondiendo.');
 }
 
 function checkStudyLink(event: MouseEvent<HTMLDivElement>) {
@@ -313,6 +307,7 @@ function TopBar() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
+  useLayoutEffect(listenForExamExit, []);
   const track = useTrackCatalog();
   const mainRef = useRef<HTMLElement>(null);
   return (

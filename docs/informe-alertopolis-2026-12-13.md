@@ -144,6 +144,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Recuperación de supuestos | [#254](https://github.com/llopez-s/ticourse/pull/254) | [cc826aeb](https://github.com/llopez-s/ticourse/commit/cc826aeb) | [49225030463](https://github.com/llopez-s/ticourse/actions/runs/49225030463) |
 | Protección de cuadernos | [#255](https://github.com/llopez-s/ticourse/pull/255) | [c797fce7](https://github.com/llopez-s/ticourse/commit/c797fce7) | [49229041782](https://github.com/llopez-s/ticourse/actions/runs/49229041782) |
 | Proveedores y soporte | [#256](https://github.com/llopez-s/ticourse/pull/256) | [7c928ff4](https://github.com/llopez-s/ticourse/commit/7c928ff4) | [49231046822](https://github.com/llopez-s/ticourse/actions/runs/49231046822) |
+| Comparar hipótesis y evaluar indicios | [#257](https://github.com/llopez-s/ticourse/pull/257) | [46133be7](https://github.com/llopez-s/ticourse/commit/46133be7) | [49233023411](https://github.com/llopez-s/ticourse/actions/runs/49233023411) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -185,7 +186,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #257 hay 864 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #258 hay 867 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -221,7 +222,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #256 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #257 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -288,7 +289,7 @@ En la PR #202 se verificaron los 18 recorridos de los cuatro quizzes actualizado
 
 [Redes en móvil](lectura-local/exit-opo-320.png) · [GCTI en escritorio](lectura-local/exit-gcti-1366.png)
 
-No hay borrador recuperable. Los cambios de itinerario y los enlaces del panel de navegación que salen de un examen común con respuestas piden confirmación. Cancelar mantiene la pregunta y el plazo originales. El botón Atrás del navegador o un cambio manual en la barra de direcciones aún pueden abandonar el intento sin aviso. El registro de actividad de respuestas confirmadas se conserva. La nota y los errores se registran al finalizar, también por tiempo agotado. Las evaluaciones independientes de Security+ mantienen su propio guardado. [Limitaciones de beforeunload en móviles](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event).
+No hay borrador recuperable. Los cambios de itinerario y los enlaces del panel de navegación que salen de un examen común con respuestas piden confirmación. Cancelar mantiene la pregunta y el plazo originales. Desde la PR #258 también se pide confirmación al retroceder o avanzar dentro de la aplicación cuando se conoce la posición en el historial. En Chromium se ha ensayado además la edición del fragmento de la dirección. Una entrada sin índice en navegadores antiguos puede dejar el intento sin aviso. El registro de actividad de respuestas confirmadas se conserva. La nota y los errores se registran al finalizar, también por tiempo agotado. Las evaluaciones independientes de Security+ mantienen su propio guardado. [Limitaciones de beforeunload en móviles](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event).
 
 [Tras cancelar en móvil](lectura-local/stay-opo-390.png) · [Tras cancelar en escritorio](lectura-local/stay-gcti-1366.png)
 
@@ -973,3 +974,9 @@ La PR #255 superó 153 recorridos en Pages. El siguiente lote añade nueve corre
 La PR #256 superó 28 recorridos en Pages. El siguiente lote añade seis correcciones de GCTI. Una pregunta pide elegir la observación que más justificaría revisar una decisión. Otra pregunta sobre la misma situación pide encontrar la excepción. Las explicaciones separan esos dos pasos y muestran cuándo varias observaciones podrían depender de la misma fuente. La cobertura llega a 162 de 251, con 55 de 71 en Fundamentos y 41 de 42 en Análisis.
 
 [Revisar una agrupación en móvil](lectura-local/indicios-390.png) · [Comparar hipótesis en escritorio](lectura-local/hipotesis-1366.png).
+
+## Exámenes de GCTI y Redes · Evitar salidas accidentales
+
+La PR #257 pasó 42 recorridos en Pages. El cambio siguiente protege también Atrás y Adelante en el historial de la aplicación. Si cancelas, conservas la pregunta, la opción elegida y el tiempo que quede. Si aceptas, sales sin nota y la actividad de las respuestas confirmadas se registra una sola vez. No se guarda una copia del examen. Sigue siendo necesario terminarlo en la pestaña actual.
+
+[Redes en móvil](lectura-local/history-opo-390.png) · [GCTI en escritorio](lectura-local/history-gcti-1366.png).
