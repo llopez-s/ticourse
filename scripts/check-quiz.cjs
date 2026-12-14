@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory','infrastructure','continuityOpo'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['s1m6','sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1','op1m4','op1m5','op6m3','op6m6','op3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory','infrastructure','continuityOpo'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -146,6 +146,7 @@ async function task(browser, base, track, id, width) {
     sp4m8: 'Proofing establishes who a person is',
     s1m2: 'Knowing which actors',
     s1m4: 'two-day delay',
+    s1m6: '125 days',
     s1m5: 'cannot speak for December',
     s3m1: 'one original report',
     s4m4: 'Compare the cases both reports include',
@@ -172,7 +173,7 @@ async function task(browser, base, track, id, width) {
     await summary.evaluate(el => window.scrollBy({top:el.getBoundingClientRect().top-135,behavior:'instant'}));
     await checkSummary();
     const shot = {animations:'disabled',path:process.env.SHOTS+'/'+capture+'-review-'+width+'.png'};
-    if (process.env.REVIEW_EVIDENCE === 'accounts' && ['op5m1','op5m3'].includes(id)) {
+    if (id === 's1m6' || (process.env.REVIEW_EVIDENCE === 'accounts' && ['op5m1','op5m3'].includes(id))) {
       const readable = await comparison.evaluate(el => [...el.querySelectorAll('li')].every(li => {
         const r = li.getBoundingClientRect();
         return r.left >= 0 && r.right <= innerWidth && li.scrollWidth <= li.clientWidth + 1 &&
@@ -246,6 +247,7 @@ async function task(browser, base, track, id, width) {
         services: [['opo','op3m1'],['opo','op3m2'],['opo','op3m3'],['opo','op3m6']],
         compliance: [['opo','op6m3'],['opo','op6m4'],['opo','op6m6']],
         networks: [['opo','op1m3'],['opo','op1m4'],['opo','op1m5']],
+        retention: [['gcti','s1m6']],
         evidence: [['secplus','sp4m6'],['secplus','sp4m7'],['secplus','sp4m8']],
         exceptions: [['secplus','sp4m1'],['secplus','sp4m5'],['secplus','sp4m6']],
         priorities: [['gcti','s1m2'],['gcti','s1m4'],['gcti','s1m5'],['gcti','s3m1']],
