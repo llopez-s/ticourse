@@ -174,7 +174,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { sectionId: 's3', term: 'IOC', def: 'Indicator of Compromise: observable asociado a actividad maliciosa. Sin contexto (actor, fase, fechas, confianza) es casi ruido.' },
   { sectionId: 's3', term: 'Indicator lifecycle', def: 'Creación → despliegue → envejecimiento → retirada. Sin retirada, las blocklists generan falsos positivos contra dueños actuales.' },
   { sectionId: 's3', term: 'STIX', def: 'Lenguaje estructurado de threat intel: objetos (indicator, malware, intrusion-set…) + relationships. El contexto viaja con el dato.' },
-  { sectionId: 's3', term: 'TAXII', def: 'Protocolo de transporte para intercambiar contenido STIX (collections y channels). STIX describe, TAXII transporta.' },
+  { sectionId: 's3', term: 'TAXII', def: 'Protocolo de intercambio. TAXII 2.1 permite solicitar objetos de una colección. Las operaciones de los canales quedan para una versión futura. STIX describe los datos.' },
   { sectionId: 's3', term: 'YARA', def: 'Reglas de patrones para ficheros/memoria: meta + strings + condition. Justificar patrones y lógica con variantes, controles y alcance; ningún umbral garantiza robustez universal.' },
   { sectionId: 's3', term: 'Sigma', def: 'Formato genérico de reglas de detección sobre logs, convertible a cada SIEM.' },
 

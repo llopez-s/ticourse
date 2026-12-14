@@ -1138,22 +1138,22 @@ first_seen           last_seen            type  rdata
       },
       {
         t: 'p',
-        md: 'Los indicadores tienen **ciclo de vida**: se crean (de un incidente o informe), se despliegan (bloqueo/detección), **envejecen** (la infraestructura se recicla, los hashes mueren) y se **retiran**. Desplegar sin retirar produce blocklists de 500k entradas que bloquean clínicas y colegios que heredaron IPs viejas.',
+        md: 'Los indicadores tienen **ciclo de vida**: se crean (de un incidente o informe), se despliegan (bloqueo/detección), **envejecen** (una dirección puede cambiar de titular y un hash puede perder relevancia aunque su valor siga siendo el mismo) y se **retiran**. Desplegar sin retirar produce blocklists de 500k entradas que bloquean clínicas y colegios que heredaron IPs viejas.',
       },
       { t: 'h', text: 'STIX y TAXII' },
       {
         t: 'p',
-        md: '**STIX (Structured Threat Information eXpression)** es el **lenguaje**: objetos JSON estandarizados — `indicator`, `malware`, `threat-actor`, `campaign`, `attack-pattern`, `relationship`… — que expresan inteligencia **con contexto y relaciones**. **TAXII** es el **protocolo de transporte** para intercambiar contenido STIX (collections, channels). Memoriza: *STIX describe, TAXII transporta*.',
+        md: '**STIX (Structured Threat Information eXpression)** es el **lenguaje**: objetos JSON estandarizados — `indicator`, `malware`, `threat-actor`, `campaign`, `attack-pattern`, `relationship`… — que expresan inteligencia **con contexto y relaciones**. **TAXII** es el **protocolo de intercambio**. En TAXII 2.1 un cliente puede pedir objetos de una colección. La norma presenta la idea de canales de suscripción, pero deja sus operaciones para una versión futura. Memoriza: *STIX describe, TAXII transporta*.',
       },
       {
         t: 'callout',
         kind: 'example',
-        md: 'En STIX: un objeto `indicator` (patrón de un dominio del actor) se conecta vía `relationship` («indicates») con un objeto `malware` (el loader); a su vez, un `intrusion-set` (VELVET CICADA) se conecta con ese malware mediante otra `relationship` («uses»). El contexto viaja con el dato.',
+        md: 'En STIX: un objeto `indicator` (patrón de un dominio del actor) se conecta vía `relationship` («indicates») con un objeto `malware` (el loader); a su vez, un `intrusion-set` (VELVET CICADA) se conecta con ese malware mediante otra `relationship` («uses»). Si varios grupos usan el mismo programa, esas dos relaciones no bastan para identificar al responsable. Busca qué afirma cada enlace y con qué evidencia.',
       },
       { t: 'h', text: 'Un indicador que llega: ¿ingerir?' },
       {
         t: 'p',
-        md: 'Cambia de sombrero: aquí no publicas inteligencia, la **recibes**. El ISAC aeroespacial publica este objeto STIX 2.1 en una colección TAXII, y tu TIP lo recoge (*pull*). Antes de meterlo en producción (bloqueo, hunting), decides si es apto — y ese juicio se lee en sus metadatos:',
+        md: 'Imagina que es el **2 de julio de 2026**. Tu plataforma de inteligencia (TIP) recibe un indicador de una asociación sectorial (ISAC) a través de una colección TAXII. ¿Lo usarías hoy? Compara la fecha del caso con la vigencia, identifica la fuente y revisa los límites de difusión. El ejemplo muestra solo el indicador. La identidad ficticia y la definición de marcado se referencian por su identificador.',
       },
       {
         t: 'code',
@@ -1162,22 +1162,22 @@ first_seen           last_seen            type  rdata
         text: `{
   "type": "indicator",
   "spec_version": "2.1",
-  "id": "indicator--7c1e0a44-2b9f-4d18-a6e3-meridian0052",
-  "created": "2026-03-11T08:00:00Z",
-  "modified": "2026-03-11T08:00:00Z",
-  "created_by_ref": "identity--aero-isac-share-0001",
+  "id": "indicator--7c1e0a44-2b9f-4d18-a6e3-7d7aeb200052",
+  "created": "2026-03-11T08:00:00.000Z",
+  "modified": "2026-03-11T08:00:00.000Z",
+  "created_by_ref": "identity--f74ff403-172b-4702-bfa3-53c24cef1761",
   "name": "GLASS VIPER phishing domain",
   "pattern_type": "stix",
   "pattern": "[domain-name:value = 'cdn-sync-status.example']",
   "valid_from": "2026-03-11T00:00:00Z",
   "valid_until": "2026-06-25T00:00:00Z",
   "confidence": 70,
-  "object_marking_refs": ["marking-definition--tlp-amber-strict"]
+  "object_marking_refs": ["marking-definition--939a9414-2ddd-4d32-a0cd-375ea402b003"]
 }`,
       },
       {
         t: 'p',
-        md: 'La decisión de ingesta se apoya en tres campos que un IOC pelado no trae. **`valid_until`** (2026-06-25) ya pasó respecto a hoy (2026-07-02): el emisor considera el indicador **caducado**, así que un bloqueo en vivo probablemente golpee a quien herede ese dominio, no al actor — pero sí sirve para un **retro-hunt** en tus logs. **`confidence`** (70) y **`created_by_ref`** (quién lo afirma) modulan cuánto peso le das y a qué cola lo enrutas. **`object_marking_refs`** (TLP:AMBER+STRICT) dicta con quién puedes compartirlo. Y antes de nada: **dedup** contra tu tracking — este dominio ya lo tienes de tu propio incidente. Un indicador sin estos metadatos de ciclo de vida no es un regalo: es **deuda** que tu SOC paga en falsos positivos. Recuerda el reparto: **STIX describe** (este objeto), **TAXII transporta** (el TIP hizo *pull* de una *collection* del ISAC).',
+        md: '**Recibir y usar son decisiones distintas.** El emisor dejó de considerar válido el indicador el 25 de junio (`valid_until`). Aún puede servir para interpretar registros históricos. Si tienes observaciones posteriores, conserva el original y documenta tu propia evaluación con fechas y fuentes. Al agrupar duplicados, comprueba si son observaciones independientes o dos copias del mismo informe.\n\n**¿Quién lo afirma y con qué confianza?** `created_by_ref` remite al creador. El 70 de `confidence` expresa su confianza en el dato en una escala de 0 a 100. No significa que el 70 % de las coincidencias sean incidentes. Tanto `confidence` como `valid_until` son opcionales en STIX 2.1. Si faltan, haz explícito qué queda por comprobar.\n\n**¿Con quién puedes compartirlo?** La referencia de `object_marking_refs` corresponde a TLP:AMBER+STRICT. La información se limita a personas de tu organización que necesitan conocerla. Poder leer la colección no te autoriza a reenviar su contenido a un cliente.',
       },
       {
         t: 'check',
@@ -1206,7 +1206,7 @@ first_seen           last_seen            type  rdata
           ],
           answer: 1,
           explain:
-            'TAXII is the transport (collections/channels the TIP pulls from); STIX is the language describing the indicator and its context. STIX describes, TAXII transports.',
+            'The TIP uses TAXII to request objects from the collection. Open one of the returned objects and the properties and relationships you read are defined by STIX.',
         },
       },
       {
@@ -1239,7 +1239,7 @@ first_seen           last_seen            type  rdata
           ],
           answer: 1,
           explain:
-            'STIX describes (objects + relationships); TAXII transports (collections/channels).',
+            'STIX describes objects and their relationships. TAXII 2.1 defines how clients exchange those objects through collections.',
         },
       },
       {
@@ -1261,6 +1261,7 @@ first_seen           last_seen            type  rdata
     quiz: [
       {
         id: 's3m5q1',
+        reviewTarget: { block: 5, label: 'Contexto y procedencia' },
         domain: 'Collection',
         prompt: 'What turns a bare indicator into a USEFUL indicator?',
         choices: [
@@ -1270,11 +1271,18 @@ first_seen           last_seen            type  rdata
           'Hashing: replacing the raw value with its SHA-256 so it can be shared safely',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Wider circulation can help partners learn about a finding. Ten copies of a claim still leave its origin and reliability unresolved.',
+          'Dates, provenance and confidence help the reader judge relevance. An assessed campaign link can add meaning even when the actor is unknown.',
+          'Consistent formatting can help a system compare records. It cannot tell the analyst when the underlying observation occurred.',
+          'A digest may help compare data for equality. It conveys no assessment of the observation and grants no permission to share it.',
+        ],
         explain:
-          'Context tells responders what a hit means and what to do. Contextless IOCs generate unactionable alerts.',
+          'Imagine two reports containing the same value. One describes a confirmed incident yesterday and the other quotes an unverified claim from years ago. Which details change your interpretation?',
       },
       {
         id: 's3m5q2',
+        reviewTarget: { block: 2, label: 'Dirección de las relaciones' },
         domain: 'Collection',
         prompt: 'In STIX, relationships between objects (e.g., indicator "indicates" malware) exist so that:',
         choices: [
@@ -1284,11 +1292,18 @@ first_seen           last_seen            type  rdata
           'Indicators expire automatically when the malware they indicate is retired',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Compression concerns how many bytes the bundle occupies. An uncompressed document still needs to say what connects its objects.',
+          'The relationship type gives meaning to the link and the source and target establish direction. A recipient can reconstruct the stated claim.',
+          'Service quotas could limit how many objects a client retrieves. Those limits belong to the service, while the link has meaning even offline.',
+          'A link can prompt review when a related assessment changes. It does not copy an expiry date into another object.',
+        ],
         explain:
-          'STIX\'s graph of objects+relationships preserves the analytic context flat IOC lists destroy.',
+          'Try reading two object names without the verb between them. The reader needs to distinguish an indicator that suggests a connection from a group reported to use a tool.',
       },
       {
         id: 's3m5q3',
+        reviewTarget: { block: 5, label: 'Retirada y valor histórico' },
         domain: 'Collection',
         prompt: 'Why must indicator lifecycles include RETIREMENT?',
         choices: [
@@ -1298,8 +1313,14 @@ first_seen           last_seen            type  rdata
           'Retired indicators are converted into YARA rules, which is how detections move from network to host',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Storage and licensing costs vary. A free system would face the same risk of acting on an outdated association.',
+          'An address reassigned to a new owner may generate a false alarm. A file digest stays the same for identical bytes, but its relevance to current decisions can fade.',
+          'Where personal data rules apply, retention depends on the purpose and applicable requirements. The GDPR storage limitation principle sets no universal seven-day timer.',
+          'A change in status is a decision about continued use. It does not transform an old observation into a rule for another system.',
+        ],
         explain:
-          'IPs/domains change hands. Aging without retirement turns blocklists into collateral-damage generators.',
+          'Retirement ends routine reliance on a finding. An analyst can still need the old observation to explain a past decision, subject to retention policy.',
       },
       {
         id: 's3m5q4',
@@ -1332,6 +1353,7 @@ first_seen           last_seen            type  rdata
       },
       {
         id: 's3m5q6',
+        reviewTarget: { block: 2, label: 'Colecciones TAXII' },
         domain: 'Collection',
         prompt: 'A TAXII "collection" is:',
         choices: [
@@ -1341,11 +1363,18 @@ first_seen           last_seen            type  rdata
           'A sandbox feature that groups detonation results by malware family on a server',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A collection can hold different kinds of intelligence. The server has no obligation to compile the contents or deploy them to devices.',
+          'A client with read access can request objects from a named repository through the server. Its permissions may differ between collections.',
+          'A sharing label can limit redistribution of a retrieved object. The server separately decides whether the client can read a collection.',
+          'Grouping results by family could be a useful view in an analysis product. A collection can serve unrelated objects from several sources.',
+        ],
         explain:
-          'TAXII organizes STIX content into collections (request/response) and channels (publish/subscribe) for exchange.',
+          'STIX describes the information being shared. TAXII 2.1 defines how to request objects from a collection. It discusses channels as a concept but leaves their operations to a future version.',
       },
       {
         id: 's3m5q7',
+        reviewTarget: { block: 5, label: 'Recepción y uso del dato' },
         domain: 'Collection',
         prompt:
           'Which incoming item is READY for ingestion, and what is the hidden cost of the other?',
@@ -1356,11 +1385,18 @@ first_seen           last_seen            type  rdata
           'Neither is ready until converted to YARA, since TIPs cannot act on hashes or STIX patterns directly',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A digest remains stable for unchanged bytes, but someone must still discover why the file mattered and when its relevance should be reviewed.',
+          'The structured report supplies the claim, its source, an assessment and a review boundary. Those details save work even when the record is already historical.',
+          'A default lifetime is a local assumption. Automatic enrichment cannot guarantee recovery of the original assessment or its intended scope.',
+          'Importing an intelligence record and authoring a detection rule are separate activities. A platform can store context without compiling anything.',
+        ],
         explain:
-          'Lifecycle metadata (context, TTL, source) is what makes an indicator ingestion-ready. A context-free hash becomes technical debt — someone must chase down what it means and when to retire it.',
+          'Here ready means ready for intake and review. Before using the information, check its validity and handling restrictions. STIX 2.1 permits an indicator without valid_until or confidence.',
       },
       {
         id: 's3m5q8',
+        reviewTarget: { block: 5, label: 'Vigencia y revisión local' },
         domain: 'Collection',
         prompt:
           'A partner indicator\'s valid_until expired, but your incident shows the domain is STILL beaconing today. You should:',
@@ -1371,11 +1407,18 @@ first_seen           last_seen            type  rdata
           'Block every domain the partner has ever shared, since this one proved to outlive its expiry date',
         ],
         answer: 1,
+        choiceExplanations: [
+          'The stated end time tells you when the issuer ceased to consider the indicator valid. It cannot establish that all related activity stopped.',
+          'A separate local assessment can reflect fresh evidence. Preserve the source reference so another analyst can explain why the dates differ.',
+          'Only the creator should issue a revised version of the original STIX object. That still leaves you free to document an independent assessment.',
+          'One discrepancy calls for a review of this case. It supplies no evidence about unrelated items from the same partner.',
+        ],
         explain:
-          'Expiry is the issuer\'s judgment, not ground truth. Your live evidence overrides it: re-validate and maintain the indicator in your own lifecycle rather than blindly dropping an active threat.',
+          'Keep the dated partner assessment intact. The observation made today is new evidence, so record who reviewed it, what it shows and when the local conclusion should be checked again.',
       },
       {
         id: 's3m5q9',
+        reviewTarget: { block: 5, label: 'Fuentes y duplicados' },
         domain: 'Collection',
         prompt:
           'The partner feed and your internal telemetry both carry update-svc-cdn.com. Correct handling on ingestion is:',
@@ -1386,11 +1429,18 @@ first_seen           last_seen            type  rdata
           'Keep only the internal copy, because your own telemetry outranks anything a partner sends',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Two alerts for one observation can inflate the apparent weight of the evidence. Keep separate sightings when there really were two events.',
+          'One local entry can point to both originals and preserve disagreements about dates or confidence. Retain the source objects for comparison.',
+          'The partner may see a broader pattern, but keeping only that account loses the timing and scope of events observed locally.',
+          'Internal records anchor the local timeline. Discarding the other report would lose the wider context and its sharing restrictions.',
+        ],
         explain:
-          'Dedup against existing tracking prevents double-counting and conflicting expiries. Merge into a single record, keep both provenances, and carry the strongest context.',
+          'Count observations separately from copies. A partner report may repeat your own information. Check dates and origin before treating agreement as independent support.',
       },
       {
         id: 's3m5q10',
+        reviewTarget: { block: 2, label: 'Alcance de una asociación' },
         domain: 'Collection',
         prompt:
           'At ingestion, which STIX construct answers "whose activity is this indicator part of?"',
@@ -1401,8 +1451,14 @@ first_seen           last_seen            type  rdata
           'The TLP marking, which records which organization produced the object',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A pattern specifies what would match the indicator. A match can support several competing explanations about the people involved.',
+          'The relationship expresses an assessed association. Check its target and supporting evidence before naming a group, especially when software is shared.',
+          'The start of validity records when the issuer considers an indicator applicable. A first observation can predate that decision and neither date names an actor.',
+          'TLP concerns who may receive information. The creator reference identifies the author of the object, who may be reporting on a different organisation.',
+        ],
         explain:
-          'Relationships carry the context: indicator → indicates → malware, and intrusion-set → uses → malware. That is how attribution/ownership travels with the ingested data, beyond the raw pattern.',
+          'Follow the typed link to the activity being described. An indicator can point directly to an intrusion set. A link to software alone leaves open which of several users was responsible.',
       },
     ],
   },

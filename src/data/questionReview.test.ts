@@ -78,3 +78,19 @@ it.each([
   expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
   expect(target.videoId).toBe(videoId);
 });
+
+it.each([
+  ['s3m5q1', 'Un indicador', undefined],
+  ['s3m5q2', 'STIX y TAXII', undefined],
+  ['s3m5q3', 'Un indicador', undefined],
+  ['s3m5q6', 'STIX y TAXII', undefined],
+  ['s3m5q7', 'Un indicador', undefined],
+  ['s3m5q8', 'Un indicador', undefined],
+  ['s3m5q9', 'Un indicador', undefined],
+  ['s3m5q10', 'STIX y TAXII', undefined],
+] as const)('links the reasoning in %s to the corresponding analysis heading', (id, topic, videoId) => {
+  const mod = TRACKS.gcti.modules.find(m => m.id === id.split('q')[0])!;
+  const target = mod.quiz.find(q => q.id === id)!.reviewTarget!;
+  expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
+  expect(target.videoId).toBe(videoId);
+});
