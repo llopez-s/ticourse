@@ -24,7 +24,12 @@ export default function PhaseView({ s, run, index, docs, reviewing, onAnswer, on
   focusHeading?: boolean;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (focusHeading) headingRef.current?.focus(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!focusHeading) return;
+    const heading = headingRef.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [focusHeading]);
   const phase = s.phases[index];
   const last = index === s.phases.length - 1;
   const exam = run.mode === 'exam';
@@ -34,10 +39,10 @@ export default function PhaseView({ s, run, index, docs, reviewing, onAnswer, on
 
   return (
     <section aria-labelledby={'phase-' + phase.id} className="rounded-xl border border-ink-700 bg-ink-900 p-4">
-      <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
+      <div id="case-phase-progress" className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
         Fase {index + 1} de {s.phases.length}{reviewing && ' · corrección'}
       </div>
-      <h2 ref={headingRef} tabIndex={-1} id={'phase-' + phase.id} className="outline-none mt-1 text-lg font-bold text-slate-50">{phase.title}</h2>
+      <h2 ref={headingRef} aria-describedby="case-phase-progress" tabIndex={-1} id={'phase-' + phase.id} className="mt-1 text-lg font-bold text-slate-50 focus-visible:outline-2 focus-visible:outline-cyan-400">{phase.title}</h2>
 
       {carry && !reviewing && (
         <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-950/20 p-3 text-sm text-amber-100">

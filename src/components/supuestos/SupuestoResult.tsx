@@ -49,7 +49,7 @@ export default function SupuestoResult({ s, meta, run, onRecorded, onRepeat }: {
   return (
     <section aria-labelledby="result-title" className="print-area supuesto-report rounded-xl border border-cyan-500/30 bg-ink-900 p-5">
       <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">{modeName} · resultado</div>
-      <h2 id="result-title" className="mt-1 text-xl font-bold text-slate-50">{s.title}</h2>
+      <h2 tabIndex={-1} id="result-title" className="mt-1 text-xl font-bold text-slate-50">{s.title}</h2>
 
       <div className="mt-4 flex flex-wrap items-end gap-6">
         <div>
