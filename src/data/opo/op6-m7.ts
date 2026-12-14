@@ -220,8 +220,14 @@ export const OP6_M7: Module = {
         'Según el artículo 4 de la Ley 6/2020, ¿cuál es la vigencia máxima de un certificado cualificado?',
       choices: ['Dos años', 'Tres años', 'Cinco años', 'Diez años'],
       answer: 2,
+      choiceExplanations: [
+        'Un certificado bienal cabe dentro del límite. Los dos años también pueden recordarte la periodicidad de auditoría del prestador, que mide otra cosa.',
+        'Un prestador puede elegir tres años por las características técnicas del certificado. Esa decisión deja margen hasta el tope legal.',
+        'Cinco años es el plazo más largo permitido. Comprueba siempre las fechas del certificado concreto, porque podría expirar antes.',
+        'Renovar el certificado permitiría cubrir un periodo más largo con emisiones sucesivas. Una única emisión por diez años excedería el máximo.',
+      ],
       explain:
-        'El artículo 4 dice que la vigencia de los certificados cualificados «no será superior a cinco años». Tienta confundirlo con los veinticuatro meses de la auditoría de los prestadores (eIDAS art. 20), que es un plazo de supervisión, no de vigencia de certificados.',
+        'El artículo 4.2 de la Ley 6/2020 fija un límite de cinco años. Para interpretar una fecha de caducidad concreta, distingue el máximo legal de la duración que el prestador asigna según la tecnología empleada.',
     },
     {
       id: 'op6m7q2',
@@ -235,8 +241,14 @@ export const OP6_M7: Module = {
         'Cualquier firma electrónica basada en un certificado cualificado',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Una firma avanzada puede tener valor probatorio. Para que la ley la equipare a la manuscrita hacen falta también los medios cualificados de creación y certificación.',
+        'La categoría cualificada reúne todas las condiciones. Es la que permite atribuir a la firma electrónica el mismo efecto jurídico que a la manuscrita.',
+        'El sello cualificado respalda el origen y la integridad de los datos. Piensa en la entidad que expide un justificante y en la persona que manifiesta su voluntad al firmar.',
+        'El certificado cualificado acredita una parte del proceso. Falta saber si la firma es avanzada y si la generó un dispositivo cualificado.',
+      ],
       explain:
-        'El artículo 25.2 reserva esa equivalencia a la firma cualificada, que además de ser avanzada exige certificado cualificado y dispositivo cualificado de creación; una firma basada solo en certificado cualificado no basta. El sello cualificado tiene otro efecto: presunción de integridad y de corrección del origen (art. 35).',
+        'Para reconocer la equivalencia del artículo 25.2 de eIDAS, comprueba los tres elementos de la definición del artículo 3.12. La firma debe ser avanzada, usar un dispositivo cualificado y basarse en un certificado cualificado de firma.',
     },
     {
       id: 'op6m7q3',
@@ -250,8 +262,14 @@ export const OP6_M7: Module = {
         'Cada veinticuatro meses',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Una revisión anual cumpliría de sobra la frecuencia mínima. Impondría dos auditorías en el intervalo en que basta una ordinaria.',
+        'Al esperar tres años se dejaría pasar un año entero desde el límite de la siguiente evaluación.',
+        'La comprobación inicial permite evaluar el servicio antes de empezar. Durante la prestación hay que seguir acreditando la conformidad.',
+        'Cada veinticuatro meses se alcanza el intervalo máximo entre auditorías ordinarias. Es posible auditar con mayor frecuencia.',
+      ],
       explain:
-        'El artículo 20 exige la auditoría «al menos cada veinticuatro meses» por un organismo de evaluación de la conformidad. Que deba avisarse al organismo de supervisión «al menos un mes antes» de la auditoría no convierte el plazo en anual, y la cualificación inicial (art. 21) no exime de las auditorías periódicas.',
+        'Según el artículo 20.1 de eIDAS, un organismo de evaluación de la conformidad comprueba periódicamente al prestador cualificado y sus servicios. Un intervalo de dos años equivale a 2 × 12 = 24 meses.',
     },
     {
       id: 'op6m7q4',
@@ -265,8 +283,14 @@ export const OP6_M7: Module = {
         'Con el certificado de autenticación de sitio web de la sede',
       ],
       answer: 0,
+      choiceExplanations: [
+        'El sello vincula el justificante al órgano. Con el código seguro de verificación, quien recibe una copia puede contrastar la integridad del documento en la sede correspondiente.',
+        'La firma personal encajaría en una resolución que suscribe la titular de la Secretaría. Aquí nadie interviene directamente al emitir cada justificante.',
+        'Acreditar el momento del registro es útil, pero el sello de tiempo por sí solo deja sin identificar al órgano emisor.',
+        'El certificado web permite reconocer el portal durante la conexión. El justificante descargado necesita su propio mecanismo de verificación.',
+      ],
       explain:
-        'En la actuación automatizada, el artículo 42 prevé el sello electrónico de administración, órgano u organismo o el CSV. La firma de una persona es del artículo 43 y no encaja en una emisión sin intervención humana; el certificado de sitio web identifica la sede (art. 38.6), no firma documentos.',
+        'Localiza quién realiza el acto. Si el sistema genera por sí mismo el justificante, los artículos 41 y 42 de la Ley 40/2015 permiten a la Administración determinar qué sistema de firma utilizar para esa actuación automatizada.',
     },
     {
       id: 'op6m7q5',
@@ -280,8 +304,14 @@ export const OP6_M7: Module = {
         'Con la firma cualificada de su responsable',
       ],
       answer: 2,
+      choiceExplanations: [
+        'El sello puede vincular un documento al órgano emisor. Todavía no hay un documento en este caso, solo una conexión con la sede.',
+        'El código se comprueba en la sede para cotejar un documento concreto. Mostrar una cadena de caracteres en la portada no autentica la conexión.',
+        'La autenticación del sitio mediante un certificado reconocido o cualificado, o un medio equivalente, permite identificar la sede y proteger la comunicación.',
+        'La firma de la persona responsable acredita su intervención en un acto. No establece por sí misma la identidad del sitio que visita el vecino.',
+      ],
       explain:
-        'El artículo 38.6 pide certificados reconocidos o cualificados de autenticación de sitio web o medio equivalente. El sello electrónico sirve para identificar a la administración y firmar en la actuación automatizada (arts. 40 y 42), no para identificar la dirección de la sede.',
+        'El artículo 38.6 de la Ley 40/2015 se refiere al momento en que el visitante se conecta a la sede. Pregúntate si quiere autenticar el sitio que ha abierto o verificar un documento que ya recibió.',
     },
     {
       id: 'op6m7q6',
@@ -295,8 +325,14 @@ export const OP6_M7: Module = {
         'Que acuda en persona, porque los recursos no pueden presentarse por medios electrónicos',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Identificarse suele bastar para intervenir en el procedimiento. La presentación de un recurso figura entre las excepciones expresas.',
+        'La ley recoge expresamente la interposición de recursos entre los actos que requieren firma. El vecino debe firmar la presentación.',
+        'Un sello de entidad podría aparecer en el acuse que devuelve la Administración. Aquí quien presenta y firma el recurso es una persona física.',
+        'La exigencia afecta a cómo se acredita la voluntad del interesado. Puede firmar electrónicamente al presentar el recurso por registro electrónico.',
+      ],
       explain:
-        'El artículo 11 fija que basta identificarse, salvo para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir y renunciar: el recurso está en la lista, así que hace falta firma. El certificado de sello es para personas jurídicas.',
+        'Repasa la lista de actos del artículo 11.2 de la Ley 39/2015. Para interponer un recurso debe quedar acreditada la voluntad de impugnar, además de saberse quién accede al registro.',
     },
     {
       id: 'op6m7q7',
@@ -310,8 +346,14 @@ export const OP6_M7: Module = {
         'Identidad de la persona física que redactó y firmó el acta',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La equivalencia con la firma manuscrita corresponde a la firma electrónica cualificada. El reloj del servicio de confianza no expresa la voluntad de quien redactó el acta.',
+        'El origen es la pista para reconocer un sello electrónico cualificado de entidad. En este caso se ha añadido una referencia temporal.',
+        'Se presumen exactos la fecha y el momento indicados e íntegros los datos vinculados. Eso permite distinguir un acta sellada de una versión modificada posteriormente.',
+        'Un mismo servicio puede sellar documentos redactados por muchas personas. Para identificar a la firmante hace falta examinar su firma.',
+      ],
       explain:
-        'El artículo 41.2 da al sello cualificado de tiempo la presunción de exactitud de la fecha y la hora y de integridad de los datos. La corrección del origen es la presunción del sello electrónico cualificado (art. 35), y la equivalencia con la manuscrita es solo de la firma cualificada (art. 25.2).',
+        'En eIDAS, compara el artículo 41.2 sobre el sello de tiempo con el 35.2 sobre el sello de entidad. Ambos respaldan la integridad. La pista decisiva es si la pregunta busca acreditar cuándo existían los datos o de dónde proceden.',
     },
     {
       id: 'op6m7q8',
@@ -325,8 +367,14 @@ export const OP6_M7: Module = {
         'Desde el día siguiente a la comunicación',
       ],
       answer: 0,
+      choiceExplanations: [
+        'La comunicación inicia el plazo de dos meses que debe transcurrir antes de que el sistema pueda tener eficacia jurídica.',
+        'La Secretaría de Estado de Seguridad dispone de diez días desde la solicitud para emitir el informe vinculante. La pregunta cuenta desde la comunicación del sistema.',
+        'Seis meses es el máximo para resolver y notificar la verificación previa del artículo 16 de la Ley 6/2020. Ese trámite de los servicios de confianza es distinto de comunicar un sistema de identificación.',
+        'La comunicación es necesaria, pero esperar un solo día dejaría sin respetar el plazo previsto para una posible actuación judicial.',
+      ],
       explain:
-        'El artículo 9.2.c da eficacia al sistema a los «dos meses» desde la comunicación. Los diez días son el plazo del informe de la Secretaría de Estado de Seguridad, no el de eficacia, y los seis meses son los de la verificación previa de la Ley 6/2020 (art. 16), otra norma.',
+        'El artículo 9.2.c de la Ley 39/2015 separa la comunicación de la eficacia jurídica del sistema. Durante los dos meses de espera, el órgano estatal competente por razones de seguridad pública puede acudir a la vía judicial previo informe vinculante.',
     },
   ],
 };
