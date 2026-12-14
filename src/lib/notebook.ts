@@ -116,3 +116,7 @@ export function recordMistakes(track: TrackId, generation: number, answers: {q: 
   }
   return write(track, generation, [...map.values()].sort((a,b) => b.last - a.last).slice(0,400));
 }
+
+export function reviewPath(lessonId: string, target?: Question['reviewTarget']) {
+  return '/learn/' + lessonId + (target ? '?block=' + target.block : '');
+}

@@ -121,6 +121,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Guardado sin espacio y perfiles incompatibles | [#231](https://github.com/llopez-s/ticourse/pull/231) | [a2fa7a54](https://github.com/llopez-s/ticourse/commit/a2fa7a54) | [49186620219](https://github.com/llopez-s/ticourse/actions/runs/49186620219) |
 | Firma electrónica y sellos de tiempo | [#232](https://github.com/llopez-s/ticourse/pull/232) | [d4ed4840](https://github.com/llopez-s/ticourse/commit/d4ed4840) | [49187288838](https://github.com/llopez-s/ticourse/actions/runs/49187288838) |
 | Conectividad e identidad | [#233](https://github.com/llopez-s/ticourse/pull/233) | [dab95877](https://github.com/llopez-s/ticourse/commit/dab95877) | [49188179126](https://github.com/llopez-s/ticourse/actions/runs/49188179126) |
+| Repaso por concepto | [#234](https://github.com/llopez-s/ticourse/pull/234) | [132b5174](https://github.com/llopez-s/ticourse/commit/132b5174) | [49189415467](https://github.com/llopez-s/ticourse/actions/runs/49189415467) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -162,7 +163,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #234 hay 798 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #235 hay 801 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -198,7 +199,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #233 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #234 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -676,3 +677,94 @@ En los resultados de la lección de Wi-Fi, movilidad y aplicaciones aparecía el
 Se completaron las comparaciones de validación de entradas y atributos de cookies. El banco sp4m2 tiene las siete preguntas con explicación específica por alternativa. Quedan 38 correcciones genéricas de 85 en la sección 4 y 104 en Security+.
 
 [Corrección sobre cookies en móvil](lectura-local/cookies-topic-390.png) · [Escritorio](lectura-local/cookies-topic-1366.png).
+
+## Reconstrucción de la diferencia histórica de 370 ms
+
+La auditoría inicial comparó cinco pares. Registró medianas de 1.411 y 1.781 ms para la primera búsqueda en Redes y ENS. Se reconstruyeron dos versiones en directorios separados con las mismas dependencias. Se eligieron cfef0ff0, antes de la PR #186, y 5613e1a2, con la separación de examen y búsqueda por itinerario. La primera coincide con las cifras originales de descarga. La segunda tiene 17 bytes decodificados más y 11 transferidos menos que la medición histórica. No se dispone de las trazas individuales de aquellas cinco parejas.
+
+Se alternaron las dos compilaciones y los criterios de espera durante 48 rondas. Cada cuatro rondas se utilizó texto, lista, lista y texto, para que ambos criterios tuvieran igual número de ejecuciones con cada orden de compilación. El criterio antiguo buscaba DNS en el texto visible de la página. El nuevo requiere el parámetro de consulta, el recuento esperado y un enlace a bloque. Se comprobaron los tres requisitos tras cronometrar cada primera interacción. En las 96 cargas se cumplían. La segunda interacción buscó TCP con el criterio actual.
+
+La mediana de las diferencias dentro de cada par fue de +11,5 ms con la espera de texto y +7 ms con la de lista. Los rangos intercuartílicos de las diferencias fueron de 52 y 67 ms respectivamente. En la primera serie bajó el tiempo de consulta en 10 de 24 pares y en la segunda, en 11 de 24. La disponibilidad del campo se adelantó en los 48 pares. La diferencia de +370 ms no se reprodujo. Los datos no permiten atribuirla al criterio de espera ni aislar una causa exacta de las cinco rondas anteriores. Las condiciones de carga de la máquina y la dispersión de aquellas rondas siguen siendo posibles explicaciones sin confirmar.
+
+Para repetir la prueba con las dos compilaciones se usaron las variables de entorno `REPLAY_SEARCH=1`, `ROUTES=search` y `ROUNDS=48` con `node scripts/measure-study.cjs ruta-cfef0ff0 ruta-5613e1a2`. Se mantienen la CPU ×2, 50 ms de latencia, 1 MB/s de descarga y la pantalla de 390 × 844. La tabla distingue las dos esperas a partir de los [datos de las 96 cargas](lectura-local/busqueda-cfef0ff0-5613e1a2.jsonl). Los tiempos muestran mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+Consulta completa tras la primera interacción en 96 de 96 cargas.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| search (text) | Base | 24 | 1481358 | 4441274 | 8 | 2324/2462/2142–2646/185 | 188.5/222/137–334/52 | 106/130/64–179/34 | 217/274/56–441/103 |
+| search (text) | Nueva | 24 | 459581 | 1558868 | 5 | 1298/1342/1177–1701/103 | 196/251/149–311/72 | 114.5/131/63–164/33 | 250.5/311/0–439/160 |
+| search (results) | Base | 24 | 1481358 | 4441274 | 8 | 2385.5/2458/2203–2646/200 | 198.5/235/151–299/68 | 114/129/62–178/48 | 197/259/73–368/95 |
+| search (results) | Nueva | 24 | 459581 | 1558868 | 5 | 1304/1355/1168–1610/117 | 202.5/250/152–379/69 | 113.5/143/65–379/60 | 211.5/304/63–581/183 |
+
+## Coste del enlace temático y comparativa final
+
+La PR #234 superó en producción 14 recorridos específicos de Security+, ocho sesiones antiguas, 21 de quiz y 21 de cuaderno, además de un Sprint. Se verificaron 798 pruebas locales con una omitida, TypeScript, la compilación y los 275 recursos audiovisuales. Apareció una petición de JavaScript adicional de 75 bytes decodificados en el quiz y los dos exámenes. Se trasladó la función que construye el enlace al módulo de repaso que ya usan estas páginas. Se conservan el código de navegación, los datos de aprendizaje y la separación de bancos.
+
+La siguiente comparación parte de la PR #234. Se eliminó una petición en el quiz y los dos exámenes y se redujo la transferencia en 408 bytes por ruta. Los tres controles restantes sumaron 24 bytes decodificados cada uno. Las diferencias de tiempo de disponibilidad variaron de signo entre los exámenes. En el glosario la dispersión de la primera interacción fue especialmente elevada. El ahorro en peticiones es reproducible. Una mejora general de latencia no queda demostrada.
+
+### Comparación directa entre 132b5174 y la PR #235
+
+Se ejecutó `scripts/measure-study.cjs` con dos directorios independientes, en Chromium a 390 × 844, CPU ×2, latencia simulada de 50 ms y límite de descarga de 1 MB/s, sin caché ni otras pruebas o compilaciones del proyecto durante la ejecución. Se alternó el orden en 24 pares por ruta, 288 cargas en total. Se utilizó Redes y ENS salvo en exam-gcti. Los [datos originales](lectura-local/mediciones-132b5174-pr235.jsonl) incluyen los módulos descargados. Para reproducir la tabla se puede ejecutar `node scripts/summarize-study.mjs docs/lectura-local/mediciones-132b5174-pr235.jsonl`. La versión 0 corresponde a la referencia y la 1 a la candidata. Cada celda temporal muestra mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 205269 | 642753 | 9 | 1253/1320/939–1440/204 | 139/158/105–212/30 | 66/80/64–82/15 | 198.5/220/0–294/91 |
+| exam | Nueva | 24 | 204861 | 642623 | 8 | 1190/1301/951–1701/247 | 151.5/172/105–323/50 | 66.5/81/64–83/16 | 178/222/60–377/92 |
+| exam-gcti | Base | 24 | 237896 | 723546 | 9 | 1310/1392/1090–1572/158 | 136.5/153/105–186/32 | 66/81/62–98/16 | 182/248/56–302/125 |
+| exam-gcti | Nueva | 24 | 237488 | 723416 | 8 | 1344.5/1439/971–1544/200 | 131.5/153/103–190/32 | 66/82/64–83/17 | 197/225/0–307/102 |
+| quiz/op1m1 | Base | 24 | 146946 | 451681 | 9 | 1092.5/1194/927–1363/181 | 87/101/55–120/23 | 96.5/98/64–113/32 | 124.5/141/55–189/74 |
+| quiz/op1m1 | Nueva | 24 | 146538 | 451551 | 8 | 1089.5/1207/840–1436/209 | 85/92/54–111/16 | 66/97/64–99/32 | 132/161/0–306/96 |
+| search | Base | 24 | 464862 | 1572915 | 5 | 1313/1378/1185–1696/116 | 186.5/223/126–306/57 | 123.5/146/65–181/62 | 185.5/269/58–377/120 |
+| search | Nueva | 24 | 464861 | 1572939 | 5 | 1319.5/1443/1194–1747/181 | 182/218/135–296/57 | 132/149/65–181/50 | 197/259/108–369/103 |
+| cards | Base | 24 | 374581 | 1097413 | 4 | 1233/1280/1098–1354/142 | 101/117/71–202/31 | 91/99/81–214/17 | 141.5/214/52–366/149 |
+| cards | Nueva | 24 | 374580 | 1097437 | 4 | 1241/1289/1049–1341/111 | 105.5/118/70–142/36 | 98/99/81–116/17 | 183.5/220/50–288/115 |
+| glossary | Base | 24 | 374029 | 1095720 | 4 | 1384/1698/1192–2303/431 | 299.5/436/99–619/317 | 65.5/82/48–129/18 | 163.5/224/55–680/102 |
+| glossary | Nueva | 24 | 374029 | 1095744 | 4 | 1588/1666/1267–1994/197 | 132/187/86–371/84 | 65/66/47–161/2 | 152/288/57–426/174 |
+
+Cada diferencia se calcula dentro del par, restando a la candidata el valor de referencia. Los tiempos indican mediana de la diferencia en ms, intervalo intercuartílico y número de pares en que el valor bajó sobre 24. La suma agrega disponibilidad y dos interacciones. La última columna compara la duración acumulada de las tareas largas.
+
+| Ruta | Δ bytes transferidos | Δ bytes decodificados | Disponible | Primera interacción | Segunda | Suma | Tareas largas |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| exam | -408 | -130 | -38.5 / 204 / 16 | 2 / 62 / 11 | 0.5 / 31 / 11 | -61 / 195 / 15 | 4 / 165 / 11 |
+| exam-gcti | -408 | -130 | 16 / 125 / 12 | -11.5 / 35 / 15 | 0 / 3 / 11 | 7 / 146 / 12 | 8 / 117 / 11 |
+| quiz/op1m1 | -408 | -130 | -7.5 / 108 / 14 | -2.5 / 14 / 14 | 0 / 32 / 11 | -23 / 156 / 16 | -2 / 56 / 12 |
+| search | -1 | 24 | 16 / 139 / 10 | -22 / 73 / 13 | 15.5 / 50 / 8 | 18 / 192 / 11 | 29.5 / 126 / 9 |
+| cards | -1 | 24 | 39.5 / 170 / 9 | -2.5 / 37 / 12 | 0 / 31 / 11 | 12 / 140 / 9 | 13 / 146 / 11 |
+| glossary | 0 | 24 | 83.5 / 323 / 10 | -87.5 / 337 / 15 | -1 / 19 / 13 | -34 / 226 / 17 | 13.5 / 264 / 9 |
+
+### Comparación acumulada entre 5820e774 y la PR #235
+
+Se ejecutó `scripts/measure-study.cjs` con dos directorios independientes, en Chromium a 390 × 844, CPU ×2, latencia simulada de 50 ms y límite de descarga de 1 MB/s, sin caché ni otras pruebas o compilaciones del proyecto durante la ejecución. Se alternó el orden en 24 pares por ruta, 288 cargas en total. Se utilizó Redes y ENS salvo en exam-gcti. Los [datos originales](lectura-local/mediciones-5820e774-pr235.jsonl) incluyen los módulos descargados. Para reproducir la tabla se puede ejecutar `node scripts/summarize-study.mjs docs/lectura-local/mediciones-5820e774-pr235.jsonl`. La versión 0 corresponde a la referencia y la 1 a la candidata. Cada celda temporal muestra mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 273520 | 874774 | 7 | 1423/1461/1165–1683/65 | 120/144/88–189/30 | 74/82/64–131/17 | 164/199/0–369/74 |
+| exam | Nueva | 24 | 204861 | 642623 | 8 | 1235.5/1348/916–1755/300 | 147/162/111–300/39 | 65/81/64–113/17 | 169.5/218/54–376/83 |
+| exam-gcti | Base | 24 | 233316 | 719538 | 7 | 1348/1450/1104–1614/149 | 120/154/90–236/41 | 66/81/64–83/16 | 119/227/52–477/167 |
+| exam-gcti | Nueva | 24 | 237488 | 723416 | 8 | 1299.5/1406/1089–1963/170 | 120.5/162/87–301/55 | 66/81/64–98/16 | 160/206/50–461/137 |
+| quiz/op1m1 | Base | 24 | 139662 | 433245 | 7 | 1115/1239/904–1655/278 | 95/100/53–124/23 | 96.5/98/64–100/33 | 78.5/139/0–304/80 |
+| quiz/op1m1 | Nueva | 24 | 146538 | 451551 | 8 | 1133.5/1250/913–2170/200 | 85/93/55–150/22 | 81/98/64–132/33 | 149/171/0–358/53 |
+| search | Base | 24 | 459587 | 1558868 | 5 | 1390.5/1465/1189–1569/143 | 199/219/136–453/54 | 115/132/65–296/37 | 193.5/292/109–559/151 |
+| search | Nueva | 24 | 464861 | 1572939 | 5 | 1390.5/1464/1168–1725/172 | 170/187/135–307/37 | 115/132/81–166/48 | 179.5/250/59–381/126 |
+| cards | Base | 24 | 369782 | 1084420 | 4 | 1132/1278/977–1427/208 | 121.5/139/70–220/40 | 83/98/66–149/16 | 159.5/206/0–326/142 |
+| cards | Nueva | 24 | 374580 | 1097437 | 4 | 1180/1285/947–1403/146 | 118/124/70–155/22 | 98.5/99/81–117/17 | 196.5/233/0–305/108 |
+| glossary | Base | 24 | 369205 | 1082661 | 4 | 1602.5/1749/1362–1928/224 | 151.5/167/103–578/45 | 64.5/65/47–96/2 | 122/172/0–489/107 |
+| glossary | Nueva | 24 | 374029 | 1095744 | 4 | 1638/1764/1216–1934/231 | 123/138/78–559/35 | 65.5/80/47–84/17 | 136/177/0–404/71 |
+
+Cada diferencia se calcula dentro del par, restando a la candidata el valor de referencia. Los tiempos indican mediana de la diferencia en ms, intervalo intercuartílico y número de pares en que el valor bajó sobre 24. La suma agrega disponibilidad y dos interacciones. La última columna compara la duración acumulada de las tareas largas.
+
+| Ruta | Δ bytes transferidos | Δ bytes decodificados | Disponible | Primera interacción | Segunda | Suma | Tareas largas |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| exam | -68659 | -232151 | -159 / 258 / 22 | 18 / 48 / 6 | -1.5 / 16 / 18 | -172.5 / 257 / 21 | 21 / 94 / 10 |
+| exam-gcti | 4172 | 3878 | -13 / 156 / 15 | 2 / 48 / 11 | 0.5 / 16 / 8 | -37.5 / 142 / 16 | 7 / 99 / 11 |
+| quiz/op1m1 | 6876 | 18306 | 28.5 / 499 / 10 | 2 / 45 / 11 | 0 / 3 / 8 | 27.5 / 428 / 9 | 53.5 / 77 / 6 |
+| search | 5274 | 14071 | -1.5 / 135 / 12 | -33 / 75 / 16 | 0.5 / 33 / 10 | -32.5 / 123 / 14 | -30 / 79 / 14 |
+| cards | 4798 | 13017 | 18.5 / 204 / 9 | -0.5 / 37 / 12 | 1 / 17 / 9 | 33.5 / 185 / 11 | 16.5 / 113 / 8 |
+| glossary | 4824 | 13083 | -13 / 114 / 13 | -29.5 / 35 / 19 | 0.5 / 30 / 11 | -10 / 190 / 12 | 5 / 161 / 11 |
+
+Respecto a 5820e774, el examen de Redes transfirió 68.659 bytes menos y el de GCTI, 4.172 más. En Redes se adelantó la disponibilidad del control en 22 de 24 pares y la primera interacción tardó 18 ms más de mediana por par. El quiz añadió 6.876 bytes y la duración acumulada de tareas largas subió 53,5 ms de mediana por par. Conviene estudiar por separado la carga inicial y el trabajo que se realiza al responder.
+
+La búsqueda transfirió 5.274 bytes más. La primera interacción pasó de 199 a 170 ms de mediana en esta serie. Dentro de cada par, la diferencia mediana fue −33 ms, con rango intercuartílico de 75 ms y 16 mejoras de 24. La segunda interacción apenas cambió (+0,5 ms de mediana por par). La serie de la PR #231 había dado −2,5 ms en la primera, por lo que la magnitud de la diferencia no se mantiene estable.
+
+Los tamaños decodificados de quiz, tarjetas y glosario fueron 451.551, 1.097.437 y 1.095.744 bytes. Permanecen dentro de sus presupuestos. El margen más estrecho, en tarjetas, es de 2.563 bytes.
