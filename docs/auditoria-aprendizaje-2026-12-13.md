@@ -1540,3 +1540,59 @@ En Chromium a 390 px con perfil temporal, los bancos descargados en Pages para l
 - sp2m7q6 exige documentos distintos para identificar la [colisión definida por NIST](https://csrc.nist.gov/glossary/term/collision). Se precisa la condición sobre el resumen que comprueba el verificador. sp2m8q1 se centra en la restricción efectiva de comunicaciones entre departamentos para contener incidentes según la [guía de CISA](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=16).
 
 879 pruebas aprobadas, una omitida, TypeScript y compilación correctos. Cero errores deterministas en scripts/audit-feedback.mjs. La huella 186df60d03b00b529ae86be155fb43875076dd21c564a1971eea9be33befc050 de los 879 enunciados, opciones, respuestas y objetivos no cambia. Coinciden 275 archivos audiovisuales. REVIEW_EVIDENCE=indicators en scripts/check-quiz.cjs completa cinco quizzes en siete anchos y fuerza errores en las preguntas con enlaces. Comprueba los destinos desde los resultados y el cuaderno, sigue un enlace desde cada vista por lección y ancho y comprueba el foco con elementFromPoint. Se ajustó el encuadre de las capturas a 390 y 1366 px y se comprueba la visibilidad de los extremos de cada explicación de la comparación seleccionada.
+
+
+## PR #262 · Procedencia, vigencia e intercambio en GCTI
+
+En Chromium a 390 px con datos ficticios se abrió s3m5 en la versión publicada 8cd2f31f. De sus diez preguntas ninguna ofrecía comparación por alternativa ni enlace al bloque. El JSON se podía leer, pero los tres identificadores de ejemplo no respetaban la sintaxis de STIX. A las fechas de creación y modificación les faltaban milisegundos. La corrección de la lección presentaba los canales como si la versión 2.1 definiese cómo obtener datos de ellos.
+
+Se añadieron 32 explicaciones individuales y ocho síntesis con enlaces al bloque 2 o 5. La cobertura pasa de 14 a 22 sobre 46 en la sección 3 y de 162 a 170 sobre 251 en GCTI. En s3m5 las diez respuestas válidas están en el mismo índice original. El orden de presentación se baraja. No se modificaron los índices, las opciones, los enunciados ni las claves de progreso. Cambiaron solamente los identificadores internos del ejemplo ficticio, que no son identificadores de la aplicación. Se conservó la secuencia de bloques y se mantuvo el material audiovisual.
+
+- Para q1, q2, q7, q8, q9 y q10 se revisaron las propiedades comunes, el control de versiones, Indicator y Relationship de [STIX 2.1 de OASIS](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html). Se separan una valoración del creador y una observación posterior. La agrupación de duplicados es un criterio local para evitar contar dos veces el mismo dato y preservar fuentes distintas. No se presenta como una exigencia del estándar.
+- Para q3 se distingue retirar del uso habitual de borrar el historial. El [artículo 5.1.e del RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) vincula el plazo de conservación a la finalidad cuando se tratan datos personales. No fija siete días universales.
+- Para q6, la lección, dos comprobaciones, la tarjeta y el glosario se contrastaron las colecciones y el alcance de los canales con [TAXII 2.1](https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html), secciones 1.6, 5 y 6. Para el marcado se usaron el [ejemplo TLP 2.0 de OASIS](https://github.com/oasis-open/cti-stix-common-objects/blob/main/extension-definition-specifications/tlp-2.0/examples/tlp-amber%2Bstrict.json) y la [guía de FIRST](https://www.first.org/tlp/docs/tlp-a4.pdf#page=3). La regresión valida la sintaxis JSON, la forma de los identificadores, la referencia, la precisión y el orden temporal. No es una certificación de interoperabilidad completa.
+
+889 pruebas aprobadas, una omitida, TypeScript y compilación correctos. La huella 186df60d03b00b529ae86be155fb43875076dd21c564a1971eea9be33befc050 de las 879 preguntas se conserva. Cero errores deterministas de contenido y 275 archivos audiovisuales coincidentes. En los siete anchos, REVIEW_EVIDENCE=stix en scripts/check-quiz.cjs completa el quiz con teclado, verifica correspondencia de explicaciones, destinos y foco del bloque con elementFromPoint. Se revisaron las capturas a 390 y 1366 px. scripts/check-stix-study.cjs comprueba en otros siete recorridos el idioma y foco de la respuesta de fc315, su programación previa sin cambios, la definición del glosario, dos búsquedas y el regreso desde la lección al resultado.
+
+
+
+### Medición de GCTI frente a 8cd2f31f
+
+[480 cargas](lectura-local/mediciones-8cd2f31f-pr262.jsonl), [192 de repetición](lectura-local/mediciones-repeticion-pr262.jsonl) y [192 con puertos intercambiados](lectura-local/mediciones-invertida-pr262.jsonl). ROUNDS=48 y ROUTES=exam-gcti,quiz/s3m5,search-gcti,cards-gcti,glossary-gcti con scripts/measure-study.cjs. Repeticiones con ROUTES=search-gcti,glossary-gcti. Dos compilaciones separadas en orden alternado, sin otras pruebas intensivas del proyecto, Chromium a 390 × 844, CPU ×2, sin caché, 1 MB/s, 50 ms de latencia. En el último archivo se invirtieron los directorios que se pasan al programa. En ese archivo version 0 es la nueva y 1 la base. Las tablas mantienen el sentido nueva menos base en las tres series. Cada tiempo indica mediana, p75, mínimo–máximo y rango intercuartílico en ms. Los registros incluyen los módulos descargados.
+
+Se comprobaron TAXII y STIX con 5 y 12 resultados de búsqueda, enlace a la lección y 2 y 6 términos de glosario. El quiz añade 1.979 bytes transferidos, el examen 1.679 y la búsqueda 292. Quedan 43.245 bytes de margen decodificado en quiz, 2.834 en tarjetas y 4.526 en glosario. La búsqueda tarda más en estar disponible en las tres series por pareja de mediana (+31, +47,5 y +8 ms). Para la primera consulta se observan −2,5, +1,5 y −3 ms. El glosario pasa de +28 y +47,5 a −11,5 ms de disponibilidad. La asignación a los servidores y el momento de ejecución cambian juntos. No se puede aislar su efecto ni atribuir causalidad a los textos. Tres pruebas del análisis de trazas aprobadas.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam-gcti | Base | 48 | 240891 | 733044 | 8 | 1351/1426/855–2675/166 | 132/156/87–407/38 | 66/82/64–131/17 | 173.5/227/50–690/113 |
+| exam-gcti | Nueva | 48 | 242570 | 738394 | 8 | 1324.5/1427/919–1919/167 | 133.5/155/88–390/37 | 66/81/64–112/16 | 155.5/214/0–519/145 |
+| quiz/s3m5 | Base | 48 | 147304 | 451405 | 8 | 1081/1178/856–2118/216 | 86/95/54–113/23 | 66/98/64–141/33 | 112/142/0–283/85 |
+| quiz/s3m5 | Nueva | 48 | 149283 | 456755 | 8 | 1105/1238/863–2225/276 | 83/95/53–120/26 | 66.5/98/62–209/33 | 114/149/0–482/86 |
+| search-gcti | Base | 48 | 274334 | 859959 | 5 | 1314.5/1383/1003–1730/143 | 99/114/70–343/28 | 83/100/63–282/19 | 106.5/150/0–360/96 |
+| search-gcti | Nueva | 48 | 274626 | 860713 | 5 | 1340/1445/944–1976/188 | 100/115/70–217/29 | 83/105/64–163/24 | 119/166/0–305/105 |
+| cards-gcti | Base | 48 | 374562 | 1097097 | 4 | 1248.5/1320/965–1641/168 | 95.5/120/69–255/39 | 83/98/67–166/16 | 123.5/237/0–436/177 |
+| cards-gcti | Nueva | 48 | 374604 | 1097166 | 4 | 1240/1321/981–2010/144 | 96.5/121/69–223/37 | 83/99/66–199/17 | 133/211/0–534/146 |
+| glossary-gcti | Base | 48 | 374009 | 1095405 | 4 | 1344/1452/1050–2662/194 | 105.5/130/48–439/43 | 64/65/31–115/17 | 143.5/212/0–530/131 |
+| glossary-gcti | Nueva | 48 | 374052 | 1095474 | 4 | 1337/1469/1121–2544/179 | 94/105/51–489/32 | 63/65/32–122/16 | 128.5/185/0–933/120 |
+| search-gcti (repetición) | Base | 48 | 274334 | 859959 | 5 | 1313.5/1411/924–1537/153 | 103/126/70–202/39 | 83/99/64–133/33 | 116.5/151/0–237/86 |
+| search-gcti (repetición) | Nueva | 48 | 274626 | 860713 | 5 | 1358/1442/882–1695/138 | 103.5/121/71–305/33 | 82/98/65–198/32 | 119.5/159/0–442/93 |
+| glossary-gcti (repetición) | Base | 48 | 374009 | 1095405 | 4 | 1301.5/1422/1025–1697/215 | 102.5/173/53–296/89 | 63/65/31–83/17 | 135.5/192/0–464/129 |
+| glossary-gcti (repetición) | Nueva | 48 | 374052 | 1095474 | 4 | 1356/1442/1107–1705/152 | 89.5/115/53–267/34 | 49/65/31–81/17 | 131/172/0–355/107 |
+| search-gcti (puertos intercambiados) | Base | 48 | 274334 | 859959 | 5 | 1339.5/1433/909–2471/250 | 105.5/130/69–371/43 | 82/98/63–182/27 | 113/193/0–378/128 |
+| search-gcti (puertos intercambiados) | Nueva | 48 | 274626 | 860713 | 5 | 1344.5/1417/918–2188/209 | 117/134/69–426/47 | 83/114/65–288/47 | 130/188/0–681/128 |
+| glossary-gcti (puertos intercambiados) | Base | 48 | 374009 | 1095405 | 4 | 1338/1434/1068–4174/180 | 101/142/51–247/56 | 64.5/65/32–67/17 | 142/224/0–667/147 |
+| glossary-gcti (puertos intercambiados) | Nueva | 48 | 374052 | 1095474 | 4 | 1338/1448/1111–1805/196 | 97/117/52–250/36 | 62.5/64/31–82/17 | 129.5/172/0–266/114 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| exam-gcti | 1679 | 5350 | -10 / 190 / 26 | -3.5 / 48 / 26 | 0 / 17 / 21 | -31 / 239 / 29 | -36.5 / 132 / 28 |
+| quiz/s3m5 | 1979 | 5350 | 17.5 / 151 / 22 | -0.5 / 28 / 24 | 0 / 2 / 17 | -10 / 210 / 25 | 3 / 81 / 20 |
+| search-gcti | 292 | 754 | 31 / 137 / 18 | -2.5 / 37 / 27 | -0.5 / 32 / 24 | 20.5 / 164 / 21 | 9 / 135 / 20 |
+| cards-gcti | 42 | 69 | -1 / 232 / 24 | 3.5 / 40 / 23 | 0 / 31 / 17 | 3 / 273 / 24 | 8 / 102 / 20 |
+| glossary-gcti | 43 | 69 | 28 / 167 / 21 | -12.5 / 53 / 29 | 0 / 19 / 21 | 3 / 160 / 24 | 9 / 154 / 23 |
+| search-gcti (repetición) | 292 | 754 | 47.5 / 157 / 15 | 1.5 / 41 / 19 | 0 / 32 / 23 | 44.5 / 179 / 16 | 17.5 / 116 / 20 |
+| glossary-gcti (repetición) | 43 | 69 | 47.5 / 167 / 16 | 0 / 100 / 23 | -1.5 / 32 / 25 | 31.5 / 138 / 18 | -11 / 157 / 25 |
+| search-gcti (puertos intercambiados) | 292 | 754 | 8 / 240 / 20 | -3 / 59 / 26 | 1 / 33 / 20 | -12.5 / 238 / 25 | 0 / 149 / 23 |
+| glossary-gcti (puertos intercambiados) | 43 | 69 | -11.5 / 213 / 27 | -14.5 / 51 / 30 | -1 / 14 / 26 | -19.5 / 164 / 31 | -55.5 / 168 / 32 |

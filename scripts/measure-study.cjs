@@ -37,8 +37,8 @@ async function notebookRows(outDir) {
   try {
     for (let i=0; i<Number(process.env.ROUNDS || 7); i++) {
       for (const scenario of (process.env.ROUTES || 'exam,quiz/op1m1,search,cards,glossary').split(',')) {
-      const route = scenario === 'exam-gcti' ? 'exam' : scenario;
-      const track = scenario === 'exam-gcti' ? 'gcti' : 'opo';
+      const route = scenario.replace(/-gcti$/, '');
+      const track = scenario.endsWith('-gcti') || route === 'quiz/s3m5' ? 'gcti' : 'opo';
       for (const {outDir, server} of i%2 ? [...servers].reverse() : servers) {
         const legacy = replay && (i%4 === 0 || i%4 === 3);
         const p = await browser.newPage({viewport:{width:390,height:844}});
@@ -74,17 +74,19 @@ async function notebookRows(outDir) {
         // Require the committed query and the matching list, not a string anywhere on the page.
         const query = async term => {
           await control.fill(term);
-          await p.waitForFunction(({term,route}) => {
+          await p.waitForFunction(({term,route,track}) => {
             if (new URLSearchParams(location.hash.split('?')[1]).get('q') !== term) return false;
             const status = document.querySelector('main [role=status]')?.textContent || '';
+            if (route === 'search' && track === 'gcti') return status.includes(term) &&
+              parseInt(status,10) === (term === 'TAXII' ? 5 : 12) && !!document.querySelector('main a[href="#/learn/s3m5"]');
             if (route === 'search') return status.includes(term) && parseInt(status,10) === (term === 'DNS' ? 39 : 42) &&
               !!document.querySelector('main a[href*="?block="]');
-            // The benchmark uses the fixed Redes y ENS data set.
-            const expected = term === 'DNS' ? 24 : 23;
+            // Check both the count and the current term for the chosen glossary.
+            const expected = track === 'gcti' ? (term === 'TAXII' ? 2 : 6) : (term === 'DNS' ? 24 : 23);
             const rows = document.querySelectorAll('main .space-y-2 > div');
             return parseInt(status,10) === expected && rows.length === expected &&
               [...rows].every(row => row.textContent.toUpperCase().includes(term));
-          }, {term,route});
+          }, {term,route,track});
         };
         const start = stopTrace
           ? await p.evaluate(() => performance.mark('study-ready').startTime)
@@ -93,7 +95,7 @@ async function notebookRows(outDir) {
           if (legacy) {
             await control.fill('DNS');
             await p.waitForFunction(() => document.querySelector('main')?.innerText.toLowerCase().includes('dns'));
-          } else await query('DNS');
+          } else await query(track === 'gcti' ? 'TAXII' : 'DNS');
         } else {
           await control.click();
           if (route === 'errors') {
@@ -111,7 +113,7 @@ async function notebookRows(outDir) {
           !!document.querySelector('main a[href*="?block="]')) : undefined;
         const second = await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
-          await query('TCP');
+          await query(track === 'gcti' ? 'STIX' : 'TCP');
         } else if (route === 'errors') {
           await p.getByRole('button',{name:'Reintentar pregunta 1',exact:true}).click();
           await p.locator('main button[lang]').first().waitFor();
@@ -130,7 +132,7 @@ async function notebookRows(outDir) {
           ...(replay ? {wait:legacy?'text':'results',committed:!!committed} : {}),
           requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');
-        const budget = { 'quiz/op1m1': 500000, cards: 1100000, glossary: 1100000 }[route];
+        const budget = { 'quiz/op1m1': 500000, 'quiz/s3m5': 500000, cards: 1100000, glossary: 1100000 }[route];
         if (budget && (Number(decoded) > budget || modules.split(',').includes('tracks'))) {
           throw new Error('Unexpected full catalog or JS budget exceeded on ' + route);
         }

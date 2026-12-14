@@ -76,7 +76,7 @@ export const FLASHCARDS: Flashcard[] = [
   { id: 'fc312', sectionId: 's3', front: 'Noisy pivots (do NOT follow blindly)', back: 'Shared hosting IPs, CDN IPs, registrar default nameservers, sinkholes, mass-CA certs. Ask: how many tenants?' },
   { id: 'fc313', sectionId: 's3', front: 'Malicious domain lifecycle', back: 'Register (often in batches) → park/age → activate → use → burned → abandon/resell. Registration patterns enable pre-emptive blocking.' },
   { id: 'fc314', sectionId: 's3', front: 'TLP 2.0 levels', back: 'RED (named individuals only), AMBER (org + clients need-to-know), AMBER+STRICT (org only), GREEN (community), CLEAR (public).' },
-  { id: 'fc315', sectionId: 's3', front: 'STIX vs TAXII', back: 'STIX = the language (objects + relationships expressing threat info). TAXII = the transport protocol (collections/channels).' },
+  { id: 'fc315', sectionId: 's3', front: 'STIX vs TAXII', back: 'STIX describes objects and relationships. TAXII 2.1 handles exchange through collections. Channel operations are left for a future version.' },
   { id: 'fc316', sectionId: 's3', front: 'YARA rule anatomy + justified condition', back: 'meta / strings / condition. Justify patterns, grouping and scope against variants and controls. "2 of" is a corpus-dependent choice, not a universal guarantee.' },
 
   // ---- S4 ------------------------------------------------------------------
