@@ -664,4 +664,4 @@ En Pages se verificaron las ocho preguntas y las 32 comparaciones de firma elect
 
 En Security+ se revisaron cinco preguntas de arquitectura y tres de operaciones. Quedan tres correcciones genéricas de 53 en la sección 3 y 40 de 85 en la sección 4. Se han revisado 200 de las 306 inicialmente detectadas. Los casos explican cómo distinguir el papel del conmutador del servidor de autenticación y cómo separar las decisiones de encaminamiento de los controles de seguridad.
 
-[Dos destinos desde el mismo portátil en móvil](lectura-local/sp3m5-review-390.png) · [Autenticación y claves de sesión en escritorio](lectura-local/sp4m2-review-1366.png).
+[Dos destinos desde el mismo portátil en móvil](lectura-local/sp3m5-review-390.png) · [Autenticación y claves de sesión en escritorio](lectura-local/sp4m2-sae-1366.png).
