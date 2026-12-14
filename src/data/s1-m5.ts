@@ -465,8 +465,14 @@ export const S1M5: Module = {
         'The decision maker the PIR is meant to serve',
       ],
       answer: 3,
+      choiceExplanations: [
+        'The analyst can refine the wording and estimate the effort. Approval requires authority to choose between competing business decisions.',
+        'A provider can describe source availability and delivery dates. Its commercial coverage is a poor basis for deciding which business uncertainty matters most.',
+        'An exercise team may be a valuable customer and can nominate a question. Being responsible for an exercise does not confer authority over all priorities.',
+        'The owner of the decision can explain what will change once the question is answered and whether that decision justifies priority over other work.',
+      ],
       explain:
-        'In JP 2-0 the J-2 consolidates nominations and recommends approval and order, but the commander designates PIRs. In a company that is the decision maker (for example the CISO). The analyst drafts and recommends; drafting is not designating.',
+        'In the 2013 JP 2-0 model used in this lesson, staff recommend priorities and the commander designates them. In the corporate example, identify the person responsible for the decision that the intelligence will support.',
     },
     {
       id: 's1m5q7',
@@ -482,8 +488,14 @@ export const S1M5: Module = {
         'A standing requirement, reviewed each quarter by the SOC',
       ],
       answer: 0,
+      choiceExplanations: [
+        'The staff have the underlying information but still owe an assessment. Checking and summarizing existing records is production in this example.',
+        'New collection becomes relevant if the necessary observations are unavailable. The scenario explicitly places the records for the requested period in storage.',
+        'A priority intelligence requirement frames a critical decision. A request to examine existing information can support that priority without becoming another one.',
+        'A quarterly review would imply an enduring need. A single question covering the previous 30 days says nothing about a recurring schedule.',
+      ],
       explain:
-        'JP 2-0: if the required information is already available, a production requirement is initiated; only if it is not available is a collection requirement initiated. The data is on hand and needs analysis. Raising it to a PIR or a standing requirement misreads a one-off request.',
+        'Distinguish a missing answer from missing observations. Meridian has already retained the relevant period. The open task is to interpret the available records and produce an answer for the requester.',
     },
     {
       id: 's1m5q8',
@@ -499,8 +511,14 @@ export const S1M5: Module = {
         '"Which firewall vendor should Meridian choose for the next renewal?"',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A sector overview could provide background for several priorities. It expands the scope beyond the particular designs, timeframe and activity in this question.',
+        'This wording prescribes a purchase or deployment decision before establishing what information is missing. An EEI describes the evidence needed.',
+        'Evidence from Meridian about the reported patterns would address a specific part of the priority. It could inform local relevance without settling the whole sector assessment.',
+        'Selecting a supplier is a procurement decision. A renewal evaluation might use the assessment later, but it does not supply evidence about the reported activity.',
+      ],
       explain:
-        'An EEI is a more specific information requirement, tied to the PIR, whose answer would help answer it. Checking Meridian\'s own logs for those entry vectors does that. The landscape question is broader than the PIR itself, the sensor deployment is a collection action rather than a question, and the vendor choice is not an intelligence question.',
+        'An essential element of information is a specific question whose answer would materially help resolve a larger priority. Look for an observation that can reduce uncertainty about the relevance of the reported activity to Meridian.',
     },
     {
       id: 's1m5q9',
@@ -516,8 +534,14 @@ export const S1M5: Module = {
         'A request for information (RFI) from the CISO',
       ],
       answer: 3,
+      choiceExplanations: [
+        'A standing requirement could support repeated due diligence across many acquisitions. Here the deadline applies to one transaction.',
+        'Urgency can change the order of work this weekend. Replacing the quarterly priorities would require a separate decision about their continuing importance.',
+        'The collection matrix can reveal gaps once the team has compared the question with available information. Nothing yet establishes that the evidence is missing.',
+        'The Friday request has an identifiable customer and expires with the Monday decision. Those details make it a good example of an ad hoc RFI.',
+      ],
       explain:
-        'JP 2-0 defines an RFI as a specific, time-sensitive ad hoc requirement, distinct from standing requirements. This is event-driven and due Monday. It may lead to a collection requirement if nothing on hand answers it, but that is the outcome, not the request; it does not rewrite the quarter\'s PIRs.',
+        'Identify the requester, the decision and the deadline. The CISO needs a specific answer before a single signing event. In the course taxonomy, this is a time-sensitive request for information.',
     },
     {
       id: 's1m5q10',
@@ -533,8 +557,14 @@ export const S1M5: Module = {
         'Buy a commercial feed that covers the supplier\'s industry sector',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A broad assignment creates work without establishing what result would answer the question. The team would have no agreed stopping point.',
+        'Clarify the decision, the period of concern and what evidence would change the assessment. Both sides can then agree on a question with a verifiable answer.',
+        'A vague question can be refined within the existing request. Turning it into a long-term priority would change its purpose without resolving the ambiguity.',
+        'A sector subscription could help with a defined information gap. Buying it first assumes both that a gap exists and that this product covers it.',
+      ],
       explain:
-        'JP 2-0: requesters should provide specific information requirements (SIRs); if they do not, the collection manager consults the requester to determine the indicators of activity to focus collection on. Tasking everything is unfocused and wastes finite capability; rejecting it or buying a feed skips the step that makes the request collectable.',
+        'The word “suspicious” gives the requester and the analyst no shared test for a useful answer. The 2013 edition of JP 2-0 calls for consultation when the requester has not provided specific information requirements.',
     },
     {
       id: 's1m5q11',
@@ -550,8 +580,14 @@ export const S1M5: Module = {
         'The domain was never actually used against Meridian by this actor',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Report that the available records contained no matches in the retained period. Even for that period, the conclusion is limited by the coverage and quality of those records.',
+        'Closing the entire question would require evidence covering the earlier months as well. A negative result in March cannot speak for December.',
+        'A source can reliably retain exactly the 30 days it was designed to keep. Limited retention is a mismatch with this question, not proof of unreliable records.',
+        'A claim about what the actor never did is broader than any finding about this particular set of local records. The missing months alone preclude that inference.',
+      ],
       explain:
-        'The source only covers 30 days, so it can answer for that window and nothing earlier. ICD 203 asks analysts to identify critical information gaps; the report must state the unseen period and look for a source with longer retention. Treating no hits as no activity since November is the classic absence-of-evidence trap.',
+        'Draw one line for the period requested and another for the period actually observed. A 30-day window ending in March cannot cover the full interval since November. State the unobserved months as a limitation.',
     },
     {
       id: 's1m5q12',
@@ -567,8 +603,14 @@ export const S1M5: Module = {
         'Let the analysts pick the PIRs they find most interesting to work',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Equal division sounds fair, but a question tied to an imminent decision may require much more attention than one due next quarter.',
+        'A missing source may itself be an important gap to explain to the decision maker. Eliminating the question conceals that uncertainty.',
+        'Rank the decisions with the CISO and agree which questions can receive priority support. Keep the remaining valid needs visible at a lower service level.',
+        'Analyst interest can guide professional development. It does not measure the cost to the organization of leaving a decision unsupported.',
+      ],
       explain:
-        'JP 2-0: the number of PIRs should balance mission-critical requirements against finite intelligence capability, so PIRs are ranked by priority; the rest remain valid with lower support. Dropping PIRs only because they lack a source hides gaps instead of addressing them, and analysts do not set priority.',
+        'Translate priority into a service commitment. One analyst with occasional help must be able to answer the critical questions in time. The 2013 JP 2-0 model relates the number of priorities to available capacity and sets no universal quota.',
     },
   ],
 };

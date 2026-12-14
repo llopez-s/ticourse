@@ -158,8 +158,14 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Certificate transparency logs',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Registration records describe an internet resource and its registration history. They cannot establish that an employee device communicated with it.',
+          'Internal connection records are direct evidence about activity visible to the organization. A matching destination alone would still leave the purpose of the communication unsettled.',
+          'A campaign report can explain why a destination matters. The report may describe other victims, so local contact requires separate evidence.',
+          'Certificate transparency documents the existence of certificates. A certificate can be issued even when no device at Meridian ever contacts the service.',
+        ],
         explain:
-          'Internal network telemetry records your hosts\' communications. External sources cannot see your traffic.',
+          'Distinguish information about a destination from evidence of communication by a particular organization. The best source for the latter is an observation of local activity, with a stated observation point and time window.',
       },
       {
         choiceExplanations: [
@@ -255,8 +261,14 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Re-run the sandbox on old samples to extract supplier names from their configurations and strings',
         ],
         answer: 1,
+        choiceExplanations: [
+          'A larger general feed may improve breadth. The number of entries gives no assurance that any of them describe the suppliers relevant to Meridian.',
+          'An agreed reporting arrangement with suppliers could add direct information. An industry sharing group can add context, but its actual membership and coverage still need checking.',
+          'Longer retention helps with older events already observed locally. It cannot supply observations about a supplier that were never available to Meridian.',
+          'Old samples could contain references to companies. A name in a file is weak evidence of the current security status of that company.',
+        ],
         explain:
-          'A gap is closed by a source that answers the specific PIR. Supplier posture is invisible to internal EDR and generic feeds; it needs a source aimed at third parties.',
+          'A gap in a collection management framework is a mismatch between a question and the available evidence. For the supplier priority, ask which source can contribute observations about suppliers that the existing sources lack.',
       },
       {
         id: 's3m1q8',
@@ -270,8 +282,14 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Historical pDNS coverage matters most; latency barely matters because resolutions rarely change',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Years of history help establish a baseline. A complete archive that arrives tomorrow cannot settle a question about the current moment.',
+          'Low delay keeps the evidence relevant to a live decision. Coverage still matters, so a prompt report from only one location cannot represent every site.',
+          'Richer detail can clarify what happened. Even a very detailed record can be too old for a live status question.',
+          'Historical name resolution describes associations over time. That history cannot show whether a particular internal device is communicating at this moment.',
+        ],
         explain:
-          'A live-detection question is answered by fast sources (EDR/proxy in seconds-minutes). Years of retention help retro-hunting, not the real-time question.',
+          'The phrase “right now” sets a freshness requirement. Among sources that cover the activity, compare the time of the observation with the time it becomes available to the analyst.',
       },
       {
         choiceExplanations: [
@@ -305,8 +323,14 @@ PIR-3 (proveedores)  | -- SIN FUENTE --     |    --      |    --     |  --      
           'Add a fourth paid feed so PIR-1 keeps coverage even if two vendors fail at the same time',
         ],
         answer: 1,
+        choiceExplanations: [
+          'Two suppliers may repeat one original report. Independent confirmation and resilience are valuable, but the number of subscriptions alone establishes neither.',
+          'Compare unique coverage, delay, independence and continuity against cost. A paid duplicate is a candidate for removal when it contributes no additional value on these dimensions.',
+          'Local observations answer questions about Meridian that an external report may leave open. Sharing the same priority in the matrix does not make the sources interchangeable.',
+          'An additional subscription could help if it has an independent delivery path and meets a documented availability need. Neither condition follows from the existing overlap.',
+        ],
         explain:
-          'Redundancy has diminishing returns. Keep sources that contribute distinct value; trim paid feeds that merely duplicate what internal telemetry already provides.',
+          'A shared priority in the matrix tells you which decision each source supports. Compare what each contributes to that decision, how soon it arrives and whether reports depend on the same upstream source.',
       },
     ],
   },

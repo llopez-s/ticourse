@@ -456,8 +456,14 @@ export const S1M4: Module = {
         'Relevance: the product addresses what the customer needs',
       ],
       answer: 0,
+      choiceExplanations: [
+        'The delivery deadline comes from the decision. Here the two-day delay is enough to prevent the intended action even though the assessment was thorough.',
+        'Objectivity concerns the independence of the judgment from bias or preference. Late delivery supplies no evidence that the conclusion was slanted.',
+        'A sourcing problem would involve missing or poorly evaluated evidence. The facts describe a well-supported assessment and specify a delivery problem.',
+        'Relevance asks whether the assessment addresses the reader’s need. The recommendations did address it, but the opportunity to use them had passed.',
+      ],
       explain:
-        'Timeliness is the ICD 203 standard about arriving in time to be actionable, and that is exactly what failed. Relevance is the tempting option, but the content did address the need; the problem was when it arrived, not what it said.',
+        'Reconstruct the timeline from the recipient’s point of view. If the last useful decision was on Monday, an accurate assessment delivered on Wednesday misses the action window. Under ICD 203 this is a timeliness failure.',
     },
     {
       choiceExplanations: [

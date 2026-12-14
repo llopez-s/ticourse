@@ -72,7 +72,7 @@ async function task(browser, base, track, id, width) {
     const {default:bank} = await import(pathToFileURL(resolve('dist/assets',file)));
     const explained = bank.filter(q=>q.choiceExplanations);
     assert.ok(explained.length>0);
-    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
+    if (['sp3m3','op6m1','op6m7','sp2m1','sp4m2','s1m5','s3m1'].includes(id) || !process.env.REVIEW_EVIDENCE || ['transport','cloud','response','availability','architecture','directory'].includes(process.env.REVIEW_EVIDENCE)) assert.equal(explained.length,bank.length);
     // Compare visible labels, preserving any literal punctuation inside inline code.
     const plain = text => text.replace(/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
       (_,code,bold,em) => code ?? bold ?? em);
@@ -124,6 +124,10 @@ async function task(browser, base, track, id, width) {
     sp3m1: 'reference for detecting drift',
     sp4m9: 'detective guardrail',
     sp4m8: 'Proofing establishes who a person is',
+    s1m2: 'Knowing which actors',
+    s1m4: 'two-day delay',
+    s1m5: 'cannot speak for December',
+    s3m1: 'one original report',
     s4m4: 'Compare the cases both reports include',
     s4m5: 'STIX 2.1 makes confidence optional',
   }[id];
@@ -208,6 +212,7 @@ async function task(browser, base, track, id, width) {
       const lessons = {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
+        priorities: [['gcti','s1m2'],['gcti','s1m4'],['gcti','s1m5'],['gcti','s3m1']],
         topics: [['secplus','sp4m2'],['secplus','sp4m8']],
         connectivity: [['secplus','sp3m5'],['secplus','sp4m2']],
         signature: [['opo','op6m7']],
