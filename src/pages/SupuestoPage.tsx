@@ -7,7 +7,7 @@ import { labButton, LabWorkspaceProvider } from '../components/labs/LabWorkspace
 import SupuestoRunner from '../components/supuestos/SupuestoRunner';
 import { useStore } from '../lib/store';
 import type { Supuesto, SupuestoMode } from '../lib/supuesto';
-import { workspaceIdentity } from '../lib/supuestoFlow';
+import { acceptsCaseRun, workspaceIdentity } from '../lib/supuestoFlow';
 import { supuestoXp } from '../lib/xp';
 
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'failed' } | { state: 'ok'; s: Supuesto };
@@ -99,7 +99,8 @@ export default function SupuestoPage() {
         </div>
 
         {mode
-          ? <LabWorkspaceProvider key={workspaceIdentity(meta, mode)} identity={workspaceIdentity(meta, mode)}>
+          ? <LabWorkspaceProvider key={workspaceIdentity(meta, mode)} identity={workspaceIdentity(meta, mode)}
+              accepts={(draft) => acceptsCaseRun(load.s, mode, draft.run)}>
               <SupuestoRunner s={load.s} meta={meta} mode={mode} />
             </LabWorkspaceProvider>
           : <p className="text-sm text-slate-400">Elige un modo para empezar. Cada modo guarda su propio cuaderno en este dispositivo.</p>}

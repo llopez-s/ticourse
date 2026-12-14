@@ -1,5 +1,5 @@
-/** Local workbooks are deliberately separate from the synced certification profile. */
-export const LAB_STORAGE_PREFIX = 'alertopolis-labs-v1:';
+import { browserLabStorage, LAB_STORAGE_PREFIX, type StorageLike } from './labStorage';
+export { browserLabStorage, clearLabWorkbooks, LAB_STORAGE_PREFIX, type ClearableStorage, type StorageLike } from './labStorage';
 
 export interface LabResult {
   step: string;
@@ -34,7 +34,6 @@ export interface LabWorkspace {
   saveFailed: boolean;
 }
 
-export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 export type ResultInput = Omit<LabResult, 'at' | 'assisted'>;
 
 const freshRun = (): LabRun => ({
@@ -51,8 +50,8 @@ export function decodeWorkspace(raw: string | null, identity: string): LabWorksp
     const value = JSON.parse(raw, (_key, item) => item && typeof item === 'object'
       && Object.keys(item).length === 1 && Array.isArray(item.__labSet) ? new Set(item.__labSet) : item);
     const validRun = (run: LabRun) => run && typeof run.startedAt === 'string'
-      && run.draft && typeof run.draft === 'object' && !Array.isArray(run.draft)
-      && run.results && typeof run.results === 'object' && !Array.isArray(run.results)
+      && run.draft && typeof run.draft === 'object' && !Array.isArray(run.draft) && !(run.draft instanceof Set)
+      && run.results && typeof run.results === 'object' && !Array.isArray(run.results) && !(run.results instanceof Set)
       && Array.isArray(run.revealed) && run.revealed.every((id: unknown) => typeof id === 'string')
       && typeof run.helpSeen === 'boolean'
       && Object.values(run.results).every((entry) => entry && entry.first && entry.latest
@@ -66,44 +65,45 @@ export function decodeWorkspace(raw: string | null, identity: string): LabWorksp
   } catch { return null; }
 }
 
-export function browserLabStorage(): StorageLike | null {
-  try { return typeof window === 'undefined' ? null : window.localStorage; }
-  catch { return null; }
-}
-
-export type ClearableStorage = Pick<Storage, 'length' | 'key' | 'removeItem'>;
-
-/** «Resetear progreso» clears the workbooks too: a restored finished run would show a lab as done without XP. */
-export function clearLabWorkbooks(storage: ClearableStorage | null = browserLabStorage() as Storage | null): number {
-  if (!storage) return 0;
-  try {
-    const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i))
-      .filter((key): key is string => !!key?.startsWith(LAB_STORAGE_PREFIX)
-        && !key.startsWith(LAB_STORAGE_PREFIX + 'supuesto/'));
-    keys.forEach((key) => storage.removeItem(key));
-    return keys.length;
-  } catch { return 0; }
-}
-
-export function createLabSession(identity: string, storage: StorageLike | null = browserLabStorage()) {
+export function createLabSession(
+  identity: string, storage: StorageLike | null = browserLabStorage(),
+  accepts?: (draft: LabRun['draft']) => boolean,
+) {
+  const key = LAB_STORAGE_PREFIX + identity;
+  let previous: string | null = null;
+  let changed = false;
   let restored: LabWorkspace | null = null;
   let readFailed = !storage;
-  try { restored = decodeWorkspace(storage?.getItem(LAB_STORAGE_PREFIX + identity) ?? null, identity); }
-  catch { readFailed = true; }
+  try {
+    previous = storage?.getItem(key) ?? null;
+    const candidate = decodeWorkspace(previous, identity);
+    if (candidate && (!accepts || accepts(candidate.current.draft))) restored = candidate;
+    else if (previous !== null) readFailed = true;
+  } catch { readFailed = true; }
   let snapshot: LabWorkspace = restored ?? {
     version: 1, identity, current: freshRun(), history: [], saveFailed: readFailed,
   };
   const listeners = new Set<() => void>();
   const publish = (next: LabWorkspace) => {
     try {
-      if (!storage) throw new Error('Storage unavailable');
-      storage.setItem(LAB_STORAGE_PREFIX + identity, encodeWorkspace({ ...next, saveFailed: false }));
+      // A stale tab must not resurrect a reset or replace another tab's answers.
+      if (!storage || readFailed || changed) throw new Error('Workbook unavailable');
+      if (storage.getItem(key) !== previous) {
+        changed = true;
+        throw new Error('Workbook changed');
+      }
+      const raw = encodeWorkspace({ ...next, saveFailed: false });
+      storage.setItem(key, raw);
+      previous = raw;
       snapshot = { ...next, saveFailed: false };
     } catch { snapshot = { ...next, saveFailed: true }; }
     listeners.forEach((listener) => listener());
   };
   return {
     getSnapshot: () => snapshot,
+    protection: () => changed ? 'El cuaderno cambió en otra pestaña. Tus cambios aquí solo están en memoria.'
+      : readFailed ? 'No se pudo abrir el cuaderno local. Trabajas solo en esta pestaña.' : null,
+    retrySave: () => { if (snapshot.saveFailed) publish(snapshot); },
     subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     setDraft: (key: string, value: unknown) => publish({ ...snapshot,
       current: { ...snapshot.current, draft: { ...snapshot.current.draft, [key]: value } } }),

@@ -56,9 +56,10 @@ export default function SupuestoRunner({ s, meta, mode }: { s: Supuesto; meta: S
   }, [run, now, s, setRun]);
 
   const saveWarning = saveFailed ? (
-    <p role="alert" className="no-print mb-4 rounded-xl border border-amber-500/40 bg-amber-950/20 px-4 py-2 text-sm text-amber-200">
-      No se está guardando tu progreso en este dispositivo. No cierres ni recargues la pestaña, y descarga el informe antes de salir.
-    </p>
+    <div role="alert" className="no-print mb-4 rounded-xl border border-amber-500/40 bg-amber-950/20 px-4 py-2 text-sm text-amber-200">
+      {session.protection() ?? 'No se está guardando tu progreso en este dispositivo.'} Conserva esta pestaña abierta y descarga el informe al terminar.
+      {!session.protection() && <button type="button" className={labButton + ' mt-2 block'} onClick={session.retrySave}>Reintentar guardado</button>}
+    </div>
   ) : null;
   const finalTitle = run && run.finishedAt !== undefined && reviewing === null
     ? needsSelfAssessment(s, run) ? 'self-title' : 'result-title'
@@ -86,6 +87,7 @@ export default function SupuestoRunner({ s, meta, mode }: { s: Supuesto; meta: S
   if (!run || (resumeAsked && run.finishedAt === undefined)) {
     return (
       <section className="rounded-xl border border-ink-700 bg-ink-900 p-5">
+        {saveWarning}
         {run ? <>
           <h2 className="font-semibold text-slate-100">Tienes este supuesto a medias</h2>
           <p className="mt-1 text-sm text-slate-400">

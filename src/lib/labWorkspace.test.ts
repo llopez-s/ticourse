@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { clearLabWorkbooks, createLabSession, decodeWorkspace, encodeWorkspace, LAB_STORAGE_PREFIX } from './labWorkspace';
 import type { ResultInput, StorageLike } from './labWorkspace';
 import { emptySnapshot, mergeProgress } from './sync';
@@ -78,6 +78,53 @@ describe('local lab workbooks', () => {
     expect(decodeWorkspace(encodeWorkspace(good), 'wrong')).toBeNull();
     expect(decodeWorkspace(encodeWorkspace({ ...good, version: 2 }), 'correct')).toBeNull();
     expect(decodeWorkspace(encodeWorkspace({ ...good, current: { ...good.current, results: { broken: {} } } }), 'correct')).toBeNull();
+  });
+  it.each(['', '{broken', '{"version":99}'])('protects unreadable data %s even on restart', (raw) => {
+    const storage = memoryStorage();
+    const key = LAB_STORAGE_PREFIX + 'test';
+    storage.setItem(key, raw);
+    const session = createLabSession('test', storage);
+    expect(session.getSnapshot().saveFailed).toBe(true);
+    session.setDraft('text', 'new');
+    session.restart();
+    session.retrySave();
+    expect(storage.getItem(key)).toBe(raw);
+    expect(session.getSnapshot().history[0].draft.text).toBe('new');
+  });
+  it('does not replace another tab or undo its reset', () => {
+    const storage = memoryStorage();
+    const current = createLabSession('test', storage);
+    const stale = createLabSession('test', storage);
+    current.setDraft('q', 'first');
+    stale.setDraft('q', 'second');
+    stale.retrySave();
+    expect(stale.getSnapshot().saveFailed).toBe(true);
+    expect(stale.getSnapshot().current.draft.q).toBe('second');
+    expect(createLabSession('test', storage).getSnapshot().current.draft.q).toBe('first');
+    storage.getItem = () => null;
+    storage.setItem = () => { throw new Error('unexpected write'); };
+    const write = vi.spyOn(storage, 'setItem');
+    current.restart();
+    expect(write).not.toHaveBeenCalled();
+  });
+  it('never writes after an initial read failure', () => {
+    const store = { getItem: () => { throw new Error(); }, setItem: vi.fn() };
+    const session = createLabSession('test', store);
+    session.setDraft('q', 1);
+    expect(store.setItem).not.toHaveBeenCalled();
+  });
+  it('retries the latest draft after quota becomes available', () => {
+    const storage = memoryStorage();
+    const session = createLabSession('test', storage);
+    session.setDraft('q', 1);
+    const write = storage.setItem;
+    storage.setItem = () => { throw new Error('quota'); };
+    session.setDraft('q', 2);
+    expect(session.getSnapshot().saveFailed).toBe(true);
+    storage.setItem = write;
+    session.retrySave();
+    expect(session.getSnapshot().saveFailed).toBe(false);
+    expect(createLabSession('test', storage).getSnapshot().current.draft.q).toBe(2);
   });
   it('notifies subscribers only until unsubscribe', () => {
     const session = createLabSession('test', memoryStorage());
