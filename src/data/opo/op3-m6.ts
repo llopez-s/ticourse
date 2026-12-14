@@ -303,8 +303,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'UDP 514 para las peticiones al agente y UDP 162 para los traps e informs',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Las solicitudes del gestor llegan al agente por UDP 161. Cuando MON1 recibe notificaciones, tanto traps como informs, el puerto de destino habitual es UDP 162.',
+        'Aparecen los dos números esperados, pero intercambiados. Pregunta en qué equipo termina la consulta antes de asignar el puerto.',
+        'Conservar los números no basta si cambia el transporte. La correspondencia de la RFC 3417 que se plantea aquí utiliza datagramas UDP.',
+        'El 162 identifica correctamente al receptor de notificaciones. El 514 está asociado al envío tradicional de registros syslog por UDP, otra función del sistema de supervisión.',
+      ],
       explain:
-        'La RFC 3417 indica que el agente escucha en UDP 161 y el receptor de notificaciones en UDP 162. La segunda opción tienta porque usa los mismos números, pero cambiados. La IANA reserva también el 161 y el 162 en TCP, pero el transporte normal es UDP, y el 514 es el de syslog.',
+        'Dibuja dos flechas con distinto destino. En una consulta, MON1 pide un dato al equipo. En una notificación, el equipo informa a MON1. La RFC 3417 recomienda los puertos de escucha según el papel de cada receptor.',
     },
     {
       id: 'op3m6q2',
@@ -347,8 +353,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'El receptor del inform contesta con una Response; el trap no se confirma',
       ],
       answer: 3,
+      choiceExplanations: [
+        'El sentido del envío puede ser el mismo para ambas notificaciones. Un equipo puede informar al gestor de un cambio mediante cualquiera de las dos.',
+        'Ambas pueden dirigirse al receptor de notificaciones en UDP 162. La confirmación se distingue por el tipo de mensaje intercambiado y no por trasladar el aviso al puerto de consultas.',
+        'La versión inicial de SNMP ya contemplaba traps. Los informs son posteriores y pueden coexistir con traps en SNMPv3.',
+        'Al recibir un inform, el destinatario contesta con una Response. Si esa respuesta se pierde, el emisor puede quedarse sin confirmación aunque el aviso haya llegado.',
+      ],
       explain:
-        'La RFC 3416 define el InformRequest como notificación confirmada: el receptor responde con una Response y el emisor puede reintentar. El trap no se confirma. Los dos los envía el originador de notificaciones (normalmente el agente) al puerto 162; la segunda opción tienta porque mezcla el puerto del agente con la idea de respuesta. El inform apareció con SNMPv2, no en v1.',
+        'Cuenta los mensajes del intercambio normal cuando el aviso llega a destino. Un trap termina con la notificación. Un inform añade una respuesta del receptor. Confirmar la recepción no demuestra que alguien haya resuelto el problema comunicado.',
     },
     {
       id: 'op3m6q5',
@@ -361,8 +373,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'Facilidad 16 (local0) y severidad 5 (Notice)',
       ],
       answer: 1,
+      choiceExplanations: [
+        'Separar la última cifra decimal parece natural. Sin embargo, al reconstruir la prioridad se obtiene 13 × 8 + 4 = 108, distinto del valor recibido.',
+        'El cociente entero es 16 y el resto es 6, porque 16 × 8 = 128 y 134 − 128 = 6. La tabla asigna 16 a local0 y 6 a Informational.',
+        'El resto 6 sí identifica la severidad. Repetirlo como facilidad produciría 6 × 8 + 6 = 54. Para la facilidad necesitas el cociente.',
+        'La facilidad local0 está bien identificada. Con Notice el valor sería 128 + 5 = 133. Una unidad de diferencia cambia la severidad sin cambiar de facilidad.',
+      ],
       explain:
-        'PRI = facilidad × 8 + severidad: 134 = 16 × 8 + 6, es decir, local0 e Informational. La primera opción es la trampa de leer las cifras por separado, «13» y «4». El «1» que sigue al ángulo es la versión del formato, no parte del PRI. La tercera toma el resto de dividir por 8 también como facilidad.',
+        'El número entre ángulos es la prioridad. El 1 que viene después indica la versión del formato y queda fuera del cálculo. Hay ocho valores posibles de severidad, así que divide 134 entre 8 y conserva el resto.',
     },
     {
       id: 'op3m6q6',
@@ -375,8 +393,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'TLS sobre TCP 10162 según la RFC 6353, el puerto de las notificaciones seguras',
       ],
       answer: 2,
+      choiceExplanations: [
+        'La RFC 5426 sí normaliza syslog sobre UDP. Un datagrama perdido no se retransmite por iniciativa de UDP y esa correspondencia no aporta por sí sola el canal protegido que se pide.',
+        'Una confirmación de TCP se refiere a bytes recibidos. El formato BSD no convierte esa confirmación en un justificante de almacenamiento ni añade cifrado.',
+        'El puerto predeterminado de syslog sobre TLS es TCP 6514. La longitud permite delimitar cada mensaje dentro del flujo de bytes. Si se exige conservarlos todos, también hay que considerar qué ocurre cuando falla la conexión.',
+        'El número 10162 corresponde a notificaciones de SNMP con transporte seguro. Que el mismo servidor reciba registros y notificaciones no hace intercambiables sus protocolos.',
+      ],
       explain:
-        'La RFC 5425 lleva syslog sobre TLS en TCP 6514: transporte fiable, cifrado y autenticación con certificados, con el formato MSG-LEN SP SYSLOG-MSG. UDP 514 (RFC 5426) no confirma ni cifra, y la RFC 3164 solo describe un formato, no un transporte fiable. El 10162 es tentador porque también es TLS, pero es el de las notificaciones SNMP (RFC 6353).',
+        'Separa transporte, protección del canal y entrega a la aplicación. TCP gestiona congestión y retransmisiones, y TLS permite autenticar a los extremos y cifrar el tráfico. La sección 6.3 de la RFC 5425 advierte que esto no garantiza que el colector conserve todos los mensajes.',
     },
     {
       id: 'op3m6q7',
@@ -389,8 +413,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'SCTP con PR-SCTP, obligatorio; UDP y TCP son opcionales; puerto 4739',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Reconocer una convención de NetFlow no permite deducir la norma de IPFIX. Un exportador puede ofrecer UDP sin que todos estén obligados a hacerlo.',
+        'TCP aporta entrega fiable y puede implementarse. El puerto 4740 se reserva para transporte protegido, mientras que la pregunta pide el puerto ordinario.',
+        'Que UDP tenga poco coste no le concede carácter obligatorio. El 162 identifica además al receptor habitual de notificaciones SNMP, no al colector IPFIX.',
+        'La implementación debe admitir SCTP con la extensión de fiabilidad parcial. Puede ofrecer también TCP o UDP. El puerto habitual de recepción de IPFIX sin protección adicional es 4739.',
+      ],
       explain:
-        'La RFC 7011 §10.1 obliga a implementar SCTP con la extensión PR-SCTP y deja UDP y TCP como opcionales; el colector escucha por defecto en el 4739, y en el 4740 para conexiones seguras. La primera opción tienta porque NetFlow v9 suele ir por UDP, pero la RFC 3954 no fija ningún puerto y el 2055 es costumbre de producto. El 162 es de las notificaciones SNMP.',
+        'Distingue lo que todo producto conforme debe saber hacer de lo que se utiliza en un despliegue. La sección 10.1 de la RFC 7011 especifica tanto la compatibilidad obligatoria como los puertos predeterminados del colector.',
     },
     {
       id: 'op3m6q8',
@@ -404,8 +434,14 @@ habría mostrado que subió el tráfico; el flujo dice quién, hacia dónde y po
         'La temperatura y el estado de las fuentes del encaminador, que no están en la MIB',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Si la plantilla incluye direcciones, puertos, protocolo y volumen, se pueden agrupar los registros y comparar cuánto aporta cada comunicación al total. Los campos disponibles dependen de la plantilla.',
+        'Un registro de flujo habitual resume características y cantidades. Que dos equipos hayan intercambiado muchos octetos no identifica por sí solo el archivo transferido.',
+        'El muestreo y las pérdidas de registros pueden afectar a la estimación por flujos. Para el total de la interfaz sigue siendo útil comparar los contadores de octetos.',
+        'La temperatura y la alimentación describen el estado físico del equipo. Pueden existir objetos de gestión para esos sensores, pero no explican el reparto del tráfico entre comunicaciones.',
+      ],
       explain:
-        'Los contadores de SNMP dan totales por interfaz; los flujos los reparten por conversación según su clave (direcciones, puertos, protocolo), con octetos, paquetes y tiempos. La segunda opción es la confusión habitual: un flujo normalmente no trae contenido, solo datos de las cabeceras y contadores. Los flujos pueden muestrearse, lo que los hace menos exactos en el total, y el estado del hardware sí se lee por SNMP.',
+        'Distingue dos preguntas de capacidad. La diferencia entre dos lecturas del contador indica cuánto tráfico pasó por la interfaz durante el intervalo. Para saber cómo se distribuyó ese volumen hacen falta datos desglosados del mismo periodo.',
     },
   ],
 };
