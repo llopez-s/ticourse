@@ -115,3 +115,11 @@ Diez perfiles en `studyPlan.test.ts` (15 pruebas): nuevo, lectura a medias, cinc
 **Rendimiento.** La sesión de estudio se carga como fragmento aparte. `scripts/measure-study.cjs` sobre la compilación local: Flashcards 1.098.919 bytes de JavaScript descodificado (límite 1.100.000, margen 1.081) y Glosario 1.096.013 (margen 3.987); quiz op1m1 457.794 y quiz s3m5 459.459 (límite 500.000). El margen de Flashcards baja de 2.834 a 1.081: cualquier añadido al arranque común debe ir en carga diferida.
 
 **Comprobaciones.** TypeScript, compilación y suite completa: 70 archivos, 941 pruebas aprobadas y 1 omitida. En Chromium sobre la compilación local, con perfil vacío: sesión en GCTI y Redes (cambio de minutos, salto de paso, preferencia guardada, 320 px sin desbordamiento y controles de 44 px), quiz s2m1 y op3m2 (porqué de la opción, enlaces con objetivo y apartado), lección abierta en `?block=` con el apartado enfocado, panel de evidencia y sesión de tarjetas con resumen.
+
+## Lote 5 · Índice de apartados y recorrido de móvil y accesibilidad
+
+- Las lecciones con cuatro o más encabezados (81 de 110) muestran «En esta lección», un índice plegado que lleva al apartado, lo enfoca y lo resalta. No toca vídeos, narraciones ni subtítulos.
+- `scripts/check-study-surfaces.cjs` recorre sesión de estudio, índice de lección, corrección de quiz, panel de evidencia y tarjetas en los tres itinerarios a 320, 360, 390, 768, 1024, 1366 y 1920 px y a 640 px con escala 2 (equivale a zum del 200 % sobre 1280): sin desbordamiento horizontal, controles con nombre, 44 px de alto y sin elementos tapados (`elementFromPoint`). Las 24 combinaciones pasan sobre la compilación local.
+- Integridad audiovisual: los árboles de git de `public/videos`, `video` y `public/labs` tienen el mismo hash en 0916e82f y en main (2069febe…, 5d9e8183…, 9b47f920…).
+- Suite completa: 70 archivos, 941 pruebas aprobadas y 1 omitida.
+- **Sin hacer:** prueba con lector de pantalla real, repetición de este recorrido en producción, revisión lección a lección del contenido y trabajo de rendimiento más allá de la medición.
