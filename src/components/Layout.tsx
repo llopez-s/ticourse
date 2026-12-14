@@ -219,7 +219,8 @@ function TopBar() {
     const measure = () => {
       el.style.position = pinnedHeaderHeight(el) ? 'sticky' : 'static';
     };
-    measure();
+    // The initial notification already measures the header after layout.
+    // Reading offsetHeight here can force the entire shell to lay out early.
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     window.addEventListener('resize', measure);

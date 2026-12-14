@@ -35,6 +35,7 @@ const { chromium } = require('playwright');
         await client.send('Network.setCacheDisabled',{cacheDisabled:true});
         await client.send('Network.emulateNetworkConditions',{offline:false,latency:50,downloadThroughput:1000000,uploadThroughput:500000});
         await client.send('Emulation.setCPUThrottlingRate',{rate:2});
+        const stopTrace = process.env.STUDY_TRACE === '1' ? await require('./study-trace.cjs').startTrace(client,p) : null;
         await p.goto(server.resolvedUrls.local[0]+'#/'+route,{waitUntil:'domcontentloaded'});
         const control = route==='exam' ? p.getByRole('button',{name:/Sprint/}) :
           p.locator(route.startsWith('quiz')?'main button[aria-pressed]':
@@ -62,7 +63,9 @@ const { chromium } = require('playwright');
               [...rows].every(row => row.textContent.toUpperCase().includes(term));
           }, {term,route});
         };
-        const start = await p.evaluate(() => performance.now());
+        const start = stopTrace
+          ? await p.evaluate(() => performance.mark('study-ready').startTime)
+          : await p.evaluate(() => performance.now());
         if (route === 'search' || route === 'glossary') {
           if (legacy) {
             await control.fill('DNS');
@@ -90,9 +93,10 @@ const { chromium } = require('playwright');
         const subsequent = await p.evaluate(t => new Promise(resolve =>
           requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()-t))))), second);
         const tasks = await p.evaluate(() => window.tasks);
+        const trace = stopTrace ? await stopTrace(start,tasks) : undefined;
         const [ready, transferred, encoded, bytes, names] = metrics.split(' ');
         console.log(JSON.stringify({version:servers.findIndex(s=>s.outDir===outDir), round:i+1, route:scenario,
-          ready:+ready, transferred:+transferred, encoded:+encoded, decoded:+bytes, modules:names.split(','),
+          ready:+ready, transferred:+transferred, encoded:+encoded, decoded:+bytes, modules:names.split(','), trace,
           ...(replay ? {wait:legacy?'text':'results',committed:!!committed} : {}),
           requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');

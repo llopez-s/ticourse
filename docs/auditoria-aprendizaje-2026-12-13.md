@@ -1107,3 +1107,191 @@ El quiz añade 104 bytes de transferencia. La mediana de la diferencia por parej
 | exam-gcti | Nueva | 24 | 239706 | 729681 | 8 | 1276/1324/1064–1624/98 | 124.5/137/104–196/21 | 66/67/64–83/2 | 166.5/240/0–331/126 |
 
 En la segunda serie la mediana del tiempo de tareas largas pasó de 187,5 a 196 ms en Redes y de 136,5 a 166,5 ms en GCTI. La dirección del cambio se mantuvo, pero su tamaño varió y no se ha aislado una causa. Conviene estudiar las tareas de arranque de ambos exámenes.
+
+
+## PR #253 · Maquetación y tareas largas al abrir los exámenes
+
+La comparación de las PR #251 y #252 sugería un aumento del tiempo en tareas largas. Se desglosaron las observaciones por inicio de la tarea, antes o después de disponer del control. En la primera serie de la PR #252 las tareas anteriores al control del examen de Redes sumaron una media de 112,9 y 141,0 ms. Las posteriores, 67,8 y 66,0 ms. Por eso se investigó primero el montaje. No se da por hecho que la diferencia entre versiones la causara el contenido.
+
+### Reproducción y alcance
+
+Se usaron directorios de compilación separados, Chromium 1248, perfiles ficticios de 390 × 844, CPU ×2, red de 1 MB/s con latencia de 50 ms y caché desactivada. No se solaparon compilaciones ni pruebas intensivas con las mediciones. Las versiones 0 y 1 se alternan en cada ronda. Para repetir, establecer ROUTES=exam,exam-gcti y ROUNDS=24 y ejecutar `node scripts/measure-study.cjs directorio0 directorio1` con Playwright en NODE_PATH y CH apuntando a Chromium. Cada archivo se puede analizar con `node scripts/summarize-study.mjs archivo.jsonl` y `node scripts/summarize-tasks.mjs archivo.jsonl`. Este último exige pares completos y alternados. Las nuevas opciones de diagnóstico solo se ejecutan en el proceso de prueba y sus páginas desechables. No se instala instrumentación en Pages.
+
+En las tablas de tareas se presenta la mediana de la suma por carga y la mediana de diferencias emparejadas. Antes y después se asignan por inicio de la tarea. Las medianas de las dos fases no tienen por qué sumar la mediana del total. Exceso suma por tarea los milisegundos que superan 50. Es un indicador de sensibilidad al umbral, no una medición de TBT de Lighthouse. Un cambio de 49 a 51 ms añade 51 al total observado y solo 1 al exceso. Los tiempos se redondean a milisegundos.
+
+Para las trazas se usa STUDY_TRACE=1. Se alinea el reloj de CDP con una marca del documento, restringiendo los eventos al hilo de esa marca. Se admite una diferencia de inicio menor de 5 ms y una diferencia de duración de hasta el mayor valor entre 12 ms y el 30 %. Se conservan hasta cinco eventos internos de al menos 3 ms, sin argumentos ni URL completas. El resumen clasifica por el evento más largo retenido y destaca Layout si alcanza la mitad de su duración. No suma tiempos anidados. La última columna mide por separado la mediana de la suma de eventos Layout de 50 ms o más, incluidos los que no figuran en Long Tasks. Una traza afecta a los tiempos, por lo que las series instrumentadas se mantienen separadas.
+
+### Control con dos copias idénticas
+
+Se verificó la igualdad SHA-256 de los módulos JavaScript de ambas copias de 713757c0. En [96 cargas sin trazas](lectura-local/aa253.jsonl) de ambas rutas la mediana emparejada de la diferencia de tareas largas en Redes alcanzó +50,5 ms aun sin cambio de código. El exceso fue +5 ms. Así se comprueba que la variación por umbral y ejecución puede ser relevante.
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 24 | 117 | 66 | 54.5 | 20 | 14/45 |
+| exam | 1 | 24 | 128 | 112 | 56.5 | 25 | 17/51 |
+| exam | Δ por pareja | 24 | 50.5 | 24 | 8.5 | 5 |  |
+| exam-gcti | 0 | 24 | 137.5 | 114.5 | 58 | 35.5 | 23/56 |
+| exam-gcti | 1 | 24 | 135.5 | 119.5 | 25 | 28 | 16/49 |
+| exam-gcti | Δ por pareja | 24 | -3 | 19.5 | -8.5 | 1 |  |
+
+### Identificación de las tareas
+
+En [otras 96 cargas](lectura-local/profile253.jsonl) se compararon 1f2e2e57 y 713757c0 con STUDY_TRACE=1 y STUDY_HEADER=0, sin medir aún el acceso a la altura. Se distinguen la evaluación de módulos, la ejecución del módulo principal y la maquetación. En esta muestra las tareas posteriores a la disponibilidad del botón se clasificaron como Layout en ambas versiones. No se puede concluir que una corrección editorial específica causara las diferencias.
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 24 | 145.5 | 122 | 62 | 38.5 | 15/54 |
+| exam | 1 | 24 | 176.5 | 125 | 61.5 | 38 | 16/55 |
+| exam | Δ por pareja | 24 | 40.5 | 34.5 | 0 | 12 |  |
+| exam-gcti | 0 | 24 | 150 | 94 | 65.5 | 32.5 | 19/55 |
+| exam-gcti | 1 | 24 | 133 | 101 | 63 | 31 | 11/50 |
+| exam-gcti | Δ por pareja | 24 | -10 | 1 | -3.5 | -2.5 |  |
+
+| Ruta | Versión | Tareas por fase y evento | Lecturas de altura | Lecturas ≥50 ms | Maquetación ≥50 ms |
+|---|---|---|---:|---:|---:|
+| exam | 0 | inicio FunctionCall main 12, inicio Layout 3, inicio v8.evaluateModule 21, uso Layout 18 | — | — | 286.5 |
+| exam | 1 | inicio FunctionCall main 10, inicio Layout 7, inicio v8.evaluateModule 22, uso Layout 16 | — | — | 264 |
+| exam-gcti | 0 | inicio FunctionCall main 12, inicio Layout 1, inicio v8.evaluateModule 22, uso Layout 20 | — | — | 281.5 |
+| exam-gcti | 1 | inicio FunctionCall main 11, inicio Layout 2, inicio v8.evaluateModule 20, uso Layout 17 | — | — | 292.5 |
+
+### Lectura de la altura
+
+Con STUDY_TRACE=1 y la sonda de altura activa por defecto, [12 pares por ruta de la misma versión](lectura-local/probe253.jsonl) mostraron que la cabecera leía dos veces su altura. En cuatro cargas de Redes la primera lectura coincidió con una maquetación larga. La prueba check-header-layout reprodujo la lectura anterior a la primera entrega de ResizeObserver en Pages.
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 12 | 194 | 134 | 61.5 | 44 | 8/29 |
+| exam | 1 | 12 | 184 | 126 | 77.5 | 81.5 | 7/26 |
+| exam | Δ por pareja | 12 | 14 | -17.5 | 6.5 | 16.5 |  |
+| exam-gcti | 0 | 12 | 223 | 158 | 66 | 73 | 5/31 |
+| exam-gcti | 1 | 12 | 210.5 | 145.5 | 62.5 | 67.5 | 5/29 |
+| exam-gcti | Δ por pareja | 12 | -11.5 | -8 | -3.5 | -11.5 |  |
+
+| Ruta | Versión | Tareas por fase y evento | Lecturas de altura | Lecturas ≥50 ms | Maquetación ≥50 ms |
+|---|---|---|---:|---:|---:|
+| exam | 0 | inicio FunctionCall main 8, inicio Layout 1, inicio v8.evaluateModule 11, uso Layout 9 | 24 | 1 | 287.5 |
+| exam | 1 | inicio FunctionCall main 4, inicio Layout 3, inicio v8.evaluateModule 9, uso Layout 10 | 24 | 3 | 338.5 |
+| exam-gcti | 0 | inicio FunctionCall main 10, inicio v8.evaluateModule 11, uso Layout 10 | 24 | 0 | 329.5 |
+| exam-gcti | 1 | inicio FunctionCall main 10, inicio v8.evaluateModule 11, uso Layout 8 | 24 | 0 | 332 |
+
+### Efecto de eliminar la lectura inicial
+
+Se eliminó la llamada inmediata a measure en Layout. El observador sigue midiendo al recibir el tamaño inicial y los cambios. Se conserva la reacción al redimensionamiento de la ventana y la regla de dejar de fijar la cabecera si supera un cuarto de la altura disponible.
+
+La [comparación con sonda, 24 pares por ruta](lectura-local/diag253.jsonl) pasó de 96 lecturas en 48 cargas a 48 en otras tantas. Las seis lecturas de al menos 50 ms de la base se redujeron a cero. La maquetación sigue siendo necesaria y puede ejecutarse fuera de la tarea de JavaScript. Estos datos aíslan una lectura redundante, sin explicar por sí solos toda la diferencia histórica.
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 24 | 195.5 | 130 | 68 | 63.5 | 13/60 |
+| exam | 1 | 24 | 160 | 123 | 68.5 | 51.5 | 11/52 |
+| exam | Δ por pareja | 24 | -12 | -8.5 | 0 | -8.5 |  |
+| exam-gcti | 0 | 24 | 153 | 104 | 54 | 39.5 | 13/48 |
+| exam-gcti | 1 | 24 | 157.5 | 115 | 59 | 39.5 | 17/54 |
+| exam-gcti | Δ por pareja | 24 | 4.5 | -6 | 4 | 0 |  |
+
+| Ruta | Versión | Tareas por fase y evento | Lecturas de altura | Lecturas ≥50 ms | Maquetación ≥50 ms |
+|---|---|---|---:|---:|---:|
+| exam | 0 | inicio FunctionCall main 14, inicio Layout 4, inicio v8.evaluateModule 24, uso Layout 18 | 48 | 4 | 356 |
+| exam | 1 | inicio FunctionCall main 13, inicio Layout 1, inicio v8.evaluateModule 20, uso Layout 18 | 24 | 0 | 330.5 |
+| exam-gcti | 0 | inicio FunctionCall main 10, inicio Layout 2, inicio v8.evaluateModule 22, uso Layout 14 | 48 | 2 | 290.5 |
+| exam-gcti | 1 | inicio FunctionCall main 13, inicio Layout 1, inicio v8.evaluateModule 22, uso Layout 18 | 24 | 0 | 298.5 |
+
+### Medición frente a 713757c0
+
+En la [serie sin trazas](lectura-local/total253.jsonl) se desactivó STUDY_TRACE y se usó ROUTES=exam,exam-gcti,quiz/op1m1,search,cards,glossary. Son 288 cargas adicionales. Las columnas temporales de la primera tabla muestran mediana, p75, rango y recorrido intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 206186 | 646046 | 8 | 1256/1322/916–2270/146 | 144.5/186/103–454/66 | 66/82/64–127/17 | 198/257/0–772/130 |
+| exam | Nueva | 24 | 206184 | 646036 | 8 | 1272.5/1324/939–2187/159 | 150.5/162/118–350/28 | 66/82/63–113/17 | 189/219/0–559/80 |
+| exam-gcti | Base | 24 | 239706 | 729681 | 8 | 1316/1384/1023–2251/124 | 128.5/146/104–340/30 | 66/82/64–150/17 | 198/227/0–640/105 |
+| exam-gcti | Nueva | 24 | 239704 | 729671 | 8 | 1308/1399/962–2480/155 | 126.5/145/103–458/28 | 66.5/82/64–146/17 | 188.5/216/0–703/112 |
+| quiz/op1m1 | Base | 24 | 149032 | 457471 | 8 | 1186.5/1242/986–2206/216 | 80.5/92/53–165/22 | 82/98/64–148/33 | 114/146/0–307/83 |
+| quiz/op1m1 | Nueva | 24 | 149030 | 457461 | 8 | 1191/1273/876–1825/235 | 83/91/54–147/17 | 96/99/64–227/34 | 138/215/0–331/96 |
+| search | Base | 24 | 465544 | 1574721 | 5 | 1293/1406/1170–2230/165 | 191/206/138–405/43 | 124.5/146/66–234/47 | 234/316/109–589/170 |
+| search | Nueva | 24 | 465543 | 1574711 | 5 | 1307/1374/1191–2234/119 | 185/232/132–445/80 | 117/133/67–242/35 | 197/277/0–746/144 |
+| cards | Base | 24 | 375264 | 1099219 | 4 | 1271/1328/1098–2083/129 | 101.5/130/71–207/43 | 83/98/81–166/16 | 159/239/0–621/127 |
+| cards | Nueva | 24 | 375264 | 1099209 | 4 | 1204.5/1274/1011–1771/141 | 117/126/71–228/38 | 84/99/81–166/17 | 171/216/50–496/149 |
+| glossary | Base | 24 | 374711 | 1097526 | 4 | 1511.5/1705/1275–2984/339 | 146.5/343/82–1810/240 | 65/80/48–199/16 | 171/274/0–1353/207 |
+| glossary | Nueva | 24 | 374711 | 1097516 | 4 | 1585.5/1756/1200–3167/351 | 155/299/86–543/195 | 65.5/79/32–165/15 | 156/209/0–456/88 |
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 24 | 198 | 129.5 | 69.5 | 61.5 | 14/57 |
+| exam | 1 | 24 | 189 | 129 | 70.5 | 50 | 16/60 |
+| exam | Δ por pareja | 24 | -18 | -8.5 | -1 | -13 |  |
+| exam-gcti | 0 | 24 | 198 | 132 | 58 | 57 | 13/57 |
+| exam-gcti | 1 | 24 | 188.5 | 134.5 | 55 | 42 | 14/53 |
+| exam-gcti | Δ por pareja | 24 | -33 | -24.5 | 1.5 | -21 |  |
+| quiz/op1m1 | 0 | 24 | 114 | 114 | 0 | 24 | 11/36 |
+| quiz/op1m1 | 1 | 24 | 138 | 138 | 0 | 38 | 8/43 |
+| quiz/op1m1 | Δ por pareja | 24 | 20.5 | 20.5 | 0 | 9 |  |
+| search | 0 | 24 | 234 | 128.5 | 82.5 | 65 | 24/74 |
+| search | 1 | 24 | 197 | 124.5 | 70.5 | 58.5 | 20/71 |
+| search | Δ por pareja | 24 | -14 | -2 | -10.5 | 11.5 |  |
+| cards | 0 | 24 | 159 | 147 | 0 | 59 | 9/51 |
+| cards | 1 | 24 | 171 | 125 | 56 | 36.5 | 19/56 |
+| cards | Δ por pareja | 24 | 4 | -17.5 | 3.5 | -13.5 |  |
+| glossary | 0 | 24 | 171 | 138 | 0 | 71 | 8/52 |
+| glossary | 1 | 24 | 156 | 133.5 | 0 | 59.5 | 9/45 |
+| glossary | Δ por pareja | 24 | -45.5 | -6 | 0 | -7.5 |  |
+
+### Segunda serie sin trazas
+
+La dispersión afectó a todas las rutas. Se realizó [otra serie de 288 cargas](lectura-local/extra253.jsonl) con el mismo protocolo, sin descartar los valores extremos de la primera. Se alcanzan así 48 pares por ruta sin trazas entre la compilación anterior y la modificada.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 24 | 206186 | 646046 | 8 | 1254.5/1294/949–1519/129 | 152/157/90–190/36 | 65/66/64–83/1 | 171.5/242/0–326/170 |
+| exam | Nueva | 24 | 206184 | 646036 | 8 | 1274.5/1306/1004–1437/116 | 136.5/160/104–188/39 | 65/80/63–82/15 | 190/221/0–283/107 |
+| exam-gcti | Base | 24 | 239706 | 729681 | 8 | 1282.5/1433/1041–1667/237 | 142/156/116–176/36 | 67/82/64–99/17 | 183/221/0–329/98 |
+| exam-gcti | Nueva | 24 | 239704 | 729671 | 8 | 1322.5/1443/1001–1714/180 | 127.5/144/101–167/24 | 66/80/65–83/15 | 166/274/0–337/161 |
+| quiz/op1m1 | Base | 24 | 149032 | 457471 | 8 | 1174/1222/908–1462/142 | 75/86/54–108/22 | 66/98/64–99/33 | 131.5/170/0–259/103 |
+| quiz/op1m1 | Nueva | 24 | 149030 | 457461 | 8 | 1209/1252/924–1500/128 | 78/85/54–98/17 | 66.5/98/64–99/33 | 109.5/158/50–237/91 |
+| search | Base | 24 | 465544 | 1574721 | 5 | 1308/1425/1200–1964/162 | 177.5/203/123–517/53 | 116/133/64–379/35 | 215.5/254/0–550/128 |
+| search | Nueva | 24 | 465543 | 1574711 | 5 | 1368/1430/1191–1964/160 | 168/212/133–479/61 | 100/146/80–281/63 | 199/258/53–489/123 |
+| cards | Base | 24 | 375264 | 1099219 | 4 | 1213/1327/976–1560/301 | 120.5/151/78–209/56 | 83.5/98/81–147/16 | 185/224/0–312/132 |
+| cards | Nueva | 24 | 375264 | 1099209 | 4 | 1268.5/1301/1059–1662/127 | 100.5/122/70–155/33 | 83/97/81–100/15 | 165.5/216/0–517/145 |
+| glossary | Base | 24 | 374711 | 1097526 | 4 | 1517/1606/1270–1970/201 | 119/429/86–549/328 | 65/65/48–99/2 | 159.5/259/0–509/131 |
+| glossary | Nueva | 24 | 374711 | 1097516 | 4 | 1550.5/1681/1239–2057/296 | 116.5/226/81–626/138 | 65.5/80/32–100/16 | 171.5/309/53–649/210 |
+
+| Ruta | Versión | Cargas | Total | Antes | Después | Exceso | Tareas de 50–59 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| exam | 0 | 24 | 171.5 | 121.5 | 71.5 | 47.5 | 11/51 |
+| exam | 1 | 24 | 190 | 132.5 | 62.5 | 50.5 | 12/54 |
+| exam | Δ por pareja | 24 | -14 | 5 | -5 | -10 |  |
+| exam-gcti | 0 | 24 | 183 | 132.5 | 63 | 51 | 13/56 |
+| exam-gcti | 1 | 24 | 166 | 134 | 57.5 | 47 | 10/51 |
+| exam-gcti | Δ por pareja | 24 | 4.5 | 4.5 | -2 | 2.5 |  |
+| quiz/op1m1 | 0 | 24 | 131.5 | 131.5 | 0 | 35 | 10/38 |
+| quiz/op1m1 | 1 | 24 | 109.5 | 109.5 | 0 | 32.5 | 12/37 |
+| quiz/op1m1 | Δ por pareja | 24 | -7.5 | -7.5 | 0 | 3 |  |
+| search | 0 | 24 | 215.5 | 134.5 | 67.5 | 58.5 | 14/67 |
+| search | 1 | 24 | 199 | 120 | 74.5 | 49 | 20/69 |
+| search | Δ por pareja | 24 | -9.5 | -23 | -2 | -9.5 |  |
+| cards | 0 | 24 | 185 | 131 | 58.5 | 41 | 15/53 |
+| cards | 1 | 24 | 165.5 | 136 | 0 | 39 | 10/49 |
+| cards | Δ por pareja | 24 | -3 | 5 | -7.5 | 3 |  |
+| glossary | 0 | 24 | 159.5 | 137 | 0 | 50 | 13/47 |
+| glossary | 1 | 24 | 171.5 | 158 | 0 | 69 | 11/48 |
+| glossary | Δ por pareja | 24 | 63 | 38 | 0 | 20.5 |  |
+
+
+### Balance del cambio de cabecera
+
+Agrupando las dos series sin trazas por ruta y calculando cada diferencia entre la versión nueva y la base de la misma ronda y archivo, se obtienen las siguientes medianas de diferencias en ms. La última columna es el recorrido intercuartílico de la diferencia de tareas largas.
+
+| Ruta | Disponible | Primera | Segunda | Tareas largas | RIC de tareas |
+|---|---:|---:|---:|---:|---:|
+| Examen Redes | +3 | −1,5 | 0 | −15,5 | 119 |
+| Examen GCTI | +31 | −2 | 0 | −21 | 101 |
+| Quiz | +5 | +0,5 | 0 | +4,5 | 99 |
+| Búsqueda | +4 | +6 | 0 | −9,5 | 157 |
+| Tarjetas | −2 | −14 | 0 | 0 | 108 |
+| Glosario | +52 | −14 | +1 | −7 | 271 |
+
+En Redes, las medianas de los totales por versión fueron 178 y 189 ms, aunque 26 de 48 parejas tuvieron menor duración en la versión nueva. La diferencia de medianas y la mediana de diferencias miden cosas distintas. En GCTI fueron 193 y 173,5 ms. El cambio evita una lectura síncrona prematura. La variación, incluso entre dos copias idénticas, impide prometer una reducción general de tiempo o atribuir por completo los aumentos históricos a esa lectura. Se mantienen los tres presupuestos y quedan 791 bytes de margen en tarjetas.
+
+### Comprobaciones de regresión
+
+837 pruebas de Vitest aprobadas y una omitida. Tres pruebas adicionales del analizador con `node --test scripts/test-study-trace.cjs`. TypeScript y compilación correctos. Auditoría de 879 preguntas sin errores deterministas. Coinciden los 275 recursos audiovisuales. En Chromium se usaron check-header-layout, check-full-exam, check-assessment, check-reading, check-quiz-recall y check-interruption. En total, 119 recorridos locales. El primero detecta la lectura previa a la entrega del observador, comprueba los tres itinerarios a siete anchos y cambia de 844 a 240 px de alto con texto normal y al 200 %. Verifica la posición calculada, el ancho de página, el centro del control principal mediante elementFromPoint y la apertura con teclado. Se revisaron las capturas móvil y de escritorio.
