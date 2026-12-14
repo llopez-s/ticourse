@@ -116,6 +116,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Criterios de operación y dispositivos | [#226](https://github.com/llopez-s/ticourse/pull/226) | [fec314a7](https://github.com/llopez-s/ticourse/commit/fec314a7) | [49178845068](https://github.com/llopez-s/ticourse/actions/runs/49178845068) |
 | Nota, XP y logros | [#227](https://github.com/llopez-s/ticourse/pull/227) | [c9bba23a](https://github.com/llopez-s/ticourse/commit/c9bba23a) | [49180463656](https://github.com/llopez-s/ticourse/actions/runs/49180463656) |
 | Responsabilidades y plazos del ENS | [#228](https://github.com/llopez-s/ticourse/pull/228) | [3fca5c84](https://github.com/llopez-s/ticourse/commit/3fca5c84) | [49181225568](https://github.com/llopez-s/ticourse/actions/runs/49181225568) |
+| Evidencias e intención en Security+ | [#229](https://github.com/llopez-s/ticourse/pull/229) | [7192c0f3](https://github.com/llopez-s/ticourse/commit/7192c0f3) | [49183078031](https://github.com/llopez-s/ticourse/actions/runs/49183078031) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -157,7 +158,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #229 hay 767 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #230 hay 772 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -193,7 +194,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #228 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #229 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -589,3 +590,13 @@ En las diferencias por par se redujo en 36 ms la primera consulta de búsqueda, 
 Las 12 preguntas de esta revisión elevan el total revisado a 192 de 306. En el segundo dominio quedan 48 correcciones genéricas de 60. Se explican las limitaciones de las hipótesis de atribución, la diferencia entre intención e impacto y el alcance de las medidas de gestión. El alumno puede distinguir entre la persona que inventa un rumor y quien lo comparte de buena fe.
 
 [Evaluar la hipótesis en móvil](lectura-local/sp2m1-review-390.png) · [Donación en escritorio](lectura-local/sp2m8-review-1366.png).
+
+## Security+ · Pistas por longitud e historial de errores
+
+En la PR #229 pasaron 21 recorridos de teclado en Pages sobre tres lecciones de Security+. Se verificaron 767 pruebas locales con una omitida, TypeScript, la compilación, los 275 recursos audiovisuales y la huella de las 879 preguntas. Se revisaron 12 preguntas y 48 explicaciones de alternativas. Quedan 114 correcciones genéricas.
+
+En cinco preguntas, la alternativa más larga superaba el triple de la más corta. Por ejemplo, en el caso de correo corporativo en el móvil, la opción válida detallaba la gestión de dispositivos y el borrado selectivo, mientras que una alternativa solo mencionaba el correo en escritorio. Ahora cada distractor describe una acción y su alcance. El corrector conserva la distinción entre limitar el acceso y borrar los datos que ya están en el teléfono.
+
+Las alertas por longitud en Security+ bajaron de ocho a tres. Esta comprobación detecta diferencias llamativas. Haría falta observar elecciones de alumnos para determinar si utilizaban la longitud como pista. El cuaderno conserva el índice escogido y puede mostrar la nueva redacción equivalente al consultar un error anterior. No se modifica la puntuación.
+
+[Configuración en móvil](lectura-local/balance-sp2m8-390.png) · [Gestión de teléfonos en escritorio](lectura-local/balance-sp4m2-1366.png).

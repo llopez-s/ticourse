@@ -86,7 +86,9 @@ async function task(browser, base, track, id, width) {
     assert.equal(count,bank.length);
   }
   const comparisons = page.locator('main details');
-  const example = {
+  const balanced = {sp1m7:'A regular publication interval',sp2m8:'restoring the approved timeout',
+    sp4m2:'A managed work profile',sp4m9:'release eligibility'};
+  const example = process.env.REVIEW_EVIDENCE === 'balance' ? balanced[id] : {
     sp4m10: 'test it during the next exercise',
     sp4m11: 'establish authenticity',
     op4m2: 'conexiones teniendo en cuenta',
@@ -172,6 +174,7 @@ async function task(browser, base, track, id, width) {
         response: [['secplus','sp4m10'],['secplus','sp4m11']],
         availability: [['opo','op4m2'],['opo','op4m4']],
         ens: [['opo','op6m1'],['opo','op6m6']],
+        balance: [['secplus','sp1m7'],['secplus','sp2m8'],['secplus','sp4m2'],['secplus','sp4m9']],
         judgment: [['secplus','sp2m1'],['secplus','sp2m3'],['secplus','sp2m8']],
         operations: [['secplus','sp3m3'],['secplus','sp4m1'],['secplus','sp4m2']],
         architecture: [['secplus','sp3m2'],['secplus','sp3m4']],

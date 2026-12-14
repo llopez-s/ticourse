@@ -174,3 +174,25 @@ it('separates hypotheses, intent and approved disposal from superficial signals'
   expect(donation.explain).toContain('intended reuse');
   expect(donation.choiceExplanations![donation.answer]).toContain('disposition history');
 });
+
+it.each([
+  ['sp1m7q4', -58624328, ['OCSP with stapling', 'A periodically issued revocation list', 'Certificate pinning', 'Key escrow']],
+  ['sp1m7q6', -753986897, ['OCSP stapling', 'Switching to a wildcard certificate', "Storing user private keys in the file server's TPM", 'Key escrow of the encryption private keys']],
+  ['sp2m8q3', 1718978176, ['Filter inter-zone traffic', 'Sandbox execution', 'Enforce the approved baseline and correct drift', 'Retire a system']],
+  ['sp4m2q5', -1332817145, ['Quarterly forensic imaging', 'MDM enrollment with a selectively wipeable work container', 'Desktop-only mail', 'Block corporate Wi-Fi']],
+  ['sp4m9q6', 1644690296, ['Continuous integration with testing', 'User provisioning', 'Escalation', 'Security groups']],
+] as const)('preserves the original answer and each prior mistake after balancing %s', (id, signature, original) => {
+  const q = TRACKS.secplus.modules.flatMap(m => m.quiz).find(item => item.id === id)!;
+  expect(q.choices[q.answer]).toBe(original[q.answer]);
+  const lengths = q.choices.map(c => c.length);
+  expect(Math.max(...lengths)).toBeLessThan(2 * Math.min(...lengths));
+  for (const chosen of [-1, 0, 1, 2, 3]) {
+    if (chosen === q.answer) continue;
+    const old = updateMistake(undefined, {...q, choices: [...original]}, chosen, 1, '2026-01-01')!;
+    expect(old.signature).toBe(signature);
+    expect(matches(old,q)).toBe(true);
+    expect(updateMistake(old,q,q.answer,2,'2026-01-01')).toMatchObject({chosen,signature});
+    expect(matches(old,{...q,choices:[...q.choices].reverse()})).toBe(false);
+    expect(matches(old,{...q,answer:(q.answer+1)%4})).toBe(false);
+  }
+});
