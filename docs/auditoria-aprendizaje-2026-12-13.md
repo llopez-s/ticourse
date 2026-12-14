@@ -889,3 +889,12 @@ Pasaron 813 pruebas con una omitida, TypeScript, la compilación y los 275 recur
 - scripts/check-interruption.cjs verifica en 14 combinaciones los exámenes comunes y en siete el acceso independiente desde Security+.
 
 Se observó además que al recargar desde el segundo elemento se vuelve al primero. La conservación de la posición se evalúa por separado.
+
+
+## PR #241 · Posición en evaluaciones independientes
+
+Al recargar después de avanzar al segundo elemento, la página volvía al primero porque el índice solo existía en el componente. Ahora, al navegar, se conserva un marcador local de hasta 1024 caracteres por evaluación en alertopolis-assessment-position-v1 seguido del identificador de la forma. Guarda la versión, el intento, la revisión y el identificador de la pregunta. No incluye las opciones seleccionadas. No se exporta ni se sincroniza. Si se navega simultáneamente en dos pestañas del mismo intento prevalece la última posición que se haya podido guardar.
+
+Una reordenación conserva el destino por identificador. Se descartan para la navegación los marcadores de preguntas eliminadas, intentos ajenos, vencidos o entregados y revisiones distintas. Si el navegador no permite guardar la posición, se recomienda anotar el número. No se reinicia el reloj ni se modifica la corrección.
+
+En local pasaron TypeScript, la compilación, 819 pruebas con una omitida y las 275 comparaciones audiovisuales. scripts/check-security-position.cjs cubre las cuatro evaluaciones en siete anchos. Se recargó tras cambiar el ancho, se salió a la pantalla de evaluaciones y se volvió con Atrás. Se comprobó el mismo enunciado, el foco por teclado con elementFromPoint, la marca y la igualdad del intento almacenado. A 390 px también se agotó el reloj simulado y se comprobó que un intento nuevo comienza por el primer elemento. La prueba espera la salida efectiva del formulario antes de volver. Se inspeccionaron las capturas a 390 y 1366 px. Se repitieron además 28 comprobaciones de cuota y 21 de los tres tipos de pregunta en simulacros. Los tres scripts suman diez análisis con axe.
