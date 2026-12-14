@@ -123,6 +123,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Conectividad e identidad | [#233](https://github.com/llopez-s/ticourse/pull/233) | [dab95877](https://github.com/llopez-s/ticourse/commit/dab95877) | [49188179126](https://github.com/llopez-s/ticourse/actions/runs/49188179126) |
 | Repaso por concepto | [#234](https://github.com/llopez-s/ticourse/pull/234) | [132b5174](https://github.com/llopez-s/ticourse/commit/132b5174) | [49189415467](https://github.com/llopez-s/ticourse/actions/runs/49189415467) |
 | Descarga del repaso y búsqueda histórica | [#235](https://github.com/llopez-s/ticourse/pull/235) | [2af7f24c](https://github.com/llopez-s/ticourse/commit/2af7f24c) | [49192727833](https://github.com/llopez-s/ticourse/actions/runs/49192727833) |
+| Cuaderno sin espacio y aciertos espaciados | [#236](https://github.com/llopez-s/ticourse/pull/236) | [ed5f13a7](https://github.com/llopez-s/ticourse/commit/ed5f13a7) | [49194925922](https://github.com/llopez-s/ticourse/actions/runs/49194925922) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -164,7 +165,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #236 hay 804 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #237 hay 804 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -200,7 +201,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #235 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #236 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -781,3 +782,13 @@ Ahora, si el navegador pudo leer el cuaderno pero falló la escritura, la pesta�
 Después de acertar, se indica si fue práctica inmediata o recuerdo espaciado. El resumen muestra la próxima fecha de las preguntas pendientes. Tras dos aciertos espaciados propone explicar el concepto con otro ejemplo. Las fórmulas, el historial de notas y los XP se mantienen. La clasificación refleja los intentos registrados y no demuestra por sí sola el aprendizaje.
 
 [Aviso y reintento en móvil](lectura-local/review-full-390.png) · [Acierto de práctica en escritorio](lectura-local/practice-credit-1366.png) · [Resumen tras dos aciertos espaciados](lectura-local/spaced-summary-390.png).
+
+## Cuaderno · Navegación con teclado y ampliación
+
+La PR #236 superó en producción 178 recorridos más el Sprint. En los tres itinerarios a siete anchos, la consulta de una solución seguida de un acierto inmediato mantuvo el contador espaciado en uno cuando faltaba espacio para guardar la consulta. También se ensayó la recuperación de una omisión y dos visitas posteriores. La copia temporal puede perderse si se recarga o se cierra la pestaña antes de guardarla. En local pasaron TypeScript, la compilación, 804 pruebas con una omitida y 275 comprobaciones audiovisuales.
+
+Antes, al recorrer una lista de tres errores con tecnología de asistencia se encontraban tres botones llamados «Reintentar» y tres desplegables «Ver corrección». No había encabezados por pregunta ni un grupo que reuniera las respuestas. Axe no detectó estas dificultades. Ahora los controles indican a qué pregunta corresponden en el árbol de accesibilidad y cada error tiene un encabezado. La numeración se refiere a la lista visible. Filtrar el cuaderno no modifica los identificadores originales.
+
+Las correcciones desplegables tienen un área táctil de al menos 44 píxeles de alto. Se comprobó el idioma del área temática, del enunciado y de las opciones, la navegación con teclado y el acceso al resumen. Las comprobaciones del árbol y del idioma declarado no validan la pronunciación. Se mantiene pendiente un recorrido auditivo en español e inglés.
+
+[Corrección en móvil](lectura-local/notebook-access-normal-390.png) · [Texto al 200 %](lectura-local/notebook-access-text-390.png) · [Zoom nativo al 200 %](lectura-local/notebook-access-zoom-1366.png).

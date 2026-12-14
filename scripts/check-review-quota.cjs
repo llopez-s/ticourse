@@ -81,7 +81,7 @@ async function run(browser,base,track,lesson,width) {
   await press('Ver resumen');
   await press('Volver al cuaderno');
   await page.getByRole('combobox',{name:'Tipo de error'}).selectOption('pending');
-  await press('Reintentar');
+  await press('Reintentar pregunta 1');
   await page.evaluate(()=>window.full=true);
   await press('Dejar en blanco');
   await page.getByRole('heading',{name:'En blanco'}).waitFor();
@@ -113,7 +113,7 @@ async function run(browser,base,track,lesson,width) {
       localStorage.setItem(k,JSON.stringify(data));
     },key);
     await page.reload();
-    await press('Reintentar');
+    await press('Reintentar pregunta 1');
     await choices.first().waitFor();
     const correctIndex=(await choices.allInnerTexts()).indexOf(correct);
     assert.ok(correctIndex>=0);
