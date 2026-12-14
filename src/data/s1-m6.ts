@@ -364,8 +364,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'An analyst writes a regular expression that matches the URI pattern of a beacon. In the Hutchins, Cloppert and Amin model, what type of indicator is it?',
       choices: ['Atomic', 'Computed', 'Behavioral', 'Strategic'],
       answer: 1,
+      choiceExplanations: [
+        'A literal address can be used as one observed value. The expression instead describes a pattern that can match several observed values.',
+        'Hutchins, Cloppert and Amin explicitly include regular expressions alongside hashes. The analyst has derived a test for matching data.',
+        'The word beacon suggests behaviour, but the expression tests a URI. A relationship between multiple observations, such as a recurring sequence, would support a behavioural description.',
+        'Strategic intelligence can inform a decision about exposure. It describes the level of a judgement rather than how this technical indicator was derived.',
+      ],
       explain:
-        'The paper lists regular expressions with hashes as computed indicators: they are derived from incident data. Behavioral is the tempting trap, but that type means a combination of indicators with logic. Atomic covers values like IPs or email addresses; "strategic" is a level of intelligence, not an indicator type.',
+        'Classify the object the analyst produced. In the model named here, a regular expression derived from examples is a computed indicator. Describing the activity that generated the examples would answer a different question.',
     },
     {
       id: 's1m6q2',
@@ -381,8 +387,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         '(1) atomic, (2) behavioral, (3) behavioral',
       ],
       answer: 0,
+      choiceExplanations: [
+        'An address is directly observed. A digest is derived from bytes. The last description depends on the relationship and timing of several actions.',
+        'A hash may look like a single literal in a report, but creating it required calculation. The final description also depends on the order of events.',
+        'Extracting an address from a log may involve software. That parsing step does not turn the address itself into a mathematical representation of another object.',
+        'A file hash can identify a sample even if it never runs. Behaviour requires evidence of what occurred, which the sequence supplies.',
+      ],
       explain:
-        'An IP cannot be broken down further (atomic); a hash is calculated from the file (computed); the third combines several observations with logic (behavioral). Calling the hash atomic is the main trap: it is a single value, but the paper puts hashes in the computed type.',
+        'Try three verbs: observe a value, calculate a representation, describe a sequence. An address, a file digest and a linked series of actions answer three different questions even when they come from the same incident.',
     },
     {
       id: 's1m6q3',
@@ -398,8 +410,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Flow records from the network routers',
       ],
       answer: 3,
+      choiceExplanations: [
+        'Endpoint telemetry can give valuable process context on managed workstations. It leaves out precisely the appliances the CISO included.',
+        'Creating a process is different from communicating with a particular peer. This source also depends on instrumentation on the host.',
+        'A new capture could give rich detail about traffic today. Starting it this morning leaves the earlier part of the fortnight unanswered.',
+        'Retained router flows can cover traffic from devices with and without agents. They provide peer addresses and times for paths crossing those observation points.',
+      ],
       explain:
-        'Flow records cover every device whose traffic crosses the observation point, with or without an agent, and Meridian keeps them 30 days. EDR is defensible but only sees hosts with the agent. Sysmon has the same limit, and a capture started today cannot look back two weeks.',
+        'Compare both coverage and retention. The question includes equipment without an agent and asks about two past weeks. Check which network paths the routers observed and whether those records still exist before making a claim about every device.',
     },
     {
       id: 's1m6q4',
@@ -415,8 +433,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'The EDR covers the whole period, so the result is complete',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A search can return zero matches both when there was no contact and when the relevant records have expired. Those possibilities lead to different conclusions.',
+        'Thirty days of proxy history reach early June. Even traffic in May falls outside that window, although it occurred after the domain was registered.',
+        'Early April is the approximate start of the longest window. Read the limit on earlier data as applying to the listed sources only. It says nothing about separate archives.',
+        'The gap from 27 February to 2 July is 125 days. Even the longer retention period leaves about 35 days at the beginning unobserved.',
+      ],
       explain:
-        'Ninety days of EDR reach back only to early April and thirty days of proxy data to early June, so late February to early April is not covered by any internal source. "Never contacted" is the trap: absence of results outside retention is not evidence of absence, and the gap must be reported as a limitation.',
+        'Count back from 2 July 2026. A rolling 90 days reaches about 3 April and 30 days reaches about 2 June. Registration on 27 February precedes both. Limit the negative finding to the sources, devices and dates actually searched.',
     },
     {
       id: 's1m6q5',
@@ -432,8 +456,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Addresses, port 443, byte counts and regular timing',
       ],
       answer: 3,
+      choiceExplanations: [
+        'The URL path and response belong to the application exchange. Ordinary flow counters cannot reconstruct that content, even when the transferred size is known.',
+        'A host name and certificate may appear in other telemetry. A destination address can serve many domains, so a standard address and port pair cannot identify either reliably.',
+        'A router can observe the workstation address. Associating that communication with a particular executable needs additional evidence from the endpoint.',
+        'Addresses, transport ports, counters and timestamps are common flow fields. Separate flows on the usual HTTPS port can show regular intervals without revealing what each request said.',
+      ],
       explain:
-        'Flow records carry header fields, counters and timestamps: who talked to whom, when, on which port and how much, which reveals the regular rhythm. Typical flow exports hold no content, so no URL or body, no domain name (flows carry IPs) and no process (that needs host data such as Sysmon 3).',
+        'Ask what a typical flow export actually counts. Repeated connections can suggest a rhythm, but a long-lived connection may carry many requests. Flow timing alone cannot establish one application request per minute.',
     },
     {
       id: 's1m6q6',
@@ -448,8 +478,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Both formats include a field holding the packet payload',
       ],
       answer: 0,
+      choiceExplanations: [
+        'RFC 7011 is on the Standards Track. RFC 3954 describes the Cisco format as Informational. Their shared use of templates does not give them the same status.',
+        'The two documents are nine years apart and have different categories. A familiar record layout can make their histories seem closer than they are.',
+        'This reverses the origin of the two specifications. NetFlow v9 is the vendor design described in RFC 3954 and IPFIX is the standardized protocol.',
+        'A length counter describes the amount of data. It does not contain those bytes. Optional packet sections in IPFIX do not establish a common payload field in both specifications.',
+      ],
       explain:
-        'RFC 7011 (IPFIX) is Standards Track, STD 77; RFC 3954 documents Cisco NetFlow v9 as Informational. Swapping the two is the common trap. RFC 3954 defines no payload field, so "both" is false (IPFIX only has optional, rarely used elements for packet sections).',
+        'Look up the category printed on the RFC, not just its number. RFC 3954 documented NetFlow v9 in 2004. RFC 7011 specified IPFIX in 2013. Publication as an RFC does not by itself establish standards status.',
     },
     {
       id: 's1m6q7',
@@ -465,8 +501,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Windows 4688 events on the host',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Flow data may show the workstation communicating with the proxy. The same connection can carry requests for several paths.',
+        'The resolver sees the name being looked up. Neither /catalog nor /help forms part of the DNS name.',
+        'The mandatory proxy receives the HTTP request target and can record the URL against the client and time. That makes its access log the first place to check.',
+        'A process creation record might include an initial URL passed to a browser. It will not record every subsequent navigation in the same process.',
+      ],
       explain:
-        'Proxies typically record every URL they handle, and here every web request goes through it. The DNS log is the attractive trap: it shows the name resolved, not the full URL. Flows hold no URL, and 4688 records process creation, not web requests.',
+        'Compare two requests to the same host, one for /catalog and another for /help. The path distinguishes them. With plain HTTP a forward proxy can log that distinction. Verify that the retained format includes the requested URL and has not removed relevant parameters.',
     },
     {
       id: 's1m6q8',
@@ -482,8 +524,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Flow records from the core router',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Sysmon event 22 records a DNS query in process context. That links the requested name to the program even when the lookup fails.',
+        'Event 3 associates network connections with processes. Opening a connection and requesting name resolution are separate events, especially when an answer is cached.',
+        'A network DNS transaction can confirm what name appeared on the wire. It generally lacks the originating application identity inside the workstation.',
+        'Flow summaries can identify traffic to a resolver. Multiple programs on one workstation can share that resolver and the same source address.',
+      ],
       explain:
-        'Event 22 (DNSEvent) records the DNS query together with the process that made it. Event 3 is defensible but records network connections, not the query itself, and it is off by default. Network sources such as Zeek or flows see the host, never the process.',
+        'The workstation is already known. The missing link is between a name lookup and a program on that workstation. Check that the host collected query events at the relevant time. A lookup alone does not establish a successful connection.',
     },
     {
       id: 's1m6q9',
@@ -494,8 +542,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Which Zeek field correlates an entry in dns.log or http.log with the matching connection record in conn.log?',
       choices: ['ts', 'id.orig_h', 'service', 'uid'],
       answer: 3,
+      choiceExplanations: [
+        'A timestamp helps narrow the interval. A transaction later in an existing connection need not share the connection start time.',
+        'The originating host address is useful for grouping activity by machine. One machine can maintain many simultaneous connections.',
+        'A service name groups records by protocol. All the HTTP conversations in the capture might carry the same service value.',
+        'The uid links protocol entries to the Zeek connection record. Several entries can share one uid, so a join may return more than one transaction.',
+      ],
       explain:
-        'The uid is the unique identifier Zeek assigns to a connection and repeats in the other transaction logs. The timestamp and the originator IP can be shared by many connections, so they do not identify one reliably; service only names the protocol.',
+        'Consider two requests made over one connection. Zeek can log two transactions with a shared connection identifier. Use that identifier to find the connection summary, then use transaction details to distinguish the requests.',
     },
     {
       id: 's1m6q10',
@@ -511,8 +565,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Escalate the case as an insider who staged the file early',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A different cause remains possible. It becomes worth comparing after checking whether the apparent reversal survives time normalization.',
+        'An inconsistent pair of timestamps does not reveal which clock is wrong. Retain both originals and document any adjustment separately.',
+        'Comparing both clocks with a common reference can explain an apparent reversal. For example, a host clock one minute slow can make a later event appear earlier.',
+        'An insider explanation adds a person and an intention that neither timestamp establishes. First determine whether the event order is real.',
+      ],
       explain:
-        'Unsynchronized clocks make events appear in the wrong order; NIST SP 800-92 gives the example of an event that seems 45 seconds earlier but happened two minutes later. Inventing a new vector is defensible only after timing is ruled out, and discarding a source or alleging an insider skips that check.',
+        'Test the timeline before changing the incident hypothesis. Put event times on the same time basis, check clock offsets and distinguish occurrence from ingestion. A 45-second discrepancy may reflect clock drift even if both displays use the same time zone.',
     },
     {
       id: 's1m6q11',
@@ -528,8 +588,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'Sysmon is installed and overrides the 4688 fields',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Windows can audit process creation while leaving the command line empty by default. Including arguments is governed by a separate policy.',
+        'A parser problem becomes plausible if the original contains the text. Truncation by length would be a poor explanation for even short commands always being blank.',
+        'Supported versions of the event can contain command-line data. An empty field in the current sample describes the observed configuration, not a universal limitation.',
+        'Sysmon records process activity in its own event stream. Its presence does not replace the field selection for Windows Security event 4688.',
+      ],
       explain:
-        'The field exists since Windows 8.1 / Server 2012 R2 but is empty by default unless "Include command line in process creation events" is enabled. A parser fault is possible but would not explain every event being empty, and Sysmon logs to its own channel without changing 4688.',
+        'Separate creation of the event from inclusion of an optional field. Compare an original 4688 with the forwarded copy. If the source already lacks the value, review its audit settings. Command lines can contain sensitive data, so collection needs appropriate access controls.',
     },
     {
       id: 's1m6q12',
@@ -545,8 +611,14 @@ conn.log  ts=1731398431.20  uid=CwX4f21Qm9sUeV7kAb  id.orig_h=10.1.20.15  id.res
         'The last thirty days of proxy logs',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A disk image can preserve persistent files. A clean shutdown changes system state and can remove the opportunity to observe what was running.',
+        'A saved task definition describes what is configured to run. It may still be available later and does not establish which processes are active now.',
+        'Memory and active process and connection state can change within seconds. They are the most time-sensitive evidence on this powered workstation.',
+        'Proxy history can establish earlier activity and deserves preservation. It is stored separately and normally survives a workstation shutdown.',
+      ],
       explain:
-        'Volatile data is lost at power-off, so it usually gets priority over non-volatile data. A disk image is valuable but survives shutdown, so it can wait; shutting down first destroys the volatile evidence. Proxy logs live elsewhere and are not at risk on the host.',
+        'Compare how quickly each source can disappear. Under an authorized response plan, preserve short-lived state before power loss when safe. The order can change if safety, containment or an imminent retention deadline takes priority.',
     },
   ],
 };
