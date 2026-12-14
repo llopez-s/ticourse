@@ -442,8 +442,14 @@ const sp2m8: Module = {
         'Removing a retired system from inventory, DNS, and monitoring',
       ],
       answer: 2,
+      choiceExplanations: [
+        'A traffic policy decides which communications are permitted. Configuration enforcement could keep that policy in place, but its scope also includes settings unrelated to traffic.',
+        'A sandbox limits the effects of running a program. It can provide isolation without checking whether the rest of the system matches its approved configuration.',
+        'If a local change disables a required screen lock, restoring the approved timeout illustrates enforcement. The reference value comes from the baseline.',
+        'Retirement ends the operating life of an asset. Enforcement deals with systems that still need to run under an approved configuration.',
+      ],
       explain:
-        'Configuration enforcement uses tools such as Group Policy or MDM to keep systems aligned with a baseline and to revert unauthorized changes. The last option is tempting because it is also about keeping records accurate, but it describes decommissioning, which applies to systems leaving service rather than systems in operation.',
+        'A baseline defines the desired state. Monitoring can report that a setting changed. Enforcement goes further by keeping or returning the setting to the approved value, taking documented exceptions into account.',
     },
     {
       id: 'sp2m8q4',
@@ -472,8 +478,14 @@ const sp2m8: Module = {
         'Enabling the host-based firewall',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Deleting a profile changes what the next user sees. An empty recycle bin does not establish that the former customer data has been sanitized.',
+        'Current patches can benefit the school when it uses the computers. Updating software leaves existing customer documents in place.',
+        'Sanitization addresses the records on the media. Updating the inventory records the transfer and ends the former assignment without losing the disposition history.',
+        'A host firewall regulates network traffic. It cannot establish that the storage handed to a new owner is clear of the previous records.',
+      ],
       explain:
-        'Decommissioning a device that leaves the organization requires media sanitization (cryptographic erase, overwrite, or destruction) plus updating inventory and revoking any credentials or certificates. Deleting files is the tempting distractor, but deletion only removes directory entries and the data remains recoverable.',
+        'The school needs working computers and the donor must protect prior customer records. Choose an approved sanitization method compatible with the storage medium and intended reuse. Verify the outcome and record the disposition of each device.',
     },
     {
       id: 'sp2m8q6',
@@ -517,8 +529,14 @@ const sp2m8: Module = {
         'Network segmentation',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Restrict ordinary accounts to the rights needed for inventory work. An employee who can update stock quantities need not also be able to administer the computer.',
+        'An approved application list limits which programs can run. A user can still have excessive authority within an allowed program or the operating system.',
+        'Disk encryption helps protect stored data if a workstation is lost. After a normal sign-in, the employee would still have administrator rights.',
+        'Segmentation limits communication between parts of a network. It leaves local group membership on each workstation unchanged.',
+      ],
       explain:
-        'Accounts holding far more rights than their tasks require is the textbook case for least privilege, which reduces what an attacker gains by compromising any one account. Allow listing is the tempting distractor because it also limits what users can run, but it does not remove the administrative rights that let a compromised account disable other controls.',
+        'Start with the task the employee must perform. A warehouse clerk needs to update inventory, while workstation administration belongs to a different role. Check that the application works with the narrower permissions before completing the change.',
     },
   ],
 };

@@ -170,8 +170,14 @@ const sp2m1: Module = {
         'Forensic analysis of a compromised terminal operating system at a port reveals custom malware that exploited a previously unknown vulnerability and had been beaconing to its command server for almost two years without stealing money or disrupting operations. Which threat actor is MOST likely behind the intrusion?',
       choices: ['Organized crime', 'Unskilled attacker', 'Nation-state', 'Hacktivist'],
       answer: 2,
+      choiceExplanations: [
+        'Criminal organizations can invest heavily and wait for a return. There is less support for this explanation because the case offers no evidence of a revenue model.',
+        'Access to sophisticated software alone tells us little about the operator. Sustaining a custom operation over this period would be unusual for an inexperienced individual acting alone.',
+        'A state sponsor could value information about port operations for years without seeking immediate payment. That makes sponsorship a plausible working hypothesis with the facts given.',
+        'A campaigner might care about shipping practices. There is no stated cause, public message or other evidence of an attempt to influence opinion.',
+      ],
       explain:
-        'A custom zero-day exploit combined with years of silent persistence and no monetization points to a well-funded, highly sophisticated nation-state pursuing espionage. Organized crime is the tempting distractor, but a criminal group would have monetized the access long before two years passed.',
+        'Separate observed behavior from attribution. The duration and investment are consistent with an intelligence objective. A missing record of theft does not prove that no benefit was obtained. In a real assessment, look for independent evidence linking the activity to a sponsor.',
     },
     {
       id: 'sp2m1q2',
@@ -185,8 +191,14 @@ const sp2m1: Module = {
         'The insider is always acting on purpose',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Permission granted through a trusted role is the strongest clue here. That relationship can also provide knowledge of internal procedures.',
+        'Someone might misuse access for money, but an honest mistake by an authorized worker can also harm the organization.',
+        'Specialized tools can be used by people inside or outside an organization. A worker can accidentally expose a document using an ordinary office application.',
+        'Deliberate misuse is one type of insider risk. An unintended disclosure by a trusted worker belongs in the same broad category.',
+      ],
       explain:
-        'What defines an insider is legitimate, authorized access that perimeter controls cannot stop. Insiders can be intentional or unintentional and their motivations vary, so the options about always acting on purpose or always seeking money describe only some cases.',
+        'Ask how the person came to be trusted. A contractor may be an insider for the work an organization authorizes even without being on its payroll. Evaluate motivation and intent separately.',
     },
     {
       id: 'sp2m1q3',
@@ -195,8 +207,14 @@ const sp2m1: Module = {
         'A group takes down a shipping company\'s booking portal with a distributed denial-of-service attack and posts a statement condemning the company\'s environmental record. Which motivation BEST explains the attack?',
       choices: ['Financial gain', 'Espionage', 'Ethical', 'Philosophical or political beliefs'],
       answer: 3,
+      choiceExplanations: [
+        'A financial motive would be better supported by a demand for payment. The loss of sales is a cost to the shipping company.',
+        'Intelligence collection could concern a shipping company, but the case describes a public protest and gives no evidence of information gathering.',
+        'The group may see its cause as morally justified. That belief alone provides no evidence of an authorized effort to improve security.',
+        'The statement connects the disruption to an environmental cause. That explicit policy position is the strongest evidence of ideological motivation.',
+      ],
       explain:
-        'The attackers publicly justify the disruption with a cause, which is the philosophical or political motivation associated with hacktivists. Ethical is a tempting distractor because the statement invokes the environment, but the ethical motivation in SY0-701 refers to authorized testing such as bug bounties, not unauthorized attacks in the name of a cause.',
+        'Distinguish the effect on the business from the purpose claimed by the group. Lost bookings tell you who suffered a financial loss. The public statement supplies evidence about what the group hoped to change.',
     },
     {
       id: 'sp2m1q4',
@@ -205,8 +223,14 @@ const sp2m1: Module = {
         'A teenager downloads a freely available exploitation toolkit, runs it against random internet-facing servers without understanding how it works, and brags about the results on a forum. Which threat actor does this describe?',
       choices: ['Insider threat', 'Unskilled attacker', 'Organized crime', 'Nation-state'],
       answer: 1,
+      choiceExplanations: [
+        'An insider classification would need a trusted relationship with the affected organizations. The scenario supplies no such link.',
+        'Dependence on software the person does not understand is the relevant skill indicator. Being young or posting online would be weak evidence on its own.',
+        'Coordinated roles and an expectation of profit would support a criminal enterprise. Public boasting alone establishes neither.',
+        'State involvement would require some evidence of sponsorship or direction. Public availability of the software tells us nothing about a sponsor.',
+      ],
       explain:
-        'Using tools built by others, choosing targets at random, and seeking notoriety are the hallmarks of an unskilled attacker with low sophistication and minimal resources. Organized crime is wrong because there is no financial structure or goal behind the activity.',
+        'Classify the evidence about expertise independently of age or publicity. The decisive fact is that the person cannot explain how the borrowed software works. Experienced professionals also use existing software.',
     },
     {
       id: 'sp2m1q5',
@@ -220,8 +244,14 @@ const sp2m1: Module = {
         'Unskilled attacker',
       ],
       answer: 2,
+      choiceExplanations: [
+        'Shadow IT involves adopting technology outside approved management. The pilot believes the attachment is a routine document, with no evidence of adopting a separate service.',
+        'Serious disruption can follow a deliberate action or an accident. The account explicitly says the pilot was unaware of what the attachment would do.',
+        'The pilot is a trusted participant whose ordinary work action unintentionally contributes to harm. That combination explains both parts of the classification.',
+        'A mistaken judgment about an email provides little information about technical skill. The pilot was trying to read a work schedule.',
+      ],
       explain:
-        'The pilot has legitimate access and caused harm through a mistake rather than malice, which is the unintentional insider. Intentional insider is the tempting distractor, but nothing in the scenario shows a deliberate decision to damage the organization.',
+        'Classify the pilot separately from the sender. The pilot has a legitimate role at the port and acts in the belief that the schedule is genuine. The consequences can be serious even when that person intended no harm.',
     },
     {
       id: 'sp2m1q6',
@@ -230,8 +260,14 @@ const sp2m1: Module = {
         'Which of the following threat actors is BEST characterized by high funding, a business-like structure, and attacks that must produce a financial return?',
       choices: ['Organized crime', 'Hacktivist', 'Shadow IT', 'Unskilled attacker'],
       answer: 0,
+      choiceExplanations: [
+        'A group that divides work into business roles and judges success by profit fits an organized criminal enterprise.',
+        'An activist group can raise substantial funds, yet it may count publicity or policy change as success even when a campaign loses money.',
+        'Unapproved technology use describes a governance gap. It says nothing about a coordinated organization seeking revenue.',
+        'Skill and funding are different dimensions. A novice can want money, but that tells us little about the structured operation in the question.',
+      ],
       explain:
-        'Organized crime groups operate like companies, with affiliates, infrastructure, and a focus on profit through ransomware, fraud, and data sales. Hacktivists may be numerous but are driven by ideology rather than financial return, and the other two options lack both funding and structure.',
+        'Find the condition that determines whether a project continues to receive funding. Here each operation must pay for itself and produce a return. A large budget alone would also fit other organizations.',
     },
     {
       id: 'sp2m1q7',
@@ -245,8 +281,14 @@ const sp2m1: Module = {
         'Because the engineers lack the technical skill to use the corporate tools',
       ],
       answer: 1,
+      choiceExplanations: [
+        'A competitor might benefit from the drawings. The evidence establishes unapproved storage, without showing that anyone deliberately shared them with a rival.',
+        'IT has no assurance that the personal account follows the approved access and retention rules. The risk exists even if the cloud provider itself is reputable.',
+        'The identity of the provider could matter in a procurement review. Nothing in the scenario establishes foreign government ownership.',
+        'Experienced engineers can choose an unapproved service for convenience. The missing approval is evidence about governance, not a measure of their engineering ability.',
+      ],
       explain:
-        'Shadow IT is a threat because data ends up on systems that are not patched, monitored, backed up, or covered by policy, enlarging the attack surface without the security team knowing. The first option is the tempting distractor, but shadow IT is defined by lack of authorization and oversight, not by malicious intent.',
+        'A team can create shadow IT while trying to collaborate. Ask who is responsible for access decisions, retention and recovery if a team member leaves. A personal account makes those responsibilities difficult for the organization to verify.',
     },
   ],
 };
