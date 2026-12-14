@@ -141,6 +141,7 @@ Partida comprobada en [5820e774](https://github.com/llopez-s/ticourse/commit/582
 | Aciertos tras la reanudación | [#251](https://github.com/llopez-s/ticourse/pull/251) | [3b6a8aa2](https://github.com/llopez-s/ticourse/commit/3b6a8aa2) | [49215252460](https://github.com/llopez-s/ticourse/actions/runs/49215252460) |
 | Servicios de red y continuidad del quiz | [#252](https://github.com/llopez-s/ticourse/pull/252) | [713757c0](https://github.com/llopez-s/ticourse/commit/713757c0) | [49217981846](https://github.com/llopez-s/ticourse/actions/runs/49217981846) |
 | Cabecera y tareas largas | [#253](https://github.com/llopez-s/ticourse/pull/253) | [425c590a](https://github.com/llopez-s/ticourse/commit/425c590a) | [49222762779](https://github.com/llopez-s/ticourse/actions/runs/49222762779) |
+| Recuperación de supuestos | [#254](https://github.com/llopez-s/ticourse/pull/254) | [cc826aeb](https://github.com/llopez-s/ticourse/commit/cc826aeb) | [49225030463](https://github.com/llopez-s/ticourse/actions/runs/49225030463) |
 
 ## Qué aporta el complemento SY0-801
 
@@ -182,7 +183,7 @@ Los objetivos 5.1–5.3 incorporan un ejercicio resuelto con enlaces a sp5m1, sp
 
 ## Validación y límites
 
-La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #254 hay 840 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
+La base dio 718 pruebas aprobadas y una omitida en la repetición limpia. En la PR #255 hay 847 aprobadas y una omitida. Se usaron dos trabajadores y 60 s de límite local por prueba en las últimas comprobaciones por la variabilidad de la máquina. Se mantuvo la configuración de CI. Las compilaciones ejecutan TypeScript, Vite y limpieza del audio exclusivo de render. No se modificaron public ni video desde la base. Se cotejaron 275 archivos distribuidos de public/videos con dist/videos mediante SHA-256, 121.222.599 bytes. Esto comprueba la copia local publicada por la compilación, no la descarga individual desde la CDN.
 
 Chromium con datos ficticios en 320, 360, 390, 768, 1024, 1366 y 1920 px. Los recorridos se repiten con `node scripts/check-NOMBRE.cjs` en la compilación local y añadiendo la URL de Pages con barra final en producción. Para zoom indicar `local` o la URL y definir FULL_CH con Chromium completo. Para el caso 801 activar CASE801=1. Se requiere Playwright externo y axe-core para los scripts de accesibilidad.
 
@@ -218,7 +219,7 @@ La cobertura se reparte entre pruebas de lógica, vistas y recorridos de integra
 | 1.4 y 4. Cambios de sincronización o fórmulas | Pendiente de decisión | Se mantiene la compatibilidad. Decidir si se desea cambiar el incentivo por un examen sin respuestas |
 | 5.1 Prueba auditiva | Bloqueado | Hace falta un lector real con salida audible en un entorno de prueba aislado |
 | 1–8. Aprendizaje | Pendiente de validación con usuarios reales | Medir si los alumnos retoman el punto correcto y pueden explicar su error varios días después |
-| 10–13. Entrega | Publicación verificada hasta #253 | El mensaje de entrega recoge la última ejecución de Pages |
+| 10–13. Entrega | Publicación verificada hasta #254 | El mensaje de entrega recoge la última ejecución de Pages |
 
 **Orden recomendado**. Primero comprobar lectura en voz alta y recuperación de respuestas tras interrupciones. Después revisar las correcciones genéricas de Security+ y los huecos por sección. A continuación repetir búsqueda con dispositivo controlado y contrastar el recuerdo a varios días. La ampliación de sincronización, cambios de fórmulas o un curso completo de V8 quedan fuera de esta intervención.
 
@@ -952,3 +953,9 @@ En 48 cargas instrumentadas de cada versión, las lecturas de altura pasaron de 
 En la PR #253 pasaron 119 recorridos en producción. Ahora puedes volver a una corrección pendiente de la práctica, incluso en la última fase. Si eliges «Empezar de nuevo» durante el intento, se pide confirmación. El simulacro indica cuánto tiempo queda antes de continuar. El reloj sigue corriendo fuera de la página.
 
 [Corrección en móvil](lectura-local/case-practice-390.png) · [Simulacro en escritorio](lectura-local/case-exam-1366.png).
+
+## Cuadernos de laboratorio y supuestos en varias pestañas
+
+En la PR #254 pasaron 83 recorridos en producción. Si dos pestañas trabajan en un mismo cuaderno, la que detecte una copia más reciente avisa y mantiene sus cambios solo en memoria. Si el navegador se queda sin espacio, puedes liberarlo y pulsar «Reintentar guardado». Si el cuaderno es ilegible o su versión es desconocida, se conserva intacto. Mantén abierta la pestaña con cambios sin guardar. En los laboratorios puedes exportar el trabajo. En los supuestos puedes descargar el informe al terminar.
+
+[Conflicto en móvil](lectura-local/case-conflict-390.png) · [Conflicto en escritorio](lectura-local/case-conflict-1366.png).

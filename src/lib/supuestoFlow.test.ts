@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { metaOf, type Supuesto } from './supuesto';
 import { freshRun } from './supuestoGrade';
-import { closeReview, reviewIndex, applyHint, needsSelfAssessment, newDocIds, submitPhase, workspaceIdentity } from './supuestoFlow';
+import { acceptsCaseRun, closeReview, reviewIndex, applyHint, needsSelfAssessment, newDocIds, submitPhase, workspaceIdentity } from './supuestoFlow';
 
 // Local fixture: four phases, a document gated by f2 and one written task.
 const task = (id: string) => ({
@@ -26,6 +26,20 @@ const s: Supuesto = {
   ],
 };
 const t0 = new Date('2026-11-26T10:00:00Z');
+
+it('accepts old and new practice drafts and rejects unusable or mismatched phases', () => {
+  const initial = freshRun('practice', t0);
+  const review = submitPhase(s, initial, t0);
+  for (const draft of [undefined, initial, review, closeReview(review)]) {
+    expect(acceptsCaseRun(s, 'practice', draft)).toBe(true);
+  }
+  expect(acceptsCaseRun(s, 'exam', review)).toBe(false);
+  for (const patch of [{ phaseIndex: 99 }, { phaseIndex: -1 }, { startedAt: 'bad' },
+    { submitted: ['other'] }, { self: { id: null } }, { answers: { id: [false] } },
+    { finishedAt: t0.toISOString() }, { hints: {} }, { recorded: true }]) {
+    expect(acceptsCaseRun(s, 'practice', { ...review, ...patch })).toBe(false);
+  }
+});
 
 describe('submitPhase', () => {
   it('advances to the next phase and records the submitted one', () => {

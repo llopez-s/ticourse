@@ -6,8 +6,12 @@ import type { LabSession } from '../../lib/labWorkspace';
 
 const Context = createContext<LabSession | null>(null);
 
-export function LabWorkspaceProvider({ identity, children }: { identity: string; children: ReactNode }) {
-  const [session] = useState(() => createLabSession(identity));
+export function LabWorkspaceProvider({ identity, children, accepts }: {
+  identity: string;
+  children: ReactNode;
+  accepts?: Parameters<typeof createLabSession>[2];
+}) {
+  const [session] = useState(() => createLabSession(identity, undefined, accepts));
   return <Context.Provider value={session}>{children}</Context.Provider>;
 }
 
@@ -46,17 +50,18 @@ export function LabWorkbookBar() {
   return <div className="mb-5 rounded-xl border border-ink-700 bg-ink-900 p-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p role="status" className={`text-xs ${workspace.saveFailed ? 'text-amber-300' : 'text-slate-400'}`}>
-        {workspace.saveFailed ? 'No se pudo guardar. Exporta tu trabajo antes de salir.' : 'Autoguardado en este dispositivo · puedes salir y reanudar.'}
+        {workspace.saveFailed ? (session.protection() ?? 'No se pudo guardar.') + ' Exporta tu trabajo antes de salir.' : 'Autoguardado en este dispositivo · puedes salir y reanudar.'}
         <span className="mt-1 block">Borradores e historial no se sincronizan. Se conservan hasta 10 intentos anteriores.</span>
       </p>
       <div className="flex flex-wrap gap-2">
+        {workspace.saveFailed && !session.protection() && <button className={labButton} onClick={session.retrySave}>Reintentar guardado</button>}
         <button className={labButton} onClick={() => downloadLabFile(
           `${workspace.identity.replaceAll(/[^a-z0-9-]/gi, '-')}.json`, encodeWorkspace(workspace))}>Exportar trabajo</button>
         <button className={labButton} onClick={() => setConfirm(true)}>Nuevo intento</button>
       </div>
     </div>
     {confirm && <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-ink-700 pt-3 text-sm">
-      <span>El intento actual quedará en el historial local.</span>
+      <span>{workspace.saveFailed ? 'El intento solo está en esta pestaña. Exporta antes de reiniciar.' : 'El intento actual quedará en el historial local.'}</span>
       <button className={labButton} onClick={() => { session.restart(); setConfirm(false); }}>Empezar de nuevo</button>
       <button className={labButton} onClick={() => setConfirm(false)}>Seguir trabajando</button>
     </div>}

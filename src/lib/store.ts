@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware';
 import { useSyncStore } from './syncStore';
 import { PROFILE_RESET_STORAGE_KEY, PROFILE_STORAGE_KEY, readProfileResetNotice } from './storageKeys';
 import { freshDay, initialState, migrateProgress, PROGRESS_VERSION } from './progressSnapshot';
-import { clearLabWorkbooks } from './labWorkspace';
+import { clearLabWorkbooks } from './labStorage';
 import type {
   Conf,
   ExamResult,

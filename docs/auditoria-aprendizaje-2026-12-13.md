@@ -1305,3 +1305,47 @@ La práctica conserva el identificador de la fase entregada junto al intento loc
 Con teclado, las pestañas admiten flechas, Inicio y Fin. Se enfoca el título al avanzar y se asocia a la fase y su estado. Axe detectó que el desplazamiento horizontal de la tabla de corrección quedaba dentro de un grupo deshabilitado. Se hizo enfocable la región y se bloquearon solo los selectores. La prueba desplaza la tabla con flecha derecha. A poca altura el reloj deja de ser fijo.
 
 840 pruebas aprobadas y una omitida, TypeScript y compilación correctos. Los 879 enunciados, opciones, índices y objetivos mantienen la huella e4ddbf3426e0d14b0a4d4839b5cea64b33100b67678be8e0154eed4b37c7b2b3. Coinciden los 275 recursos audiovisuales. En Chromium local, scripts/check-case-resume.cjs comprueba los 11 supuestos en los dos modos a 390 px y op1s1 en los otros seis anchos. Incluye la última corrección, recarga, cancelación, reinicio, vencimiento simulado, foco mediante elementFromPoint y ventanas de 300 px de alto. Se suman check-practice.cjs y check-assessment.cjs. No se ha comprobado la locución.
+
+## PR #255 · Protección de cuadernos locales
+
+En producción, al iniciar op1s1 con una copia ficticia de versión 99, el navegador la sustituyó por una de versión 1. Al abrir el mismo supuesto en dos pestañas y guardar 42 en la segunda, una edición posterior de la primera sustituyó la respuesta por 39 sin avisar.
+
+La sesión recuerda la última cadena leída o guardada. Comprueba que coincida antes de cada escritura, también al reiniciar. Si cambió o no pudo abrir el cuaderno inicial, conserva el trabajo en memoria y respeta el contenido almacenado. Si falla la escritura por cuota, permite reintentar el último estado mientras la copia siga intacta. La comparación y la escritura son operaciones separadas. Un cambio exactamente entre ambas todavía puede perderse. No se combinan sesiones. Al recargar se pierde lo que solo esté en memoria. Se mantiene el límite de diez intentos históricos y el comportamiento anterior de borrado explícito. No hay sincronización de borradores.
+
+Además del contenedor, se comprueba la estructura del intento activo de un supuesto, el modo, las fechas, la fase y las entregas. No se valida la semántica de cada respuesta ni la de todos los campos específicos de cada laboratorio. Los borradores anteriores compatibles siguen funcionando.
+
+847 pruebas aprobadas, una omitida, TypeScript y compilación correctos. Huella sin cambios para las 879 preguntas y los 275 recursos audiovisuales. scripts/check-workbook-storage.cjs comprueba en siete anchos un supuesto y tres laboratorios con datos ficticios. Incluye dos pestañas, cuota, reinicio de laboratorios, formato ilegible, versión futura, índice de fase imposible y dos análisis de axe sobre el aviso. Se añaden los recorridos de check-case-resume, check-practice, check-assessment, check-reading y check-interruption.
+
+### Medición frente a cc826aeb
+
+El perfil solo necesita la limpieza de cuadernos. Se ha separado esa función del editor para no descargar este último al estudiar. El JS principal pasó de 361.440 a 359.120 bytes. En las seis rutas se ahorran 2.320 bytes decodificados y de 835 a 837 transferidos en local. Quedan 3.111 bytes de margen para tarjetas. No se han retirado contenidos.
+
+[576 cargas](lectura-local/mediciones-cc826aeb-pr255.jsonl) de scripts/measure-study.cjs con dos directorios independientes, Chromium a 390 × 844, CPU ×2, 50 ms de latencia, 1 MB/s de bajada, sin caché ni otras pruebas o compilaciones del proyecto simultáneas. Dos series consecutivas de 24 pares alternando las versiones en cada ronda. Se numeran las rondas de la segunda serie del 25 al 48. En ambas versiones se cargan index y main. Los exámenes y el quiz añaden QuizEngine, md, video-inventory y cargadores del banco correspondiente. La búsqueda incorpora SearchPage, lessonText y el índice de Redes. Tarjetas y glosario comparten studyAids.
+
+Se amplió la muestra por dispersión. La mediana de las diferencias emparejadas de la primera búsqueda pasó de +17,5 ms en la primera serie a +10 ms en el conjunto, con RIC de 57 ms. En glosario las tareas largas acumulan +31,5 ms por pareja con RIC de 190 ms. No se atribuye una aceleración general al cambio. La primera tabla muestra mediana, p75, mínimo–máximo y rango intercuartílico en ms, separados por barras. JS cuenta peticiones de scripts.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 48 | 206179 | 646036 | 8 | 1257.5/1311/920–1590/145 | 152/184/104–263/56 | 81/82/63–114/17 | 219.5/263/0–400/129 |
+| exam | Nueva | 48 | 205342 | 643716 | 8 | 1227.5/1305/924–1513/189 | 149/171/104–288/39 | 73/82/63–114/17 | 202/242/0–386/103 |
+| exam-gcti | Base | 48 | 239699 | 729671 | 8 | 1335.5/1432/938–1803/178 | 132/152/97–299/46 | 66/68/64–100/3 | 161/218/0–538/92 |
+| exam-gcti | Nueva | 48 | 238862 | 727351 | 8 | 1330/1377/913–1571/125 | 130.5/138/88–186/20 | 66/80/64–83/15 | 176.5/213/0–378/94 |
+| quiz/op1m1 | Base | 48 | 149026 | 457461 | 8 | 1150.5/1240/909–1760/180 | 86/97/53–124/20 | 66/97/64–128/32 | 134/157/50–280/84 |
+| quiz/op1m1 | Nueva | 48 | 148190 | 455141 | 8 | 1136/1247/870–1788/224 | 84.5/92/55–129/15 | 96/98/63–114/33 | 129.5/166/0–306/101 |
+| search | Base | 48 | 465538 | 1574711 | 5 | 1406.5/1457/1164–2033/206 | 173/224/115–301/64 | 115/132/63–166/33 | 211/280/0–386/99 |
+| search | Nueva | 48 | 464702 | 1572391 | 5 | 1325.5/1424/1175–1752/158 | 192.5/230/134–417/62 | 115/133/64–298/35 | 202.5/277/52–593/114 |
+| cards | Base | 48 | 375257 | 1099209 | 4 | 1263/1302/1005–1353/95 | 107.5/132/70–170/43 | 97/99/66–132/17 | 167.5/231/55–308/111 |
+| cards | Nueva | 48 | 374422 | 1096889 | 4 | 1238/1306/994–1467/204 | 115.5/136/70–234/36 | 83/99/80–116/17 | 184.5/241/61–350/119 |
+| glossary | Base | 48 | 374704 | 1097516 | 4 | 1514.5/1753/1184–2094/400 | 153/306/84–647/204 | 65.5/81/33–99/17 | 163/230/0–609/156 |
+| glossary | Nueva | 48 | 373869 | 1095196 | 4 | 1583.5/1771/1145–2024/325 | 116.5/160/85–652/59 | 65/81/32–114/16 | 166.5/257/58–667/129 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| exam | -837 | -2320 | -9.5 / 184 / 25 | 5 / 32 / 19 | -0.5 / 18 / 24 | -19 / 188 / 25 | -7.5 / 86 / 28 |
+| exam-gcti | -837 | -2320 | -12.5 / 127 / 28 | -1.5 / 29 / 26 | 0 / 4 / 17 | -11.5 / 128 / 30 | -3.5 / 113 / 25 |
+| quiz/op1m1 | -836 | -2320 | 3.5 / 220 / 24 | -1.5 / 25 / 26 | 1 / 18 / 12 | -3.5 / 249 / 25 | -7 / 97 / 25 |
+| search | -836 | -2320 | -7.5 / 168 / 26 | 10 / 57 / 17 | 0.5 / 40 / 23 | 23.5 / 234 / 22 | -5 / 136 / 25 |
+| cards | -835 | -2320 | -12.5 / 157 / 27 | 6.5 / 25 / 18 | 0 / 31 / 17 | 10 / 160 / 23 | 0 / 91 / 24 |
+| glossary | -835 | -2320 | 22.5 / 324 / 22 | -7.5 / 190 / 28 | 0 / 30 / 21 | -9.5 / 195 / 26 | 31.5 / 190 / 18 |

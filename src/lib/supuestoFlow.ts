@@ -44,6 +44,28 @@ export function newDocIds(s: Supuesto, run: SupuestoRun): string[] {
   return visibleDocs(s, run).map((d) => d.id).filter((id) => !before.includes(id));
 }
 
+// Validate the local draft before rendering a phase or letting it update a score.
+export function acceptsCaseRun(s: Supuesto, mode: SupuestoMode, value: unknown): boolean {
+  if (value === undefined) return true; // new attempt, before the first answer
+  const record = (v: unknown): v is Record<string, unknown> =>
+    !!v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Set);
+  const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+  const date = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v));
+  if (!record(value) || value.mode !== mode || !date(value.startedAt)) return false;
+  const { phaseIndex, submitted, finishedAt, answers, hints, self, selfDone, recorded } = value;
+  const finished = finishedAt !== undefined;
+  return typeof phaseIndex === 'number' && Number.isInteger(phaseIndex) && !!s.phases[phaseIndex]
+    && (!finished || (date(finishedAt) && phaseIndex === s.phases.length - 1))
+    && strings(submitted) && submitted.length === phaseIndex + Number(finished)
+    && submitted.every((id, i) => s.phases[i].id === id)
+    && strings(hints) && record(self) && Object.values(self).every(strings)
+    && typeof selfDone === 'boolean' && typeof recorded === 'boolean'
+    && (finished || (!selfDone && !recorded))
+    && record(answers) && Object.values(answers).every(a =>
+      typeof a === 'string' || (typeof a === 'number' && Number.isFinite(a)) || strings(a)
+      || (record(a) && Object.values(a).every(x => typeof x === 'string')));
+}
+
 // Old workbooks without a marker keep the phase they originally resumed on.
 export function reviewIndex(s: Supuesto, run: SupuestoRun): number | null {
   if (run.mode !== 'practice' || !run.reviewingPhase || run.selfDone || run.recorded) return null;
