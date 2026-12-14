@@ -1383,3 +1383,46 @@ Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva 
 | Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
 |---|---:|---:|---|---|---|---|---|
 | exam-gcti | 1242 | 3927 | 9 / 167 / 21 | -2 / 34 / 25 | 0 / 2 / 21 | 13 / 157 / 20 | 11 / 119 / 20 |
+
+## PR #258 · Atrás y Adelante durante un examen
+
+En 46133be7, en Chromium a 390 px, al pasar de tarjetas al Sprint de Redes o GCTI, confirmar la primera respuesta y elegir la segunda, Atrás cerraba el examen sin preguntar. Adelante abría la pantalla inicial. Ya figuraba una respuesta en la actividad del perfil y no se podía continuar.
+
+La aplicación comprueba la misma marca que protege los enlaces internos. La suscripción se instala en el componente de diseño antes de que el enrutador procese el cambio de historial. La primera prueba de Adelante demostró que suscribirse solo al abrir el examen llegaba tarde en Chromium. Al cancelar, el enrutador conserva el intento montado, el navegador vuelve a la entrada original y se restituye el foco. No se crea una entrada adicional. Se usa el índice del navegador y, si falta, el índice de React Router. Cuando no existe una distancia fiable se evita adivinar el destino. Un cambio manual de fragmento sin índice en un navegador antiguo puede salir sin aviso. Una descarga completa de página sigue dependiendo de beforeunload. No hay persistencia nueva, pausa del reloj ni cambios de fórmulas o sincronización.
+
+867 pruebas aprobadas y una omitida, TypeScript y compilación correctos. La huella de las 879 preguntas coincide con 46133be7 y los 275 recursos audiovisuales coinciden con la compilación. scripts/check-exam-history.cjs recorre ambos exámenes en siete anchos y prueba selección inicial, respuesta enviada o en blanco, cancelación, salida aceptada, caducidad y visibilidad del foco con elementFromPoint. Adelanta 75 segundos antes de cancelar y comprueba que no aumente el plazo. A 360 px se simula la ausencia del índice nativo. En los otros anchos también se cambia el fragmento manualmente. Se completan 91 recorridos locales al sumar check-interruption, check-full-exam, check-reading y check-assessment.
+
+### Medición frente a 46133be7
+
+[576 cargas](lectura-local/mediciones-46133be7-pr258.jsonl) más [96 del glosario](lectura-local/mediciones-glosario-pr258.jsonl). scripts/measure-study.cjs con dos directorios independientes, 48 pares alternados por ruta, Chromium 390 × 844, CPU ×2, 50 ms de latencia y 1 MB/s, sin caché ni compilaciones o pruebas intensivas del proyecto simultáneas. Se conservan las dependencias principales descritas en la PR #255. El cambio añade 553 bytes transferidos a cada examen y entre 110 y 115 a las demás rutas. Las tarjetas conservan 2.885 bytes de margen.
+
+La primera interacción de búsqueda cambia −4,5 ms en la mediana de las diferencias emparejadas, RIC de 50 ms. En glosario la primera serie dio +17,5 ms con RIC de 169 ms y la segunda −2,5 ms con RIC de 88 ms. La diferencia de tareas largas pasó de +39,5 a −6 ms en glosario. No hay un efecto de velocidad estable demostrado. Las filas finales de glosario marcadas como repetición corresponden a la segunda serie. Los tiempos se indican con mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam | Base | 48 | 205345 | 643716 | 8 | 1146.5/1265/893–1414/239 | 140/157/86–187/26 | 66/81/64–83/16 | 189.5/230/58–293/106 |
+| exam | Nueva | 48 | 205898 | 644803 | 8 | 1130/1256/892–1377/235 | 147.5/164/107–242/36 | 66/80/64–98/15 | 181/228/60–444/98 |
+| exam-gcti | Base | 48 | 240112 | 731278 | 8 | 1314/1405/942–1766/148 | 126.5/137/87–243/31 | 66/81/64–83/16 | 138.5/193/0–310/83 |
+| exam-gcti | Nueva | 48 | 240665 | 732365 | 8 | 1338/1402/952–1650/161 | 124/137/89–269/31 | 66/67/64–83/2 | 176/216/0–398/99 |
+| quiz/op1m1 | Base | 48 | 148189 | 455141 | 8 | 1127/1227/877–1406/220 | 81.5/94/54–135/22 | 66/97/62–99/32 | 91/139/0–261/84 |
+| quiz/op1m1 | Nueva | 48 | 148299 | 455367 | 8 | 1069.5/1203/881–1613/205 | 85/96/52–117/22 | 66/97/64–99/32 | 118/147/0–266/83 |
+| search | Base | 48 | 464697 | 1572391 | 5 | 1326/1402/1166–1632/150 | 169.5/195/120–311/40 | 113/128/64–165/31 | 190/232/56–376/99 |
+| search | Nueva | 48 | 464812 | 1572616 | 5 | 1334/1415/1192–1571/155 | 168/189/131–308/37 | 100.5/128/64–215/45 | 216.5/261/57–421/135 |
+| cards | Base | 48 | 374418 | 1096889 | 4 | 1224/1311/961–1547/248 | 108/119/69–169/25 | 83/84/81–114/2 | 193.5/228/0–342/114 |
+| cards | Nueva | 48 | 374533 | 1097115 | 4 | 1219.5/1278/988–1483/172 | 102.5/122/70–158/35 | 83/84/81–166/2 | 129.5/206/0–299/142 |
+| glossary | Base | 48 | 373866 | 1095196 | 4 | 1541.5/1654/1132–1892/205 | 114.5/152/82–516/60 | 65/80/47–98/16 | 136.5/201/0–500/131 |
+| glossary | Nueva | 48 | 373980 | 1095424 | 4 | 1490.5/1645/1140–1973/325 | 133/346/71–552/242 | 65/66/48–99/3 | 166/220/0–499/111 |
+| glossary (repetición) | Base | 48 | 373866 | 1095196 | 4 | 1486.5/1595/1217–3120/200 | 117/285/85–778/182 | 65/66/31–167/3 | 131.5/249/0–437/182 |
+| glossary (repetición) | Nueva | 48 | 373980 | 1095424 | 4 | 1483.5/1589/1223–3187/168 | 118/191/69–758/91 | 65/66/32–175/4 | 117.5/182/0–519/127 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| exam | 553 | 1087 | -26 / 275 / 27 | 7.5 / 44 / 22 | 0 / 3 / 19 | -7 / 268 / 25 | -15.5 / 126 / 25 |
+| exam-gcti | 553 | 1087 | 1 / 155 / 23 | 0 / 36 / 24 | 0 / 2 / 14 | -3.5 / 129 / 25 | 21 / 143 / 20 |
+| quiz/op1m1 | 110 | 226 | -16 / 217 / 25 | 1.5 / 35 / 23 | 0.5 / 1 / 11 | 15 / 238 / 23 | 14 / 113 / 20 |
+| search | 115 | 225 | 7.5 / 142 / 22 | -4.5 / 50 / 26 | 0 / 35 / 23 | -9 / 128 / 24 | 15.5 / 133 / 21 |
+| cards | 115 | 226 | -9.5 / 202 / 25 | 0 / 38 / 20 | 0 / 4 / 19 | -2.5 / 194 / 24 | -29.5 / 145 / 29 |
+| glossary | 114 | 228 | -22 / 244 / 30 | 17.5 / 169 / 17 | 0 / 18 / 21 | -26 / 167 / 26 | 39.5 / 144 / 18 |
+| glossary (repetición) | 114 | 228 | 22 / 247 / 21 | -2.5 / 88 / 26 | -1 / 18 / 26 | -1.5 / 121 / 24 | -6 / 202 / 27 |

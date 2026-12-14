@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { useLayoutEffect, useMemo, useState } from 'react';
+import { guardExamHistory } from '../lib/examHistory';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { sampleScope } from '../data/examSample';
 import QuizEngine, { type QuizResult } from '../components/QuizEngine';
@@ -34,6 +35,11 @@ function Exam({ track }: { track: ExamScope }) {
   const penalty = track.exam.penalty;
   const [config, setConfig] = useState<Config | null>(null);
   const [attempt, setAttempt] = useState(0);
+
+  const location = useLocation();
+  useLayoutEffect(() => {
+    if (config) return guardExamHistory();
+  }, [config, location.key]);
 
   // One seed per attempt: it picks the questions and the order of their options,
   // so a retry never shows the same options in the same places.
