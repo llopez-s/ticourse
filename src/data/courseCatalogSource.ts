@@ -27,7 +27,7 @@ function projectTrack(track: TrackMeta): CourseTrackCatalog {
     supuestos: track.supuestos.map(({ id, sectionIds, title, minutes, integrator }) => ({
       id, sectionIds, title, minutes, integrator,
     })),
-    exam: { passPct: track.exam.passPct },
+    exam: { passPct: track.exam.passPct, sprint: track.exam.sprint },
   };
 }
 

@@ -69,3 +69,49 @@ Otra prueba recorre cuatro semillas por pregunta con la misma función que usa e
 **Límites.** El XP de las respuestas ya confirmadas se abona al salir de la página, como antes; si el navegador se cierra de golpe sin ese evento, ese XP no se abona (nunca se duplica). El intento no viaja entre dispositivos. `check-interruption.cjs` y `check-exam-history.cjs` describen el comportamiento anterior para estos dos itinerarios y llevan una nota.
 
 **Comprobaciones.** 14 pruebas unitarias del borrador. `scripts/check-exam-recovery.cjs` en Chromium (Playwright 1.65, perfiles nuevos, respuestas ficticias) sobre la compilación local: GCTI y Redes a 320, 390 y 1366 px — recarga sin diálogo, misma pregunta y misma hora límite, segunda pestaña real que toma el intento, tiempo agotado, una sola entrada en el historial, XP igual tras recargar, registro ilegible conservado, sin desbordamiento horizontal.
+
+## Lote 3 · Explicaciones por opción, objetivos y enlace al apartado
+
+**Estado de partida comprobado** (`scripts/review-worklist.mjs`, que lee los quizzes tal como se muestran): 81 preguntas de GCTI y 6 de Redes sin explicación por opción, 66 de Security+ con la frase genérica «does not meet the specific requirement», 175 de GCTI sin objetivo y 39 preguntas con enlace a un apartado concreto (14 GCTI, 25 Security+, 0 Redes).
+
+**Estado tras el lote:** 0, 0, 0, 0 y 454 (168 GCTI, 25 Security+, 261 Redes).
+
+| | Antes | Después |
+|---|---|---|
+| Preguntas de quiz sin explicación propia por opción | 153 | 0 |
+| Preguntas de GCTI sin objetivo oficial | 175 | 0 |
+| Preguntas con enlace a su apartado | 39 | 454 |
+
+**Cómo está hecho.**
+
+- `src/data/review/` es una capa de datos aparte. Añade a una pregunta lo que le falta (explicaciones, objetivos, apartado) y nunca cambia enunciado, opciones, clave ni identificador, de modo que el cuaderno de errores conserva sus entradas. `practical.test.ts` lo exige campo a campo.
+- El apartado se guarda por el **texto del encabezado**, no por su posición: `withQuestionReview` lo resuelve al construir el itinerario. Si un bloque se mueve, el enlace lo sigue; si el encabezado desaparece, no hay enlace y `review.test.ts` falla.
+- Security+: 66 entradas nuevas en `src/data/security/feedback-2026-12-14-{a,b,c}.ts`, escritas sobre las opciones tal como se muestran.
+- Objetivos GCTI: solo los nueve códigos oficiales `GCTI-1`…`GCTI-9`. El mapa de objetivos solo tiene guion por lección para s1; en s2–s5 se asignaron por su tabla objetivo → lecciones y por el título oficial. Redes y ENS no tiene catálogo de objetivos y no se le ha inventado uno; `sp7` (SY0-801) sigue sin códigos del 701. Las pruebas lo fijan.
+- En la corrección inmediata de un quiz ahora aparece, al fallar, **por qué no vale la opción elegida** (antes solo estaba en el resumen final, plegado).
+- Desde el resumen, «Repasar · apartado» abre la lección en otra pestaña, con el apartado enfocado y resaltado; la corrección queda exactamente donde estaba.
+
+**Revisión.** Siete agentes redactaron por archivos disjuntos leyendo la lección de cada pregunta. Un revisor independiente, de solo lectura, leyó las 153 preguntas con explicaciones nuevas (612 textos): ningún texto desalineado con su opción ni contrario a la lección; siete observaciones menores, aplicadas. Es una revisión de coherencia, no una validación con estudiantes.
+
+**Dudas que dejaron los redactores** (no se ha cambiado ninguna clave):
+
+- Pistas de forma en Security+: la opción correcta es la más larga o la de redacción distinta en sp2m2q3, sp2m5q4, sp4m5q1, sp4m5q2, sp4m5q4, sp4m5q7, sp4m7q2, sp4m7q5, sp4m4q6 y sp4m8q11.
+- `explain` que nombra un distractor que no existe (sp4m7q8, sp4m5q4) o que depende de las demás opciones («The other options…»: sp2m5q4, s2m5q9, op1m3q7; sp2m6q3 usa «respectively»).
+- sp2m7q3 y sp2m2q4 definen «rogue AP» de forma distinta; sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico.
+- Objetivos discutibles: s5m5q1–q6 (GCTI-4 o GCTI-5), s2m2 entero (GCTI-6 o GCTI-4), s5m1q3, s5m3q4, s5m2q6, s3m3q3, s3m4q5.
+- op3m4q8 pregunta algo que se enseña en op3m3 y casi duplica op3m3q5.
+- 67 preguntas de GCTI y 3 de Redes quedan sin apartado porque su contenido está antes del primer encabezado o repartido entre dos.
+
+## Lote 4 · Sesión de estudio, diagnóstico por lección y tarjetas
+
+**Sesión de estudio (panel).** La tarjeta «Continuar» se sustituye por «Tu sesión de hoy»: 5, 10, 20 o 30 minutos, una acción principal con su motivo, los pasos siguientes, «Ahora no» para saltar un paso y «Estoy preparando el examen». `src/lib/studyPlan.ts` es una función pura sobre contadores que ya estaban en el navegador (lecturas, cuaderno, tarjetas, examen en pausa); no envía nada. Solo guarda la duración elegida y la casilla, en `alertopolis:plan:v1`, fuera de la exportación y de la sincronización. Orden: examen en pausa, repaso que vence hoy, tarjetas que vencen, quiz pendiente, práctica del quiz más flojo y simulacro corto (si prepara examen o ya leyó todo), lectura nueva. Tras 14 días fuera recorta los repasos acumulados y lo dice. Los minutos son estimaciones y se presentan como tales.
+
+Diez perfiles en `studyPlan.test.ts` (15 pruebas): nuevo, lectura a medias, cinco minutos, muchas preguntas pendientes, tarjetas acumuladas, convalidaciones, recorrido completo, preparación de examen, examen en pausa y ausencia larga.
+
+**Diagnóstico (perfil).** «Qué sabemos de cada lección» lee las notas de quiz y el cuaderno y clasifica cada lección en sin datos, sin comprobar, por consolidar, una comprobación o recordado, con recuentos y sin porcentajes nuevos. No guarda nada ni toca progreso, preparación o XP: es una vista. Un quiz perfecto se describe como «una sola comprobación».
+
+**Tarjetas.** «Modo comprensión» pide explicar con palabras propias, poner un ejemplo y pensar con qué se confunde antes de ver la respuesta; usa la misma cola y el mismo SM-2. Al terminar, la sesión lista las cartas que necesitaron más de un intento.
+
+**Rendimiento.** La sesión de estudio se carga como fragmento aparte. `scripts/measure-study.cjs` sobre la compilación local: Flashcards 1.098.919 bytes de JavaScript descodificado (límite 1.100.000, margen 1.081) y Glosario 1.096.013 (margen 3.987); quiz op1m1 457.794 y quiz s3m5 459.459 (límite 500.000). El margen de Flashcards baja de 2.834 a 1.081: cualquier añadido al arranque común debe ir en carga diferida.
+
+**Comprobaciones.** TypeScript, compilación y suite completa: 70 archivos, 941 pruebas aprobadas y 1 omitida. En Chromium sobre la compilación local, con perfil vacío: sesión en GCTI y Redes (cambio de minutos, salto de paso, preferencia guardada, 320 px sin desbordamiento y controles de 44 px), quiz s2m1 y op3m2 (porqué de la opción, enlaces con objetivo y apartado), lección abierta en `?block=` con el apartado enfocado, panel de evidencia y sesión de tarjetas con resumen.

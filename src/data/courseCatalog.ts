@@ -22,7 +22,7 @@ export type CourseTrackCatalog = Pick<
   placement: Pick<PlacementBlock, 'id' | 'sectionId'>[];
   flashcardIds: string[];
   supuestos: CatalogSupuesto[];
-  exam: Pick<TrackMeta['exam'], 'passPct'>;
+  exam: Pick<TrackMeta['exam'], 'passPct' | 'sprint'>;
 };
 
 export { default as COURSE_CATALOG } from 'virtual:course-catalog';

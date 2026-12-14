@@ -1,7 +1,10 @@
 import { readReview } from '../lib/reviewSession';
 import { hasNotebookDraft, isReviewDue, notebook } from '../lib/notebook';
 import { bookmarks } from '../lib/reading';
+import { Suspense, lazy, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+// The planner is its own chunk: pages that never show it must not pay for it.
+const StudySession = lazy(() => import('../components/StudySession'));
 import { useStore } from '../lib/store';
 import {
   contentSections,
@@ -17,7 +20,7 @@ import {
 } from '../data/courseProgress';
 import { questsForDate, DAILY_ALL_BONUS, QUEST_POOL } from '../data/quests';
 import { useCardCounts, useTrackCatalog } from '../components/Layout';
-import { todayStr } from '../lib/util';
+import { dayDiff, todayStr } from '../lib/util';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
 import { exemptActive, isDone } from '../lib/placement';
 import { Bar, Panel, Ring } from '../components/Bits';
@@ -230,8 +233,27 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const drill = !next && !review && cards.due > 0;
   const cardText = `${cards.due} para repasar hoy · ${cards.fresh} nuevas disponibles`;
   const returning = !!(read || exempt || recent || pending?.length || cards.due);
-  const target = next ? `/learn/${next.id}${resume ? '?resume' : ''}`
-    : continueSeries ? '/errors?resume=1' : review ? '/errors?due=1' : drill ? '/cards' : '/exam';
+  // What the session planner may use: only counts and ids already stored in this browser.
+  const read_ = path.filter(m => isDone(s, m.id));
+  const untested = read_.find(m => m.hasQuiz && s.quizBest[m.id] === undefined);
+  const weakest = read_.filter(m => m.hasQuiz && s.quizBest[m.id] !== undefined && s.quizBest[m.id] < 80)
+    .sort((x, y) => s.quizBest[x.id] - s.quizBest[y.id])[0];
+  const quizLength = track.id === 'gcti' ? 10 : 8;
+  const signals = useMemo(() => ({
+    series: unfinished && series ? { left: series.items.length - series.answers.length } : undefined,
+    dueMistakes: due,
+    pendingMistakes: (pending?.length ?? 0) - due,
+    cardsDue: cards.due,
+    cardsFresh: cards.fresh,
+    lesson: next ? { id: next.id, title: next.title, minutes: next.minutes, resumeAt: resume ? resume.index : undefined } : undefined,
+    quiz: untested ? { id: untested.id, title: untested.title, questions: quizLength } : undefined,
+    practice: weakest ? { id: weakest.id, title: weakest.title, questions: quizLength, best: s.quizBest[weakest.id] } : undefined,
+    sprint: track.id === 'secplus' ? undefined : track.exam.sprint,
+    daysAway: s.streak.lastDay ? Math.max(0, dayDiff(s.streak.lastDay, today)) : null,
+    lessonsDone: read + exempt,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [unfinished, series?.answers.length, due, pending?.length,
+    cards.due, cards.fresh, next?.id, resume?.index, untested?.id, weakest?.id, track.id, s.streak.lastDay, today, read, exempt]);
 
   return (
     <div className="study-home">
@@ -259,30 +281,9 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
 
       {/* top row: continue + readiness */}
       <div className="mb-5 grid gap-4 @min-[48rem]/shell:grid-cols-3">
-        <Link
-          to={target}
-          className="group rounded-xl border border-cyan-500/40 bg-gradient-to-br from-ink-900 to-cyan-950/40 p-5 transition-colors hover:border-cyan-400 @min-[48rem]/shell:col-span-2"
-        >
-          <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
-            {resume ? 'Retomar lectura' : next ? (read + exempt > 0 ? 'Continuar estudio' : 'Empezar el curso')
-              : 'Lecturas principales cubiertas'}
-          </div>
-          <div className="mt-2 text-lg font-bold text-slate-50 group-hover:text-cyan-200">
-            {next ? `📖 ${next.title}` : continueSeries ? seriesLabel : review ? 'Repasar errores de hoy'
-              : drill ? 'Repasar tarjetas de hoy' : 'Preparar el examen de práctica'}
-          </div>
-          {next && (
-            <div className="mt-1 text-xs text-slate-400">
-              {sectionsOf(track.id).find((x) => x.id === next.sectionId)?.title}{' '}
-              · {next.minutes} min en total
-              {resume && <span className="block mt-1 text-cyan-200">Última marca · bloque {resume.index + 1}</span>}
-            </div>
-          )}
-          {!next && <p className="mt-1 text-sm text-slate-300">
-            {continueSeries ? 'Serie guardada en este navegador' : review ? `${due} para hoy · intenta responder antes de mirar la solución`
-              : drill ? cardText : 'Comprueba qué recuerdas sin consultar las soluciones.'}
-          </p>}
-        </Link>
+        <Suspense fallback={<div className="min-h-64 rounded-xl border border-cyan-500/40 bg-ink-900 @min-[48rem]/shell:col-span-2" />}>
+          <StudySession track={track.id} generation={s.resetGeneration} signals={signals} className="@min-[48rem]/shell:col-span-2" />
+        </Suspense>
         <div className="flex items-center justify-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
           <Ring
             value={readiness}

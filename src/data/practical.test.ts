@@ -40,7 +40,12 @@ describe('practical curriculum compatibility', () => {
         const after = mod.quiz.find(q => q.id === before.id)!;
         expect([after.prompt, after.answer, after.domain, after.explain], before.id).toEqual([before.prompt, before.answer, before.domain, before.explain]);
       }
-      if (!original.sectionId.startsWith('sp')) expect(mod.quiz, original.id).toEqual(original.quiz);
+      // The review layer may add explanations, objectives and a heading, and nothing else.
+      if (!original.sectionId.startsWith('sp')) for (const before of original.quiz) {
+        const after = mod.quiz.find(q => q.id === before.id)!;
+        expect(after, before.id).toMatchObject(before);
+        expect(Object.keys(after).filter(k => !(k in before)).every(k => ['choiceExplanations', 'objectiveIds', 'reviewTarget'].includes(k)), before.id).toBe(true);
+      }
     }
     expect(TRACKS.secplus.domains.map((d) => TRACKS.secplus.domainWeights[d])).toEqual([.12, .22, .18, .28, .20]);
     expect(TRACKS.gcti.domains.map((d) => TRACKS.gcti.domainWeights[d])).toEqual([.2, .2, .2, .2, .2]);
