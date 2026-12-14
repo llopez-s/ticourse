@@ -1,3 +1,5 @@
+// 2026-12-14: written for the common exam before it was stored locally. Its GCTI and Redes y ENS
+// steps expect the old «leave and lose the attempt» prompts; use check-exam-recovery.cjs for those.
 // Fresh browser contexts only. Cancel real browser reloads, not just synthetic events.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');

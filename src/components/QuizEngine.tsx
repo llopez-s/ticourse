@@ -37,6 +37,15 @@ interface Props {
   mode: 'quiz' | 'boss' | 'exam' | 'placement';
   adversary?: string;
   timeLimitSec?: number;
+  /** A resumed exam keeps its original end: the clock never restarts from timeLimitSec. */
+  deadlineAt?: number;
+  /**
+   * Called once, right before an attempt is graded. Returning false means another
+   * tab already continued or graded it, and nothing is recorded here.
+   */
+  claimFinish?: () => boolean;
+  /** The attempt is stored locally, so leaving the page no longer loses it. */
+  persisted?: boolean;
   /** Quiz and exam attempts keep one order from the prompt through review. */
   attemptSeed?: string;
   /** Exam mode only: points lost per wrong answer; enables «Dejar en blanco». */
@@ -57,6 +66,9 @@ export default function QuizEngine({
   mode,
   adversary,
   timeLimitSec,
+  deadlineAt,
+  claimFinish,
+  persisted,
   attemptSeed,
   penalty,
   passPct = 80,
@@ -77,8 +89,9 @@ export default function QuizEngine({
   const [combo, setCombo] = useState(resume?.combo ?? 0);
   const [review, setReview] = useState<QuizResult['review']>(resume?.review ?? []);
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [timeLeft, setTimeLeft] = useState(timeLimitSec ?? 0);
-  const [deadline] = useState(() => timeLimitSec ? Date.now() + timeLimitSec * 1000 : null);
+  const [deadline] = useState(() => deadlineAt ?? (timeLimitSec ? Date.now() + timeLimitSec * 1000 : null));
+  const [timeLeft, setTimeLeft] = useState(() =>
+    deadlineAt ? Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000)) : timeLimitSec ?? 0);
   const finishedRef = useRef(false);
   const prompt = useRef<HTMLParagraphElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -220,6 +233,7 @@ export default function QuizEngine({
   function finish(rev: QuizResult['review']) {
     if (finishedRef.current || useStore.getState().resetGeneration !== generationAtMount) return;
     finishedRef.current = true;
+    if (claimFinish && !claimFinish()) return;
     creditAnswers();
     // unanswered questions score nothing: blank (no penalty) and not correct
     const answeredIds = new Set(rev.map((r) => r.q.id));
@@ -241,13 +255,13 @@ export default function QuizEngine({
   useEffect(() => {
     if (!unsavedExam) return;
     const warn = (event: BeforeUnloadEvent) => {
-      if (finishedRef.current) return;
+      if (finishedRef.current || persisted) return;
       event.preventDefault();
       event.returnValue = true;
     };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [unsavedExam]);
+  }, [unsavedExam, persisted]);
 
   // countdown timer
   useEffect(() => {
@@ -494,7 +508,7 @@ export default function QuizEngine({
   };
 
   return (
-    <div data-unsaved-exam={unsavedExam || undefined}>
+    <div data-unsaved-exam={(unsavedExam && !persisted) || undefined} data-saved-exam={(mode === 'exam' && !result && persisted) || undefined}>
       {saveFailed && <p role="status">No se pudo guardar el intento en el cuaderno local.</p>}
       {/* status bar */}
       <div className="mb-4 flex flex-wrap items-center gap-3">

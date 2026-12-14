@@ -5,6 +5,7 @@ import { useSyncStore } from './syncStore';
 import { PROFILE_RESET_STORAGE_KEY, PROFILE_STORAGE_KEY, readProfileResetNotice } from './storageKeys';
 import { freshDay, initialState, migrateProgress, PROGRESS_VERSION } from './progressSnapshot';
 import { clearLabWorkbooks } from './labStorage';
+import { clearExamDrafts } from './examDraftStorage';
 import type {
   Conf,
   ExamResult,
@@ -439,6 +440,7 @@ export const useStore = create<Store>()(
         const sync = useSyncStore.getState();
         if (sync.code) sync.disconnect();
         clearLabWorkbooks();
+        clearExamDrafts();
         const resetGeneration = Math.max(Date.now(), get().resetGeneration + 1);
         set({ ...initialState(), track: get().track, resetGeneration });
         try {
