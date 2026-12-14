@@ -46,6 +46,7 @@ import { OPO_BANK } from './opo/bank';
 import type { SupuestoMeta } from '../lib/supuesto';
 import { OP_SUPUESTOS } from './opo/supuestos/meta';
 import { withPracticalExpansion } from './practical';
+import { GCTI_REVIEW, OPO_REVIEW, withQuestionReview } from './review';
 import { withTrainingReview } from './security/training-review';
 import { withProducedVideos } from './security/produced-video-blocks';
 import { withAcronymExpansion } from './secplus/acronyms';
@@ -123,7 +124,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     domains: GCTI_DOMAINS,
     domainWeights: Object.fromEntries(GCTI_DOMAINS.map((d) => [d, 0.2])),
     sections: GCTI_SECTIONS,
-    modules: GCTI_BASE_MODULES.map(withPracticalExpansion),
+    modules: GCTI_BASE_MODULES.map(withPracticalExpansion).map(withQuestionReview(GCTI_REVIEW)),
     placement: GCTI_PLACEMENT,
     // The placement questions and the GCTI bank are written apart from the
     // lesson quizzes, so they are the reserved questions for the mock.
@@ -198,7 +199,8 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     domains: OP_DOMAINS,
     domainWeights: OP_DOMAIN_WEIGHTS,
     sections: OP_SECTIONS,
-    modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES],
+    modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES]
+      .map(withQuestionReview(OPO_REVIEW)),
     placement: [],
     flashcards: FLASHCARDS_BY_TRACK.opo,
     glossary: GLOSSARY_BY_TRACK.opo,

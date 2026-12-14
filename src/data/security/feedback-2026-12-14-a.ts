@@ -1,0 +1,111 @@
+// Explanations follow the original choice order, before display shuffling.
+export const feedback20261214a: Record<string, string[]> = {
+  sp1m4q1: [
+    "A vestibule sits at an entrance too, which makes it tempting, but its two interlocking doors meter people on foot. A vehicle would simply crash through the glass around it. Choose it when the threat is someone slipping in behind an authorized employee.",
+    "The question tests matching a physical control to the threat it stops. These fixed or retractable posts are the control built to keep a vehicle away from an entrance, so they prevent the impact itself instead of documenting it afterwards.",
+    "Cameras deter when visible and give investigators evidence, so they belong at any main entrance. They are detective, though: the footage would show the vehicle coming through the glass. Pick surveillance when the need is to record or confirm an event.",
+    "Infrared sensors notice the heat of a body against the background and raise an alarm. Detecting something approaching does nothing to stop a moving vehicle. They fit indoor corridors where the goal is to detect a person.",
+  ],
+  sp1m4q2: [
+    "More fencing strengthens the outer boundary and buys time against intruders climbing in. The weakness described is inside that boundary, at a door a badge holder opens willingly, so a taller or longer perimeter changes nothing about it.",
+    "Good lighting deters intruders and helps cameras and guards see the approach to a building. Here nobody is hiding: colleagues are being let in openly by friendly staff, and a brighter car park would not change who walks through the door.",
+    "A lobby motion sensor seems relevant because it notices people entering. In a busy lobby it would fire constantly on legitimate traffic, and it cannot tell a badged employee from the person being waved through. It suits spaces that should be empty.",
+    "The behaviour is piggybacking: an authorized person knowingly lets someone in. Two interlocking doors with room for one person admit a single individual per authentication, so courtesy can no longer carry a second person through. Training and a guard are the human complement.",
+  ],
+  sp1m4q3: [
+    "The scenario gives two clues, a large volume and thin partitions. A microwave sensor covers big areas and passes through thin walls, so a handful of units can watch the whole floor. That same reach can cause alarms from movement outside the zone.",
+    "Ultrasonic sensors also detect motion by an echo, which makes them sound equivalent. Their range is short, sound does not pass through walls, and draughts disturb them, so each partitioned area would need its own unit. They fit a small closed room.",
+    "A pressure sensor reports weight on the exact surface where it is installed, such as a mat in front of a rack. Covering an entire warehouse floor would mean instrumenting all of it. Use it for a chokepoint nobody should step on.",
+    "Infrared detects body heat against the background and works well in corridors and interior rooms. Partitions block its view, so every enclosed section would need a device, and heating or sunlight in a warehouse adds false alarms.",
+  ],
+  sp1m4q4: [
+    "Cost is a common justification for controls, so this sounds plausible. It is backwards: a guard is typically the most expensive physical control. Organizations pay that price for something electronics cannot provide, not to save money.",
+    "Surveillance does benefit from someone watching the screens, which is why this looks reasonable. Cameras record and raise motion alerts on their own. A person adds interpretation of the footage, not the ability to capture it.",
+    "This tests what a person adds to layered physical security. A guard is the one control that reasons: checking that a face matches a badge, escorting visitors, and deciding how to react to odd behaviour that no reader or sensor understands.",
+    "Legal wording makes an answer sound authoritative, but sensors are built to raise alarms on their own and many systems run unattended. The reason to keep a guard is capability, not a compliance obligation.",
+  ],
+  sp1m4q5: [
+    "A bait document is real deception technology, which makes it attractive. It only tells you that somebody opened or copied the file; it shows nothing about attacker tooling. It also sits on a production workstation, which the team wanted to avoid.",
+    "The question tests picking the deception technology by its purpose. A decoy system that looks real and vulnerable invites scans and exploitation, so defenders can watch tools and techniques, and keeping it isolated stops it becoming a stepping stone into production.",
+    "Motion sensors detect physical presence in a room. The team is interested in attackers working over the network, and a sensor records that someone moved, not which exploits or commands were used.",
+    "Badge logs are useful detective evidence about who entered which door and when. They describe physical movements of card holders and reveal nothing about the techniques of a remote attacker probing systems.",
+  ],
+  sp1m4q6: [
+    "A honeynet is a whole network of decoy systems simulating a segment or an organization, used to watch a campaign across several hosts. One document in a shared folder is far smaller than that.",
+    "A honeytoken is fake data such as a credential, an API key or a database record, and the signal is its use somewhere. The boundary is thin, but here the bait is a document and the alert fires when it is opened.",
+    "A honeypot is a decoy system or service built to be attacked so that tools and techniques can be studied. Nothing here is a system: the administrator planted a single file among real ones.",
+    "The clue is a tempting document plus an alert on any access. No legitimate user needs that file, so opening it points to a curious insider or to malware walking through shares, which is exactly what this bait is for.",
+  ],
+  sp1m4q7: [
+    "This is a honeytoken. The key has no legitimate use, so any call made with it proves someone collected it from the repository and tried it. It is a detection tripwire with almost no false positives, not a working secret.",
+    "A spare key sounds like sensible resilience, and the planted one does look valid. Publishing a usable backup credential in a public repository would hand it to anyone. The bait works precisely because it grants nothing and nobody should ever use it.",
+    "Simulating a full environment is also deception, but that describes a honeynet: many decoy systems for attackers to explore. A single planted key is one piece of fake data whose use raises an alert.",
+    "Tailgating is a physical problem, someone walking in behind an authorized person, handled with a vestibule, training and guards. A string in a code repository has no effect on who passes through an office door.",
+  ],
+  sp1m6q6: [
+    "A longer digest looks stronger, and SHA-512 is a sound hash. Cracking a password means guessing candidates, not searching the output space, and SHA-512 is still designed to be fast, so GPUs would test guesses at nearly the same pace.",
+    "This tests key stretching. A password KDF (key derivation function) such as bcrypt, PBKDF2 or Argon2 makes every guess deliberately expensive, cutting attempts per second by orders of magnitude. A unique salt per user defeats precomputed tables and forces each account to be attacked separately.",
+    "Wrapping the hashes in encryption adds a layer, so it sounds protective. That protection lasts only while the private key stays out of the attacker's hands, and once unwrapped the fast hashes crack as before. Slow hashing is the control for stored passwords.",
+    "TLS 1.3 protects the password while it travels from browser to server, and every login page should have it. The attack described happens offline against a stolen database, where transport encryption plays no part.",
+  ],
+  sp1m6q8: [
+    "Asymmetric encryption would keep the documents confidential, so it seems to fit exfiltration. Its output is visibly unreadable ciphertext, not an ordinary holiday picture. It answers when the need is key exchange or protecting content, not hiding that content exists.",
+    "The clue is that the carrier looks innocent. This technique hides data inside other media, such as the pixels of an image, so an observer does not suspect that anything is there. It conceals existence, whereas encryption conceals meaning.",
+    "Tokenization replaces a sensitive value, typically a card number, with a reference that a vault can map back. It is a defensive data protection method and involves no carrier file or hidden payload.",
+    "Key escrow means a trusted third party holds a copy of a key so that data can be recovered when the owner is unavailable. It concerns key management and would not disguise documents as photos.",
+  ],
+  sp3m5q1: [
+    "Tightening the existing firewall is tempting because it is already in the path. A stateful layer 4 device decides on addresses, ports and session state, and the malicious input arrives inside permitted HTTPS on 443. It is right for limiting which ports reach a subnet.",
+    "Both attacks live inside HTTP requests. A layer 7 control placed in front of the application reads parameters, headers, cookies and bodies, so it can recognise injected SQL or script and drop that request while normal bookings continue.",
+    "UTM (unified threat management) combines firewall, antivirus, web filtering and VPN in one box, so it sounds comprehensive. It suits a small site with little staff, and one at a branch terminal is not even in front of the public portal.",
+    "Port security and 802.1X decide which devices may connect to a switch port. The attackers here are internet visitors sending web requests, so they never plug into a data centre switch. Use these controls against rogue devices on the LAN.",
+  ],
+  sp3m5q5: [
+    "ESP (Encapsulating Security Payload) in tunnel mode is a sound VPN, which is why it tempts. It depends on its own IP protocol and on IKE (Internet Key Exchange) over UDP 500 or 4500, and a network that allows only proxied web traffic drops those. It fits site-to-site links.",
+    "AH (Authentication Header) gives integrity and origin authentication but no encryption, and transport mode is meant for host-to-host traffic inside a network. It is still IPSec, so the hotel filter would block it, and it would not provide a confidential tunnel anyway.",
+    "A TLS VPN runs over 443/tcp, the same port as HTTPS. To the hotel network the tunnel looks like ordinary HTTPS, so it passes NAT, filters and proxies that discard everything else, which is why remote access VPNs are usually TLS.",
+    "An 802.1X supplicant lets the laptop authenticate to a switch port or wireless network before it gets access. That is admission to a local network. It creates no tunnel back to the organization from a hotel.",
+  ],
+  sp3m5q8: [
+    "A bigger state table lets a stateful firewall track more simultaneous sessions. That is capacity, not insight: each session over 443 still looks like an allowed connection, whichever application is inside it.",
+    "Switch port security limits which MAC addresses may use a physical port. It works at layer 2 and has no view of which application a permitted device is running over the web port.",
+    "Fail-closed sounds stricter, so it attracts. It only describes what a device does when it breaks: block traffic instead of letting it pass. While working normally it adds no ability to separate one application from another on an open port.",
+    "The need is to tell applications apart inside the same port. A next-generation firewall (NGFW) inspects up to layer 7 and identifies the application whatever port it uses, so file sharing can be blocked while legitimate web traffic on 443 continues.",
+  ],
+  sp5m5q6: [
+    "A statement of work is the closest neighbour because it also describes the engagement. It sets the commercial side under a master agreement: deliverables, milestones and acceptance criteria. It does not list permitted techniques or whom to call if a test breaks something.",
+    "A non-disclosure agreement is often signed alongside a test, since testers see sensitive findings. It only obliges the parties to keep information confidential and says nothing about scope, methods or time windows.",
+    "A memorandum of understanding records a shared intention to cooperate and is usually not strongly binding. It is too general to define what may be attacked, when, and with which techniques.",
+    "Scope, allowed and forbidden techniques, time windows and emergency contacts are the testing-specific boundaries signed before a penetration test. With written authorization from the system owner, they are what separates an authorized assessment from an attack.",
+  ],
+  sp5m7q3: [
+    "Full information does give the deepest coverage per hour, which makes this type attractive. Handing over diagrams and credentials removes the outsider's starting point, and the stated drawback is false: a known environment review is well placed to find configuration errors.",
+    "Partial knowledge imitates a contractor, partner or ordinary user with limited access, not a stranger on the internet. The stated drawback is also wrong, because testers with partial information can and normally do perform reconnaissance.",
+    "Testers who receive complete documentation are the least likely to overlook recently added systems, so the trade-off does not hold. More importantly, full inside knowledge is the opposite of what an external attacker with no prior information has.",
+    "Starting with nothing, often called black box, reproduces an external attacker. The cost is time: a large share of the budget goes to mapping the target before any exploitation, so some areas may never be examined.",
+  ],
+  sp5m7q4: [
+    "Some reconnaissance does avoid the target: research through public sources and third parties. A port scan sends packets to the organization's own addresses, and banner grabbing asks its services to answer, so the claim that reconnaissance never touches the target is false here.",
+    "Scanning and banner grabbing interact directly with the target, so they are active. Connection attempts reach the perimeter and the hosts, where firewall and service logs record them and detection rules can fire. That visibility is the defining difference from passive work.",
+    "Both kinds belong to the same phase, which invites confusion. Passive reconnaissance is limited to sources such as WHOIS, DNS records, certificate transparency logs or job adverts and never contacts the target. A scan of the address range is the opposite.",
+    "Patch level decides whether a later exploit succeeds, not whether a probe is seen. A fully patched host still receives the connection attempts, and the firewall in front of it still logs them.",
+  ],
+  sp5m7q5: [
+    "A regulatory examination is carried out by an authority with legal power over the sector, and it checks that obligations are met. It reviews evidence of conformity. It does not attempt to break into the terminal management network.",
+    "An internal audit examines the same controls in depth, which is why it tempts. It verifies conformity with a standard through evidence and sampling and reports to the committee. Both results can be true at once: compliant on paper and still reachable by an attacker.",
+    "The question separates proving exploitability from proving conformity. An authorized attempt to defeat the controls, within signed limits, shows whether the network can really be reached and by which path, something no checklist can demonstrate.",
+    "An attestation is a formal statement in which management declares that controls are in place. It is an assertion on paper for the board, and its weight comes from who signs it, not from any attempt to defeat the controls.",
+  ],
+  sp5m7q6: [
+    "Attackers and defenders collaborating in the same channel, technique by technique, with a rule written or tuned before moving on, is the integrated approach. It is a way of working and not a third team, and its product is immediate detection improvement.",
+    "The same offensive techniques are used, which makes this tempting. A red team engagement simulates a real adversary pursuing an objective without warning the defenders, and the lessons arrive later in the report. Here the SOC watches every step live.",
+    "Defensive testing measures the blue team: telemetry, detection rules, response times and process under pressure. That is half of what is described. The scenario adds an offensive team working openly beside the defenders, which changes the modality.",
+    "A physical test targets real-world barriers: following staff through doors, cloning proximity cards or opening locks. The exercise described is about techniques producing telemetry and detection rules, not about getting into a building.",
+  ],
+  sp5m7q7: [
+    "Black box testing is the most realistic simulation, which is why it attracts. Realism is exactly what the manager agreed to give up, and discovering the application from scratch would consume much of a small budget. Choose it when the goal is the outsider's view.",
+    "A physical test checks doors, badges and reception staff at the facility. It may be valuable for the data centre, but it examines nothing in the logic or code of a new booking application.",
+    "Passive reconnaissance gathers public information about the domain without touching the system. It is one early step of an engagement and finds no flaws in the application itself, so it cannot be described as a deep review.",
+    "With diagrams, source code and test credentials supplied, no time is spent on discovery and every paid hour goes to finding flaws. That gives the greatest coverage for a limited budget, at the accepted cost of not resembling an external attacker.",
+  ],
+};

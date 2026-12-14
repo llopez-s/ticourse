@@ -25,6 +25,8 @@ it('keeps all question targets inside the correct lesson and its published video
     if (!target) continue;
     expect(target.label.trim()).not.toBe('');
     expect(mod.blocks[target.block]?.t).toBe('h');
+    // A target resolved from review data carries the heading's own text as its label.
+    if (target.video === 'lesson') expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: target.label });
     if (target.videoId) expect(VIDEO_INVENTORY).toContainEqual(expect.objectContaining({
       lessonId: mod.id, status: 'integrated', id: target.videoId,
     }));

@@ -1,0 +1,111 @@
+// Explanations follow the original choice order, before display shuffling.
+export const feedback20261214c: Record<string, string[]> = {
+  sp4m4q1: [
+    "Scanning more often feels like diligence, but each run would use the same guesswork and deliver the same doubtful findings more often. Higher frequency is the right lever when the complaint is stale data, not unreliable data.",
+    "The complaint is accuracy, which points to credentialed versus non-credentialed scanning. An authenticated scan logs in and reads installed packages, patch levels and configuration directly, so it stops inferring flaws from banners and version strings. That is what turns \"potentially vulnerable\" into confirmed or dismissed.",
+    "An external vantage point is valuable when the question is what an attacker on the internet can reach. It sees even less of each host than the current scan, so it would add inference rather than remove it.",
+    "A higher severity cut-off shortens the report immediately, which is why it tempts a tired team. The remaining findings are exactly as uncertain as before, and real medium-severity issues simply disappear from view. Filtering changes how much you read, not how accurate it is.",
+  ],
+  sp4m4q2: [
+    "An agentless scan from the datacentre is easy to run because nothing is installed on the endpoints. It only assesses hosts that are switched on and reachable on the corporate subnets when it runs, and these laptops are away for weeks.",
+    "Scanning the public address range shows what the organization exposes to the internet, such as portals and VPN gateways. A laptop sitting behind a hotel network is not in that range, and an unauthenticated probe would reveal little about its patch state anyway.",
+    "A penetration test brings skilled humans and could include the fleet in scope. It is a point-in-time exercise four times a year, whereas the requirement is continuous data from devices the testers may not even be able to reach.",
+    "Devices that are rarely on the corporate network call for agent-based scanning. Software installed on the laptop evaluates it locally wherever it is and uploads results once it has connectivity, so coverage does not depend on the device being on the corporate network at scan time.",
+  ],
+  sp4m4q3: [
+    "The clue is \"before the code is ever deployed\". Static application security testing (SAST) analyses source code without running it, so it can flag unsafe query building, missing input validation or hardcoded secrets inside the development pipeline.",
+    "Dynamic application security testing (DAST) also hunts for application flaws, which makes it the closest rival. It probes a running instance from the outside, so it needs something deployed. It would fit a requirement to test the live application as an attacker would.",
+    "A network scan of the build server checks that machine for exposed services and missing patches. It protects the infrastructure that builds the code and says nothing about insecure patterns written inside the application itself.",
+    "Dark web monitoring detects secrets that have already leaked and are circulating outside the organization. It is a reactive, external source, while the developers want a preventive check on their own code before release.",
+  ],
+  sp4m4q4: [
+    "An external unauthenticated scan can sometimes spot a vulnerable product from its responses. A logging library is buried inside applications and rarely announces itself, and internal applications would not be covered at all, so the answer would be slow and incomplete.",
+    "The penetration test did examine these applications, so its report looks like a ready source. It records what testers managed to exploit at one moment months ago and was never meant to be an inventory of third-party components.",
+    "Speed here depends on already knowing what each application is built from. Package monitoring relies on a software bill of materials (SBOM), the list of components inside each application. With that inventory maintained, the question \"who uses this library and which version\" becomes a lookup instead of an investigation.",
+    "A tabletop exercise is a discussion that rehearses how teams would respond to a scenario. It is useful for testing the response plan, but talking through roles produces no data about which applications contain the library.",
+  ],
+  sp4m4q5: [
+    "Because the VPN is the affected service, scanning it seems logical. A credentialed scan reports missing patches and weak settings on the device. It has no way of knowing that valid staff passwords are being traded somewhere outside the network.",
+    "Static code analysis would help if the concern were a coding flaw in the portal, such as an injection weakness. Stolen credentials on sale are not a defect in the source code, so reading the code reveals nothing about them.",
+    "File integrity monitoring (FIM) alerts when protected files on a server change unexpectedly. Credentials can be phished or stolen from users without altering a single file on the authentication servers, so there would be nothing for it to detect.",
+    "The evidence sits outside the network, so the answer must be a threat intelligence source. Dark web monitoring watches closed forums and markets for the organization's own credentials, data and mentions, and would have raised the sale without waiting for a partner's warning.",
+  ],
+  sp4m4q6: [
+    "A missing patch is the classic scanner finding: the tool compares the installed version against a database of known flaws. A tester would probably notice it too, but it does not need human reasoning to be discovered.",
+    "Think about what needs judgement instead of a lookup. A scanner matches systems against known signatures, while a human tester understands what the application is meant to allow and can combine several minor weaknesses into a working attack path that abuses the process itself.",
+    "Certificate expiry is a simple date check that automated tools perform reliably on every run. It is a configuration fact, not something that requires an attacker's creativity to uncover.",
+    "Listing open ports and services is discovery, the first thing any scanner does. A penetration tester starts from that same list, so it is raw input to the test and not a result that only a tester can produce.",
+  ],
+  sp4m4q7: [
+    "A penetration test also uses skilled people attacking the portal with permission. It is a bounded engagement with an agreed scope, dates and a fee for the testers' time, regardless of how many valid findings result. It fits when you want a defined assessment and a formal report.",
+    "An audit compares the development process against a standard or policy and reports on compliance. It examines how the team works, and nobody attacks the portal, so it matches neither the external researchers nor the pay-per-finding model.",
+    "Three clues define the model: continuous, many independent researchers, payment only for valid findings. Responsible disclosure gives researchers a safe channel to report, and the bounty adds a reward per confirmed issue, so cost follows results.",
+    "A weekly scan is regular and cheap, which can be mistaken for continuous testing. It is an automated tool run by the organization itself, with no outside researchers involved and no notion of paying for each valid result.",
+  ],
+  sp4m5q1: [
+    "A false negative is the opposite error: a real flaw that the scan failed to report. Here the scan did report something and the flaw is absent. Rerunning with credentials is sensible follow-up, but the label attached to it is wrong.",
+    "Treating the scanner's output as fact skips the confirmation step of analysis. Engineering has shown the patch is installed and the module absent, so an emergency change would spend effort and add change risk to fix nothing.",
+    "Two facts settle the classification: the scanner raised it and the host does not have it. A finding that is reported but does not exist on the asset is a false positive. Recording the evidence and adjusting the scan configuration stops it from returning in every future report.",
+    "An exception is a documented business decision to live with a real vulnerability, usually with an expiry date and compensating controls. It would apply if the flaw existed and could not be patched. Here there is no risk for the owner to accept.",
+  ],
+  sp4m5q2: [
+    "This has the two errors swapped. Wasted hours are the cost of false positives, because people chase findings that turn out not to exist. A false negative produces no ticket, so nobody spends any time on it at all.",
+    "Compare what each error costs. A false positive costs hours that can be recovered. A false negative never enters the remediation queue at all, so reports look clean while a real flaw stays exploitable, and decisions are made on assurance that does not exist.",
+    "Outdated plugins or an expired subscription are one possible cause of missed findings, which gives this a grain of truth. The word \"always\" breaks it: unauthenticated scans, unreachable hosts and brand-new flaws cause misses too, and a cause does not explain the danger.",
+    "Both halves are false. False positives can be reduced with credentialed scans and tuning, and no scanner can guarantee it misses nothing, since it only knows the flaws already in its database. Absolute wording like this is a warning sign.",
+  ],
+  sp4m5q4: [
+    "The share of an asset's value lost in an incident is the exposure factor (EF), a quantitative risk analysis input. It belongs to the organization's own risk calculation and is not carried by an entry in a public vulnerability list.",
+    "Common Vulnerabilities and Exposures (CVE) is a catalogue of names, not a measurement. Quoting the identifier lets the analyst, the scanner vendor and the software maker match their records for one specific flaw without ambiguity, while the 9.1 beside it is a severity score from CVSS.",
+    "Deadlines for fixing come from the organization's own vulnerability management policy, often tied to severity bands. A public identifier is the same for every organization in the world and cannot contain anyone's internal timeline.",
+    "Having a CVE number means the flaw has been publicly catalogued, which can sound alarming. It says nothing about whether exploit code exists. That information comes from threat intelligence, vendor advisories or exploit-maturity data attached to the score.",
+  ],
+  sp4m5q7: [
+    "Owners are indeed accountable for patching their systems, so trusting them seems respectful. Accountability does not replace verification: closing on an email records a claim, and a patch that was installed but never activated by a reboot would go unnoticed.",
+    "Remediation ends with validation. A rescan or targeted check turns the operations team's statement into evidence, and keeping that evidence supports later audits. A finding is closed when the corrected state has been observed, not when someone reports it fixed.",
+    "Raising the tolerance line makes the findings vanish from the report without changing anything on the servers. Risk tolerance is set by the business through governance, and adjusting it to clear a queue hides exposure instead of treating it.",
+    "Environmental metrics in the Common Vulnerability Scoring System (CVSS) legitimately adapt a score to local context, and that helps when prioritizing open work. Rescoring does not show the patches were applied, and closing by a numeric cut-off skips verification entirely.",
+  ],
+  sp4m6q6: [
+    "Agents normally give the deepest and most continuous view, which is why they are the default on office workstations. Here the vendor forbids third-party software on the controllers, and the stated risk is ongoing load on the process, not a brief installation window.",
+    "Isolation lowers exposure but does not remove it: removable media, maintenance laptops and misconfigured links still reach such segments. Without monitoring nobody would notice, and no trade-off analysis ends with leaving critical industrial systems unobserved.",
+    "Both vendor constraints rule out software on the controllers, which leaves the agentless side of the agent-based versus agentless choice. Collecting from the network or existing management interfaces installs nothing and adds minimal load, which suits industrial control systems (ICS). The cost is shallower detail and only the visibility you actively collect.",
+    "Mirroring is a real technique for network traffic, where a switch port copies packets to a sensor, and that association makes this sound plausible. Here it is applied to the wrong thing: an agent installed on a copy of a controller would report on the copy, not on the live process that needs watching.",
+  ],
+  sp4m6q7: [
+    "Quarantine is the monitoring activity that isolates something suspicious while it is investigated. Cutting the laptop's network access stops the ransomware reaching file shares, and keeping it powered on preserves memory contents and other volatile evidence for the analysts.",
+    "Archiving moves logs into long-term retention so they remain available later, and investigators will want them. It protects information about the incident but does nothing to the malware, which keeps encrypting and spreading while the logs are being stored.",
+    "Tuning adjusts rules to cut noise or group related alerts, which improves the analysts' workload over time. It is an improvement to detection made after the fact and has no effect on a host that is actively compromised right now.",
+    "Finding the entry point matters for root cause analysis, so a scan feels productive. It answers a question that can wait until after containment, and running it against an infected machine leaves that machine connected to the terminal network in the meantime.",
+  ],
+  sp4m7q2: [
+    "This describes how a stateless packet filter behaves, where replies need their own rule. A stateful firewall tracks each permitted session and lets the return traffic through automatically. The real problem is that the outbound database connection was never permitted to begin with.",
+    "Firewall rules are evaluated in order, and anything that matches no permit rule hits the implicit deny at the end of the list. Only HTTPS and SSH are allowed, so the database port is blocked by default until a rule is added.",
+    "A screened subnet, also called a DMZ, sits between the internet and the internal network to host public-facing services. It governs traffic crossing that boundary and is not a mechanism that blocks traffic between internal hosts. Nothing in the scenario mentions one.",
+    "The failure mode is described backwards. A device that fails open lets traffic pass when it breaks, favouring availability over security. Here the firewall is working normally and applying its rule set, so no failure mode is involved.",
+  ],
+  sp4m7q5: [
+    "Signatures are precise and produce few false alarms, which is why they carry most day-to-day detection. They only match patterns already in the database, and a sample written for this campaign has no pattern there yet.",
+    "The scenario removes every form of prior knowledge: no sample, hash or rule. Anomaly-based detection compares activity with a learned baseline of normal behaviour, so it can flag unusual connections or volumes from something never catalogued. The price is more false positives.",
+    "A block list of malicious URLs is a list of known bad destinations. Infrastructure set up specifically for this campaign will not appear on it until someone has observed and reported it, which is the same limitation signatures have.",
+    "Reputation scores are built from what senders, domains and files have done in the past. A new sender or a compromised legitimate account has no bad history, so the gateway would see nothing to penalize.",
+  ],
+  sp4m7q8: [
+    "An intrusion detection system (IDS) inspects traffic on one network segment and raises alerts on suspicious patterns. It might notice part of this activity, but it has no view of the mailbox, the endpoint process tree or the cloud sign-in.",
+    "File integrity monitoring (FIM) reports that a protected file or registry key has changed. That could be one useful signal on the host, yet it knows nothing about emails, clicks or logins and cannot assemble them into a sequence.",
+    "The key phrase is relating email, endpoint and cloud events as a single incident. Extended detection and response (XDR) gathers telemetry from several domains and correlates it, whereas endpoint detection and response (EDR) alone would stop at the suspicious process.",
+    "A web filter evaluates the link at the moment of the click and might have blocked it. Its visibility ends at web requests, so it is a preventive control for one step and not a tool for reconstructing the whole chain.",
+  ],
+  sp4m8q10: [
+    "Password spraying also preys on weak passwords, trying a few common ones against many accounts. Those are online logon attempts, so it leaves a trail of failed authentications, and the scenario states that none were recorded. It also involves no service ticket requests.",
+    "A golden ticket is a forged ticket-granting ticket (TGT) created with the krbtgt account's key, which requires having already compromised a domain controller. A low-privilege account asking for many legitimate service tickets is a far earlier stage and involves no forgery.",
+    "Any authenticated user may request service tickets for accounts that have a service principal name (SPN). Part of each ticket is encrypted with a key derived from the service account's password, so the attacker cracks it offline, with no failed logons, and later uses the password.",
+    "Pass-the-hash reuses a stolen NTLM password hash to authenticate without knowing the password. It needs a hash already taken from a machine's memory or storage, and it does not explain a burst of Kerberos service ticket requests followed by a week of silence.",
+  ],
+  sp4m8q11: [
+    "Pass-the-ticket replays a real ticket stolen from a logged-on user, so it shares the theme of abusing TGTs. A stolen ticket belongs to an existing account and expires on the normal schedule. A non-existent user with a ten-year lifetime points to forgery instead.",
+    "Nobody can steal a ticket from a user who does not exist, so these ticket-granting tickets (TGTs) were manufactured, and that requires the key of the krbtgt account, which protects every TGT. Resetting user passwords leaves that key untouched, and the domain still accepts the key it replaced, so the krbtgt password must be reset twice.",
+    "Kerberoasting cracks service account passwords offline from legitimately issued service tickets, and long random passwords are the right defence against it. It produces no forged TGTs, and hardening service accounts would leave these tickets valid.",
+    "Pass-the-hash abuses NTLM authentication with a stolen password hash and does not involve Kerberos tickets at all. Credential Guard helps protect credentials in memory on workstations, but it cannot invalidate tickets already forged with the domain's own signing key.",
+  ],
+};

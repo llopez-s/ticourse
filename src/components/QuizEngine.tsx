@@ -673,6 +673,12 @@ export default function QuizEngine({
               {chosen !== q.answer && (
                 <p className="mb-2 text-emerald-200">Correcta: <span lang={questionLang(q)}>{md(q.choices[q.answer])}</span></p>
               )}
+              {/* The reason this option fails is most useful at the moment of the mistake. */}
+              {chosen !== null && chosen !== q.answer && q.choiceExplanations?.[chosen] && (
+                <p lang={questionLang(q)} className="mb-2 leading-relaxed text-slate-200" data-chosen-reason>
+                  <span lang="es" className="font-semibold text-rose-200">Tu respuesta: </span>{md(q.choiceExplanations[chosen])}
+                </p>
+              )}
               <p lang={questionLang(q)} className="leading-relaxed text-slate-300">{md(q.explain)}</p>
             </div>
           </div>
@@ -718,18 +724,20 @@ function ReviewLinks({ lessonId, target, objectives, number }: {
   number: number;
 }) {
   const videos = VIDEO_INVENTORY.filter(v => v.status === 'integrated' && v.lessonId === lessonId &&
-    (!target || target.videoId === v.id));
+    (!target || target.video === 'lesson' || target.videoId === v.id));
   const style = 'inline-flex min-h-11 max-w-full items-center text-cyan-300 underline';
   return (
     <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-      <Link className={style} to={reviewPath(lessonId, target)}>
+      {/* A new tab keeps this correction exactly where it is while the lesson is reread. */}
+      <Link className={style} to={reviewPath(lessonId, target)} target="_blank" rel="noopener">
         {target ? 'Repasar · ' + target.label : objectives ? 'Repasar objetivo ' + objectives.join(', ') : 'Repasar la lección'}
         {target && objectives && <span className="ml-1"> (objetivo {objectives.join(', ')})</span>}
-        <span className="sr-only"> de la pregunta {number}</span>
+        <span aria-hidden="true" className="ml-1">↗</span>
+        <span className="sr-only"> de la pregunta {number}, se abre en otra pestaña</span>
       </Link>
       {videos.map(v => (
         <Link key={v.id} className={style} to={`/learn/${lessonId}?video=${v.id}&start=0`}>
-          {target ? 'Ver vídeo' : 'Ver vídeo de la lección'} · {v.title}
+          {target?.videoId ? 'Ver vídeo' : 'Ver vídeo de la lección'} · {v.title}
         </Link>
       ))}
     </div>
