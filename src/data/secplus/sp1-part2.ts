@@ -259,7 +259,7 @@ const sp1m3: Module = {
       ],
       answer: 2,
       explain:
-        'The PEP is the gateway in the data plane that enforces the decision made elsewhere. Evaluating signals and deciding is the job of the policy engine, which is why the first option is the classic distractor.',
+        'The PEP is the gateway in the data plane that enforces the decision made elsewhere. Evaluating signals and deciding is the job of the policy engine, which is why describing the PEP as the component that decides is the classic distractor.',
     },
     {
       id: 'sp1m3q6',

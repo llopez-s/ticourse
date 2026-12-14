@@ -197,7 +197,7 @@ Versión 2 (binaria):
         ],
         answer: 2,
         explain:
-          'Tras un NAPT muchos usuarios comparten dirección y la persistencia por IP los manda a todos al mismo miembro, que se sobrecarga; la cookie distingue navegador a navegador. La primera opción tienta, pero es al revés: para leer y escribir cookies en HTTPS el ADC tiene que terminar TLS, cosa que el Consorcio ya hace. La RFC 6265 define las cookies, no cómo se usan para balancear.',
+          'Tras un NAPT muchos usuarios comparten dirección y la persistencia por IP los manda a todos al mismo miembro, que se sobrecarga; la cookie distingue navegador a navegador. Creer que la cookie insertada evita terminar TLS tienta, pero es al revés: para leer y escribir cookies en HTTPS el ADC tiene que terminar TLS, cosa que el Consorcio ya hace. La RFC 6265 define las cookies, no cómo se usan para balancear.',
       },
     },
     { t: 'h', text: 'Cuando cae un miembro: lo que la persistencia no puede salvar' },

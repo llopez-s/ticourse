@@ -529,7 +529,7 @@ const sp1m2: Module = {
       ],
       answer: 3,
       explain:
-        'Least privilege limits every account to the minimum access needed for its job. The first two options describe role-based and attribute-based models, which are ways to implement authorization, and the third describes accounting.',
+        'Least privilege limits every account to the minimum access needed for its job. Assigning permissions through roles and combining attributes such as department or location describe role-based and attribute-based models, which are ways to implement authorization, and recording every action so it can be attributed to a user describes accounting.',
     },
     {
       id: 'sp1m2q6',

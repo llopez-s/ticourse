@@ -471,7 +471,7 @@ const sp2m2: Module = {
       ],
       answer: 2,
       explain:
-        'Software that installs a component on each host is client-based, and every one of those agents becomes something that must be updated and could be exploited. Product B is agentless, and an agentless scanner cannot reach a device that is switched off or away from the network, so the last option is wrong.',
+        'Software that installs a component on each host is client-based, and every one of those agents becomes something that must be updated and could be exploited. Product B is agentless, and an agentless scanner cannot reach a device that is switched off or away from the network, so the claim that it can scan powered-off or disconnected laptops is wrong.',
     },
     {
       id: 'sp2m2q4',

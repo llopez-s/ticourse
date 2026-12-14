@@ -70,3 +70,12 @@ export function lastNDays(n: number): string[] {
   for (let i = n - 1; i >= 0; i--) out.push(addDays(t, -i));
   return out;
 }
+
+/**
+ * Display order of a question's options for one attempt: a permutation of the
+ * authored indices. Explanations are always looked up through these indices, so
+ * each one stays with its own option whatever the order on screen.
+ */
+export function choiceOrder(q: { id: string; choices: readonly unknown[] }, seed: string): number[] {
+  return shuffle(q.choices.map((_, i) => i), `${q.id}-${seed}`);
+}

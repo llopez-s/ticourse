@@ -63,7 +63,7 @@ export const OP4_M5: Module = {
         ],
         answer: 1,
         explain:
-          'En el paso directo el balanceador no descifra: el TLS del cliente llega hasta el servidor, así que cada servidor del grupo presenta el certificado y guarda su clave. La primera opción describe la terminación o el recifrado, donde el ADC sí presenta el certificado. Tener claves en los dos sitios es lo propio del recifrado, no del paso directo.',
+          'En el paso directo el balanceador no descifra: el TLS del cliente llega hasta el servidor, así que cada servidor del grupo presenta el certificado y guarda su clave. Que el ADC siga guardando la clave describe la terminación o el recifrado, donde el ADC sí presenta el certificado. Tener claves en los dos sitios es lo propio del recifrado, no del paso directo.',
       },
     },
     { t: 'h', text: 'SNI y ALPN: varios nombres y protocolos detrás de una dirección' },
@@ -157,7 +157,7 @@ Si el SNI y el Host son www.arcedo.example:
         ],
         answer: 0,
         explain:
-          'En el recifrado hay dos sesiones TLS: la del cliente termina en el ADC y la interna la abre el ADC como cliente de SEDE1, así que el certificado de la persona no viaja en ella y hay que pasarlo en una cabecera como Client-Cert. La segunda opción tienta porque hay TLS hasta el servidor, pero no es el mismo TLS. ALPN negocia el protocolo y X-Forwarded-For solo lleva direcciones.',
+          'En el recifrado hay dos sesiones TLS: la del cliente termina en el ADC y la interna la abre el ADC como cliente de SEDE1, así que el certificado de la persona no viaja en ella y hay que pasarlo en una cabecera como Client-Cert. Pensar que el certificado del cliente llega intacto a SEDE1 tienta porque hay TLS hasta el servidor, pero no es el mismo TLS. ALPN negocia el protocolo y X-Forwarded-For solo lleva direcciones.',
       },
     },
     { t: 'h', text: 'Publicar aplicaciones: un solo punto expuesto' },

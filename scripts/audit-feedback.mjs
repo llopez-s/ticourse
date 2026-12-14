@@ -13,6 +13,18 @@ const published = {
 const errors = [], flags = [], texts = new Map();
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const generic = /does not meet the specific requirement/i;
+// Same detector as src/data/positionRefs.test.ts, which also covers checkpoints, reserved banks,
+// placement blocks and the Security+ forms that never reach a quiz chunk.
+const bundle = async file => {
+  const { outputFiles } = await build({
+    entryPoints: [fileURLToPath(new URL(file, import.meta.url))],
+    platform: 'node', format: 'cjs', bundle: true, write: false,
+  });
+  const compiled = { exports: {} };
+  new Function('module', outputFiles[0].text)(compiled);
+  return compiled.exports;
+};
+const { positionRefs } = await bundle('../src/data/positionRefs.ts');
 const seen = new Set();
 const buckets = new Map();
 for (const file of files.sort()) {
@@ -42,7 +54,7 @@ for (const file of files.sort()) {
     }
     for (const s of [q.explain,...(q.choiceExplanations || [])]) {
       if (!s?.trim()) {report(errors,'empty explanation'); continue;}
-      if (/\b(?:option|opci[oó]n|choice|respuesta)\s+[A-D1-5]\b|\b(?:primera|segunda|tercera|cuarta|última) opción|\b(?:first|second|third|fourth|last) (?:option|choice)/i.test(s)) report(flags,'position');
+      if (positionRefs(s).length) report(flags,'position');
       const t=normalize(s);
       if (choices.includes(t) || generic.test(s)) report(flags,'possible circularity');
       if (texts.has(t)) {report(flags,'duplicate of '+texts.get(t));continue;}
@@ -67,12 +79,7 @@ for (const file of files.sort()) {
   }
 }
 // Build the checker in memory only. Its source catalog never reaches the app.
-const { outputFiles } = await build({
-  entryPoints: [fileURLToPath(new URL('../src/data/feedbackReferences.ts', import.meta.url))],
-  platform: 'node', format: 'cjs', bundle: true, write: false,
-});
-const compiled = { exports: {} };
-new Function('module', outputFiles[0].text)(compiled);
+const compiled = { exports: await bundle('../src/data/feedbackReferences.ts') };
 const references = compiled.exports.checkReferences(published);
 errors.push(...references.errors);
 flags.push(...references.flags);

@@ -80,7 +80,7 @@ export const OP6_M5: Module = {
         ],
         answer: 1,
         explain:
-          'El artículo 20 limita la portabilidad a tratamientos automatizados basados en el consentimiento o en un contrato; un expediente tramitado en ejercicio de poderes públicos se apoya en el 6.1 e). La primera opción olvida esa condición de la base jurídica. La persona puede, eso sí, ejercer el derecho de acceso del artículo 15.',
+          'El artículo 20 limita la portabilidad a tratamientos automatizados basados en el consentimiento o en un contrato; un expediente tramitado en ejercicio de poderes públicos se apoya en el 6.1 e). Entregar los datos sin más olvida esa condición de la base jurídica. La persona puede, eso sí, ejercer el derecho de acceso del artículo 15.',
       },
     },
     { t: 'h', text: 'Responsable, encargado y registro de actividades' },
@@ -104,7 +104,7 @@ export const OP6_M5: Module = {
         ],
         answer: 1,
         explain:
-          'La excepción del 30.5 tiene contraexcepciones (riesgo, tratamiento no ocasional, categorías especiales, datos penales), y el artículo 31 de la LOPDGDD obliga a los sujetos del 77.1, entre ellos los consorcios, a publicar el inventario. La primera opción lee la cifra de 250 sin sus condiciones. La Declaración de Aplicabilidad es un documento del ENS, no un registro de tratamientos.',
+          'La excepción del 30.5 tiene contraexcepciones (riesgo, tratamiento no ocasional, categorías especiales, datos penales), y el artículo 31 de la LOPDGDD obliga a los sujetos del 77.1, entre ellos los consorcios, a publicar el inventario. Darle la razón es leer la cifra de 250 sin sus condiciones. La Declaración de Aplicabilidad es un documento del ENS, no un registro de tratamientos.',
       },
     },
     { t: 'h', text: 'Seguridad, brechas y evaluación de impacto' },

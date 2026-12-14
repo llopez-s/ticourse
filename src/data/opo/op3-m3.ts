@@ -95,7 +95,7 @@ Obtenida por DORA a las 08:00 · servidor que la concede: DHCP1 10.20.72.21
         ],
         answer: 1,
         explain:
-          'En T1 (0,5 × 8 = 4 h) la renovación va en unidifusión al servidor que concedió, DHCP1, que no contesta. En T2 (0,875 × 8 = 7 h) el cliente pasa a REBINDING y difunde la petición a cualquier servidor, así que DHCP2 puede responder. La primera opción mezcla los dos estados: la difusión es propia de T2, no de T1. A las 7 horas no se pierde la dirección; eso ocurre al expirar la concesión.',
+          'En T1 (0,5 × 8 = 4 h) la renovación va en unidifusión al servidor que concedió, DHCP1, que no contesta. En T2 (0,875 × 8 = 7 h) el cliente pasa a REBINDING y difunde la petición a cualquier servidor, así que DHCP2 puede responder. Difundir el DHCPREQUEST ya a las 4 horas mezcla los dos estados: la difusión es propia de T2, no de T1. A las 7 horas no se pierde la dirección; eso ocurre al expirar la concesión.',
       },
     },
     { t: 'h', text: 'Opciones habituales y el «ámbito»' },
@@ -140,7 +140,7 @@ Obtenida por DORA a las 08:00 · servidor que la concede: DHCP1 10.20.72.21
         ],
         answer: 3,
         explain:
-          'La RFC 3442 dice que, si llegan la 121 y la 3, el cliente «MUST ignore the Router option». Por eso, si se usa la 121, la ruta por defecto tiene que ir dentro de ella. Las dos primeras opciones tientan porque parecen lógicas, pero la norma no combina ambas. El DHCPDECLINE solo se envía cuando la dirección ya está en uso.',
+          'La RFC 3442 dice que, si llegan la 121 y la 3, el cliente «MUST ignore the Router option». Por eso, si se usa la 121, la ruta por defecto tiene que ir dentro de ella. Usarla como ruta por defecto junto a las de la 121, o solo cuando ninguna de la 121 coincide, tienta porque parece lógico, pero la norma no combina ambas. El DHCPDECLINE solo se envía cuando la dirección ya está en uso.',
       },
     },
     { t: 'h', text: 'El agente relay: giaddr, hops y la opción 82' },

@@ -509,7 +509,7 @@ const sp4m8: Module = {
         ],
         answer: 2,
         explain:
-          'Multifactor means factors from different categories, and a password and a security question are both something you know, so the requirement is not met. The first option is the tempting distractor because two prompts feel like two factors, but counting credentials instead of categories is exactly the error the exam tests, and the same trap applies to a hardware token plus a phone app, which are both something you have.',
+          'Multifactor means factors from different categories, and a password and a security question are both something you know, so the requirement is not met. Counting two separate credentials as MFA is the tempting distractor because two prompts feel like two factors, but counting credentials instead of categories is exactly the error the exam tests, and the same trap applies to a hardware token plus a phone app, which are both something you have.',
       },
     },
     {

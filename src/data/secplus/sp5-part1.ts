@@ -295,7 +295,7 @@ const sp5m2: Module = {
         ],
         answer: 0,
         explain:
-          'Centralized governance produces one uniform rule set that is far easier to oversee and to evidence, and the price it pays is responsiveness when a local jurisdiction or a local process needs something different. The second option describes the opposite model, decentralized governance, so it is the natural distractor for anyone who reads the question too quickly.',
+          'Centralized governance produces one uniform rule set that is far easier to oversee and to evidence, and the price it pays is responsiveness when a local jurisdiction or a local process needs something different. Faster local decisions paid for with inconsistent controls describe the opposite model, decentralized governance, so that is the natural distractor for anyone who reads the question too quickly.',
       },
     },
     { t: 'h', text: 'Roles sobre sistemas y datos: quién decide y quién implementa' },

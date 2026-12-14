@@ -526,7 +526,7 @@ export const S1M4: Module = {
       ],
       answer: 0,
       explain:
-        'JP 2-0 warns that the categories are not a rigid sequence and that relevant information can go directly to the user when the situation requires it. The last option reaches the right verdict for the wrong reason: the call is still intelligence work, just delivered early.',
+        'JP 2-0 warns that the categories are not a rigid sequence and that relevant information can go directly to the user when the situation requires it. Saying that the alert falls outside the intelligence process reaches the right verdict for the wrong reason: the call is still intelligence work, just delivered early.',
     },
     {
       choiceExplanations: [
