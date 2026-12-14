@@ -1,3 +1,4 @@
+import { parseProfile } from './lib/parseProfile';
 import { parseTrackId } from './data/trackIds';
 import { initialState, migrateProgress, PROGRESS_VERSION } from './lib/progressSnapshot';
 import { restoreLearning, type LearningSnapshot } from './lib/securityLearning';
@@ -9,8 +10,8 @@ type StartupProgress = ProgressSnapshot & Pick<Store, 'setTrack'>;
 let current: StartupProgress | undefined;
 
 export function withStartupProfile(raw: string, render: () => string): string | undefined {
-  const saved = JSON.parse(raw) as { state?: unknown; version?: unknown } | null;
-  if (!saved?.state || typeof saved.state !== 'object' || Array.isArray(saved.state)) return;
+  const saved = parseProfile(raw);
+  if (!saved) return;
   const { state, version } = saved;
   const { resetGeneration } = state as { resetGeneration?: number };
   const reset = Number(readProfileResetNotice());

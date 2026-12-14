@@ -1,6 +1,7 @@
 import { pinnedHeaderHeight } from '../lib/header';
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useProfileIssue } from '../lib/profileStorage';
 import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
 import { levelInfo, nextRank, rankFor } from '../lib/xp';
@@ -12,6 +13,21 @@ import { COURSE_CATALOG } from '../data/courseCatalog';
 import { TRACK_IDS, trackByKey } from '../data/trackIds';
 import { Bar } from './Bits';
 import { BrandMark, Wordmark } from './Brand';
+
+function ProfileNotice() {
+  const issue = useProfileIssue();
+  if (!issue) return null;
+  return (
+    <p role="alert" className="mb-4 rounded-xl border border-amber-500 p-3 text-sm text-amber-100">
+      {issue === 'unreadable'
+        ? 'No se reconoce el perfil guardado. Se conserva sin cambios. Comprueba si hay una versión más reciente de la aplicación.'
+        : issue === 'unavailable'
+          ? 'No se puede leer el progreso local. Comprueba los permisos de almacenamiento del navegador.'
+          : 'No se ha podido guardar el progreso local. Comprueba el espacio disponible y los permisos del navegador.'}
+      {' '}Puedes seguir practicando. Al recargar podrías perder los cambios de esta sesión.
+    </p>
+  );
+}
 
 /** The active study track for the dashboard and navigation. */
 export function useTrackCatalog() {
@@ -368,6 +384,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="@min-[48rem]/shell:pl-64">
         <TopBar />
         <main id="contenido" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-6 @min-[48rem]/shell:px-8">
+          <ProfileNotice />
           <div id="track-panel" role="tabpanel" aria-label={track.name}>{children}</div>
         </main>
       </div>
