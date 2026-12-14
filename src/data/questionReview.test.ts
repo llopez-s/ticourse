@@ -47,3 +47,17 @@ it.each([
   expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
   expect(target.videoId).toBe(videoId);
 });
+
+it.each([
+  ['s1m3q8', 'El nivel lo fija', 'niveles-audiencia'],
+  ['s4m3q5', 'Analysis of Competing', 'ach-matriz'],
+  ['s4m4q6', 'Dos clusters', undefined],
+  ['s4m4q7', 'Dos clusters', undefined],
+  ['s4m4q8', 'Dos clusters', undefined],
+  ['s4m5q3', 'False flags', 'atribucion-cuadro'],
+] as const)('links the reasoning in %s to the corresponding analysis heading', (id, topic, videoId) => {
+  const mod = TRACKS.gcti.modules.find(m => m.id === id.split('q')[0])!;
+  const target = mod.quiz.find(q => q.id === id)!.reviewTarget!;
+  expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
+  expect(target.videoId).toBe(videoId);
+});

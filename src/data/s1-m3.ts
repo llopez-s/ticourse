@@ -478,6 +478,7 @@ export const S1M3: Module = {
     },
     {
       id: 's1m3q8',
+      reviewTarget: { block: 7, label: 'Nivel de análisis', videoId: 'niveles-audiencia' },
       domain: 'Requirements',
       cognitiveLevel: 'analyze',
       objectiveIds: ['GCTI-4'],
@@ -490,8 +491,14 @@ export const S1M3: Module = {
         'Relabel it operational, since anything found during an incident describes a campaign',
       ],
       answer: 0,
+      choiceExplanations: [
+        'Selective interest in one programme can inform priorities. Report the observation separately from the hypothesis that the programme was the intended target.',
+        'Keeping an incident record preserves evidence. Restricting its use to that ticket would hide a potentially relevant pattern from people comparing incidents.',
+        'An outside report might corroborate the finding. Internal records can still inform a timely decision if the assessment describes their scope and uncertainty.',
+        'A campaign assessment would connect multiple events to a broader effort. The location of the discovery tells us little about the scope of the conclusion.',
+      ],
       explain:
-        "JP 2-0 notes that the level of intelligence is not tied to the type of unit: forces on the ground can obtain information of strategic value, and INSA adds that the levels overlap and must be synchronized. What the intruder wanted speaks to what the company has that others want, a strategic question. Keeping it in the ticket is tempting because it came from SOC triage, but that ties the level to the team rather than to the question the finding answers.",
+        'Start with the decision the reader faces. The team handling the incident needs a record of what was accessed. Leaders weighing which programmes need extra protection can also use that record, with its limits clearly stated.',
     },
     {
       choiceExplanations: [

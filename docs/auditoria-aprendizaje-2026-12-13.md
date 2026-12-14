@@ -1360,3 +1360,26 @@ Se reprodujo la respuesta genérica de sp2m2q6, sp2m4q5 y q7, sp2m5q2, q3, q5, q
 - En sp2m5q6 se evita inferir infección a partir de la pérdida de garantías del dispositivo. Véase [Apple sobre modificaciones de iOS](https://support.apple.com/en-am/guide/iphone/iph9385bb26a/27/ios/27). Para el fin de soporte y los programas preinstalados se revisaron [SA-22 y CM-7 de NIST SP 800-53 Rev. 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf).
 
 857 pruebas aprobadas, una omitida, TypeScript y compilación correctos. node scripts/audit-feedback.mjs detecta cero errores deterministas. La huella de los 879 enunciados, opciones, respuestas y objetivos conserva e4ddbf3426e0d14b0a4d4839b5cea64b33100b67678be8e0154eed4b37c7b2b3. Coinciden 275 archivos audiovisuales. Con REVIEW_EVIDENCE=suppliers, scripts/check-quiz.cjs completa cuatro quizzes en siete anchos y contrasta las alternativas barajadas con el banco. Fuerza fallos en las nueve preguntas, comprueba los enlaces en ambos lugares y sigue un enlace desde cada vista por lección y ancho. Las comprobaciones de foco usan elementFromPoint.
+
+## PR #257 · Valor de la evidencia en GCTI
+
+En los bancos de Pages en 7c928ff4 faltaban explicaciones por alternativa para s1m3q8, s4m3q5, s4m4q6, s4m4q7, s4m4q8 y s4m5q3. En s4m4q7 se describía una única coincidencia como apoyo en varias dimensiones. El texto de la lección pide revisar la decisión si aparece el indicio. El nuevo razonamiento explica por qué merece revisarse y qué corroboración faltaría. En la pregunta de excepción se aclara que la coincidencia es hipotética. Una señal compartida puede obedecer a una causa común. En s4m3q5 se explicita el supuesto de que el hecho ausente habría sido observable.
+
+Las 24 explicaciones se relacionan con el apartado pertinente. Se consultaron [GIAC sobre las áreas de análisis y atribución](https://www.giac.org/certifications/cyber-threat-intelligence-gcti/), [Heuer, capítulo 8 sobre comparación de hipótesis](https://www.cia.gov/resources/csi/static/Psychology-of-Intelligence-Analysis.pdf#page=125), [las normas analíticas de ODNI](https://www.odni.gov/files/documents/ICD/ICD-203_TA_Analytic_Standards_21_Dec_2022.pdf) y [la descripción de Mandiant sobre la revisión de agrupaciones](https://cloud.google.com/blog/topics/threat-intelligence/how-mandiant-tracks-uncategorized-threat-actors/). Los códigos numéricos de los objetivos son internos. Se conservó GCTI-4 en s1m3q8, se añadió GCTI-1 a la comparación de hipótesis, GCTI-2 a las tres preguntas sobre agrupación y ambos a la pregunta sobre sesgos de atribución.
+
+864 pruebas aprobadas y una omitida, TypeScript y compilación correctos. La comparación de los dos bancos compilados conserva enunciados, alternativas e índices de las 879 preguntas y detecta únicamente las cinco ampliaciones de objetivos previstas. La huella que incluye esos metadatos pasa a 186df60d03b00b529ae86be155fb43875076dd21c564a1971eea9be33befc050. El auditor no señala errores deterministas. Coinciden los 275 recursos audiovisuales. REVIEW_EVIDENCE=reasoning en scripts/check-quiz.cjs comprueba las cuatro lecciones en siete anchos y los destinos desde los resultados y el cuaderno. scripts/check-full-exam.cjs comprueba los dos simulacros comunes con todas las preguntas en blanco y la recuperación de los errores tras recargar.
+
+### Medición de GCTI frente a 7c928ff4
+
+El examen común de GCTI incorpora parte del banco de lecciones. [96 cargas locales](lectura-local/mediciones-7c928ff4-pr257.jsonl) con scripts/measure-study.cjs, ROUTES=exam-gcti y ROUNDS=48 en directorios separados, con orden alterno, Chromium 390 × 844, 50 ms de latencia, 1 MB/s, CPU ×2 y caché desactivada. No se ejecutaron otras pruebas o compilaciones del proyecto simultáneamente. Se mantienen index, main, ExamPage, QuizEngine, md, video-inventory, los cargadores y el banco de GCTI. La ampliación añade 1.242 bytes transferidos. No se aprecia una mejora estable de tiempos. Las métricas temporales muestran mediana, p75, mínimo–máximo y rango intercuartílico en ms.
+
+| Ruta | Versión | Pares | B transferidos | B decodificados | JS | Disponible | Primera | Segunda | Tareas largas (ms) |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| exam-gcti | Base | 48 | 238870 | 727351 | 8 | 1276.5/1336/950–1437/118 | 120.5/137/87–174/24 | 66/67/63–83/2 | 113/167/0–265/110 |
+| exam-gcti | Nueva | 48 | 240112 | 731278 | 8 | 1266.5/1329/944–1521/128 | 121.5/137/86–161/21 | 66/66/64–83/1 | 116.5/164/0–287/106 |
+
+Cada celda siguiente indica la mediana de la diferencia por pareja en ms (nueva menos base), su rango intercuartílico y los pares en los que la nueva fue más rápida o acumuló menos tiempo en tareas largas. Total suma disponibilidad y las dos interacciones.
+
+| Ruta | Δ B transferidos | Δ B decodificados | Disponible | Primera | Segunda | Total | Tareas largas |
+|---|---:|---:|---|---|---|---|---|
+| exam-gcti | 1242 | 3927 | 9 / 167 / 21 | -2 / 34 / 25 | 0 / 2 / 21 | 13 / 157 / 20 | 11 / 119 / 20 |
