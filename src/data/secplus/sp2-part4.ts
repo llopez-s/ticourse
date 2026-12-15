@@ -49,6 +49,7 @@ const sp2m7: Module = {
           'The server receives responses to queries it never sent (spoofed source, so reflected) and the responses are large (amplified): a DNS amplification DDoS. DNS poisoning is the tempting distractor because DNS is involved, but poisoning corrupts a resolver\'s cache to redirect users; it does not flood a victim with traffic.',
       },
     },
+    { t: 'h', text: 'Ataques de aplicación' },
     {
       t: 'p',
       md: 'Los ataques de aplicación explotan cómo el software trata la entrada. En una **injection** (SQL, command, LDAP) los datos que introduce el usuario se interpretan como código porque nadie los validó; el indicador son comillas, `OR 1=1` o `;` en campos de formulario, y la mitigación es **input validation** y consultas parametrizadas. En un **buffer overflow** la entrada excede el espacio reservado en memoria y sobrescribe lo adyacente, incluida la dirección de retorno, lo que permite ejecutar código; los indicadores son *crashes* repetidos del proceso y la mitigación es validar longitudes, usar lenguajes seguros en memoria y activar **ASLR/DEP**. El **replay** de aplicación reenvía una petición legítima capturada (una transferencia, un cambio de contraseña); nonces y timestamps lo evitan. La **privilege escalation** convierte un acceso limitado en uno privilegiado —**vertical** de usuario a administradora, **horizontal** de un usuario a otro del mismo nivel— y se detecta por cuentas normales que de pronto ejecutan acciones administrativas. CompTIA llama **forgery** a dos ataques distintos. En el **cross-site request forgery (CSRF)** el atacante hace que el navegador de una usuaria ya autenticada envíe una petición que ella no quería (un enlace en un correo que, al abrirse, cambia el email de recuperación de su cuenta); la web confía en la cookie de sesión y ejecuta la orden. Se mitiga con **anti-CSRF tokens** y cookies *SameSite*. En el **server-side request forgery (SSRF)** el atacante convence al **servidor** para que haga peticiones en su nombre (por ejemplo, pasando una URL interna a una función que descarga imágenes), llegando a servicios que desde fuera son inalcanzables, como el endpoint de metadatos de una nube. El **directory traversal** usa secuencias `../` (a veces codificadas como `%2e%2e%2f`) en un parámetro de ruta para salir del directorio permitido y leer ficheros como `/etc/passwd` o `web.config`. La defensa es canonicalizar la ruta y comprobar que queda dentro del directorio autorizado, nunca filtrar solo la cadena literal.',
@@ -218,7 +219,7 @@ GET /gate/viewdoc?file=%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fshadow   403     0
     },
     {
       id: 'sp2m7q6',
-      reviewTarget: { block: 9, label: 'Integridad del documento' },
+      reviewTarget: { block: 10, label: 'Integridad del documento' },
       domain: 'Threats, Vulnerabilities & Mitigations',
       prompt:
         'A security researcher demonstrates two different PDF files that produce identical SHA-1 hashes, meaning a digital signature on one would also validate the other. Which type of cryptographic attack does this demonstrate?',

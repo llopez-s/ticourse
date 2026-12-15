@@ -206,10 +206,10 @@ export const OPO_B_REVIEW: ReviewOverlay = {
     heading: "Microsoft Entra ID: un directorio en la nube que no es Active Directory",
   },
   op5m4q2: {
-    heading: "Identidad híbrida: copiar las cuentas y decidir dónde se comprueba la contraseña",
+    heading: 'Dónde se comprueba la contraseña: PHS, PTA y federación',
   },
   op5m4q3: {
-    heading: "Identidad híbrida: copiar las cuentas y decidir dónde se comprueba la contraseña",
+    heading: 'Dónde se comprueba la contraseña: PHS, PTA y federación',
   },
   op5m4q4: {
     heading: "SAML 2.0: una aserción firmada que viaja por el navegador",

@@ -301,6 +301,7 @@ const sp1m7: Module = {
       t: 'p',
       md: 'La lección anterior terminó con una pregunta: si cualquiera puede publicar una **public key**, ¿cómo sabes que la clave de «banco.com» es realmente del banco? La respuesta es la **PKI (Public Key Infrastructure)**: un sistema de organizaciones, procesos y ficheros firmados que **vincula una identidad a una clave pública**. El objeto central es el **digital certificate**, un documento que dice «esta clave pública pertenece a este sujeto» y que está **firmado** por alguien en quien tu navegador ya confía.',
     },
+    { t: 'h', text: 'Quién es quién: CA, RA y cadena de confianza' },
     {
       t: 'p',
       md: 'Los actores son pocos, analista, y hay que tenerlos claros. La **Certificate Authority (CA)** es quien **emite y firma** certificados; su firma es lo que da valor al documento. La **Registration Authority (RA)** es la ventanilla que **verifica la identidad** de quien pide un certificado antes de que la CA lo firme (en muchas PKIs, CA y RA son la misma entidad). Cuando están separadas, la ganancia es de seguridad: la CA, cuya clave de firma es el activo más valioso de la PKI, no trata con solicitantes ni con sus documentos; la RA hace ese trabajo de verificación sin poder firmar nada y solo le pasa solicitudes ya comprobadas, así que la CA queda mucho menos expuesta. El proceso empieza cuando la solicitante genera su par de claves y crea un **Certificate Signing Request (CSR)**: contiene su **public key** y sus datos de identidad (CN, organización, SANs) y va firmado con su private key para demostrar que la posee. **La private key nunca viaja en el CSR** ni sale de su dueña. La CA valida, firma y devuelve el certificado.',
@@ -361,6 +362,7 @@ El root ya está en el trust store del sistema; por eso la cadena "cierra".`,
           'Browsers trust the root but usually need the server to present the intermediate certificate to complete the chain; without it the issuer cannot be linked to a trusted root. The certificate is not self-signed because it came from a public CA, and a missing CRL would cause a revocation error, not an unknown-issuer warning.',
       },
     },
+    { t: 'h', text: 'Tipos de certificado y campos que debes reconocer' },
     {
       t: 'list',
       items: [
@@ -371,6 +373,7 @@ El root ya está en el trust store del sistema; por eso la cadena "cierra".`,
         '**Campos que debes reconocer** — **Subject** (a quién identifica), **Issuer** (quién lo firmó), **Validity** (not before / not after), **Public key**, **Serial number**, **Signature** de la CA y las **extensiones** (SAN, Key Usage, puntos de CRL y OCSP).',
       ],
     },
+    { t: 'h', text: 'Revocación: CRL, OCSP y OCSP stapling' },
     {
       t: 'p',
       md: 'Un certificado puede dejar de ser fiable antes de caducar: la private key se filtra, el dominio cambia de dueño, la empleada deja la empresa. Para eso existe la **revocation**. La **Certificate Revocation List (CRL)** es un fichero firmado por la CA con los números de serie revocados que el cliente descarga periódicamente; es simple pero puede estar **desactualizada** horas o días y crece con el tiempo. El **Online Certificate Status Protocol (OCSP)** permite preguntar a la CA **en tiempo real** por un certificado concreto: respuesta fresca, pero añade latencia, carga en la CA y revela a la CA qué sitios visitas. **OCSP stapling** resuelve ambos problemas: el propio servidor web obtiene periódicamente la respuesta OCSP firmada y la «grapa» al handshake TLS, así el cliente no tiene que consultar a nadie.',
@@ -401,6 +404,7 @@ El root ya está en el trust store del sistema; por eso la cadena "cierra".`,
       poster: 'videos/pki-halden-poster.png',
       transcript: 'videos/pki-halden-transcript.txt',
     },
+    { t: 'h', text: 'Key escrow y gestión de claves' },
     {
       t: 'p',
       md: 'Dos conceptos de gestión cierran la parte de PKI. **Key escrow**: una copia de la **private key** (o de la clave de cifrado) se deposita en un tercero de confianza o en un sistema controlado por la organización, de modo que se pueda **recuperar** si la usuaria pierde la clave, deja la empresa, o si hay una orden legal. Es imprescindible para claves de **cifrado** (si se pierde, se pierden los datos) y debe evitarse para claves de **firma** (si otra persona puede firmar en tu nombre, adiós non-repudiation). **Key management** es el ciclo de vida completo: generación con entropía adecuada, almacenamiento protegido, distribución, **rotation** periódica, revocación y destrucción segura. La mayor parte de los incidentes criptográficos reales no son de algoritmos rotos, sino de claves mal gestionadas: en repositorios de código, en scripts, sin rotar en años.',

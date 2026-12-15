@@ -273,6 +273,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       t: 'p',
       md: 'El **ENI** (*Esquema Nacional de Interoperabilidad*) es el **Real Decreto 4/2010**, de 8 de enero, vigente. Su **artículo 13**, «Red de comunicaciones de las Administraciones públicas españolas», dice que las administraciones usarán **preferentemente** esa red para comunicarse entre sí, conectando a ella sus redes o sus nodos de interoperabilidad, para intercambiar información y servicios y para interconectarse con las redes de las **instituciones de la Unión Europea** y de otros Estados miembros. Y añade, literalmente: «La Red SARA prestará la citada Red de comunicaciones de las Administraciones públicas españolas». Para conectarse se aplican los requisitos de la **disposición adicional primera**, que enumera las Normas Técnicas de Interoperabilidad; entre ellas, la de **requisitos de conexión** a esa red y la del **plan de direccionamiento**, cuyo fin es asignar las direcciones IP de modo que la red se administre bien y no haya direcciones duplicadas. El **artículo 14**, en la redacción que le dio el Real Decreto 203/2021, obliga a aplicar el Plan de direccionamiento e interconexión de redes en la Administración.',
     },
+    { t: 'h', text: 'La NTI de requisitos de conexión' },
     {
       t: 'p',
       md: 'La **NTI** (*Norma Técnica de Interoperabilidad*) de requisitos de conexión a la red de comunicaciones de las administraciones públicas españolas es una **Resolución de 19 de julio de 2011**, vigente y en vigor desde el 31 de julio de 2011. Fija las condiciones en que cualquier órgano de una administración, o entidad de derecho público vinculada o dependiente, accede a la Red SARA (§I.1). Su modelo de conexión tiene tres piezas:',
@@ -291,6 +292,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       title: 'El Consorcio de Arcedo y la Red SARA',
       md: 'El canon **no dice** que el Consorcio esté conectado a la Red SARA, ni con qué equipos. Lo que sí se puede decir es lo que prevé la norma: las entidades locales no tienen PAS propio, quedan asignadas al **PAS de su comunidad autónoma** (NTI §II.3). Si el Consorcio se tratara como entidad local a estos efectos, llegaría a la Red SARA a través del PAS de su comunidad autónoma, pidiéndole a ella la conexión (§II.4), y no directamente ni a través de su operador MPLS; el canon no fija ni ese encaje ni la conexión. La ficha del Portal de Administración Electrónica no lo explica: sale de la NTI. Y no hay que confundir las dos redes: la WAN MPLS une las sedes **del Consorcio**; la Red SARA une **administraciones distintas**.',
     },
+    { t: 'h', text: 'Qué norma citar y en qué estado está' },
     {
       t: 'table',
       headers: ['Norma o fuente', 'Estado', 'Qué aporta', 'El matiz'],
