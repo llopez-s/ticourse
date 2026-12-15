@@ -102,7 +102,7 @@ export const OP5_M4: Module = {
         ['**Límites citados**', 'Sin límite de objetos por dominio; grupos de hasta **250.000** miembros', '**150.000** objetos por dominio y grupos de **50.000** miembros'],
       ],
     },
-    { t: 'h', text: 'Dónde se comprueba la contraseña: PHS, PTA y federación' },
+    { t: 'h', text: 'Dónde se comprueba la contraseña (PHS, PTA, federación) y el inicio de sesión único' },
     {
       t: 'p',
       md: 'Con la **sincronización de hash de contraseñas** (PHS, *password hash synchronization*), Entra ID comprueba la contraseña él mismo. Según Microsoft, el proceso se ejecuta **cada 2 minutos**, más a menudo que la sincronización del resto de atributos. El agente pide a AD el hash **MD4** de la contraseña (`unicodePwd`), le añade una **sal de 10 bytes** por usuario y lo pasa por **PBKDF2 con 1.000 iteraciones de HMAC-SHA256**. A Entra ID viaja **el hash del hash**, nunca el MD4 original, así que lo que hay en la nube no sirve para un *pass-the-hash* contra el dominio local (lección `op5m3`). Microsoft lo dice sin rodeos: «We recommend using PHS for cloud authentication». Añade dos razones: el informe de credenciales filtradas de ID Protection necesita PHS sea cual sea el método elegido, y PHS sirve de respaldo si se configuró **antes** de un fallo del otro método.',

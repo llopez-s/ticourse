@@ -316,7 +316,7 @@ export const OP5_M5: Module = {
           'La documentación de Microsoft dice que, si aplican varias directivas, hay que cumplirlas todas («all applicable policies must be satisfied»). La opción de «basta con una» confunde las directivas con la opción «Require one of the selected controls», que funciona dentro de una sola directiva. No hay orden de creación ni prioridad de la MFA.',
       },
     },
-    { t: 'h', text: 'Desplegar sin dejar fuera a nadie' },
+    { t: 'h', text: 'Desplegar con cuidado y directivas recomendadas' },
     {
       t: 'p',
       md: 'Microsoft insiste en desplegar con cuidado, porque una directiva de bloqueo mal hecha puede dejar fuera a toda la organización. Las herramientas: el **modo solo informe** (*report-only*), en el que las directivas se evalúan pero **no se aplican**, para medir su impacto; y la herramienta **What If**, que simula un inicio de sesión y muestra qué directivas aplicarían. La red de seguridad son las **cuentas de acceso de emergencia**: al menos dos, **solo en la nube**, con el dominio `*.onmicrosoft.com`, ni federadas ni sincronizadas, con el rol Global Administrator asignado de forma activa permanente, protegidas con un método **sin contraseña y resistente al *phishing*** (una *passkey* FIDO2 o la autenticación por certificado), **excluidas** de las directivas que bloquean o restringen y probadas periódicamente, por ejemplo cada trimestre. Las directivas en solo informe no necesitan esa exclusión.',

@@ -22,7 +22,8 @@ export const complement = (title: string): Block => ({
   md: 'Actividad profesional opcional. Los datos del caso son ficticios. Estos detalles no se presentan como objetivos oficiales de certificación. Sus checkpoints no bloquean la lección ni otorgan XP; no se añaden preguntas avanzadas a simulacros, bosses o pruebas de nivel.',
 });
 
-/** Append only: existing lesson IDs, quizzes and ?block= deep links stay stable. */
+/** Append only: existing lesson IDs, quizzes and ?block= deep links stay stable.
+ * Exception (2026-12-15): 15 lessons gained section headings, so their indices moved once; see lote 7 in docs/auditoria-aprendizaje-2026-12-14.md. */
 export function expandLesson(mod: Module, additions: Record<string, LessonExpansion>): Module {
   const extra = additions[mod.id];
   return extra ? {

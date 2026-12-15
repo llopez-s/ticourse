@@ -104,6 +104,7 @@ Oficina comarcal (10.20.8.0/24)  --->  Sede central (10.20.10.0/24)
           'El LSR solo mira la etiqueta exterior: la busca, la intercambia (swap) y reenvía. La dirección IP de destino solo se consulta en el borde (LER), al clasificar el paquete; por eso el núcleo no necesita conocer las rutas de los clientes.',
       },
     },
+    { t: 'h', text: 'Unir centros de datos, SD-WAN y qué elige el Consorcio' },
     {
       t: 'p',
       md: 'Cuando lo que hay que unir son dos centros de datos, las cuentas cambian. La **fibra oscura** es fibra óptica alquilada sin equipos del operador: tú pones la electrónica en los dos extremos y decides la capacidad. Para aprovecharla se usa **DWDM** (*Dense Wavelength Division Multiplexing*): varias señales viajan a la vez por la misma fibra, cada una en una **longitud de onda** distinta, como canales independientes. La rejilla de frecuencias de DWDM está en la recomendación **UIT-T G.694.1**; su hermana menos densa, **CWDM**, en la **G.694.2**, con canales separados 20 nm. Por último, **SD-WAN** (*Software-Defined WAN*) no es un transporte más, sino una capa de control por encima de los anteriores: un controlador central decide, aplicación por aplicación, si el tráfico sale por MPLS, por Internet o por la red móvil, según el estado de cada enlace. Aquí solo la presentamos; se desarrolla en el bloque de infraestructuras.',

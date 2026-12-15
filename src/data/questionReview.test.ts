@@ -114,5 +114,5 @@ it('sends the questions of the lessons that gained headings to the right section
   expect(at('sp2m7', 'sp2m7q6')).toBe('Ataques criptográficos y de contraseña');
   expect(at('op1m5', 'op1m5q1')).toBe('MPLS: reenviar por etiquetas');
   expect(at('op2m5', 'op2m5q5')).toBe('La NTI de requisitos de conexión');
-  expect(at('op5m4', 'op5m4q3')).toBe('Dónde se comprueba la contraseña: PHS, PTA y federación');
+  expect(at('op5m4', 'op5m4q3')).toBe('Dónde se comprueba la contraseña (PHS, PTA, federación) y el inicio de sesión único');
 });
