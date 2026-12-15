@@ -555,7 +555,7 @@ const sp2m6: Module = {
       ],
       answer: 0,
       explain:
-        'The defining difference is the propagation mechanism: a virus attaches to a host file and needs someone to run it, whereas a worm spreads on its own by exploiting network services. The other options confuse viruses and worms with ransomware, rootkits and bloatware respectively.',
+        'The defining difference is the propagation mechanism: a virus attaches to a host file and needs someone to run it, whereas a worm spreads on its own by exploiting network services. Encrypting data for ransom describes ransomware, hiding in the kernel or the boot sector describes rootkits, and software preinstalled by the manufacturer is bloatware.',
     },
     {
       id: 'sp2m6q4',

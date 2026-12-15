@@ -68,6 +68,8 @@ describe('explanations never depend on the order of the options', () => {
       'Las dos primeras tientan porque parecen lógicas.',
       'The last answer is wrong for a different reason.',
       'B) y D) son registros de correo.',
+      'The other options confuse viruses and worms with ransomware, rootkits and bloatware respectively.',
+      'Las demás opciones describen, en ese orden, un cortafuegos, un proxy y un IDS.',
     ]) expect(positionRefs(text), text).not.toEqual([]);
   });
 
@@ -92,6 +94,8 @@ describe('explanations never depend on the order of the options', () => {
       'En drain se permiten las dos últimas.',
       'Cuatro puntos de acceso en fila (A, B, C, D), sin nivel en C) ni en D.',
       'La opción 4, Time Server, y la opción 121 con rutas sin clase.',
+      'Those illustrate traffic distribution and service continuity respectively.',
+      'Los PIR se ordenan por prioridad y se difunden en ese orden.',
     ]) expect(positionRefs(text), text).toEqual([]);
   });
 

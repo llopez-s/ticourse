@@ -1,12 +1,12 @@
 # Informe de la intervención del 14 y 15 de diciembre de 2026
 
-Punto de partida: commit `0916e82f`. Estado final: `main` en `defb04c8`, desplegado en <https://llopez-s.github.io/ticourse/>.
+Punto de partida: commit `0916e82f`. Estado final: `main` tras integrar las PR 263 a 267, desplegado en <https://llopez-s.github.io/ticourse/>.
 
 En todo el informe se distinguen tres cosas: **funcionamiento técnico** (lo que se ha comprobado con pruebas y navegador), **impacto observado** (lo que se ha medido) y **beneficio pedagógico esperado** (lo que la literatura y el diseño hacen razonable, sin haberlo medido con estudiantes). Ninguna prueba automática de este informe es evidencia de aprendizaje humano.
 
 ## 1. Resumen ejecutivo
 
-Cuatro PR integradas y desplegadas. Siete de los diez objetivos están completos y comprobados en producción; tres quedan parciales (revisión lección a lección, lector de pantalla real, rendimiento).
+Cinco PR integradas y desplegadas. Siete de los diez objetivos están completos y comprobados en producción; tres quedan parciales (revisión lección a lección, lector de pantalla real, rendimiento).
 
 - Ninguna explicación depende ya del orden de las opciones.
 - Las 879 preguntas de quiz explican cada opción; las 251 de GCTI llevan objetivo oficial; 454 preguntas enlazan con su apartado (antes 39).
@@ -19,16 +19,16 @@ Cuatro PR integradas y desplegadas. Siete de los diez objetivos están completos
 
 | Medida | Valor de partida | Cómo se midió |
 |---|---|---|
-| Explicaciones que nombran una opción por su posición | 33 (10 en quizzes, 23 en checkpoints) | `scripts/audit-feedback.mjs` con el detector nuevo |
+| Explicaciones que dependen del orden de las opciones | 34 (11 en quizzes, 23 en checkpoints) | `scripts/audit-feedback.mjs` con el detector nuevo; la n.º 34 la encontró el revisor de contenido |
 | Preguntas de quiz sin explicación propia por opción | 153 (81 GCTI, 66 Security+ con frase genérica, 6 Redes) | `scripts/review-worklist.mjs` |
 | Preguntas de GCTI sin objetivo | 175 de 251 | ídem |
 | Preguntas con enlace a un apartado concreto | 39 (14 GCTI, 25 Security+, 0 Redes) | ídem |
 | Examen de GCTI o Redes tras recargar | se perdía | reproducido en Chromium |
-| JavaScript descodificado en Flashcards / Glosario | 1.097.166 / 1.095.474 bytes (límite 1.100.000) | `scripts/measure-study.cjs` |
+| JavaScript descodificado en Flashcards / Glosario | 1.097.166 / 1.095.474 bytes (límite 1.100.000) | Deducido de los márgenes que daba el encargo (2.834 y 4.526); no lo medí yo sobre `0916e82f` |
 
 ## 3. Problemas reproducidos
 
-1. Explicaciones del tipo «la primera opción…» mostradas con las opciones barajadas (los nueve casos descritos y 24 más).
+1. Explicaciones del tipo «la primera opción…» mostradas con las opciones barajadas (los nueve casos descritos y 25 más).
 2. Recargar la página durante un simulacro de GCTI o Redes y ENS lo descartaba sin aviso.
 3. Al fallar una pregunta, el motivo de la opción elegida solo aparecía en el resumen final, plegado.
 4. «Repasar» llevaba al principio de la lección y sacaba al alumno de la corrección.
@@ -38,7 +38,7 @@ Cuatro PR integradas y desplegadas. Siete de los diez objetivos están completos
 
 | N.º | Objetivo | Qué se hizo | PR |
 |---|---|---|---|
-| 1 | Explicaciones independientes del orden | 33 textos reescritos; detector compartido en español e inglés; prueba que recorre todos los bancos | 263 |
+| 1 | Explicaciones independientes del orden | 34 textos reescritos; detector compartido en español e inglés, ampliado a listas «respectively / en ese orden»; prueba que recorre todos los bancos | 263, 267 |
 | 2 | Calidad de las preguntas pendientes | 153 preguntas con explicación propia por opción, escritas leyendo su lección; revisión independiente | 265 |
 | 3 | Pregunta ↔ objetivo ↔ apartado | 175 objetivos GCTI; 415 enlaces nuevos por texto de encabezado; apertura en otra pestaña con el apartado resaltado | 265 |
 | 4 | Sesión de estudio | «Tu sesión de hoy» con 5, 10, 20 o 30 minutos, motivo, saltar pasos y modo examen | 265 |
@@ -65,7 +65,7 @@ Todo lo de esta sección es **esperado**, no medido.
 
 | Medida | Antes | Después |
 |---|---|---|
-| Explicaciones dependientes de la posición | 33 | 0 |
+| Explicaciones dependientes del orden | 34 | 0 conocidas |
 | Preguntas sin explicación propia por opción | 153 | 0 |
 | Preguntas de GCTI sin objetivo | 175 | 0 |
 | Preguntas con enlace a apartado | 39 | 454 |
@@ -137,8 +137,8 @@ JavaScript descodificado en la primera carga de cada ruta (`scripts/measure-stud
 
 | Ruta | Antes | Después | Límite |
 |---|---|---|---|
-| Flashcards | 1.097.166 | 1.098.919 | 1.100.000 |
-| Glosario | 1.095.474 | 1.096.013 | 1.100.000 |
+| Flashcards | 1.097.166 (según el encargo) | 1.098.919 | 1.100.000 |
+| Glosario | 1.095.474 (según el encargo) | 1.096.013 | 1.100.000 |
 | Quiz op1m1 | — | 457.794 | 500.000 |
 | Quiz s3m5 | — | 459.459 | 500.000 |
 
@@ -148,7 +148,7 @@ El primer intento de la sesión de estudio superó el límite de Flashcards (1.1
 
 - **Automática:** `scripts/check-study-surfaces.cjs` comprueba en las pantallas nuevas que no hay desbordamiento horizontal, que cada control tiene nombre, que mide al menos 44 px de alto y que nada lo tapa (`elementFromPoint`); que el apartado de destino recibe el foco y no queda bajo la cabecera fija. 24 de 24 en local y en producción.
 - **Semántica revisada a mano en el código:** botones de tiempo con `aria-pressed`, índice dentro de `nav` con nombre, texto «se abre en otra pestaña» para lectores de pantalla, idioma marcado en los textos en inglés.
-- **No hecho:** prueba con un lector de pantalla real (NVDA, VoiceOver, TalkBack) y navegación completa solo con teclado por una persona. No se afirma conformidad con WCAG.
+- **No realizada:** prueba con un lector de pantalla real (NVDA, VoiceOver, TalkBack) y navegación completa solo con teclado por una persona. No la intenté: exige escuchar la salida de voz en el equipo de la autora y decidí no tomar el control de su escritorio. No se afirma conformidad con WCAG.
 
 ## 15. Capturas representativas
 
@@ -175,12 +175,13 @@ Tomadas en producción con perfil vacío, itinerario Redes y ENS, a 1366 y 390 p
 | [#264](https://github.com/llopez-s/ticourse/pull/264) | `9efb1333` | 49368952415, correcto |
 | [#265](https://github.com/llopez-s/ticourse/pull/265) | `ab7879e1` | 49372398885, correcto |
 | [#266](https://github.com/llopez-s/ticourse/pull/266) | `defb04c8` | 49379583547, correcto |
+| [#267](https://github.com/llopez-s/ticourse/pull/267) | este informe y el último arreglo | ver la PR |
 
 Producción: <https://llopez-s.github.io/ticourse/>. Detalle por lote: `docs/auditoria-aprendizaje-2026-12-14.md`.
 
 ## 18. Verificación de integridad audiovisual
 
-Los árboles de git tienen el mismo hash en `0916e82f` y en `main`:
+Los árboles de git tienen el mismo hash en `0916e82f` y en la rama de esta última PR (comprobado de nuevo tras integrar la 266):
 
 | Carpeta | Hash |
 |---|---|
@@ -188,13 +189,13 @@ Los árboles de git tienen el mismo hash en `0916e82f` y en `main`:
 | `video` | `5d9e818348b9a651570474cc2cef27c75194f1cb` |
 | `public/labs` | `9b47f920b9ce08ab4685d0b2b5988f5803865479` |
 
-Un hash de árbol idéntico implica que ningún archivo de esas carpetas ha cambiado.
+Un hash de árbol idéntico implica que ningún archivo versionado de esas carpetas ha cambiado. No cubre los archivos ignorados por git (por ejemplo, los MP4 de `video/*/out/`), que esta intervención tampoco ha tocado.
 
 ## 19. Riesgos y limitaciones
 
 - **Presupuesto de Flashcards casi agotado** (1.081 bytes). Cualquier añadido al arranque común romperá la medición.
 - **Objetivos GCTI de s2 a s5** asignados por la tabla general del mapa, no por guion de lección. Hay casos discutibles (s5m5q1–q6, todo s2m2, entre otros) listados en la auditoría.
-- **Dudas de contenido sin resolver**, porque cambiar una clave exige evidencia: pistas de forma en diez preguntas de Security+; «rogue AP» definido de dos maneras (sp2m7q3 y sp2m2q4); sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico; cuatro `explain` antiguos hablan de «las otras opciones»; op3m4q8 casi duplica op3m3q5.
+- **Dudas de contenido sin resolver**, porque cambiar una clave exige evidencia: pistas de forma en diez preguntas de Security+; «rogue AP» definido de dos maneras (sp2m7q3 y sp2m2q4); sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico; tres `explain` antiguos hablan de «las otras opciones» sin enumerarlas, lo que no confunde al barajar (sp2m5q4, s2m5q9, op1m3q7); op3m4q8 casi duplica op3m3q5.
 - **Abrir el repaso en otra pestaña** conserva la corrección, pero en móvil obliga a cambiar de pestaña para volver.
 - **Las preferencias de sesión y de tarjetas no se borran con «Resetear progreso»**; son ajustes, no progreso.
 - **Nada de esto está validado con estudiantes.**
@@ -222,5 +223,5 @@ Un hash de árbol idéntico implica que ningún archivo de esas carpetas ha camb
 | 6 | Repaso espaciado y comprensión | Completado y verificado en producción; pendiente de validación con usuarios reales |
 | 7 | Recuperación de exámenes | Completado y verificado en producción |
 | 8 | Experiencia dentro de la lección | Parcialmente completado (índice hecho; revisión lección a lección sin hacer) |
-| 9 | Accesibilidad y móvil | Parcialmente completado (automático hecho; lector de pantalla real, bloqueado en este entorno) |
+| 9 | Accesibilidad y móvil | Parcialmente completado (automático hecho; lector de pantalla real no realizado) |
 | 10 | Rendimiento y fiabilidad | Parcialmente completado (medido y dentro de límites; sin optimización) |
