@@ -118,7 +118,7 @@ const sp3m5: Module = {
           'With 802.1X the switch port stays unauthorised until the device proves its identity to the RADIUS server, so no DHCP lease and no network access are granted first. The reverse proxy only mediates inbound connections to published applications and does nothing about a device already attached to an internal port.',
       },
     },
-    { t: 'h', text: 'Comunicación segura: VPN, TLS/IPSec, SD-WAN y SASE' },
+    { t: 'h', text: 'Comunicación segura: tipos de VPN y full o split tunnel' },
     {
       t: 'p',
       md: 'Una **VPN** crea un túnel cifrado sobre una red que no controlas. El examen distingue dos formas y siempre te da la pista en el escenario. La **site-to-site VPN** se establece **una sola vez entre dos gateways** —la sede y la terminal de contenedores— y cifra el tráfico de forma transparente: los equipos de cada lado no instalan nada ni saben que existe. La **remote access VPN** la levanta una persona desde su portátil con un cliente, y sirve para teletrabajo o para una técnica de mantenimiento en un hotel. Dentro de la remote access hay una decisión que cae mucho: **full tunnel** frente a **split tunnel**. En **full tunnel** todo el tráfico del equipo entra en el túnel, incluida la navegación general, así que pasa por el filtrado web, el **DLP** y los registros de la organización; el precio es más latencia y más ancho de banda consumido en la sede. En **split tunnel** solo se encamina por el túnel lo dirigido a las redes corporativas y el resto sale directo a Internet: rinde mejor y descarga el gateway, pero ese tráfico **no se inspecciona ni se registra** y el portátil queda haciendo de puente entre una sesión de Internet sin vigilancia y la red interna.',
