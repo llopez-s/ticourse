@@ -347,7 +347,9 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   and brand/cert names (CompTIA, GIAC, SANS).
 - **Practical curriculum (2026-10-19).** Thirteen existing lessons append typed blocks
   from `data/practical/` through `withPracticalExpansion` in `tracks.ts`. Original
-  block indices and lesson/question/lab IDs stay stable. New totals: GCTI 109 cards /
+  block indices and lesson/question/lab IDs stay stable (one exception: on 2026-12-15, 15 lessons gained section
+  headings, which shifted their indices once; reading places follow by fingerprint, see «Lote 7» in
+  `docs/auditoria-aprendizaje-2026-12-14.md`). New totals: GCTI 109 cards /
   119 glossary entries; Security+ 168 cards / 250 entries, 135 base checkpoints plus
   2 optional. Twenty-one professional checks across tracks use `CheckQ.optional`:
   excluded from lesson completion and XP, never added to exam/placement pools.

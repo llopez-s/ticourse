@@ -8,6 +8,7 @@ export const NETWORK_EXPANSIONS: Record<string, LessonExpansion> = {
       'Complementario: escribir y probar un local.rules sobre una captura sintética, con falsos positivos, falsos negativos, bloqueo en línea y una excepción documentada',
     ],
     blocks: [
+      h('Ampliación · Suricata: firmas de red en la práctica'),
       complement('Suricata: firmas de red en la práctica'),
       p('**Suricata** es un motor de detección de red de código abierto (licencia GPLv2, mantenido por la OISF). Lee tráfico, reconstruye flujos, identifica el protocolo de aplicación —HTTP, DNS, TLS, SMB…— y compara lo que ve con un conjunto de **reglas**. Es la versión concreta de lo que el objetivo 4.5 llama detección por **signatures**: cada regla describe un patrón conocido. El examen no pregunta por Suricata ni por su sintaxis; esta ampliación sirve para que «IDS», «IPS», «inline» y «firma» dejen de ser palabras y se conviertan en algo que puedes leer en un log.'),
       table(['Pregunta del examen', 'Cómo se ve en Suricata'], [

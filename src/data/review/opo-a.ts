@@ -105,7 +105,7 @@ export const OPO_A_REVIEW: ReviewOverlay = {
     heading: 'Redundancia de la puerta de enlace: VRRP y HSRP',
   },
   op1m5q1: {
-    heading: 'WAN: cuatro maneras de unir sedes',
+    heading: 'MPLS: reenviar por etiquetas',
   },
   op1m5q2: {
     heading: 'WAN: cuatro maneras de unir sedes',
@@ -234,7 +234,7 @@ export const OPO_A_REVIEW: ReviewOverlay = {
     heading: 'Base legal: el artículo 13 del Esquema Nacional de Interoperabilidad',
   },
   op2m5q5: {
-    heading: 'Base legal: el artículo 13 del Esquema Nacional de Interoperabilidad',
+    heading: 'La NTI de requisitos de conexión',
   },
   op2m5q6: {
     heading: 'Cuando se quiere capa 2 entre sitios: VPLS y EVPN',

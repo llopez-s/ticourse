@@ -208,7 +208,7 @@ Un hash de árbol idéntico implica que ningún archivo versionado de esas carpe
 3. Guion por lección de los objetivos GCTI de s2 a s5, y revisar las asignaciones discutibles.
 4. Prueba con lector de pantalla real y recorrido de teclado.
 5. Averiguar con una traza (`STUDY_TRACE=1`) dónde se van los 3,6 s que tarda el Glosario en estar listo; el peso ya no es la causa.
-6. Revisión lección a lección: 29 lecciones tienen menos de cuatro encabezados y tres no tienen ninguno.
+6. Revisión lección a lección: quedan lecciones con menos de cuatro encabezados (eran 29 antes de la tercera tanda, que añadió encabezados a 15) y tres no tienen ninguno.
 7. Comprobar en navegador la sesión de estudio con perfiles con historial.
 8. Validación con estudiantes reales: si la sesión propuesta se sigue, y si los fallos se recuerdan a los pocos días.
 
@@ -223,7 +223,7 @@ Un hash de árbol idéntico implica que ningún archivo versionado de esas carpe
 | 5 | Diagnóstico de conocimientos | Completado y verificado en producción, por lección; por concepto, pendiente de decisión |
 | 6 | Repaso espaciado y comprensión | Completado y verificado en producción; pendiente de validación con usuarios reales |
 | 7 | Recuperación de exámenes | Completado y verificado en producción |
-| 8 | Experiencia dentro de la lección | Parcialmente completado: auditadas las 110, línea de lectura e índice hechos; partir párrafos e insertar encabezados, pendiente de decisión |
+| 8 | Experiencia dentro de la lección | Parcialmente completado: auditadas las 110, línea de lectura e índice hechos; encabezados insertados en 15 lecciones (tercera tanda); partir párrafos, pendiente de decisión |
 | 9 | Accesibilidad y móvil | Parcialmente completado: móvil, teclado y árbol accesible comprobados con recorridos automáticos; lector de pantalla real no realizado |
 | 10 | Rendimiento y fiabilidad | Parcialmente completado: Flashcards y Glosario pesan entre un 27 % y un 58 % menos según el itinerario; el tiempo de carga medido no cambia y no se ha trabajado la fiabilidad |
 
@@ -235,7 +235,7 @@ Detalle y tablas en el «Lote 6» de `docs/auditoria-aprendizaje-2026-12-14.md`.
 - *Técnico:* `scripts/audit-lessons.mjs` mide la forma de las 110 lecciones. La prosa se limita a 60ch y el índice de apartados aparece desde tres encabezados (94 lecciones).
 - *Observado:* 76 lecciones tienen párrafos de más de 150 palabras y 14 tienen tramos de más de 900 palabras sin encabezado. La línea de lectura en escritorio baja de 101 a 82 caracteres.
 - *Esperado:* líneas de unos 80 caracteres se leen con menos esfuerzo que las de 100; no se ha medido con lectores.
-- *Pendiente de decisión:* partir párrafos e insertar encabezados cambia el contenido y desplaza índices de bloque; se propone hacerlo por lecciones empezando por las 14 señaladas.
+- *Pendiente de decisión:* partir párrafos cambia el contenido. Los encabezados se insertaron en la tercera tanda (abajo) en 13 de las 14 lecciones señaladas.
 
 **Objetivo 9, accesibilidad.**
 - *Técnico:* `scripts/check-keyboard.cjs` completa el recorrido sin ratón en los tres itinerarios y revisa la estructura que usa un lector de pantalla.
@@ -248,3 +248,12 @@ Detalle y tablas en el «Lote 6» de `docs/auditoria-aprendizaje-2026-12-14.md`.
 - *Esperado:* menos datos móviles y menos memoria; la ganancia de tiempo en redes lentas no se ha medido.
 
 Estas cifras salen de la compilación local. En producción se repiten los recorridos de teclado, pantallas y exámenes y se comprueba que cada itinerario pide solo su fragmento; el resultado queda anotado en la PR 268.
+
+## Tercera tanda (15 de diciembre): encabezados en las lecciones largas
+
+Aprobada por la autora («Sí, empézalo»). Detalle en el lote 7 de `docs/auditoria-aprendizaje-2026-12-14.md`.
+
+- *Técnico:* 20 encabezados en 15 lecciones (13 de las 14 señaladas, más `sp1m7` y `op1m5`), sin tocar ningún otro bloque. Un enlace posicional de Security+ ajustado y cuatro preguntas de Redes reapuntadas al apartado nuevo.
+- *Observado:* lecciones con un tramo de más de 900 palabras sin encabezado, de 14 a 2 (`sp3m7`, 912; `sp4m4`, 902); con más de 1.500 palabras y menos de cuatro encabezados, de 5 a 0. Los 3.081 puntos de lectura posibles de antes del cambio se siguen encontrando.
+- *Esperado:* el índice «En esta lección» y los enlaces de repaso llevan a apartados más cortos; no se ha medido con lectores.
+- *Limitación:* un enlace `?block=N` guardado a mano en esas lecciones puede caer unos bloques antes.

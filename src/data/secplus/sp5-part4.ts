@@ -441,6 +441,7 @@ const sp5m8: Module = {
         '**Revisar el programa** con cada incidente, hallazgo o cambio del entorno, retirando el contenido que ya no corresponde al riesgo y añadiendo el que sí.',
       ],
     },
+    { t: 'h', text: 'Métricas: report rate frente a click rate' },
     {
       t: 'p',
       md: 'Sobre las métricas conviene ser explícita, porque es donde más programas se estropean. El **click rate** es la métrica intuitiva y la que la dirección pide, pero es ruidosa —depende muchísimo de lo bueno que sea el señuelo— y sobre todo es la que empuja al castigo. La métrica que de verdad predice si vas a enterarte de un ataque real es el **report rate**: qué porcentaje de la plantilla avisa, y en cuánto tiempo. Un puerto donde el 45 % reporta el señuelo en los primeros diez minutos detecta una campaña real antes que cualquier sandbox. Añade la **cobertura** de la formación y la **repetición**: CompTIA distingue el **reporting and monitoring inicial** —la línea base y el registro de quién ha hecho qué al incorporarse— del **recurrente**, que es el que mantiene vivo el programa y alimenta las revisiones. Y guarda esta frase para el examen: la concienciación es un **control recurrente**, con dueño, calendario y evidencia, no un trámite que se firma el primer día y se olvida.',

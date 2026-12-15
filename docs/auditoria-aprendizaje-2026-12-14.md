@@ -143,7 +143,7 @@ Qué se ha hecho con ello:
 
 - La prosa de las lecciones (párrafos, listas y citas) se limita a 60ch. Medido en sp4m5: de 101 a 82 caracteres por línea a 1366 y 1920 px; en móvil no cambia (49). Tablas, código y avisos conservan el ancho completo.
 - El índice «En esta lección» aparece desde tres apartados: 94 lecciones en lugar de 81.
-- **No se ha hecho:** partir párrafos ni insertar encabezados. Insertar un bloque desplaza los índices que usan los enlaces `?block=`, el punto de lectura guardado y 25 enlaces de Security+; hay que hacerlo lección a lección y con criterio de la autora. Las duraciones declaradas no se han tocado: en las dos que se miraron (s4m1 y s4m2) la lección lleva un vídeo que el estimador no cuenta; las otras diez no se han investigado.
+- **No se hizo en este lote** (los encabezados llegan en el lote 7): partir párrafos ni insertar encabezados. Insertar un bloque desplaza los índices que usan los enlaces `?block=`, el punto de lectura guardado y 25 enlaces de Security+; hay que hacerlo lección a lección y con criterio de la autora. Las duraciones declaradas no se han tocado: en las dos que se miraron (s4m1 y s4m2) la lección lleva un vídeo que el estimador no cuenta; las otras diez no se han investigado.
 
 **Teclado y árbol accesible** (`scripts/check-keyboard.cjs`): recorre panel, lección, quiz, perfil y tarjetas sin ratón, en los tres itinerarios a 1366 y 390 px. Comprueba enlace de salto, nombre y foco visible de cada parada, que nada enfocado quede fuera de pantalla o bajo la cabecera, estado expuesto de la opción elegida, anuncio del veredicto, una sola región principal, un solo `h1`, niveles de encabezado sin saltos y campos con etiqueta.
 
@@ -163,3 +163,44 @@ Qué se ha hecho con ello:
 | Glosario, mediana hasta lista | 3.608 ms | 3.613 ms |
 
 En Redes el peso baja un 45 %; el tiempo hasta estar lista no cambia de forma apreciable con la red simulada del script (50 ms de latencia). Medido aparte en Flashcards sobre la misma compilación: GCTI 462.516 bytes descodificados (−58 %) y Security+ 802.406 (−27 %), que es el peor caso. Si la descarga del fragmento falla, la página muestra «No se pudo abrir esta página» con «Recargar la página», y al recargar se recupera (probado cortando la petición en Flashcards y en Glosario). El límite de la medición pasa de 1.100.000 a 700.000 para Redes, de modo que el margen deja de ser de 1.081 bytes y pasa a unos 93.000.
+
+## Lote 7 · Encabezados en las lecciones con tramos largos (15 de diciembre)
+
+**Qué se ha hecho.** 20 encabezados nuevos en 15 lecciones: 13 de las 14 con un tramo de más de 900 palabras sin encabezado (en `sp4m4` no había un cambio de tema donde ponerlo) y, además, `sp1m7` y `op1m5`, que estaban en la lista de «más de 1.500 palabras con menos de cuatro encabezados» y no en la de las 14. Solo se añaden bloques `h`; ningún párrafo, tabla, checkpoint, pregunta ni clave cambia.
+
+| Lección | Encabezado nuevo |
+|---|---|
+| sp1m7 | Quién es quién: CA, RA y cadena de confianza · Tipos de certificado y campos que debes reconocer · Revocación: CRL, OCSP y OCSP stapling · Key escrow y gestión de claves |
+| sp2m7 | Ataques de aplicación |
+| sp3m5 | Protocolos de túnel, SD-WAN y SASE |
+| sp3m7 | Backups, energía y activación del plan |
+| sp4m1 | Nube, móviles y sistemas que no se pueden parchear |
+| sp4m3 | Retención de datos: el cierre del ciclo de vida |
+| sp4m5 | Validar y reportar: cuándo se cierra un hallazgo |
+| sp4m7 | Ampliación · Suricata: firmas de red en la práctica |
+| sp4m8 | Ampliación · Microsoft 365 y Microsoft Graph |
+| sp4m11 | Escaneos, informes, paneles y capturas de paquetes |
+| sp5m8 | Métricas: report rate frente a click rate |
+| op1m5 | MPLS: reenviar por etiquetas · Unir centros de datos, SD-WAN y qué elige el Consorcio |
+| op2m5 | La NTI de requisitos de conexión · Qué norma citar y en qué estado está |
+| op5m4 | Dónde se comprueba la contraseña (PHS, PTA, federación) y el inicio de sesión único |
+| op5m5 | Desplegar con cuidado y directivas recomendadas |
+
+Los dos de `sp4m7` y `sp4m8` van delante del aviso «Ampliación práctica complementaria» y llevan «Ampliación ·» para que no parezcan temario oficial.
+
+**Criterio.** Un encabezado solo donde el texto ya cambiaba de tema, y con un título que cubra todo lo que queda debajo hasta el siguiente. No se ha puesto ninguno delante de un párrafo que continúa el anterior («Y ahí empieza…», «Segundo,»), de la frase que presenta un vídeo ni del cierre de la lección.
+
+**Resultado medido** (`scripts/audit-lessons.mjs`): los tramos de más de 900 palabras sin encabezado pasan de 14 lecciones a 2, y las lecciones de más de 1.500 palabras con menos de cuatro encabezados, de 5 a 0. Quedan `sp3m7` (912 palabras) y `sp4m4` (902): bajar de 900 exigiría partir un párrafo o poner un título de relleno delante de la nota de examen, y no se ha hecho. Los párrafos de más de 150 palabras siguen igual (76 lecciones).
+
+**Lo que dependía de la posición de los bloques.**
+- *Punto de lectura guardado:* se localiza por la huella del bloque, no por su número. Comprobado con los 3.081 bloques de las 110 lecciones de antes del cambio: todos se encuentran en la lección nueva en el mismo bloque (231 han cambiado de número).
+- *Checkpoints:* el contador vive en memoria mientras se lee; no se guarda nada por posición.
+- *Cuaderno de errores:* guarda el identificador de la pregunta; el enlace se calcula al mostrarlo.
+- *Enlaces de repaso:* los de GCTI y Redes van por texto de encabezado y se recalculan. El único posicional de estas lecciones (`sp2m7q6`) pasa del bloque 9 al 10 y sigue en «Ataques criptográficos y de contraseña». Cuatro preguntas de Redes apuntan ahora al apartado nuevo, más preciso: `op1m5q1`, `op2m5q5`, `op5m4q2` y `op5m4q3`.
+- *Lo que sí cambia:* un enlace `?block=N` que alguien hubiera guardado a mano en estas 15 lecciones puede caer uno a cuatro bloques antes. La garantía de «índices estables» de las ampliaciones prácticas deja de valer para ellas a partir de este lote.
+
+**Comprobaciones.** Comparación bloque a bloque de las 110 lecciones antes y después (quitando los encabezados nuevos, la secuencia es idéntica; ningún encabezado repetido en una lección); dos pruebas nuevas en `questionReview.test.ts`; 70 ficheros, 943 pruebas; compilación; en Chromium a 1366 y 390 px, índice «En esta lección» y salto al apartado en cinco lecciones, sin desbordamiento ni errores de página; `check-study-surfaces.cjs` y `check-keyboard.cjs` sin hallazgos. Captura: `docs/auditoria-2026-12-14/09-encabezados-sp1m7.png`.
+
+**Para la autora.** Tres encabezados que ya existían prometen ahora más de lo que cubren, porque parte de su contenido ha pasado al apartado nuevo: `sp3m5` «Comunicación segura: VPN, TLS/IPSec, SD-WAN y SASE», `sp3m7` «Pruebas, backups y energía» y `op5m4` «Identidad híbrida: copiar las cuentas y decidir dónde se comprueba la contraseña». No se han renombrado porque eso es editar bloques existentes.
+
+**No demostrado.** Que los encabezados mejoren la comprensión o la retención: solo se ha medido la forma de las lecciones.

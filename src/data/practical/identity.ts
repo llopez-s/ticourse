@@ -26,6 +26,7 @@ export const IDENTITY_EXPANSIONS: Record<string, LessonExpansion> = {
         'MFA automatically grants administrator permissions', 'Authentication establishes identity; authorization still limits actions',
         'An ID token grants access to every API', 'A refresh token is the user’s password',
       ], 1, 'MFA refuerza la autenticación; los permisos siguen determinando las acciones permitidas. No concede administración. El ID token informa a la aplicación sobre el inicio de sesión, y un refresh token es una credencial distinta de la contraseña.', false),
+      h('Ampliación · Microsoft 365 y Microsoft Graph'),
       complement('Microsoft 365 y Microsoft Graph'),
       p('**Microsoft Graph** es la API que permite a aplicaciones autorizadas trabajar con recursos de Microsoft 365. En este ejemplo ficticio, Ana usa **Resumen del turno**, una aplicación que muestra asuntos de su correo laboral. **Microsoft Entra ID** actúa como proveedor de identidad y servidor de autorización. El **buzón** es el recurso al que se accede a través de Graph. Son responsabilidades distintas, aunque varias pertenezcan al mismo proveedor.'),
       table(['Participante', 'Responsabilidad en el caso'], [

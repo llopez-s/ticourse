@@ -96,3 +96,23 @@ it.each([
   expect(mod.blocks[target.block]).toMatchObject({ t: 'h', text: expect.stringContaining(topic) });
   expect(target.videoId).toBe(videoId);
 });
+
+it('keeps heading text unique inside each lesson and every positional target on a heading', () => {
+  for (const track of Object.values(TRACKS)) for (const mod of track.modules) {
+    const headings = mod.blocks.flatMap(b => b.t === 'h' ? [b.text] : []);
+    expect(headings.filter((h, i) => headings.indexOf(h) !== i), mod.id).toEqual([]);
+    for (const q of mod.quiz) if (q.reviewTarget) expect(mod.blocks[q.reviewTarget.block]?.t, q.id).toBe('h');
+  }
+});
+
+it('sends the questions of the lessons that gained headings to the right section', () => {
+  const at = (lesson: string, question: string) => {
+    const mod = Object.values(TRACKS).flatMap(t => t.modules).find(m => m.id === lesson)!;
+    const block = mod.blocks[mod.quiz.find(q => q.id === question)!.reviewTarget!.block];
+    return block.t === 'h' ? block.text : null;
+  };
+  expect(at('sp2m7', 'sp2m7q6')).toBe('Ataques criptográficos y de contraseña');
+  expect(at('op1m5', 'op1m5q1')).toBe('MPLS: reenviar por etiquetas');
+  expect(at('op2m5', 'op2m5q5')).toBe('La NTI de requisitos de conexión');
+  expect(at('op5m4', 'op5m4q3')).toBe('Dónde se comprueba la contraseña (PHS, PTA, federación) y el inicio de sesión único');
+});

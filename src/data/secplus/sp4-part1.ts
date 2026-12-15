@@ -61,6 +61,7 @@ const sp4m1: Module = {
           'The two findings are cleartext management with default credentials and unnecessary open ports, so encrypted management plus new credentials and disabling the unused ports fixes exactly what was found. Scheduling scans is the plausible distractor because scanning is good practice, but a scan only tells you again what you already know; it does not remove the exposure.',
       },
     },
+    { t: 'h', text: 'Nube, móviles y sistemas que no se pueden parchear' },
     {
       t: 'p',
       md: 'La **cloud infrastructure** se endurece en la consola, no en la máquina: **IAM de mínimo privilegio** (roles en vez de claves de larga vida, MFA en las cuentas privilegiadas), **registro habilitado en todas las regiones y cuentas**, **ningún almacenamiento público** salvo decisión expresa y documentada, cifrado activado y grupos de seguridad revisados. Los **mobile devices** se endurecen a través del **MDM**: inscripción obligatoria, cifrado y bloqueo de pantalla forzados por política, borrado remoto disponible, detección de **jailbreak/root** y separación entre datos corporativos y personales. La regla operativa que atraviesa los tres casos es la misma: si el sistema puede inscribirse en una consola de gestión, el baseline se **impone** desde ahí; si no puede, hay que compensarlo con la red.',

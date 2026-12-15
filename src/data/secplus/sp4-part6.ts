@@ -158,6 +158,7 @@ VERIFICACION DE INTEGRIDAD
         ],
       ],
     },
+    { t: 'h', text: 'Escaneos, informes, paneles y capturas de paquetes' },
     {
       t: 'p',
       md: 'Las cuatro últimas fuentes del objetivo 4.9 merecen un matiz. Los **vulnerability scans** son también evidencia histórica: un escaneo de hace tres semanas puede demostrar que la vulnerabilidad explotada ya estaba señalada y sin corregir, lo que cambia la conversación sobre responsabilidad. Los **automated reports** y los **dashboards** son **capas de presentación**: agregan y resumen para que la tendencia sea visible y para que la dirección o la auditoría reciban algo digerible, pero **no son la evidencia**; en una investigación sirven para orientar la búsqueda, nunca para sustituir el log de origen del que salieron. Y los **packet captures** son el extremo opuesto: contenido completo, por lo que responden a preguntas que ninguna otra fuente puede responder, a cambio de tres limitaciones que el examen adora —solo existen **si alguien estaba capturando** en ese punto en ese momento, ocupan un volumen enorme que obliga a retenciones cortas, y frente a tráfico **cifrado** te devuelven de nuevo solo metadatos—. Sobre todo ello planea un requisito transversal: sin **sincronización horaria** (NTP) y sin una **retención** suficiente, la correlación entre fuentes se vuelve imposible, y la mejor evidencia del mundo no sirve si el log que la confirmaba rotó hace nueve días.',
