@@ -76,7 +76,7 @@ export default function ModulePage({ mod, content }: { mod: CatalogModule; conte
             </ul>
           </Panel>
 
-          {headings.length >= 4 && (
+          {headings.length >= 3 && (
             <details className="mb-6 rounded-xl border border-ink-700 bg-ink-900 px-4" data-lesson-contents>
               <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-slate-100">
                 En esta lección · {headings.length} apartados

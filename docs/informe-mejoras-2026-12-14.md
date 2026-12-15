@@ -6,7 +6,7 @@ En todo el informe se distinguen tres cosas: **funcionamiento técnico** (lo que
 
 ## 1. Resumen ejecutivo
 
-Cinco PR integradas y desplegadas. Siete de los diez objetivos están completos y comprobados en producción; tres quedan parciales (revisión lección a lección, lector de pantalla real, rendimiento).
+Cinco PR integradas y desplegadas. Siete de los diez objetivos están completos y comprobados en producción; tres quedan parciales (el contenido de las lecciones, que necesita a la autora; la prueba con lector de pantalla real; y el rendimiento, donde bajó el peso pero no el tiempo de carga). La sección «Segunda tanda» al final recoge el trabajo del 15 de diciembre sobre los objetivos 8, 9 y 10.
 
 - Ninguna explicación depende ya del orden de las opciones.
 - Las 879 preguntas de quiz explican cada opción; las 251 de GCTI llevan objetivo oficial; 454 preguntas enlazan con su apartado (antes 39).
@@ -142,7 +142,7 @@ JavaScript descodificado en la primera carga de cada ruta (`scripts/measure-stud
 | Quiz op1m1 | — | 457.794 | 500.000 |
 | Quiz s3m5 | — | 459.459 | 500.000 |
 
-El primer intento de la sesión de estudio superó el límite de Flashcards (1.111.163); se resolvió cargándola aparte. El margen de Flashcards baja de 2.834 a 1.081 bytes. No se han medido tiempos de carga ni de interacción antes y después, así que no se afirma ninguna mejora de velocidad.
+El primer intento de la sesión de estudio superó el límite de Flashcards (1.111.163); se resolvió cargándola aparte. Tras las cuatro primeras PR el margen de Flashcards bajó de 2.834 a 1.081 bytes. En la segunda tanda (PR 268) se separaron tarjetas y glosario por itinerario y se midieron tiempos; las cifras están en «Segunda tanda».
 
 ## 14. Accesibilidad automática y manual
 
@@ -175,7 +175,8 @@ Tomadas en producción con perfil vacío, itinerario Redes y ENS, a 1366 y 390 p
 | [#264](https://github.com/llopez-s/ticourse/pull/264) | `9efb1333` | 49368952415, correcto |
 | [#265](https://github.com/llopez-s/ticourse/pull/265) | `ab7879e1` | 49372398885, correcto |
 | [#266](https://github.com/llopez-s/ticourse/pull/266) | `defb04c8` | 49379583547, correcto |
-| [#267](https://github.com/llopez-s/ticourse/pull/267) | este informe y el último arreglo | ver la PR |
+| [#267](https://github.com/llopez-s/ticourse/pull/267) | `c8c6503b` | 49501556040, correcto |
+| [#268](https://github.com/llopez-s/ticourse/pull/268) | segunda tanda | ver la PR |
 
 Producción: <https://llopez-s.github.io/ticourse/>. Detalle por lote: `docs/auditoria-aprendizaje-2026-12-14.md`.
 
@@ -193,7 +194,7 @@ Un hash de árbol idéntico implica que ningún archivo versionado de esas carpe
 
 ## 19. Riesgos y limitaciones
 
-- **Presupuesto de Flashcards casi agotado** (1.081 bytes). Cualquier añadido al arranque común romperá la medición.
+- **Presupuesto de Flashcards:** resuelto el 15 de diciembre (ver «Segunda tanda»); el margen pasa de 1.081 a unos 93.000 bytes.
 - **Objetivos GCTI de s2 a s5** asignados por la tabla general del mapa, no por guion de lección. Hay casos discutibles (s5m5q1–q6, todo s2m2, entre otros) listados en la auditoría.
 - **Dudas de contenido sin resolver**, porque cambiar una clave exige evidencia: pistas de forma en diez preguntas de Security+; «rogue AP» definido de dos maneras (sp2m7q3 y sp2m2q4); sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico; tres `explain` antiguos hablan de «las otras opciones» sin enumerarlas, lo que no confunde al barajar (sp2m5q4, s2m5q9, op1m3q7); op3m4q8 casi duplica op3m3q5.
 - **Abrir el repaso en otra pestaña** conserva la corrección, pero en móvil obliga a cambiar de pestaña para volver.
@@ -206,7 +207,7 @@ Un hash de árbol idéntico implica que ningún archivo versionado de esas carpe
 2. Enlaces a apartado en Security+ sp1, sp3 y sp5 (0 de 163) y el resto de sp2 y sp4.
 3. Guion por lección de los objetivos GCTI de s2 a s5, y revisar las asignaciones discutibles.
 4. Prueba con lector de pantalla real y recorrido de teclado.
-5. Ganar margen en Flashcards y Glosario; la vía más clara es cargar el panel de mando aparte, a costa de una petición más en la portada. Conviene medir tiempos antes de decidir.
+5. Averiguar con una traza (`STUDY_TRACE=1`) dónde se van los 3,6 s que tarda el Glosario en estar listo; el peso ya no es la causa.
 6. Revisión lección a lección: 29 lecciones tienen menos de cuatro encabezados y tres no tienen ninguno.
 7. Comprobar en navegador la sesión de estudio con perfiles con historial.
 8. Validación con estudiantes reales: si la sesión propuesta se sigue, y si los fallos se recuerdan a los pocos días.
@@ -222,6 +223,28 @@ Un hash de árbol idéntico implica que ningún archivo versionado de esas carpe
 | 5 | Diagnóstico de conocimientos | Completado y verificado en producción, por lección; por concepto, pendiente de decisión |
 | 6 | Repaso espaciado y comprensión | Completado y verificado en producción; pendiente de validación con usuarios reales |
 | 7 | Recuperación de exámenes | Completado y verificado en producción |
-| 8 | Experiencia dentro de la lección | Parcialmente completado (índice hecho; revisión lección a lección sin hacer) |
-| 9 | Accesibilidad y móvil | Parcialmente completado (automático hecho; lector de pantalla real no realizado) |
-| 10 | Rendimiento y fiabilidad | Parcialmente completado (medido y dentro de límites; sin optimización) |
+| 8 | Experiencia dentro de la lección | Parcialmente completado: auditadas las 110, línea de lectura e índice hechos; partir párrafos e insertar encabezados, pendiente de decisión |
+| 9 | Accesibilidad y móvil | Parcialmente completado: móvil, teclado y árbol accesible comprobados con recorridos automáticos; lector de pantalla real no realizado |
+| 10 | Rendimiento y fiabilidad | Parcialmente completado: Flashcards y Glosario pesan entre un 27 % y un 58 % menos según el itinerario; el tiempo de carga medido no cambia y no se ha trabajado la fiabilidad |
+
+## Segunda tanda (15 de diciembre): objetivos 8, 9 y 10
+
+Detalle y tablas en el «Lote 6» de `docs/auditoria-aprendizaje-2026-12-14.md`.
+
+**Objetivo 8, lecciones.**
+- *Técnico:* `scripts/audit-lessons.mjs` mide la forma de las 110 lecciones. La prosa se limita a 60ch y el índice de apartados aparece desde tres encabezados (94 lecciones).
+- *Observado:* 76 lecciones tienen párrafos de más de 150 palabras y 14 tienen tramos de más de 900 palabras sin encabezado. La línea de lectura en escritorio baja de 101 a 82 caracteres.
+- *Esperado:* líneas de unos 80 caracteres se leen con menos esfuerzo que las de 100; no se ha medido con lectores.
+- *Pendiente de decisión:* partir párrafos e insertar encabezados cambia el contenido y desplaza índices de bloque; se propone hacerlo por lecciones empezando por las 14 señaladas.
+
+**Objetivo 9, accesibilidad.**
+- *Técnico:* `scripts/check-keyboard.cjs` completa el recorrido sin ratón en los tres itinerarios y revisa la estructura que usa un lector de pantalla.
+- *Observado:* un fallo, el título de la pestaña no cambiaba entre rutas; corregido. Cero hallazgos después.
+- *No realizado:* escuchar la aplicación con un lector de pantalla real.
+
+**Objetivo 10, rendimiento.**
+- *Técnico:* tarjetas y glosario se descargan por itinerario.
+- *Observado:* en Redes, Flashcards pasa de 1.098.958 a 606.532 bytes descodificados y de 375 a 205 KB transferidos; Glosario, igual. Por itinerario: GCTI 462.516 (−58 %), Security+ 802.406 (−27 %). La mediana hasta estar lista no cambia (1,91 s → 1,82 s y 3,61 s → 3,61 s). Un fallo de descarga muestra el aviso con «Recargar la página» y se recupera.
+- *Esperado:* menos datos móviles y menos memoria; la ganancia de tiempo en redes lentas no se ha medido.
+
+Estas cifras salen de la compilación local. En producción se repiten los recorridos de teclado, pantallas y exámenes y se comprueba que cada itinerario pide solo su fragmento; el resultado queda anotado en la PR 268.

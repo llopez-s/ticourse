@@ -4,7 +4,8 @@ import { buildQueue, isMature, NEW_PER_DAY, reviewHint } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/courseProgress';
-import { FLASHCARDS_BY_TRACK } from '../data/studyAids';
+import type { Flashcard, TrackId } from '../lib/types';
+import StudyAidsGate from '../components/StudyAidsGate';
 import { PageTitle, Panel, StatBox } from '../components/Bits';
 
 const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
@@ -18,11 +19,18 @@ const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
 const EXPLAIN_KEY = 'alertopolis:cards:v1:explain';
 
 export default function CardsPage() {
+  const trackId = useStore((s) => s.track);
+  return (
+    <StudyAidsGate track={trackId} title="🃏 Flashcards">
+      {(aids) => <CardsView key={trackId} trackId={trackId} cards={aids.FLASHCARDS} />}
+    </StudyAidsGate>
+  );
+}
+
+function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] }) {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const gradeCard = useStore((s) => s.gradeCard);
-  const trackId = useStore((s) => s.track);
-  const cards = FLASHCARDS_BY_TRACK[trackId];
   const today = todayStr();
 
   const [queue, setQueue] = useState<string[] | null>(null);

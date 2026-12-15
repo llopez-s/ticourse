@@ -1,19 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { isOptionalSection, sectionById } from '../data/courseProgress';
-import { GLOSSARY_BY_TRACK } from '../data/studyAids';
+import type { GlossaryEntry } from '../lib/types';
+import StudyAidsGate from '../components/StudyAidsGate';
 import { PageTitle } from '../components/Bits';
 import { useTrackCatalog } from '../components/Layout';
 import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
+  const track = useTrackCatalog();
+  return (
+    <StudyAidsGate track={track.id} title="📖 Glosario · Índice">
+      {(aids) => <GlossaryView glossary={aids.GLOSSARY} />}
+    </StudyAidsGate>
+  );
+}
+
+function GlossaryView({ glossary }: { glossary: GlossaryEntry[] }) {
   const [params, setParams] = useSearchParams();
   const action = useNavigationType();
   const query = params.get('q') ?? '';
   const [inputValue, setInputValue] = useState(query);
   const [filter, setFilter] = useState<string | null>(null);
   const track = useTrackCatalog();
-  const glossary = GLOSSARY_BY_TRACK[track.id];
 
   // Preserve keystrokes while the router applies URL replacements in a transition.
   // Links and browser history still supply the query when navigating to this page.
