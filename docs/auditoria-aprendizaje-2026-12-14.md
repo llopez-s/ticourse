@@ -100,7 +100,7 @@ Otra prueba recorre cuatro semillas por pregunta con la misma función que usa e
 - sp2m7q3 y sp2m2q4 definen «rogue AP» de forma distinta; sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico.
 - Objetivos discutibles: s5m5q1–q6 (GCTI-4 o GCTI-5), s2m2 entero (GCTI-6 o GCTI-4), s5m1q3, s5m3q4, s5m2q6, s3m3q3, s3m4q5.
 - op3m4q8 pregunta algo que se enseña en op3m3 y casi duplica op3m3q5.
-- 67 preguntas de GCTI y 3 de Redes quedan sin apartado porque su contenido está antes del primer encabezado o repartido entre dos.
+- 83 preguntas de GCTI y 3 de Redes quedan sin apartado porque su contenido está antes del primer encabezado o repartido entre dos.
 
 ## Lote 4 · Sesión de estudio, diagnóstico por lección y tarjetas
 
