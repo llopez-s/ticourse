@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Toasts from './components/Toasts';
@@ -28,11 +28,28 @@ const SecurityAssessmentPage = lazy(() => import('./pages/SecurityAssessmentPage
 const SupuestoPage = lazy(() => import('./pages/SupuestoPage'));
 const SupuestosPage = lazy(() => import('./pages/SupuestosPage'));
 
+const HOME_TITLE = document.title;
+
 function PageContent({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const resetGeneration = useStore((s) => s.resetGeneration);
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
+  }, [pathname]);
+  // The tab title names the page (WCAG 2.4.2): it is the first thing a screen reader says on
+  // arrival. Pages load lazily, so wait for the heading instead of guessing a name per route.
+  useEffect(() => {
+    const main = document.querySelector('main');
+    const name = () => {
+      // Decorative emoji at the start of a heading would be read out as its name.
+      const h1 = main?.querySelector('h1')?.textContent?.replace(/^[^\p{L}\p{N}¿¡«]+/u, '').trim();
+      if (h1) document.title = pathname === '/' ? HOME_TITLE : `${h1} · Alertópolis`;
+      return !!h1;
+    };
+    if (!main || name()) return;
+    const seen = new MutationObserver(() => { if (name()) seen.disconnect(); });
+    seen.observe(main, { childList: true, subtree: true });
+    return () => seen.disconnect();
   }, [pathname]);
   // A different lesson or assessment starts with its own local state. Query
   // parameters can still change tabs or video chapters within the same page.

@@ -380,7 +380,7 @@ export default function BlockRenderer({
             );
           case 'p':
             return (
-              <p key={i} className="my-4 leading-relaxed text-slate-300">
+              <p key={i} className="my-4 max-w-[60ch] leading-relaxed text-slate-300">
                 {md(b.md)}
               </p>
             );
@@ -397,7 +397,7 @@ export default function BlockRenderer({
             return b.ordered ? (
               <ol
                 key={i}
-                className="my-4 list-decimal space-y-2 pl-6 text-slate-300 marker:font-semibold marker:text-cyan-400"
+                className="my-4 max-w-[60ch] list-decimal space-y-2 pl-6 text-slate-300 marker:font-semibold marker:text-cyan-400"
               >
                 {b.items.map((it, j) => (
                   <li key={j} className="leading-relaxed">
@@ -408,7 +408,7 @@ export default function BlockRenderer({
             ) : (
               <ul
                 key={i}
-                className="my-4 list-disc space-y-2 pl-6 text-slate-300 marker:text-cyan-400"
+                className="my-4 max-w-[60ch] list-disc space-y-2 pl-6 text-slate-300 marker:text-cyan-400"
               >
                 {b.items.map((it, j) => (
                   <li key={j} className="leading-relaxed">
@@ -512,7 +512,7 @@ export default function BlockRenderer({
             return (
               <blockquote
                 key={i}
-                className="my-5 border-l-2 border-slate-500 pl-4 italic text-slate-400"
+                className="my-5 max-w-[60ch] border-l-2 border-slate-500 pl-4 italic text-slate-400"
               >
                 {md(b.md)}
                 {b.by && (

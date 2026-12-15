@@ -132,7 +132,7 @@ async function notebookRows(outDir) {
           ...(replay ? {wait:legacy?'text':'results',committed:!!committed} : {}),
           requests:names.split(',').length, cost, subsequent, tasks}));
         const [, , , decoded, modules] = metrics.split(' ');
-        const budget = { 'quiz/op1m1': 500000, 'quiz/s3m5': 500000, cards: 1100000, glossary: 1100000 }[route];
+        const budget = { 'quiz/op1m1': 500000, 'quiz/s3m5': 500000, cards: 700000, glossary: 700000 }[route];
         if (budget && (Number(decoded) > budget || modules.split(',').includes('tracks'))) {
           throw new Error('Unexpected full catalog or JS budget exceeded on ' + route);
         }

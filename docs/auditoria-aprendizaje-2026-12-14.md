@@ -125,3 +125,41 @@ Diez perfiles en `studyPlan.test.ts` (15 pruebas): nuevo, lectura a medias, cinc
 - Repetido en producción el 15 de diciembre: 24 de 24 combinaciones, y la recuperación de exámenes 6 de 6.
 - El revisor de contenido señaló un caso más de dependencia del orden, sp2m6q3 («…ransomware, rootkits and bloatware respectively»). Reescrito, y el detector reconoce ahora «respectively», «in that order», «respectivamente» y «en ese orden» cuando la frase habla de las opciones.
 - **Sin hacer:** prueba con lector de pantalla real, revisión lección a lección del contenido y trabajo de rendimiento más allá de la medición. Informe completo en `docs/informe-mejoras-2026-12-14.md`.
+
+## Lote 6 · Lectura, teclado y peso de las páginas de repaso (15 de diciembre)
+
+**Auditoría de las 110 lecciones** (`scripts/audit-lessons.mjs`, solo forma, no contenido): 24 sin observaciones.
+
+| Observación | Lecciones |
+|---|---|
+| Párrafos de más de 150 palabras | 76 |
+| Tramo de más de 900 palabras sin encabezado | 14 (sp2m7, sp3m5, sp3m7, sp4m1, sp4m3, sp4m4, sp4m5, sp4m7, sp4m8, sp4m11, sp5m8, op2m5, op5m4, op5m5) |
+| Más de 1.500 palabras con menos de cuatro encabezados | 5 (sp1m7, sp2m7, sp4m3, sp4m5, op1m5) |
+| Tramo de más de 1.200 palabras sin checkpoint | 3 (s5m5, sp4m7, op2m2) |
+| Sin checkpoints obligatorios | 7 (sp7, a propósito: son opcionales) |
+| Duración declarada lejos de la estimada | 12, casi todas de GCTI s2–s5 |
+
+Qué se ha hecho con ello:
+
+- La prosa de las lecciones (párrafos, listas y citas) se limita a 60ch. Medido en sp4m5: de 101 a 82 caracteres por línea a 1366 y 1920 px; en móvil no cambia (49). Tablas, código y avisos conservan el ancho completo.
+- El índice «En esta lección» aparece desde tres apartados: 94 lecciones en lugar de 81.
+- **No se ha hecho:** partir párrafos ni insertar encabezados. Insertar un bloque desplaza los índices que usan los enlaces `?block=`, el punto de lectura guardado y 25 enlaces de Security+; hay que hacerlo lección a lección y con criterio de la autora. Las duraciones declaradas incluyen vídeo y práctica que el estimador no cuenta, así que no se han tocado.
+
+**Teclado y árbol accesible** (`scripts/check-keyboard.cjs`): recorre panel, lección, quiz, perfil y tarjetas sin ratón, en los tres itinerarios a 1366 y 390 px. Comprueba enlace de salto, nombre y foco visible de cada parada, que nada enfocado quede fuera de pantalla o bajo la cabecera, estado expuesto de la opción elegida, anuncio del veredicto, una sola región principal, un solo `h1`, niveles de encabezado sin saltos y campos con etiqueta.
+
+- Un hallazgo: el título de la pestaña era el mismo en todas las rutas. Ahora nombra la página («Cuaderno de errores · Alertópolis»), sin el emoji decorativo del encabezado.
+- Tras el arreglo, 0 hallazgos en las seis combinaciones.
+- No es una prueba con lector de pantalla: no se ha escuchado la salida de voz de NVDA, VoiceOver ni TalkBack.
+
+**Peso de Flashcards y Glosario.** Descargaban las tarjetas y glosarios de los tres itinerarios; ahora solo el del itinerario activo (`src/data/study-aids/`, `lib/useStudyAids.ts`). Cinco rondas por versión con `measure-study.cjs`, itinerario Redes:
+
+| | Antes | Después |
+|---|---|---|
+| Flashcards, JavaScript descodificado | 1.098.958 | 606.532 |
+| Flashcards, transferido | 375.381 | 204.665 |
+| Flashcards, mediana hasta lista | 1.906 ms | 1.821 ms |
+| Glosario, JavaScript descodificado | 1.096.052 | 603.623 |
+| Glosario, transferido | 374.342 | 203.621 |
+| Glosario, mediana hasta lista | 3.608 ms | 3.613 ms |
+
+El peso baja un 45 %; el tiempo hasta estar lista no cambia de forma apreciable con la red simulada del script (50 ms de latencia). Security+ es el peor caso, con unos 802.000 bytes descodificados (su fragmento pesa 406.878). El límite de la medición pasa de 1.100.000 a 700.000 para Redes, de modo que el margen deja de ser de 1.081 bytes y pasa a unos 93.000.
