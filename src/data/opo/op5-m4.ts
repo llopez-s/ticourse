@@ -85,7 +85,7 @@ export const OP5_M4: Module = {
           'Las páginas de comparación de Microsoft asocian LDAP, NTLM y Kerberos a AD DS y a Entra Domain Services, y dicen que las aplicaciones locales con esos protocolos se publican con Microsoft Entra application proxy. En Entra ID la administración se delega con roles, no con OU. Ninguna fuente habla de una traducción de LDAP a SAML.',
       },
     },
-    { t: 'h', text: 'Identidad híbrida: copiar las cuentas y decidir dónde se comprueba la contraseña' },
+    { t: 'h', text: 'Identidad híbrida: sincronizar las cuentas con Connect Sync o Cloud Sync' },
     {
       t: 'p',
       md: 'Una organización con AD DS que empieza a usar Entra ID no crea las cuentas dos veces: las **sincroniza**. Ahí hay dos decisiones separadas que conviene no mezclar. La primera es **con qué herramienta** se copian usuarios y grupos de AD a Entra: **Microsoft Entra Connect Sync** o **Microsoft Entra Cloud Sync**. La segunda es **dónde se comprueba la contraseña** cuando alguien inicia sesión en la nube: en la propia nube (PHS), en el AD local a través de agentes (PTA) o en un sistema federado (AD FS). Antes de nada, un dato de fecha: **Azure AD Connect V1 se retiró el 31-8-2022**; lo actual es Microsoft Entra Connect V2.',
