@@ -43,7 +43,8 @@ function PageContent({ children }: { children: ReactNode }) {
     const name = () => {
       // Decorative emoji at the start of a heading would be read out as its name.
       const h1 = main?.querySelector('h1')?.textContent?.replace(/^[^\p{L}\p{N}¿¡«]+/u, '').trim();
-      if (h1) document.title = pathname === '/' ? HOME_TITLE : `${h1} · Alertópolis`;
+      // A quiz carries its lesson's name: say which of the two this tab is.
+      if (h1) document.title = pathname === '/' ? HOME_TITLE : `${pathname.startsWith('/quiz/') ? 'Quiz · ' : ''}${h1} · Alertópolis`;
       return !!h1;
     };
     if (!main || name()) return;

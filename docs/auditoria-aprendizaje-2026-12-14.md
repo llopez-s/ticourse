@@ -143,11 +143,11 @@ Qué se ha hecho con ello:
 
 - La prosa de las lecciones (párrafos, listas y citas) se limita a 60ch. Medido en sp4m5: de 101 a 82 caracteres por línea a 1366 y 1920 px; en móvil no cambia (49). Tablas, código y avisos conservan el ancho completo.
 - El índice «En esta lección» aparece desde tres apartados: 94 lecciones en lugar de 81.
-- **No se ha hecho:** partir párrafos ni insertar encabezados. Insertar un bloque desplaza los índices que usan los enlaces `?block=`, el punto de lectura guardado y 25 enlaces de Security+; hay que hacerlo lección a lección y con criterio de la autora. Las duraciones declaradas incluyen vídeo y práctica que el estimador no cuenta, así que no se han tocado.
+- **No se ha hecho:** partir párrafos ni insertar encabezados. Insertar un bloque desplaza los índices que usan los enlaces `?block=`, el punto de lectura guardado y 25 enlaces de Security+; hay que hacerlo lección a lección y con criterio de la autora. Las duraciones declaradas no se han tocado: en las dos que se miraron (s4m1 y s4m2) la lección lleva un vídeo que el estimador no cuenta; las otras diez no se han investigado.
 
 **Teclado y árbol accesible** (`scripts/check-keyboard.cjs`): recorre panel, lección, quiz, perfil y tarjetas sin ratón, en los tres itinerarios a 1366 y 390 px. Comprueba enlace de salto, nombre y foco visible de cada parada, que nada enfocado quede fuera de pantalla o bajo la cabecera, estado expuesto de la opción elegida, anuncio del veredicto, una sola región principal, un solo `h1`, niveles de encabezado sin saltos y campos con etiqueta.
 
-- Un hallazgo: el título de la pestaña era el mismo en todas las rutas. Ahora nombra la página («Cuaderno de errores · Alertópolis»), sin el emoji decorativo del encabezado.
+- Un hallazgo: el título de la pestaña era el mismo en todas las rutas. Ahora nombra la página («Cuaderno de errores · Alertópolis»), sin el emoji decorativo del encabezado, y el quiz se distingue de su lección («Quiz · …»).
 - Tras el arreglo, 0 hallazgos en las seis combinaciones.
 - No es una prueba con lector de pantalla: no se ha escuchado la salida de voz de NVDA, VoiceOver ni TalkBack.
 
@@ -162,4 +162,4 @@ Qué se ha hecho con ello:
 | Glosario, transferido | 374.342 | 203.621 |
 | Glosario, mediana hasta lista | 3.608 ms | 3.613 ms |
 
-El peso baja un 45 %; el tiempo hasta estar lista no cambia de forma apreciable con la red simulada del script (50 ms de latencia). Security+ es el peor caso, con unos 802.000 bytes descodificados (su fragmento pesa 406.878). El límite de la medición pasa de 1.100.000 a 700.000 para Redes, de modo que el margen deja de ser de 1.081 bytes y pasa a unos 93.000.
+En Redes el peso baja un 45 %; el tiempo hasta estar lista no cambia de forma apreciable con la red simulada del script (50 ms de latencia). Medido aparte en Flashcards sobre la misma compilación: GCTI 462.516 bytes descodificados (−58 %) y Security+ 802.406 (−27 %), que es el peor caso. Si la descarga del fragmento falla, la página muestra «No se pudo abrir esta página» con «Recargar la página», y al recargar se recupera (probado cortando la petición en Flashcards y en Glosario). El límite de la medición pasa de 1.100.000 a 700.000 para Redes, de modo que el margen deja de ser de 1.081 bytes y pasa a unos 93.000.
