@@ -29,6 +29,9 @@ const RULES: [string, RegExp][] = [
   ['letter', /\b(?:[Rr]espuestas?|[Aa]nswers?)\s+[A-E](?![\p{L}\p{N}'’.-])(?:\s*(?:,|y|o|and|or|es|is|son|are|\)|$))/u],
   // «B) y D)» used as labels for two options
   ['letter', /(?<![\p{L}\p{N}])[A-E]\)\s*(?:,|y|o|and|or)\s+[A-E]\)/u],
+  // "the other options are ransomware, rootkits and bloatware respectively": a list in option order.
+  // Only when the sentence talks about the options: «80 y 443 respectivamente» is ordinary prose.
+  ['order', /\b(?:options?|choices?|distractors?|alternatives?|opciones|alternativas|distractores)\b[^.]*\b(?:respectively|in\s+that\s+order|respectivamente|(?:en|por)\s+ese\s+orden)\b/iu],
   // «todas las anteriores», "none of the above"
   ['above', /\b(?:todas|ninguna|cualquiera|ambas)\s+(?:de\s+)?las\s+anteriores\b/iu],
   ['above', /\b(?:las|la)\s+(?:opci[oó]n|opciones|respuestas?|alternativas?)\s+(?:anterior(?:es)?|siguientes?|de\s+arriba|de\s+abajo)\b/iu],

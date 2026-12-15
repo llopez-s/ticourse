@@ -100,7 +100,7 @@ Otra prueba recorre cuatro semillas por pregunta con la misma función que usa e
 - sp2m7q3 y sp2m2q4 definen «rogue AP» de forma distinta; sp2m6q4 pregunta por «malware type» y la clave es un keylogger físico.
 - Objetivos discutibles: s5m5q1–q6 (GCTI-4 o GCTI-5), s2m2 entero (GCTI-6 o GCTI-4), s5m1q3, s5m3q4, s5m2q6, s3m3q3, s3m4q5.
 - op3m4q8 pregunta algo que se enseña en op3m3 y casi duplica op3m3q5.
-- 67 preguntas de GCTI y 3 de Redes quedan sin apartado porque su contenido está antes del primer encabezado o repartido entre dos.
+- 83 preguntas de GCTI y 3 de Redes quedan sin apartado porque su contenido está antes del primer encabezado o repartido entre dos.
 
 ## Lote 4 · Sesión de estudio, diagnóstico por lección y tarjetas
 
@@ -122,4 +122,6 @@ Diez perfiles en `studyPlan.test.ts` (15 pruebas): nuevo, lectura a medias, cinc
 - `scripts/check-study-surfaces.cjs` recorre sesión de estudio, índice de lección, corrección de quiz, panel de evidencia y tarjetas en los tres itinerarios a 320, 360, 390, 768, 1024, 1366 y 1920 px y a 640 px con escala 2 (equivale a zum del 200 % sobre 1280): sin desbordamiento horizontal, controles con nombre, 44 px de alto y sin elementos tapados (`elementFromPoint`). Las 24 combinaciones pasan sobre la compilación local.
 - Integridad audiovisual: los árboles de git de `public/videos`, `video` y `public/labs` tienen el mismo hash en 0916e82f y en main (2069febe…, 5d9e8183…, 9b47f920…).
 - Suite completa: 70 archivos, 941 pruebas aprobadas y 1 omitida.
-- **Sin hacer:** prueba con lector de pantalla real, repetición de este recorrido en producción, revisión lección a lección del contenido y trabajo de rendimiento más allá de la medición.
+- Repetido en producción el 15 de diciembre: 24 de 24 combinaciones, y la recuperación de exámenes 6 de 6.
+- El revisor de contenido señaló un caso más de dependencia del orden, sp2m6q3 («…ransomware, rootkits and bloatware respectively»). Reescrito, y el detector reconoce ahora «respectively», «in that order», «respectivamente» y «en ese orden» cuando la frase habla de las opciones.
+- **Sin hacer:** prueba con lector de pantalla real, revisión lección a lección del contenido y trabajo de rendimiento más allá de la medición. Informe completo en `docs/informe-mejoras-2026-12-14.md`.
