@@ -1047,6 +1047,73 @@
     }
   },
   {
+    "id": "hora-arcedo",
+    "track": "opo",
+    "lessonId": "op3m4",
+    "title": "NTP y la hora: estratos, desfase, retardo y jerarquía",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "K87EvevUQjk",
+    "poster": "videos/hora-arcedo-poster.png",
+    "transcript": "videos/hora-arcedo-transcript.txt",
+    "captions": "videos/hora-arcedo-captions.vtt",
+    "durationSeconds": 319,
+    "verifiedAgainst": "videos/hora-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Cientos de relojes",
+        "start": 0
+      },
+      {
+        "title": "Los estratos",
+        "start": 27
+      },
+      {
+        "title": "Pregunta 1 · Un receptor GPS",
+        "start": 73
+      },
+      {
+        "title": "Cuatro marcas, retardo y desfase",
+        "start": 104
+      },
+      {
+        "title": "Pregunta 2 · El tiempo de respuesta",
+        "start": 165
+      },
+      {
+        "title": "Quién reparte la hora en Arcedo",
+        "start": 204
+      },
+      {
+        "title": "Pregunta 3 · Una hora equivocada",
+        "start": 248
+      },
+      {
+        "title": "Tres ideas para recordar",
+        "start": 283
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-16",
+      "project": "video/hora-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "213d28e0d71e690c7ec8e8a92cdee9fa40156f0135b04c82512d66a2e4b1a8eb",
+      "audioSourceHash": "3330f3eeaaadfcbde6a6df3f369a4ff493ef61faab99f2ba2d34c4cfa54985bf",
+      "renderedFiles": [
+        "hora-arcedo.mp4"
+      ],
+      "renderedHash": "d8b1da24059267e460d9dd3ef0f83afbf9e242dc65948a55f0b37b11f5f6b3f1",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/hora-arcedo-poster.png": "61db62bb94f9ebf2ccc729ab2565bfa3e4d2b250f3a0750b05ac0acb8c718fef",
+        "videos/hora-arcedo-transcript.txt": "3b8d097b595eb80c8ea73856c047f0c505ab760c83d2c007b5cbddb6951f3aa0",
+        "videos/hora-arcedo-captions.vtt": "1289f4cadc8e9d370827c2e3f8c7aa32e87eeb912365cd69dfef19b125e2bf59"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "ia-operaciones",
     "track": "secplus",
     "lessonId": "sp7m3",

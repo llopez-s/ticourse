@@ -5,6 +5,7 @@ import { TRACKS, TRACK_IDS } from './tracks';
 import { PRACTICAL_EXPANSIONS } from './practical';
 import { PLATFORM_EXPANSIONS } from './practical/platforms';
 import { LABS } from './labs';
+import { VIDEO_INVENTORY } from './security/video-inventory';
 import { S1_MODULES } from './s1';
 import { S2_MODULES } from './s2';
 import { S3_MODULES } from './s3';
@@ -87,8 +88,19 @@ describe('practical curriculum compatibility', () => {
     for (const mod of ALL_MODULES) for (const block of mod.blocks) {
       if (block.t !== 'links') continue;
       for (const item of block.items) {
-        if (item.href.startsWith('/learn/')) expect(moduleById(item.href.slice(7)), item.href).toBeDefined();
-        else if (item.href.startsWith('/lab/')) expect(LABS.some((lab) => lab.id === item.href.slice(5)), item.href).toBe(true);
+        if (item.href.startsWith('/learn/')) {
+          const [lessonId, query] = item.href.slice(7).split('?');
+          const lesson = moduleById(lessonId);
+          expect(lesson, item.href).toBeDefined();
+          if (query !== undefined) {
+            const params = new URLSearchParams(query);
+            const video = VIDEO_INVENTORY.find(v => v.id === params.get('video') &&
+              v.lessonId === lessonId && v.status === 'integrated');
+            expect(video, item.href).toBeDefined();
+            expect(lesson?.blocks.some(b => b.t === 'video' && b.transcript === video?.transcript), item.href).toBe(true);
+            expect(video?.chapters.some(c => String(c.start) === params.get('start')), item.href).toBe(true);
+          }
+        } else if (item.href.startsWith('/lab/')) expect(LABS.some((lab) => lab.id === item.href.slice(5)), item.href).toBe(true);
         else if (mod.sectionId !== 'sp7' || !securityPlusV8References.has(item.href)) {
           expect([
             'learn.microsoft.com', 'docs.virustotal.com', 'yara.readthedocs.io',

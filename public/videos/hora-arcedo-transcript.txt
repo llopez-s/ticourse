@@ -1,0 +1,79 @@
+NTP y la hora
+Alertópolis · Redes y ENS · Servicios de red
+Consorcio Provincial de Arcedo · caso de ejemplo con datos ficticios
+Locución sintética en español de España. Voz original creada con Qwen3-TTS VoiceDesign y narrada con Qwen3-TTS Base, de Qwen Team.
+
+00:00:00  Cientos de relojes
+
+Cada puesto, servidor o conmutador del Consorcio de Arcedo lleva su propio reloj. Y todos tienen que decir la misma hora.
+Si uno se va más de cinco minutos, con los ajustes de serie el dominio no le deja entrar. Y sus registros ya no casan con los de nadie.
+De eso se encarga el NTP. Verás de quién se fía cada reloj, cuánto se ha ido y quién reparte la hora en casa.
+
+00:00:27  Los estratos
+
+Primero, de quién se fía cada reloj. Es como preguntar la hora por la calle.
+Quien mira el reloj de la plaza te la da de primera mano. Quien se la ha preguntado a él, de segunda.
+En NTP, cada uno de esos pasos se llama estrato. Arriba está la referencia, por ejemplo un reloj atómico, y el servidor que la tiene enchufada es el estrato uno.
+Cada salto por la red suma uno. El Consorcio pregunta a servidores públicos de estrato uno, así que los suyos anuncian el dos.
+Ojo con el dieciséis, que no es el último de la fila. Es el que te contesta que no lo sabe, o sea, un reloj sin sincronizar.
+
+00:01:13  Pregunta 1 · Un receptor GPS
+
+Empecemos con un supuesto. Imagina que el Consorcio conecta un receptor GPS directamente a uno de sus servidores de hora. ¿Qué estrato anunciará?
+
+  A. Estrato 0
+  B. Estrato 1
+  C. Estrato 2
+  D. Estrato 16
+
+El uno, porque ahora es ese servidor el que tiene la referencia enchufada.
+Es fácil contar el receptor como el uno y el servidor como el dos. Pero el estrato uno es el servidor, no el GPS.
+
+00:01:44  Cuatro marcas, retardo y desfase
+
+Ahora, cómo se mide lo que se ha ido. Mandas una carta y apuntas, con tu reloj, cuándo sale.
+Quien la recibe apunta cuándo le llega y cuándo contesta, con el suyo. Y tú apuntas cuándo vuelve la respuesta.
+En NTP son las cuatro marcas de cada consulta. Dos con el reloj del cliente y dos con el del servidor.
+Con ellas sale el retardo. Es todo lo que esperaste, menos lo que el otro tardó en contestar. O sea, lo que la carta pasó viajando.
+Y sale el desfase, lo que hay que corregir. Comparas sus horas con las tuyas, a la ida y a la vuelta, y haces la media.
+Por debajo de un octavo de segundo, el reloj se ajusta poco a poco. Por encima, de un salto, si el desfase se mantiene.
+Y pasados mil segundos, unos diecisiete minutos, el programa debería pararse y avisar.
+
+00:02:45  Pregunta 2 · El tiempo de respuesta
+
+Una carta de otra red. La petición tarda cinco milisegundos en llegar. El servidor, muy cargado, tarda cuarenta en contestar. Y la respuesta, otros cinco. ¿Qué retardo calcula el cliente?
+
+  A. 5 ms
+  B. 10 ms
+  C. 45 ms
+  D. 50 ms
+
+Diez. El cliente esperó cincuenta en total, y le quita los cuarenta del servidor.
+Cincuenta es toda la espera del cliente, con el servidor dentro. Pero el retardo mide solo la red. Lo del servidor no cuenta.
+
+00:03:24  Quién reparte la hora en Arcedo
+
+Queda saber quién reparte la hora en casa. En el Consorcio, solo dos servidores del CPD salen fuera a preguntarla.
+Son dos por si uno falla, y la salida de la hora hacia Internet se puede limitar a ellos.
+En el dominio, la cabeza es uno de los controladores, y toma la hora de esos dos. Los puestos y servidores del dominio la reciben en cadena desde ahí.
+Y dentro del dominio, la hora viaja firmada. Lo que no es del dominio, como conmutadores, encaminadores o impresoras, pregunta directamente a los dos servidores.
+O sea, una sola hora para todos, y solo dos equipos que la traen de fuera.
+
+00:04:08  Pregunta 3 · Una hora equivocada
+
+Y ahora, cambia de bando. Alguien adelanta diez minutos la hora en el camino entre Internet y esos dos servidores. ¿A quién le llega la hora mala?
+
+  A. Solo NTP1 y NTP2
+  B. Solo los equipos que no son del dominio
+  C. Solo los miembros del dominio
+  D. Todos los equipos de la red
+
+A todos. La cabeza del dominio la saca de esos dos, y lo que no es del dominio les pregunta directamente.
+La firma del dominio garantiza quién da la hora, no que sea buena. Por eso ese tramo hacia Internet es el primero que conviene proteger.
+
+00:04:43  Tres ideas para recordar
+
+Paramos el reloj. El estrato uno es el servidor con la referencia, y el dieciséis, uno sin sincronizar.
+El retardo es lo que viaja la consulta, sin contar al servidor, y el desfase, lo que se corrige.
+Y en casa, dos servidores traen la hora, y el resto la toma de ellos, directamente o por el dominio.
+Cuando dos registros no casan, antes de buscar al culpable, busca su reloj. ¿Te animas a probarlo? La lección trae más preguntas.

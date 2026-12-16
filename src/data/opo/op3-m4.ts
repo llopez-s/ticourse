@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'hora-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP3M4 — NTP y la hora: estratos, NTPv4, jerarquía, NTS y PTP
@@ -212,6 +215,21 @@ Como 120 ms < 125 ms (STEPT), el cliente corrige de forma gradual, sin dar un sa
       kind: 'exam',
       title: 'Lo que más se confunde',
       md: '**Puerto:** NTP va por **UDP 123**; NTS-KE por **TCP 4460** con **TLS 1.3 o posterior**; PTP usa **319 y 320**. **Estratos:** 0 sin especificar o no válido (y relojes de referencia), **1 servidor primario** (el servidor conectado al GPS, no el GPS), **2–15 secundarios**, **16 no sincronizado** (no «el peor»). **LI = 3** también indica reloj no sincronizado, pero es otro campo. **Fórmulas:** desfase θ = ½ [(T2 − T1) + (T3 − T4)]; retardo δ = (T4 − T1) − (T3 − T2). **Corrección:** menos de 125 ms, ajuste gradual; de 125 ms a 1000 s, salto; más de 1000 s, diagnóstico y salida. **Kerberos:** la RFC 4120 deja la tolerancia configurable, «del orden de 5 minutos»; los **5 minutos por defecto son de Microsoft** (Default Domain Policy); el error es **KRB_AP_ERR_SKEW** (37). **Active Directory:** la cabeza es el **emulador de PDC del dominio raíz del bosque** (valor del fabricante). **DHCP:** la opción de servidores NTP es la **42**, no la 4. **NTS** no es NTP sobre TLS: por TLS solo va el establecimiento de claves y solo protege el modo cliente-servidor. **Época:** 1-1-1900; el contador de segundos da la vuelta en **2036**.',
+    },
+    {
+      t: 'video',
+      title: 'NTP y la hora: estratos, desfase, retardo y jerarquía',
+      youtube: 'K87EvevUQjk',
+      poster: 'videos/hora-arcedo-poster.png',
+      transcript: 'videos/hora-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op3m4?video=hora-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [

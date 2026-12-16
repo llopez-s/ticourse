@@ -1,0 +1,299 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.567
+Cada puesto, servidor o conmutador
+
+00:00:02.567 --> 00:00:05.833
+del Consorcio de Arcedo
+lleva su propio reloj.
+
+00:00:05.833 --> 00:00:08.333
+Y todos tienen que decir la misma hora.
+
+00:00:08.500 --> 00:00:11.433
+Si uno se va más de cinco minutos,
+
+00:00:11.433 --> 00:00:14.633
+con los ajustes de serie
+el dominio no le deja entrar.
+
+00:00:14.633 --> 00:00:18.233
+Y sus registros
+ya no casan con los de nadie.
+
+00:00:18.400 --> 00:00:21.300
+De eso se encarga el NTP.
+
+00:00:21.300 --> 00:00:23.667
+Verás de quién se fía cada reloj,
+
+00:00:23.667 --> 00:00:27.233
+cuánto se ha ido
+y quién reparte la hora en casa.
+
+00:00:28.167 --> 00:00:31.500
+Primero, de quién se fía cada reloj.
+
+00:00:31.500 --> 00:00:33.833
+Es como preguntar la hora por la calle.
+
+00:00:33.967 --> 00:00:38.200
+Quien mira el reloj de la plaza
+te la da de primera mano.
+
+00:00:38.200 --> 00:00:41.667
+Quien se la ha preguntado a él,
+de segunda.
+
+00:00:41.833 --> 00:00:45.833
+En NTP, cada uno de esos pasos
+se llama estrato.
+
+00:00:45.833 --> 00:00:49.567
+Arriba está la referencia,
+por ejemplo un reloj atómico,
+
+00:00:49.567 --> 00:00:52.933
+y el servidor que la tiene enchufada
+es el estrato uno.
+
+00:00:53.567 --> 00:00:56.400
+Cada salto por la red suma uno.
+
+00:00:56.400 --> 00:01:00.033
+El Consorcio pregunta
+a servidores públicos de estrato uno,
+
+00:01:00.033 --> 00:01:02.367
+así que los suyos anuncian el dos.
+
+00:01:02.533 --> 00:01:06.833
+Ojo con el dieciséis,
+que no es el último de la fila.
+
+00:01:06.833 --> 00:01:12.267
+Es el que te contesta que no lo sabe,
+o sea, un reloj sin sincronizar.
+
+00:01:13.600 --> 00:01:15.733
+Empecemos con un supuesto.
+
+00:01:15.733 --> 00:01:18.567
+Imagina que el Consorcio conecta
+un receptor GPS
+
+00:01:18.567 --> 00:01:21.933
+directamente a uno
+de sus servidores de hora.
+
+00:01:21.933 --> 00:01:23.533
+¿Qué estrato anunciará?
+
+00:01:28.667 --> 00:01:33.600
+El uno, porque ahora es ese servidor
+el que tiene la referencia enchufada.
+
+00:01:33.867 --> 00:01:38.500
+Es fácil contar el receptor como el uno
+y el servidor como el dos.
+
+00:01:38.500 --> 00:01:42.800
+Pero el estrato uno es el servidor,
+no el GPS.
+
+00:01:45.133 --> 00:01:48.033
+Ahora, cómo se mide lo que se ha ido.
+
+00:01:48.033 --> 00:01:52.233
+Mandas una carta y apuntas,
+con tu reloj, cuándo sale.
+
+00:01:52.367 --> 00:01:56.733
+Quien la recibe apunta cuándo le llega
+y cuándo contesta, con el suyo.
+
+00:01:56.733 --> 00:01:59.833
+Y tú apuntas cuándo vuelve la respuesta.
+
+00:02:00.000 --> 00:02:04.300
+En NTP son las cuatro marcas
+de cada consulta.
+
+00:02:04.300 --> 00:02:08.367
+Dos con el reloj del cliente
+y dos con el del servidor.
+
+00:02:08.533 --> 00:02:10.700
+Con ellas sale el retardo.
+
+00:02:10.700 --> 00:02:15.767
+Es todo lo que esperaste,
+menos lo que el otro tardó en contestar.
+
+00:02:15.767 --> 00:02:18.833
+O sea, lo que la carta pasó viajando.
+
+00:02:19.500 --> 00:02:22.933
+Y sale el desfase,
+lo que hay que corregir.
+
+00:02:22.933 --> 00:02:25.600
+Comparas sus horas con las tuyas,
+
+00:02:25.600 --> 00:02:29.167
+a la ida y a la vuelta, y haces la media.
+
+00:02:29.833 --> 00:02:34.700
+Por debajo de un octavo de segundo,
+el reloj se ajusta poco a poco.
+
+00:02:34.700 --> 00:02:39.100
+Por encima, de un salto,
+si el desfase se mantiene.
+
+00:02:39.233 --> 00:02:42.833
+Y pasados mil segundos,
+unos diecisiete minutos,
+
+00:02:42.833 --> 00:02:45.067
+el programa debería pararse y avisar.
+
+00:02:46.200 --> 00:02:48.167
+Una carta de otra red.
+
+00:02:48.167 --> 00:02:51.567
+La petición tarda
+cinco milisegundos en llegar.
+
+00:02:51.567 --> 00:02:55.967
+El servidor, muy cargado,
+tarda cuarenta en contestar.
+
+00:02:55.967 --> 00:02:59.267
+Y la respuesta, otros cinco.
+
+00:02:59.267 --> 00:03:01.300
+¿Qué retardo calcula el cliente?
+
+00:03:06.433 --> 00:03:09.733
+Diez. El cliente esperó
+cincuenta en total,
+
+00:03:09.733 --> 00:03:12.333
+y le quita los cuarenta del servidor.
+
+00:03:12.600 --> 00:03:17.200
+Cincuenta es toda la espera del cliente,
+con el servidor dentro.
+
+00:03:17.200 --> 00:03:20.000
+Pero el retardo mide solo la red.
+
+00:03:20.000 --> 00:03:21.767
+Lo del servidor no cuenta.
+
+00:03:24.600 --> 00:03:27.500
+Queda saber quién reparte la hora en casa.
+
+00:03:27.500 --> 00:03:32.567
+En el Consorcio, solo dos servidores
+del CPD salen fuera a preguntarla.
+
+00:03:32.700 --> 00:03:34.800
+Son dos por si uno falla,
+
+00:03:34.800 --> 00:03:38.867
+y la salida de la hora hacia Internet
+se puede limitar a ellos.
+
+00:03:39.033 --> 00:03:42.333
+En el dominio, la cabeza
+es uno de los controladores,
+
+00:03:42.333 --> 00:03:45.433
+y toma la hora de esos dos.
+
+00:03:45.433 --> 00:03:49.800
+Los puestos y servidores del dominio
+la reciben en cadena desde ahí.
+
+00:03:50.433 --> 00:03:53.900
+Y dentro del dominio,
+la hora viaja firmada.
+
+00:03:53.900 --> 00:03:56.667
+Lo que no es del dominio,
+como conmutadores,
+
+00:03:56.667 --> 00:04:01.433
+encaminadores o impresoras, pregunta
+directamente a los dos servidores.
+
+00:04:02.100 --> 00:04:07.800
+O sea, una sola hora para todos,
+y solo dos equipos que la traen de fuera.
+
+00:04:08.700 --> 00:04:11.067
+Y ahora, cambia de bando.
+
+00:04:11.067 --> 00:04:14.033
+Alguien adelanta diez minutos
+la hora en el camino
+
+00:04:14.033 --> 00:04:16.867
+entre Internet y esos dos servidores.
+
+00:04:16.867 --> 00:04:18.733
+¿A quién le llega la hora mala?
+
+00:04:23.867 --> 00:04:25.367
+A todos.
+
+00:04:25.367 --> 00:04:28.433
+La cabeza del dominio la saca de esos dos,
+
+00:04:28.433 --> 00:04:31.700
+y lo que no es del dominio
+les pregunta directamente.
+
+00:04:31.967 --> 00:04:36.833
+La firma del dominio garantiza
+quién da la hora, no que sea buena.
+
+00:04:36.833 --> 00:04:41.267
+Por eso ese tramo hacia Internet
+es el primero que conviene proteger.
+
+00:04:44.200 --> 00:04:48.100
+Paramos el reloj. El estrato uno
+es el servidor con la referencia,
+
+00:04:48.100 --> 00:04:51.167
+y el dieciséis, uno sin sincronizar.
+
+00:04:51.300 --> 00:04:55.333
+El retardo es lo que viaja la consulta,
+sin contar al servidor,
+
+00:04:55.333 --> 00:04:58.433
+y el desfase, lo que se corrige.
+
+00:04:58.567 --> 00:05:01.333
+Y en casa, dos servidores traen la hora,
+
+00:05:01.333 --> 00:05:06.033
+y el resto la toma de ellos,
+directamente o por el dominio.
+
+00:05:06.200 --> 00:05:09.933
+Cuando dos registros no casan,
+antes de buscar al culpable,
+
+00:05:09.933 --> 00:05:11.567
+busca su reloj.
+
+00:05:11.567 --> 00:05:13.433
+¿Te animas a probarlo?
+
+00:05:13.433 --> 00:05:15.567
+La lección trae más preguntas.

@@ -222,6 +222,16 @@ const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
     }
   },
   {
+    "lessonId": "op3m4",
+    "block": {
+      "t": "video",
+      "title": "NTP y la hora: estratos, desfase, retardo y jerarquía",
+      "youtube": "K87EvevUQjk",
+      "poster": "videos/hora-arcedo-poster.png",
+      "transcript": "videos/hora-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "sp7m3",
     "block": {
       "t": "video",
