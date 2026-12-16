@@ -6181,9 +6181,16 @@ escalera (decisión 7)?
 
 ## 8. Flujo de producción por vídeo (recetario)
 
+**Procedimiento vigente para los vídeos nuevos de las tres pistas.** Sigue la
+[guía de producción y control de calidad](../../../video/engine/docs/produccion-blender.md) desde la selección
+del guion hasta la comprobación en la lección. El mínimo es «NTP y la hora». Para síntesis, parte de Norte
+en español de España. Respeta las grabaciones encargadas y conserva intactos los episodios ya grabados.
+Los pasos siguientes conservan la preparación editorial y las instrucciones específicas de Remotion.
+Para Blender cambia al procedimiento de la guía después de congelar el guion.
+
 ### Orden de trabajo (desde V5b, 2026-10-01)
 
-**Vídeos pendientes de grabar.** Al preparar cada `video.json`, activar `"clarity": true` y conservar
+**Vídeos pendientes de grabar en Remotion.** Al preparar cada `video.json`, activar `"clarity": true` y conservar
 la pista `"music"`. Aplicar [Voz y lectura](../../../video/engine/README.md#voz-y-lectura) aunque una
 ficha antigua recomiende otra mezcla. Partir sin `"mix"`. Comprobar el texto a 800 y 480 px de ancho,
 las preguntas desplegadas y el espacio de subtítulos antes de grabar. Dejar intactos los vídeos ya grabados.
@@ -6280,9 +6287,10 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
    - **Equilibrar la voz.** Con los arreglos hechos, revisar `balance_voice.py --video <slug> --dry-run`
      y repetir sin `--dry-run` antes de producir. Escuchar las frases más débiles y más fuertes. Reservar
      `"mix"` para excepciones comprobadas de oído. Sin `duckDb`, la música baja según cada frase.
-7. **Render, YouTube y lección.** Desde el 2026-10-26 los pasos 6–7 hasta el MP4 masterizado son un solo comando,
+7. **Render en Remotion, YouTube y lección.** Desde el 2026-10-26 los pasos 6–7 hasta el MP4 masterizado son un solo comando,
    `node video/engine/scripts/produce.mjs --video <slug>` (audio → WAV del programa → master 1 → fotogramas → master 2 →
-   resumen), que se para en el primer error y dice con qué `--from` retomar; `--upload` añade metadatos y subida privada.
+   resumen), que se para en el primer error y dice con qué `--from` retomar. En vídeos nuevos, separar la
+   revisión del MP4 completo y la subida privada autorizada. Producir sin `--upload`.
    `produce.mjs` se niega a renderizar escenas que aún pintan `<Placeholder>`, a pasar por audio en un worktree
    sin la unión `.cache` y avisa de las palabras de 0 ms dentro de un clip (2026-12-10).
    Antes de renderizar, `video.json` lleva `"music": "Go On Going - Stayloose.mp3"`
@@ -6294,12 +6302,14 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
    subir (la de V48 se salía por el borde derecho). `render.mjs --master`; `youtube-meta.mjs` (las etiquetas de tema salen de
    `video.json` → `"tags"`); subida con Lidia (ella arrastra el MP4, que pasa del límite de 10 MB de las herramientas
    del navegador, y la miniatura si el navegador integrado no puede elegir archivos) o, desde el 2026-10-05, por la
-   API con `youtube-upload.mjs` (privado; README del motor, «Subida a YouTube por la API»); el bloque `youtube` en la
-   lección; `npm test` y `npm run build`.
+   API con `youtube-upload.mjs` (privado, README del motor, «Subida a YouTube por la API»). Tras confirmar la
+   publicación, seguir [YouTube y plataforma](../../../video/engine/docs/produccion-blender.md#youtube-y-plataforma).
 8. **Cerrar antes de abrir el siguiente.** El canon nuevo del vídeo se apunta en el registro de su campaña, y su PR
    se fusiona antes de empezar el vídeo siguiente, para que cada rama lleve solo lo suyo.
 
 ### Pasos detallados
+
+Esta receta corresponde a Remotion. El cálculo de cuota solo se usa cuando se estudian esas voces alternativas.
 
 1. **`storyboard.json`:** perfil, capítulos, escenas, `targetSec`, `wordBudget` y `requiredCues`, copiados de este plan.
    En los vídeos `-yt`, antes de escribirlo se recorta el brief a **4–6 conceptos clave** (2–3 en una cápsula) y
@@ -6312,9 +6322,9 @@ por la misma CPU; cuatro cortes a mano en la grabación. Los pasos detallados si
    **Para los vídeos con perfil `-yt` (YouTube), además:**
    - `video.json` lleva `"profile": "principal-yt"` o `"capsula-yt"`, y también `"adversary"` (obligatorio en
      cuanto un segmento use `intercept`) y `"lesson"` (el id de módulo que enlaza la descripción de YouTube).
-   - **Antes de sintetizar la voz:** `node video/engine/scripts/voice-plan.mjs --video <slug>` calcula si el
-     guion cabe en el crédito de ElevenLabs (con el 15 % de margen para repetir tomas) y dice qué voz usar;
-     se copia esa voz en `narration.json` → `"voice"` a mano. Si toca Chatterbox, `narration.json` debe fijar
+   - **Presupuesto opcional.** `node video/engine/scripts/voice-plan.mjs --video <slug>` calcula si el
+     guion cabe en el crédito de ElevenLabs (con el 15 % de margen para repetir tomas). Elegir la voz
+     por comparación de las mismas frases y registrar la seleccionada. Si se usa Chatterbox, `narration.json` debe fijar
      además `"lexicon": "lexicon.chatterbox.json"` (solo siglas: las reescrituras de `lexicon.json`, «jash»,
      «jóuld», son para edge-tts y con Chatterbox se leen peor). `build-timeline.mjs` usa ese mismo léxico —
      por eso se fija en `narration.json` en vez de cambiarlo por su cuenta — y `tts-chatterbox.mjs` avisa si

@@ -289,6 +289,8 @@ test('the brief copies the ficha under the canon TODO block and points the lesso
 
 test('new scene briefs specify final text size, caption clearance and small-player QA', () => {
   const md = brief();
+  assert.match(md, /video\/engine\/docs\/produccion-blender\.md/);
+  assert.match(md, /hora-arcedo/);
   assert.match(md, /≥ 32 px at 1080p/);
   assert.match(md, /872–1046/);
   assert.match(md, /800 and 480 px/);

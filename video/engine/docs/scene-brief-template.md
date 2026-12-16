@@ -11,6 +11,13 @@ Work in {{workspace}}.
 Do not switch branches, do not commit, do not push, do not stash. Node: `eval "$(fnm env)"`.
 Remotion 4 + React 19 + TypeScript. {{width}}×{{height}}, {{fps}} fps. {{trackLine}}
 
+## Quality reference for new scenes
+Read `video/engine/docs/produccion-blender.md`. Match the clarity of «NTP y la hora» (`hora-arcedo`).
+These instructions concern the Remotion scene only. Leave existing recordings and released assets alone.
+Give each scene a question the viewer can answer by watching what changes. Use a consistent object or
+diagram, show cause and effect on the spoken cues and keep the result visible. Compare the densest beat
+and a transition with the reference. Record what you could actually read at 480 px with captions.
+
 ## Inputs (read these)
 - `video/{{slug}}/storyboard.json`: scene ids, titles and `goal` — **the goal is your visual spec** (each
   scene's goal is repeated under «Scenes» below).
@@ -76,6 +83,9 @@ Remotion 4 + React 19 + TypeScript. {{width}}×{{height}}, {{fps}} fps. {{trackL
    each cue, think/intercept moments, end) and fix overflow, overlap, unreadable text, empty frames. Iterate
    until clean. Check the densest still at 800 and 480 px wide. Check the question before and after the
    answer and trap appear, with the caption band visible. Recompose anything that requires pausing to zoom.
-3. Report: which stills you checked, what you fixed, anything you could not solve.
+3. Check a moving preview with the final voice once available. Keep all four choices neutral through the
+   countdown, including captions, sounds and highlights. Show why the right answer works and why the
+   tempting choice fails. Report any timing checks still pending if you only have an estimate.
+4. Report the scene ids, frames or timestamps checked, corrections and unresolved issues.
 
 {{catalog}}

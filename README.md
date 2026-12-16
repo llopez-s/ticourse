@@ -274,6 +274,12 @@ afiliado a ninguna administración ni tribunal de selección y no sustituye a la
 6. S6: formato del examen y estrategia con PBQs.
 7. Tres simulacros independientes de 90 elementos en 90 minutos, con PBQs y selección múltiple. El objetivo interno es 85% global y 80% por dominio y práctico; no equivale a puntos del examen oficial. Consulta los criterios de preparación del recorrido.
 
+## Producción de vídeos
+
+Para producir el próximo vídeo, sigue el [procedimiento de producción y control de calidad](video/engine/docs/produccion-blender.md)
+y completa la [ficha de revisión](video/engine/docs/ficha-calidad.md).
+La referencia mínima para las tres pistas es [«NTP y la hora»](https://llopez-s.github.io/ticourse/#/learn/op3m4?video=hora-arcedo&start=0).
+
 ## 🧪 Tests
 
 ```bash

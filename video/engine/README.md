@@ -1,5 +1,10 @@
 # Motor de vídeos de lección
 
+**Para producir un vídeo nuevo**, empieza por el [procedimiento de producción y control de calidad](docs/produccion-blender.md).
+La referencia mínima para las tres pistas es «NTP y la hora». Allí encontrarás la voz Norte en español de
+España, el montaje en Blender, las pruebas sobre la entrega y la incorporación a la lección. El resto de
+este README documenta la ruta de Remotion. Los comandos de Remotion no montan un proyecto de Blender.
+
 Tubería compartida, hecha con [Remotion](https://www.remotion.dev/) 4, para los vídeos que se incrustan en
 las lecciones de Alertópolis (bloques `t: 'video'`). Cada vídeo vive en su carpeta
 `video/<slug>/`; este motor pone los scripts, la interfaz, las superposiciones (subtítulos, raíl de
@@ -15,7 +20,7 @@ El vídeo del EDR (`video/edr/`) es una tubería anterior e independiente; se re
 
 ## Voz y lectura
 
-**Para todos los vídeos pendientes de grabar.** Al preparar el guion, añade `"clarity": true` al nivel
+**Para los vídeos pendientes que usen Remotion.** Al preparar el guion, añade `"clarity": true` al nivel
 superior de `video/<slug>/video.json`. Conserva `"music"` con la pista de biblioteca. Empieza sin `"mix"`,
 aunque uses como plantilla una ficha antigua. Los vídeos que ya tienen grabación conservan su manifiesto,
 sus archivos y su mezcla. No se vuelven a producir.
@@ -55,7 +60,7 @@ de subida privada con `--upload` sigue disponible cuando corresponda.
 
 | Ajuste aprobado | Valor inicial y revisión |
 | --- | --- |
-| Voz y entrega | Objetivo de −16 LUFS y techo de −1,5 dBTP en el MP4 decodificado. AAC a 256 kb/s. Revisa si se desvía más de 1 LU o si supera el techo. |
+| Voz y entrega | Objetivo de −16 LUFS y techo de −1,5 dBTP en el MP4 decodificado. AAC a 256 kb/s. En vídeos nuevos corrige desviaciones de más de 0,4 LU o picos que superen el techo. |
 | Música | −3 dB sobre la base de biblioteca. Durante cada frase baja otros 8 a 14 dB según la relación entre programa y música, con entradas y salidas suaves. Comprueba que el registro diga `bed (music)`. |
 | Efectos | −2,2 dB respecto a la biblioteca. Escucha las transiciones y los avisos que coinciden con la voz. |
 | Imagen final de YouTube | Fotogramas PNG y H.264 con CRF 15. Los borradores conservan su compresión rápida. |
@@ -71,7 +76,7 @@ ser fija. Omite esa clave para mantener el ajuste por frase.
   por etapas) y el MP4 final, igualando a oído el volumen de la voz. Incluye la frase más baja, la más
   fuerte, un silencio, una transición y el cierre. Escucha consonantes, respiraciones y posibles cambios
   bruscos de música. Si se perdió una palabra o la toma satura, recupera el original o vuelve a grabar.
-- Reproduce inicio, centro y final. Contrasta los fotogramas de prueba con el vídeo, especialmente el código
+- Reproduce el MP4 completo. Contrasta los fotogramas de prueba con el vídeo, especialmente el código
   pequeño, las demostraciones y las respuestas. Si faltan detalles, recupera la diapositiva o repite la
   captura con más zoom. Comprueba la sincronía de voz, gestos y rótulos, la duración y las marcas del VTT
   con los subtítulos activados. En YouTube el VTT se entrega aparte.
@@ -466,7 +471,9 @@ exactamente una vez en sus segmentos. `build-timeline` avisa de las palabras que
 
 ## Voz: ElevenLabs, Chatterbox o edge-tts
 
-El proveedor lo decide `narration.json` → `"voice"`:
+Estas son las voces compatibles con la síntesis interna de Remotion. Para nuevas locuciones sintéticas
+usa como referencia [Norte](docs/produccion-blender.md#voz). El cálculo de crédito de `voice-plan.mjs`
+solo sirve para presupuestar las alternativas que admite. En Remotion el proveedor lo decide `narration.json` → `"voice"`.
 
 - `"elevenlabs/eleven_v3/<voice_id>"` (actual: **Sarah**, `EXAVITQu4vr4xnSDxMaL`). Usa
   `scripts/tts-elevenlabs.mjs`: **una petición por escena** (v3 no admite *request stitching*, así la
@@ -885,8 +892,7 @@ node video/engine/scripts/canon-check.mjs --video <slug>
 #     Con las revisiones aplicadas y canon-refs.md leído: video.json -> "frozen": "AAAA-MM-DD". Sin él, la hoja
 #     de grabación (script-sheets.mjs --recording) sale como «BORRADOR · no grabes todavía».
 
-# 2. Perfiles -yt: qué voz usar (ElevenLabs si el crédito llega, si no Chatterbox); copiar el resultado
-#    a mano en narration.json -> "voice"
+# 2. Opcional, solo si se estudian ElevenLabs o Chatterbox. Estima la cuota, sin valorar la calidad.
 node video/engine/scripts/voice-plan.mjs --video <slug>
 
 # 3. Voz: audición opcional de tres voces en .audition/, luego síntesis + timeline con audio
@@ -939,10 +945,9 @@ python video/engine/scripts/balance_voice.py --video <slug>
 
 # 6b. Con la voz ya importada, la cadena entera en un solo comando (para en el primer error y dice cómo retomar):
 #     audio (timeline + verify-voice) → program (WAV del programa) → master1 → frames → master2 → report
-node video/engine/scripts/produce.mjs --video <slug> --upload [--concurrency N] [--from <paso>|--only <paso>] [--dry-run]
-#     --upload añade youtube-meta + youtube-upload (privado salvo --privacy); sin --upload nunca sube nada. Desde
-#     2026-11-01 la subida en privado va en la misma tirada (ella lo revisa y lo publica desde Studio); antes de
-#     empezar comprueba que el token de YouTube (7 días) no caduque antes de llegar a la subida.
+node video/engine/scripts/produce.mjs --video <slug> [--concurrency N] [--from <paso>|--only <paso>] [--dry-run]
+#     Sin --upload nunca sube nada. En vídeos nuevos separa la producción de la subida. Revisa la entrega
+#     completa y, con el encargo de subirla, sigue «Subida a YouTube por la API» en privado.
 #     Sin --concurrency el render va a 6 con ≥12 hilos y ≥4,5 GB libres, y a 4 si no.
 #     Guardias: "music" en video.json y el archivo en music/library/, Python del venv principal, node_modules, clips
 #     importados, timeline fuera de estimate. master_mix va siempre aparte del render (--master-in-render lo junta).
@@ -1003,6 +1008,10 @@ Notas:
   --transcript` para pruebas y `--check` para validar sin escribir.
 
 ## Subida a YouTube por la API
+
+Estas órdenes leen la cronología y los recursos de Remotion. Para Blender, sigue
+[YouTube y plataforma](docs/produccion-blender.md#youtube-y-plataforma). Comprueba la autorización y la
+versión del máster antes de subir. La revisión privada y la publicación son pasos distintos.
 
 `scripts/youtube-upload.mjs` sube un vídeo `-yt` ya renderizado al canal **Alertópolis** con la YouTube Data API v3:
 el MP4 (subida reanudable, a trozos de 8 MB), el póster como miniatura, los subtítulos en español y la lista de su
@@ -1066,6 +1075,11 @@ node video/engine/scripts/youtube-upload.mjs --video <slug> --privacy unlisted
 tarjeta de examen y pausa) e `index.json` con el mapa archivo → fotograma → escena/cue.
 
 ## Pruebas
+
+Para comprobar el control de Blender sin medios privados, ejecuta desde la raíz
+`node --test video/engine/scripts/lib/blender-quality.test.mjs`. Incluye los fallos de lectura,
+sincronía, continuidad, preguntas, subtítulos y volumen. El [control del archivo final](docs/produccion-blender.md#control-del-archivo-final)
+se ejecuta localmente sobre cada nueva entrega.
 
 `scripts/test_*.py` (unittest, sin dependencias: `python -m unittest discover -s video/engine/scripts -p "test_*.py"`)
 cubre la normalización y la puntuación de guion del worker de Chatterbox, cómo `recording_asr.py` aplana las
