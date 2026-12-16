@@ -25,6 +25,18 @@ Fully **client-side**, static-deployable. **No backend** — all user progress p
 placement test's `exempt` and `placement` fields, and v3 data by adding `practical` (practical XP) and
 `supuestos` (best grade per mode)).
 
+## New lesson videos
+
+Start with the [production procedure](video/engine/docs/produccion-blender.md) and its review sheet.
+The minimum for future videos on all three tracks is the released **«NTP y la hora»** (`hora-arcedo`, op3m4).
+Use original Blender scenes and the Norte es-ES reference for synthetic narration by default. Honour a
+requested human recording or another brief and apply the same quality checks. Verify the actual voice
+in the finished media. Leave recorded, approved and published episodes untouched.
+
+The Remotion recipes below describe that engine only. They do not generate the Blender timeline or Norte.
+Keep local voice references, editable projects, renders and channel credentials out of Git. Separate local
+production, authorised private upload, publication and verified lesson integration.
+
 ## Stack & layout
 
 Vite 7 · React 19 · TypeScript (strict) · Tailwind CSS 4 · Zustand (`persist` middleware) ·
@@ -417,7 +429,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   placement coverage fails for **every** track; shipping none at all is still allowed. A
   `lesson videos` suite walks every `t: 'video'` block of both tracks (assets exist, relative,
   < 50 MB, VTT header, no shared assets) and pins SIEM to sp4m6 and the forensics capsule to sp4m11.
-- **Lesson videos (`t: 'video'` blocks).** One shared Remotion engine in `video/engine/` (scripts,
+- **Lesson videos (`t: 'video'` blocks), Remotion workflow.** The shared engine in `video/engine/` (scripts,
   UI, overlays, theme, fonts, timeline types — see its `README.md`) and one folder per video with a
   `video.json` (output name, composition/poster ids, `profile` principal|capsula|principal-yt|capsula-yt|caso-yt|caso-principal-yt, `track`):
   `video/siem/` (sp4m6, ~6:07, ElevenLabs voice Sarah) and `video/forense-adquisicion/` (sp4m11,
@@ -458,7 +470,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   **V47 `video/ot-halden/`** (sp3m3, YouTube `qANC8-P3v1Y`, 4:52; first published 2026-10-22 as `5VbbpEGktdI` over the generated ambient bed, re-mastered over the library music and uploaded again the same day) asks three questions of what must
   not stop (what rules, does it answer in time and fit, is there a patch and can it go on) over a drawn quay crane, after
   the lesson's last check; no network and no BLIND ARCHITECT, so V16 stays the first of both.
-  Every script takes `--video <slug>`. Pipeline: `narration.json` →
+  The Remotion commands below take `--video <slug>`. Pipeline: `narration.json` →
   `scripts/tts-elevenlabs.mjs` (ElevenLabs v3, one request per scene with `<tag>` emotion
   directions; needs `ELEVENLABS_API_KEY` in the git-ignored `.env.local`; free plan = 10k chars/month,
   premade voices only + "Voz: ElevenLabs" credit) — or `scripts/tts-chatterbox.mjs` (Chatterbox, local
@@ -471,9 +483,9 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   The video content plan (ranking, batches, briefs) is
   `docs/superpowers/plans/2026-09-25-lesson-videos.md`. The old EDR video (`video/edr/`, a separate,
   older pipeline) was replaced in sp4m7 by V1 «Defensa en capas» (YouTube `GfjE0lP2H0s`) on 2026-09-28
-  and its `public/videos/edr-blue-team.*` files retired; `video/edr/` stays until P2. **New videos (V1+) use the `-yt` profiles**:
-  livelier writing (now «narración hablada», see below), intercepted adversary messages, `scripts/voice-plan.mjs`
-  (picks ElevenLabs vs. Chatterbox from the remaining quota) and `scripts/youtube-meta.mjs` (writes
+  and its `public/videos/edr-blue-team.*` files retired; `video/edr/` stays until P2. **Remotion's `-yt` profiles**:
+  livelier writing (now «narración hablada», see below), intercepted adversary messages, optional quota
+  estimates for older voices in `scripts/voice-plan.mjs` and `scripts/youtube-meta.mjs` (writes
   the title/description/tags for upload) — the MP4 renders to `video/<slug>/out/` (git-ignored) and is
   published to YouTube instead of being committed to `public/videos/`; the app embeds it via a
   `youtube` block id, not an MP4 file. Design:
@@ -553,7 +565,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   2026-10-16 with the quiet master. V13 (`5pGLeaGeT7c`), V15 (`Xbd_x8mOAqc`), V16 (`64jGEA0_ttM`) and V17 (`HzzY9C4cDNw`)
   were also uploaded again with the quiet master and published on 2026-10-16/17. Their lessons,
   `content.test.ts` and canon registries point at these public uploads (verified with the YouTube API on 2026-10-18).
-  **Unrecorded lessons only.** Follow [Voz y lectura](video/engine/README.md#voz-y-lectura) when preparing
+  **Unrecorded Remotion lessons only.** Follow [Voz y lectura](video/engine/README.md#voz-y-lectura) when preparing
   each new manifest. Set `"clarity": true` before recording, keep `"music"` and omit legacy `"mix"` overrides.
   Check text after scaling at 800 and 480 px with captions. Leave already recorded videos and manifests untouched.
   **Mastering** (Python, venv + `pedalboard pyloudnorm librosa soundfile scipy`): `scripts/master_voice.py`
