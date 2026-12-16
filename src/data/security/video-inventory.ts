@@ -1257,11 +1257,50 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "hora-arcedo",
     "track": "opo",
     "lessonId": "op3m4",
-    "title": "NTPv4",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/hora-arcedo/video.json",
-    "chapters": []
+    "title": "NTP y la hora: estratos, desfase, retardo y jerarquía",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "K87EvevUQjk",
+    "poster": "videos/hora-arcedo-poster.png",
+    "transcript": "videos/hora-arcedo-transcript.txt",
+    "captions": "videos/hora-arcedo-captions.vtt",
+    "durationSeconds": 319,
+    "verifiedAgainst": "videos/hora-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Cientos de relojes",
+        "start": 0
+      },
+      {
+        "title": "Los estratos",
+        "start": 27
+      },
+      {
+        "title": "Pregunta 1 · Un receptor GPS",
+        "start": 73
+      },
+      {
+        "title": "Cuatro marcas, retardo y desfase",
+        "start": 104
+      },
+      {
+        "title": "Pregunta 2 · El tiempo de respuesta",
+        "start": 165
+      },
+      {
+        "title": "Quién reparte la hora en Arcedo",
+        "start": 204
+      },
+      {
+        "title": "Pregunta 3 · Una hora equivocada",
+        "start": 248
+      },
+      {
+        "title": "Tres ideas para recordar",
+        "start": 283
+      }
+    ]
   },
   {
     "id": "ia-operaciones",

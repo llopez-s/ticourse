@@ -508,6 +508,18 @@ describe('lesson videos', () => {
     expect(youtubeVideos.find((v) => v.block.youtube === 'u_-C-o05vu8')?.module).toBe('op3m2');
   });
 
+  it('links the eight published NTP chapters to the player in op3m4', () => {
+    const video = youtubeVideos.find((v) => v.block.youtube === 'K87EvevUQjk');
+    expect(video?.module).toBe('op3m4');
+    expect(video?.block.transcript).toBe('videos/hora-arcedo-transcript.txt');
+    const lesson = ALL_MODULES.find((m) => m.id === 'op3m4')!;
+    const links = lesson.blocks.flatMap((b) => b.t === 'links' ? b.items : [])
+      .filter(({ href }) => href.includes('video=hora-arcedo'));
+    expect(links.map(({ href }) => href)).toEqual(
+      [0, 27, 73, 104, 165, 204, 248, 283].map((s) => `/learn/op3m4?video=hora-arcedo&start=${s}`),
+    );
+  });
+
   it('every video block points at relative public assets that exist', async () => {
     expect(videos.length).toBeGreaterThan(0);
     const fs = await loadFs();
