@@ -133,6 +133,21 @@ export async function listeningSources({ evidence, frames, delivered, hash, loca
   return { voice: local(voice), mix: local(mix), points: panel.points };
 }
 
+// Parts of each still span that no exempt span covers (stillness.py `_subtract`).
+function outside(spans, exempt) {
+  return spans.flatMap(([a, b]) =>
+    exempt.reduce(
+      (pieces, [x, y]) =>
+        pieces.flatMap(([p, q]) =>
+          y <= p || x >= q
+            ? [[p, q]]
+            : [...(x > p ? [[p, x]] : []), ...(y < q ? [[y, q]] : [])]
+        ),
+      [[a, b]]
+    )
+  );
+}
+
 // The stillness panel is a warning aid. Anything missing or odd just hides it; it never blocks a review.
 export function stillnessPanel(frames, { logs, local, exists = existsSync }) {
   const s = frames?.stillness;
@@ -145,8 +160,11 @@ export function stillnessPanel(frames, { logs, local, exists = existsSync }) {
     compositions: s.compositions,
     duration: s.duration,
     pending: Boolean(s.pending),
+    informative: Boolean(s.informative),
     spans: s.spans ?? [],
     exempt: s.exempt ?? [],
+    // Still time that counts, up to 10 s (longer spans are summary.overTen), as the band paints it in amber.
+    quiet: outside(s.spans ?? [], s.exempt ?? []).filter(([a, b]) => b - a <= 10),
     band: local(join(logs, s.band)),
     sheet,
   };
