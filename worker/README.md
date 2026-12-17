@@ -8,6 +8,8 @@ stored blob contains study progress only: no name, no email, no free text.
 
 ## Deploy (once)
 
+Use Node.js 22.19 or newer for the pinned Wrangler version. To type-check and package locally without publishing, run `npm run typecheck` and `npx --no-install wrangler deploy --dry-run` from this directory.
+
 ```bash
 cd worker
 npm install
