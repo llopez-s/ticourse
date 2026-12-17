@@ -23,9 +23,7 @@ PIN_SIZE = 40  # a pin label is never smaller than this
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
 RING_FRAMES, RING_SIZE = 14, 140
-# Parts that exist only from a given pose of a miniature: (model name, anchor) -> first pose where they are whole.
-# «grow» of leafspine scales the fourth spine in from pose 38 to 45.
-LATE_PARTS = {("leafspine", "espina-4"): 45}
+FOLLOW_STEP = 4  # an anchored overlay is keyed at least this often: it reproduces the strip's own easing
 
 
 def luminance(color):
@@ -372,6 +370,9 @@ class Board:
         stop = end - 1 - PIN_EXIT if leaves else end - 1
         frames = {at + PIN_SLIDE, stop, end - 1}
         frames |= {k[0] for k in row.get("keys", []) if at + PIN_SLIDE < k[0] < stop}
+        # The overlay's keys ease on their own, the strip's over its whole span: dense keys from `screen`
+        # keep the two within a pixel or so, whatever the strip's interpolation is.
+        frames |= set(range(at + PIN_SLIDE, stop, FOLLOW_STEP))
         track = {at: (0.0, 0.0, 0)}
         for f in sorted(frames):
             x, y = screen(px, row, f)
@@ -379,12 +380,32 @@ class Board:
         return base, [(f, *track[f]) for f in sorted(track)]
 
     @staticmethod
-    def require_visible(row, late, at, end, anchor):
+    def visible(row, late, at, end):
         if late is None:
-            return
+            return True
         poses = row["frames"]
-        shown = all(poses[min(f - row["a"], len(poses) - 1)] >= late for f in range(at, end))
-        require(shown, "Ancla oculta en esa pose · " + anchor)
+        return all(poses[min(f - row["a"], len(poses) - 1)] >= late for f in range(at, end))
+
+    def require_visible(self, row, late, at, end, anchor):
+        require(
+            self.visible(row, late, at, end),
+            f"Ancla oculta en esa pose · {anchor} (visible desde la pose {late})",
+        )
+
+    @staticmethod
+    def ring_box(x, y):
+        half = RING_SIZE / 2
+        return [x - half, y - half, x + half, y + half]
+
+    def ring_fits(self, row, px, at):
+        """The ring, at its final size, stays inside the stage at every frame."""
+        from anchors import screen
+
+        for f in range(at, at + RING_FRAMES, 2):
+            box = self.ring_box(*screen(px, row, f))
+            if not (40 <= box[0] and box[2] <= 1880 and 24 <= box[1] and box[3] <= 870):
+                return False
+        return True
 
     def pin(self, strip, px, name, text, at, end, late=None):
         """A label tied to a model anchor by a 3 px stroke. The label sits outside the model's opaque box,
@@ -395,12 +416,13 @@ class Board:
         need = PIN_SLIDE + PIN_EXIT + 2 if leaves else PIN_SLIDE + 2
         require(end - at >= need, "Rótulo demasiado breve · " + name)
         self.require_visible(row, late, at, end, name)
+        require(row.get("box"), "Falta la caja de la maqueta · " + name)
         (ax, ay), track = self.anchor_track(row, px, at, end, leaves)
         face = self.art.face("Fuerte", PIN_SIZE)
         w, h = round(face.getlength(text) * 1.02), round(PIN_SIZE * 0.52)
-        # Without poses (first render) there is no opaque box: the anchor itself stands for it.
-        box = row.get("box") or [ax, ay, ax, ay]
-        solid = [box] if row.get("box") else []
+        box = row.get("box")
+        require(box, "Falta la caja de la maqueta · " + name)
+        solid = [box]
         others = [t["box"] for t in self.items if t["kind"] == "text" and t["a"] < end and t["b"] > at]
         tx = min(max(ax - w / 2, 40), 1880 - w)
         sides = [  # label box, stroke from the label edge to the anchor, whether the stroke meets the label
@@ -454,6 +476,7 @@ class Board:
         end = at + RING_FRAMES
         require(row["kind"] == "model" and row["a"] <= at and end <= row["b"], "Anillo fuera de la tira · " + name)
         self.require_visible(row, late, at, end, name)
+        require(self.ring_fits(row, px, at), "Sin sitio para el anillo · " + name)
         frames = sorted({at, end - 1, *(k[0] for k in row.get("keys", []) if at < k[0] < end - 1)})
         keys = []
         for f in frames:
@@ -823,6 +846,16 @@ def default_motion(board, runs, explained, assets, pose_path):
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
 
 
+def late_pose(model, anchor):
+    """First pose in which an anchored part is whole, from the miniature's LATE_ANCHORS literal (or None)."""
+    from anchors import literal
+    from cache import HERE
+
+    if not model.isidentifier() or not (HERE / "maquetas" / (model + ".py")).is_file():
+        return None
+    return (literal(model, "LATE_ANCHORS") or {}).get(anchor)
+
+
 def anchored(board, directed, assets):
     """Version 2: pins and rings of each beat, plus the ring of an action whose name is an anchor (spec §5.3).
     Runs after the default motion, when the strips carry their final keys and boxes."""
@@ -835,7 +868,7 @@ def anchored(board, directed, assets):
     def anchor_of(row, name):
         anchors = assets[row["id"]].get("anchors") or {}
         require(name in anchors, "Ancla desconocida · " + name)
-        return anchors[name], LATE_PARTS.get((assets[row["id"]].get("name", row["id"]), name))
+        return anchors[name], late_pose(assets[row["id"]].get("name", row["id"]), name)
 
     for d in directed:
         data, a, b = d["data"], d["a"], d["b"]
@@ -858,11 +891,12 @@ def anchored(board, directed, assets):
         if motion and not data.get("still") and motion not in explicit:
             hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= d["frm"] < r["b"]]
             if hit and motion in (assets[board.items[hit[0]]["id"]].get("anchors") or {}):
-                px, late = anchor_of(board.items[hit[0]], motion)
-                try:
-                    board.ring(hit[0], px, motion, d["frm"], late, accent)
-                except ValueError:
-                    pass  # no room before the strip ends, or the part is not whole yet: the engine does not guess
+                row = board.items[hit[0]]
+                px, late = anchor_of(row, motion)
+                at = d["frm"]
+                # No room before the strip ends, off stage, or the part not whole yet: the engine does not guess.
+                if at + RING_FRAMES <= row["b"] and board.visible(row, late, at, at + RING_FRAMES) and board.ring_fits(row, px, at):
+                    board.ring(hit[0], px, motion, at, late, accent)
 
 
 def scene_score(artwork, sc, tl, assets, track, order, version=1):
@@ -990,7 +1024,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
             explained.append((first, len(board.items), still))
 
             def when(item, data=data, frm=frm):
-                if item.get("word") and data.get("at"):
+                if item.get("word"):
+                    require(data.get("at"), "Palabra sin marca en el paso · " + item["word"])
                     return time_of({"at": data["at"], "word": item["word"]}, "word", marks, takes, segments, start)
                 return frm
 
