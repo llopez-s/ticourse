@@ -306,7 +306,16 @@ def validate(scene, version=None):
         require(not blank, f"Fotograma sin imagen · escena {scene['id']} · fotograma {blank[0] if blank else ''}")
         still = stillness(scene)
         require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
+        scene["stillWarnings"] = still["warnings"]  # 8-10 s holds: allowed, but composition reports them
     return scene
+
+
+def still_warnings(scores):
+    """Print each scene's 8-10 s holds (version 2) to the job log; they warn, they never fail."""
+    for score in scores:
+        for a, b in score.get("stillWarnings", []):
+            seconds = f"{(b - a) / 30:.1f}".replace(".", ",")
+            print(f"Aviso · escena {score['id']} quieta {seconds} s (fotogramas {a}-{b})", flush=True)
 
 
 class Board:
@@ -2069,6 +2078,7 @@ def composition(job, tl, assets):
         unboxed = [scene_score(artwork, s, tl, assets, track, order, version, True) for s in job.scenes]
         artwork.pose_box = preview_boxes(job, assets, needed(unboxed))
     scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
+    still_warnings(scores)
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())
