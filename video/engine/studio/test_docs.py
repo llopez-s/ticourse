@@ -11,6 +11,7 @@ from anchors import checked
 from cache import HERE, Cache, load
 from graphics import Artwork
 from layout import scene_score
+from mix import montage_scenes
 from plates import model_entries
 
 DOC = HERE.parent / "docs" / "estudio-local.md"
@@ -79,6 +80,7 @@ class DocExampleTests(unittest.TestCase):
         self.assertEqual([b["layout"] for b in score["beats"]], ["protagonista", "doble", "lateral", "lateral"])
         roles = {r.get("role") for r in score["items"]}
         self.assertTrue({"pin", "ring", "traveller"} <= roles)
+        self.assertEqual(montage_scenes([score], tl), tl["scenes"])  # C6: a real score meets its scene by id
 
     def test_a_beat_without_big_fails_in_spanish(self):
         art = {"modelId": "network", "beats": [{"at": "inicio"}]}

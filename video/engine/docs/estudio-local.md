@@ -198,8 +198,8 @@ Qué hace sin pedírselo (versión 2):
 - Cada rótulo de `explain`, y el antetítulo de `lateral`, entra desplazándose 32 px desde abajo (10 fotogramas) y
   sale con un fundido de 7, salvo si el mismo rótulo continúa de un paso al siguiente. La barra del antetítulo no se
   desplaza. En `protagonista`, `doble` y `diagrama` el titular entra desde arriba, para no cruzar la maqueta.
-- La maqueta que vuelve tras una pregunta, un diagrama o un «para pensar» sin maqueta entra con un fundido de 6
-  fotogramas. Entre dos pasos `doble` con otra segunda maqueta, la nueva aparece mientras la anterior se funde, en
+- La maqueta que vuelve tras una pregunta o tras un diagrama (también la de un «para pensar» que sigue a un
+  diagrama) entra con un fundido de 6 fotogramas. Entre dos pasos `doble` con otra segunda maqueta, la nueva aparece mientras la anterior se funde, en
   los mismos 6 fotogramas.
 - La maqueta se acerca a velocidad constante en cada espera de pose fija de más de 120 fotogramas, sin pasar
   de la escala 1,0 de la pose, sin tapar un rótulo ni la franja de subtítulos. El acercamiento pivota sobre el
