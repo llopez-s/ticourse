@@ -1,7 +1,7 @@
 """Scene-local visual score. Frames are zero-based, end-exclusive until the VSE adapter."""
 
 from functools import lru_cache
-from math import ceil, log
+from math import ceil, floor, log
 from pathlib import Path
 
 from cache import require
@@ -19,6 +19,18 @@ HOLD = 120  # a pose held longer than this (4 s) is pushed during the whole hold
 MAX_SCALE = 1.0  # a model strip never magnifies its pose beyond native resolution (spec §7)
 SETTLE = 14  # frames to return to the base scale before the next action
 POSE = (1120, 1024)  # pose pixels in which anchors are expressed (anchors.POSE)
+
+# Version 2 compositions (spec §4). `diagrama` is accepted but drawn by a later task.
+LAYOUTS = ("lateral", "protagonista", "doble", "diagrama")
+FRONT_STYLES = ("normal", "warning", "closing")  # the only styles outside `lateral`
+LATERAL_X = 1395
+# Opaque model box allowed per place: protagonista at the centre, doble's two halves.
+STAGES = {
+    "protagonista": (40, 250, 1880, 770),
+    "izquierda": (60, 250, 930, 750),
+    "derecha": (990, 250, 1860, 750),
+}
+MOVE = 12  # frames of a layout change on the same model (12-15)
 
 
 def luminance(color):
@@ -82,7 +94,24 @@ def check_motion(scene):
         if row["kind"] == "model" and row.get("box"):
             for text in labels:
                 if text["a"] < row["b"] and text["b"] > row["a"] and overlaps(row["box"], text["box"]):
+                    # The box is the union over the whole strip; a strip that changes place is checked per frame.
+                    if row.get("extent") and not covers(row, text):
+                        continue
                     raise ValueError(f"La maqueta tapa un rótulo · {text['text']}")
+
+
+def covers(row, text):
+    """True if the model's opaque box meets the label on a frame where the label is fully visible.
+    A label entering or leaving (alpha below 1) may be crossed by a model that is changing place."""
+    x, y, u, v = text["box"]
+    for f in range(max(row["a"], text["a"]), min(row["b"], text["b"])):
+        tx, ty, _, alpha = sample(text, f)
+        if alpha < 1:
+            continue
+        dx, dy = tx - text["x"], ty - text["y"]
+        if overlaps(screen_box(row["extent"], [sample(row, f)[:3]]), [x + dx, y + dy, u + dx, v + dy]):
+            return True
+    return False
 
 
 def validate(scene, version=None):
@@ -499,11 +528,24 @@ class Board:
                 trap, end, 424, 761, q["trapWhy"], 43, 1310, WHITE, "Medio", lines=2, role="trap", paper=PANEL
             )
 
-    def explain(self, a, b, data, earlier, result_at, exam):
+    def explain(self, a, b, data, earlier, result_at, exam, layout="lateral"):
         style = data.get("style", "normal")
         label = data["big"]
         detail = data.get("detail")
         accent = AMBER if style in ("question", "warning") else CYAN
+        if layout != "lateral":
+            # A short headline in the eyebrow's band (190-250); the model scales down, never the text.
+            self.text(a, b, 110, 220, label, 52, 1700, WHITE, "Titulo", minimum=48, key=True)
+            if layout == "protagonista" and detail:
+                ink = AMBER if style == "warning" else MUTED
+                self.text(a, b, 960, 815, detail, 44, 1700, ink, "Medio", minimum=40, align="CENTER")
+            if layout == "doble":
+                under = (detail, (data.get("second") or {}).get("label"))
+                require(all(under), "Falta el rótulo de cada maqueta · doble")
+                for x, words in zip((STAGES["izquierda"], STAGES["derecha"]), under):
+                    centre = (x[0] + x[2]) // 2
+                    self.text(a, b, centre, 805, words, 44, 840, WHITE, "Medio", minimum=40, align="CENTER")
+            return
         if style == "formula":
             self.fraction(a, b, data, result_at)
         elif style in ("times", "steps"):
@@ -564,24 +606,34 @@ def time_of(data, field, marks, takes, segments, offset):
     raise ValueError(f"No se encuentra {data[field]} desde {cue}")
 
 
-def extend_strip(board, runs, a, b, uid, frames, placement, spot, still, push=True):
-    """Version 2: consecutive beats with the same model and composition share one strip.
-    A question, a reading pause, a message, a model change or a still beat starts a new one."""
+def extend_strip(board, runs, a, b, uid, frames, placement, spot, still, push=True, place=None):
+    """Version 2: consecutive beats with the same model share one strip while they keep its place.
+    A question, a reading pause, a message, a model change or a still beat starts a new one.
+    `spot` is (model, focus, inset); `place` is ("lateral", y, scale) or a named place of STAGES.
+    A change of layout keeps the strip and records a cut where default_motion moves it."""
+    place = place or ("lateral", placement.get("y", 488), placement.get("scale", 0.77))
     run = runs[-1] if runs else None
     row = board.items[run["index"]] if run else None
     if run and not still and not run["still"] and run["spot"] == spot and row["b"] == a:
-        require(
-            not any(
-                r is not row and r["ch"] == row["ch"] and r["a"] < b and r["b"] > row["b"] for r in board.items
-            ),
-            "Demasiadas capas · " + uid,
-        )
-        poses = row["frames"]
-        row["frames"] = poses + [poses[-1]] * (a - row["a"] - len(poses)) + frames
-        row["b"] = b
-        return
+        last = run["places"][-1][1]
+        if place == last or place[0] != last[0]:
+            require(
+                not any(
+                    r is not row and r["ch"] == row["ch"] and r["a"] < b and r["b"] > row["b"]
+                    for r in board.items
+                ),
+                "Demasiadas capas · " + uid,
+            )
+            poses = row["frames"]
+            row["frames"] = poses + [poses[-1]] * (a - row["a"] - len(poses)) + frames
+            row["b"] = b
+            if place != last:
+                run["places"].append((a, place))
+            return
     index = board.model(a, b, uid, frames, **placement)
-    runs.append(dict(index=index, spot=spot, still=still, push=push and not still, focus=spot[3]))
+    runs.append(
+        dict(index=index, spot=spot, still=still, push=push and not still, focus=spot[1], places=[(a, place)])
+    )
 
 
 @lru_cache(maxsize=512)
@@ -598,9 +650,14 @@ def pose_shape(path):
 
 def opaque_extent(row, pose_path):
     """Image size and opaque box over every pose of a model row; None when any pose is unavailable."""
+    return pose_extent(row["id"], row["frames"], pose_path)
+
+
+def pose_extent(uid, frames, pose_path):
+    """Image size and opaque box over the given poses of one model; None when any pose is unavailable."""
     if pose_path is None:
         return None
-    paths = [pose_path(row["id"], f) for f in sorted(set(row["frames"]))]
+    paths = [pose_path(uid, f) for f in sorted(set(frames))]
     if not paths or any(p is None or not Path(p).is_file() for p in paths):
         return None
     shapes = [pose_shape(str(p)) for p in paths]
@@ -622,15 +679,35 @@ def screen_box(extent, placements):
     return [int(min(xs)), int(min(ys)), ceil(max(xs)), ceil(max(ys))]
 
 
-def push_room(row, extent, focus, labels):
-    """Largest push scale (≤ 1.0) whose opaque box stays clear of the labels around the strip."""
+def inside(box, area):
+    return area[0] <= box[0] and area[1] <= box[1] and box[2] <= area[2] and box[3] <= area[3]
+
+
+def fit(extent, stage):
+    """(x, y, scale) that centres the opaque box in the stage at the largest scale that fits (≤ 1.0)."""
+    (w, h), (u0, v0, u1, v1) = extent
+    left, top, right, bottom = stage
+    s = floor(min(MAX_SCALE, (right - left) / (u1 - u0), (bottom - top) / (v1 - v0)) * 1e4) / 1e4
+    while True:
+        x = round((left + right) / 2 - ((u0 + u1) / 2 - w / 2) * s, 2)
+        y = round((top + bottom) / 2 - ((v0 + v1) / 2 - h / 2) * s, 2)
+        if inside(screen_box(extent, [(x, y, s)]), stage):
+            return x, y, s
+        s = round(s - 1e-4, 4)  # rounding of the screen box: shave a hair off the scale
+
+
+def push_room(row, extent, focus, labels, base=None, stage=None):
+    """Largest push scale (≤ 1.0) whose opaque box stays clear of the labels around the strip,
+    from the place `base` (x, y, scale) and, with a `stage`, inside it."""
     if extent is None:
         return MAX_SCALE
-    x0, y0, s0 = row["x"], row["y"], row["scale"]
+    x0, y0, s0 = base or (row["x"], row["y"], row["scale"])
     dx, dy = (focus[0] - POSE[0] / 2, focus[1] - POSE[1] / 2) if focus else (0, 0)
 
     def clear(s):
         box = screen_box(extent, [(x0 - dx * (s - s0), y0 - dy * (s - s0), s)])
+        if stage and not inside(box, stage):
+            return False
         return not any(overlaps(box, t["box"]) for t in labels)
 
     if not clear(s0):
@@ -667,52 +744,94 @@ def default_motion(board, runs, explained, assets, pose_path):
 
     starts = {(same(r), r["a"]) for r in texts}
     ends = {(same(r), r["b"]) for r in texts}
+    cuts = {a for run in runs for a, _ in run["places"][1:]}  # a layout change moves the model there
     for lo, hi, still in explained:
         for i in range(lo, hi):
             row = rows[i]
             if row["kind"] != "text" or still:
                 continue
             a, b = row["a"], row["b"]
+            # Across a layout change the new labels enter for as long as the model moves.
+            frames = MOVE if a in cuts else 10
             enters = (same(row), a) not in ends  # an identical label just before: it simply stays
             leaves = b < n and (same(row), b) not in starts
-            slid = enters and b - a > 10
+            slid = enters and b - a > frames
             if not enters and row.get("fade"):
                 row["fade"] = 0
             if slid:
-                board.slide(i)
-            if leaves and b - 8 > (a + 10 if slid else a):
+                board.slide(i, frames)
+            if leaves and b - 8 > (a + frames if slid else a):
                 board.exit(i)
     models = [r for r in rows if r["kind"] == "model"]
+    # Every strip takes its first place before any key is written, so that `follows` compares real places.
+    segments = {}
+    for run in runs:
+        row = rows[run["index"]]
+        bounds = [a for a, _ in run["places"][1:]] + [row["b"]]
+        spans = [(a, b, place) for (a, place), b in zip(run["places"], bounds, strict=True)]
+        segments[run["index"]] = [(a, b, place, settle(row, a, b, place, pose_path)) for a, b, place in spans]
+        row["x"], row["y"], row["scale"] = segments[run["index"]][0][3]
     for run in runs:
         i = run["index"]
         row = rows[i]
-        if not run["push"]:
-            continue
-        anchors = assets[row["id"]].get("anchors") or {}
-        if run["focus"]:
-            require(run["focus"] in anchors, "Ancla desconocida · " + run["focus"])
-        focus = anchors.get(run["focus"] or "foco")
-        base = (row["x"], row["y"], row["scale"])
-        follows = any(
-            r is not row and r["a"] == row["b"] and r["id"] == row["id"] and (r["x"], r["y"], r["scale"]) == base
-            for r in models
-        )
-        labels = [t for t in texts if t["a"] < row["b"] and t["b"] > row["a"]]
-        limit = push_room(row, opaque_extent(row, pose_path), focus, labels)
-        for h0, h1 in holds(row):
-            if h1 - h0 <= HOLD:
+        parts = segments[i]
+        if run["push"]:
+            anchors = assets[row["id"]].get("anchors") or {}
+            if run["focus"]:
+                require(run["focus"] in anchors, "Ancla desconocida · " + run["focus"])
+            focus = anchors.get(run["focus"] or "foco")
+            follows = any(
+                r is not row and r["a"] == row["b"] and r["id"] == row["id"]
+                and (r["x"], r["y"], r["scale"]) == parts[-1][3]
+                for r in models
+            )  # fmt: skip
+        for k, (lo, hi, place, base) in enumerate(parts):
+            start = lo
+            if k:
+                require(hi - lo > MOVE, "Composición demasiado breve para el cambio · " + place[0])
+                board.move(i, lo, MOVE, *base)  # from wherever the push of the previous place left it
+                start = lo + MOVE
+            if not run["push"]:
                 continue
-            # Back to the base scale before the next action, or before the same model continues on a cut.
-            back = h1 < row["b"] or follows
-            stop = h1 - SETTLE if back else h1
-            board.push(i, h0, stop, focus, limit)
-            if back and tuple(sample(row, stop - 1)[:3]) != base:
-                board.move(i, stop - 1, SETTLE, *base)
-    for row in models:
+            last = k == len(parts) - 1
+            labels = [t for t in texts if t["a"] < hi and t["b"] > start]
+            extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_path)
+            limit = push_room(row, extent, focus, labels, base, STAGES.get(place[0]))
+            for h0, h1 in holds(row):
+                h0, h1 = max(h0, start), min(h1, hi)
+                if h1 - h0 <= HOLD:
+                    continue
+                # Back to the base scale before the next action, or before the same model continues on a
+                # cut. Before a layout change the move itself starts from the pushed state.
+                back = h1 < hi or (last and follows)
+                stop = h1 - SETTLE if back else h1
+                board.push(i, h0, stop, focus, limit)
+                if back and tuple(sample(row, stop - 1)[:3]) != base:
+                    board.move(i, stop - 1, SETTLE, *base)
+        if run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
+            board.exit(i)  # a doble's second model fades out when the composition ends
+    for row in [r for r in rows if r["kind"] == "model"]:
         extent = opaque_extent(row, pose_path)
         if extent:
             keys = row.get("keys") or []
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
+            # The box is a union over the strip; check_motion refines it per frame with the extent.
+            row["extent"] = [list(extent[0]), list(extent[1])]
+
+
+def poses_between(row, lo, hi):
+    """Poses a model row shows on scene frames [lo, hi)."""
+    poses = row["frames"]
+    return sorted({poses[min(f - row["a"], len(poses) - 1)] for f in range(lo, hi)})
+
+
+def settle(row, lo, hi, place, pose_path):
+    """(x, y, scale) of a strip in one place. Outside `lateral` it needs the opaque box of its poses."""
+    if place[0] == "lateral":
+        return LATERAL_X, place[1], place[2]
+    extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_path)
+    require(extent, "Falta la imagen de la pose para encajar la maqueta · " + row["id"])
+    return fit(extent, STAGES[place[0]])
 
 
 def scene_score(artwork, sc, tl, assets, track, order, version=1):
@@ -790,6 +909,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
     current, frame = art["modelId"], 1
     earlier = []
     runs, explained = [], []  # version 2: continuous model strips, and the label rows of each beat
+    seconds = []  # version 2: the second model of `doble` beats
     for i, (frm, kind, data, result_at) in enumerate(events):
         a, b = frm if i else 0, events[i + 1][0] if i + 1 < len(events) else n
         require(b > frm and (result_at is None or frm <= result_at < b), "Dos acciones sin espacio · " + uid)
@@ -828,18 +948,40 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
             fade=6 if previous != current else 0,
         )
         still = bool(data.get("still"))
+        layout = data.get("layout", "lateral") if version >= 2 else "lateral"
         if version >= 2:
+            require(layout in LAYOUTS, "Composición desconocida · " + str(layout))
+            require(layout != "diagrama", "Composición sin implementar · diagrama")
+            if layout != "lateral":
+                style = data.get("style", "normal")
+                odd = next((f for f in ("comparison", "conversion") if data.get(f)), None)
+                require(style in FRONT_STYLES and not odd, "Estilo solo en lateral · " + (odd or style))
+                require(not exam, "Tarjeta de examen solo en lateral")
             # The model goes first so that a strip continued over several beats keeps its channel.
-            spot = (current, placement["y"], placement["scale"], data.get("focus"), data.get("layout"), inset)
-            extend_strip(board, runs, a, b, current, frames, placement, spot, still, push=not inset)
-        board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
+            place = {"protagonista": ("protagonista",), "doble": ("izquierda",)}.get(layout)
+            spot = (current, data.get("focus"), inset)
+            extend_strip(board, runs, a, b, current, frames, placement, spot, still, push=not inset, place=place)
+            if layout == "doble":
+                second = data.get("second")
+                require(second, "Falta la segunda maqueta · doble")
+                other = second.get("modelId", current)
+                require(other in assets, "Maqueta desconocida · " + other)
+                pose = second.get("pose", 1)
+                last = max(y for _, y in assets[other]["clips"].values())
+                require(isinstance(pose, int) and 1 <= pose <= last, "Pose fuera de la maqueta · " + other)
+                spot = (other, None, ("segunda", pose))  # no focus: the second model is never pushed
+                extend_strip(board, seconds, a, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
+        if layout == "lateral":
+            board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         first = len(board.items)
-        board.explain(a, b, data, earlier, result_at, exam)
+        board.explain(a, b, data, earlier, result_at, exam, layout)
         if version >= 2:
             explained.append((first, len(board.items), still))
         entry = dict(
             a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
         )
+        if version >= 2:
+            entry["layout"] = layout  # the stillness review counts distinct compositions
         for field in ("still", "stillWhy"):  # only when authored: version 1 output must not change
             if field in data:
                 entry[field] = data[field]
@@ -875,7 +1017,9 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
             )
         earlier.append(data)
     if version >= 2:
-        default_motion(board, runs, explained, assets, getattr(artwork, "pose_path", None))
+        for run in seconds:
+            run["leave"] = True
+        default_motion(board, runs + seconds, explained, assets, getattr(artwork, "pose_path", None))
         board.data["version"] = 2
     return validate(board.data)
 
