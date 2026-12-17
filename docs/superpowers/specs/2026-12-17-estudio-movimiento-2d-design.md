@@ -368,6 +368,17 @@ El motor coloca solo un efecto suave en los eventos nuevos:
 
   - EEVEE solo funciona con `--gpu-backend opengl`; con Vulkan, Blender se cuelga.
   - Cada proceso compila los sombreadores una vez, unos 40 s.
-  - Falta por decidir si se integra en el estudio para mover la cámara. La prueba en movimiento está en curso y se
-    anotará aquí.
+  - Prueba en movimiento (2026-12-17, EEVEE 64 frente a Cycles, fondo del vídeo):
+
+    | Plano | EEVEE, segundos por fotograma | Cycles, segundos por fotograma |
+    | --- | ---: | ---: |
+    | Acción de campus, 42 fotogramas, cámara fija | 2,9 | 9,3 |
+    | Giro de cámara de 18° con acercamiento del 15 %, 60 fotogramas | 4,4 | 16,5 |
+
+    - En las zonas quietas, EEVEE no parpadea entre fotogramas (diferencia media 0,000). Cycles tiene un ruido mínimo
+      (0,001-0,008 sobre 255).
+    - Con la cámara en movimiento, el ruido temporal de los dos motores es el mismo.
+    - Diez segundos de cámara costarían unos 22 minutos con EEVEE y unos 80 con Cycles.
+  - Falta por decidir si EEVEE se integra en el estudio para mover la cámara. Necesita su propio diseño: caché de poses
+    por fotograma, el proceso aparte con OpenGL y la revisión de la luz frente a Cycles.
 - Maquetas con más carácter, como los objetos de NTP: la torre del reloj o el sello.
