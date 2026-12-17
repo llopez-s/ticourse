@@ -1,5 +1,6 @@
 """Model geometry and pose cache isolated from everything on the timeline."""
 
+from anchors import checked
 from cache import Cache, HERE, atomic, key, load, require
 
 MODELS = load(HERE / "library.json")["actions"]
@@ -42,7 +43,7 @@ def art_store(job):
 
 def assemble(job):
     store = art_store(job)
-    jobs, by_id = [], {}
+    jobs, by_id, picks = [], {}, {}
     for scene in job.scenes:
         art = scene.get("art") or {}
         for data in [art, *(beat for beat in art.get("beats", []) if beat.get("model"))]:
@@ -51,6 +52,7 @@ def assemble(job):
             options = data.get("options", {})
             ident = name + "-" + key(options)[:8]
             data["modelId"] = ident
+            picks[ident] = options
             if ident in by_id:
                 continue
             params = dict(name=name, options=options, id=ident, samples=8, adaptive=True)
@@ -76,6 +78,7 @@ def assemble(job):
             name=name,
             source=str(item.file),
             uncalibrated=WINDOWS.get(ident, {}).get("key") != item.key,
+            anchors=checked(name, picks[ident]),
             **item.receipt,
         )
     job.cache.absorb(store)
