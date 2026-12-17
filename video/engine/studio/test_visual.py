@@ -166,6 +166,10 @@ class ScoreTests(unittest.TestCase):
         score = self.after_v2(end=1300, reveal={"still": True, "stillWhy": "Se lee la cuenta completa"})
         validate(score, 2)
 
+    def test_after_panel_in_a_short_window_fails_in_spanish(self):
+        with self.assertRaisesRegex(ValueError, "no deja tiempo para entrar poco a poco"):
+            self.after_v2(end=250 + 60, trapAt=None)
+
     def test_v1_ignores_the_model(self):
         b = Board(self.art, "prueba", 650)
         marks = {"from": 0, "marks": {"ok": 250, "nota": 368}}

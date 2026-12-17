@@ -124,6 +124,8 @@ def exempt_spans(specs, tl, fps=30):
         base = source["from"]
         for q in score.get("questions", []):
             spans.append([(base + q["from"]) / fps, (base + q["answerAt"]) / fps])
+            if q.get("still"):  # reveal.still: the explanation is a chosen still too
+                spans.append([(base + q["answerAt"]) / fps, (base + q["end"]) / fps])
         for beat in score.get("beats", []):
             if beat.get("still"):
                 spans.append([(base + beat["a"]) / fps, (base + beat["b"]) / fps])

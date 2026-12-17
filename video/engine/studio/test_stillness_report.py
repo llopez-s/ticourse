@@ -72,6 +72,11 @@ class StillnessTests(unittest.TestCase):
         self.assertEqual(stillness.exempt_spans(specs, tl), [[2.0, 5.0], [11.0, 13.0]])
         self.assertEqual(stillness.chapters(tl), [(0.0, "Uno"), (10.0, "Dos")])
 
+    def test_question_with_reveal_still_exempts_its_explanation(self):
+        specs = {"scenes": [{"questions": [{"from": 60, "answerAt": 150, "end": 600, "still": True}], "beats": [], "items": []}]}
+        tl = {"scenes": [{"from": 0, "title": "Uno"}]}
+        self.assertEqual(stillness.exempt_spans(specs, tl), [[2.0, 5.0], [5.0, 20.0]])
+
     def test_compositions_counts_distinct_layouts_and_defaults_to_one(self):
         plain = {"scenes": [{"items": [{"a": 0}], "beats": []}]}
         self.assertEqual(stillness.compositions(plain), 1)
