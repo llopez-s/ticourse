@@ -1,0 +1,770 @@
+{
+  "version": 2,
+  "slug": "capa4-arcedo",
+  "title": "Balanceo en capa 4: una dirección, un turno y el camino de vuelta",
+  "shortTitle": "Balanceo en capa 4",
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s01-03",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s03-01",
+    "s03-02",
+    "s03-03"
+  ],
+  "takes": {
+    "s03-01": {
+      "reveal": {
+        "motion": "fault",
+        "rings": [
+          {
+            "anchor": "A",
+            "word": "Todas"
+          }
+        ],
+        "pins": [
+          {
+            "anchor": "C",
+            "text": "C · en espera",
+            "word": "esperando"
+          }
+        ]
+      }
+    },
+    "s05-01": {
+      "reveal": {
+        "motion": "fill",
+        "rings": [
+          {
+            "anchor": "A",
+            "word": "primero"
+          },
+          {
+            "anchor": "B",
+            "word": "segundo"
+          }
+        ]
+      }
+    },
+    "s07-01": {
+      "reveal": {
+        "motion": "directo"
+      }
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "balanceo",
+      "options": {
+        "units": 2
+      },
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Un servidor que son dos",
+      "beats": [
+        {
+          "at": "web",
+          "layout": "protagonista",
+          "big": "Un vecino abre la web",
+          "detail": "La web del Consorcio de Arcedo",
+          "rings": [
+            {
+              "anchor": "cliente",
+              "word": "vecino"
+            }
+          ]
+        },
+        {
+          "at": "two",
+          "layout": "protagonista",
+          "big": "Detrás hay dos servidores",
+          "detail": "Y delante, un aparato que reparte",
+          "motion": "connect",
+          "rings": [
+            {
+              "anchor": "A",
+              "word": "dos"
+            },
+            {
+              "anchor": "vip",
+              "word": "aparato"
+            }
+          ]
+        },
+        {
+          "at": "title",
+          "big": "Balanceo en capa 4",
+          "detail": "Redes y ENS · Balanceo y alta disponibilidad",
+          "label": "REDES Y ENS",
+          "focus": "foco"
+        },
+        {
+          "at": "promise",
+          "style": "steps",
+          "title": "Qué vamos a ver",
+          "big": "Qué vamos a ver",
+          "rows": [
+            [
+              "Qué dirección",
+              "conoce el cliente"
+            ],
+            [
+              "A quién le toca",
+              "cada conexión nueva"
+            ],
+            [
+              "Por dónde vuelve",
+              "la respuesta"
+            ]
+          ],
+          "label": "REDES Y ENS"
+        }
+      ]
+    },
+    "s02-vip": {
+      "model": "balanceo",
+      "options": {
+        "units": 2
+      },
+      "label": "LA IP VIRTUAL",
+      "heading": "Un solo número",
+      "beats": [
+        {
+          "at": "vip",
+          "layout": "protagonista",
+          "big": "La IP virtual",
+          "detail": "Una dirección del servicio, no de una máquina",
+          "rings": [
+            {
+              "anchor": "vip",
+              "word": "virtual"
+            }
+          ],
+          "motion": "connect"
+        },
+        {
+          "at": "phone",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Un solo número, varias personas",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "numero",
+              "label": "Un número",
+              "color": "cyan",
+              "word": "número"
+            },
+            {
+              "id": "p1",
+              "label": "Persona 1",
+              "color": "cyan",
+              "word": "varias"
+            },
+            {
+              "id": "p2",
+              "label": "Persona 2",
+              "color": "cyan",
+              "word": "personas"
+            },
+            {
+              "id": "p3",
+              "label": "Persona 3",
+              "color": "cyan",
+              "word": "cogiendo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "numero",
+              "to": "p1",
+              "word": "personas"
+            },
+            {
+              "from": "numero",
+              "to": "p2",
+              "word": "cogiendo"
+            },
+            {
+              "from": "numero",
+              "to": "p3",
+              "word": "llamadas"
+            }
+          ]
+        },
+        {
+          "at": "pool",
+          "layout": "protagonista",
+          "big": "Miembros y grupo",
+          "detail": "Cada servidor es un miembro del grupo",
+          "pins": [
+            {
+              "anchor": "B",
+              "text": "Miembro",
+              "word": "grupo"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "A",
+              "word": "miembros"
+            }
+          ]
+        },
+        {
+          "at": "arcedo",
+          "big": "En el Consorcio",
+          "detail": "Una pareja de balanceadores y dos servidores web",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "connect",
+          "pins": [
+            {
+              "anchor": "lb1",
+              "text": "Pareja de balanceadores",
+              "word": "pareja"
+            }
+          ]
+        },
+        {
+          "at": "weight",
+          "style": "times",
+          "title": "Cada miembro, un peso",
+          "big": "Cada miembro, un peso",
+          "rows": [
+            [
+              "A · peso 3",
+              "3 de cada 4 conexiones"
+            ],
+            [
+              "B · peso 1",
+              "1 de cada 4"
+            ]
+          ],
+          "label": "EJEMPLO  ·  PESOS"
+        },
+        {
+          "at": "backup",
+          "model": "balanceo",
+          "layout": "protagonista",
+          "big": "Un miembro de reserva",
+          "detail": "Solo entra cuando no queda nadie más",
+          "pins": [
+            {
+              "anchor": "C",
+              "text": "Reserva · en espera",
+              "word": "reserva"
+            }
+          ],
+          "motion": "connect"
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "balanceo",
+      "label": "PESOS Y RESERVA",
+      "heading": "Se cae B",
+      "beats": [
+        {
+          "at": "trap-1",
+          "style": "warning",
+          "big": "C no hereda la parte de B",
+          "detail": "La reserva no cubre a un miembro, cubre al grupo",
+          "motion": "fault",
+          "label": "LA TRAMPA  ·  OPCIÓN B"
+        },
+        {
+          "at": "rule-a",
+          "style": "closing",
+          "big": "La reserva, cuando no queda nadie",
+          "detail": "Primero cae A; solo entonces entra C",
+          "motion": "backup"
+        }
+      ]
+    },
+    "s04-algoritmos": {
+      "model": "balanceo",
+      "label": "ALGORITMOS",
+      "heading": "¿A quién le toca?",
+      "beats": [
+        {
+          "at": "pick",
+          "style": "question",
+          "big": "¿A quién le toca?",
+          "detail": "Cada conexión nueva la asigna el algoritmo",
+          "motion": "connect"
+        },
+        {
+          "at": "rr",
+          "layout": "protagonista",
+          "big": "Por turno (round robin)",
+          "detail": "Según el peso de cada miembro",
+          "motion": "connect",
+          "rings": [
+            {
+              "anchor": "A",
+              "word": "peso"
+            }
+          ]
+        },
+        {
+          "at": "rrnote",
+          "style": "warning",
+          "big": "Reparte conexiones, no trabajo",
+          "detail": "Una de una hora cuenta igual que una de un segundo"
+        },
+        {
+          "at": "lc",
+          "layout": "protagonista",
+          "big": "Menos conexiones (least connections)",
+          "detail": "La nueva, al miembro con menos abiertas",
+          "travel": [
+            {
+              "icon": "packet",
+              "path": [
+                {
+                  "anchor": "cliente"
+                },
+                {
+                  "anchor": "vip"
+                },
+                {
+                  "anchor": "B"
+                }
+              ],
+              "from": "conexión",
+              "to": "abiertas",
+              "stops": {
+                "1": "miembro"
+              },
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "www",
+          "big": "La web del Consorcio",
+          "detail": "Reparte por menos conexiones",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "model": "balanceo",
+          "options": {
+            "units": 2
+          },
+          "motion": "connect"
+        },
+        {
+          "at": "hash",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Hash de origen",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "origen",
+              "label": "Dirección de origen",
+              "color": "cyan",
+              "word": "dirección"
+            },
+            {
+              "id": "cuenta",
+              "label": "Hash",
+              "color": "amber",
+              "word": "hash"
+            },
+            {
+              "id": "servidor",
+              "label": "Mismo servidor",
+              "color": "cyan",
+              "word": "mismo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "origen",
+              "to": "cuenta",
+              "word": "llega"
+            },
+            {
+              "from": "cuenta",
+              "to": "servidor",
+              "word": "servidor"
+            }
+          ]
+        },
+        {
+          "at": "hashcatch",
+          "style": "warning",
+          "big": "Cambia el número de miembros…",
+          "detail": "…y con la cuenta sencilla se recoloca casi todo",
+          "motion": "fault"
+        },
+        {
+          "at": "first",
+          "model": "balanceo",
+          "options": {
+            "units": 4
+          },
+          "layout": "protagonista",
+          "big": "Llenar primero",
+          "detail": "Un servidor hasta su tope, después el siguiente",
+          "motion": "fill"
+        },
+        {
+          "at": "default",
+          "style": "warning",
+          "big": "El de por defecto cambia",
+          "detail": "Con el producto, y hasta con la versión",
+          "label": "VALOR DEL FABRICANTE"
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "balanceo",
+      "options": {
+        "units": 4
+      },
+      "label": "LLENAR PRIMERO",
+      "heading": "A contar conexiones",
+      "beats": [
+        {
+          "at": "trap-2",
+          "style": "warning",
+          "big": "A partes iguales, otro algoritmo",
+          "detail": "Este junta la carga a propósito",
+          "motion": "connect",
+          "label": "LA TRAMPA  ·  OPCIÓN D"
+        },
+        {
+          "at": "rule-b",
+          "style": "closing",
+          "big": "Unos reparten, otros concentran",
+          "detail": "Llenar primero concentra; el turno reparte",
+          "motion": "fill"
+        }
+      ]
+    },
+    "s06-modos": {
+      "model": "balanceo",
+      "label": "MODOS DE REENVÍO",
+      "heading": "Tres maneras de llegar",
+      "beats": [
+        {
+          "at": "fwd",
+          "big": "Tres maneras de reenviar",
+          "detail": "Ya hay servidor elegido",
+          "motion": "connect"
+        },
+        {
+          "at": "axes",
+          "style": "times",
+          "title": "En qué cambian",
+          "big": "En qué cambian",
+          "rows": [
+            [
+              "Qué origen ve",
+              "el servidor"
+            ],
+            [
+              "Por dónde vuelve",
+              "la respuesta"
+            ]
+          ]
+        },
+        {
+          "at": "dnat",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Primera: cambia el destino",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "cliente",
+              "label": "Cliente",
+              "color": "cyan",
+              "word": "primera"
+            },
+            {
+              "id": "lb",
+              "label": "Balanceador",
+              "color": "amber",
+              "word": "balanceador"
+            },
+            {
+              "id": "srv",
+              "label": "Servidor",
+              "color": "cyan",
+              "word": "destino"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cliente",
+              "to": "lb",
+              "label": "a la IP virtual",
+              "word": "cambia"
+            },
+            {
+              "from": "lb",
+              "to": "srv",
+              "label": "destino: el servidor",
+              "word": "servidor"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 1,
+              "text": "origen: el cliente",
+              "word": "verdad",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "phone2",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Si contesta otra dirección…",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "srv",
+              "label": "Servidor",
+              "color": "coral",
+              "word": "respuesta"
+            },
+            {
+              "id": "cliente",
+              "label": "Cliente",
+              "color": "cyan",
+              "word": "cliente"
+            }
+          ],
+          "edges": [
+            {
+              "from": "srv",
+              "to": "cliente",
+              "label": "desde otra dirección",
+              "word": "virtual"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "no la acepta",
+              "word": "coges",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "dnat-back",
+          "big": "NAT de destino",
+          "detail": "La vuelta pasa por el balanceador",
+          "motion": "vuelta"
+        },
+        {
+          "at": "snat",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Segunda: cambia también el origen",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "cliente",
+              "label": "Cliente",
+              "color": "cyan",
+              "word": "segunda"
+            },
+            {
+              "id": "lb",
+              "label": "Balanceador",
+              "color": "amber",
+              "word": "origen"
+            },
+            {
+              "id": "srv",
+              "label": "Servidor",
+              "color": "cyan",
+              "word": "balanceador"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cliente",
+              "to": "lb",
+              "word": "pasa"
+            },
+            {
+              "from": "lb",
+              "to": "srv",
+              "label": "origen: el balanceador",
+              "word": "servidor"
+            },
+            {
+              "from": "srv",
+              "to": "lb",
+              "label": "respuesta",
+              "word": "contesta",
+              "back": true
+            }
+          ]
+        },
+        {
+          "at": "snat-cost",
+          "style": "warning",
+          "big": "Pierde la dirección del cliente",
+          "detail": "El servidor solo ve al balanceador",
+          "motion": "vuelta"
+        },
+        {
+          "at": "snat-name",
+          "style": "closing",
+          "big": "NAT de origen",
+          "detail": "El proxy completo abre su propia conexión; el servidor lo ve igual"
+        },
+        {
+          "at": "dsr",
+          "layout": "protagonista",
+          "big": "Tercera: no se toca ninguna IP",
+          "detail": "Llega con la IP virtual de destino",
+          "motion": "connect",
+          "pins": [
+            {
+              "anchor": "A",
+              "text": "Destino: IP virtual",
+              "word": "virtual"
+            }
+          ]
+        },
+        {
+          "at": "dsr-back",
+          "layout": "protagonista",
+          "big": "Contesta directo al cliente",
+          "detail": "Sin pasar por el balanceador",
+          "motion": "directo"
+        },
+        {
+          "at": "loop",
+          "big": "La IP virtual, también en el servidor",
+          "detail": "Por ejemplo, en su interfaz de bucle local",
+          "pins": [
+            {
+              "anchor": "A",
+              "text": "IP virtual · bucle local",
+              "word": "bucle"
+            }
+          ]
+        },
+        {
+          "at": "dsr-name",
+          "style": "closing",
+          "big": "Retorno directo",
+          "detail": "La respuesta no pasa por el balanceador",
+          "motion": "directo"
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "balanceo",
+      "label": "DESCARGAS",
+      "heading": "Respuestas enormes",
+      "beats": [
+        {
+          "at": "trap-3",
+          "style": "warning",
+          "big": "El NAT de destino ve al cliente…",
+          "detail": "…pero la respuesta vuelve por el balanceador",
+          "motion": "vuelta",
+          "label": "LA TRAMPA  ·  OPCIÓN A"
+        },
+        {
+          "at": "rule-c",
+          "style": "closing",
+          "big": "Ver al cliente no es contestarle",
+          "detail": "Solo el retorno directo esquiva el balanceador",
+          "motion": "directo"
+        }
+      ]
+    },
+    "s08-cierre": {
+      "model": "balanceo",
+      "label": "RESUMIENDO",
+      "heading": "Una dirección, un turno y la vuelta",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Resumiendo",
+          "detail": "Balanceo en capa 4",
+          "motion": "connect"
+        },
+        {
+          "at": "rule-1",
+          "layout": "protagonista",
+          "big": "El cliente solo ve la IP virtual",
+          "detail": "Detrás, un grupo con pesos y reserva",
+          "rings": [
+            {
+              "anchor": "vip",
+              "word": "virtual"
+            }
+          ]
+        },
+        {
+          "at": "rule-2",
+          "style": "times",
+          "title": "Algoritmos",
+          "big": "Algoritmos",
+          "rows": [
+            [
+              "Reparten",
+              "turno · menos conexiones · hash"
+            ],
+            [
+              "Concentran",
+              "llenar primero"
+            ]
+          ]
+        },
+        {
+          "at": "rule-3",
+          "style": "times",
+          "title": "Modos de reenvío",
+          "big": "Modos de reenvío",
+          "rows": [
+            [
+              "NAT de destino",
+              "vuelve por el balanceador"
+            ],
+            [
+              "NAT de origen",
+              "el servidor no ve al cliente"
+            ],
+            [
+              "Retorno directo",
+              "vuelve directo al cliente"
+            ]
+          ]
+        },
+        {
+          "at": "phrase",
+          "layout": "protagonista",
+          "big": "La capa 4 no ve lo de dentro",
+          "detail": "La ruta que se pide, en la siguiente lección",
+          "motion": "directo"
+        },
+        {
+          "at": "next",
+          "big": "Tu turno",
+          "detail": "Las preguntas de la lección te esperan",
+          "label": "ALERTÓPOLIS"
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro",
+    "musicDb": -3
+  }
+}
