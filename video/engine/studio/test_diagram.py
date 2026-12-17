@@ -380,6 +380,18 @@ class DiagramBeatTests(DiagramScene):
         self.assertTrue(back.get("fade") or (back.get("keys") and back["keys"][0][4] == 0))
         self.assertEqual([b["layout"] for b in score["beats"]], ["diagrama", "lateral"])
 
+    def test_the_body_is_never_empty_around_a_diagram(self):
+        from layout import blank_frames
+
+        # Without a model, the headline's slide from alpha 0 and every row's exit to 0 left empty frames
+        # (QA: «Fotograma negro»). The largest label keeps its slide at full alpha and is cut, not faded.
+        score = self.with_next(ntp())
+        self.assertEqual(blank_frames(score), [])
+        (head,) = rows_named(score, "Cuatro marcas de tiempo")
+        self.assertEqual(head["keys"][0][4], 1)
+        self.assertNotEqual(head["keys"][0][2], head["keys"][1][2])  # it still slides in
+        self.assertEqual(head["keys"][-1][4], 1)  # and is cut at the end instead of fading out
+
     def test_a_reading_pause_after_a_diagram_shows_the_model_without_a_blink(self):
         pause = {"from": 400, "durationInFrames": 60, "q": "¿Qué marca falta?"}
         score = self.score(ntp(), think=[pause], cues={"c1": 5})

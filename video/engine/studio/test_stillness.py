@@ -26,6 +26,11 @@ def plain(duration, *rows, questions=(), beats=(), **extra):
     )
 
 
+def shown(duration):
+    """A label on screen the whole scene: a version 2 frame is never empty (validate's blank-frame guard)."""
+    return text(0, duration, "rótulo", [110, 700, 700, 760])
+
+
 def quiz_scene(*extra_rows, **extra):
     """A valid question: from 0, count 30, answerAt 180, end 240."""
     rows = [text(0, 180, "opt" + str(i), [200, 300 + 60 * i, 900, 340 + 60 * i], role="option") for i in range(4)]
@@ -40,7 +45,7 @@ def quiz_scene(*extra_rows, **extra):
 
 class StillnessTests(unittest.TestCase):
     def test_stillness_flags_gap_over_300_and_warns_over_240(self):
-        long = plain(301, strip(0, 301))
+        long = plain(301, strip(0, 301), shown(301))
         self.assertEqual(stillness(long)["gaps"], [[0, 301]])
         with self.assertRaisesRegex(ValueError, "Escena quieta más de 10 s"):
             validate(long, version=2)
@@ -60,7 +65,7 @@ class StillnessTests(unittest.TestCase):
 
     def test_still_beat_requires_reason(self):
         beat = dict(a=0, b=400, mark=None, frame=0, word=None, starts={}, still=True)
-        scene = plain(400, strip(0, 400), beats=[beat])
+        scene = plain(400, strip(0, 400), shown(400), beats=[beat])
         with self.assertRaisesRegex(ValueError, "Falta el motivo de la quietud"):
             validate(scene, version=2)
         beat["stillWhy"] = "Lectura del cuadro"
@@ -70,7 +75,7 @@ class StillnessTests(unittest.TestCase):
     def test_still_beat_exempts_only_its_span(self):
         beat = dict(a=0, b=300, mark=None, frame=0, word=None, starts={}, still=True, stillWhy="x")
         rest = dict(a=300, b=700, mark=None, frame=300, word=None, starts={})
-        scene = plain(700, strip(0, 700), beats=[beat, rest])
+        scene = plain(700, strip(0, 700), shown(700), beats=[beat, rest])
         got = stillness(scene)
         self.assertEqual(got["exempt"], [[0, 300]])
         self.assertEqual(got["gaps"], [[300, 700]])

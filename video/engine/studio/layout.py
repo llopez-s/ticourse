@@ -151,6 +151,89 @@ def covers(row, text, waive=False):
     return False
 
 
+BODY = (72, 116, 1848, 868)  # the area QA reads for a black frame (frames.review, 480 px rows 29-217)
+SEEN = 0.5  # a row at this alpha or more counts as on screen
+
+
+def alpha_at(row, f):
+    """Opacity of a row on scene frame f: its keys, or the VSE's linear fade from 0.08 (vse.animate)."""
+    if row.get("keys"):
+        return sample(row, f)[3]
+    fade = min(row.get("fade") or 0, row["b"] - row["a"] - 1)
+    if fade > 0 and f < row["a"] + fade:
+        return 0.08 + 0.92 * (f - row["a"]) / fade
+    return 1
+
+
+def in_body(row, f):
+    """True if a text or model row lies in the body area on frame f (its box follows its keys)."""
+    if row["kind"] == "model" and not row.get("box"):
+        x, y = sample(row, f)[:2]
+        return BODY[0] <= x < BODY[2] and BODY[1] <= y < BODY[3]
+    box = row["box"]
+    if row["kind"] == "text":
+        x, y = sample(row, f)[:2]
+        dx, dy = x - row["x"], y - row["y"]
+        box = [box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy]
+    return overlaps(box, BODY)
+
+
+def blank_frames(scene):
+    """Version 2: frames on which no text or model row of the body area is at alpha 0.5 or more.
+    Only the frames where something changes are checked: between them nothing does."""
+    from compact import changes  # lazy: compact pulls in the render stack
+
+    rows = [r for r in scene["items"] if r["kind"] in ("text", "model")]
+    frames = set(changes(scene)) | {r["b"] - 1 for r in rows}
+    return [
+        f
+        for f in sorted(frames)
+        if 0 <= f < scene["duration"]
+        and not any(r["a"] <= f < r["b"] and alpha_at(r, f) >= SEEN and in_body(r, f) for r in rows)
+    ]
+
+
+def opaque_ramp(row, f):
+    """Raise to 1 the alpha of the entrance or exit around frame f; the row still moves, only fully visible."""
+    if not row.get("keys"):
+        row["fade"] = 0
+        return
+    keys = row["keys"]
+    j = max([i for i, k in enumerate(keys) if k[0] <= f] or [0])
+    near = next((i for i in (j, j + 1) if i < len(keys) and keys[i][4] < 1), None)
+    if near is None:
+        return
+    ramp = {near}
+    for step in (-1, 1):
+        i = near + step
+        while 0 <= i < len(keys) and keys[i][4] < 1:
+            ramp.add(i)
+            i += step
+    for i in ramp:
+        keys[i] = [*keys[i][:4], 1]
+
+
+def bridge(board):
+    """Version 2: the body never goes empty (spec §4: labels slide and exit; here nothing else is on screen,
+    such as a diagram's first frames, its last ones, or a model fading in after a question or a diagram).
+    On such a frame the largest label of the body keeps its movement at full alpha: it slides without
+    the fade, or is cut instead of fading out. A frame with no label to keep is left to validate."""
+    rows = board.items
+    for _ in range(len(rows)):
+        blank = blank_frames(board.data)
+        if not blank:
+            return
+        f = blank[0]
+        candidates = [
+            i
+            for i, r in enumerate(rows)
+            if r["kind"] == "text" and r["a"] <= f < r["b"] and in_body(r, f) and (r.get("keys") or r.get("fade"))
+        ]
+        if not candidates:
+            return
+        opaque_ramp(rows[max(candidates, key=lambda i: (rows[i]["size"], -i))], f)
+
+
 def validate(scene, version=None):
     if version is None:
         version = scene.get("version", 1)
@@ -219,6 +302,8 @@ def validate(scene, version=None):
         for beat in scene["beats"]:
             require(not beat.get("still") or beat.get("stillWhy"), "Falta el motivo de la quietud")
         check_motion(scene)
+        blank = blank_frames(scene)
+        require(not blank, f"Fotograma sin imagen · escena {scene['id']} · fotograma {blank[0] if blank else ''}")
         still = stillness(scene)
         require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
     return scene
@@ -946,7 +1031,6 @@ class Board:
             require((q["reveal"]).get("stillWhy"), "Falta el motivo de la quietud · pregunta " + self.data["id"])
             self.data["questions"][-1]["still"] = True
             self.data["questions"][-1]["stillWhy"] = q["reveal"]["stillWhy"]
-        answer_rows = len(self.items)
         column = self.answer_column(q, trap < end) if version >= 2 and model and not after else None
         if column:
             size, pt, count_lines, middle, floor = column
@@ -964,7 +1048,7 @@ class Board:
             reveal, end, 106, 302, q["options"][q["answer"]], 67, 1640, WHITE, "Titulo", lines=2, key=True
         )
         if after and version >= 2:
-            self.after_panel(reveal, end, after, answer_rows)
+            self.after_panel(reveal, end, after)
         elif after:
             for i, name in enumerate(("top", "bottom")):
                 y = 465 + i * 119
@@ -978,14 +1062,13 @@ class Board:
         if trap < end:
             self.trap_panel(trap, end, q)
 
-    def after_panel(self, reveal, end, after, first):
-        """Version 2 (R22): the calculation builds up. The answer line enters at the answer, then top, bottom,
-        the divider with the result, and the note, ~45 frames apart, each text sliding in."""
+    def after_panel(self, reveal, end, after):
+        """Version 2 (R22): the calculation builds up. The answer line («RESPUESTA · X» and the option) is on
+        screen, fully visible, at the answer, as in version 1: the question rows are gone on that frame, so
+        sliding it in from alpha 0 left the body empty. Then top, bottom, the divider with the result, and the
+        note enter ~45 frames apart, each text sliding in."""
         step = min(AFTER_STEP, (end - reveal - 2 * AFTER_SLIDE) // 4)
         require(step >= 12, "La explicación no deja tiempo para entrar poco a poco · " + self.data["id"])
-        for row in range(first, len(self.items)):
-            if self.items[row]["kind"] == "text":
-                self.slide(row, AFTER_SLIDE)  # the answer line
         at = reveal
 
         def enter(draw):
@@ -1900,6 +1983,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             return board.data
         place_travellers(board, pending, assets)
         anchored(board, directed, assets)
+        bridge(board)
         record_sfx(board, directed, runs)
     try:
         return validate(board.data)
