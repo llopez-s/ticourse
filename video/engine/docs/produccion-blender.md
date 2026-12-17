@@ -179,6 +179,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   Conserva las escenas 3D y una portada editable. Usa rutas relativas. Mantén voz, música y efectos
   por separado y activa únicamente la mezcla final al exportar. Al cambiar la voz, recalcula las dependencias.
   Conserva las escenas con contenido local y tiempos relativos idénticos aunque cambie su inicio absoluto.
+- **Quietud.** En el diseño de versión 2, ninguna imagen se queda sin cambios más de 10 s. Lo comprueba
+  el validador del montaje y, sobre el vídeo terminado, el informe de revisión (porcentaje quieto, tramo más
+  largo, banda y hoja de contactos). Solo quedan exentos la lectura de una pregunta, entre `from` y `answerAt`,
+  y los pasos marcados `still` con su `stillWhy`. Rellena el resto con movimiento que explique algo: un viajero,
+  un anillo sobre el ancla, un rótulo anclado o un acercamiento.
+- **La imagen en la respuesta.** Al dar la solución, la maqueta de la escena vuelve a la pantalla junto a la respuesta
+  y la explicación, y puede dirigirse con `reveal`. Nada de ello aparece antes de `answerAt`. Si la explicación
+  no cabe en una columna, se mantiene la composición de ancho completo.
 - **Coste.** Prueba primero ambos extremos de cada plano, sus momentos de máxima extensión y un corte
   corto con varias uniones. Revisa un pase completo a media resolución antes del definitivo. En CPU,
   limita hilos y prioridad, mide el primer tramo y deja memoria libre. Alterna síntesis, Whisper y Cycles.

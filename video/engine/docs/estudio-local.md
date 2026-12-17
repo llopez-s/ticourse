@@ -180,6 +180,87 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   El validador del diseño y el constructor de pases deben coincidir en las acciones. Actualiza la
   prueba de planos. Comprueba el movimiento completo, las sombras y reflejos antes de permitir cualquier recorte.
   Estas escenas usan claves y controladores deterministas. No se simulan partículas ni fluidos.
+  Para que las etiquetas 2D se anclen, declara en el módulo un literal `ANCHORS = {"nombre": (x, y, z)}` con los
+  puntos de la pose de reposo (o `ANCHORS_FN = "nombre_de_funcion"`, una función pura de
+  [puntos.py](../studio/maquetas/puntos.py) que devuelve ese diccionario, como `sede` y `perimetro`). El estudio los lee
+  del código fuente y los proyecta sobre la pose sin abrir Blender. Usa el nombre de una acción (`fault`, `unlock`) para
+  que el anillo automático se ponga donde ocurre, y `foco` para el punto hacia el que se acerca el plano.
+
+### Versión 2: movimiento 2D
+
+Con `"version": 2` en el diseño, el montaje añade movimiento por defecto y varios controles. Con
+`"version": 1` todo queda como antes, fotograma a fotograma. Un diseño de versión 2 no se rehace a mano:
+basta con cambiar el número y revisar.
+
+Qué hace sin pedírselo (versión 2):
+
+- Cada rótulo de `explain` entra desplazándose desde abajo y sale con un fundido corto, salvo si el mismo
+  rótulo ya continúa de un paso al siguiente.
+- La maqueta se acerca despacio mientras mantiene la pose más de 4 s, sin pasar de la resolución disponible.
+  Se acerca hacia el ancla `foco` de la maqueta; `focus` en un paso nombra otra ancla.
+- Los pasos seguidos con la misma maqueta y la misma colocación forman una sola tira, sin saltos.
+- El validador calcula los instantes en que cambia algo y falla si pasan más de 10 s sin ningún cambio.
+
+Ejemplo abreviado (el resto del diseño es igual que en versión 1):
+
+```json
+{
+  "version": 2,
+  "autoSfx": true,
+  "scenes": {
+    "s02": {
+      "model": "sede",
+      "beats": [
+        {
+          "at": "inicio",
+          "layout": "protagonista",
+          "pins": [{"anchor": "DIST2", "text": "Distribución 2", "word": "segunda"}],
+          "rings": [{"anchor": "fault", "word": "falla"}],
+          "motion": "fault",
+          "focus": "fault"
+        },
+        {"word": "después", "layout": "doble", "second": {"model": "perimetro", "pose": 0, "label": "EL BORDE"}},
+        {
+          "word": "recorrido",
+          "style": "diagram",
+          "nodes": [{"id": "a", "label": "Equipo", "color": "cyan", "word": "equipo"},
+                    {"id": "b", "label": "Servidor", "color": "amber", "word": "servidor"}],
+          "edges": [{"from": "a", "to": "b", "label": "petición", "word": "pide"},
+                    {"from": "b", "to": "a", "label": "respuesta", "word": "responde", "back": true}]
+        },
+        {"word": "pausa", "still": true, "stillWhy": "El oyente lee la regla"}
+      ]
+    }
+  }
+}
+```
+
+Vocabulario nuevo. Todos los campos son del paso (`beats[]`) salvo `version` y `autoSfx`.
+
+| Campo | Qué hace |
+| --- | --- |
+| `version` | `2` activa el movimiento por defecto y los controles de esta sección. Sin él, o con `1`, nada cambia. |
+| `layout` | Composición del paso: `lateral` (la de siempre), `protagonista` (maqueta grande en vertical con titular y detalle), `doble` (dos maquetas con su rótulo) o `diagrama`. Al cambiar de composición con la misma maqueta, la tira se mueve entre 12 y 15 fotogramas. Si la maqueta cambia, se mantiene el fundido. <!-- verificar: tarea 6 --> |
+| `second` | Solo con `doble`: `{"model", "options", "pose", "label"}` es la segunda maqueta. <!-- verificar: tarea 6 --> |
+| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la maqueta, unido a un ancla por un trazo. Si no hay sitio, falla con el nombre del ancla. <!-- verificar: tarea 8 --> |
+| `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre un ancla, en 12 a 15 fotogramas. Si un `motion` coincide con el nombre de un ancla, el anillo se añade solo. <!-- verificar: tarea 8 --> |
+| `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto del recorrido es `{"anchor"}`, `{"node"}` o `[x, y]`. Llegan al punto en su palabra. Falla si recorren más de 1.400 px en menos de 15 fotogramas. <!-- verificar: tarea 9 --> |
+| `diagram` | Con `style: "diagram"`: `nodes` (hasta 5, con `id`, `label`, `color`, `word`), `edges` (`from`, `to`, `label`, `word`, `back`) y `marks` (`edge`, `text`, `word`, `side`). Cada pieza aparece en su palabra y se queda hasta el final del paso. <!-- verificar: tarea 10 --> |
+| `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
+| `reveal` | En una pregunta, `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta. Empieza en `answerAt` o después. <!-- verificar: tarea 11 --> |
+| `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo y `whoosh` en un cambio de composición. <!-- verificar: tarea 12 --> |
+| `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. <!-- verificar: tarea 12 --> |
+
+Reglas de los efectos automáticos: como máximo uno cada 4 s y seis cada minuto, nunca entre `from` y `answerAt`
+de una pregunta y nunca a menos de 4 s de un efecto dirigido en `narration.json`. Los descartados quedan con su motivo
+en el informe.
+<!-- verificar: tarea 12 -->
+
+La **quietud** de la escena se mide dos veces. El validador del montaje falla si pasan más de 10 s sin cambios
+(la lectura de una pregunta entre `from` y `answerAt` no cuenta, ni un paso `still`). Al revisar, el informe añade la
+medida sobre el vídeo terminado: porcentaje quieto, tramo más largo, banda de tiempo y hoja de contactos, con el
+número de composiciones distintas. Es un aviso, no frena la revisión; se compara con NTP (43 %, 14,3 s) y campus
+(94 %, 23,2 s).
 
 ## 4. Producir y revisar
 
