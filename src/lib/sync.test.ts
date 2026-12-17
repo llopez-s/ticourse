@@ -786,3 +786,52 @@ describe('useSync snapshot()', () => {
     expect(s.supuestos.s1.exam?.grade).toBe(5);
   });
 });
+
+describe('sync v1 wire compatibility', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('keeps the existing bucket digest and uploads only the explicit progress fields', async () => {
+    const code = '  TEST-CODE-EXAMPLE-01  ';
+    const digest = '428296d9acd9c11d79de19c4170f3aac1d4f3e1e5fdcbb034e1a62bc1fc03c24';
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) =>
+      new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const generation = useStore.getState().resetGeneration;
+    try {
+      useStore.setState({ resetGeneration: 12345 });
+      expect(await hashCode(code)).toBe(digest);
+      const safe = snapshot();
+      expect(safe).not.toHaveProperty('resetGeneration');
+      await push(digest, safe);
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe('https://ticourse-sync.ojamajo.workers.dev/p/' + digest);
+      expect(init?.body).toBe(JSON.stringify({ v: 1, data: safe }));
+      expect(String(init?.body)).not.toContain('resetGeneration');
+      expect(String(init?.body)).not.toContain(code.trim());
+    } finally {
+      useStore.setState({ resetGeneration: generation });
+    }
+  });
+
+  it('preserves stable bytes over a v1 read, merge, and repeated wire round trip', async () => {
+    const local = snap({ lessons: { alpha: true }, activity: { '2026-12-01': 3 } });
+    const data = snap({ lessons: { beta: true }, activity: { '2026-12-01': 1 } });
+    let wire = JSON.stringify({ v: 1, data });
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PUT') {
+        wire = String(init.body);
+        return new Response(null, { status: 204 });
+      }
+      return new Response(wire, { headers: { ETag: '"opaque"' } });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const remote = (await pull('bucket'))!;
+    const merged = mergeProgress(local, remote);
+    await push('bucket', merged);
+    const roundTrip = (await pull('bucket'))!;
+    expect(stableStringify(mergeProgress(local, roundTrip))).toBe(stableStringify(merged));
+    expect(JSON.parse(wire).v).toBe(1);
+    expect(fetchMock.mock.calls[2][1]?.headers).toEqual({ accept: 'application/json' });
+  });
+});
