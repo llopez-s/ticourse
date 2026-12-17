@@ -14,7 +14,7 @@ en él. Piezas en paralelo, un archivo por subagente; el controlador conecta y c
 
 **Spec:** `docs/superpowers/specs/2026-11-26-opo-op3-servicios-design.md`
 
-**Worktree:** `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/op3-servicios`, rama `opo-op3-servicios` desde
+**Worktree:** `%TEMP%/alertopolis-voz/op3-servicios`, rama `opo-op3-servicios` desde
 `origin/main` (ya incluye `op6`).
 
 ## Global Constraints

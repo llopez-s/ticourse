@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Trabajar en la worktree `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/pista-opo-temario` (rama `pista-opo-temario`, desde `origin/main`). En Bash: `eval "$(fnm env)"` antes de `npm`; `npm ci` una vez.
+- Trabajar en la worktree `%TEMP%/alertopolis-voz/pista-opo-temario` (rama `pista-opo-temario`, desde `origin/main`). En Bash: `eval "$(fnm env)"` antes de `npm`; `npm ci` una vez.
 - Interfaz y contenido en español natural (sin calcos: «encaminador», «conmutador»); siglas en su forma habitual.
 - Ids globalmente únicos: supuestos `op1s1`, `op1s2`, `op6s1`…, integrador `opsint`; logro `sup-first-exam`.
 - Nota: 0–10 con un decimal; aprobado ≥ 5. XP práctico: 60 en práctica, 120 en simulacro, ×2 el integrador; solo la primera vez que se aprueba cada supuesto en cada modo.

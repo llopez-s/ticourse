@@ -15,7 +15,7 @@ un archivo por subagente; el controlador conecta, ejecuta las pruebas y confirma
 
 **Spec:** `docs/superpowers/specs/2026-11-29-opo-op5-identidad-design.md`
 
-**Worktree:** `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/op5-identidad`, rama `opo-op5-identidad` desde
+**Worktree:** `%TEMP%/alertopolis-voz/op5-identidad`, rama `opo-op5-identidad` desde
 `origin/main` (a1ac00d5, con op1–op4 y op6).
 
 ## Global Constraints
@@ -94,7 +94,7 @@ el controlador modifica `opo/labs.ts`, `lab-guides.ts`, `src/lib/labChallenge.te
 
 ## Brief común para los redactores (copiar en cada prompt)
 
-Trabajas en el worktree `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/op5-identidad` (repo Alertópolis, curso
+Trabajas en el worktree `%TEMP%/alertopolis-voz/op5-identidad` (repo Alertópolis, curso
 gratuito de estudio en español). Escribes **un solo archivo** y no haces commit ni tocas otros archivos. Lee antes:
 `CLAUDE.md` (sección «Third track `opo`»), el spec `docs/superpowers/specs/2026-11-29-opo-op5-identidad-design.md`, este
 plan (Global Constraints), los dos dossiers `docs/superpowers/sources/2026-11-29-op5-fuentes*.md`, el canon
