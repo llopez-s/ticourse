@@ -354,6 +354,15 @@ El motor coloca solo un efecto suave en los eventos nuevos:
   `leafspine` (hojas y espinas), para el banco de pruebas.
 - Qué iconos 2D de viajero se dibujan primero (al menos el paquete y el sobre).
 
+## Resultado: desviaciones aceptadas
+
+- **Sin control de quietud en `revisar --previa` (§11).** El vídeo previo no sirve para medir la quietud:
+  `edit.materialize` ajusta cada pose de la maqueta al inicio, la mitad o el final de su clip, así que en la previa
+  una maqueta en movimiento aparece congelada y la banda marcaría tramos quietos que el máster no tiene. Además, esa
+  revisión es solo de Node (`revisar-blender.mjs` lee `previa.mp4`) y no ejecuta `frames.review` ni
+  `stillness.report`. La banda, la hoja de contacto, las cifras frente a NTP y campus y la fila de la ficha salen solo
+  en el `revisar` del máster. El control de `validate` al montar (escena quieta más de 10 s) sigue cubriendo el piloto.
+
 ## Después (fuera de este diseño)
 
 - **EEVEE.** Primera prueba (2026-12-17) con la maqueta de campus en el portátil de producción, en segundos por pose

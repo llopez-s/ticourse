@@ -146,10 +146,11 @@ def compositions(specs):
     return max(1, len(seen))
 
 
-def report(ffmpeg, master, tl, specs, folder):
+def report(ffmpeg, master, tl, specs, folder, version=2):
     """Measure the master and write the band and contact sheet into `folder`.
 
     Stillness is only a warning: any failure comes back as `error` with `pending` false.
+    A version 1 master is measured too, but only informs: it is never pending (it had no directed motion).
     Paths are relative to the folder's parent (the review logs).
     """
     folder = Path(folder)
@@ -171,7 +172,8 @@ def report(ffmpeg, master, tl, specs, folder):
         "duration": round(total, 3),
         "band": f"{folder.name}/banda.png",
         "sheet": f"{folder.name}/hoja.jpg",
-        "pending": bool(found["overTen"]),
+        "pending": version >= 2 and bool(found["overTen"]),
+        "informative": version < 2,
     }
 
 

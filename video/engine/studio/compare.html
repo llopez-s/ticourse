@@ -362,7 +362,9 @@ function prepareStillness(){
   const d=document.createElement('div'),t=document.createElement('dt'),dd=document.createElement('dd');
   t.textContent=name;dd.textContent=value;d.append(t,dd);byId('quiet-figures').append(d);
  }
- byId('quiet-note').textContent=q.pending
+ byId('quiet-note').textContent=q.informative
+  ?'Informativo: un máster de la versión 1 no dirige el movimiento, así que la quietud se mide pero no queda pendiente.'
+  :q.pending
   ?'Pendiente: queda un tramo quieto de más de 10 s fuera de lo exento. Justifícalo o corrígelo antes de dar la ficha por buena. Es solo un aviso.'
   :'Ningún tramo quieto de más de 10 s fuera de lo exento. Es solo un aviso: la decisión sigue siendo humana.';
  byId('quiet-img').src=q.band;
@@ -370,7 +372,7 @@ function prepareStillness(){
   const r=byId('quiet-img').getBoundingClientRect();
   seekPilot(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*q.duration);
  };
- const lines=[...s.overTen.map(x=>[x,'más de 10 s']),...q.spans.filter(x=>x[1]-x[0]<=10).map(x=>[x,'quieto'])].sort((a,b)=>a[0][0]-b[0][0]);
+ const lines=[...s.overTen.map(x=>[x,'más de 10 s']),...(q.quiet||[]).map(x=>[x,'quieto'])].sort((a,b)=>a[0][0]-b[0][0]);
  for(const [[a,b],kind] of lines){
   const k=document.createElement('button');k.type='button';
   k.textContent=fmt(a)+' – '+fmt(b)+' · '+kind;k.onclick=()=>seekPilot(a);byId('quiet-spans').append(k);

@@ -39,7 +39,9 @@ def read_anchors(name, root=HERE):
 
 
 def read_camera(name, root=HERE):
-    return tuple(literal(name, "CAMERA", root))
+    camera = literal(name, "CAMERA", root)
+    require(camera is not None, "La maqueta no declara CAMERA · " + name)
+    return tuple(camera)
 
 
 def project(point, camera, options, size=POSE):

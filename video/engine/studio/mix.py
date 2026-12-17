@@ -63,6 +63,15 @@ def auto_sfx(specs, tl, directed, enabled, bank=None):
     return kept, dropped
 
 
+def montage_scenes(scenes, tl):
+    """The timeline scenes the montage scores belong to, matched by id: a stale montage fails instead of
+    placing sound effects on another scene's frames."""
+    by_id = {s["id"]: s for s in tl["scenes"]}
+    missing = [s["id"] for s in scenes if s["id"] not in by_id]
+    require(not missing, "El montaje no coincide con la línea de tiempo · " + ", ".join(missing) + ". Vuelve a montar.")
+    return [by_id[s["id"]] for s in scenes]
+
+
 def mix(job, tl, audio):
     store = job.cache
     cfg = job.cfg
@@ -82,11 +91,11 @@ def mix(job, tl, audio):
     events = [(fx, cues[m]) for m, fx in cfg.get("sfx", {}).items() if m in cues]
     bank = load(job.engine / "sfx/sfx.json")["sounds"]
     automatic = None
-    if cfg.get("designVersion", 1) == 2 and cfg.get("autoSfx", True):
+    if cfg.get("designVersion", 1) >= 2 and cfg.get("autoSfx", True):
         # The montage is written by the «montar» phase; no montage means nothing to add.
         montage = job.home / "montaje.json"
         scenes = load(montage)["scenes"] if montage.exists() else []
-        automatic = auto_sfx({"scenes": scenes}, {"scenes": tl["scenes"][: len(scenes)]}, events, True, bank)
+        automatic = auto_sfx({"scenes": scenes}, {"scenes": montage_scenes(scenes, tl)}, events, True, bank)
         events = events + automatic[0]
     for q in tl["questions"]:
         require(not any(q["count"] <= f < cues[q["revealAt"]] for _, f in events), "Pista sonora prematura")

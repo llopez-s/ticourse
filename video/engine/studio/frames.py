@@ -226,7 +226,9 @@ def review(job, master, tl, specs, proof):
         minContrastDelta=min(x["delta"] for x in widths),
         framesCompared=comparisons,
         # Stillness is a warning, never a failure: stillness.report catches its own errors.
-        stillness=stillness.report(job.tools["ffmpeg"], master, tl, specs, job.logs / "quietud"),
+        stillness=stillness.report(
+            job.tools["ffmpeg"], master, tl, specs, job.logs / "quietud", job.cfg.get("designVersion", 1)
+        ),
     )
     atomic(job.logs / "imagen.json", report)
     return report

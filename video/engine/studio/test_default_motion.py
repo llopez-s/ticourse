@@ -158,6 +158,98 @@ class DefaultMotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no deja sitio para la maqueta"):
             scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2)
 
+    def two_pass(self, sc, tl, assets, box=(200, 200, 900, 800)):
+        """composition's two passes: the real pass only gets boxes of the poses the first pass listed
+        (each listed pose brings the whole clip it belongs to, as preview_boxes measures it)."""
+        from edit import needed
+
+        first = scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2, collect_only=True)
+        boxed = set()
+        for uid, frames in needed([first]).items():
+            for f in frames:
+                boxed.add((uid, f))
+                for lo, hi in assets[uid]["clips"].values():
+                    if lo <= f <= hi:
+                        boxed.update((uid, g) for g in range(lo, hi + 1))
+
+        def pose_box(uid, frame):
+            if (uid, frame) not in boxed:
+                raise ValueError(f"Falta la caja de la pose · {uid} · {frame}")
+            return list(box)
+
+        self.art.pose_box = pose_box
+        try:
+            return scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2)
+        finally:
+            del self.art.pose_box
+
+    LONG_WHY = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+
+    def test_an_answer_without_its_column_never_asks_for_a_box(self):
+        # B1: the box was read before the quiz knew whether the column is used; a question that opens the
+        # scene with a long explanation stopped the real pass with «Falta la caja de la pose · network · 1».
+        sc = {**BASE, "art": {"modelId": "network"}}
+        for why in (self.LONG_WHY, QUIZ["why"]):
+            q = {**QUIZ, "from": 5, "count": 40, "why": why}
+            score = self.two_pass(sc, clock(600, {"ok": 250, "nota": 368}, [q]), ASSETS)
+            self.assertEqual(bool([r for r in models(score) if r["a"] == 250]), why == QUIZ["why"])
+        two = {"network": {"clips": {"connect": [1, 38], "fault": [39, 60]}}}
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [{**QUIZ, "reveal": {"motion": "fault"}}])
+        self.two_pass(sc, tl, two)
+        tl["questions"] = [{**QUIZ, "why": self.LONG_WHY, "reveal": {"motion": "fault"}}]
+        with self.assertRaisesRegex(ValueError, "no deja sitio para la maqueta"):
+            self.two_pass(sc, tl, two)
+
+    def test_the_answer_model_is_pushed_in_its_column(self):
+        # B2: the answer strip was outside the runs, so a trap 13 s after the answer failed as a still scene.
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1500, {"c1": 5, "ok": 400, "nota": 800, "c2": 1100}, [QUIZ])
+        score = self.two_pass(sc, tl, ASSETS)
+        (strip,) = [r for r in models(score) if r["a"] == 400]
+        x0, y0, s0, _ = sample(strip, 410)
+        self.assertEqual(sample(strip, 400)[3], 0)  # it still slides in first
+        self.assertGreater(sample(strip, 790)[2], s0)  # then it is pushed
+        self.assertEqual(sample(strip, 790)[3], 1)
+        for f in range(410, 1100, 15):
+            x, y, s, _ = sample(strip, f)
+            box = screen_box(((1120, 1024), [200, 200, 900, 800]), [(x, y, s)])
+            self.assertTrue(inside(box, (1150, 150, 1780, 668 - 12)), (f, box))  # column and floor
+        self.assertFalse(stillness(score)["gaps"])
+        # C5: after the question the scene's model comes back with a fade, not a pop.
+        (after,) = [r for r in models(score) if r["a"] == 1100]
+        self.assertEqual(sample(after, 1100)[3], 0)  # the push keys it, so the fade is in its alpha keys
+        self.assertEqual(sample(after, 1106)[3], 1)
+
+    def test_a_still_answer_names_the_question_and_suggests_reveal(self):
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1500, {"c1": 5, "ok": 400, "nota": 800, "c2": 1100}, [QUIZ])
+        # A model that fills the column has no room to be pushed.
+        with self.assertRaisesRegex(ValueError, r"quieta.*pregunta «¿Cuántas horas.*reveal\.still.*reveal\.motion") as caught:
+            self.two_pass(sc, tl, ASSETS, box=(100, 150, 1020, 950))
+        self.assertNotIn("still y stillWhy", str(caught.exception))
+        tl["questions"] = [{**QUIZ, "reveal": {"still": True, "stillWhy": "Se lee la explicación"}}]
+        self.two_pass(sc, tl, ASSETS, box=(100, 150, 1020, 950))
+
+    def test_eyebrows_slide_like_the_other_labels_and_stay_when_repeated(self):
+        # C4: the eyebrow enters like the explain labels; the same eyebrow on the next beat simply stays.
+        tl = clock(700, {"c1": 5, "c2": 300})
+        score = self.score(None, tl, [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}])
+        brows = [r for r in score["items"] if r["kind"] == "text" and r["text"] == "EL TIEMPO"]
+        self.assertEqual([(r["a"], r["b"]) for r in brows], [(0, 300), (300, 700)])
+        first, second = brows
+        self.assertEqual(first["keys"][0][4], 0)  # slides in from transparent
+        self.assertGreater(first["keys"][0][2], first["keys"][1][2])  # from below, as the labels do
+        self.assertFalse(second.get("keys") or second.get("fade"))  # the same eyebrow just stays
+        bars = [r for r in score["items"] if r["kind"] == "image" and (r["x"], r["y"]) == (131, 213)]
+        self.assertTrue(bars and not any(r.get("keys") for r in bars))  # the accent bar is cut, never slid
+
+    def test_a_beat_refuses_reveal(self):
+        # B3: reveal belongs to the question's take (design.takes[<id>].reveal); in a beat it was ignored.
+        tl = clock(900, {"c1": 5})
+        with self.assertRaisesRegex(ValueError, r"reveal va en design\.takes"):
+            self.score(None, tl, [{"at": "c1", "big": "Antes", "reveal": {"motion": "connect"}}])
+
     def test_consecutive_beats_share_one_pushed_strip(self):
         tl = clock(900, {"c1": 5, "c2": 400})
         score = self.score(None, tl, [{"at": "c1", "big": "Primera idea"}, {"at": "c2", "big": "Segunda idea"}])
@@ -598,6 +690,40 @@ class LayoutTests(unittest.TestCase):
         head = next(r for r in self.explained(score) if r["text"] == "La sede")
         self.assertEqual(sample(head, k1[0])[3], 1)
 
+    def test_protagonista_and_doble_headlines_slide_from_above(self):
+        # C3: from below, the headline would cross the model as it enters.
+        second = {"modelId": "network", "pose": 38, "label": "Después"}
+        for beat in (
+            {"at": "c1", "big": "La sede", "detail": "De cerca", "layout": "protagonista"},
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble", "second": second},
+        ):
+            score = self.score(clock(240, {"c1": 5}), [beat], self.pose("small", (300, 412, 820, 612)))
+            head = next(r for r in self.explained(score) if r["text"] == beat["big"])
+            self.assertLess(head["keys"][0][2], head["keys"][1][2], beat["layout"])
+            under = next(r for r in self.explained(score) if r["text"] == beat["detail"])
+            self.assertGreater(under["keys"][0][2], under["keys"][1][2])  # the labels under the models: below
+
+    def test_doble_to_doble_with_another_second_pose_crossfades(self):
+        # C8: the new second fades in while the old one fades out over the same 6 frames; no dip through empty.
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+            {"at": "c2", "big": "Otra vista", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 20, "label": "A medias"}},
+        ]  # fmt: skip
+        score = self.score(clock(400, {"c1": 5, "c2": 200}), beats, self.pose("small", (300, 412, 820, 612)))
+        (old,) = [r for r in models(score) if r["frames"][0] == 38 and r["x"] > 960]
+        (new,) = [r for r in models(score) if r["frames"] == [20]]
+        self.assertEqual((new["a"], new["fade"]), (200, 6))
+        self.assertEqual(old["b"], 207)
+        self.assertNotEqual(old["ch"], new["ch"])
+        for f in range(200, 207):
+            fading = sample(old, f)[3]
+            coming = min(1, 0.08 + 0.92 * (f - 200) / 6)
+            self.assertGreaterEqual(fading + coming, 0.99, f)  # together they never leave the place empty
+        self.assertEqual(sample(old, 199)[3], 1)
+        self.assertEqual(sample(old, 206)[3], 0)
+
     def test_doble_places_two_models_with_labels(self):
         beat = {
             "at": "c1",
@@ -822,6 +948,7 @@ class TravelTests(unittest.TestCase):
             ("Nodo de diagrama fuera de un diagrama · R1", trip(path=[{"node": "R1"}, [600, 500]], stops={})),
             ("Viajero de maqueta", trip(icon={"model": "network", "pose": 3})),
             ("Icono de viajero desconocido", trip(icon="globo")),
+            ("Camino curvo sin implementar", trip(curve=True)),  # C2: only straight segments are built
             ("Ancla desconocida · XX", trip(path=[{"anchor": "XX"}, [600, 500]], stops={})),
             ("Parada fuera del camino", trip(stops={"2": "switch"})),
             ("Viajero sin tiempo", trip(stops={"1": "centro"}, to="switch")),

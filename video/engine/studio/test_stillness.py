@@ -4,7 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from layout import stillness, validate
+import contextlib
+import io
+
+from layout import still_warnings, stillness, validate
 
 KEYS = [[10, 100, 200, 1, 1], [20, 300, 200, 1, 1]]
 
@@ -52,6 +55,16 @@ class StillnessTests(unittest.TestCase):
         warn = stillness(plain(250, strip(0, 250)))
         self.assertEqual(warn["warnings"], [[0, 250]])
         self.assertEqual(warn["gaps"], [])
+
+    def test_warnings_of_8_to_10_s_stay_in_the_v2_score_and_reach_the_log(self):
+        # C1: a v2 score keeps its 8-10 s holds; composition prints them so the job log shows them.
+        scene = validate(plain(250, strip(0, 250), shown(250)), version=2)
+        self.assertEqual(scene["stillWarnings"], [[0, 250]])
+        self.assertNotIn("stillWarnings", validate(plain(250, strip(0, 250)), version=1))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            still_warnings([scene, plain(30, strip(0, 30))])
+        self.assertEqual(out.getvalue().strip(), "Aviso · escena t quieta 8,3 s (fotogramas 0-250)")
 
     def test_progress_strip_does_not_hide_stillness(self):
         bar = strip(0, 400, "bar", role="progress", grow=399)

@@ -382,3 +382,42 @@ test('a version 2 design may draw a diagram and use the new beat fields; Python 
   assert.ok(big);
   assert.throws(() => only(nameless), /rótulo/);
 });
+
+test('reveal goes per take in the design and reaches the question; a beat refuses it', () => {
+  const req = production();
+  req.script.segments[0].question = { revealAt: 'marca', countdownMs: 5000 };
+  const reveal = { motion: 'connect', rings: [{ anchor: 'CPD', word: 'frase' }] };
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /versión 2/); // version 1 has no answer image
+  req.design.version = 2;
+  assert.deepEqual(plan(req).scenes[0].takes[0].question.reveal, reveal);
+  req.design.takes = { 's1-a': { reveal: 'still' } };
+  assert.throws(() => plan(req), /reveal no válido/);
+  req.design.takes = {};
+  req.script.segments[0].question.reveal = { still: true, stillWhy: 'Se lee' }; // the narration's, as a fallback
+  assert.equal(plan(req).scenes[0].takes[0].question.reveal.still, true);
+  delete req.script.segments[0].question;
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /pregunta/);
+  req.design.takes = {};
+  req.design.scenes.s1 = { beats: [{ at: 'marca', big: 'Un paso', reveal }] };
+  assert.throws(() => plan(req), /design\.takes/);
+});
+
+test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { checkScene } = await import('./studio-plan.mjs');
+  const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
+  assert.equal(blocks.length, 1);
+  const design = JSON.parse(blocks[0]);
+  const [[id, art]] = Object.entries(design.scenes);
+  const display = 'La primera planta falla Ahora comparamos En este recorrido Una pausa';
+  const cues = [
+    { id: 'inicio', displayIndex: 0 },
+    { id: 'comparar', displayIndex: 4 },
+    { id: 'recorrido', displayIndex: 6 },
+    { id: 'pausa', displayIndex: 9 },
+  ];
+  assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
+});
