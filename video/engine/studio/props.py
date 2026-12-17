@@ -224,6 +224,9 @@ def studio(scene, side=1000, height=900, width=7.8, tar=(0, 0, 1.3), angle=25, e
     SC.cycles.diffuse_bounces = 2
     SC.cycles.glossy_bounces = 2
     SC.cycles.use_denoising = True
+    # Denoising was ~80 % of each pose. BALANCED saved 35-45 % per pose at PSNR 45-47 dB
+    # against HIGH, with no visible change at 3x (campus-arcedo, 2026-12-17).
+    SC.cycles.denoising_quality = "BALANCED"
     SC.cycles.use_adaptive_sampling = True
     SC.cycles.adaptive_min_samples = 4
     SC.cycles.adaptive_threshold = 0.055

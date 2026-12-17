@@ -320,6 +320,14 @@ fija, así que la imagen es la misma. Si la maqueta anima otra cosa (materiales,
 modificadores o canales que la huella no ve), el registro anota el motivo y se calculan todas las poses.
 La medición de tiempos al comparar calcula siempre cada pose.
 
+Las maquetas limpian el ruido con OpenImageDenoise en calidad «equilibrada». En este equipo la
+limpieza ocupaba unas cuatro quintas partes de cada pose. Frente a la calidad alta, el modo equilibrado
+ahorró entre un 35 y un 45 % por pose. Las diferencias medidas fueron de 45 a 47 dB de PSNR, sin cambio
+visible a ×3 ni en los rótulos (campus-arcedo, 17-12-2026). Más hilos o dos procesos de Blender a la vez
+resultaron más lentos en este portátil, porque su potencia está limitada. Este ajuste cambia la huella
+de todas las maquetas. Los perfiles de `regions.json` calibrados con la calidad alta dejan de coincidir,
+así que esas maquetas renderizan el cuadro entero hasta que vuelvas a calibrarlas con `comparar`.
+
 Ante ocho muestras consecutivas por debajo de 512 MiB durante los pases, el motor permite que
 Cycles termine la pose y cierre su proceso. Comprueba los recursos antes de lanzar el siguiente grupo
 desde la primera pose pendiente. Se admiten hasta dos recuperaciones de memoria por orden. La columna
