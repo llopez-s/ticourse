@@ -1,6 +1,7 @@
 """Blender 5.3 worker. Text, transforms, strips, markers and 3D scenes stay native."""
 
 import json
+import math
 import subprocess
 import sys
 import time
@@ -88,6 +89,9 @@ def animate(strip, row, start):
         tr.offset_y = 540 - row["y"]
         scale = row.get("scale", 1.0) * (2 if preview and row["kind"] == "model" else 1)
         tr.scale_x = tr.scale_y = scale
+        if "angle" in row:
+            # A diagram arrow: screen degrees clockwise (y down); Blender turns counterclockwise.
+            tr.rotation = -math.radians(row["angle"])
     if row.get("keys"):
         # Same mapping as the static placement above; text strips move relative to their anchor.
         mult = 2 if preview and row["kind"] == "model" else 1
@@ -106,9 +110,16 @@ def animate(strip, row, start):
         return frozenset(start + f - row["a"] for f in row.get("linear", ()))
     if row.get("grow", 0) > 0:
         length = min(row["grow"], row["b"] - row["a"] - 1)
+        turn = math.radians(row.get("angle", 0))
         for t, k in [(start, 0.001), (start + length, 1)]:
             tr.scale_x = k
-            tr.offset_x = row["x"] - 960 - (1 - k) * row["width"] / 2
+            if "angle" not in row:
+                tr.offset_x = row["x"] - 960 - (1 - k) * row["width"] / 2
+            else:
+                # Grow from the tail in any direction: the centre slides along the arrow as it lengthens.
+                tr.offset_x = row["x"] - 960 - (1 - k) * row["width"] / 2 * math.cos(turn)
+                tr.offset_y = 540 - (row["y"] - (1 - k) * row["width"] / 2 * math.sin(turn))
+                tr.keyframe_insert(data_path="offset_y", frame=t)
             tr.keyframe_insert(data_path="offset_x", frame=t)
             tr.keyframe_insert(data_path="scale_x", frame=t)
     if row.get("fade"):

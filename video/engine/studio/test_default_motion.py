@@ -572,8 +572,8 @@ class LayoutTests(unittest.TestCase):
         second = next(r for r in models(score) if r["frames"] == [38])
         self.assertEqual((second["a"], second["fade"]), (200 + 12 - 6, 6))
 
-    def test_unknown_and_unbuilt_layouts_fail_clearly(self):
-        with self.assertRaisesRegex(ValueError, "Composición sin implementar · diagrama"):
+    def test_unknown_layout_and_lone_diagram_fail_clearly(self):
+        with self.assertRaisesRegex(ValueError, "Un diagrama usa la composición «diagrama» con el estilo «diagram»"):
             self.score(clock(240, {"c1": 5}), [{"at": "c1", "big": "x", "layout": "diagrama"}])
         with self.assertRaisesRegex(ValueError, "Composición desconocida · central"):
             self.score(clock(240, {"c1": 5}), [{"at": "c1", "big": "x", "layout": "central"}])
@@ -819,7 +819,7 @@ class TravelTests(unittest.TestCase):
 
     def test_travel_rejections(self):
         cases = [
-            ("Nodo de diagrama sin implementar", trip(path=[{"node": "R1"}, [600, 500]], stops={})),
+            ("Nodo de diagrama fuera de un diagrama · R1", trip(path=[{"node": "R1"}, [600, 500]], stops={})),
             ("Viajero de maqueta", trip(icon={"model": "network", "pose": 3})),
             ("Icono de viajero desconocido", trip(icon="globo")),
             ("Ancla desconocida · XX", trip(path=[{"anchor": "XX"}, [600, 500]], stops={})),

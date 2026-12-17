@@ -1,11 +1,12 @@
 """Scene-local visual score. Frames are zero-based, end-exclusive until the VSE adapter."""
 
-from math import ceil, floor, log
+from math import atan2, ceil, degrees, floor, hypot, log
 
 from cache import require
 from alignment import norm
 from blocking import bind, perform
-from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop, packet, envelope
+import diagram
+from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop, packet, envelope, arrow
 from keys import ease, sample
 
 TRACKS = {"opo": "REDES Y ENS", "gcti": "INTELIGENCIA · GCTI", "secplus": "SECURITY+"}
@@ -26,7 +27,7 @@ PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
 RING_FRAMES, RING_SIZE = 14, 140
 
-# Version 2 compositions (spec §4). `diagrama` is accepted but drawn by a later task.
+# Version 2 compositions (spec §4). `diagrama` goes with `style: "diagram"` (spec §6).
 LAYOUTS = ("lateral", "protagonista", "doble", "diagrama")
 FRONT_STYLES = ("normal", "warning", "closing")  # the only styles outside `lateral`
 LATERAL_X = 1395
@@ -47,6 +48,21 @@ TRAVEL_OUT = 7  # fade out on the destination, after arriving (6-8, like exit)
 TRAVEL_REACH = 1400  # never more than this many pixels...
 TRAVEL_SPAN = 15  # ...in less than this many frames
 TRAVEL_LAYER = 11  # above the model and the bars, below the labels
+
+# Version 2 diagrams (spec §6).
+NODE_COLORS = {"cyan": CYAN, "amber": AMBER, "coral": "#ff6b6b"}  # system, warning, failure (coral as stillness.py)
+NODE_FONT = "Fuerte"  # the face that measures and draws node labels
+NODE_ICON = 56  # optional icon inside a node, left of its label
+NODE_RADIUS = 14
+ENTER = 10  # frames of the slide of a node, an arrow label or a mark
+GROW = 10  # frames of an arrow's shaft growing from its origin; the head appears right after
+SHAFT, HEAD_W, HEAD = 6, 24, 22  # arrow thickness, image height (= head width) and head length
+EDGE_LABEL = 34  # px of an arrow label
+MARK = 36  # px of a mark (a time or a value next to an arrow)
+SIDE = 38  # from an arrow's line to the centre of a label above or below it
+SIDE_X = 22  # from a vertical arrow to the near edge of a label beside it
+MARK_STEP = 42  # a mark on the same side as the arrow's label goes one row further out
+DIAGRAM_PAIR = "Un diagrama usa la composición «diagrama» con el estilo «diagram»"
 
 
 def luminance(color):
@@ -612,7 +628,7 @@ class Board:
                  width=RING_SIZE, keys=keys)  # fmt: skip
         return strip
 
-    def travel(self, icon, points, a, b, size=TRAVELLER):
+    def travel(self, icon, points, a, b, size=TRAVELLER, layer=TRAVEL_LAYER):
         """A traveller (spec §3): an icon through screen points [(frame, x, y)], one eased key per point.
         It fades in on the first point before leaving and fades out on the last one after arriving,
         inside [a, b). Returns the row index."""
@@ -642,10 +658,137 @@ class Board:
             "Viajero demasiado rápido · " + icon,
         )
         self.put(
-            "image", keys[0][0], keys[-1][0] + 1, *keys[0][1:3], TRAVEL_LAYER, name,
+            "image", keys[0][0], keys[-1][0] + 1, *keys[0][1:3], layer, name,
             path=self.art.texture(ICONS[icon], size), role="traveller", keys=keys,
         )  # fmt: skip
         return len(self.items) - 1
+
+    def diagram(self, a, b, data, n):
+        """A diagram beat (spec §6), already bound by `bind_diagram`. Nodes, arrows and marks enter on
+        their words and stay to the end of the beat. Returns {node id: (x, y, frame fully on screen)}."""
+        timed, nodes, edges = data["timed"], data["nodes"], data.get("edges") or []
+
+        def measure(text, size):
+            return self.art.face(NODE_FONT, size).getlength(text)
+
+        sizes = []
+        for node in nodes:
+            w, h = diagram.node_size(node["label"], measure)
+            sizes.append((w + (NODE_ICON + diagram.PAD_X // 2 if node.get("icon") else 0), h))
+        centres = diagram.place(data["arrange"], sizes)
+        boxes = diagram.boxes_of(centres, sizes)
+        slides, leaves, where = [], [], {}
+
+        def on_time(f, what):
+            require(a <= f and f + max(ENTER, GROW) < b, "Entra sin tiempo dentro de su paso · " + what)
+
+        def clear_of_nodes(first, what):
+            for row in self.items[first:]:
+                clear = not any(overlaps(row["box"], box) for box in boxes)
+                require(clear, "Un rótulo del diagrama pisa un nodo · " + what)
+
+        for node, (cx, cy), (w, h) in zip(nodes, centres, sizes):
+            f = timed["nodes"][node["id"]]
+            on_time(f, "nodo " + node["id"])
+            ink = NODE_COLORS[node["color"]]
+            path = self.art.texture(shape, w, h, PANEL, NODE_RADIUS, ink, 3)
+            self.put("image", f, b, cx, cy, 9, "Nodo · " + node["id"], path=path, role="node", width=w, height=h)
+            slides.append(len(self.items) - 1)
+            x = cx
+            if node.get("icon"):
+                left = cx - w / 2 + diagram.PAD_X
+                icon = self.art.texture(ICONS[node["icon"]], NODE_ICON)
+                name = "Icono · " + node["id"]
+                self.put("image", f, b, left + NODE_ICON / 2, cy, 9, name, path=icon, role="node-icon")
+                slides.append(len(self.items) - 1)
+                x = cx + (NODE_ICON + diagram.PAD_X // 2) / 2
+            first = len(self.items)
+            # Same face, size and width as node_size measured: the same line breaks, never a smaller size.
+            inner = diagram.MAX_NODE_W - 2 * diagram.PAD_X
+            size = diagram.LABEL_PT
+            self.text(f, b, x, cy, node["label"], size, inner, ink, NODE_FONT, lines=diagram.MAX_LINES,
+                      minimum=size, align="CENTER", role="node-label", paper=PANEL)  # fmt: skip
+            slides += range(first, len(self.items))
+            where[node["id"]] = (cx, cy, f + ENTER)
+        index = {node["id"]: i for i, node in enumerate(nodes)}
+        returns = {(e["from"], e["to"]) for e in edges if e.get("back")}
+        lines = []
+        for k, e in enumerate(edges):
+            name = f"{e['from']} → {e['to']}"
+            i, j = index[e["from"]], index[e["to"]]
+            back = bool(e.get("back"))
+            paired = not back and (e["to"], e["from"]) in returns
+            seg = diagram.edge(centres[i], centres[j], sizes[i], sizes[j], back, paired)
+            require(
+                not any(diagram.crosses(seg, box) for m, box in enumerate(boxes) if m not in (i, j)),
+                "La flecha cruza otro nodo · " + name,
+            )
+            f = timed["edges"][k]
+            on_time(f, "flecha " + name)
+            x0, y0, x1, y1 = seg
+            length = round(hypot(x1 - x0, y1 - y0))
+            angle = round(degrees(atan2(y1 - y0, x1 - x0)), 2) % 360
+            turn = {"angle": angle} if angle else {}  # a row without angle grows left to right, as before
+            cx, cy = round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2)
+            shaft = self.art.texture(arrow, length, HEAD_W, MUTED, SHAFT, 0)
+            full = self.art.texture(arrow, length, HEAD_W, MUTED, SHAFT, HEAD)
+            row = dict(role="arrow", width=length, **turn)
+            self.put("image", f, f + GROW, cx, cy, 10, "Flecha · " + name, path=shaft, grow=GROW - 1, **row)
+            self.put("image", f + GROW, b, cx, cy, 10, "Flecha · " + name, path=full, **row)
+            leaves.append(len(self.items) - 1)
+            vertical = abs(y1 - y0) > abs(x1 - x0)
+            # Horizontal: the label above (a return arrow: below). Vertical: beside the arrow's own lane.
+            above = not back
+            lines.append((seg, vertical, above, bool(e.get("label")), paired))  # paired: a vertical label on the left
+            if e.get("label"):
+                first = len(self.items)
+                if vertical:
+                    left = paired
+                    tx = cx - SIDE_X if left else cx + SIDE_X
+                    self.text(f, b, tx, cy, e["label"], EDGE_LABEL, 560, MUTED, "Medio",
+                              align="RIGHT" if left else "LEFT", role="arrow-label")  # fmt: skip
+                else:
+                    ty = cy - SIDE if above else cy + SIDE
+                    self.text(f, b, cx, ty, e["label"], EDGE_LABEL, length + 2 * diagram.GAP, MUTED, "Medio",
+                              align="CENTER", role="arrow-label")  # fmt: skip
+                clear_of_nodes(first, e["label"])
+                slides += range(first, len(self.items))
+        marks = data.get("marks") or []
+        groups = {}
+        for k, mark in enumerate(marks):
+            groups.setdefault((timed["mark_edges"][k], mark["side"]), []).append(k)
+        for (edge, side), members in groups.items():
+            (x0, y0, x1, y1), vertical, above, labelled, label_left = lines[edge]
+            for rank, k in enumerate(members):
+                mark = marks[k]
+                f = timed["marks"][k]
+                on_time(f, "marca " + mark["text"])
+                t = (rank + 0.5) / len(members)  # in declaration order, along the arrow's direction
+                px, py = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                first = len(self.items)
+                if vertical:
+                    left = side == "top"
+                    # On the label's side the mark steps one row away from the label (the arrow's middle),
+                    # as a horizontal arrow's mark steps one row further out.
+                    if labelled and left == label_left:
+                        py += MARK_STEP if py >= (y0 + y1) / 2 else -MARK_STEP
+                    self.text(f, b, px - SIDE_X if left else px + SIDE_X, py, mark["text"], MARK, 360, AMBER, "Cifras",
+                              align="RIGHT" if left else "LEFT", role="mark")  # fmt: skip
+                else:
+                    out = SIDE + (MARK_STEP if labelled and above == (side == "top") else 0)
+                    self.text(f, b, px, py - out if side == "top" else py + out, mark["text"], MARK, 360, AMBER,
+                              "Cifras", align="CENTER", role="mark")  # fmt: skip
+                clear_of_nodes(first, mark["text"])
+                slides += range(first, len(self.items))
+        for i in slides:
+            self.slide(i, ENTER)
+        if b < n:
+            # Everything leaves with the beat, as the labels of `explain` do (an exit splits a keyed row).
+            for i in [*slides, *leaves]:
+                row = self.items[i]
+                if row["b"] - 8 > (row["keys"][-1][0] if row.get("keys") else row["a"]):
+                    self.exit(i)
+        return where
 
     def eyebrow(self, a, b, label, color=CYAN):
         self.rect(a, b, 110, 210, 42, 6, color, r=3)
@@ -1266,8 +1409,14 @@ def bind_travel(beat, resolve):
         require(len(path) >= 2, "Un viajero necesita al menos dos puntos · " + icon)
         for point in path:
             if isinstance(point, dict):
-                require("node" not in point, "Nodo de diagrama sin implementar · " + str(point.get("node")))
+                if "node" in point:
+                    node = point["node"]
+                    require(beat.get("layout") == "diagrama", "Nodo de diagrama fuera de un diagrama · " + str(node))
+                    ids = [n.get("id") for n in beat.get("nodes") or []]
+                    require(isinstance(node, str) and node in ids, "Nodo desconocido · " + str(node))
+                    continue
                 require(isinstance(point.get("anchor"), str), "Punto de viajero no válido · " + str(point))
+                require(beat.get("layout") != "diagrama", "Ancla en un diagrama sin maqueta · " + point["anchor"])
             else:
                 require(
                     isinstance(point, (list, tuple))
@@ -1297,18 +1446,27 @@ def bind_travel(beat, resolve):
 
 
 def place_travellers(board, pending, assets):
-    """After the default motion, so that an anchor follows its model strip, push included."""
+    """After the default motion, so that an anchor follows its model strip, push included.
+    In a diagram beat there is no strip: a {"node"} point is the node's centre, once it is on screen."""
     from anchors import screen  # lazy: anchors pulls in numpy
 
-    for data, a, b, strip in pending:
-        row = board.items[strip]
-        anchors = assets[row["id"]].get("anchors") or {}
+    for data, a, b, strip, nodes in pending:
+        row = board.items[strip] if strip is not None else None
+        anchors = (assets[row["id"]].get("anchors") or {}) if row else {}
 
         def spot(point, frame):
             if isinstance(point, dict):
+                if "node" in point:
+                    return nodes[point["node"]][:2]
                 require(point["anchor"] in anchors, "Ancla desconocida · " + point["anchor"])
                 return screen(anchors[point["anchor"]], row, frame)
             return tuple(point)
+
+        layer = TRAVEL_LAYER
+        if nodes is not None:
+            # Over every diagram image of the beat (put only bumps up to the first free channel).
+            layer = 1 + max([TRAVEL_LAYER - 1, *(r["ch"] for r in board.items
+                                                 if r["kind"] != "text" and r["a"] < b and r["b"] > a)])  # fmt: skip
 
         for spec in data["travel"]:
             path, timed = spec["path"], spec["timed"]
@@ -1326,8 +1484,67 @@ def place_travellers(board, pending, assets):
                     frames[k] = round(f0 + (f1 - f0) * share)
             order = [frames[k] for k in range(len(path))]
             require(all(u < v for u, v in zip(order, order[1:])), "Viajero sin tiempo entre dos puntos · " + spec["icon"])
+            for f, p in zip(order, path):  # timed or spread, every node point must already be on screen
+                if isinstance(p, dict) and "node" in p:
+                    require(f >= nodes[p["node"]][2], "El viajero llega al nodo antes de que aparezca · " + p["node"])
             points = [(f, *spot(p, f)) for f, p in zip(order, path)]
-            board.travel(spec["icon"], points, a, b)
+            try:
+                board.travel(spec["icon"], points, a, b, layer=layer)
+            except ValueError as error:
+                raise ValueError(f"{error} · paso «{data.get('big')}»") from error
+
+
+def bind_diagram(beat, resolve):
+    """Version 2: check a diagram beat and resolve the word of each node, arrow and mark to its frame.
+    `timed` holds the frames, and `mark_edges` the arrow index each mark refers to."""
+    require(beat.get("at"), "Un diagrama necesita la marca de su paso")
+    require(
+        beat.get("arrange") in diagram.KINDS,
+        "Disposición desconocida · " + str(beat.get("arrange")) + ". Usa " + ", ".join(diagram.KINDS),
+    )
+    nodes, edges = beat.get("nodes") or [], beat.get("edges") or []
+    ids = [node.get("id") for node in nodes]
+    require(all(isinstance(i, str) and i for i in ids) and len(set(ids)) == len(ids), "Nodos sin identificador único")
+
+    def word(item, what):
+        require(item.get("word"), "Falta la palabra de entrada · " + what)
+        return resolve(item["word"])
+
+    entered = {}
+    for node in nodes:
+        what = "nodo " + node["id"]
+        label, icon = node.get("label"), node.get("icon")
+        require(isinstance(label, str) and label.strip(), "Un nodo necesita una etiqueta · " + what)
+        require(node.get("color") in NODE_COLORS, "Color de nodo desconocido · " + str(node.get("color")))
+        require(icon is None or icon in ICONS, "Icono de nodo desconocido · " + str(icon))
+        entered[node["id"]] = word(node, what)
+    arrows = []
+    for edge in edges:
+        name = f"{edge.get('from')} → {edge.get('to')}"
+        for end in (edge.get("from"), edge.get("to")):
+            require(end in entered, "Nodo desconocido · " + str(end))
+        require(edge["from"] != edge["to"], "Una flecha necesita dos nodos distintos · " + name)
+        f = word(edge, "flecha " + name)
+        require(f >= max(entered[edge["from"]], entered[edge["to"]]), "La flecha entra antes que sus nodos · " + name)
+        arrows.append(f)
+    names = {edge["id"]: k for k, edge in enumerate(edges) if edge.get("id")}
+    marks, owners = [], []
+    for mark in beat.get("marks") or []:
+        ref = mark.get("edge")
+        k = names.get(ref) if isinstance(ref, str) else ref
+        require(
+            isinstance(k, int) and not isinstance(k, bool) and 0 <= k < len(edges), "Flecha desconocida · " + str(ref)
+        )
+        require(
+            mark.get("side") in ("top", "bottom"),
+            "Lado de marca desconocido · " + str(mark.get("side")) + ". Usa top o bottom",
+        )
+        require(isinstance(mark.get("text"), str) and mark["text"].strip(), "Una marca necesita texto")
+        f = word(mark, "marca " + mark["text"])
+        require(f >= arrows[k], "La marca entra antes que su flecha · " + mark["text"])
+        marks.append(f)
+        owners.append(k)
+    return {**beat, "timed": dict(nodes=entered, edges=arrows, marks=marks, mark_edges=owners)}
 
 
 SFX_NEAR = 30  # a ring this close (1 s) to an arrival takes the arrival's effect
@@ -1439,6 +1656,15 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             beat = bind_travel(
                 beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
             )
+        if beat.get("layout") == "diagrama" or beat.get("style") == "diagram":
+            require(version >= 2, "Los diagramas exigen la versión 2 del diseño · " + uid)
+            require(beat.get("layout") == "diagrama" and beat.get("style") == "diagram", DIAGRAM_PAIR)
+            try:
+                beat = bind_diagram(
+                    beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
+                )
+            except ValueError as error:
+                raise ValueError(f"{error} · diagrama «{beat.get('big')}»") from error
         at = time_of(beat, "word", marks, takes, segments, start)
         result_at = time_of(beat, "resultAt", marks, takes, segments, start) if beat.get("resultAt") else None
         events.append((at, "beat", beat, result_at))
@@ -1499,6 +1725,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     runs, explained = [], []  # version 2: continuous model strips, and the label rows of each beat
     seconds = []  # version 2: the second model of `doble` beats
     pending = []  # version 2: travellers of each beat, placed once the model strips are final
+    hidden = False  # version 2: a diagram beat just took the model off screen
     for i, (frm, kind, data, result_at) in enumerate(events):
         a, b = frm if i else 0, events[i + 1][0] if i + 1 < len(events) else n
         require(b > frm and (result_at is None or frm <= result_at < b), "Dos acciones sin espacio · " + uid)
@@ -1506,6 +1733,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             if version < 2:
                 board.quiz(a, b, data, art, {**clock, "marks": marks})
                 continue
+            hidden = False  # a question clears the screen: what follows enters as after any question
             frames, directing = [frame], data.get("reveal") or {}
             answer_at = marks[data["revealAt"]]
             if directing.get("motion"):
@@ -1535,6 +1763,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             )
             board.rect(a, b, 110, 746, 710, 7, AMBER, grow=min(data["durationInFrames"], b - a) - 1)
             board.model(a, b, current, [frame])
+            hidden = False  # the model is back on screen
             continue
         require(all(frm <= f < b for f in data.get("starts", {}).values()), "Entrada fuera de plano · " + uid)
         exam = data.get("card") or exams.get(data.get("at"))
@@ -1557,18 +1786,25 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
         placement = dict(
             scale=data.get("scale", 0.50 if inset else 0.77),
             y=358 if inset else 488,
-            fade=6 if previous != current else 0,
+            fade=6 if previous != current or hidden else 0,
         )
         still = bool(data.get("still"))
         layout = data.get("layout", "lateral") if version >= 2 else "lateral"
+        drawn = layout == "diagrama"  # a diagram is its own composition: no model on screen
         if version >= 2:
             require(layout in LAYOUTS, "Composición desconocida · " + str(layout))
-            require(layout != "diagrama", "Composición sin implementar · diagrama")
-            if layout != "lateral":
+            if drawn:
+                odd = ("detail", "motion", "second", "comparison", "conversion", "focus", "rows", "label", "pins", "rings")
+                odd = next((f for f in odd if data.get(f)), None)
+                require(not odd, "Un diagrama no lleva " + str(odd) + " · " + data["big"])
+            elif layout != "lateral":
                 style = data.get("style", "normal")
                 odd = next((f for f in ("comparison", "conversion") if data.get(f)), None)
                 require(style in FRONT_STYLES and not odd, "Estilo solo en lateral · " + (odd or style))
+            if layout != "lateral":
                 require(not exam, "Tarjeta de examen solo en lateral")
+            hidden = drawn
+        if version >= 2 and not drawn:
             # The model goes first so that a strip continued over several beats keeps its channel.
             place = {"protagonista": ("protagonista",), "doble": ("izquierda",)}.get(layout)
             spot = (current, data.get("focus"), inset)
@@ -1587,7 +1823,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 enter = a + MOVE - 6 if moved else a
                 extend_strip(board, seconds, enter, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
             if data.get("travel"):
-                pending.append((data, a, b, runs[-1]["index"]))
+                pending.append((data, a, b, runs[-1]["index"], None))
         if layout == "lateral":
             board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         first = len(board.items)
@@ -1601,7 +1837,19 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                     return time_of({"at": data["at"], "word": item["word"]}, "word", marks, takes, segments, start)
                 return frm
 
-            directed.append(dict(data=data, a=a, b=b, frm=frm, when=when, strip=runs[-1]["index"]))
+            # A diagram has no strip of its own (and refuses pins and rings): it is listed only so that
+            # its `sfx: false` silences the arrivals of its travellers.
+            strip = None if drawn else runs[-1]["index"]
+            directed.append(dict(data=data, a=a, b=b, frm=frm, when=when, strip=strip))
+        if drawn:
+            # Drawn after `explained`: default_motion moves the headline, the diagram moves itself.
+            # It needs no pose boxes, so the collect-only pass builds it too.
+            try:
+                nodes = board.diagram(a, b, data, n)
+            except ValueError as error:
+                raise ValueError(f"{error} · diagrama «{data['big']}»") from error
+            if data.get("travel"):
+                pending.append((data, a, b, None, nodes))
         entry = dict(
             a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
         )
