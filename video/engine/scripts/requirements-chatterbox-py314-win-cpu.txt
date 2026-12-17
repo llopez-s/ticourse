@@ -1,5 +1,6 @@
 # Python 3.14, Windows x86_64, CPU-only. Resolved with uv --only-binary=:all:.
-# Install with Python 3.14 and pip --only-binary=:all:.
+# Install with Python 3.14 and pip --only-binary=:all:; then install the
+# pinned official Perth source as documented in ../README.md.
 aiofiles==24.1.0
     # via gradio
 annotated-doc==0.0.7
