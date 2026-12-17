@@ -54,12 +54,24 @@ def art_store(job):
     return shared
 
 
+def model_entries(art):
+    """The scene art, each beat that names a model and each `doble` second that names one, in order.
+    A second without a model shows another pose of the current one: nothing new to build."""
+    entries = [art]
+    for beat in art.get("beats", []):
+        if beat.get("model"):
+            entries.append(beat)
+        if (beat.get("second") or {}).get("model"):
+            entries.append(beat["second"])
+    return entries
+
+
 def assemble(job):
     store = art_store(job)
     jobs, by_id, picks = [], {}, {}
     for scene in job.scenes:
         art = scene.get("art") or {}
-        for data in [art, *(beat for beat in art.get("beats", []) if beat.get("model"))]:
+        for data in model_entries(art):
             name = data.get("model", "network")
             require(name in MODELS, "Maqueta desconocida · " + name)
             options = data.get("options", {})

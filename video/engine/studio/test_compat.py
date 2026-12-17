@@ -203,8 +203,11 @@ class CompatTests(unittest.TestCase):
         self.assertNotIn("version", v2["cover"])
         # Version 2 adds default motion (keys, one continuous model strip); timing and texts stay.
         for a, b in zip(v1["scenes"], v2["scenes"]):
-            for field in ("id", "duration", "markers", "beats", "questions"):
+            for field in ("id", "duration", "markers", "questions"):
                 self.assertEqual(b[field], a[field])
+            # Version 2 beats also record their composition (lateral unless authored).
+            self.assertEqual({beat.pop("layout") for beat in b["beats"]}, {"lateral"})
+            self.assertEqual(b["beats"], a["beats"])
             texts = lambda s: sorted({(r["text"], r["x"], r["y"]) for r in s["items"] if r["kind"] == "text"})
             self.assertEqual(texts(b), texts(a))
 
