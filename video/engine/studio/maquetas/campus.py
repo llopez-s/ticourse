@@ -5,6 +5,15 @@ from maquetas import FRONT, METAL, TEAL, LIGHT
 from maquetas.server import server
 
 CAMERA = (7.9, 1.75, 24, 15)
+# Rest-pose anchors for 2D labels: top of each distribution cabinet, the CPD roof, each floor's access switch.
+ANCHORS = {
+    "DIST1": (-0.3, -1.55, 1.05),
+    "DIST2": (1.25, -1.05, 1.05),
+    "CPD": (1.05, 0.9, 1.37),
+    "planta-1": (0.05, -0.2, 0.58),
+    "planta-2": (0.05, -0.2, 1.5),
+    "planta-3": (0.05, -0.2, 2.42),
+}
 
 FLOORS = (0.42, 1.34, 2.26)
 SINGLE = 1  # The floor that loses its second uplink in the question.

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from motion import Motion, runs, check_digit
+from motion import Motion, runs, check_digit, guide
 
 
 class MotionTest(unittest.TestCase):
@@ -55,6 +55,39 @@ class MotionTest(unittest.TestCase):
             with patch("motion.decoded_step", return_value=np.zeros_like(delta)):
                 with self.assertRaisesRegex(ValueError, "inmóvil a 1080p"):
                     study.check("job", "movie")
+
+    def _keyed_row(self, root, keys):
+        (root / "mq").mkdir()
+        for f in (1, 2):
+            im = Image.new("RGBA", (200, 300))
+            ImageDraw.Draw(im).rectangle((0, 0, 99 + 60 * (f - 1), 299), fill="#ffffff")
+            im.save(root / "mq" / f"f{f:04}.png")
+        return dict(a=10, b=60, kind="model", id="mq", frames=[1] * 10 + [2] * 40, scale=0.77, x=960, y=540, keys=keys)
+
+    def test_pose_footprint_follows_keys(self):
+        keys = [[0, 960, 540, 0.77, 1], [40, 960, 540, 0.85, 1]]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            row = self._keyed_row(root, keys)
+            study = Motion(dict(scenes=[dict(items=[row])]), dict(scenes=[{"from": 0}]), root)
+            path = root / "mq" / "f0002.png"
+            # i = 10 is scene frame 20 (a = 10, so i = 10 -> 20), halfway through the keys: scale 0.81, not the fixed 0.77.
+            self.assertTrue(np.array_equal(study.pose(row, 10), guide(path, 0.81, 960, 540, 4)))
+            self.assertFalse(np.array_equal(study.pose(row, 10), guide(path, 0.77, 960, 540, 4)))
+
+    def test_pose_footprint_scales_with_alpha_and_static_rows_are_unchanged(self):
+        keys = [[0, 960, 540, 0.8, 0.5], [100, 960, 540, 0.8, 0.5]]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            row = self._keyed_row(root, keys)
+            study = Motion(dict(scenes=[dict(items=[row])]), dict(scenes=[{"from": 0}]), root)
+            path = root / "mq" / "f0002.png"
+            full = guide(path, 0.8, 960, 540, 4).astype("float64")
+            bg = 0.2126 * 0x12 + 0.7152 * 0x30 + 0.0722 * 0x47
+            self.assertTrue(np.allclose(study.pose(row, 10), bg + (full - bg) * 0.5))
+            plain = {k: v for k, v in row.items() if k != "keys"}
+            study = Motion(dict(scenes=[dict(items=[plain])]), dict(scenes=[{"from": 0}]), root)
+            self.assertTrue(np.array_equal(study.pose(plain, 10), guide(path, 0.77, 960, 540, 4)))
 
     def test_new_label_cannot_disguise_a_frozen_model(self):
         row = dict(a=0, b=10, kind="model", id="accion", frames=[1, 1, 2], scale=1, x=1200, y=520)

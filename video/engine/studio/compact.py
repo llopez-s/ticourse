@@ -5,6 +5,7 @@ import time
 from cache import atomic, key, require
 from edit import common, sources, visual_key
 from plates import recover
+from keys import keyed_frames, sample
 from encode_stills import encode
 
 
@@ -47,6 +48,7 @@ def changes(score):
         a, b = row["a"], row["b"]
         frames.update([a, b])
         frames.update(range(a, min(b, a + max(row.get("fade", 0), row.get("grow", 0)) + 1)))
+        frames.update(keyed_frames(row))
         if row["kind"] == "model":
             poses = row["frames"]
             frames.update(a + i for i, f in enumerate(poses) if i and f != poses[i - 1])
@@ -72,6 +74,14 @@ def compressed(score, frames, tasks):
             if row.get(prop):
                 span = min(row[prop], row["b"] - row["a"] - 1)
                 require(index[row["a"] + span] == a + span, "Interpolación incompleta")
+        keys = row.get("keys")
+        if keys:
+            first = keys[0][0]
+            for k in keys:
+                require(index.get(k[0]) == index[first] + k[0] - first, "Interpolación incompleta")
+            for f in keyed_frames(row):
+                require(index.get(f) == index[first] + f - first, "Interpolación incompleta")
+            data["keys"] = [[index[k[0]], *k[1:]] for k in keys]
         rows.append(data)
     reel = dict(id=score.get("id", "reel"), items=rows, markers={}, duration=len(frames))
     return dict(scores=[reel], tasks={str(index[int(f)]): spec for f, spec in tasks.items()})
@@ -86,6 +96,8 @@ def identity(score, frame, media, rev):
         if row["kind"] == "model":
             frames = row["frames"]
             data["frames"] = [frames[min(frame - row["a"], len(frames) - 1)]]
+        if row.get("keys"):
+            data["keys"] = [round(v, 6) for v in sample(row, frame)]
         for prop in ["grow", "fade"]:
             if row.get(prop):
                 span = min(row[prop], row["b"] - row["a"] - 1)

@@ -133,6 +133,25 @@ export async function listeningSources({ evidence, frames, delivered, hash, loca
   return { voice: local(voice), mix: local(mix), points: panel.points };
 }
 
+// The stillness panel is a warning aid. Anything missing or odd just hides it; it never blocks a review.
+export function stillnessPanel(frames, { logs, local, exists = existsSync }) {
+  const s = frames?.stillness;
+  const ok = (name, file) => typeof name === 'string' && name === 'quietud/' + file && exists(join(logs, name));
+  if (!s?.summary || !ok(s.band, 'banda.png') || !Number.isFinite(s.duration) || s.duration <= 0) return null;
+  const sheet = ok(s.sheet, 'hoja.jpg') ? local(join(logs, s.sheet)) : null;
+  return {
+    summary: s.summary,
+    reference: s.reference,
+    compositions: s.compositions,
+    duration: s.duration,
+    pending: Boolean(s.pending),
+    spans: s.spans ?? [],
+    exempt: s.exempt ?? [],
+    band: local(join(logs, s.band)),
+    sheet,
+  };
+}
+
 export async function makeComparison({ root, home, folder, slug, timeline, review, hash }) {
   const delivered = join(home, 'entrega');
   const control = read(join(home, 'control.json'));
@@ -202,6 +221,7 @@ export async function makeComparison({ root, home, folder, slug, timeline, revie
       hash,
       local,
     }),
+    stillness: stillnessPanel(control.frames, { logs: join(home, 'logs', control.run), local }),
     frames: control.media.frames,
     seconds: control.media.seconds,
     lufs: control.media.lufs,
