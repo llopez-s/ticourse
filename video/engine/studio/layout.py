@@ -315,6 +315,7 @@ class Board:
         self.duration = duration
         self.items = []
         self.data = dict(id=name, duration=duration, items=self.items, questions=[], markers={}, beats=[])
+        self.answer = None  # version 2: the answer strip of the last question, and its room (answer_model)
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
         keys = cfg.get("keys")
@@ -940,9 +941,13 @@ class Board:
         return None
 
     def answer_model(self, reveal, end, model, floor):
-        """Version 2: the scene's model enters at the answer, on the right. Returns its strip index."""
+        """Version 2: the scene's model enters at the answer, on the right. Returns its strip index.
+        The box may be a callable: it is read only here, once the column is known to be used, so a question
+        whose answer takes the full width never asks for a box the first pass did not list.
+        `self.answer` keeps the strip and its room (the column above the floor) for the default push."""
         uid, frame, box = model
         frames = list(frame) if isinstance(frame, (list, tuple)) else [frame]
+        box = box() if callable(box) else box
         cx, top = (ANSWER_LEFT + ANSWER_RIGHT) / 2, 150
         require(box, "La maqueta no tiene caja de vista previa · " + self.data["id"])
         wide, high = box[2] - box[0], box[3] - box[1]
@@ -951,7 +956,8 @@ class Board:
         y = (top + floor - 12) / 2 - ((box[1] + box[3]) / 2 - POSE[1] / 2) * scale
         frame_box = screen_box((POSE, box), [(x, y, scale)])
         i = self.model(reveal, end, uid, frames, round(x, 2), round(y, 2), round(scale, 4), 0, frame_box)
-        return self.slide(i)
+        self.answer = dict(index=i, stage=(ANSWER_LEFT, top, ANSWER_RIGHT, floor - 12), settled=reveal + 10)
+        return self.slide(i, 10)
 
     def quiz(self, a, end, q, art, clock, version=1, model=None):
         """One neutral board through countdown. Explanation starts on the first frame after it.
@@ -1398,7 +1404,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
                 for r in models
             )  # fmt: skip
         for k, (lo, hi, place, base) in enumerate(parts):
-            start = lo
+            start = run.get("start", lo) if not k else lo  # the answer strip is pushed once it has slid in
             if k:
                 require(hi - lo > MOVE, "Composición demasiado breve para el cambio · " + place[0])
                 board.move(i, lo, MOVE, *base)  # from wherever the push of the previous place left it
@@ -1408,7 +1414,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
             last = k == len(parts) - 1
             labels = [t for t in texts if t["a"] < hi and t["b"] > start]
             extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box)
-            stage = STAGES.get(place[0])
+            stage = place[4] if place[0] == "respuesta" else STAGES.get(place[0])
             limit = push_room(row, extent, focus, labels, base, stage)
             for h0, h1 in holds(row):
                 h0, h1 = max(h0, start), min(h1, hi)
@@ -1467,6 +1473,8 @@ def settle(row, lo, hi, place, pose_box, collect_only=False):
     there the whole pose stands in for the opaque box."""
     if place[0] == "lateral":
         return LATERAL_X, place[1], place[2]
+    if place[0] == "respuesta":
+        return tuple(place[1:4])  # the answer column, as answer_model placed it
     extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box)
     if extent is None:
         require(collect_only, "Falta la caja de la pose para encajar la maqueta · " + row["id"])
@@ -1731,6 +1739,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     board.brand(track, art.get("shortTitle", sc["title"]), order.index(uid), len(order), bool(questions))
     events = []
     for beat in art.get("beats", []):
+        require("reveal" not in beat, "reveal va en design.takes[<toma>].reveal, no en un paso · " + uid)
         beat = bind(
             beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
         )
@@ -1824,14 +1833,25 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 require(motion in assets[current]["clips"], "Acción desconocida · " + motion)
                 x, y = assets[current]["clips"][motion]
                 frames = perform(directing, x, y, answer_at, answer_at + REVEAL_DELAY)
-            seen = opaque_extent(dict(id=current, frames=frames), getattr(artwork, "pose_box", None))
-            # The collect-only pass has no boxes yet: it only names the poses, so the whole pose stands in.
-            stand_in = [0, 0, *POSE] if collect_only else None
+            def answer_box(frames=frames):
+                # Read only when the answer column is used (B1): the collect-only pass has no boxes yet and
+                # only names the poses, so there the whole pose stands in.
+                seen = opaque_extent(dict(id=current, frames=frames), getattr(artwork, "pose_box", None))
+                return seen[1] if seen else ([0, 0, *POSE] if collect_only else None)
+
             before = len(board.items)
-            board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, seen[1] if seen else stand_in))
+            board.answer = None
+            board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, answer_box))
             shown = any(r["kind"] == "model" for r in board.items[before:])
             require(shown or not any(directing.get(k) for k in ("motion", "pins", "rings")), "La respuesta no deja sitio para la maqueta · " + uid)
             if shown:  # reveal pins and rings are placed by `anchored`, which the collect-only pass skips
+                # The answer strip is pushed like any other (B2), inside its column and above the floor.
+                strip = board.items[board.answer["index"]]
+                still_answer = bool(directing.get("still"))
+                place = ("respuesta", strip["x"], strip["y"], strip["scale"], board.answer["stage"])
+                runs.append(dict(index=board.answer["index"], spot=(current, None, "respuesta"), still=still_answer,
+                                 push=not still_answer, focus=None, places=[(answer_at, place)],
+                                 start=board.answer["settled"]))  # fmt: skip
                 frame = frames[-1]
                 when = answer_at + REVEAL_DELAY
                 panel = [[110, 693, 1780, 836]] if data.get("trapAt") in marks else []  # the trap panel
@@ -1992,6 +2012,23 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             raise
         # Name the scene and the beats of each still span; with a blocked push, say why it could not move.
         gaps = stillness(board.data)["gaps"]
+        asked = board.data["questions"]
+
+        def question(lo, hi):
+            return next((k for k, q in enumerate(asked) if q["answerAt"] <= lo and hi <= q["end"]), None)
+
+        answers = [(lo, hi, question(lo, hi)) for lo, hi in gaps if question(lo, hi) is not None]
+        if answers:
+            # A still answer is directed with reveal, not with a beat's still.
+            notes = []
+            for lo, hi, k in answers:
+                reason = next((r for h0, h1, r in blocked if lo < h1 and h0 < hi), None)
+                room = f", sin sitio para acercar la maqueta: {reason}" if reason else ""
+                notes.append(f"pregunta «{questions[k]['q']}» (fotogramas {lo}-{hi}){room}")
+            raise ValueError(
+                f"{error} · escena {uid} · {'; '.join(notes)}. Dirige la respuesta con reveal: reveal.still y "
+                "reveal.stillWhy, o una acción reveal.motion."
+            ) from None
         why = [
             (h0, h1, reason) for h0, h1, reason in blocked if any(lo < h1 and h0 < hi for lo, hi in gaps)
         ]

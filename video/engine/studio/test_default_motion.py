@@ -158,6 +158,81 @@ class DefaultMotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no deja sitio para la maqueta"):
             scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2)
 
+    def two_pass(self, sc, tl, assets, box=(200, 200, 900, 800)):
+        """composition's two passes: the real pass only gets boxes of the poses the first pass listed
+        (each listed pose brings the whole clip it belongs to, as preview_boxes measures it)."""
+        from edit import needed
+
+        first = scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2, collect_only=True)
+        boxed = set()
+        for uid, frames in needed([first]).items():
+            for f in frames:
+                boxed.add((uid, f))
+                for lo, hi in assets[uid]["clips"].values():
+                    if lo <= f <= hi:
+                        boxed.update((uid, g) for g in range(lo, hi + 1))
+
+        def pose_box(uid, frame):
+            if (uid, frame) not in boxed:
+                raise ValueError(f"Falta la caja de la pose · {uid} · {frame}")
+            return list(box)
+
+        self.art.pose_box = pose_box
+        try:
+            return scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2)
+        finally:
+            del self.art.pose_box
+
+    LONG_WHY = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+
+    def test_an_answer_without_its_column_never_asks_for_a_box(self):
+        # B1: the box was read before the quiz knew whether the column is used; a question that opens the
+        # scene with a long explanation stopped the real pass with «Falta la caja de la pose · network · 1».
+        sc = {**BASE, "art": {"modelId": "network"}}
+        for why in (self.LONG_WHY, QUIZ["why"]):
+            q = {**QUIZ, "from": 5, "count": 40, "why": why}
+            score = self.two_pass(sc, clock(600, {"ok": 250, "nota": 368}, [q]), ASSETS)
+            self.assertEqual(bool([r for r in models(score) if r["a"] == 250]), why == QUIZ["why"])
+        two = {"network": {"clips": {"connect": [1, 38], "fault": [39, 60]}}}
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [{**QUIZ, "reveal": {"motion": "fault"}}])
+        self.two_pass(sc, tl, two)
+        tl["questions"] = [{**QUIZ, "why": self.LONG_WHY, "reveal": {"motion": "fault"}}]
+        with self.assertRaisesRegex(ValueError, "no deja sitio para la maqueta"):
+            self.two_pass(sc, tl, two)
+
+    def test_the_answer_model_is_pushed_in_its_column(self):
+        # B2: the answer strip was outside the runs, so a trap 13 s after the answer failed as a still scene.
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1500, {"c1": 5, "ok": 400, "nota": 800, "c2": 1100}, [QUIZ])
+        score = self.two_pass(sc, tl, ASSETS)
+        (strip,) = [r for r in models(score) if r["a"] == 400]
+        x0, y0, s0, _ = sample(strip, 410)
+        self.assertEqual(sample(strip, 400)[3], 0)  # it still slides in first
+        self.assertGreater(sample(strip, 790)[2], s0)  # then it is pushed
+        self.assertEqual(sample(strip, 790)[3], 1)
+        for f in range(410, 1100, 15):
+            x, y, s, _ = sample(strip, f)
+            box = screen_box(((1120, 1024), [200, 200, 900, 800]), [(x, y, s)])
+            self.assertTrue(inside(box, (1150, 150, 1780, 668 - 12)), (f, box))  # column and floor
+        self.assertFalse(stillness(score)["gaps"])
+
+    def test_a_still_answer_names_the_question_and_suggests_reveal(self):
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl = clock(1500, {"c1": 5, "ok": 400, "nota": 800, "c2": 1100}, [QUIZ])
+        # A model that fills the column has no room to be pushed.
+        with self.assertRaisesRegex(ValueError, r"quieta.*pregunta «¿Cuántas horas.*reveal\.still.*reveal\.motion") as caught:
+            self.two_pass(sc, tl, ASSETS, box=(100, 150, 1020, 950))
+        self.assertNotIn("still y stillWhy", str(caught.exception))
+        tl["questions"] = [{**QUIZ, "reveal": {"still": True, "stillWhy": "Se lee la explicación"}}]
+        self.two_pass(sc, tl, ASSETS, box=(100, 150, 1020, 950))
+
+    def test_a_beat_refuses_reveal(self):
+        # B3: reveal belongs to the question's take (design.takes[<id>].reveal); in a beat it was ignored.
+        tl = clock(900, {"c1": 5})
+        with self.assertRaisesRegex(ValueError, r"reveal va en design\.takes"):
+            self.score(None, tl, [{"at": "c1", "big": "Antes", "reveal": {"motion": "connect"}}])
+
     def test_consecutive_beats_share_one_pushed_strip(self):
         tl = clock(900, {"c1": 5, "c2": 400})
         score = self.score(None, tl, [{"at": "c1", "big": "Primera idea"}, {"at": "c2", "big": "Segunda idea"}])
