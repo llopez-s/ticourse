@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "slug": "campus-arcedo",
+  "title": "Red de campus: calles, avenidas y circunvalación",
+  "shortTitle": "Red de campus",
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s03-01",
+    "s03-02",
+    "s03-03",
+    "s08-01",
+    "s08-02",
+    "s08-03",
+    "s08-04",
+    "s08-05",
+    "s08-06",
+    "s08-07"
+  ],
+  "scenes": {
+    "s01-hook": {
+      "model": "campus",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Bajo el mismo techo",
+      "beats": [
+        {
+          "at": "building",
+          "big": "200 puestos y un CPD",
+          "detail": "Puestos 10.20.10.0/24 · CPD 10.20.72.0/21",
+          "motion": "connect"
+        },
+        {
+          "at": "hold",
+          "style": "question",
+          "big": "¿Qué cae con cada avería?",
+          "detail": "Depende de cómo esté diseñada la red.",
+          "motion": "fault"
+        },
+        {
+          "at": "title",
+          "big": "Redes de campus: diseño",
+          "detail": "Redes y ENS · Infraestructuras",
+          "label": "REDES Y ENS"
+        },
+        {
+          "at": "promise",
+          "style": "steps",
+          "title": "Qué vamos a ver",
+          "big": "Qué vamos a ver",
+          "rows": [
+            [
+              "Quién hace qué",
+              "y qué cae con cada avería"
+            ],
+            [
+              "Cuánto cabe",
+              "también en un CPD grande"
+            ],
+            [
+              "Cómo se separan",
+              "dos redes"
+            ]
+          ],
+          "label": "REDES Y ENS"
+        }
+      ]
+    },
+    "s02-capas": {
+      "model": "city",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Calles, avenidas y circunvalación",
+      "beats": [
+        {
+          "at": "city",
+          "big": "Calles, avenidas y circunvalación",
+          "detail": "Una ciudad en tres niveles.",
+          "motion": "streets"
+        },
+        {
+          "at": "access",
+          "style": "steps",
+          "title": "Un campus en tres capas",
+          "big": "Un campus en tres capas",
+          "rows": [
+            [
+              "Acceso",
+              "conecta usuarios y equipos"
+            ]
+          ],
+          "label": "MODELO JERÁRQUICO  ·  GUÍA DE CISCO"
+        },
+        {
+          "at": "dist",
+          "style": "steps",
+          "title": "Un campus en tres capas",
+          "big": "Un campus en tres capas",
+          "rows": [
+            [
+              "Acceso",
+              "conecta usuarios y equipos"
+            ],
+            [
+              "Distribución",
+              "agrega; frontera capa 2 / 3"
+            ]
+          ],
+          "label": "MODELO JERÁRQUICO  ·  GUÍA DE CISCO"
+        },
+        {
+          "at": "core",
+          "style": "closing",
+          "big": "El núcleo une distribuciones",
+          "detail": "Solo capa 3, como la circunvalación.",
+          "motion": "ring"
+        },
+        {
+          "at": "collapsed",
+          "big": "En la sede, sin circunvalación",
+          "detail": "DIST1 y DIST2 también hacen de núcleo.",
+          "motion": "collapsed",
+          "label": "LA SEDE"
+        },
+        {
+          "at": "name",
+          "model": "campus",
+          "big": "Núcleo colapsado",
+          "detail": "Collapsed core · diseño de dos niveles.",
+          "motion": "connect",
+          "label": "LA SEDE"
+        },
+        {
+          "at": "three",
+          "style": "times",
+          "title": "¿Núcleo dedicado?",
+          "big": "¿Núcleo dedicado?",
+          "rows": [
+            [
+              "Cisco: 3 o más",
+              "bloques de distribución"
+            ],
+            [
+              "La sede: 1",
+              "sigue por debajo de 3"
+            ]
+          ],
+          "label": "GUÍA DE CISCO  ·  VALOR DEL FABRICANTE"
+        },
+        {
+          "at": "uplinks",
+          "big": "Cada planta, a las dos",
+          "detail": "Práctica recomendada · no fijado planta a planta.",
+          "motion": "connect",
+          "label": "REDUNDANCIA"
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "campus",
+      "label": "UNA SOLA SUBIDA",
+      "heading": "Una sola subida",
+      "beats": [
+        {
+          "at": "trap-1",
+          "style": "warning",
+          "big": "DIST2 sigue bien…",
+          "detail": "…pero esa planta no tiene cable hasta ella.",
+          "motion": "single",
+          "label": "LA TRAMPA  ·  OPCIÓN A"
+        },
+        {
+          "at": "rule-a",
+          "style": "closing",
+          "big": "Cada planta sube a las dos",
+          "detail": "Práctica recomendada de redundancia.",
+          "motion": "fault",
+          "firstPose": 44
+        }
+      ]
+    },
+    "s04-fallo": {
+      "model": "city",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Que se quede en el bloque",
+      "beats": [
+        {
+          "at": "jam",
+          "big": "Un atasco en una calle",
+          "detail": "La circunvalación sigue fluida.",
+          "motion": "jam"
+        },
+        {
+          "at": "domain",
+          "big": "Dominio de fallo",
+          "detail": "Lo que se ve afectado cuando algo se rompe.",
+          "label": "DOMINIO DE FALLO"
+        },
+        {
+          "at": "stretch",
+          "model": "campus",
+          "big": "Una VLAN por todas las plantas",
+          "detail": "Un solo color, de arriba abajo.",
+          "motion": "vlan",
+          "label": "ESQUEMA GENÉRICO  ·  NO ES LA SEDE"
+        },
+        {
+          "at": "storm",
+          "style": "warning",
+          "big": "Tormenta de difusión",
+          "detail": "Llega a todos los conmutadores de la VLAN.",
+          "motion": "storm",
+          "label": "ESQUEMA GENÉRICO  ·  NO ES LA SEDE"
+        },
+        {
+          "at": "border",
+          "big": "La frontera de capa 3, abajo",
+          "detail": "Cuanto más abajo, más pequeños los trozos.",
+          "motion": "border",
+          "label": "ESQUEMA GENÉRICO  ·  NO ES LA SEDE"
+        },
+        {
+          "at": "contain",
+          "big": "Cada planta, su trozo",
+          "detail": "Lo que pasa en una planta se queda en ella.",
+          "motion": "contain",
+          "label": "ESQUEMA GENÉRICO  ·  NO ES LA SEDE"
+        },
+        {
+          "at": "cabinet",
+          "style": "warning",
+          "big": "Mismo armario, misma corriente",
+          "detail": "Comparten dominio de fallo físico · ejemplo genérico.",
+          "label": "EJEMPLO GENÉRICO  ·  NO ES LA SEDE"
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "campus",
+      "label": "UNA VLAN POR EL NÚCLEO",
+      "heading": "Una VLAN por el núcleo",
+      "beats": [
+        {
+          "at": "rule-b",
+          "style": "closing",
+          "big": "La frontera, abajo",
+          "detail": "La frontera, abajo; cada avería, en su trozo.",
+          "motion": "contain",
+          "firstPose": 85
+        }
+      ]
+    },
+    "s06-sobre": {
+      "model": "access",
+      "label": "SOBRESUSCRIPCIÓN",
+      "heading": "Calles que desembocan en la avenida",
+      "beats": [
+        {
+          "at": "lanes",
+          "big": "Muchas bocas abajo, pocas arriba",
+          "detail": "Un conmutador de acceso, de frente.",
+          "motion": "lanes"
+        },
+        {
+          "at": "avenue",
+          "model": "city",
+          "big": "Calles que dan a una avenida",
+          "detail": "Si salieran todos a la vez, no cabrían.",
+          "motion": "streets",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "ratio",
+          "model": "access",
+          "style": "closing",
+          "big": "Sobresuscripción",
+          "detail": "Hacia los puestos, entre la de subida · N:1."
+        },
+        {
+          "at": "calc",
+          "style": "formula",
+          "big": "Ejemplo de la lección",
+          "top": "48 × 1 Gbit/s = 48",
+          "bottom": "2 × 10 Gbit/s = 20",
+          "result": "2,4:1",
+          "resultAt": "Sale",
+          "detail": "Bajada / subida",
+          "sync": {
+            "top": "cuarenta",
+            "bottom": "Dos"
+          },
+          "label": "EJEMPLO  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "down",
+          "style": "formula",
+          "big": "Se cae una subida",
+          "top": "48",
+          "bottom": "1 × 10 Gbit/s = 10",
+          "result": "4,8:1",
+          "resultAt": "salta",
+          "detail": "Con la mitad de subida, el doble.",
+          "sync": {
+            "bottom": "quedan"
+          },
+          "motion": "down",
+          "label": "EJEMPLO  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "vendor",
+          "style": "times",
+          "title": "Guía de Cisco",
+          "big": "Guía de Cisco",
+          "rows": [
+            [
+              "Acceso a distribución",
+              "hasta 20:1"
+            ],
+            [
+              "Distribución a núcleo",
+              "hasta 4:1"
+            ]
+          ],
+          "label": "VALOR DEL FABRICANTE  ·  NO ES NORMA"
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "access",
+      "label": "CON UN ENLACE CAÍDO",
+      "heading": "Con un enlace caído",
+      "beats": [
+        {
+          "at": "rule-c",
+          "style": "closing",
+          "big": "Cuenta con el enlace caído",
+          "detail": "La cuenta, también con el enlace que falla.",
+          "motion": "down",
+          "firstPose": 31
+        }
+      ]
+    },
+    "s08-espina": {
+      "model": "leafspine",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "Todas las calles, a todas las rotondas",
+      "beats": [
+        {
+          "at": "east",
+          "style": "times",
+          "title": "Dos sentidos del tráfico",
+          "big": "Dos sentidos del tráfico",
+          "rows": [
+            [
+              "Norte-sur",
+              "usuario con servidor o fuera"
+            ],
+            [
+              "Este-oeste",
+              "servidor con servidor"
+            ]
+          ],
+          "label": "TRÁFICO EN UN CPD"
+        },
+        {
+          "at": "arcedo",
+          "model": "campus",
+          "big": "El CPD de Arcedo: 2 conmutadores",
+          "detail": "No es hoja-espina. Desde aquí, otra red.",
+          "label": "CPD DEL CONSORCIO"
+        },
+        {
+          "at": "park",
+          "model": "leafspine",
+          "big": "Un polígono industrial",
+          "detail": "Cada calle sale a todas las rotondas.",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "leaf",
+          "style": "steps",
+          "title": "Hoja y espina",
+          "big": "Hoja y espina",
+          "rows": [
+            [
+              "Hojas (leaf)",
+              "los conmutadores con servidores"
+            ]
+          ]
+        },
+        {
+          "at": "spine",
+          "style": "steps",
+          "title": "Hoja y espina",
+          "big": "Hoja y espina",
+          "rows": [
+            [
+              "Hojas (leaf)",
+              "los conmutadores con servidores"
+            ],
+            [
+              "Espinas (spine)",
+              "cada hoja sube a todas"
+            ],
+            [
+              "Hoja-espina",
+              "Clos plegado de 3 etapas"
+            ]
+          ]
+        },
+        {
+          "at": "ecmp",
+          "big": "ECMP",
+          "detail": "Caminos de igual coste: el tráfico se reparte.",
+          "motion": "ecmp"
+        },
+        {
+          "at": "nm",
+          "style": "formula",
+          "big": "Otra hoja: N/M",
+          "top": "N = 32 puertos",
+          "bottom": "M = 16 puertos",
+          "result": "2:1",
+          "resultAt": "sale",
+          "detail": "Bajada / subida · misma velocidad",
+          "sync": {
+            "top": "treinta",
+            "bottom": "dieciséis"
+          },
+          "label": "OTRO EJEMPLO  ·  OTRAS CIFRAS"
+        },
+        {
+          "at": "block",
+          "style": "times",
+          "title": "¿Tiene bloqueo?",
+          "big": "¿Tiene bloqueo?",
+          "rows": [
+            [
+              "Si M es N o más",
+              "sin bloqueo"
+            ],
+            [
+              "Si M es menor que N",
+              "sobresuscrita: N/M a 1"
+            ]
+          ]
+        },
+        {
+          "at": "igp",
+          "style": "times",
+          "title": "¿Quién reparte las rutas?",
+          "big": "¿Quién reparte las rutas?",
+          "rows": [
+            [
+              "Campus · interior",
+              "en el Consorcio, OSPF"
+            ]
+          ]
+        },
+        {
+          "at": "bgp",
+          "style": "closing",
+          "big": "Hoja y espina: solo EBGP",
+          "detail": "RFC 7938 · informativa: describe una práctica, no obliga."
+        },
+        {
+          "at": "asn",
+          "big": "ASN privados",
+          "detail": "64512–65534 · si no bastan, de 4 bytes (RFC 6793)."
+        }
+      ]
+    },
+    "s09-p4": {
+      "model": "leafspine",
+      "label": "FALTA PASO ENTRE HOJAS",
+      "heading": "Falta paso entre hojas",
+      "beats": [
+        {
+          "at": "rule-d",
+          "big": "Más paso entre hojas: otra espina",
+          "detail": "Cada hoja estrena una subida.",
+          "motion": "grow",
+          "label": "PREGUNTA 4  ·  LA REGLA"
+        }
+      ]
+    },
+    "s10-vrf": {
+      "model": "vrf",
+      "label": "CADA RED, SUS CARTELES",
+      "heading": "Cada red, sus carteles",
+      "beats": [
+        {
+          "at": "vlan",
+          "style": "times",
+          "title": "La sede, en VLAN",
+          "big": "La sede, en VLAN",
+          "rows": [
+            [
+              "VLAN 10 · Usuarios",
+              "10.20.10.0/24"
+            ],
+            [
+              "VLAN 20 · Servidores",
+              "10.20.20.0/24"
+            ]
+          ],
+          "label": "LA SEDE"
+        },
+        {
+          "at": "table",
+          "big": "Misma tabla de rutas",
+          "detail": "Sin filtro, de una VLAN se pasa a la otra.",
+          "motion": "route",
+          "label": "DIST1 Y DIST2  ·  UNA SVI POR VLAN"
+        },
+        {
+          "at": "signs",
+          "model": "city",
+          "big": "Los carteles de la ciudad",
+          "detail": "Si todos leen los mismos, se llega a todo.",
+          "motion": "signs",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "own",
+          "big": "Sus propios carteles",
+          "detail": "Donde esos destinos no salen.",
+          "motion": "own",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "vrf",
+          "model": "vrf",
+          "style": "closing",
+          "big": "VRF",
+          "detail": "Tabla de rutas propia · esquema genérico, no el Consorcio.",
+          "motion": "split"
+        },
+        {
+          "at": "physical",
+          "style": "steps",
+          "title": "De menos a más separación",
+          "big": "De menos a más separación",
+          "rows": [
+            [
+              "VLAN",
+              "comparte la tabla de rutas"
+            ],
+            [
+              "VRF",
+              "comparte el equipo"
+            ],
+            [
+              "Separación física",
+              "no comparte nada"
+            ]
+          ],
+          "label": "SEPARAR DOS REDES"
+        }
+      ]
+    },
+    "s11-p5": {
+      "model": "vrf",
+      "label": "LAS CÁMARAS Y EL GRABADOR",
+      "heading": "Las cámaras y el grabador",
+      "beats": [
+        {
+          "at": "rule-e",
+          "big": "La VRF corta también lo que hacía falta",
+          "detail": "En su tabla nueva no está el grabador.",
+          "motion": "cut",
+          "label": "PREGUNTA 5  ·  LA REGLA"
+        }
+      ]
+    },
+    "s12-ens": {
+      "model": "portal",
+      "label": "ESQUEMA NACIONAL DE SEGURIDAD",
+      "heading": "Cuando separar es obligatorio",
+      "beats": [
+        {
+          "at": "ens",
+          "big": "Separación de flujos",
+          "detail": "RD 311/2022 · anexo II · mp.com.4",
+          "motion": "connect"
+        },
+        {
+          "at": "category",
+          "big": "Va por la categoría",
+          "detail": "Del sistema: básica, media o alta."
+        },
+        {
+          "at": "basic",
+          "style": "times",
+          "title": "mp.com.4",
+          "big": "mp.com.4",
+          "rows": [
+            [
+              "Básica",
+              "no se pide"
+            ]
+          ]
+        },
+        {
+          "at": "medium",
+          "style": "times",
+          "title": "mp.com.4",
+          "big": "mp.com.4",
+          "rows": [
+            [
+              "Básica",
+              "no se pide"
+            ],
+            [
+              "Media",
+              "+ un refuerzo: R1, R2 o R3"
+            ]
+          ]
+        },
+        {
+          "at": "high",
+          "style": "closing",
+          "big": "mp.com.4",
+          "detail": "Alta: R2 o R3, y además R4."
+        }
+      ]
+    },
+    "s13-cierre": {
+      "model": "campus",
+      "label": "RECAPITULANDO",
+      "heading": "Fallar en pequeño",
+      "beats": [
+        {
+          "at": "recap",
+          "style": "steps",
+          "title": "Recapitulando",
+          "big": "Recapitulando",
+          "rows": [
+            [
+              "Acceso",
+              "conecta"
+            ],
+            [
+              "Distribución",
+              "frontera de capa 3"
+            ],
+            [
+              "Núcleo",
+              "une distribuciones"
+            ]
+          ],
+          "motion": "connect"
+        },
+        {
+          "at": "rule-1",
+          "model": "city",
+          "big": "Un bloque: núcleo colapsado",
+          "detail": "Con un solo bloque de distribución.",
+          "motion": "collapsed"
+        },
+        {
+          "at": "rule-2",
+          "model": "campus",
+          "big": "Capa 3, cuanto más abajo, mejor",
+          "detail": "Cada avería, en su trozo.",
+          "motion": "contain",
+          "firstPose": 85
+        },
+        {
+          "at": "rule-3",
+          "model": "access",
+          "big": "Cuenta con el enlace caído",
+          "detail": "La sobresuscripción, con una subida menos.",
+          "motion": "down",
+          "firstPose": 31
+        },
+        {
+          "at": "rule-4",
+          "model": "leafspine",
+          "big": "Otra espina, otro camino",
+          "detail": "En hoja y espina.",
+          "motion": "grow"
+        },
+        {
+          "at": "rule-5",
+          "model": "vrf",
+          "style": "times",
+          "title": "Separar",
+          "big": "Separar",
+          "rows": [
+            [
+              "VLAN",
+              "separa las difusiones"
+            ],
+            [
+              "VRF",
+              "separa las rutas"
+            ]
+          ],
+          "motion": "split"
+        },
+        {
+          "at": "phrase",
+          "model": "campus",
+          "big": "Una buena red falla en pequeño",
+          "detail": "No es la que nunca falla.",
+          "motion": "contain",
+          "firstPose": 85
+        },
+        {
+          "at": "next",
+          "big": "Tu turno",
+          "detail": "Las preguntas de la lección te esperan.",
+          "label": "ALERTÓPOLIS"
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro",
+    "musicDb": -3
+  }
+}
