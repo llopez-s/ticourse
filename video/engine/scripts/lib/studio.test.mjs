@@ -382,3 +382,24 @@ test('a version 2 design may draw a diagram and use the new beat fields; Python 
   assert.ok(big);
   assert.throws(() => only(nameless), /rótulo/);
 });
+
+test('reveal goes per take in the design and reaches the question; a beat refuses it', () => {
+  const req = production();
+  req.script.segments[0].question = { revealAt: 'marca', countdownMs: 5000 };
+  const reveal = { motion: 'connect', rings: [{ anchor: 'CPD', word: 'frase' }] };
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /versión 2/); // version 1 has no answer image
+  req.design.version = 2;
+  assert.deepEqual(plan(req).scenes[0].takes[0].question.reveal, reveal);
+  req.design.takes = { 's1-a': { reveal: 'still' } };
+  assert.throws(() => plan(req), /reveal no válido/);
+  req.design.takes = {};
+  req.script.segments[0].question.reveal = { still: true, stillWhy: 'Se lee' }; // the narration's, as a fallback
+  assert.equal(plan(req).scenes[0].takes[0].question.reveal.still, true);
+  delete req.script.segments[0].question;
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /pregunta/);
+  req.design.takes = {};
+  req.design.scenes.s1 = { beats: [{ at: 'marca', big: 'Un paso', reveal }] };
+  assert.throws(() => plan(req), /design\.takes/);
+});

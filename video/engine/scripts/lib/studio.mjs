@@ -252,6 +252,13 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
         const override = design.takes?.[t.id] ?? {};
         const seed = override.seed ?? parseInt(fingerprint([manifest.slug, t.id]).slice(0, 8), 16);
         check(Number.isSafeInteger(seed) && seed >= 0, 'Semilla inválida · ' + t.id);
+        // What the answer shows (version 2) is directed per take, here; the narration's stays as a fallback.
+        const reveal = own(override, 'reveal') ? override.reveal : q?.reveal;
+        if (own(override, 'reveal')) {
+          check(design.version >= 2, 'reveal exige la versión 2 del diseño · ' + t.id);
+          check(q, 'reveal solo va en la toma de una pregunta · ' + t.id);
+          check(reveal !== null && typeof reveal === 'object' && !Array.isArray(reveal), 'reveal no válido · ' + t.id);
+        }
         return {
           id: t.id,
           display: parsed.display,
@@ -262,7 +269,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
           cues: parsed.cues,
           pauseMs,
           seed,
-          question: q ? { ...q, tag, trapAt: q.trapAt ?? q.revealAt } : undefined,
+          question: q ? { ...q, tag, trapAt: q.trapAt ?? q.revealAt, ...(reveal ? { reveal } : {}) } : undefined,
           exam: card ? { ...card, holdSec: card.holdSec ?? 5 } : undefined,
           think: think ?? t.think,
           intercept: intercept ?? t.intercept,

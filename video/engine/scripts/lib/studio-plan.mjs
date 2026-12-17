@@ -142,6 +142,7 @@ export function checkScene({ id, art, takes }, version = 1) {
   for (const beat of art.beats ?? []) {
     check(record(beat) && anchors.has(beat.at), 'El rótulo necesita una marca incluida en el montaje · ' + id);
     const here = id + ' · ' + beat.at;
+    check(!Object.hasOwn(beat, 'reveal'), 'reveal va en design.takes[<toma>].reveal, no en un paso · ' + here);
     current = beat.model ?? current;
     checkModel(here, beat, current);
     check(!beat.options || beat.model, 'Indica la maqueta para aplicar sus parámetros · ' + here);
