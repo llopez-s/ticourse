@@ -86,9 +86,6 @@ class LiteralTests(unittest.TestCase):
             self.assertEqual(sorted(library[name]), sorted(read_anchors(name)))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class PureAnchorsTests(unittest.TestCase):
     """sede and perimetro declare their points with a pure function, so no Blender is needed to read them."""
@@ -126,3 +123,19 @@ class PureAnchorsTests(unittest.TestCase):
         for name, names in self.NAMES.items():
             ok = checked(name, {"scale": 1.2})
             self.assertEqual(set(ok), names)
+
+    def test_missing_anchor_function_is_a_clear_error(self):
+        import tempfile
+        from pathlib import Path
+
+        for body in ('ANCHORS_FN = "no_existe"\n', "ANCHORS_FN = 3\n"):
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "maquetas").mkdir()
+                (Path(tmp) / "maquetas" / "falsa.py").write_text(body, encoding="utf-8")
+                with self.assertRaises(ValueError) as caught:
+                    read_anchors("falsa", Path(tmp))
+                self.assertEqual(str(caught.exception), "Falta la función de anclas · falsa")
+
+
+if __name__ == "__main__":
+    unittest.main()

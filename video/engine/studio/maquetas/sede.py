@@ -1,8 +1,8 @@
 """La sede en porcelana: acceso, distribución, CPD, router e Internet. La distribución cae y vuelve."""
 
 from props import ball, base, co, coral, group, lit, ring, zoom
-from maquetas import puntos
-from maquetas.puntos import ACCESO, CPD, DIST, NUBE_SEDE as NUBE, ROUTER, SEDE, SUELO
+import maquetas.puntos as puntos
+from maquetas.puntos import ACCESO, CPD, DIST, NUBE_SEDE as NUBE, ROUTER, SEDE
 from maquetas.piezas import HIDE, acceso, alterna, bastidor, cable, distribucion, edificio, encaminador, nube, pulso
 
 CAMERA = (7.6, 1.3, 24, 28)

@@ -3,8 +3,8 @@ en el muro y el candado de identidad se abre cuando llega la credencial."""
 
 from math import radians as deg
 from props import amber, base, co, coral, lit, mint, move, ring
-from maquetas import puntos
-from maquetas.puntos import CANDADO, MURO, NUBE_PERIMETRO as NUBE, PUESTO, SUELO
+import maquetas.puntos as puntos
+from maquetas.puntos import CANDADO, MURO, NUBE_PERIMETRO as NUBE, PUESTO
 from maquetas.piezas import alterna, cable, candado, cortafuegos, nube, puesto, pulso
 
 CAMERA = (7.4, 1.35, 22, 26)
