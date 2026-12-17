@@ -382,6 +382,22 @@ class SceneAnchorTests(unittest.TestCase):
             self.score(beats, assets, poses=True)
         self.assertEqual(str(caught.exception), "Palabra sin marca en el paso · hora")
 
+    def test_traveller_ring_is_drawn_once_at_the_arrival_frame(self):
+        from test_default_motion import ANCHORED, BASE, SPOKEN, spoken_clock, trip
+
+        def run(**extra):
+            take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}]}
+            beat = {"at": "c1", "big": "El viaje", "travel": [trip(**extra)]}
+            sc = {**BASE, "takes": [take], "art": {"modelId": "network", "beats": [beat]}}
+            return scene_score(self.art, sc, spoken_clock(600), ANCHORED, "opo", ["s"], version=2)
+
+        score = run(ring=True)
+        (ring,) = [r for r in score["items"] if r.get("role") == "ring"]
+        (traveller,) = [r for r in score["items"] if r.get("role") == "traveller"]
+        arrival = max(k[0] for k in traveller["keys"] if k[4] == 1)
+        self.assertEqual(ring["a"], arrival)
+        self.assertEqual([r for r in run()["items"] if r.get("role") == "ring"], [])
+
     def test_unknown_anchor_is_named(self):
         beats = [{"at": "c1", "big": "Una idea", "rings": [{"anchor": "CPD"}]}]
         assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}

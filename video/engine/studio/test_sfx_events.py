@@ -50,6 +50,24 @@ class SfxEventTests(unittest.TestCase):
         self.assertEqual(self.layouts(sfx=False)["sfx"], [])
         self.assertEqual(self.travel([trip(ring=True)], sfx=False)["sfx"], [])
 
+    def test_model_change_and_first_beat_have_no_whoosh(self):
+        beats = [{"at": "c1", "big": "Primera idea"}, {"at": "c2", "big": "Otra", "model": "network"}]
+        sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
+        score = scene_score(self.art, sc, clock(400, {"c1": 5, "c2": 200}), ASSETS, "opo", ["s"], version=2)
+        self.assertEqual(score["sfx"], [])
+        self.assertEqual([e for e in self.layouts()["sfx"] if e[1] < 100], [])
+
+    def test_ring_just_before_arrival_keeps_only_the_ding(self):
+        arrival = WORD_FRAMES[SPOKEN.split().index("centro")]
+        # "pasa" is a word some frames before the arrival: the ring ends inside the arrival's window.
+        late = self.travel([trip()], rings=[{"anchor": "CPD", "word": "al"}])["sfx"]
+        self.assertEqual([e[0] for e in late], ["ding"])
+        self.assertLess(late[0][1], arrival)
+
+    def test_silent_ring_does_not_hide_the_arrival(self):
+        both = self.travel([trip()], rings=[{"anchor": "CPD", "word": "al"}], sfx=False)["sfx"]
+        self.assertEqual(both, [])
+
     def test_version_1_has_no_sfx_key(self):
         beats = [{"at": "c1", "big": "Primera idea"}]
         sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
