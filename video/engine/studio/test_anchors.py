@@ -285,16 +285,12 @@ class SceneAnchorTests(unittest.TestCase):
         }
         sc = {"id": "s", "title": "El tiempo", "takes": [{"id": "t"}], "art": {"modelId": "network", "beats": beats}}
         if poses:
-            pose = self.tmp / "pose.png"
-            image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
-            image.paste((200, 200, 200, 255), (0, 100, 1120, 924))
-            image.save(pose)
-            self.art.pose_path = lambda uid, frame: pose
+            self.art.pose_box = lambda uid, frame: [0, 100, 1120, 924]
         try:
             return scene_score(self.art, sc, tl, assets, "opo", ["s"], version=version)
         finally:
             if poses:
-                del self.art.pose_path
+                del self.art.pose_box
 
     def rings(self, score):
         # The synthetic opening beat of a scene without an early cue may ring too: look at the beat at c2 only.
