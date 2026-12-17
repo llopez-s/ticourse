@@ -14,7 +14,9 @@
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
-    "leafspine": ["espina-1", "espina-2", "espina-3", "espina-4", "hoja-1", "hoja-2", "hoja-3", "hoja-4"]
+    "leafspine": ["espina-1", "espina-2", "espina-3", "espina-4", "hoja-1", "hoja-2", "hoja-3", "hoja-4"],
+    "sede": ["CPD", "DIST1", "acceso", "fault", "foco", "internet", "router", "sede"],
+    "perimetro": ["block", "candado", "cortafuegos", "foco", "internet", "persona", "puesto", "unlock"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

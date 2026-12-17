@@ -25,7 +25,13 @@ def literal(name, variable, root=HERE):
 
 
 def read_anchors(name, root=HERE):
-    found = literal(name, "ANCHORS", root) or {}
+    found = literal(name, "ANCHORS", root)
+    if found is None and literal(name, "ANCHORS_FN", root):
+        # Pure layout functions live in maquetas.puntos; the maquette module itself needs Blender.
+        from maquetas import puntos
+
+        found = getattr(puntos, literal(name, "ANCHORS_FN", root))(1)
+    found = found or {}
     return {key: tuple(float(v) for v in point) for key, point in found.items()}
 
 

@@ -3,45 +3,19 @@ en el muro y el candado de identidad se abre cuando llega la credencial."""
 
 from math import radians as deg
 from props import amber, base, co, coral, lit, mint, move, ring
-import maquetas.anclaje as anclaje
+from maquetas import puntos
+from maquetas.puntos import CANDADO, MURO, NUBE_PERIMETRO as NUBE, PUESTO, SUELO
 from maquetas.piezas import alterna, cable, candado, cortafuegos, nube, puesto, pulso
 
 CAMERA = (7.4, 1.35, 22, 26)
 ACCIONES = dict(allow=[1, 26], block=[27, 50], unlock=[51, 70])
 
-SUELO = 0.35
-PUESTO = ((-1.75, -0.45, SUELO), 20, 1.05)
-CANDADO = ((-0.35, 1.5, SUELO), 0, 1.05)
-MURO = ((0.95, -0.6, SUELO), -20, 1.05)
-NUBE = ((2.05, 1.1, SUELO + 0.8), 0, 0.95)
-
-
-def _puntos():
-    return dict(
-        puesto=anclaje.puesto(*PUESTO),
-        candado=anclaje.candado(*CANDADO),
-        muro=anclaje.cortafuegos(*MURO),
-        nube=anclaje.nube(*NUBE),
-    )
+ANCHORS_FN = "perimetro_anclas"
 
 
 def anclas(cfg):
-    """Puntos clave en reposo, en coordenadas del mundo (la maqueta está en el origen con `scale`)."""
-    s = cfg.get("scale", 1)
-    p = _puntos()
-    named = {
-        "puesto": p["puesto"]["pantalla"],
-        "persona": p["puesto"]["persona"],
-        "cortafuegos": p["muro"]["arriba"],
-        "internet": p["nube"]["arriba"],
-        "candado": p["candado"]["bocallave"],
-        # Same names as the actions, so the studio can ring the place where each one happens.
-        # Rest pose only: the shackle moves in «unlock», so its anchor sits on the body.
-        "block": p["muro"]["escudo"],
-        "unlock": p["candado"]["cuerpo"],
-        "foco": p["muro"]["arriba"],
-    }
-    return {k: tuple(round(c * s, 4) for c in v) for k, v in named.items()}
+    """Key points at rest, in world coordinates (the maquette sits at the origin with `scale`)."""
+    return puntos.perimetro_anclas(cfg.get("scale", 1))
 
 
 def build(parent, cfg):

@@ -1,48 +1,19 @@
 """La sede en porcelana: acceso, distribución, CPD, router e Internet. La distribución cae y vuelve."""
 
 from props import ball, base, co, coral, group, lit, ring, zoom
-import maquetas.anclaje as anclaje
+from maquetas import puntos
+from maquetas.puntos import ACCESO, CPD, DIST, NUBE_SEDE as NUBE, ROUTER, SEDE, SUELO
 from maquetas.piezas import HIDE, acceso, alterna, bastidor, cable, distribucion, edificio, encaminador, nube, pulso
 
 CAMERA = (7.6, 1.3, 24, 28)
 ACCIONES = dict(connect=[1, 30], fault=[31, 44], recover=[45, 58])
 
-SUELO = 0.35
-SEDE = ((-1.55, 0.85, SUELO), 10, 1.05)
-CPD = ((0.45, 1.45, SUELO), 0, 0.95)
-DIST = ((-0.15, -0.05, SUELO), 0, 1.1)
-ACCESO = ((-1.2, -1.5, SUELO), 8, 1.05)
-ROUTER = ((1.75, -0.45, SUELO), 0, 0.95)
-NUBE = ((1.95, 1.3, SUELO + 0.75), 0, 0.9)
-
-
-def _puntos():
-    return dict(
-        sede=anclaje.edificio(*SEDE),
-        cpd=anclaje.bastidor(*CPD),
-        dist=anclaje.distribucion(*DIST),
-        acceso=anclaje.acceso(*ACCESO),
-        router=anclaje.encaminador(*ROUTER),
-        nube=anclaje.nube(*NUBE),
-    )
+ANCHORS_FN = "sede_anclas"
 
 
 def anclas(cfg):
-    """Puntos clave en reposo, en coordenadas del mundo (la maqueta está en el origen con `scale`)."""
-    s = cfg.get("scale", 1)
-    p = _puntos()
-    named = {
-        "sede": p["sede"]["arriba"],
-        "CPD": p["cpd"]["arriba"],
-        "DIST1": p["dist"]["arriba"],
-        "acceso": p["acceso"]["arriba"],
-        "router": p["router"]["arriba"],
-        "internet": p["nube"]["arriba"],
-        # Same name as the action, so the studio can ring the place where it happens.
-        "fault": p["dist"]["frente"],
-        "foco": p["dist"]["arriba"],
-    }
-    return {k: tuple(round(c * s, 4) for c in v) for k, v in named.items()}
+    """Key points at rest, in world coordinates (the maquette sits at the origin with `scale`)."""
+    return puntos.sede_anclas(cfg.get("scale", 1))
 
 
 def build(parent, cfg):
