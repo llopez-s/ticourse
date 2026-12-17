@@ -182,8 +182,12 @@ class CompatTests(unittest.TestCase):
         self.assertTrue(all("version" not in s for s in v1["scenes"]))
         self.assertEqual([s.get("version") for s in v2["scenes"]], [2, 2])
         self.assertNotIn("version", v2["cover"])
+        # Version 2 adds default motion (keys, one continuous model strip); timing and texts stay.
         for a, b in zip(v1["scenes"], v2["scenes"]):
-            self.assertEqual({k: v for k, v in b.items() if k != "version"}, a)
+            for field in ("id", "duration", "markers", "beats", "questions"):
+                self.assertEqual(b[field], a[field])
+            texts = lambda s: sorted({(r["text"], r["x"], r["y"]) for r in s["items"] if r["kind"] == "text"})
+            self.assertEqual(texts(b), texts(a))
 
 
 if __name__ == "__main__":
