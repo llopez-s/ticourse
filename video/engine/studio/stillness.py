@@ -117,6 +117,62 @@ def band(spans, exempt, duration_s, dest, width=1600, height=40):
     return str(dest)
 
 
+def exempt_spans(specs, tl, fps=30):
+    """Exempt spans in seconds: each question from `from` to `answerAt`, and beats flagged `still`."""
+    spans = []
+    for score, source in zip(specs["scenes"], tl["scenes"], strict=True):
+        base = source["from"]
+        for q in score.get("questions", []):
+            spans.append([(base + q["from"]) / fps, (base + q["answerAt"]) / fps])
+        for beat in score.get("beats", []):
+            if beat.get("still"):
+                spans.append([(base + beat["a"]) / fps, (base + beat["b"]) / fps])
+    return sorted(spans)
+
+
+def chapters(tl, fps=30):
+    return [(source["from"] / fps, source["title"]) for source in tl["scenes"]]
+
+
+def compositions(specs):
+    """Distinct `layout` values used anywhere in the montage; 1 when none is declared."""
+    seen = set()
+    for score in specs["scenes"]:
+        for row in [score, *score.get("beats", []), *score.get("items", [])]:
+            if row.get("layout"):
+                seen.add(row["layout"])
+    return max(1, len(seen))
+
+
+def report(ffmpeg, master, tl, specs, folder):
+    """Measure the master and write the band and contact sheet into `folder`.
+
+    Stillness is only a warning: any failure comes back as `error` with `pending` false.
+    Paths are relative to the folder's parent (the review logs).
+    """
+    folder = Path(folder)
+    try:
+        total = duration(ffmpeg, master)
+        spans = freeze_spans(ffmpeg, master)
+        exempt = exempt_spans(specs, tl)
+        found = summary(spans, exempt, total)
+        band(spans, exempt, total, folder / "banda.png")
+        contact_sheet(ffmpeg, master, folder / "hoja.jpg", chapters=chapters(tl))
+    except Exception as error:  # noqa: BLE001 - a measurement must never stop the review
+        return {"error": str(error)[:400], "pending": False, "reference": REFERENCE}
+    return {
+        "summary": found,
+        "spans": spans,
+        "exempt": exempt,
+        "reference": REFERENCE,
+        "compositions": compositions(specs),
+        "duration": round(total, 3),
+        "band": f"{folder.name}/banda.png",
+        "sheet": f"{folder.name}/hoja.jpg",
+        "pending": bool(found["overTen"]),
+    }
+
+
 def _stamp(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 

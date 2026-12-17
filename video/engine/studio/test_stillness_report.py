@@ -57,6 +57,49 @@ class StillnessTests(unittest.TestCase):
             self.assertEqual(image.getpixel((int(1600 * 0.025), 20)), stillness.hex_rgb(stillness.AMBER))
             self.assertEqual(image.getpixel((int(1600 * 0.55), 20)), stillness.hex_rgb(stillness.GREY))
 
+    def test_exempt_spans_in_seconds_from_the_montage(self):
+        specs = {
+            "scenes": [
+                {"questions": [{"from": 60, "answerAt": 150}], "beats": [{"a": 0, "b": 30}], "items": []},
+                {
+                    "questions": [],
+                    "beats": [{"a": 30, "b": 90, "still": True}, {"a": 90, "b": 120}],
+                    "items": [],
+                },
+            ]
+        }
+        tl = {"scenes": [{"from": 0, "title": "Uno"}, {"from": 300, "title": "Dos"}]}
+        self.assertEqual(stillness.exempt_spans(specs, tl), [[2.0, 5.0], [11.0, 13.0]])
+        self.assertEqual(stillness.chapters(tl), [(0.0, "Uno"), (10.0, "Dos")])
+
+    def test_compositions_counts_distinct_layouts_and_defaults_to_one(self):
+        plain = {"scenes": [{"items": [{"a": 0}], "beats": []}]}
+        self.assertEqual(stillness.compositions(plain), 1)
+        mixed = {
+            "scenes": [
+                {"layout": "lado", "items": [{"layout": "centro"}], "beats": [{"layout": "lado"}]},
+                {"items": [], "beats": [{"layout": "pila"}]},
+            ]
+        }
+        self.assertEqual(stillness.compositions(mixed), 3)
+
+    def test_report_writes_files_and_warns_instead_of_raising(self):
+        specs = {"scenes": [{"questions": [], "beats": [{"a": 0, "b": 60, "still": True}], "items": []}]}
+        tl = {"scenes": [{"from": 0, "title": "Inicio"}]}
+        with tempfile.TemporaryDirectory() as root:
+            video = make(root, "still.mp4", "color=c=0x224466:s=320x180:r=25", 14)
+            out = stillness.report(FF, video, tl, specs, Path(root) / "quietud")
+            self.assertEqual(out["reference"], stillness.REFERENCE)
+            self.assertEqual(out["compositions"], 1)
+            self.assertEqual(out["exempt"], [[0.0, 2.0]])
+            self.assertTrue(out["pending"])
+            self.assertEqual(len(out["summary"]["overTen"]), 1)
+            self.assertTrue((Path(root) / out["band"]).is_file() or Path(out["band"]).is_file())
+            self.assertTrue(Path(out["sheet"]).is_file() or (Path(root) / out["sheet"]).is_file())
+            bad = stillness.report(FF, str(Path(root) / "missing.mp4"), tl, specs, Path(root) / "q2")
+            self.assertIn("error", bad)
+            self.assertFalse(bad["pending"])
+
     def test_contact_sheet(self):
         with tempfile.TemporaryDirectory() as root:
             video = make(root, "a.mp4", "testsrc2=s=320x180:r=10", 5)
