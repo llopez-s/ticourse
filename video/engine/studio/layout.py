@@ -89,6 +89,10 @@ def check_motion(scene):
                 lo < row["a"] + i < hi and f != poses[i - 1] for i, f in enumerate(poses) if i
             )
             require(not moves, "Movimiento durante la pregunta · " + row["name"])
+    for row in rows:
+        if row["kind"] == "model":
+            scales = [row["scale"], *(k[3] for k in row.get("keys") or [])]
+            require(max(scales) <= MAX_SCALE, "Maqueta ampliada por encima de su resolución · " + row["name"])
     labels = [r for r in rows if r["kind"] == "text"]
     for row in rows:
         if row["kind"] == "model" and row.get("box"):
@@ -809,6 +813,8 @@ def default_motion(board, runs, explained, assets, pose_path):
                 if back and tuple(sample(row, stop - 1)[:3]) != base:
                     board.move(i, stop - 1, SETTLE, *base)
         if run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
+            if row.get("fade"):
+                board.keyed(i, [])  # the fade becomes keys first, so the exit splits off the still middle
             board.exit(i)  # a doble's second model fades out when the composition ends
     for row in [r for r in rows if r["kind"] == "model"]:
         extent = opaque_extent(row, pose_path)

@@ -338,6 +338,25 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual((sample(last, 192)[3], sample(last, 199)[3]), (1, 0))
         self.assertEqual([b["layout"] for b in score["beats"]], ["doble", "lateral"])
 
+    def test_long_still_doble_is_not_hidden_by_the_second_exit(self):
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+            {"at": "c2", "big": "Vuelta al lado"},
+        ]  # fmt: skip
+        with self.assertRaisesRegex(ValueError, "Escena quieta"):
+            self.score(clock(440, {"c1": 5, "c2": 400}), beats, self.pose("small", (300, 412, 820, 612)))
+
+    def test_validator_rejects_a_model_above_native_resolution(self):
+        from layout import check_motion
+
+        b = Board(self.art, "p", 200)
+        i = b.model(0, 200, "network", [1])
+        check_motion(dict(items=b.items, questions=[]))
+        b.move(i, 50, 12, 960, 510, 1.2)
+        with self.assertRaisesRegex(ValueError, "Maqueta ampliada"):
+            check_motion(dict(items=b.items, questions=[]))
+
     def test_check_motion_per_frame_on_a_strip_that_changes_place(self):
         from layout import check_motion
 
