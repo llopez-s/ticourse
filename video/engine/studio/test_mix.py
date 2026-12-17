@@ -8,6 +8,16 @@ import mix
 from cache import Cache, atomic, sha
 
 
+class MontageScenesTests(unittest.TestCase):
+    def test_montage_scenes_meet_their_timeline_scenes_by_id(self):
+        # C6: matched by id, not by position, and a montage of another timeline is refused in Spanish.
+        tl = {"scenes": [{"id": "s1", "from": 0}, {"id": "s2", "from": 90}, {"id": "s3", "from": 200}]}
+        self.assertEqual(mix.montage_scenes([{"id": "s2"}, {"id": "s3"}], tl), [tl["scenes"][1], tl["scenes"][2]])
+        self.assertEqual(mix.montage_scenes([], tl), [])
+        with self.assertRaisesRegex(ValueError, "El montaje no coincide con la línea de tiempo · s9"):
+            mix.montage_scenes([{"id": "s1"}, {"id": "s9"}], tl)
+
+
 class MixTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
