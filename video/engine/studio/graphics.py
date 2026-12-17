@@ -96,12 +96,11 @@ def packet(path, size=96):
         m, t = int(s * 0.08), 3 * k
         box = (m, int(s * 0.16), s - m, int(s * 0.84))
         r = int(s * 0.1)
-        d.rounded_rectangle(box, r, fill=DARK)
-        d.rounded_rectangle(
-            (box[0] + t, box[1] + t, box[2] - t, box[3] - t), r - t // 2, fill=CYAN, outline=WHITE, width=2 * k
-        )
-        top, bottom = box[1] + t + k, int(s * 0.42)
-        d.rectangle((box[0] + t + 2 * k, top, box[2] - t - 2 * k, bottom), fill=PANEL)
+        d.rounded_rectangle(box, r, fill=WHITE)  # light outer ring: reads on the dark studio
+        d.rounded_rectangle((box[0] + 2 * k, box[1] + 2 * k, box[2] - 2 * k, box[3] - 2 * k), r - k, fill=DARK)
+        d.rounded_rectangle((box[0] + t + k, box[1] + t + k, box[2] - t - k, box[3] - t - k), r - t, fill=CYAN)
+        top, bottom = box[1] + t + k + 1, int(s * 0.42)
+        d.rectangle((box[0] + t + k, top, box[2] - t - k, bottom), fill=DARK)
         d.line((box[0] + t + k, bottom + k, box[2] - t - k, bottom + k), fill=WHITE, width=k)
         for i in range(3):
             y = int(s * 0.55) + i * int(s * 0.1)
@@ -116,9 +115,10 @@ def envelope(path, size=96):
     def paint(d, s, k):
         m, t = int(s * 0.06), 3 * k
         box = (m, int(s * 0.2), s - m, int(s * 0.8))
-        d.rounded_rectangle(box, int(s * 0.06), fill=DARK)
-        inner = (box[0] + t, box[1] + t, box[2] - t, box[3] - t)
-        d.rounded_rectangle(inner, int(s * 0.04), fill=CYAN, outline=WHITE, width=2 * k)
+        d.rounded_rectangle(box, int(s * 0.06), fill=WHITE)
+        d.rounded_rectangle((box[0] + 2 * k, box[1] + 2 * k, box[2] - 2 * k, box[3] - 2 * k), int(s * 0.05), fill=DARK)
+        inner = (box[0] + t + k, box[1] + t + k, box[2] - t - k, box[3] - t - k)
+        d.rounded_rectangle(inner, int(s * 0.03), fill=CYAN)
         mid = (s // 2, int(s * 0.55))
         d.line([(inner[0] + k, inner[1] + k), mid, (inner[2] - k, inner[1] + k)], fill=DARK, width=3 * k, joint="curve")
         d.line([(inner[0] + k, inner[3] - k), (int(s * 0.38), int(s * 0.5))], fill=DARK, width=2 * k)

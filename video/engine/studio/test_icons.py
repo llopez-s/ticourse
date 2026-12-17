@@ -57,22 +57,32 @@ class IconTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             self.assertNotEqual(render(packet, 96, root).tobytes(), render(envelope, 96, root).tobytes())
 
-    def test_visible_on_dark_and_white(self):
+    def test_outline_reads_on_dark_and_white(self):
         def lum(c):
-            r, g, b = (v / 255 for v in c[:3])
-            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+            return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255
+
+        def over(im, bg):
+            base = Image.new("RGBA", im.size, bg)
+            base.alpha_composite(im)
+            return base
 
         with tempfile.TemporaryDirectory() as root:
             for fn in (packet, envelope):
                 im = render(fn, 96, root)
-                px = [p for p in im.getdata() if p[3] == 255]
-                self.assertTrue(px)
-                # dark outline reads on the white mock-up, light body on the dark studio
-                self.assertGreater(sum(lum(p) < 0.2 for p in px) / len(px), 0.08, fn.__name__)
-                self.assertGreater(sum(lum(p) > 0.6 for p in px) / len(px), 0.25, fn.__name__)
-                # outline pixels contrast with white, body pixels with the dark studio
-                self.assertTrue(any(lum(p) < 0.25 for p in px))
-                self.assertTrue(any(lum(p) > 0.6 for p in px))
+                x0, y0, x1, y1 = im.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+                cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+                for name, bg, span in (("dark", "#0b172a", (0, 2)), ("white", "#ffffff", (0, 5))):
+                    flat = over(im, bg)
+                    ref = lum(flat.getpixel((0, 0)))
+                    sides = {
+                        "top": [(cx, y0 + i) for i in range(*span)],
+                        "bottom": [(cx, y1 - 1 - i) for i in range(*span)],
+                        "left": [(x0 + i, cy) for i in range(*span)],
+                        "right": [(x1 - 1 - i, cy) for i in range(*span)],
+                    }
+                    for side, pts in sides.items():
+                        diff = max(abs(lum(flat.getpixel(p)) - ref) for p in pts)
+                        self.assertGreater(diff, 0.4, f"{fn.__name__} {side} on {name}")
 
 
 if __name__ == "__main__":
