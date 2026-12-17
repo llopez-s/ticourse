@@ -38,6 +38,7 @@ STAGES = {
     "derecha": (990, 250, 1860, 750),
 }
 MOVE = 12  # frames of a layout change on the same model (12-15)
+CROSS = 6  # frames of a crossfade between two second models of doble
 SCREEN = (40, 24, 1880, 870)  # stage of every opaque model box: the caption band stays free
 
 # Version 2 travellers (spec §3).
@@ -1369,7 +1370,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
     starts = {(same(r), r["a"]) for r in texts}
     ends = {(same(r), r["b"]) for r in texts}
     cuts = {a for run in runs for a, _ in run["places"][1:]}  # a layout change moves the model there
-    for lo, hi, still in explained:
+    for lo, hi, still, layout in explained:
+        heads = [i for i in range(lo, hi) if rows[i]["kind"] == "text"][:1] if layout != "lateral" else []
         for i in range(lo, hi):
             row = rows[i]
             if row["kind"] != "text" or still:
@@ -1383,7 +1385,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
             if not enters and row.get("fade"):
                 row["fade"] = 0
             if slid:
-                board.slide(i, frames)
+                # Outside lateral the headline sits above the model: from below it would cross it (C3).
+                board.slide(i, frames, -32 if i in heads else 32)
             if leaves and b - 8 > (a + frames if slid else a):
                 board.exit(i)
     models = [r for r in rows if r["kind"] == "model"]
@@ -1439,7 +1442,11 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
                 board.push(i, h0, stop, focus, limit)
                 if back and tuple(sample(row, stop - 1)[:3]) != base:
                     board.move(i, stop - 1, SETTLE, *base)
-        if run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
+        if run.get("cross"):
+            # Crossfaded into the next doble's second model (C8): linear, like the VSE fade it meets.
+            board.exit(i, CROSS)
+            board.linear(i, row["b"] - 1 - CROSS, row["b"])
+        elif run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
             board.exit(i)  # a doble's second model fades out when the composition ends
     for row in models:
         extent = opaque_extent(row, pose_box)
@@ -1505,6 +1512,7 @@ def bind_travel(beat, resolve):
             "Viajero de maqueta sin implementar · usa el icono packet o envelope",
         )
         require(icon in ICONS, "Icono de viajero desconocido · " + str(icon))
+        require(not spec.get("curve"), "Camino curvo sin implementar · el viajero va en tramos rectos · " + icon)
         path = spec.get("path") or []
         require(len(path) >= 2, "Un viajero necesita al menos dos puntos · " + icon)
         for point in path:
@@ -1837,7 +1845,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             if version < 2:
                 board.quiz(a, b, data, art, {**clock, "marks": marks})
                 continue
-            hidden = False  # a question clears the screen: what follows enters as after any question
+            hidden = True  # a question clears the screen: the model that follows fades back in (C5)
             frames, directing = [frame], data.get("reveal") or {}
             answer_at = marks[data["revealAt"]]
             if directing.get("motion"):
@@ -1877,7 +1885,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 a, b, 110, 440, data["q"] if kind == "think" else data["text"], 74, 793, lines=5, key=True
             )
             board.rect(a, b, 110, 746, 710, 7, AMBER, grow=min(data["durationInFrames"], b - a) - 1)
-            board.model(a, b, current, [frame])
+            board.model(a, b, current, [frame], fade=6 if version >= 2 and hidden else 0)
             hidden = False  # the model is back on screen
             continue
         require(all(frm <= f < b for f in data.get("starts", {}).values()), "Entrada fuera de plano · " + uid)
@@ -1936,15 +1944,28 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 # Entering doble moves the first model aside: the second fades in as that move ends.
                 moved = len(runs[-1]["places"]) > 1 and runs[-1]["places"][-1][0] == a
                 enter = a + MOVE - 6 if moved else a
+                before = seconds[-1] if seconds else None
+                kept = board.items[before["index"]] if before else None
+                if kept and kept["b"] == a and before["spot"] != spot and not moved and b - a > CROSS + 1:
+                    # doble to doble with another second model: crossfade in place (C8). The old one is
+                    # stretched first, so the new one takes another channel, and fades out over the same
+                    # frames the new one fades in: the right half never goes empty.
+                    require(
+                        not any(r is not kept and r["ch"] == kept["ch"] and r["a"] < a + CROSS + 1 and r["b"] > a
+                                for r in board.items),
+                        "Demasiadas capas · " + other,
+                    )  # fmt: skip
+                    kept["b"] = a + CROSS + 1
+                    before["cross"] = True
                 extend_strip(board, seconds, enter, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
             if data.get("travel"):
                 pending.append((data, a, b, runs[-1]["index"], None))
+        first = len(board.items)  # version 2: the eyebrow slides like the other labels (C4); its bar is cut
         if layout == "lateral":
             board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
-        first = len(board.items)
         board.explain(a, b, data, earlier, result_at, exam, layout)
         if version >= 2:
-            explained.append((first, len(board.items), still))
+            explained.append((first, len(board.items), still, layout))
 
             def when(item, data=data, frm=frm):
                 if item.get("word"):

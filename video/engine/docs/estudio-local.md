@@ -195,8 +195,12 @@ nunca sobre un episodio entregado.
 
 Qué hace sin pedírselo (versión 2):
 
-- Cada rótulo de `explain` entra desplazándose 32 px desde abajo (10 fotogramas) y sale con un fundido de 7,
-  salvo si el mismo rótulo continúa de un paso al siguiente.
+- Cada rótulo de `explain`, y el antetítulo de `lateral`, entra desplazándose 32 px desde abajo (10 fotogramas) y
+  sale con un fundido de 7, salvo si el mismo rótulo continúa de un paso al siguiente. La barra del antetítulo no se
+  desplaza. En `protagonista`, `doble` y `diagrama` el titular entra desde arriba, para no cruzar la maqueta.
+- La maqueta que vuelve tras una pregunta, un diagrama o un «para pensar» sin maqueta entra con un fundido de 6
+  fotogramas. Entre dos pasos `doble` con otra segunda maqueta, la nueva aparece mientras la anterior se funde, en
+  los mismos 6 fotogramas.
 - La maqueta se acerca a velocidad constante en cada espera de pose fija de más de 120 fotogramas, sin pasar
   de la escala 1,0 de la pose, sin tapar un rótulo ni la franja de subtítulos. El acercamiento pivota sobre el
   ancla `foco` de la maqueta; `focus` en un paso nombra otra ancla. Antes de la acción siguiente vuelve a la
@@ -208,6 +212,13 @@ Qué hace sin pedírselo (versión 2):
   para las siguientes. Ya en esa primera ejecución están todas las cajas, así que el montaje no cambia en la segunda.
 - Si una espera larga no tiene sitio para acercar la maqueta, falla con «sin sitio para acercar la maqueta»,
   el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
+- En `protagonista` y `doble` la maqueta ya llena su sitio (o llega a su escala 1,0), así que no se acerca sola:
+  una espera de más de 10 s ahí necesita `motion` o `still` con `stillWhy`.
+- Un paso con recuadro (`comparison`, `conversion`) o `still` abre una tira nueva: su cambio de composición es un
+  corte, no un movimiento.
+- Un viajero que sea una pose fija de una maqueta y un camino curvo (`curve`) no están construidos: fallan con
+  «Viajero de maqueta sin implementar» y «Camino curvo sin implementar». Usa el icono `packet` o `envelope` y
+  tramos rectos.
 - El validador calcula los instantes en que cambia algo y falla con «Escena quieta más de 10 s», con el nombre de la escena y del paso, si pasan más de
   10 s sin ningún cambio.
 

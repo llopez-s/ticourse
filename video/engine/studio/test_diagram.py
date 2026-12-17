@@ -397,6 +397,7 @@ class DiagramBeatTests(DiagramScene):
         score = self.score(ntp(), think=[pause], cues={"c1": 5})
         during, after = sorted(models_in(score, 400, 600), key=lambda r: r["a"])
         self.assertEqual((during["a"], after["a"]), (400, 460))
+        self.assertEqual(during["fade"], 6)  # C5: back after the diagram, the model fades in instead of popping
         self.assertFalse(after.get("fade"))  # same model, already on screen: no fade from black
         self.assertFalse(after.get("keys") and after["keys"][0][4] == 0)
 
