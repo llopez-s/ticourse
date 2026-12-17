@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync
 import { join, dirname, basename, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { saveReview } from './studio-sheet.mjs';
+import { saveReview, stillnessRow } from './studio-sheet.mjs';
 
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 function setup(t) {
@@ -121,11 +121,27 @@ test('la ficha separa comprobaciones y aprobación y nunca sustituye notas human
   assert.match(draft, /249,7 s en cola/);
   assert.match(draft, /1 escena · música/);
   assert.match(draft, /Decisión de entrega\*\* · Pendiente/);
+  assert.match(draft, /Quietud: % quieto[^|]*\| Sin medición de quietud/);
   assert.doesNotMatch(draft, /\[x\]|undefined|NaN|\| <hola>/);
   assert.ok(existsSync(join(dirname(file), 'reproduccion.json')));
   writeFileSync(file, 'Notas de escucha');
   assert.equal(await saveReview(args), file);
   assert.equal(readFileSync(file, 'utf8'), 'Notas de escucha');
+});
+test('la quietud avisa en la ficha y queda pendiente con un tramo de más de 10 s sin exentar', () => {
+  assert.match(stillnessRow(undefined), /Sin medición de quietud/);
+  const base = {
+    summary: { pct: 12.5, longest: 8, exemptPct: 3, overTen: [] },
+    reference: { ntp: { pct: 43, longest: 14.3 }, campus: { pct: 94, longest: 23.2 } },
+    compositions: 3,
+    pending: false,
+  };
+  const ok = stillnessRow(base);
+  assert.match(ok, /^12,5 % quieto · tramo más largo 8 s · 3 composiciones distintas · NTP 43 % \/ 14,3 s\./);
+  assert.doesNotMatch(ok, /Pendiente/);
+  const late = stillnessRow({ ...base, pending: true, summary: { ...base.summary, longest: 12, overTen: [[0, 12]] } });
+  assert.match(late, /^Pendiente · 12,5 % quieto · tramo más largo 12 s/);
+  assert.match(late, /1 tramo de más de 10 s fuera de lo exento/);
 });
 test('la ficha no se emite para una previa, otro SHA o una reproducción a medias', async (t) => {
   const args = setup(t);

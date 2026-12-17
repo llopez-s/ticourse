@@ -43,6 +43,27 @@ function motionTable(motion) {
   ];
 }
 
+// The stillness row only warns. It stays «pendiente» while a span over 10 s lies outside the exempt ones.
+export function stillnessRow(stillness) {
+  if (!stillness?.summary) return 'Sin medición de quietud. Vuelve a ejecutar qa.';
+  const { pct, longest, overTen } = stillness.summary;
+  const ntp = stillness.reference?.ntp;
+  const text =
+    number(pct, 1) +
+    ' % quieto · tramo más largo ' +
+    number(longest, 1) +
+    ' s · ' +
+    counted(stillness.compositions, 'composición distinta', 'composiciones distintas') +
+    (ntp ? ' · NTP ' + number(ntp.pct, 1) + ' % / ' + number(ntp.longest, 1) + ' s' : '');
+  return stillness.pending || overTen?.length
+    ? 'Pendiente · ' +
+        text +
+        ' · ' +
+        counted(overTen.length, 'tramo de más de 10 s fuera de lo exento', 'tramos de más de 10 s fuera de lo exento') +
+        '. Justifícalo o corrígelo.'
+    : text + '. Sin tramos de más de 10 s fuera de lo exento.';
+}
+
 export function fillSheet({ template, control, review, script, takes, diction, stats, day }) {
   const { media: m, run, project: p, scope } = control;
   const manifest = script.manifest;
@@ -101,6 +122,9 @@ export function fillSheet({ template, control, review, script, takes, diction, s
       '. Anchos ' +
       review.widths.join(' y ') +
       ' px con subtítulos.',
+    'Quietud: % quieto, tramo más largo, composiciones distintas, frente a NTP 43 % / 14,3 s': stillnessRow(
+      control.frames?.stillness
+    ),
   };
   const rendered = template
     .replace('Copia esta ficha en la carpeta local de entrega. ', '')
