@@ -75,6 +75,14 @@ class LiteralTests(unittest.TestCase):
         self.assertEqual(len(read_anchors("leafspine")), 8)
         self.assertEqual(read_anchors("network"), {})
 
+    def test_a_maquette_without_camera_fails_in_spanish(self):
+        # C10: anchors need the maquette's CAMERA; without it, a Spanish error instead of tuple(None).
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "maquetas").mkdir()
+            (Path(tmp) / "maquetas" / "suelta.py").write_text("ANCHORS = {}\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "La maqueta no declara CAMERA · suelta"):
+                read_camera("suelta", Path(tmp))
+
     def test_library_and_literal_must_match(self):
         names = list(read_anchors("campus"))
         ok = checked("campus", {}, {"campus": names})
