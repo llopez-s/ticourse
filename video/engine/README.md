@@ -522,6 +522,27 @@ node video/engine/scripts/audio.mjs --video siem
 
 ## Voz: Chatterbox
 
+### Entorno CPU opcional: Python 3.14 en Windows x86_64
+
+Este entorno separado usa Torch 2.16.0+cpu y TorchAudio 2.11.0+cpu con Chatterbox 0.1.7. Conserva intacto el entorno Python 3.12 y no cambia la selección por defecto. Necesitas Python 3.14 x86_64 y espacio para las ruedas CPU.
+
+```powershell
+py -3.14 -m venv video/engine/.venv-chatterbox314
+$python = 'video/engine/.venv-chatterbox314/Scripts/python.exe'
+& $python -m pip install --only-binary=:all: -r video/engine/scripts/requirements-chatterbox-py314-win-cpu.txt
+& $python -m pip install --no-deps "https://github.com/resemble-ai/Perth/archive/ff1c8ac55a976971245cdd53c18d6131ca00d993.zip"
+& $python -c "import perth; assert callable(perth.PerthImplicitWatermarker), 'Perth watermark unavailable'"
+& $python -m pip check
+& $python video/engine/scripts/smoke_chatterbox_py314.py
+$env:CHATTERBOX_PYTHON = (Resolve-Path $python).Path
+```
+
+La selección solo se aplica a esa terminal. Para volver al entorno habitual, ejecuta `Remove-Item Env:CHATTERBOX_PYTHON`. La prueba local importa las bibliotecas de audio y procesa un WAV sintético sin descargar modelos. La [verificación en Windows x86_64](https://github.com/llopez-s/ticourse/actions/runs/50070073987) instaló el entorno desde cero y probó los dos paquetes (`es-es` y `mtl`): cada uno produjo un WAV válido y una transcripción con ocho palabras temporizadas. El paso de Perth instala el código oficial 1.1.0 fijado por commit: conserva la marca de agua sin depender de `pkg_resources`. En Python 3.14 el worker convierte únicamente sus WAV generados a una señal mono de 16 kHz para que Whisper no use el decodificador PyAV incompatible. El flujo habitual de Python 3.12 no cambia.
+
+Antes de adoptar este entorno como predeterminado, haz una instalación limpia en Windows y comprueba una generación corta y la transcripción sin conexión a servicios externos en ambos paquetes de voz (`es-es` y `mtl`), con los modelos oficiales ya disponibles. No reemplaces ni borres el entorno 3.12 durante la prueba.
+
+**Archivos de modelo.** El worker usa revisiones oficiales fijas y verifica la huella SHA-256 de `conds.pt` antes de abrirlo. Si la comprobación falla, no se carga el archivo. No sustituyas ese checkpoint por uno externo. Esta protección no sustituye la actualización de PyTorch cuando la versión de Chatterbox y el entorno de audio sean compatibles.
+
 [Chatterbox](https://github.com/resemble-ai/chatterbox), de Resemble AI, tiene licencia MIT y corre en
 este equipo, sin GPU. No tiene cuota ni pide clave: solo necesita red la primera vez, para bajar los modelos.
 
