@@ -77,7 +77,7 @@ def oficina(pos=Z, turn=0, scale=1):
 
 
 def candado(pos=Z, turn=0, scale=1):
-    return _puntos(pos, turn, scale, arriba=(0, 0, 1.15), bocallave=(0, -0.2, 0.42))
+    return _puntos(pos, turn, scale, arriba=(0, 0, 1.15), cuerpo=(0, -0.18, 0.7), bocallave=(0, -0.2, 0.42))
 
 
 def cortafuegos(pos=Z, turn=0, scale=1):

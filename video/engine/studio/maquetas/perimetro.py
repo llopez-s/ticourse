@@ -36,8 +36,9 @@ def anclas(cfg):
         "internet": p["nube"]["arriba"],
         "candado": p["candado"]["bocallave"],
         # Same names as the actions, so the studio can ring the place where each one happens.
+        # Rest pose only: the shackle moves in «unlock», so its anchor sits on the body.
         "block": p["muro"]["escudo"],
-        "unlock": p["candado"]["arriba"],
+        "unlock": p["candado"]["cuerpo"],
         "foco": p["muro"]["arriba"],
     }
     return {k: tuple(round(c * s, 4) for c in v) for k, v in named.items()}
