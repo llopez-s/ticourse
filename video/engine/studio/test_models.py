@@ -1,10 +1,23 @@
 """The invalidation boundary follows the objects used in each shot."""
 
+import importlib
 import unittest
+from math import hypot
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import MagicMock, patch
 
 from plates import model_sources, MODELS
+
+# Miniatures built from the porcelain pieces in maquetas/piezas.py.
+PORCELANA = ("sede", "perimetro")
+
+
+def without_blender(name):
+    """Import a miniature with Blender stubbed out: its layout and anchors are plain Python."""
+    fake = {m: MagicMock() for m in ("bpy", "bmesh", "mathutils")}
+    with patch.dict("sys.modules", fake):
+        return importlib.import_module("maquetas." + name)
 
 
 class GeometryTests(unittest.TestCase):
@@ -45,3 +58,36 @@ class GeometryTests(unittest.TestCase):
             (folder / "network.py").write_text("from .enlace import ruta", encoding="utf8")
             with self.assertRaisesRegex(ValueError, "absoluta"):
                 model_sources("network", root)
+
+
+class PorcelainTests(unittest.TestCase):
+    def test_pieces_only_touch_the_miniatures_that_use_them(self):
+        for n in MODELS:
+            files = set(model_sources(n))
+            uses = n in PORCELANA
+            self.assertEqual("maquetas/piezas.py" in files, uses, n)
+            self.assertEqual("maquetas/anclaje.py" in files, uses, n)
+
+    def test_anchor_geometry_rotates_and_scales(self):
+        from maquetas.anclaje import punto
+
+        self.assertEqual(punto((1, 0, 0), 90, 2, (1, 0, 0.5)), (1.0, 2.0, 1.0))
+        self.assertEqual(punto((0, 0, 0.35), 0, 1, (0, -0.4, 0.17)), (0, -0.4, 0.52))
+
+    def test_actions_and_anchors(self):
+        for name in PORCELANA:
+            module = without_blender(name)
+            self.assertEqual(module.ACCIONES, MODELS[name], name)
+            anchors = module.anclas({})
+            self.assertIn("foco", anchors)
+            # At least one anchor shares an action's name, so the studio can mark where it happens.
+            self.assertTrue(set(anchors) & set(module.ACCIONES), name)
+            for label, point in anchors.items():
+                self.assertEqual(len(point), 3, label)
+                x, y, z = point
+                self.assertLessEqual(hypot(x, y), 3.0, label)
+                self.assertTrue(0.35 < z < 3.5, label)
+            doubled = module.anclas({"scale": 2})
+            for label, point in anchors.items():
+                for a, b in zip(point, doubled[label]):
+                    self.assertAlmostEqual(2 * a, b, places=3)
