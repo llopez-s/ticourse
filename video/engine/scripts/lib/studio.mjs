@@ -223,7 +223,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
     ['opo', 'gcti', 'secplus'].includes(manifest.track) && safe(manifest.slug) && safe(manifest.output),
     'Pista o nombre inválido'
   );
-  check(design.version === 1 && design.slug === manifest.slug, 'El plan de planos no corresponde al guion');
+  check((design.version === 1 || design.version === 2) && design.slug === manifest.slug, 'El plan de planos no corresponde al guion');
   check(
     !design.music || (basename(design.music) === design.music && /^[^\\/:]+\.(mp3|flac|wav)$/i.test(design.music)),
     'Música no válida'
@@ -306,6 +306,8 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
   }
   return {
     version: 1,
+    designVersion: design.version,
+    autoSfx: design.autoSfx !== false,
     manifest,
     scope,
     ids,

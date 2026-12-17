@@ -386,7 +386,7 @@ def time_of(data, field, marks, takes, segments, offset):
     raise ValueError(f"No se encuentra {data[field]} desde {cue}")
 
 
-def scene_score(artwork, sc, tl, assets, track, order):
+def scene_score(artwork, sc, tl, assets, track, order, version=1):
     art = sc["art"]
     uid = sc["id"]
     takes = sc["takes"]
@@ -536,6 +536,8 @@ def scene_score(artwork, sc, tl, assets, track, order):
                 key=True,
             )
         earlier.append(data)
+    if version >= 2:
+        board.data["version"] = 2
     return validate(board.data)
 
 
@@ -546,7 +548,9 @@ def composition(job, tl, assets):
     artwork = Artwork(job)
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
-    scores = [scene_score(artwork, s, tl, assets, track, order) for s in job.scenes]
+    scores = [scene_score(artwork, s, tl, assets, track, order, job.cfg.get("designVersion", 1))
+        for s in job.scenes
+    ]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())
