@@ -43,7 +43,8 @@ function motionTable(motion) {
   ];
 }
 
-// The stillness row only warns. It stays «pendiente» while a span over 10 s lies outside the exempt ones.
+// The stillness row only warns. It stays «pendiente» while a span over 10 s lies outside the exempt ones,
+// except on a version 1 master: measured too, but only informative (it has no directed motion).
 export function stillnessRow(stillness) {
   if (!stillness?.summary) return 'Sin medición de quietud. Vuelve a ejecutar qa.';
   const { pct, longest, overTen } = stillness.summary;
@@ -55,12 +56,14 @@ export function stillnessRow(stillness) {
     ' s · ' +
     counted(stillness.compositions, 'composición distinta', 'composiciones distintas') +
     (ntp ? ' · NTP ' + number(ntp.pct, 1) + ' % / ' + number(ntp.longest, 1) + ' s' : '');
-  return stillness.pending || overTen?.length
-    ? 'Pendiente · ' +
-        text +
-        ' · ' +
-        counted(overTen.length, 'tramo de más de 10 s fuera de lo exento', 'tramos de más de 10 s fuera de lo exento') +
-        '. Justifícalo o corrígelo.'
+  const spans = counted(
+    overTen?.length ?? 0,
+    'tramo de más de 10 s fuera de lo exento',
+    'tramos de más de 10 s fuera de lo exento'
+  );
+  if (stillness.informative) return 'Informativo (versión 1) · ' + text + ' · ' + spans + '.';
+  return stillness.pending
+    ? 'Pendiente · ' + text + ' · ' + spans + '. Justifícalo o corrígelo.'
     : text + '. Sin tramos de más de 10 s fuera de lo exento.';
 }
 

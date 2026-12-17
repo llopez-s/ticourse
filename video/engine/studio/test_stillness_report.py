@@ -101,6 +101,12 @@ class StillnessTests(unittest.TestCase):
             self.assertEqual(len(out["summary"]["overTen"]), 1)
             self.assertTrue((Path(root) / out["band"]).is_file() or Path(out["band"]).is_file())
             self.assertTrue(Path(out["sheet"]).is_file() or (Path(root) / out["sheet"]).is_file())
+            self.assertFalse(out.get("informative"))
+            # B6: a version 1 master keeps the measurement but never stays pending; it is informative.
+            old = stillness.report(FF, video, tl, specs, Path(root) / "q1", version=1)
+            self.assertEqual(old["summary"], out["summary"])
+            self.assertFalse(old["pending"])
+            self.assertTrue(old["informative"])
             bad = stillness.report(FF, str(Path(root) / "missing.mp4"), tl, specs, Path(root) / "q2")
             self.assertIn("error", bad)
             self.assertFalse(bad["pending"])

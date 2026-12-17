@@ -142,6 +142,11 @@ test('la quietud avisa en la ficha y queda pendiente con un tramo de más de 10 
   const late = stillnessRow({ ...base, pending: true, summary: { ...base.summary, longest: 12, overTen: [[0, 12]] } });
   assert.match(late, /^Pendiente · 12,5 % quieto · tramo más largo 12 s/);
   assert.match(late, /1 tramo de más de 10 s fuera de lo exento/);
+  // A version 1 master is measured but only informs: never «Pendiente», even with a long span.
+  const old = stillnessRow({ ...base, informative: true, summary: { ...base.summary, longest: 12, overTen: [[0, 12]] } });
+  assert.match(old, /^Informativo \(versión 1\) · 12,5 % quieto/);
+  assert.match(old, /1 tramo de más de 10 s fuera de lo exento/);
+  assert.doesNotMatch(old, /Pendiente|Justifícalo/);
 });
 test('la ficha no se emite para una previa, otro SHA o una reproducción a medias', async (t) => {
   const args = setup(t);
