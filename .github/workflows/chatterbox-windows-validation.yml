@@ -1,0 +1,78 @@
+name: Chatterbox Windows CPU verification
+on:
+  push:
+    branches: [codex/validate-chatterbox-win281-once]
+permissions:
+  contents: read
+jobs:
+  audio-smoke:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PIP_NO_CACHE_DIR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: video/engine/scripts
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Clean CPU-only lock
+        shell: pwsh
+        run: |
+          python -m venv "${{ runner.temp }}/audio314"
+          $python = "${{ runner.temp }}/audio314/Scripts/python.exe"
+          & $python -m pip install --only-binary=:all: -r video/engine/scripts/requirements-chatterbox-py314-win-cpu.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python -m pip check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python video/engine/scripts/smoke_chatterbox_py314.py
+          exit $LASTEXITCODE
+      - name: Generate and transcribe two synthetic Spanish clips
+        shell: pwsh
+        run: |
+          $python = "${{ runner.temp }}/audio314/Scripts/python.exe"
+          @'
+          import json, os, subprocess, sys, tempfile, wave
+          from pathlib import Path
+          from huggingface_hub import hf_hub_download, snapshot_download
+          sys.path.insert(0, "video/engine/scripts")
+          import chatterbox_worker as worker
+
+          for files in worker.PACKS.values():
+              for repo, name in files.values():
+                  hf_hub_download(repo, name, revision=worker.MODEL_REVISIONS[repo], token=False)
+          model = snapshot_download("Systran/faster-whisper-small",
+              revision="536b0662742c02347bc0e980a01041f333bce120",
+              allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt", "preprocessor_config.json"],
+              token=False)
+          env = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
+          phrase = "Hoy probamos el sonido de una voz sintética."
+          with tempfile.TemporaryDirectory() as tmp:
+              for pack in ("es-es", "mtl"):
+                  out = Path(tmp) / pack
+                  spec = Path(tmp) / (pack + ".json")
+                  spec.write_text(json.dumps({
+                      "outDir": str(out), "pack": pack, "asrModel": model, "language": "es",
+                      "exaggeration": 0.5, "cfgWeight": 0.5, "temperature": 0.7,
+                      "attempts": 2, "minScore": 0.7,
+                      "jobs": [{"id": "smoke", "text": phrase, "seed": 17}]
+                  }), encoding="utf-8")
+                  subprocess.run([sys.executable, "video/engine/scripts/chatterbox_worker.py",
+                                  "--jobs", str(spec)], env=env, check=True, timeout=600)
+                  result = json.loads((out / "smoke.json").read_text(encoding="utf-8"))
+                  with wave.open(str(out / "smoke.wav"), "rb") as wav:
+                      assert wav.getnframes() > 0 and wav.getframerate() == result["sampleRate"]
+                      assert abs(1000 * wav.getnframes() / wav.getframerate() - result["durationMs"]) < 1
+                  words = result["words"]
+                  assert result["asrText"].strip() and result["score"] >= 0.7 and len(words) >= 4
+                  assert all(0 <= w["startMs"] < w["endMs"] <= result["durationMs"] + 100 for w in words)
+                  assert all(a["startMs"] <= b["startMs"] for a, b in zip(words, words[1:]))
+                  print(f"{pack}: {result['durationMs']} ms WAV, {len(words)} timed words, score {result['score']}", flush=True)
+          '@ | Set-Content -Encoding utf8 "${{ runner.temp }}/test-audio281.py"
+          & $python "${{ runner.temp }}/test-audio281.py"
+          exit $LASTEXITCODE
