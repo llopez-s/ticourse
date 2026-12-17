@@ -189,8 +189,23 @@ def job_settings(spec: dict, job: dict) -> tuple[float, float]:
 
 
 def transcribe(asr, wav_path: Path, language: str) -> tuple[str, list[dict]]:
+    audio_input = str(wav_path)
+    if sys.version_info >= (3, 14):
+        # faster-whisper 1.2.1 passes metadata_errors to PyAV's file decoder.
+        # PyAV 19 (with 3.14 Windows wheels) removed that argument. This is our
+        # own PCM WAV: use a 16 kHz mono float array, supported by Whisper.
+        import soundfile
+        import torch
+        from torchaudio.functional import resample
+
+        samples, frequency = soundfile.read(wav_path, dtype="float32", always_2d=True)
+        mono = torch.from_numpy(samples).mean(dim=1)
+        if frequency != 16000:
+            mono = resample(mono, frequency, 16000)
+        audio_input = mono.numpy()
+
     segments, _info = asr.transcribe(
-        str(wav_path),
+        audio_input,
         language=language,
         word_timestamps=True,
         beam_size=5,
