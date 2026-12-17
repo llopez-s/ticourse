@@ -283,7 +283,7 @@ Pruebas en `video/engine/studio/test_motion.py`.
   - campus: `DIST1`, `DIST2`, `CPD` y `planta-1/2/3`, junto al conmutador de acceso de cada planta;
   - leafspine: `espina-1..n` y `hoja-1..n`.
 - [ ] **Paso 5. Comprobación manual con Blender**, una vez: construye `campus` con un script suelto (como
-  `C:/Users/lidie/AppData/Local/Temp/claude/s/797958029430/scratchpad/eevee/spike.py`) y compara
+  `<carpeta temporal>/eevee/spike.py`) y compara
   `world_to_camera_view` con `project` para cada ancla. La diferencia debe ser ≤ 1 px; anota los valores en el commit.
 - [ ] **Paso 6.** Ejecuta todo: pasa. Commit: `feat(estudio): anclas de maqueta proyectadas sin Blender`.
 
