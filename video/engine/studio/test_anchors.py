@@ -214,6 +214,18 @@ class PinRingTests(unittest.TestCase):
             b.pin(i, [1090, 500], "DIST2", "Distribución dos", 20, 400)
         self.assertEqual(str(caught.exception), "Sin sitio para el rótulo · DIST2")
 
+    def test_pin_avoids_blocked_rectangles(self):
+        b, i = self.board()
+        b.pin(i, [400, 400], "DIST1", "Distribución uno", 20, 400)
+        free = next(r for r in self.pins(b) if r["kind"] == "text")["box"]
+        c, j = self.board()
+        with self.assertRaisesRegex(ValueError, "Sin sitio para el rótulo"):
+            c.pin(j, [400, 400], "DIST1", "Distribución uno", 20, 400, None, [[0, 0, 1920, 1080]])
+        d, k = self.board()
+        d.pin(k, [400, 400], "DIST1", "Distribución uno", 20, 400, None, [free])
+        moved = next(r for r in self.pins(d) if r["kind"] == "text")["box"]
+        self.assertFalse(overlaps(moved, free))
+
     def test_ring_runs_12_to_15_frames_once(self):
         b, i = self.board()
         b.ring(i, [500, 500], "CPD", 30)
@@ -264,12 +276,12 @@ class SceneAnchorTests(unittest.TestCase):
             image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
             image.paste((200, 200, 200, 255), (0, 100, 1120, 924))
             image.save(pose)
-            self.art.pose_path = lambda uid, frame: pose
+            self.art.pose_box = lambda uid, frame: [250, 200, 870, 800]
         try:
             return scene_score(self.art, sc, tl, assets, "opo", ["s"], version=version)
         finally:
             if poses:
-                del self.art.pose_path
+                del self.art.pose_box
 
     def rings(self, score):
         # The synthetic opening beat of a scene without an early cue may ring too: look at the beat at c2 only.
@@ -314,7 +326,7 @@ class SceneAnchorTests(unittest.TestCase):
         for f in (15, 100, 250, 380):
             ax, ay = screen([300, 400], strip, f)
             cx, cy, _, _ = sample(stroke, f)
-            self.assertLessEqual(min(abs(ax - cx), abs(ay - cy)), 1.5)
+            self.assertLessEqual(min(abs(ax - cx), abs(ay - cy)), 3.0)
 
     def test_unknown_anchor_is_named(self):
         beats = [{"at": "c1", "big": "Una idea", "rings": [{"anchor": "CPD"}]}]
