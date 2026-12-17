@@ -417,6 +417,62 @@ class LayoutTests(unittest.TestCase):
         self.assertFalse([r for r in score["items"] if r.get("role") in ("pin", "ring")])
         self.assertEqual(len(models(score)), 1)
 
+    def test_stillness_failure_names_scene_and_beat(self):
+        # An inset (conversion) beat has no push: a long hold over it is still, with no blocked push to explain.
+        beat = {"at": "c1", "big": "Una idea", "conversion": "1 h = 3 600 s"}
+        with self.assertRaises(ValueError) as caught:
+            self.score(clock(700, {"c1": 5}), [beat])
+        message = str(caught.exception)
+        self.assertRegex(message, r"^Escena quieta más de 10 s · \[\[\d+, \d+\]\] · escena s · paso c1 \(fotogramas")
+        self.assertNotIn("sin sitio para acercar", message)
+
+    def test_static_model_may_not_cross_an_entering_label(self):
+        from layout import check_motion
+
+        b = Board(self.art, "p", 200)
+        i = b.model(0, 200, "network", [1], x=960, y=510, scale=1.0)
+        b.text(100, 200, 800, 500, "Visible", 42, 400)
+        row = b.items[i]
+        row["extent"] = [[1120, 1024], [300, 412, 820, 612]]
+        row["box"] = [700, 410, 1220, 610]
+        b.slide(len(b.items) - 1, 12)
+        b.items[-1]["b"] = 112  # only seen while it enters: a strip that never changes place gets no waiver
+        with self.assertRaisesRegex(ValueError, "tapa un rótulo · Visible"):
+            check_motion(dict(items=b.items, questions=[]))
+
+    def test_pin_after_a_layout_change_clears_the_headline(self):
+        # Reviewer's probe: opaque box (200, 150, 920, 874), lateral then protagonista, a pin in the second.
+        assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"DIST1": [560, 512]}}}
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "La sede", "detail": "De cerca", "layout": "protagonista",
+             "pins": [{"anchor": "DIST1", "text": "Distribuidor"}]},
+        ]  # fmt: skip
+        score = self.score(clock(330, {"c1": 5, "c2": 200}), beats, [200, 150, 920, 874], assets)
+        (strip,) = models(score)
+        self.assertEqual(strip["cuts"], [200])
+        label = next(r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "text")
+        stroke = next(r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "image")
+        texts = [r for r in self.explained(score) if r.get("role") != "pin" and r["a"] < label["b"] and r["b"] > label["a"]]
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            hw, hh = image.size[0] / 2, image.size[1] / 2
+        extent = strip["extent"]
+        for f in range(label["a"], label["b"]):
+            lx, ly, _, alpha = sample(label, f)
+            if alpha < 1:
+                continue
+            dx, dy = lx - label["x"], ly - label["y"]
+            box = [label["box"][0] + dx, label["box"][1] + dy, label["box"][2] + dx, label["box"][3] + dy]
+            cx, cy = sample(stroke, f)[:2]
+            line = [cx - hw, cy - hh, cx + hw, cy + hh]
+            self.assertFalse(overlaps(box, screen_box(extent, [sample(strip, f)[:3]])), f)
+            for t in texts:
+                self.assertFalse(overlaps(box, t["box"]), (f, t["text"]))
+                self.assertFalse(overlaps(line, t["box"]), (f, t["text"]))
+            if f >= 212:  # in protagonista the 190-250 band belongs to the headline
+                band = [40, 190, 1880, 250]
+                self.assertFalse(overlaps(box, band) or overlaps(line, band), (f, box, line))
+
     def test_doble_pin_follows_the_first_model(self):
         # The second model carries on from the first doble beat, so its strip comes before the new first one.
         assets = {"network": {"clips": {"connect": [1, 38]}}, "sede": {"clips": {"open": [1, 20]}, "anchors": {"CPD": [400, 600]}}}
@@ -580,6 +636,7 @@ class LayoutTests(unittest.TestCase):
         row = b.items[i]
         row["extent"] = [[1120, 1024], [300, 412, 820, 612]]
         row["box"] = [0, 0, 1920, 1080]
+        row["cuts"] = [100]  # the strip changes place there
         scene = dict(items=b.items, questions=[])
         with self.assertRaisesRegex(ValueError, "tapa un rótulo · Visible"):
             check_motion(scene)  # the label stays visible while the model passes under it

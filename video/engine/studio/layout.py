@@ -110,18 +110,19 @@ def check_motion(scene):
             for text in labels:
                 if text["a"] < row["b"] and text["b"] > row["a"] and overlaps(row["box"], text["box"]):
                     # The box is the union over the whole strip; a strip that changes place is checked per frame.
-                    if row.get("extent") and not covers(row, text):
+                    if row.get("extent") and not covers(row, text, waive=bool(row.get("cuts"))):
                         continue
                     raise ValueError(f"La maqueta tapa un rótulo · {text['text']}")
 
 
-def covers(row, text):
-    """True if the model's opaque box meets the label on a frame where the label is fully visible.
-    A label entering or leaving (alpha below 1) may be crossed by a model that is changing place."""
+def covers(row, text, waive=False):
+    """True if the model's opaque box meets the label on some frame. With `waive` (a strip that changes place)
+    only frames where the label is fully visible count: a label entering or leaving (alpha below 1) may be
+    crossed by the model while it moves."""
     x, y, u, v = text["box"]
     for f in range(max(row["a"], text["a"]), min(row["b"], text["b"])):
         tx, ty, _, alpha = sample(text, f)
-        if alpha < 1:
+        if waive and alpha < 1:
             continue
         dx, dy = tx - text["x"], ty - text["y"]
         if overlaps(screen_box(row["extent"], [sample(row, f)[:3]]), [x + dx, y + dy, u + dx, v + dy]):
@@ -492,6 +493,21 @@ class Board:
                 return False
         return True
 
+    @staticmethod
+    def pin_room(row, px, at, end, base):
+        """The model's opaque box over the pin's own life [at, end), taken relative to the anchor and put back
+        at the anchor's place on `at`: the label follows the anchor, so it clears the model on every frame.
+        A strip that changes place (or is pushed) is not judged by its union over the whole strip."""
+        from anchors import screen
+
+        rel = None
+        for f in range(at, end):
+            x, y = screen(px, row, f)
+            u = screen_box(row["extent"], [sample(row, f)[:3]])
+            r = [u[0] - x, u[1] - y, u[2] - x, u[3] - y]
+            rel = r if rel is None else [min(rel[0], r[0]), min(rel[1], r[1]), max(rel[2], r[2]), max(rel[3], r[3])]
+        return [base[0] + rel[0], base[1] + rel[1], base[0] + rel[2], base[1] + rel[3]]
+
     def pin(self, strip, px, name, text, at, end, late=None):
         """A label tied to a model anchor by a 3 px stroke. The label sits outside the model's opaque box,
         on the first side with room, and both follow the anchor at every frame (slide in, fade out)."""
@@ -507,6 +523,8 @@ class Board:
         w, h = round(face.getlength(text) * 1.02), round(PIN_SIZE * 0.52)
         box = row.get("box")
         require(box, "Falta la caja de la maqueta · " + name)
+        if row.get("extent"):
+            box = self.pin_room(row, px, at, end, (ax, ay))
         solid = [box]
         others = [t["box"] for t in self.items if t["kind"] == "text" and t["a"] < end and t["b"] > at]
         tx = min(max(ax - w / 2, 40), 1880 - w)
@@ -531,6 +549,15 @@ class Board:
                 )
                 clear = not any(overlaps(m, o) for m in at_rest for o in [*others, *solid])
                 clear = clear and not any(overlaps(first, o) for o in others)
+                # The stroke may cross the model, never a label (a headline above, a detail below).
+                lx0, ly0, lx1, ly1 = line
+                seg = [min(lx0, lx1) - PIN_STROKE, min(ly0, ly1) - PIN_STROKE,
+                       max(lx0, lx1) + PIN_STROKE, max(ly0, ly1) + PIN_STROKE]  # fmt: skip
+                clear = clear and not any(
+                    overlaps([seg[0] + dx, seg[1] + dy, seg[2] + dx, seg[3] + dy], o)
+                    for _, dx, dy, _ in track
+                    for o in others
+                )
                 if inside and clear:
                     chosen = (rect, line, enter)
                     break
@@ -839,7 +866,8 @@ def extend_strip(board, runs, a, b, uid, frames, placement, spot, still, push=Tr
     """Version 2: consecutive beats with the same model share one strip while they keep its place.
     A question, a reading pause, a message, a model change or a still beat starts a new one.
     `spot` is (model, focus, inset); `place` is ("lateral", y, scale) or a named place of STAGES.
-    A change of layout keeps the strip and records a cut where default_motion moves it."""
+    A change of layout keeps the strip and records a cut where default_motion moves it.
+    A change of `focus` alone is part of `spot`, so it starts a new strip (a cut, no move)."""
     place = place or ("lateral", placement.get("y", 488), placement.get("scale", 0.77))
     run = runs[-1] if runs else None
     row = board.items[run["index"]] if run else None
@@ -1032,6 +1060,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
         spans = [(a, b, place) for (a, place), b in zip(run["places"], bounds, strict=True)]
         segments[run["index"]] = [(a, b, place, settle(row, a, b, place, pose_box, collect_only)) for a, b, place in spans]
         row["x"], row["y"], row["scale"] = segments[run["index"]][0][3]
+        if len(spans) > 1:
+            row["cuts"] = [a for a, _, _ in spans[1:]]  # frames where the strip moves to another place
     blocked = []  # holds that needed a push and had no room for it: (h0, h1, reason)
     for run in runs:
         i = run["index"]
@@ -1484,17 +1514,21 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     try:
         return validate(board.data)
     except ValueError as error:
-        gaps = stillness(board.data)["gaps"] if blocked and "quieta" in str(error) else []
+        if "quieta" not in str(error):
+            raise
+        # Name the scene and the beats of each still span; with a blocked push, say why it could not move.
+        gaps = stillness(board.data)["gaps"]
         why = [
             (h0, h1, reason) for h0, h1, reason in blocked if any(lo < h1 and h0 < hi for lo, hi in gaps)
         ]
-        if not why:
-            raise
-        notes = "; ".join(
-            f"paso {beat_name(board.data, h0)} (fotogramas {h0}-{h1}): sin sitio para acercar la maqueta, {reason}"
-            for h0, h1, reason in why
-        )
-        raise ValueError(f"{error} · escena {uid} · {notes}. Cambia la composición o dirige el paso.") from None
+        if why:
+            notes = "; ".join(
+                f"paso {beat_name(board.data, h0)} (fotogramas {h0}-{h1}): sin sitio para acercar la maqueta, {reason}"
+                for h0, h1, reason in why
+            )
+            raise ValueError(f"{error} · escena {uid} · {notes}. Cambia la composición o dirige el paso.") from None
+        notes = "; ".join(f"paso {beat_name(board.data, lo)} (fotogramas {lo}-{hi})" for lo, hi in gaps)
+        raise ValueError(f"{error} · escena {uid} · {notes}. Dirige el paso o márcalo con still y stillWhy.") from None
 
 
 def beat_name(score, frame):
