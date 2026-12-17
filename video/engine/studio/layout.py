@@ -1740,6 +1740,9 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     events = []
     for beat in art.get("beats", []):
         require("reveal" not in beat, "reveal va en design.takes[<toma>].reveal, no en un paso · " + uid)
+        big = beat.get("big")
+        name = str(beat.get("at") or beat.get("word") or "sin marca")
+        require(isinstance(big, str) and big.strip(), f"Falta el titular big del paso · {name} · {uid}")
         beat = bind(
             beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
         )

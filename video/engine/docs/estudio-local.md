@@ -203,14 +203,18 @@ Qué hace sin pedírselo (versión 2):
   escala base en 14 fotogramas.
 - Los pasos seguidos con la misma maqueta y la misma colocación forman una sola tira, sin saltos. Un cambio de `focus` por sí solo abre una tira nueva: hay un corte, no un movimiento.
 - En una pregunta, el cálculo de `after` de la respuesta se construye por etapas.
-- La caja de cada maqueta sale de las vistas previas (inicio, medio y final de cada clip), así que no cuesta
-  renders nuevos. En la primera ejecución de un episodio falta esa caja y el montaje puede cambiar en la segunda.
+- La caja de cada maqueta sale de las vistas previas de Cycles (inicio, medio y final de cada clip). Si `previa` no
+  ha corrido aún, el primer `montar` de un episodio en versión 2 renderiza esas vistas previas, que quedan en caché
+  para las siguientes. Ya en esa primera ejecución están todas las cajas, así que el montaje no cambia en la segunda.
 - Si una espera larga no tiene sitio para acercar la maqueta, falla con «sin sitio para acercar la maqueta»,
   el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
 - El validador calcula los instantes en que cambia algo y falla con «Escena quieta más de 10 s», con el nombre de la escena y del paso, si pasan más de
   10 s sin ningún cambio.
 
-Ejemplo abreviado (el resto del diseño es igual que en versión 1):
+Ejemplo abreviado (el resto del diseño es igual que en versión 1). Cada paso necesita su marca `at`, que el guion
+de la escena contiene (aquí `inicio`, `comparar`, `recorrido` y `pausa`), y su titular `big`; sin `big` falla con
+«Falta el titular big del paso». Las palabras de `pins`, `rings` y `travel` se buscan a partir de la marca del paso.
+[test_docs.py](../studio/test_docs.py) monta este ejemplo tal cual.
 
 ```json
 {
@@ -231,18 +235,20 @@ Ejemplo abreviado (el resto del diseño es igual que en versión 1):
           "focus": "fault"
         },
         {
-          "word": "después",
+          "at": "comparar",
           "layout": "doble",
+          "big": "Dentro y fuera",
           "detail": "La sede",
-          "second": {"model": "perimetro", "pose": 0, "label": "El borde"}
+          "second": {"model": "perimetro", "pose": 1, "label": "El borde"}
         },
         {
-          "word": "recorrido",
+          "at": "recorrido",
           "layout": "lateral",
+          "big": "Un paquete cruza la sede",
           "travel": [{"icon": "packet", "path": [{"anchor": "internet"}, {"anchor": "router"}, {"anchor": "CPD"}],
                       "from": "sale", "to": "llega", "stops": {"1": "pasa"}, "ring": true}]
         },
-        {"word": "pausa", "still": true, "stillWhy": "El oyente lee la regla"}
+        {"at": "pausa", "big": "La regla", "still": true, "stillWhy": "El oyente lee la regla"}
       ]
     }
   }

@@ -403,3 +403,21 @@ test('reveal goes per take in the design and reaches the question; a beat refuse
   req.design.scenes.s1 = { beats: [{ at: 'marca', big: 'Un paso', reveal }] };
   assert.throws(() => plan(req), /design\.takes/);
 });
+
+test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { checkScene } = await import('./studio-plan.mjs');
+  const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
+  assert.equal(blocks.length, 1);
+  const design = JSON.parse(blocks[0]);
+  const [[id, art]] = Object.entries(design.scenes);
+  const display = 'La primera planta falla Ahora comparamos En este recorrido Una pausa';
+  const cues = [
+    { id: 'inicio', displayIndex: 0 },
+    { id: 'comparar', displayIndex: 4 },
+    { id: 'recorrido', displayIndex: 6 },
+    { id: 'pausa', displayIndex: 9 },
+  ];
+  assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
+});
