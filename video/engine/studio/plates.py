@@ -171,12 +171,68 @@ def pose_plan(asset, wanted, *, crop=True, rules=None):
     return plan
 
 
+def twins(plan, states):
+    """Map each pose to an earlier one that renders the same image: same fingerprint, same crop."""
+    first, result = {}, {}
+    for frame, (_, box) in sorted(plan.items()):
+        state = (states or {}).get(str(frame))
+        if state is None:
+            continue
+        mark = (state, tuple(box) if box else None)
+        if mark in first:
+            result[frame] = first[mark]
+        else:
+            first[mark] = frame
+    return result
+
+
+def fingerprints(job, store, assets, idents):
+    """Per-frame fingerprints of each model, cached with the model. None where unsafe."""
+    found, pending = {}, []
+    for ident in idents:
+        asset = assets[ident]
+        item = store.artifact(
+            "estados-" + ident, ".json", [asset["key"], job.blender_revision, store.version("estados.py")]
+        )
+        if item.valid:
+            found[ident] = load(item.file)
+            continue
+        frames = sorted({f for a, b in asset["clips"].values() for f in range(a, b + 1)})
+        pending.append((ident, item, dict(id=ident, source=asset["source"], frames=frames)))
+    if pending:
+        job.reserve(760)
+        output = job.logs / "estados-salida.json"
+        job.blender("estados.py", dict(jobs=[p[2] for p in pending], output=str(output)), "estados")
+        data = load(output)
+        for ident, item, _ in pending:
+            require(ident in data, "Faltan las huellas de la maqueta · " + ident)
+            atomic(item.temp, data[ident])
+            item.commit()
+            found[ident] = data[ident]
+    for ident, row in found.items():
+        if row["reason"]:
+            job.record(task="huellas-" + ident, reused=False, reason=row["reason"])
+    return {ident: row["states"] for ident, row in found.items() if not row["reason"]}
+
+
+def copy_pose(artifact, source, frame, leader, box):
+    """Install a twin pose from its leader's PNG. The receipt says where it came from."""
+    import shutil
+
+    shutil.copyfile(source.file, artifact.temp)
+    artifact.commit(frame=frame, renderSeconds=0, region=box, sameAs=leader)
+    return artifact
+
+
 def frames_for(job, assets, requests, preview=False, full_frame=False, measurements=None, candidates=None):
     """Resolve the minimal full backgrounds and re-render a damaged frame independently."""
     from PIL import Image
 
     store = art_store(job)
     jobs, tasks, results, requested = [], {}, {}, {}
+    # Timing measurements need real renders of every pose.
+    states = {} if measurements is not None else fingerprints(job, store, assets, list(requests))
+    copies = {}
     for ident, wanted in requests.items():
         asset = assets[ident]
         queue = []
@@ -189,13 +245,14 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
         elif not asset["uncalibrated"]:
             rules = WINDOWS[ident]["windows"]
         plan = pose_plan(asset, requested[ident], crop=not (preview or full_frame), rules=rules)
+        copies[ident] = twins(plan, states.get(ident))
         for frame, (anchor, box) in sorted(plan.items()):
             mode = "previo" if preview else "region" if box else "completo"
             kind = f"{mode}-{ident}-{frame:04d}"
             sign = key([asset["key"], frame, box, mode, job.blender_revision, store.version("cycles.py")])
             artifact = store.artifact(kind, ".png", sign)
             spec = dict(kind=kind, key=sign, frame=frame, box=box, anchor=anchor)
-            if not artifact.valid:
+            if not artifact.valid and frame not in copies[ident]:
                 queue.append(spec)
             tasks[ident][frame] = (artifact, spec)
         if queue:
@@ -210,6 +267,7 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
     done = 0
     for ident, tasks_for_asset in tasks.items():
         results[ident] = {}
+        poses = {}
         # Resolve all full backgrounds before compositing. Keep only the originally requested poses.
         for frame, (artifact, spec) in sorted(
             tasks_for_asset.items(), key=lambda pair: bool(pair[1][1]["box"])
@@ -217,8 +275,12 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
             job.checkpoint()
             job.progress(done, total, "Componer pases · " + ident + " · " + str(frame))
             fresh = not artifact.valid
-            if fresh:
+            leader = copies[ident].get(frame)
+            if fresh and leader is not None:
+                artifact = copy_pose(artifact, poses[leader], frame, leader, spec["box"])
+            elif fresh:
                 artifact = recover(store, artifact, ".png", spec["key"])
+            poses[frame] = artifact
             if measurements is not None:
                 measurements[(ident, frame)] = artifact.receipt["renderSeconds"]
             image = artifact.file
