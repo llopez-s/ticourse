@@ -522,6 +522,8 @@ node video/engine/scripts/audio.mjs --video siem
 
 ## Voz: Chatterbox
 
+**Archivos de modelo.** El worker usa revisiones oficiales fijas y verifica la huella SHA-256 de `conds.pt` antes de abrirlo. Si la comprobación falla, no se carga el archivo. No sustituyas ese checkpoint por uno externo. Esta protección no sustituye la actualización de PyTorch cuando la versión de Chatterbox y el entorno de audio sean compatibles.
+
 [Chatterbox](https://github.com/resemble-ai/chatterbox), de Resemble AI, tiene licencia MIT y corre en
 este equipo, sin GPU. No tiene cuota ni pide clave: solo necesita red la primera vez, para bajar los modelos.
 

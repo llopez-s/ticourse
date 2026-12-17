@@ -36,6 +36,13 @@ from chatterbox_text import script_score
 
 BASE_REPO = "ResembleAI/chatterbox"
 ES_ES_REPO = "ResembleAI/Chatterbox-Multilingual-es-es"
+# Pin the official model revisions so a fresh install cannot silently load different files.
+MODEL_REVISIONS = {
+    BASE_REPO: "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+    ES_ES_REPO: "7262b364e3222ba9446c9289e7485eadc47ed902",
+}
+CONDITIONALS_SHA256 = "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+
 SEED_STEP = 7919  # seed offset between retakes of the same segment
 
 
@@ -88,12 +95,25 @@ def stream_safetensors_into(module, path: Path) -> None:
             del raw, tensor
 
 
+def verify_conditionals_checkpoint(path: Path) -> None:
+    """Refuse any pickle checkpoint other than the pinned official artifact."""
+    from hashlib import file_digest
+
+    with path.open("rb") as stream:
+        actual = file_digest(stream, "sha256").hexdigest()
+    if actual != CONDITIONALS_SHA256:
+        raise ValueError(f"{path.name}: unexpected Chatterbox checkpoint SHA-256; refusing to load")
+
+
 def build_multilingual(files: dict[str, Path], device: str = "cpu"):
     """
     ChatterboxMultilingualTTS.from_local() with explicit files and a low memory peak.
     chatterbox-tts 0.1.7 hard-codes the v2 T3 there; the Spain-Spanish pack ships
     its own T3 and decoder.
     """
+    if files.get("conds"):
+        verify_conditionals_checkpoint(files["conds"])
+
     import torch
     from chatterbox.models.s3gen import S3Gen
     from chatterbox.models.t3 import T3
@@ -143,7 +163,10 @@ def load_tts(pack: str):
     if pack not in PACKS:
         raise ValueError(f"unknown Chatterbox pack {pack!r} ({' | '.join(PACKS)})")
     torch.set_grad_enabled(False)
-    files = {role: Path(hf_hub_download(repo, name)) for role, (repo, name) in PACKS[pack].items()}
+    files = {
+        role: Path(hf_hub_download(repo, name, revision=MODEL_REVISIONS[repo]))
+        for role, (repo, name) in PACKS[pack].items()
+    }
     return build_multilingual(files)
 
 
