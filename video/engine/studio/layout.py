@@ -1286,6 +1286,30 @@ def place_travellers(board, pending, assets):
             board.travel(spec["icon"], points, a, b)
 
 
+SFX_NEAR = 30  # a ring this close (1 s) to an arrival takes the arrival's effect
+
+
+def record_sfx(board, directed, runs):
+    """Version 2: the motion events the automatic effects hang on, as [sound, scene frame, event] (spec §10).
+    Read from the final board: a traveller's arrival (ping2), a ring's start (ding) and a model strip taking a new
+    place at a beat boundary (whoosh; a new model is a new strip, so it never counts). An arrival with a ring within SFX_NEAR
+    frames is the ring's ding, never both. A step with `sfx: false` records none. Admission (spacing, questions,
+    directed effects) is `mix.auto_sfx`."""
+
+    def silent(frame):
+        return any(d["a"] <= frame < d["b"] and d["data"].get("sfx") is False for d in directed)
+
+    rings = [row["a"] for row in board.items if row.get("role") == "ring" and not silent(row["a"])]
+    found = [("ding", f, "anillo") for f in rings]
+    for row in board.items:
+        if row.get("role") == "traveller":
+            arrival = row["keys"][-2][0]  # the last key is the fade out after arriving
+            if not any(abs(f - arrival) <= SFX_NEAR for f in rings):
+                found.append(("ping2", arrival, "llegada"))
+    found += [("whoosh", a, "composición") for run in runs for a, _ in run["places"][1:]]
+    board.data["sfx"] = [list(e) for e in sorted(set(found), key=lambda e: (e[1], e[0])) if not silent(e[1])]
+
+
 def late_pose(model, anchor):
     """First pose in which an anchored part is whole, from the miniature's LATE_ANCHORS literal (or None)."""
     from anchors import literal
@@ -1584,6 +1608,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             return board.data
         place_travellers(board, pending, assets)
         anchored(board, directed, assets)
+        record_sfx(board, directed, runs)
     try:
         return validate(board.data)
     except ValueError as error:
