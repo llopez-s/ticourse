@@ -107,9 +107,23 @@ class DefaultMotionTests(unittest.TestCase):
         tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])
         score = self.score(None, tl, [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}])
         strips = models(score)
-        self.assertEqual([(r["a"], r["b"]) for r in strips], [(0, 200), (700, 1200)])
+        self.assertEqual([(r["a"], r["b"]) for r in strips], [(0, 200), (400, 700), (700, 1200)])
         q = score["questions"][0]
         self.assertFalse(any(r["a"] < q["answerAt"] and r["b"] > q["from"] for r in strips))
+
+    def test_reveal_motion_starts_after_answer(self):
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])
+        reveal = {"motion": "connect"}
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl["questions"] = [{**QUIZ, "reveal": reveal}]
+        score = scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2)
+        answer = score["questions"][0]["answerAt"]
+        (strip,) = [r for r in models(score) if r["a"] == answer]
+        poses = strip["frames"]
+        change = next(i for i, f in enumerate(poses) if i and f != poses[i - 1]) + strip["a"]
+        self.assertEqual(strip["a"], answer)
+        self.assertGreaterEqual(change, answer)
+        self.assertEqual(poses[-1], 38)
 
     def test_consecutive_beats_share_one_pushed_strip(self):
         tl = clock(900, {"c1": 5, "c2": 400})

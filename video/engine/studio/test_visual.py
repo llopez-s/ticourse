@@ -72,6 +72,56 @@ class ScoreTests(unittest.TestCase):
         b.quiz(0, 650, q, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}})
         return validate(b.data)
 
+    QUESTION = {
+        "tag": "Ejemplo",
+        "objective": "Reloj",
+        "q": "¿Cuántas horas hay en un día?",
+        "options": ["Veinte", "Veinticuatro", "Dieciocho", "Doce"],
+        "count": 100,
+        "revealAt": "ok",
+        "trapAt": "nota",
+        "answer": 1,
+        "trap": 3,
+        "why": "Dos veces doce.",
+        "trapWhy": "Doce es medio día.",
+    }
+    MODEL = ("network", 1, [120, 90, 1000, 930])  # opaque box in pose pixels
+
+    def quiz_v2(self, **changes):
+        b = Board(self.art, "prueba", 650)
+        q = {**self.QUESTION, **changes}
+        b.quiz(0, 650, q, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}}, version=2, model=self.MODEL)
+        return b.data
+
+    def test_answer_image_when_explanation_fits(self):
+        score = self.quiz_v2()
+        (row,) = [r for r in score["items"] if r["kind"] == "model"]
+        self.assertEqual((row["a"], row["b"]), (250, 650))  # not a frame before the answer
+        self.assertEqual(score["questions"][0]["answerAt"], 250)
+        x0, y0, x1, y1 = row["box"]
+        self.assertTrue(1150 <= x0 < x1 <= 1780 and y1 <= 693)  # right column, above the trap panel
+        self.assertLessEqual(row["scale"], 1.0)
+        self.assertEqual(row["keys"][0][4], 0)  # it slides in
+        answer = [i for i in score["items"] if i.get("role") in ("answer", "label") and i["a"] == 250]
+        self.assertTrue(answer and all(i["box"][2] <= 1070 for i in answer if i["a"] == 250 and i["size"] >= 44))
+        validate(score, 2)
+
+    def test_answer_full_width_when_too_long(self):
+        why = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+        long = self.quiz_v2(why=why)
+        self.assertFalse([r for r in long["items"] if r["kind"] == "model"])
+        today = Board(self.art, "prueba", 650)
+        today.quiz(0, 650, {**self.QUESTION, "why": why}, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}})
+        self.assertEqual(long["items"], today.data["items"])
+
+    def test_v1_ignores_the_model(self):
+        b = Board(self.art, "prueba", 650)
+        marks = {"from": 0, "marks": {"ok": 250, "nota": 368}}
+        b.quiz(0, 650, self.QUESTION, {}, marks, model=self.MODEL)
+        c = Board(self.art, "prueba", 650)
+        c.quiz(0, 650, self.QUESTION, {}, marks)
+        self.assertEqual(b.data["items"], c.data["items"])
+
     def test_no_answer_can_be_suggested_before_the_reveal(self):
         score = self.build_quiz()
         for role, updates in [

@@ -20,6 +20,9 @@ MAX_SCALE = 1.0  # a model strip never magnifies its pose beyond native resoluti
 SETTLE = 14  # frames to return to the base scale before the next action
 POSE = (1120, 1024)  # pose pixels in which anchors are expressed (anchors.POSE)
 PIN_SIZE = 40  # a pin label is never smaller than this
+ANSWER_WIDTH = 960  # the answer column of version 2 (spec §8)
+ANSWER_LEFT, ANSWER_RIGHT = 1150, 1780  # and the room of its model
+REVEAL_DELAY = 12  # the model slides in first; what the answer shows starts after it
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
 RING_FRAMES, RING_SIZE = 14, 140
@@ -510,8 +513,44 @@ class Board:
                 fade=5,
             )
 
-    def quiz(self, a, end, q, art, clock):
-        """One neutral board through countdown. Explanation starts on the first frame after it."""
+    def answer_column(self, q, trapped):
+        """Version 2: lay out the answer and its explanation in a 960 px column, or None if they do not fit.
+        Returns (answer size, explanation size, explanation line count, explanation centre y, model bottom)."""
+        try:
+            size, lines = self.art.lines(q["options"][q["answer"]], ANSWER_WIDTH, 67, 56, 2, "Titulo")
+        except ValueError:
+            return None
+        floor = 668 if trapped else 850  # the trap panel starts at 693
+        bottom = 302 + (len(lines) - 1) * size * 0.575 + size * 0.52
+        for pt in range(50, 43, -1):
+            try:
+                _, rows = self.art.lines(q["why"], ANSWER_WIDTH, pt, pt, 12, "Medio")
+            except ValueError:
+                return None
+            first = bottom + 36 + pt * 0.52
+            if first + (len(rows) - 1) * pt * 1.15 + pt * 0.52 <= floor:
+                return size, pt, len(rows), first + (len(rows) - 1) * pt * 0.575, floor
+        return None
+
+    def answer_model(self, reveal, end, model, floor):
+        """Version 2: the scene's model enters at the answer, on the right. Returns its strip index."""
+        uid, frame, box = model
+        frames = list(frame) if isinstance(frame, (list, tuple)) else [frame]
+        cx, top = (ANSWER_LEFT + ANSWER_RIGHT) / 2, 150
+        if box:
+            wide, high = box[2] - box[0], box[3] - box[1]
+            scale = min(0.77, (ANSWER_RIGHT - ANSWER_LEFT) / wide, (floor - 12 - top) / high)
+            x = cx - ((box[0] + box[2]) / 2 - POSE[0] / 2) * scale
+            y = (top + floor - 12) / 2 - ((box[1] + box[3]) / 2 - POSE[1] / 2) * scale
+            frame_box = screen_box((POSE, box), [(x, y, scale)])
+        else:
+            scale, x, y, frame_box = 0.5, cx, (top + floor) / 2, None
+        i = self.model(reveal, end, uid, frames, round(x, 2), round(y, 2), round(scale, 4), 0, frame_box)
+        return self.slide(i)
+
+    def quiz(self, a, end, q, art, clock, version=1, model=None):
+        """One neutral board through countdown. Explanation starts on the first frame after it.
+        Version 2 with a model: the answer shares its column with the scene's model (spec §8)."""
         count = q["count"] - clock["from"]
         reveal = clock["marks"][q["revealAt"]]
         trap = clock["marks"].get(q.get("trapAt"), end)
@@ -582,11 +621,23 @@ class Board:
                 key=True,
             )
         ans = "ABCD"[q["answer"]]
+        after = art.get("after")
+        column = self.answer_column(q, trap < end) if version >= 2 and model and not after else None
+        if column:
+            size, pt, count_lines, middle, floor = column
+            self.text(reveal, end, 107, 185, "RESPUESTA  ·  " + ans, 40, ANSWER_WIDTH, CYAN, "Cifras", role="answer")
+            self.text(reveal, end, 106, 302, q["options"][q["answer"]], size, ANSWER_WIDTH, WHITE, "Titulo",
+                      lines=2, minimum=size, key=True)  # fmt: skip
+            self.text(reveal, end, 110, round(middle), q["why"], pt, ANSWER_WIDTH, MUTED, "Medio",
+                      lines=count_lines, minimum=pt)  # fmt: skip
+            self.answer_model(reveal, end, model, floor)
+            if trap < end:
+                self.trap_panel(trap, end, q)
+            return
         self.text(reveal, end, 107, 185, "RESPUESTA  ·  " + ans, 40, 1300, CYAN, "Cifras", role="answer")
         self.text(
             reveal, end, 106, 302, q["options"][q["answer"]], 67, 1640, WHITE, "Titulo", lines=2, key=True
         )
-        after = art.get("after")
         if after:
             for i, name in enumerate(("top", "bottom")):
                 y = 465 + i * 119
@@ -598,14 +649,15 @@ class Board:
         else:
             self.text(reveal, end, 110, 515, q["why"], 50, 1650, MUTED, "Medio", lines=4)
         if trap < end:
-            self.rect(trap, end, 110, 693, 1670, 143, PANEL, 22)
-            tag = "ABCD"[q["trap"]]
-            self.text(
-                trap, end, 145, 761, "TRAMPA  " + tag, 39, 265, AMBER, "Cifras", role="trap", paper=PANEL
-            )
-            self.text(
-                trap, end, 424, 761, q["trapWhy"], 43, 1310, WHITE, "Medio", lines=2, role="trap", paper=PANEL
-            )
+            self.trap_panel(trap, end, q)
+
+    def trap_panel(self, trap, end, q):
+        self.rect(trap, end, 110, 693, 1670, 143, PANEL, 22)
+        tag = "ABCD"[q["trap"]]
+        self.text(trap, end, 145, 761, "TRAMPA  " + tag, 39, 265, AMBER, "Cifras", role="trap", paper=PANEL)
+        self.text(
+            trap, end, 424, 761, q["trapWhy"], 43, 1310, WHITE, "Medio", lines=2, role="trap", paper=PANEL
+        )
 
     def explain(self, a, b, data, earlier, result_at, exam):
         style = data.get("style", "normal")
@@ -945,7 +997,27 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         a, b = frm if i else 0, events[i + 1][0] if i + 1 < len(events) else n
         require(b > frm and (result_at is None or frm <= result_at < b), "Dos acciones sin espacio · " + uid)
         if kind == "quiz":
-            board.quiz(a, b, data, art, {**clock, "marks": marks})
+            if version < 2:
+                board.quiz(a, b, data, art, {**clock, "marks": marks})
+                continue
+            frames, directing = [frame], data.get("reveal") or {}
+            answer_at = marks[data["revealAt"]]
+            if directing.get("motion"):
+                motion = directing["motion"]
+                require(motion in assets[current]["clips"], "Acción desconocida · " + motion)
+                x, y = assets[current]["clips"][motion]
+                frames = perform(directing, x, y, answer_at, answer_at + REVEAL_DELAY)
+            seen = opaque_extent(dict(id=current, frames=frames), getattr(artwork, "pose_path", None))
+            before = len(board.items)
+            board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, seen and seen[1]))
+            shown = any(r["kind"] == "model" for r in board.items[before:])
+            require(shown or not directing, "La respuesta no deja sitio para la maqueta · " + uid)
+            if shown:
+                frame = frames[-1]
+                when = answer_at + REVEAL_DELAY
+                directed.append(
+                    dict(data=directing, a=answer_at, b=b, frm=when, when=lambda item, when=when: when)
+                )
             continue
         if kind in ("think", "intercept"):
             board.eyebrow(a, b, "PARA PENSAR" if kind == "think" else "MENSAJE · SIMULACIÓN", AMBER)
