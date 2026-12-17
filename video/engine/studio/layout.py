@@ -88,6 +88,17 @@ class Board:
         self.data = dict(id=name, duration=duration, items=self.items, questions=[], markers={}, beats=[])
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
+        keys = cfg.get("keys")
+        if "keys" in cfg and not keys:
+            del cfg["keys"]  # a row without keys must serialize exactly as before
+        if keys:
+            require(not cfg.get("grow"), "Claves incompatibles con crecimiento · " + name)
+            frames = [k[0] for k in keys]
+            require(
+                all(len(k) == 5 for k in keys) and all(u < v for u, v in zip(frames, frames[1:])),
+                "Claves desordenadas · " + name,
+            )
+            require(a <= frames[0] and frames[-1] < b, "Claves fuera de la tira · " + name)
         # Blender moves colliding strips silently. Resolve them before writing the .blend.
         ch = channel
         while any(row["ch"] == ch and row["a"] < b and row["b"] > a for row in self.items):
@@ -386,7 +397,7 @@ def time_of(data, field, marks, takes, segments, offset):
     raise ValueError(f"No se encuentra {data[field]} desde {cue}")
 
 
-def scene_score(artwork, sc, tl, assets, track, order):
+def scene_score(artwork, sc, tl, assets, track, order, version=1):
     art = sc["art"]
     uid = sc["id"]
     takes = sc["takes"]
@@ -536,6 +547,8 @@ def scene_score(artwork, sc, tl, assets, track, order):
                 key=True,
             )
         earlier.append(data)
+    if version >= 2:
+        board.data["version"] = 2
     return validate(board.data)
 
 
@@ -546,7 +559,8 @@ def composition(job, tl, assets):
     artwork = Artwork(job)
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
-    scores = [scene_score(artwork, s, tl, assets, track, order) for s in job.scenes]
+    version = job.cfg.get("designVersion", 1)
+    scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())
