@@ -1,8 +1,6 @@
 """Scene-local visual score. Frames are zero-based, end-exclusive until the VSE adapter."""
 
-from functools import lru_cache
 from math import ceil, floor, log
-from pathlib import Path
 
 from cache import require
 from alignment import norm
@@ -31,6 +29,7 @@ STAGES = {
     "derecha": (990, 250, 1860, 750),
 }
 MOVE = 12  # frames of a layout change on the same model (12-15)
+SCREEN = (40, 24, 1880, 870)  # stage of every opaque model box: the caption band stays free
 
 
 def luminance(color):
@@ -81,8 +80,7 @@ def check_motion(scene):
         for row in rows:
             if row.get("role") in ("count", "timer", "progress") or row["a"] >= hi or row["b"] <= lo:
                 continue
-            span = keyed_frames(row)
-            moves = bool(span) and span.start < hi and span.stop > lo
+            moves = any(lo <= f < hi for f in keyed_frames(row))
             moves = moves or row.get("role") in ("pin", "ring")
             poses = row.get("frames") or []
             moves = moves or any(
@@ -212,6 +210,9 @@ class Board:
                 "Claves desordenadas · " + name,
             )
             require(a <= frames[0] and frames[-1] < b, "Claves fuera de la tira · " + name)
+            require(set(cfg.get("linear", ())) <= set(frames), "Tramo lineal sin clave · " + name)
+        else:
+            require(not cfg.get("linear"), "Tramo lineal sin clave · " + name)
         # Blender moves colliding strips silently. Resolve them before writing the .blend.
         ch = channel
         while any(row["ch"] == ch and row["a"] < b and row["b"] > a for row in self.items):
@@ -323,13 +324,32 @@ class Board:
             row["fade"] = 0
         require(row["a"] <= keys[0][0] and keys[-1][0] < row["b"], "Claves fuera de la tira · " + row["name"])
         row["keys"] = keys
+        frames = {k[0] for k in keys}
+        linear = [f for f in row.get("linear", ()) if f in frames]
+        if linear:
+            row["linear"] = linear
+        else:
+            row.pop("linear", None)
+
+    def linear(self, row_index, a, b):
+        """Run the key segments that start in [a, b) at constant speed (keys.sample, Blender LINEAR)."""
+        row = self.items[row_index]
+        starts = {k[0] for k in row.get("keys", []) if a <= k[0] < b}
+        if starts:
+            row["linear"] = sorted(starts | set(row.get("linear", ())))
 
     def slide(self, row_index, frames=10, dy=32):
-        """Enter from dy pixels below with a fade in. It replaces the row's fade."""
+        """Enter from dy pixels below (above if negative) with a fade in. It replaces the row's fade.
+        A label without room on that side comes from the other one, or from a shorter offset."""
         row = self.items[row_index]
         require(8 <= frames <= 12 and 24 <= abs(dy) <= 40, "Entrada fuera de medida · " + row["name"])
         a = row["a"]
         require(a + frames < row["b"], "Tira demasiado corta para entrar · " + row["name"])
+        if row["kind"] == "text":
+            top, bottom = row["box"][1], row["box"][3]
+            fits = [d for d in (dy, -dy, 24, -24) if 24 <= top + d and bottom + d <= 870]
+            require(fits, "Sin sitio para la entrada · " + row["name"])
+            dy = fits[0]
         if row.get("fade"):
             row["fade"] = 0
         x, y, scale, _ = sample(row, a)
@@ -337,25 +357,15 @@ class Board:
         return row_index
 
     def exit(self, row_index, frames=7):
-        """Fade out over the last frames. A row that already moves is split first, so that the
-        unchanged middle never counts as motion. Returns the index of the row that exits."""
+        """Fade out over the last frames of the row. The hold between entrance and exit has equal keys,
+        so keyed_frames does not count it as motion. Returns the row index."""
         row = self.items[row_index]
         require(6 <= frames <= 8, "Salida fuera de medida · " + row["name"])
         b = row["b"]
         start = b - 1 - frames
         require(start > row["a"], "Tira demasiado corta para salir · " + row["name"])
-        if row.get("keys"):
-            require(row["keys"][-1][0] < start, "Salida encima de otra animación · " + row["name"])
-            state = sample(row, start)
-            row["b"] = start
-            skip = ("kind", "a", "b", "x", "y", "ch", "name", "keys")
-            self.put(row["kind"], start, b, row["x"], row["y"], row["ch"], row["name"],
-                     **{k: v for k, v in row.items() if k not in skip})  # fmt: skip
-            row_index = len(self.items) - 1
-            require(self.items[row_index]["ch"] == row["ch"], "Demasiadas capas · " + row["name"])
-            x, y, scale, alpha = state
-        else:
-            x, y, scale, alpha = sample(row, start)
+        require(not row.get("keys") or row["keys"][-1][0] < start, "Salida encima de otra animación · " + row["name"])
+        x, y, scale, alpha = sample(row, start)
         self.keyed(row_index, [[start, x, y, scale, alpha], [b - 1, x, y, scale, 0]])
         return row_index
 
@@ -370,7 +380,8 @@ class Board:
         return row_index
 
     def push(self, row_index, a, b, focus=None, limit=MAX_SCALE):
-        """Slow push on a model held from a to b: x1.08 per 300 frames, up to `limit` (never above 1.0).
+        """Slow push on a model held from a to b: x1.08 per 300 frames at constant speed, up to `limit`
+        (never above 1.0).
         With a focus (pose pixel) the zoom pivots on it, so that point stays still on screen."""
         row = self.items[row_index]
         require(row["kind"] == "model", "Solo se acerca una maqueta · " + row["name"])
@@ -388,6 +399,8 @@ class Board:
         self.keyed(
             row_index, [[a, x0, y0, s0, alpha], [end, x0 - dx * (scale - s0), y0 - dy * (scale - s0), scale, alpha]]
         )
+        # Constant speed: an eased push reads as frozen at its slow ends (freezedetect, 2026-12-17).
+        self.linear(row_index, a, end)
         return row_index
 
     def eyebrow(self, a, b, label, color=CYAN):
@@ -640,37 +653,69 @@ def extend_strip(board, runs, a, b, uid, frames, placement, spot, still, push=Tr
     )
 
 
-@lru_cache(maxsize=512)
-def pose_shape(path):
-    """(width, height) of a pose image and its opaque box in image pixels, or None if empty."""
+def preview_boxes(job, assets, wanted, pad=12):
+    """Opaque box of each (model, pose) in full pose pixels (1120 x 1024). Only the start, middle and
+    end of each clip the strips use are measured, on the 560 x 512 previews that `previa` renders
+    anyway; every pose of the clip gets the union of those boxes, padded to cover the poses between.
+    A pose outside every clip is measured on its own. Returns the accessor `pose_box(uid, frame)`."""
     from PIL import Image
 
-    from plates import opaque_box
+    from plates import frames_for, opaque_box
 
-    with Image.open(path) as image:
-        size = image.size
-    return size, opaque_box(path)
+    groups = {}  # (uid, measured frames) -> poses that take their union
+    for uid, frames in wanted.items():
+        clips = list(assets[uid]["clips"].values())
+        for frame in frames:
+            spans = [(lo, hi) for lo, hi in clips if lo <= frame <= hi]
+            for lo, hi in spans:
+                groups.setdefault((uid, (lo, (lo + hi) // 2, hi)), set()).update(range(lo, hi + 1))
+            if not spans:
+                groups.setdefault((uid, (frame,)), set()).add(frame)
+    requests = {}
+    for uid, measured in groups:
+        requests.setdefault(uid, set()).update(measured)
+    images = frames_for(job, assets, {uid: sorted(f) for uid, f in requests.items()}, preview=True)
+    measures = {}
+    for uid, frames in requests.items():
+        for frame in frames:
+            path = images.get(uid, {}).get(frame)
+            require(path is not None, f"Falta la pose de vista previa · {uid} · {frame}")
+            with Image.open(path) as image:
+                w, h = image.size
+            box = opaque_box(str(path))
+            require(box, f"Pose vacía · {uid} · {frame}")
+            kx, ky = POSE[0] / w, POSE[1] / h
+            measures[uid, frame] = [box[0] * kx, box[1] * ky, box[2] * kx, box[3] * ky]
+    boxes = {}
+    for (uid, measured), poses in groups.items():
+        found = [measures[uid, f] for f in measured]
+        union = [min(b[0] for b in found), min(b[1] for b in found), max(b[2] for b in found), max(b[3] for b in found)]
+        for frame in poses:
+            old = boxes.get((uid, frame), union)
+            boxes[uid, frame] = [min(old[0], union[0]), min(old[1], union[1]),
+                                 max(old[2], union[2]), max(old[3], union[3])]  # fmt: skip
+    for key, (x0, y0, x1, y1) in boxes.items():
+        boxes[key] = [max(0, x0 - pad), max(0, y0 - pad), min(POSE[0], x1 + pad), min(POSE[1], y1 + pad)]
+
+    def pose_box(uid, frame):
+        require((uid, frame) in boxes, f"Falta la caja de la pose · {uid} · {frame}")
+        return boxes[uid, frame]
+
+    return pose_box
 
 
-def opaque_extent(row, pose_path):
-    """Image size and opaque box over every pose of a model row; None when any pose is unavailable."""
-    return pose_extent(row["id"], row["frames"], pose_path)
+def opaque_extent(row, pose_box):
+    """Pose size and opaque box over every pose of a model row, or None without an accessor."""
+    return pose_extent(row["id"], row["frames"], pose_box)
 
 
-def pose_extent(uid, frames, pose_path):
-    """Image size and opaque box over the given poses of one model; None when any pose is unavailable."""
-    if pose_path is None:
+def pose_extent(uid, frames, pose_box):
+    """Pose size and opaque box over the given poses of one model, or None without an accessor."""
+    if pose_box is None:
         return None
-    paths = [pose_path(uid, f) for f in sorted(set(frames))]
-    if not paths or any(p is None or not Path(p).is_file() for p in paths):
-        return None
-    shapes = [pose_shape(str(p)) for p in paths]
-    sizes = {size for size, _ in shapes}
-    boxes = [box for _, box in shapes if box]
-    if len(sizes) != 1 or not boxes:
-        return None
-    return sizes.pop(), [min(b[0] for b in boxes), min(b[1] for b in boxes),
-                         max(b[2] for b in boxes), max(b[3] for b in boxes)]  # fmt: skip
+    boxes = [pose_box(uid, f) for f in sorted(set(frames))]
+    return POSE, [min(b[0] for b in boxes), min(b[1] for b in boxes),
+                  max(b[2] for b in boxes), max(b[3] for b in boxes)]  # fmt: skip
 
 
 def screen_box(extent, placements):
@@ -701,8 +746,9 @@ def fit(extent, stage):
 
 
 def push_room(row, extent, focus, labels, base=None, stage=None):
-    """Largest push scale (≤ 1.0) whose opaque box stays clear of the labels around the strip,
-    from the place `base` (x, y, scale) and, with a `stage`, inside it."""
+    """Largest push scale (≤ 1.0) whose opaque box stays on stage (x 40-1880, y 24-870, so the caption
+    band stays free), inside the composition's `stage` if one is given, and clear of the labels around
+    the strip, from the place `base` (x, y, scale)."""
     if extent is None:
         return MAX_SCALE
     x0, y0, s0 = base or (row["x"], row["y"], row["scale"])
@@ -710,12 +756,11 @@ def push_room(row, extent, focus, labels, base=None, stage=None):
 
     def clear(s):
         box = screen_box(extent, [(x0 - dx * (s - s0), y0 - dy * (s - s0), s)])
-        if stage and not inside(box, stage):
-            return False
-        return not any(overlaps(box, t["box"]) for t in labels)
+        on_stage = inside(box, SCREEN) and (stage is None or inside(box, stage))
+        return on_stage and not any(overlaps(box, t["box"]) for t in labels)
 
     if not clear(s0):
-        return s0  # already covered at the base scale: validate names the label
+        return s0  # off stage or on a label already at the base scale: no push
     if clear(MAX_SCALE):
         return MAX_SCALE
     lo, hi = s0, MAX_SCALE
@@ -737,7 +782,7 @@ def holds(row):
     return spans
 
 
-def default_motion(board, runs, explained, assets, pose_path):
+def default_motion(board, runs, explained, assets, pose_box):
     """Version 2 motion that needs no direction (spec §5): label entrances and exits, and the push."""
     rows = board.items
     n = board.duration
@@ -773,8 +818,9 @@ def default_motion(board, runs, explained, assets, pose_path):
         row = rows[run["index"]]
         bounds = [a for a, _ in run["places"][1:]] + [row["b"]]
         spans = [(a, b, place) for (a, place), b in zip(run["places"], bounds, strict=True)]
-        segments[run["index"]] = [(a, b, place, settle(row, a, b, place, pose_path)) for a, b, place in spans]
+        segments[run["index"]] = [(a, b, place, settle(row, a, b, place, pose_box)) for a, b, place in spans]
         row["x"], row["y"], row["scale"] = segments[run["index"]][0][3]
+    blocked = []  # holds that needed a push and had no room for it: (h0, h1, reason)
     for run in runs:
         i = run["index"]
         row = rows[i]
@@ -799,11 +845,15 @@ def default_motion(board, runs, explained, assets, pose_path):
                 continue
             last = k == len(parts) - 1
             labels = [t for t in texts if t["a"] < hi and t["b"] > start]
-            extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_path)
-            limit = push_room(row, extent, focus, labels, base, STAGES.get(place[0]))
+            extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box)
+            stage = STAGES.get(place[0])
+            limit = push_room(row, extent, focus, labels, base, stage)
             for h0, h1 in holds(row):
                 h0, h1 = max(h0, start), min(h1, hi)
                 if h1 - h0 <= HOLD:
+                    continue
+                if limit <= base[2] + 1e-3:
+                    blocked.append((h0, h1, push_blocker(row, extent, focus, labels, base, stage)))
                     continue
                 # Back to the base scale before the next action, or before the same model continues on a
                 # cut. Before a layout change the move itself starts from the pushed state.
@@ -813,16 +863,34 @@ def default_motion(board, runs, explained, assets, pose_path):
                 if back and tuple(sample(row, stop - 1)[:3]) != base:
                     board.move(i, stop - 1, SETTLE, *base)
         if run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
-            if row.get("fade"):
-                board.keyed(i, [])  # the fade becomes keys first, so the exit splits off the still middle
             board.exit(i)  # a doble's second model fades out when the composition ends
-    for row in [r for r in rows if r["kind"] == "model"]:
-        extent = opaque_extent(row, pose_path)
+    for row in models:
+        extent = opaque_extent(row, pose_box)
         if extent:
             keys = row.get("keys") or []
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
             # The box is a union over the strip; check_motion refines it per frame with the extent.
             row["extent"] = [list(extent[0]), list(extent[1])]
+    return blocked
+
+
+def push_blocker(row, extent, focus, labels, base=None, stage=None):
+    """Why a model held at its base placement cannot be pushed, in words for the author."""
+    x0, y0, s0 = base or (row["x"], row["y"], row["scale"])
+    if extent is None:
+        return "la maqueta ya está a su escala máxima"
+    box = screen_box(extent, [(x0, y0, s0)])
+    if not inside(box, SCREEN):
+        return "la maqueta ya toca el borde del escenario o la franja de subtítulos"
+    dx, dy = (focus[0] - POSE[0] / 2, focus[1] - POSE[1] / 2) if focus else (0, 0)
+    s = min(MAX_SCALE, s0 * 1.01)
+    grown = screen_box(extent, [(x0 - dx * (s - s0), y0 - dy * (s - s0), s)])
+    if stage and s > s0 and not inside(grown, stage):
+        return "la maqueta ya llena su sitio en la composición"
+    hit = next((t for t in labels if overlaps(grown, t["box"])), None)
+    if hit:
+        return "el rótulo «" + hit["text"] + "» no deja sitio"
+    return "la maqueta ya está a su escala máxima"
 
 
 def poses_between(row, lo, hi):
@@ -831,12 +899,13 @@ def poses_between(row, lo, hi):
     return sorted({poses[min(f - row["a"], len(poses) - 1)] for f in range(lo, hi)})
 
 
-def settle(row, lo, hi, place, pose_path):
-    """(x, y, scale) of a strip in one place. Outside `lateral` it needs the opaque box of its poses."""
+def settle(row, lo, hi, place, pose_box):
+    """(x, y, scale) of a strip in one place. Outside `lateral` it fits the opaque box of its poses.
+    Without an accessor (composition's first pass, which only lists the poses the strips use) the whole
+    pose stands in for its opaque box."""
     if place[0] == "lateral":
         return LATERAL_X, place[1], place[2]
-    extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_path)
-    require(extent, "Falta la imagen de la pose para encajar la maqueta · " + row["id"])
+    extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box) or (POSE, [0, 0, *POSE])
     return fit(extent, STAGES[place[0]])
 
 
@@ -976,7 +1045,10 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
                 last = max(y for _, y in assets[other]["clips"].values())
                 require(isinstance(pose, int) and 1 <= pose <= last, "Pose fuera de la maqueta · " + other)
                 spot = (other, None, ("segunda", pose))  # no focus: the second model is never pushed
-                extend_strip(board, seconds, a, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
+                # Entering doble moves the first model aside: the second fades in as that move ends.
+                moved = len(runs[-1]["places"]) > 1 and runs[-1]["places"][-1][0] == a
+                enter = a + MOVE - 6 if moved else a
+                extend_strip(board, seconds, enter, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
         if layout == "lateral":
             board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         first = len(board.items)
@@ -1022,12 +1094,34 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
                 key=True,
             )
         earlier.append(data)
+    blocked = []
     if version >= 2:
         for run in seconds:
             run["leave"] = True
-        default_motion(board, runs + seconds, explained, assets, getattr(artwork, "pose_path", None))
+        blocked = default_motion(board, runs + seconds, explained, assets, getattr(artwork, "pose_box", None))
         board.data["version"] = 2
-    return validate(board.data)
+    try:
+        return validate(board.data)
+    except ValueError as error:
+        gaps = stillness(board.data)["gaps"] if blocked and "quieta" in str(error) else []
+        why = [
+            (h0, h1, reason) for h0, h1, reason in blocked if any(lo < h1 and h0 < hi for lo, hi in gaps)
+        ]
+        if not why:
+            raise
+        notes = "; ".join(
+            f"paso {beat_name(board.data, h0)} (fotogramas {h0}-{h1}): sin sitio para acercar la maqueta, {reason}"
+            for h0, h1, reason in why
+        )
+        raise ValueError(f"{error} · escena {uid} · {notes}. Cambia la composición o dirige el paso.") from None
+
+
+def beat_name(score, frame):
+    """The beat that shows a frame, named by its cue, its word or its first frame."""
+    for beat in score["beats"]:
+        if beat["a"] <= frame < beat["b"]:
+            return beat.get("mark") or beat.get("word") or "desde el fotograma " + str(beat["a"])
+    return "desde el fotograma " + str(frame)
 
 
 def composition(job, tl, assets):
@@ -1038,11 +1132,13 @@ def composition(job, tl, assets):
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
     version = job.cfg.get("designVersion", 1)
-    output = getattr(job, "output", None)
-    if version >= 2 and output is not None:
-        # Poses installed by an earlier render. On a first run they are missing and no box is stored.
-        planos = Path(output) / "blender/media/planos"
-        artwork.pose_path = lambda uid, frame: planos / uid / f"f{frame:04}.png"
+    if version >= 2:
+        from edit import needed
+
+        # A first pass, without boxes, tells which poses the strips use; their opaque boxes come from the
+        # cached preview renders, so the first run already stores every box and the result is stable.
+        unboxed = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
+        artwork.pose_box = preview_boxes(job, assets, needed(unboxed))
     scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
