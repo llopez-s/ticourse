@@ -86,5 +86,56 @@ class LiteralTests(unittest.TestCase):
             self.assertEqual(sorted(library[name]), sorted(read_anchors(name)))
 
 
+
+class PureAnchorsTests(unittest.TestCase):
+    """sede and perimetro declare their points with a pure function, so no Blender is needed to read them."""
+
+    NAMES = {
+        "sede": {"sede", "CPD", "DIST1", "acceso", "router", "internet", "fault", "foco"},
+        "perimetro": {"puesto", "persona", "cortafuegos", "internet", "candado", "block", "unlock", "foco"},
+    }
+
+    def test_read_without_blender(self):
+        for name, names in self.NAMES.items():
+            self.assertEqual(set(read_anchors(name)), names, name)
+            for point in read_anchors(name).values():
+                self.assertEqual(len(point), 3)
+
+    def test_literal_is_the_unscaled_layout(self):
+        from maquetas import puntos
+
+        for name in self.NAMES:
+            self.assertEqual(read_anchors(name), {k: tuple(v) for k, v in getattr(puntos, name + "_anclas")(1).items()})
+            doubled = getattr(puntos, name + "_anclas")(2)
+            for key, point in read_anchors(name).items():
+                self.assertEqual(doubled[key], tuple(round(c * 2, 4) for c in point))
+
+    def test_scale_is_applied_once(self):
+        camera = read_camera("sede")
+        point = read_anchors("sede")["DIST1"]
+        one = project(point, camera, {"scale": 1})
+        two = project(point, camera, {"scale": 2})
+        doubled = project(tuple(c * 2 for c in point), camera, {"scale": 1})
+        self.assertEqual(two, doubled)
+        self.assertNotEqual(one, two)
+
+    def test_library_lists_them(self):
+        for name, names in self.NAMES.items():
+            ok = checked(name, {"scale": 1.2})
+            self.assertEqual(set(ok), names)
+
+    def test_missing_anchor_function_is_a_clear_error(self):
+        import tempfile
+        from pathlib import Path
+
+        for body in ('ANCHORS_FN = "no_existe"\n', "ANCHORS_FN = 3\n"):
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "maquetas").mkdir()
+                (Path(tmp) / "maquetas" / "falsa.py").write_text(body, encoding="utf-8")
+                with self.assertRaises(ValueError) as caught:
+                    read_anchors("falsa", Path(tmp))
+                self.assertEqual(str(caught.exception), "Falta la función de anclas · falsa")
+
+
 if __name__ == "__main__":
     unittest.main()

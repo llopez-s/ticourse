@@ -25,7 +25,16 @@ def literal(name, variable, root=HERE):
 
 
 def read_anchors(name, root=HERE):
-    found = literal(name, "ANCHORS", root) or {}
+    found = literal(name, "ANCHORS", root)
+    function = literal(name, "ANCHORS_FN", root) if found is None else None
+    if function is not None:
+        # Pure layout functions live in maquetas.puntos; the maquette module itself needs Blender.
+        # `maquetas` resolves from the engine dir (studio/) being on sys.path, as for `cache` and `keys`.
+        from maquetas import puntos
+
+        require(isinstance(function, str) and callable(getattr(puntos, function, None)), "Falta la función de anclas · " + name)
+        found = getattr(puntos, function)(1)
+    found = found or {}
     return {key: tuple(float(v) for v in point) for key, point in found.items()}
 
 
