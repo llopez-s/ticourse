@@ -1,0 +1,148 @@
+// Run after BASE_PATH=/ npm run build. Optional: PLAYWRIGHT_MODULE_PATH and CHROMIUM_EXECUTABLE.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { preview } from 'vite';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const code = 'synthetic-sync-café-2026';
+const hash = createHash('sha256').update(code).digest('hex');
+const progressKey = 'intelforge-v1';
+const syncKey = 'intelforge-sync';
+const notebookKey = 'alertopolis-errors-v1-gcti';
+const path = '/__sync_browser_fixture/p/' + hash;
+
+const server = await preview({
+  base: '/',
+  preview: { host: '127.0.0.1', port: 52994, strictPort: true },
+});
+const base = new URL(server.resolvedUrls.local[0]);
+let browser;
+let bucket;
+let writes = 0;
+const pageErrors = [];
+
+async function profile(name, quizBest, marker) {
+  const notebook = 'local-only-' + name;
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  let offline = false;
+  await context.addInitScript(({ progressKey, notebookKey, notebook, quizBest, marker }) => {
+    if (!localStorage.getItem(progressKey)) {
+      localStorage.setItem(progressKey, JSON.stringify({
+        version: 4, state: { track: 'gcti', resetGeneration: marker, quizBest },
+      }));
+      localStorage.setItem(notebookKey, notebook);
+    }
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : input, location.href);
+      if (url.origin === 'https://ticourse-sync.ojamajo.workers.dev') {
+        return originalFetch('/__sync_browser_fixture' + url.pathname, init);
+      }
+      return originalFetch(input, init);
+    };
+  }, { progressKey, notebookKey, notebook, quizBest, marker });
+  await context.route('**/*', async route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin !== base.origin) return route.abort();
+    if (!url.pathname.startsWith('/__sync_browser_fixture/')) return route.continue();
+    assert.equal(url.pathname, path, 'Only the normalized code digest identifies the dataset');
+    if (offline) return route.abort('internetdisconnected');
+    if (req.method() === 'GET') {
+      return bucket
+        ? route.fulfill({ json: bucket })
+        : route.fulfill({ status: 404 });
+    }
+    assert.equal(req.method(), 'PUT');
+    const blob = req.postDataJSON();
+    assert.equal(blob.v, 1);
+    assert.deepEqual(Object.keys(blob).sort(), ['data', 'v']);
+    assert.equal('resetGeneration' in blob.data, false);
+    assert.doesNotMatch(req.postData(), /synthetic-sync|local-only/);
+    bucket = blob;
+    writes++;
+    return route.fulfill({ status: 204 });
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15_000);
+  page.on('pageerror', err => pageErrors.push(err.message));
+  const ok = () => page.getByText('Sincronizado', { exact: true }).waitFor();
+  await page.goto(new URL('#/profile', base).href);
+  await page.getByRole('textbox', { name: 'Código de sincronización' }).waitFor();
+  return {
+    page,
+    setOffline(next) { offline = next; },
+    async connect(value) {
+      await page.getByRole('textbox', { name: 'Código de sincronización' }).fill(value);
+      await page.getByRole('button', { name: 'Conectar', exact: true }).click();
+      await page.getByRole('button', { name: 'Conectar y sincronizar' }).click();
+      await ok();
+    },
+    async sync() {
+      const [, response] = await Promise.all([
+        page.getByRole('button', { name: 'Sincronizar ahora' }).click(),
+        page.waitForResponse(r => r.url().endsWith(path) && r.request().method() === 'GET'),
+      ]);
+      await response.finished();
+      await ok();
+    },
+    async expectState(quizBest) {
+      const state = await page.evaluate(({ progressKey, notebookKey }) => ({
+        progress: JSON.parse(localStorage.getItem(progressKey)).state,
+        notebook: localStorage.getItem(notebookKey),
+      }), { progressKey, notebookKey });
+      assert.deepEqual(state.progress.quizBest, quizBest);
+      assert.equal(state.progress.resetGeneration, marker);
+      assert.equal(state.notebook, notebook);
+    },
+  };
+}
+
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+  const a = await profile('a', { shared: 56, a: 72 }, 101);
+  await a.connect(code);
+  const b = await profile('b', { shared: 83, b: 62 }, 202);
+  await b.connect(code.normalize('NFD').toUpperCase());
+  const combined = { shared: 83, a: 72, b: 62 };
+  await a.sync();
+  await a.expectState(combined);
+  await b.expectState(combined);
+
+  b.setOffline(true);
+  await b.page.evaluate(key => {
+    const progress = JSON.parse(localStorage.getItem(key));
+    progress.state.quizBest.offline = 77;
+    progress.state.quizBest.shared = 58;
+    localStorage.setItem(key, JSON.stringify(progress));
+  }, progressKey);
+  const before = writes;
+  await b.page.reload();
+  await b.page.getByText('Error de sincronización', { exact: true }).waitFor();
+  await b.expectState({ ...combined, shared: 58, offline: 77 });
+  assert.equal(writes, before);
+
+  b.setOffline(false);
+  await b.sync();
+  await a.sync();
+  const reunited = { ...combined, offline: 77 };
+  await a.expectState(reunited);
+  await b.expectState(reunited);
+  assert.deepEqual(bucket.data.quizBest, reunited);
+  const complete = writes;
+  await a.sync();
+  await b.sync();
+  assert.equal(writes, complete, 'An already-converged dataset should not be written');
+
+  await b.page.getByRole('button', { name: 'Desconectar' }).click();
+  assert.equal(await b.page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.code, syncKey), '');
+  await b.expectState(reunited);
+  assert.deepEqual(bucket.data.quizBest, reunited);
+  assert.deepEqual(pageErrors, []);
+  console.log('Passed: two isolated profiles, shared digest, stale/offline survival, rejoin, converged no-op writes, local-only notebook/reset marker, and disconnect.');
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.httpServer.close(resolve));
+}
