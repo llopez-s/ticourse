@@ -19,6 +19,13 @@ HOLD = 120  # a pose held longer than this (4 s) is pushed during the whole hold
 MAX_SCALE = 1.0  # a model strip never magnifies its pose beyond native resolution (spec §7)
 SETTLE = 14  # frames to return to the base scale before the next action
 POSE = (1120, 1024)  # pose pixels in which anchors are expressed (anchors.POSE)
+PIN_SIZE = 40  # a pin label is never smaller than this
+PIN_GAP = 24  # clear space between a label and the opaque part of the model
+PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
+RING_FRAMES, RING_SIZE = 14, 140
+# Parts that exist only from a given pose of a miniature: (model name, anchor) -> first pose where they are whole.
+# «grow» of leafspine scales the fourth spine in from pose 38 to 45.
+LATE_PARTS = {("leafspine", "espina-4"): 45}
 
 
 def luminance(color):
@@ -356,6 +363,107 @@ class Board:
             row_index, [[a, x0, y0, s0, alpha], [end, x0 - dx * (scale - s0), y0 - dy * (scale - s0), scale, alpha]]
         )
         return row_index
+
+    def anchor_track(self, row, px, at, end, leaves):
+        """Rigid motion of an anchored overlay: (frame, dx, dy, alpha) keys that follow the anchor on screen."""
+        from anchors import screen
+
+        base = screen(px, row, at)
+        stop = end - 1 - PIN_EXIT if leaves else end - 1
+        frames = {at + PIN_SLIDE, stop, end - 1}
+        frames |= {k[0] for k in row.get("keys", []) if at + PIN_SLIDE < k[0] < stop}
+        track = {at: (0.0, 0.0, 0)}
+        for f in sorted(frames):
+            x, y = screen(px, row, f)
+            track[f] = (x - base[0], y - base[1], 0 if leaves and f == end - 1 else 1)
+        return base, [(f, *track[f]) for f in sorted(track)]
+
+    @staticmethod
+    def require_visible(row, late, at, end, anchor):
+        if late is None:
+            return
+        poses = row["frames"]
+        shown = all(poses[min(f - row["a"], len(poses) - 1)] >= late for f in range(at, end))
+        require(shown, "Ancla oculta en esa pose · " + anchor)
+
+    def pin(self, strip, px, name, text, at, end, late=None):
+        """A label tied to a model anchor by a 3 px stroke. The label sits outside the model's opaque box,
+        on the first side with room, and both follow the anchor at every frame (slide in, fade out)."""
+        row = self.items[strip]
+        require(row["kind"] == "model" and row["a"] <= at < end <= row["b"], "Rótulo fuera de la tira · " + name)
+        leaves = end < self.duration
+        need = PIN_SLIDE + PIN_EXIT + 2 if leaves else PIN_SLIDE + 2
+        require(end - at >= need, "Rótulo demasiado breve · " + name)
+        self.require_visible(row, late, at, end, name)
+        (ax, ay), track = self.anchor_track(row, px, at, end, leaves)
+        face = self.art.face("Fuerte", PIN_SIZE)
+        w, h = round(face.getlength(text) * 1.02), round(PIN_SIZE * 0.52)
+        # Without poses (first render) there is no opaque box: the anchor itself stands for it.
+        box = row.get("box") or [ax, ay, ax, ay]
+        solid = [box] if row.get("box") else []
+        others = [t["box"] for t in self.items if t["kind"] == "text" and t["a"] < end and t["b"] > at]
+        tx = min(max(ax - w / 2, 40), 1880 - w)
+        sides = [  # label box, stroke from the label edge to the anchor, whether the stroke meets the label
+            ([box[2] + PIN_GAP, ay - h, box[2] + PIN_GAP + w, ay + h], (ax, ay, box[2] + PIN_GAP, ay), True),
+            ([box[0] - PIN_GAP - w, ay - h, box[0] - PIN_GAP, ay + h], (box[0] - PIN_GAP, ay, ax, ay), True),
+            ([tx, box[1] - PIN_GAP - 2 * h, tx + w, box[1] - PIN_GAP], (ax, box[1] - PIN_GAP, ax, ay),
+             tx + 8 <= ax <= tx + w - 8),
+            ([tx, box[3] + PIN_GAP, tx + w, box[3] + PIN_GAP + 2 * h], (ax, ay, ax, box[3] + PIN_GAP),
+             tx + 8 <= ax <= tx + w - 8),
+        ]  # fmt: skip
+        chosen = None
+        for rect, line, joined in sides:
+            if not joined or max(abs(line[2] - line[0]), abs(line[3] - line[1])) < 1:
+                continue
+            at_rest = [[rect[0] + dx, rect[1] + dy, rect[2] + dx, rect[3] + dy] for _, dx, dy, _ in track]
+            for enter in (PIN_SLIDE * 3 + 2, -(PIN_SLIDE * 3 + 2)):
+                start = at_rest[0]
+                first = [start[0], start[1] + enter, start[2], start[3] + enter]  # where the slide begins
+                inside = all(
+                    40 <= m[0] and m[2] <= 1880 and 24 <= m[1] and m[3] <= 870 for m in [first, *at_rest]
+                )
+                clear = not any(overlaps(m, o) for m in at_rest for o in [*others, *solid])
+                clear = clear and not any(overlaps(first, o) for o in others)
+                if inside and clear:
+                    chosen = (rect, line, enter)
+                    break
+            if chosen:
+                break
+        require(chosen, "Sin sitio para el rótulo · " + name)
+        rect, (x0, y0, x1, y1), enter = chosen
+        keys = [(f, dx, dy + (enter if f == at else 0), alpha) for f, dx, dy, alpha in track]
+        self.text(at, end, round(rect[0]), round((rect[1] + rect[3]) / 2), text, PIN_SIZE, w + 20, WHITE, "Fuerte",
+                  minimum=PIN_SIZE, role="pin")  # fmt: skip
+        index = len(self.items) - 1
+        label = self.items[index]
+        self.keyed(index, [[f, label["x"] + dx, label["y"] + dy, 1, alpha] for f, dx, dy, alpha in keys])
+        horizontal = y0 == y1
+        length = max(PIN_STROKE, ceil(abs(x1 - x0) if horizontal else abs(y1 - y0)))
+        sw, sh = (length, PIN_STROKE) if horizontal else (PIN_STROKE, length)
+        path = self.art.texture(shape, sw, sh, CYAN, 0, None, 1)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        self.put("image", at, end, cx, cy, 11, name + " · trazo", path=path, role="pin", grow=0, width=sw,
+                 keys=[[f, round(cx + dx, 2), round(cy + dy, 2), 1, alpha] for f, dx, dy, alpha in keys])  # fmt: skip
+        return strip
+
+    def ring(self, strip, px, name, at, late=None, color=CYAN):
+        """A ring that grows once over the anchor (RING_FRAMES frames) and fades away."""
+        from anchors import screen
+
+        row = self.items[strip]
+        end = at + RING_FRAMES
+        require(row["kind"] == "model" and row["a"] <= at and end <= row["b"], "Anillo fuera de la tira · " + name)
+        self.require_visible(row, late, at, end, name)
+        frames = sorted({at, end - 1, *(k[0] for k in row.get("keys", []) if at < k[0] < end - 1)})
+        keys = []
+        for f in frames:
+            t = (f - at) / (RING_FRAMES - 1)
+            x, y = screen(px, row, f)
+            keys.append([f, round(x, 2), round(y, 2), round(0.3 + 0.7 * t, 4), round(1 - t, 4)])
+        path = self.art.texture(shape, RING_SIZE, RING_SIZE, None, RING_SIZE // 2, color, 5)
+        self.put("image", at, end, keys[0][1], keys[0][2], 12, name + " · anillo", path=path, role="ring", grow=0,
+                 width=RING_SIZE, keys=keys)  # fmt: skip
+        return strip
 
     def eyebrow(self, a, b, label, color=CYAN):
         self.rect(a, b, 110, 210, 42, 6, color, r=3)
@@ -715,6 +823,48 @@ def default_motion(board, runs, explained, assets, pose_path):
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
 
 
+def anchored(board, directed, assets):
+    """Version 2: pins and rings of each beat, plus the ring of an action whose name is an anchor (spec §5.3).
+    Runs after the default motion, when the strips carry their final keys and boxes."""
+
+    def strip_at(frame, name):
+        hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= frame < r["b"]]
+        require(hit, "No hay maqueta para el ancla · " + name)
+        return hit[0], board.items[hit[0]]
+
+    def anchor_of(row, name):
+        anchors = assets[row["id"]].get("anchors") or {}
+        require(name in anchors, "Ancla desconocida · " + name)
+        return anchors[name], LATE_PARTS.get((assets[row["id"]].get("name", row["id"]), name))
+
+    for d in directed:
+        data, a, b = d["data"], d["a"], d["b"]
+        accent = AMBER if data.get("style") == "warning" else CYAN
+        explicit = set()
+        for pin in data.get("pins", []):
+            at = d["when"](pin)
+            require(a <= at < b, "Palabra fuera del paso · " + str(pin.get("word")))
+            i, row = strip_at(at, pin["anchor"])
+            px, late = anchor_of(row, pin["anchor"])
+            board.pin(i, px, pin["anchor"], pin["text"], at, b, late)
+        for ring in data.get("rings", []):
+            at = d["when"](ring)
+            require(a <= at < b, "Palabra fuera del paso · " + str(ring.get("word")))
+            i, row = strip_at(at, ring["anchor"])
+            px, late = anchor_of(row, ring["anchor"])
+            explicit.add(ring["anchor"])
+            board.ring(i, px, ring["anchor"], at, late, accent)
+        motion = data.get("motion")
+        if motion and not data.get("still") and motion not in explicit:
+            hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= d["frm"] < r["b"]]
+            if hit and motion in (assets[board.items[hit[0]]["id"]].get("anchors") or {}):
+                px, late = anchor_of(board.items[hit[0]], motion)
+                try:
+                    board.ring(hit[0], px, motion, d["frm"], late, accent)
+                except ValueError:
+                    pass  # no room before the strip ends, or the part is not whole yet: the engine does not guess
+
+
 def scene_score(artwork, sc, tl, assets, track, order, version=1):
     art = sc["art"]
     uid = sc["id"]
@@ -789,6 +939,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
     events.sort(key=lambda e: e[0])
     current, frame = art["modelId"], 1
     earlier = []
+    directed = []
     runs, explained = [], []  # version 2: continuous model strips, and the label rows of each beat
     for i, (frm, kind, data, result_at) in enumerate(events):
         a, b = frm if i else 0, events[i + 1][0] if i + 1 < len(events) else n
@@ -837,6 +988,13 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         board.explain(a, b, data, earlier, result_at, exam)
         if version >= 2:
             explained.append((first, len(board.items), still))
+
+            def when(item, data=data, frm=frm):
+                if item.get("word") and data.get("at"):
+                    return time_of({"at": data["at"], "word": item["word"]}, "word", marks, takes, segments, start)
+                return frm
+
+            directed.append(dict(data=data, a=a, b=b, frm=frm, when=when))
         entry = dict(
             a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
         )
@@ -876,6 +1034,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         earlier.append(data)
     if version >= 2:
         default_motion(board, runs, explained, assets, getattr(artwork, "pose_path", None))
+        anchored(board, directed, assets)
         board.data["version"] = 2
     return validate(board.data)
 
