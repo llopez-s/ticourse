@@ -186,33 +186,68 @@ class PinRingTests(unittest.TestCase):
         check_motion(b.data)
 
     def gap_to_stroke(self, stroke, point, f):
-        """Distance from a point to the stroke's rectangle at frame f (0 when the point is on the stroke)."""
+        """Perpendicular distance from a point to the stroke's centre line (a segment) at frame f."""
         with Image.open(self.art.media[stroke["path"]]) as image:
-            half_w, half_h = image.size[0] / 2, image.size[1] / 2
+            w, h = image.size
         cx, cy, _, _ = sample(stroke, f)
-        return max(abs(point[0] - cx) - half_w, abs(point[1] - cy) - half_h, 0)
+        dx, dy = (w / 2, 0) if w > h else (0, h / 2)
+        (x0, y0), (x1, y1) = (cx - dx, cy - dy), (cx + dx, cy + dy)
+        t = ((point[0] - x0) * (x1 - x0) + (point[1] - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2)
+        t = min(1, max(0, t))
+        return ((point[0] - x0 - t * (x1 - x0)) ** 2 + (point[1] - y0 - t * (y1 - y0)) ** 2) ** 0.5
+
+    def follows(self, b, i, anchor, at, end):
+        label = next(r for r in self.pins(b) if r["kind"] == "text")
+        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
+        lx0, ly0 = sample(label, at + 10)[:2]
+        sx0, sy0 = sample(stroke, at + 10)[:2]
+        worst = 0
+        for f in range(at + 10, end):  # from the end of the slide to the last frame of the pin
+            point = screen(anchor, b.items[i], f)
+            worst = max(worst, self.gap_to_stroke(stroke, point, f))
+            lx, ly = sample(label, f)[:2]
+            sx, sy = sample(stroke, f)[:2]
+            self.assertAlmostEqual(lx - lx0, sx - sx0, delta=1.5, msg=f)
+            self.assertAlmostEqual(ly - ly0, sy - sy0, delta=1.5, msg=f)
+        self.assertLessEqual(worst, 1.5)
+        return label, stroke
 
     def test_stroke_is_a_three_pixel_image_that_meets_the_anchor_at_every_frame(self):
         b, i = self.board()
         b.push(i, 0, 900, focus=(1000, 900))  # far from the anchor, so the anchor really moves
         b.pin(i, [100, 100], "DIST1", "DIST1", 20, 600)
-        label = next(r for r in self.pins(b) if r["kind"] == "text")
-        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
-        with Image.open(self.art.media[stroke["path"]]) as image:
-            self.assertEqual(min(image.size), 3)
         moved = {screen([100, 100], b.items[i], f) for f in (30, 300, 590)}
         self.assertGreater(max(p[0] for p in moved) - min(p[0] for p in moved), 5)
-        lx0, ly0 = sample(label, 30)[:2]
-        sx0, sy0 = sample(stroke, 30)[:2]
-        # From the end of the slide to the last frame, in every frame of the pin's life.
-        for f in range(20 + 10, 600):
-            anchor = screen([100, 100], b.items[i], f)
-            self.assertLessEqual(self.gap_to_stroke(stroke, anchor, f), 1.5, f)
-            # The label moves rigidly with the stroke.
-            lx, ly = sample(label, f)[:2]
-            sx, sy = sample(stroke, f)[:2]
-            self.assertAlmostEqual(lx - lx0, sx - sx0, delta=1.5)
-            self.assertAlmostEqual(ly - ly0, sy - sy0, delta=1.5)
+        label, stroke = self.follows(b, i, [100, 100], 20, 600)
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            self.assertEqual(min(image.size), 3)
+        # A linear push is mirrored with a few keys, not one per frame.
+        self.assertLess(len(label["keys"]), 12)
+        self.assertTrue(label.get("linear") and stroke.get("linear"))
+
+    def test_pin_follows_a_sine_eased_move_exactly(self):
+        for frames, shift in ((10, 100), (40, 600)):
+            b, i = self.board()
+            b.move(i, 60, frames, 1395 - shift, 488)
+            b.pin(i, [300, 400], "DIST1", "DIST1", 20, 600)
+            a0, a1 = screen([300, 400], b.items[i], 59), screen([300, 400], b.items[i], 60 + frames)
+            self.assertGreater(abs(a1[0] - a0[0]), 50)
+            self.follows(b, i, [300, 400], 20, 600)
+
+    def test_pin_follows_a_move_during_its_own_slide(self):
+        b, i = self.board()
+        b.move(i, 22, 12, 1295, 488)  # starts inside the pin's slide (frames 20-30)
+        b.pin(i, [300, 400], "DIST1", "DIST1", 20, 600)
+        self.follows(b, i, [300, 400], 20, 600)
+
+    def test_static_strip_adds_no_extra_keys(self):
+        b, i = self.board()
+        b.pin(i, [100, 100], "DIST1", "DIST1", 20, 400)
+        label = next(r for r in self.pins(b) if r["kind"] == "text")
+        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
+        # entry, end of slide, start of exit, last frame
+        self.assertEqual([k[0] for k in label["keys"]], [20, 30, 392, 399])
+        self.assertEqual([k[0] for k in stroke["keys"]], [20, 30, 392, 399])
 
     def test_pin_needs_the_model_box(self):
         b = Board(self.art, "p", 900)
@@ -324,7 +359,7 @@ class SceneAnchorTests(unittest.TestCase):
     def test_pin_in_a_scene_follows_the_pushed_strip(self):
         beats = [{"at": "c1", "big": "Una idea", "pins": [{"anchor": "DIST1", "text": "DIST1"}]}]
         assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
-        score = self.score(beats, assets, poses=True)
+        score = self.score(beats, assets, poses=True, frames=440)
         (strip,) = [r for r in score["items"] if r["kind"] == "model"]
         (label,) = [r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "text"]
         self.assertFalse(overlaps(label["box"], strip["box"]))

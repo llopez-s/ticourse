@@ -6,7 +6,7 @@ from cache import require
 from alignment import norm
 from blocking import bind, perform
 from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop
-from keys import sample
+from keys import ease, sample
 
 TRACKS = {"opo": "REDES Y ENS", "gcti": "INTELIGENCIA · GCTI", "secplus": "SECURITY+"}
 
@@ -21,7 +21,6 @@ PIN_SIZE = 40  # a pin label is never smaller than this
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
 RING_FRAMES, RING_SIZE = 14, 140
-FOLLOW_STEP = 4  # an anchored overlay is keyed at least this often: it reproduces the strip's own easing
 
 
 def luminance(color):
@@ -374,22 +373,53 @@ class Board:
         self.linear(row_index, a, end)
         return row_index
 
+    @staticmethod
+    def anchor_moves(row, px, f0, f1):
+        """(strip key frame, next key frame) segments of the row that overlap [f0, f1] and move the anchor."""
+        from anchors import screen
+
+        keys = [k[0] for k in row.get("keys", [])]
+        found = []
+        for k0, k1 in zip(keys, keys[1:]):
+            if k0 < f1 and k1 > f0:
+                (x0, y0), (x1, y1) = screen(px, row, k0), screen(px, row, k1)
+                if max(abs(x1 - x0), abs(y1 - y0)) > 1e-3:
+                    found.append((k0, k1))
+        return found
+
     def anchor_track(self, row, px, at, end, leaves):
-        """Rigid motion of an anchored overlay: (frame, dx, dy, alpha) keys that follow the anchor on screen."""
+        """Rigid motion of an anchored overlay: (frame, dx, dy, alpha) keys that follow the anchor on screen,
+        and the key frames whose segment must run linear. Where the strip is static there are no extra keys;
+        on its linear segments the overlay mirrors the strip's key frames (and runs linear too); on the
+        others (sine) every frame is keyed from `screen`, since two sine curves on different spans differ."""
         from anchors import screen
 
         base = screen(px, row, at)
         stop = end - 1 - PIN_EXIT if leaves else end - 1
-        frames = {at + PIN_SLIDE, stop, end - 1}
-        frames |= {k[0] for k in row.get("keys", []) if at + PIN_SLIDE < k[0] < stop}
-        # The overlay's keys ease on their own, the strip's over its whole span: dense keys from `screen`
-        # keep the two within a pixel or so, whatever the strip's interpolation is.
-        frames |= set(range(at + PIN_SLIDE, stop, FOLLOW_STEP))
-        track = {at: (0.0, 0.0, 0)}
+        keys = [k[0] for k in row.get("keys", [])]
+        linear = set(row.get("linear", ()))
+        marks = sorted({at, at + PIN_SLIDE, stop, end - 1, *(f for f in keys if at < f < end - 1)})
+        frames, runs = set(marks), set()
+        moving = dict(self.anchor_moves(row, px, at, end - 1))
+        for g0, g1 in zip(marks, marks[1:]):
+            seg = next(((k0, k1) for k0, k1 in moving.items() if k0 <= g0 and g1 <= k1), None)
+            if seg is None:
+                continue
+            if seg[0] in linear:
+                runs.add(g0)
+            else:
+                frames.update(range(g0, g1 + 1))
+
+        def alpha(f):
+            if f < at + PIN_SLIDE:
+                return ease((f - at) / PIN_SLIDE)
+            return 1 - ease((f - stop) / (end - 1 - stop)) if leaves and f > stop else 1
+
+        track = []
         for f in sorted(frames):
             x, y = screen(px, row, f)
-            track[f] = (x - base[0], y - base[1], 0 if leaves and f == end - 1 else 1)
-        return base, [(f, *track[f]) for f in sorted(track)]
+            track.append((f, x - base[0], y - base[1], alpha(f)))
+        return base, track, sorted(runs)
 
     @staticmethod
     def visible(row, late, at, end):
@@ -413,7 +443,7 @@ class Board:
         """The ring, at its final size, stays inside the stage at every frame."""
         from anchors import screen
 
-        for f in range(at, at + RING_FRAMES, 2):
+        for f in sorted({*range(at, at + RING_FRAMES, 2), at + RING_FRAMES - 1}):
             box = self.ring_box(*screen(px, row, f))
             if not (40 <= box[0] and box[2] <= 1880 and 24 <= box[1] and box[3] <= 870):
                 return False
@@ -429,7 +459,7 @@ class Board:
         require(end - at >= need, "Rótulo demasiado breve · " + name)
         self.require_visible(row, late, at, end, name)
         require(row.get("box"), "Falta la caja de la maqueta · " + name)
-        (ax, ay), track = self.anchor_track(row, px, at, end, leaves)
+        (ax, ay), track, runs = self.anchor_track(row, px, at, end, leaves)
         face = self.art.face("Fuerte", PIN_SIZE)
         w, h = round(face.getlength(text) * 1.02), round(PIN_SIZE * 0.52)
         box = row.get("box")
@@ -465,19 +495,23 @@ class Board:
                 break
         require(chosen, "Sin sitio para el rótulo · " + name)
         rect, (x0, y0, x1, y1), enter = chosen
-        keys = [(f, dx, dy + (enter if f == at else 0), alpha) for f, dx, dy, alpha in track]
+        keys = [(f, dx, dy + (enter * (1 - ease((f - at) / PIN_SLIDE)) if f < at + PIN_SLIDE else 0), alpha)
+                for f, dx, dy, alpha in track]  # fmt: skip
         self.text(at, end, round(rect[0]), round((rect[1] + rect[3]) / 2), text, PIN_SIZE, w + 20, WHITE, "Fuerte",
                   minimum=PIN_SIZE, role="pin")  # fmt: skip
         index = len(self.items) - 1
         label = self.items[index]
         self.keyed(index, [[f, label["x"] + dx, label["y"] + dy, 1, alpha] for f, dx, dy, alpha in keys])
+        if runs:
+            label["linear"] = runs
         horizontal = y0 == y1
         length = max(PIN_STROKE, ceil(abs(x1 - x0) if horizontal else abs(y1 - y0)))
         sw, sh = (length, PIN_STROKE) if horizontal else (PIN_STROKE, length)
         path = self.art.texture(shape, sw, sh, CYAN, 0, None, 1)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         self.put("image", at, end, cx, cy, 11, name + " · trazo", path=path, role="pin", grow=0, width=sw,
-                 keys=[[f, round(cx + dx, 2), round(cy + dy, 2), 1, alpha] for f, dx, dy, alpha in keys])  # fmt: skip
+                 keys=[[f, round(cx + dx, 2), round(cy + dy, 2), 1, alpha] for f, dx, dy, alpha in keys],
+                 **({"linear": runs} if runs else {}))  # fmt: skip
         return strip
 
     def ring(self, strip, px, name, at, late=None, color=CYAN):
@@ -489,12 +523,15 @@ class Board:
         require(row["kind"] == "model" and row["a"] <= at and end <= row["b"], "Anillo fuera de la tira · " + name)
         self.require_visible(row, late, at, end, name)
         require(self.ring_fits(row, px, at), "Sin sitio para el anillo · " + name)
-        frames = sorted({at, end - 1, *(k[0] for k in row.get("keys", []) if at < k[0] < end - 1)})
+        # Only two keys on a still strip; every frame when the anchor moves (a ring lasts 14 frames).
+        frames = [at, end - 1]
+        if self.anchor_moves(row, px, at, end - 1):
+            frames = list(range(at, end))
         keys = []
         for f in frames:
-            t = (f - at) / (RING_FRAMES - 1)
+            e = ease((f - at) / (RING_FRAMES - 1))
             x, y = screen(px, row, f)
-            keys.append([f, round(x, 2), round(y, 2), round(0.3 + 0.7 * t, 4), round(1 - t, 4)])
+            keys.append([f, round(x, 2), round(y, 2), round(0.3 + 0.7 * e, 4), round(1 - e, 4)])
         path = self.art.texture(shape, RING_SIZE, RING_SIZE, None, RING_SIZE // 2, color, 5)
         self.put("image", at, end, keys[0][1], keys[0][2], 12, name + " · anillo", path=path, role="ring", grow=0,
                  width=RING_SIZE, keys=keys)  # fmt: skip
