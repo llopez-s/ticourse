@@ -64,8 +64,9 @@ class MixIntegrationTests(test_mix.MixTests):
             (self.home / "sfx" / (n + ".mp3")).write_bytes(n.encode())
         self.tl["cues"] = {"m": 50}
         self.job.cfg = {"sfx": {"m": "check"}}
-        atomic(self.home / "montaje.json", specs(scene([("ding", 300, "anillo"), ("whoosh", 60, "cambio")])))
-        self.tl["scenes"] = [{"from": 0}]
+        montage = {**scene([("ding", 300, "anillo"), ("whoosh", 60, "cambio")]), "id": "s1"}
+        atomic(self.home / "montaje.json", specs(montage))
+        self.tl["scenes"] = [{"id": "s1", "from": 0}]  # mix matches montage scenes by id (C6)
         self.seen = []
         real = self.processor.effects.side_effect
 
