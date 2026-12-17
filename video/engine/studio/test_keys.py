@@ -55,6 +55,21 @@ class KeysTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Interpolación incompleta"):
             compressed(score, [f for f in frames if f != 15], {})
 
+    def test_validate_rejects_midway_overflow(self):
+        from layout import validate
+
+        def scene(mid):
+            label = dict(
+                kind="text", a=0, b=40, name="t", text="t", size=40, color="#FFFFFF", paper="#000000",
+                box=[100, 480, 300, 520], x=100, y=500, ch=30, role="label",
+                keys=[[10, 100, 500, 1, 1], [20, 100, mid, 1, 1], [30, 100, 500, 1, 1]],
+            )  # fmt: skip
+            return dict(id="k", duration=40, items=[label], questions=[], markers={}, beats=[])
+
+        validate(scene(520))
+        with self.assertRaisesRegex(ValueError, "Recorte o invasión de subtítulos"):
+            validate(scene(900))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,7 +25,55 @@ def overlaps(a, b):
     return a[0] < b[2] and a[1] < b[3] and b[0] < a[2] and b[1] < a[3]
 
 
-def validate(scene):
+def stillness(score):
+    """Spans between visible changes. Questions (from to answerAt) and `still` scenes are exempt."""
+    from compact import changes  # lazy: compact pulls in the render stack
+
+    n = score["duration"]
+    # The progress strip grows through the whole scene and would hide every real still.
+    rows = [r for r in score["items"] if r.get("role") != "progress"]
+    exempt = [[0, n]] if score.get("still") else [[q["from"], q["answerAt"]] for q in score["questions"]]
+    points = sorted({*changes({**score, "items": rows}), n, *(f for span in exempt for f in span)})
+    gaps, warnings = [], []
+    for a, b in zip(points, points[1:]):
+        if any(lo <= a and b <= hi for lo, hi in exempt):
+            continue
+        if b - a > 300:
+            gaps.append([a, b])
+        elif b - a >= 240:
+            warnings.append([a, b])
+    return dict(gaps=gaps, warnings=warnings, exempt=exempt)
+
+
+def check_motion(scene):
+    """Version 2 only: nothing moves during a question, and a model never covers a label."""
+    from keys import keyed_frames
+
+    rows = scene["items"]
+    for quiz in scene["questions"]:
+        lo, hi = quiz["from"], quiz["answerAt"]
+        for row in rows:
+            if row.get("role") in ("count", "timer", "progress") or row["a"] >= hi or row["b"] <= lo:
+                continue
+            span = keyed_frames(row)
+            moves = bool(span) and span.start < hi and span.stop > lo
+            moves = moves or row.get("role") in ("pin", "ring")
+            poses = row.get("frames") or []
+            moves = moves or any(
+                lo < row["a"] + i < hi and f != poses[i - 1] for i, f in enumerate(poses) if i
+            )
+            require(not moves, "Movimiento durante la pregunta · " + row["name"])
+    labels = [r for r in rows if r["kind"] == "text"]
+    for row in rows:
+        if row["kind"] == "model" and row.get("box"):
+            for text in labels:
+                if text["a"] < row["b"] and text["b"] > row["a"] and overlaps(row["box"], text["box"]):
+                    raise ValueError(f"La maqueta tapa un rótulo · {text['text']}")
+
+
+def validate(scene, version=None):
+    if version is None:
+        version = scene.get("version", 1)
     rows = scene["items"]
     shown = []
     for item in rows:
@@ -39,6 +87,16 @@ def validate(scene):
             item["size"] >= 32 and (not item.get("keyData") or item["size"] >= 48), "Texto pequeño · " + label
         )
         require(40 <= x < u <= 1880 and 24 <= y < v <= 870, "Recorte o invasión de subtítulos · " + label)
+        if item.get("keys"):
+            from keys import keyed_frames, sample
+
+            for f in keyed_frames(item):
+                sx, sy = sample(item, f)[:2]
+                dx, dy = sx - item["x"], sy - item["y"]
+                require(
+                    40 <= x + dx < u + dx <= 1880 and 24 <= y + dy < v + dy <= 870,
+                    "Recorte o invasión de subtítulos · " + label,
+                )
         require(contrast(item["color"], item["paper"]) >= 4.5, "Contraste insuficiente · " + label)
         for other in shown:
             if other["b"] > a and other["a"] < b and overlaps(item["box"], other["box"]):
@@ -77,6 +135,11 @@ def validate(scene):
             == [(f, min(answer, f + 30), str((answer - f + 29) // 30)) for f in range(count, answer, 30)],
             "Contador incompleto",
         )
+    if version >= 2:
+        require(not scene.get("still") or scene.get("stillWhy"), "Falta el motivo de la quietud")
+        check_motion(scene)
+        still = stillness(scene)
+        require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
     return scene
 
 
@@ -549,7 +612,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         earlier.append(data)
     if version >= 2:
         board.data["version"] = 2
-    return validate(board.data)
+    # Version 2 motion controls run in frames.schedule, once default motion exists (later tasks).
+    return validate(board.data, 1)
 
 
 def composition(job, tl, assets):

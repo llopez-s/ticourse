@@ -1,6 +1,19 @@
 """Model geometry and pose cache isolated from everything on the timeline."""
 
+from functools import lru_cache
+
 from cache import Cache, HERE, atomic, key, load, require
+
+
+@lru_cache(maxsize=None)
+def opaque_box(path):
+    """Bounding box (x0, y0, x1, y1) of pixels with alpha > 16, in image pixels; None if fully transparent."""
+    from PIL import Image
+
+    with Image.open(path) as image:
+        alpha = image.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 16 else 0)
+    return alpha.getbbox()
+
 
 MODELS = load(HERE / "library.json")["actions"]
 # A receipt key binds the exact geometry, settings, options and Blender build.

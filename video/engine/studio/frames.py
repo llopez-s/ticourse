@@ -17,7 +17,7 @@ def schedule(specs, tl):
     actions = []
     quizzes = []
     for score, source in zip(specs["scenes"], tl["scenes"], strict=True):
-        validate(score)
+        validate(score, score.get("version", 1))
         base = source["from"]
         require(
             score["id"] == source["id"] and score["duration"] == source["durationInFrames"],
