@@ -29,6 +29,7 @@ en la ficha qué cambia en la voz, el fondo y los efectos.
 | Pico de memoria y almacenamiento, reutilización y correcciones | |
 | Alertas de voz revisadas, comparación a igual sonoridad y dispositivo de escucha | |
 | Fotogramas de lectura, pausas, capítulos y reapertura del editable y del visor | |
+| Quietud: % quieto, tramo más largo, composiciones distintas, frente a NTP 43 % / 14,3 s | |
 
 ## Antes de producir
 

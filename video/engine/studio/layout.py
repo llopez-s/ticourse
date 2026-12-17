@@ -25,7 +25,56 @@ def overlaps(a, b):
     return a[0] < b[2] and a[1] < b[3] and b[0] < a[2] and b[1] < a[3]
 
 
-def validate(scene):
+def stillness(score):
+    """Spans between visible changes. Questions (from to answerAt) and `still` beats are exempt."""
+    from compact import changes  # lazy: compact pulls in the render stack
+
+    n = score["duration"]
+    # The progress strip grows through the whole scene and would hide every real still.
+    rows = [r for r in score["items"] if r.get("role") != "progress"]
+    exempt = [[q["from"], q["answerAt"]] for q in score["questions"]]
+    exempt += [[beat["a"], beat["b"]] for beat in score["beats"] if beat.get("still")]
+    points = sorted({*changes({**score, "items": rows}), n, *(f for span in exempt for f in span)})
+    gaps, warnings = [], []
+    for a, b in zip(points, points[1:]):
+        if any(lo <= a and b <= hi for lo, hi in exempt):
+            continue
+        if b - a > 300:
+            gaps.append([a, b])
+        elif b - a >= 240:
+            warnings.append([a, b])
+    return dict(gaps=gaps, warnings=warnings, exempt=exempt)
+
+
+def check_motion(scene):
+    """Version 2 only: nothing moves during a question, and a model never covers a label."""
+    from keys import keyed_frames
+
+    rows = scene["items"]
+    for quiz in scene["questions"]:
+        lo, hi = quiz["from"], quiz["answerAt"]
+        for row in rows:
+            if row.get("role") in ("count", "timer", "progress") or row["a"] >= hi or row["b"] <= lo:
+                continue
+            span = keyed_frames(row)
+            moves = bool(span) and span.start < hi and span.stop > lo
+            moves = moves or row.get("role") in ("pin", "ring")
+            poses = row.get("frames") or []
+            moves = moves or any(
+                lo < row["a"] + i < hi and f != poses[i - 1] for i, f in enumerate(poses) if i
+            )
+            require(not moves, "Movimiento durante la pregunta · " + row["name"])
+    labels = [r for r in rows if r["kind"] == "text"]
+    for row in rows:
+        if row["kind"] == "model" and row.get("box"):
+            for text in labels:
+                if text["a"] < row["b"] and text["b"] > row["a"] and overlaps(row["box"], text["box"]):
+                    raise ValueError(f"La maqueta tapa un rótulo · {text['text']}")
+
+
+def validate(scene, version=None):
+    if version is None:
+        version = scene.get("version", 1)
     rows = scene["items"]
     shown = []
     for item in rows:
@@ -39,6 +88,16 @@ def validate(scene):
             item["size"] >= 32 and (not item.get("keyData") or item["size"] >= 48), "Texto pequeño · " + label
         )
         require(40 <= x < u <= 1880 and 24 <= y < v <= 870, "Recorte o invasión de subtítulos · " + label)
+        if item.get("keys"):
+            from keys import keyed_frames, sample
+
+            for f in keyed_frames(item):
+                sx, sy = sample(item, f)[:2]
+                dx, dy = sx - item["x"], sy - item["y"]
+                require(
+                    40 <= x + dx < u + dx <= 1880 and 24 <= y + dy < v + dy <= 870,
+                    "Recorte o invasión de subtítulos · " + label,
+                )
         require(contrast(item["color"], item["paper"]) >= 4.5, "Contraste insuficiente · " + label)
         for other in shown:
             if other["b"] > a and other["a"] < b and overlaps(item["box"], other["box"]):
@@ -77,6 +136,12 @@ def validate(scene):
             == [(f, min(answer, f + 30), str((answer - f + 29) // 30)) for f in range(count, answer, 30)],
             "Contador incompleto",
         )
+    if version >= 2:
+        for beat in scene["beats"]:
+            require(not beat.get("still") or beat.get("stillWhy"), "Falta el motivo de la quietud")
+        check_motion(scene)
+        still = stillness(scene)
+        require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
     return scene
 
 
@@ -88,6 +153,17 @@ class Board:
         self.data = dict(id=name, duration=duration, items=self.items, questions=[], markers={}, beats=[])
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
+        keys = cfg.get("keys")
+        if "keys" in cfg and not keys:
+            del cfg["keys"]  # a row without keys must serialize exactly as before
+        if keys:
+            require(not cfg.get("grow"), "Claves incompatibles con crecimiento · " + name)
+            frames = [k[0] for k in keys]
+            require(
+                all(len(k) == 5 for k in keys) and all(u < v for u, v in zip(frames, frames[1:])),
+                "Claves desordenadas · " + name,
+            )
+            require(a <= frames[0] and frames[-1] < b, "Claves fuera de la tira · " + name)
         # Blender moves colliding strips silently. Resolve them before writing the .blend.
         ch = channel
         while any(row["ch"] == ch and row["a"] < b and row["b"] > a for row in self.items):
@@ -386,7 +462,7 @@ def time_of(data, field, marks, takes, segments, offset):
     raise ValueError(f"No se encuentra {data[field]} desde {cue}")
 
 
-def scene_score(artwork, sc, tl, assets, track, order):
+def scene_score(artwork, sc, tl, assets, track, order, version=1):
     art = sc["art"]
     uid = sc["id"]
     takes = sc["takes"]
@@ -483,11 +559,13 @@ def scene_score(artwork, sc, tl, assets, track, order):
         )
         board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         board.explain(a, b, data, earlier, result_at, exam)
-        board.data["beats"].append(
-            dict(
-                a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
-            )
+        entry = dict(
+            a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
         )
+        for field in ("still", "stillWhy"):  # only when authored: version 1 output must not change
+            if field in data:
+                entry[field] = data[field]
+        board.data["beats"].append(entry)
         previous = current
         current = data.get("modelId", current)
         if current != previous:
@@ -536,7 +614,12 @@ def scene_score(artwork, sc, tl, assets, track, order):
                 key=True,
             )
         earlier.append(data)
-    return validate(board.data)
+    if version >= 2:
+        board.data["version"] = 2
+    # INTERIM: version 2 scores are validated here as version 1 because default motion does not exist yet
+    # (the stillness check would reject every v2 scene). The v2 controls already run in frames.schedule;
+    # Task 5 switches this call to the real version.
+    return validate(board.data, 1)
 
 
 def composition(job, tl, assets):
@@ -546,7 +629,8 @@ def composition(job, tl, assets):
     artwork = Artwork(job)
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
-    scores = [scene_score(artwork, s, tl, assets, track, order) for s in job.scenes]
+    version = job.cfg.get("designVersion", 1)
+    scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())

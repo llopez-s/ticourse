@@ -5,6 +5,7 @@ import sys
 from collections import defaultdict
 from cache import atomic, require
 from layout import validate
+import stillness
 from motion import Motion, runs
 from resources import child_flags
 
@@ -17,7 +18,7 @@ def schedule(specs, tl):
     actions = []
     quizzes = []
     for score, source in zip(specs["scenes"], tl["scenes"], strict=True):
-        validate(score)
+        validate(score, score.get("version", 1))
         base = source["from"]
         require(
             score["id"] == source["id"] and score["duration"] == source["durationInFrames"],
@@ -207,6 +208,8 @@ def review(job, master, tl, specs, proof):
         minInk480=min(x["height"] for x in widths),
         minContrastDelta=min(x["delta"] for x in widths),
         framesCompared=comparisons,
+        # Stillness is a warning, never a failure: stillness.report catches its own errors.
+        stillness=stillness.report(job.tools["ffmpeg"], master, tl, specs, job.logs / "quietud"),
     )
     atomic(job.logs / "imagen.json", report)
     return report
