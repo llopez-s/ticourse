@@ -96,7 +96,7 @@
     {
       "id": "s03-05",
       "scene": "s03-niveles",
-      "text": "<warm> {none}Y hay una cuarta salida. Las tablas salariales ya son públicas, así que, si se filtran, no pasa nada. {nolevel}Esa dimensión no se ve afectada, y entonces no lleva ningún nivel.",
+      "text": "<warm> {none}Y hay una cuarta salida. Las tablas salariales ya son públicas, así que, si se filtran, no pasa nada. {nolevel}Su confidencialidad no se ve afectada, y entonces no lleva ningún nivel.",
       "pauseAfterMs": 400
     },
     {
@@ -151,13 +151,13 @@
     {
       "id": "s05-02",
       "scene": "s05-regla",
-      "text": "<steady> {table}Nóminas trata dos informaciones y presta dos servicios, cada uno con sus valoraciones. {max}Primer paso, en cada dimensión te quedas con el nivel más alto.",
+      "text": "<steady> {table}El de nóminas trata dos informaciones y presta dos servicios, cada uno con sus valoraciones. {max}Primer paso, en cada dimensión te quedas con el nivel más alto.",
       "pauseAfterMs": 300
     },
     {
       "id": "s05-03",
       "scene": "s05-regla",
-      "text": "<firm> {nomean}Ni se hace la media ni se cuentan votos. Con que una sola información o un solo servicio esté en medio, esa dimensión ya no baja de medio.",
+      "text": "<firm> {nomean}Ni se hace la media ni se cuentan votos. Con que una sola información o un solo servicio tenga nivel medio, esa dimensión ya no baja de medio.",
       "pauseAfterMs": 300
     },
     {
@@ -173,7 +173,7 @@
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "En cada dimensión, el mayor. Una sola marca la categoría",
+        "text": "El mayor de cada dimensión. Basta una para la categoría",
         "at": "basic",
         "holdSec": 5
       }
@@ -181,7 +181,7 @@
     {
       "id": "s05-06",
       "scene": "s05-regla",
-      "text": "<steady> {result}En nóminas hay tres dimensiones en medio y ninguna en alto. Así que el sistema es de categoría media.",
+      "text": "<steady> {result}En nóminas hay tres dimensiones en nivel medio y ninguna en alto. Así que el sistema es de categoría media.",
       "pauseAfterMs": 300
     },
     {
@@ -199,7 +199,7 @@
     {
       "id": "s06-01",
       "scene": "s06-p2",
-      "text": "<curious> {q2}Ahora, vocabulario. La web informativa no tiene nivel de confidencialidad, porque todo es público, y lo demás está en bajo. ¿Cuál de estas frases es correcta?",
+      "text": "<curious> {q2}Ahora, vocabulario. La web informativa no tiene nivel de confidencialidad, porque todo es público, y la integridad, la autenticidad y la disponibilidad están en bajo. ¿Cuál de estas frases es correcta?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -242,7 +242,7 @@
     {
       "id": "s07-01",
       "scene": "s07-quien",
-      "text": "<clear> {who}Hasta aquí, el método. Ahora, quién hace cada paso, que lo reparte el artículo cuarenta y uno.",
+      "text": "<clear> {who}Hasta aquí, el método. Ahora, quién valora y quién decide, que lo reparte el artículo cuarenta y uno.",
       "pauseAfterMs": 250
     },
     {
@@ -315,7 +315,7 @@
     {
       "id": "s09-01",
       "scene": "s09-revision",
-      "text": "<clear> {date}Una vez decidida, la categoría no es para siempre. Hay que volver a mirarla cada año, {change}o antes, si cambia algo importante de lo que la decidió.",
+      "text": "<clear> {date}Una vez decidida, la categoría no es para siempre. Hay que volver a mirarla cada año, {change}o antes, si cambia algo importante de lo que se tuvo en cuenta.",
       "pauseAfterMs": 300
     },
     {
@@ -350,7 +350,7 @@
           "Pasa a ALTA en la próxima auditoría, que es cuando se revisa",
           "Sigue en MEDIA, porque el resto de informaciones y servicios no cambia",
           "Sigue en MEDIA hasta la revisión de cada año",
-          "Hay que revisarla ya, y pasa a ALTA"
+          "Hay que revisarla ya, y pasa a ALTA por la confidencialidad"
         ],
         "answer": 3,
         "trap": 2,
@@ -431,7 +431,7 @@
     {
       "id": "s12-02",
       "scene": "s12-p5",
-      "text": "<confident> {ok-5}Un conjunto de medidas para una categoría concreta, pensado para unas entidades o un sector. Lo valida y lo publica el organismo que tienes en pantalla.",
+      "text": "<confident> {ok-5}Un conjunto de medidas para una categoría concreta, pensado para unas entidades o un sector. Lo valida y lo publica el Centro Criptológico Nacional.",
       "pauseAfterMs": 400
     },
     {
@@ -461,7 +461,7 @@
     {
       "id": "s13-03",
       "scene": "s13-cierre",
-      "text": "<steady> {rule-4}La categoría se revisa cada año, o antes si hay un cambio significativo. {rule-5}Y valoran los responsables, y el de la seguridad decide la categoría y firma la declaración.",
+      "text": "<steady> {rule-4}La categoría se revisa cada año, o antes si hay un cambio significativo. {rule-5}Valoran los responsables de la información y de los servicios, y el de la seguridad decide la categoría y firma la declaración.",
       "pauseAfterMs": 300
     },
     {

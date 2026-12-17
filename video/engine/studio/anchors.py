@@ -24,16 +24,33 @@ def literal(name, variable, root=HERE):
     return None
 
 
-def read_anchors(name, root=HERE):
-    found = literal(name, "ANCHORS", root)
-    function = literal(name, "ANCHORS_FN", root) if found is None else None
-    if function is not None:
-        # Pure layout functions live in maquetas.puntos; the maquette module itself needs Blender.
-        # `maquetas` resolves from the engine dir (studio/) being on sys.path, as for `cache` and `keys`.
-        from maquetas import puntos
+def anchor_function(name, root=HERE):
+    """The pure layout function named by ANCHORS_FN, or None when the miniature declares a literal."""
+    if literal(name, "ANCHORS", root) is not None:
+        return None
+    function = literal(name, "ANCHORS_FN", root)
+    if function is None:
+        return None
+    # Pure layout functions live in maquetas.puntos; the maquette module itself needs Blender.
+    # `maquetas` resolves from the engine dir (studio/) being on sys.path, as for `cache` and `keys`.
+    from maquetas import puntos
 
-        require(isinstance(function, str) and callable(getattr(puntos, function, None)), "Falta la función de anclas · " + name)
-        found = getattr(puntos, function)(1)
+    require(isinstance(function, str) and callable(getattr(puntos, function, None)), "Falta la función de anclas · " + name)
+    return getattr(puntos, function)
+
+
+def takes_options(function):
+    """A layout function with a second parameter receives the model's options (`units`, for instance)."""
+    import inspect
+
+    return function is not None and len(inspect.signature(function).parameters) >= 2
+
+
+def read_anchors(name, root=HERE, options=None):
+    found = literal(name, "ANCHORS", root)
+    function = anchor_function(name, root) if found is None else None
+    if function is not None:
+        found = function(1, dict(options or {})) if takes_options(function) else function(1)
     found = found or {}
     return {key: tuple(float(v) for v in point) for key, point in found.items()}
 
@@ -67,9 +84,13 @@ def project(point, camera, options, size=POSE):
 def checked(name, options, library=None, root=HERE):
     """Projected anchors of one model, after checking its literal against the library names."""
     library = load(HERE / "library.json").get("anchors", {}) if library is None else library
-    found = read_anchors(name, root)
+    found = read_anchors(name, root, options)
+    listed = set(library.get(name, []))
+    # A layout that depends on the options (how many servers) may show fewer anchors than the library,
+    # which lists them all; any other miniature must match it exactly.
+    partial = takes_options(anchor_function(name, root))
     require(
-        sorted(found) == sorted(library.get(name, [])),
+        bool(found) == bool(listed) and (set(found) <= listed if partial else set(found) == listed),
         "Las anclas de la maqueta difieren de la biblioteca · " + name,
     )
     camera = read_camera(name, root)

@@ -32,13 +32,13 @@
     {
       "id": "s01-03",
       "scene": "s01-hook",
-      "text": "<engaging> {promise}Te enseño qué dirección conoce el vecino, a quién le toca y por dónde vuelve la respuesta.",
+      "text": "<engaging> {promise}Te enseño qué dirección conoce el cliente, a quién le toca y por dónde vuelve la respuesta.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-vip",
-      "text": "<clear> {vip}El vecino no ve las direcciones de los servidores. Se conecta a una del servicio, no de una máquina. {vipname}Es la IP virtual.",
+      "text": "<clear> {vip}Quien se conecta no ve las direcciones de los servidores. Llega a una del servicio, no de una máquina. {vipname}Es la IP virtual.",
       "pauseAfterMs": 250
     },
     {
@@ -50,13 +50,13 @@
     {
       "id": "s02-03",
       "scene": "s02-vip",
-      "text": "<steady> {pool}Esas personas son los miembros, y juntas, el grupo. {arcedo}En el Consorcio, la IP virtual es de una pareja de balanceadores, y la web tiene dos servidores detrás.",
+      "text": "<steady> {pool}Esas personas son los miembros, y juntas, el grupo. {arcedo}En el Consorcio, el encaminador le pasa la web a esa IP virtual, de una pareja de balanceadores con dos servidores detrás.",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-04",
       "scene": "s02-vip",
-      "text": "<engaging> {weight}Cada miembro lleva un peso, su parte frente a los demás. Con pesos tres y uno, el primero se lleva tres de cada cuatro.",
+      "text": "<engaging> {weight}Cada miembro lleva un peso, su parte frente a los demás. En otra red, con pesos tres y uno, el primero se lleva tres de cada cuatro.",
       "pauseAfterMs": 300
     },
     {
@@ -68,7 +68,7 @@
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Un grupo que reparte según el peso. A pesa tres, B pesa uno, y C es de reserva. Se cae B. ¿Cómo se reparten ahora las conexiones nuevas?",
+      "text": "<intrigued> {q1}Un grupo con pesos. El A pesa tres, el B pesa uno, y el C es de reserva. Se cae el B. ¿Cómo se reparten las conexiones nuevas?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -93,13 +93,13 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Todas a A. C sigue esperando, porque A está en pie.",
+      "text": "<confident> {ok-1}Todas al A. El C sigue esperando, porque el A está en pie.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}La tentación es darle a C la parte de B. Pero la reserva no cubre a uno, cubre a todos. {rule-a}Entra cuando ya no queda nadie.",
+      "text": "<firm> {trap-1}La tentación es darle al C la parte del B. Pero la reserva no sustituye a un miembro, sustituye al grupo entero. {rule-a}Entra cuando ya no queda nadie.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
@@ -147,18 +147,18 @@
     {
       "id": "s04-06",
       "scene": "s04-algoritmos",
-      "text": "<calm> {first}Alguno hace lo contrario, llenar un servidor antes de pasar al siguiente. {default}Y el de por defecto cambia con el producto, y hasta con la versión.",
+      "text": "<calm> {first}Y alguno, en vez de repartir, llena un servidor antes de pasar al siguiente. {default}Y el de por defecto cambia con el producto, y hasta con la versión.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, a contar conexiones. Cuatro servidores, cien conexiones como máximo cada uno, y el algoritmo que llena primero. Hay ciento cincuenta abiertas a la vez. ¿Cuántos servidores atienden?",
+      "text": "<curious> {q2}Ahora, a contar. Cuatro servidores, cien conexiones como máximo cada uno, y un algoritmo que llena uno antes de pasar al siguiente. Hay ciento cincuenta abiertas. ¿Cuántos servidores tienen alguna?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Balanceo",
-        "scenario": "En otra red, 4 servidores reparten como el first de HAProxy: llenan uno antes de pasar al siguiente. Máximo 100 conexiones cada uno.",
+        "scenario": "En otra red, un balanceador usa el first de HAProxy con 4 servidores: llena uno antes de pasar al siguiente. Máximo 100 conexiones cada uno.",
         "q": "Partiendo de cero, se abren 150 conexiones y siguen abiertas. ¿Cuántos servidores atienden alguna?",
         "options": [
           "Uno, y las otras 50 esperan en cola",
@@ -232,7 +232,7 @@
     {
       "id": "s06-06",
       "scene": "s06-modos",
-      "text": "<thoughtful> {snat-cost}Pero pierde la dirección del cliente. {snat-name}Es el NAT de origen. Un proxy completo, para el servidor, es igual.",
+      "text": "<thoughtful> {snat-cost}Pero pierde la dirección del cliente. {snat-name}Es el NAT de origen. Un proxy completo abre su propia conexión, y el servidor lo ve igual.",
       "pauseAfterMs": 300
     },
     {
@@ -250,13 +250,13 @@
     {
       "id": "s06-09",
       "scene": "s06-modos",
-      "text": "<steady> {loop}Para eso, cada servidor tiene la IP virtual configurada, por ejemplo en su interfaz de bucle local. {dsr-name}Es el retorno directo.",
+      "text": "<steady> {loop}Para eso, cada servidor tiene también la IP virtual, por ejemplo en su interfaz de bucle local. {dsr-name}Es el retorno directo.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Queda una, de descargas. Un servicio recibe peticiones pequeñas y devuelve respuestas enormes, y su balanceador va al límite. ¿Qué forma de reenviar le quita más peso?",
+      "text": "<intrigued> {q3}Queda una, de descargas. Un servicio recibe peticiones pequeñas y devuelve respuestas enormes, y su balanceador va al límite. ¿Qué forma de reenviar le quita más tráfico?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -271,7 +271,7 @@
         ],
         "answer": 3,
         "trap": 0,
-        "why": "Las respuestas, que son lo que pesa, van del servidor al cliente sin pasar por él",
+        "why": "Las respuestas, que son lo que más ocupa, van del servidor al cliente sin pasar por él",
         "trapWhy": "El servidor ve al cliente, pero su respuesta tiene que volver por el balanceador",
         "countdownMs": 5000,
         "revealAt": "ok-3",
@@ -281,7 +281,7 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}El retorno directo. Las respuestas, que es lo que pesa, van del servidor al cliente sin tocar el balanceador.",
+      "text": "<confident> {ok-3}El retorno directo. Las respuestas, que son lo que más ocupa, van del servidor al cliente sin tocar el balanceador.",
       "pauseAfterMs": 400
     },
     {

@@ -156,8 +156,8 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   `connect`. `lift` usa `up`, `fault` y `recover`. `switches` anima `lever`. El plano puede cambiar de
   maqueta en un paso. `firstPose` elige el inicio y `actionCues` ordena esperas antes de poses concretas.
   Se conserva cada fotograma en movimiento. El motor se detiene si falta tiempo para completar la acción.
-- `options` permite ajustar `width`, `angle`, `elevation` y `scale` de la maqueta. `network` y `switches`
-  aceptan `units` para el servidor. `scale` dentro de un paso cambia el tamaño en el montaje. Comprueba
+- `options` permite ajustar `width`, `angle`, `elevation` y `scale` de la maqueta. `network`, `switches` y `balanceo`
+  aceptan `units` para el servidor (`balanceo`, de 2 a 4). `scale` dentro de un paso cambia el tamaño en el montaje. Comprueba
   el encuadre tras cada cambio. Las cámaras personalizadas usan el cuadro completo.
 - Las preguntas de cuatro opciones, tarjetas de examen, pausas de reflexión y mensajes simulados se derivan
   del guion. Para dos propuestas puedes resumir el escenario con `prompt`, `ask` y `proposals`. El bloque
@@ -183,7 +183,9 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   Para que las etiquetas 2D se anclen, declara en el módulo un literal `ANCHORS = {"nombre": (x, y, z)}` con los
   puntos de la pose de reposo (o `ANCHORS_FN = "nombre_de_funcion"`, una función pura de
   [puntos.py](../studio/maquetas/puntos.py) que devuelve ese diccionario, como `sede` y `perimetro`). El estudio los lee
-  del código fuente y los proyecta sobre la pose sin abrir Blender. Usa el nombre de una acción (`fault`, `unlock`) para
+  del código fuente y los proyecta sobre la pose sin abrir Blender. Si la función acepta un segundo argumento,
+  recibe las `options` de la maqueta (así `balanceo` coloca de 2 a 4 servidores con `units`) y puede devolver
+  menos anclas de las que lista la biblioteca, nunca otras. Usa el nombre de una acción (`fault`, `unlock`) para
   que el anillo automático se ponga donde ocurre, y `foco` para el punto hacia el que se acerca el plano.
 
 ### Versión 2: movimiento 2D
