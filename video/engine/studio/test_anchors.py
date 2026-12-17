@@ -1,9 +1,18 @@
 """Anchors: 3D points projected to the pose image without Blender, and then to the screen."""
 
+import tempfile
 import unittest
 from math import cos, radians, sin
+from pathlib import Path
+from types import SimpleNamespace
+
+from PIL import Image
 
 from anchors import checked, project, read_anchors, read_camera, screen
+from cache import HERE, Cache
+from graphics import Artwork
+from keys import sample
+from layout import Board, check_motion, late_pose, overlaps, scene_score
 
 CAMERA = (7.9, 1.75, 24, 15)
 
@@ -135,6 +144,250 @@ class PureAnchorsTests(unittest.TestCase):
                 with self.assertRaises(ValueError) as caught:
                     read_anchors("falsa", Path(tmp))
                 self.assertEqual(str(caught.exception), "Falta la función de anclas · falsa")
+
+
+
+class PinRingTests(unittest.TestCase):
+    """Pins and rings over a model strip (version 2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = Path(tmp.name)
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.pose = cls.tmp / "pose.png"
+        image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
+        image.paste((200, 200, 200, 255), (0, 100, 1120, 924))
+        image.save(cls.pose)
+
+    def board(self, box=(964, 100, 1826, 880)):
+        b = Board(self.art, "p", 900)
+        i = b.model(0, 900, "network", [1], box=list(box))
+        return b, i
+
+    def pins(self, b):
+        return [r for r in b.items if r.get("role") == "pin"]
+
+    def test_pin_label_outside_opaque_box(self):
+        b, i = self.board()
+        b.text(0, 900, 105, 407, "Una idea", 90, 807)
+        b.pin(i, [400, 400], "DIST1", "Distribución uno", 20, 400)
+        label = next(r for r in self.pins(b) if r["kind"] == "text")
+        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
+        self.assertGreaterEqual(label["size"], 40)
+        self.assertFalse(overlaps(label["box"], b.items[i]["box"]))
+        self.assertFalse(overlaps(label["box"], b.items[1]["box"]))
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            self.assertEqual(min(image.size), 3)
+        # It enters and leaves with keys on x/y/alpha only.
+        self.assertEqual({k[3] for k in label["keys"]}, {1})
+        self.assertEqual((label["keys"][0][4], label["keys"][-1][4]), (0, 0))
+        check_motion(b.data)
+
+    def gap_to_stroke(self, stroke, point, f):
+        """Perpendicular distance from a point to the stroke's centre line (a segment) at frame f."""
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            w, h = image.size
+        cx, cy, _, _ = sample(stroke, f)
+        dx, dy = (w / 2, 0) if w > h else (0, h / 2)
+        (x0, y0), (x1, y1) = (cx - dx, cy - dy), (cx + dx, cy + dy)
+        t = ((point[0] - x0) * (x1 - x0) + (point[1] - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2)
+        t = min(1, max(0, t))
+        return ((point[0] - x0 - t * (x1 - x0)) ** 2 + (point[1] - y0 - t * (y1 - y0)) ** 2) ** 0.5
+
+    def follows(self, b, i, anchor, at, end):
+        label = next(r for r in self.pins(b) if r["kind"] == "text")
+        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
+        lx0, ly0 = sample(label, at + 10)[:2]
+        sx0, sy0 = sample(stroke, at + 10)[:2]
+        worst = 0
+        for f in range(at + 10, end):  # from the end of the slide to the last frame of the pin
+            point = screen(anchor, b.items[i], f)
+            worst = max(worst, self.gap_to_stroke(stroke, point, f))
+            lx, ly = sample(label, f)[:2]
+            sx, sy = sample(stroke, f)[:2]
+            self.assertAlmostEqual(lx - lx0, sx - sx0, delta=1.5, msg=f)
+            self.assertAlmostEqual(ly - ly0, sy - sy0, delta=1.5, msg=f)
+        self.assertLessEqual(worst, 1.5)
+        return label, stroke
+
+    def test_stroke_is_a_three_pixel_image_that_meets_the_anchor_at_every_frame(self):
+        b, i = self.board()
+        b.push(i, 0, 900, focus=(1000, 900))  # far from the anchor, so the anchor really moves
+        b.pin(i, [100, 100], "DIST1", "DIST1", 20, 600)
+        moved = {screen([100, 100], b.items[i], f) for f in (30, 300, 590)}
+        self.assertGreater(max(p[0] for p in moved) - min(p[0] for p in moved), 5)
+        label, stroke = self.follows(b, i, [100, 100], 20, 600)
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            self.assertEqual(min(image.size), 3)
+        # A linear push is mirrored with a few keys, not one per frame.
+        self.assertLess(len(label["keys"]), 12)
+        self.assertTrue(label.get("linear") and stroke.get("linear"))
+
+    def test_pin_follows_a_sine_eased_move_exactly(self):
+        for frames, shift in ((10, 100), (40, 600)):
+            b, i = self.board()
+            b.move(i, 60, frames, 1395 - shift, 488)
+            b.pin(i, [300, 400], "DIST1", "DIST1", 20, 600)
+            a0, a1 = screen([300, 400], b.items[i], 59), screen([300, 400], b.items[i], 60 + frames)
+            self.assertGreater(abs(a1[0] - a0[0]), 50)
+            self.follows(b, i, [300, 400], 20, 600)
+
+    def test_pin_follows_a_move_during_its_own_slide(self):
+        b, i = self.board()
+        b.move(i, 22, 12, 1295, 488)  # starts inside the pin's slide (frames 20-30)
+        b.pin(i, [300, 400], "DIST1", "DIST1", 20, 600)
+        self.follows(b, i, [300, 400], 20, 600)
+
+    def test_static_strip_adds_no_extra_keys(self):
+        b, i = self.board()
+        b.pin(i, [100, 100], "DIST1", "DIST1", 20, 400)
+        label = next(r for r in self.pins(b) if r["kind"] == "text")
+        stroke = next(r for r in self.pins(b) if r["kind"] == "image")
+        # entry, end of slide, start of exit, last frame
+        self.assertEqual([k[0] for k in label["keys"]], [20, 30, 392, 399])
+        self.assertEqual([k[0] for k in stroke["keys"]], [20, 30, 392, 399])
+
+    def test_pin_needs_the_model_box(self):
+        b = Board(self.art, "p", 900)
+        i = b.model(0, 900, "network", [1])
+        with self.assertRaises(ValueError) as caught:
+            b.pin(i, [400, 400], "DIST1", "DIST1", 20, 400)
+        self.assertEqual(str(caught.exception), "Falta la caja de la maqueta · DIST1")
+
+    def test_ring_off_stage_is_refused(self):
+        b, i = self.board()
+        with self.assertRaises(ValueError) as caught:
+            b.ring(i, [1100, 100], "CPD", 30)  # far right of the pose: the ring would leave x 1880
+        self.assertEqual(str(caught.exception), "Sin sitio para el anillo · CPD")
+
+    def test_pin_without_room_names_anchor(self):
+        b, i = self.board(box=(900, 60, 1880, 870))
+        b.text(0, 900, 105, 407, "Texto" * 3, 90, 807)
+        b.text(0, 900, 105, 500, "Otro texto largo en la columna", 70, 807)
+        b.text(0, 900, 105, 300, "Tercero", 70, 790)
+        with self.assertRaises(ValueError) as caught:
+            b.pin(i, [1090, 500], "DIST2", "Distribución dos", 20, 400)
+        self.assertEqual(str(caught.exception), "Sin sitio para el rótulo · DIST2")
+
+    def test_ring_runs_12_to_15_frames_once(self):
+        b, i = self.board()
+        b.ring(i, [500, 500], "CPD", 30)
+        (ring,) = [r for r in b.items if r.get("role") == "ring"]
+        self.assertTrue(12 <= ring["b"] - ring["a"] <= 15)
+        keys = ring["keys"]
+        self.assertLess(keys[-1][0], ring["b"])
+        scales = [k[3] for k in keys]
+        alphas = [k[4] for k in keys]
+        self.assertEqual(scales, sorted(scales))
+        self.assertLessEqual(max(scales), 1.0)
+        self.assertEqual((alphas[0], alphas[-1]), (1, 0))
+        self.assertEqual(alphas, sorted(alphas, reverse=True))
+
+    def test_hidden_part_fails_in_spanish_and_shows_once_whole(self):
+        b = Board(self.art, "p", 900)
+        poses = [1] * 100 + list(range(37, 59))
+        self.assertIsNone(late_pose("leafspine", "hoja-1"))
+        self.assertIsNone(late_pose("sinmaqueta", "x"))
+        i = b.model(0, 900, "leafspine", poses, box=[964, 100, 1826, 880])
+        late = late_pose("leafspine", "espina-4")
+        self.assertEqual(late, 45)  # read from the miniature's LATE_ANCHORS literal
+        with self.assertRaises(ValueError) as caught:
+            b.ring(i, [800, 300], "espina-4", 20, late)
+        self.assertEqual(str(caught.exception), "Ancla oculta en esa pose · espina-4 (visible desde la pose 45)")
+        with self.assertRaises(ValueError):
+            b.pin(i, [800, 300], "espina-4", "Cuarta espina", 90, 400, late)
+        b.ring(i, [800, 300], "espina-4", 140, late)
+        self.assertEqual(len([r for r in b.items if r.get("role") == "ring"]), 1)
+
+
+class SceneAnchorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = Path(tmp.name)
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+
+    def score(self, beats, assets, version=2, poses=False, frames=900):
+        tl = {
+            "scenes": [{"id": "s", "from": 0, "end": frames, "durationInFrames": frames}],
+            "segments": [{"id": "t", "from": 12}],
+            "think": [],
+            "questions": [],
+            "cues": {"c1": 5, "c2": 400},
+        }
+        sc = {"id": "s", "title": "El tiempo", "takes": [{"id": "t"}], "art": {"modelId": "network", "beats": beats}}
+        if poses:
+            self.art.pose_box = lambda uid, frame: [0, 100, 1120, 924]
+        try:
+            return scene_score(self.art, sc, tl, assets, "opo", ["s"], version=version)
+        finally:
+            if poses:
+                del self.art.pose_box
+
+    def rings(self, score):
+        # The synthetic opening beat of a scene without an early cue may ring too: look at the beat at c2 only.
+        return [r for r in score["items"] if r.get("role") == "ring" and r["a"] >= 400]
+
+    def test_auto_ring_when_anchor_matches_motion(self):
+        beats = [{"at": "c1", "big": "Una idea"}, {"at": "c2", "big": "Pasa algo", "motion": "single"}]
+        with_anchor = {"network": {"clips": {"single": [1, 38]}, "anchors": {"single": [700, 400]}}}
+        without = {"network": {"clips": {"single": [1, 38]}, "anchors": {"otra": [700, 400]}}}
+        (ring,) = self.rings(self.score(beats, with_anchor))
+        self.assertEqual(ring["a"], 400)
+        self.assertEqual(self.rings(self.score(beats, without)), [])
+        self.assertEqual(self.rings(self.score(beats, {"network": {"clips": {"single": [1, 38]}}})), [])
+
+    def test_still_beat_gets_no_automatic_ring(self):
+        beats = [{"at": "c2", "big": "Pasa", "motion": "single", "still": True, "stillWhy": "Se lee el cuadro"}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"single": [700, 400]}}}
+        self.assertEqual(self.rings(self.score(beats, assets)), [])
+
+    def test_explicit_ring_replaces_the_automatic_one(self):
+        beats = [{"at": "c2", "big": "Pasa", "motion": "single", "rings": [{"anchor": "single"}]}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"single": [700, 400]}}}
+        self.assertEqual(len(self.rings(self.score(beats, assets))), 1)
+
+    def test_version_1_ignores_pins_and_rings(self):
+        beats = [{"at": "c2", "big": "Pasa", "motion": "single", "pins": [{"anchor": "single", "text": "Aquí"}]}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"single": [700, 400]}}}
+        score = self.score(beats, assets, version=1)
+        self.assertFalse([r for r in score["items"] if r.get("role") in ("pin", "ring")])
+
+    def test_pin_in_a_scene_follows_the_pushed_strip(self):
+        beats = [{"at": "c1", "big": "Una idea", "pins": [{"anchor": "DIST1", "text": "DIST1"}]}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
+        score = self.score(beats, assets, poses=True, frames=440)
+        (strip,) = [r for r in score["items"] if r["kind"] == "model"]
+        (label,) = [r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "text"]
+        self.assertFalse(overlaps(label["box"], strip["box"]))
+        self.assertEqual(label["a"], 5)
+        self.assertGreater(label["b"] - label["a"], 100)
+        (stroke,) = [r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "image"]
+        self.assertTrue(strip["keys"])
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            half_w, half_h = image.size[0] / 2, image.size[1] / 2
+        for f in range(label["a"] + 10, label["b"]):
+            ax, ay = screen([300, 400], strip, f)
+            cx, cy, _, _ = sample(stroke, f)
+            gap = max(abs(ax - cx) - half_w, abs(ay - cy) - half_h, 0)
+            self.assertLessEqual(gap, 1.5, f)
+
+    def test_word_without_a_cue_fails(self):
+        beats = [{"big": "Una idea", "pins": [{"anchor": "DIST1", "text": "DIST1", "word": "hora"}]}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
+        with self.assertRaises(ValueError) as caught:
+            self.score(beats, assets, poses=True)
+        self.assertEqual(str(caught.exception), "Palabra sin marca en el paso · hora")
+
+    def test_unknown_anchor_is_named(self):
+        beats = [{"at": "c1", "big": "Una idea", "rings": [{"anchor": "CPD"}]}]
+        assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
+        with self.assertRaises(ValueError) as caught:
+            self.score(beats, assets)
+        self.assertEqual(str(caught.exception), "Ancla desconocida · CPD")
 
 
 if __name__ == "__main__":
