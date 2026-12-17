@@ -9,9 +9,10 @@ from types import SimpleNamespace
 import resources  # noqa: F401  (puts the engine's private site-packages on sys.path, like the other modules)
 from cache import HERE, Cache
 from graphics import Artwork
-from layout import scene_score
+from layout import composition, scene_score
 
 FIXTURE = Path(__file__).parent / "fixtures" / "montaje-v1.json"
+COMPOSITION = Path(__file__).parent / "fixtures" / "montaje-v1-composicion.json"
 ASSETS = {"network": {"clips": {"connect": [1, 38]}}}
 
 
@@ -116,12 +117,80 @@ def render(scores):
     return json.dumps(scores, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 
+def stub_job(home, cache, version=None):
+    """Minimal job for composition(): two scenes, one automatic and one with a formula beat."""
+    formula = {
+        "at": "c1",
+        "style": "formula",
+        "big": "Disponibilidad",
+        "detail": "Tiempo activo entre tiempo total",
+        "top": "8 700 h",
+        "bottom": "8 760 h",
+        "result": "99,3 %",
+    }
+    rows = [
+        {"id": "a", "title": "El tiempo", "takes": [{"id": "ta"}], "art": {"modelId": "network"}},
+        {
+            "id": "b",
+            "title": "La cifra",
+            "takes": [{"id": "tb"}],
+            "art": {"modelId": "network", "beats": [formula]},
+        },
+    ]
+    cfg = {
+        "manifest": {"track": "opo", "lesson": "op0m0"},
+        "scenes": [{"id": "a"}, {"id": "b"}],
+        "title": "Episodio de prueba",
+    }
+    if version is not None:
+        cfg["designVersion"] = version
+    job = SimpleNamespace(
+        cfg=cfg, scenes=rows, slug="prueba", home=Path(home), engine=HERE.parent, cache=cache
+    )
+    tl = {
+        "scenes": [
+            {"id": "a", "from": 0, "end": 600, "durationInFrames": 600},
+            {"id": "b", "from": 600, "end": 1500, "durationInFrames": 900},
+        ],
+        "segments": [{"id": "ta", "from": 12}, {"id": "tb", "from": 612}],
+        "think": [],
+        "questions": [],
+        "cues": {"c1": 660},
+    }
+    return job, tl
+
+
+def written_composition(version=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        job, tl = stub_job(Path(tmp) / "job", Cache(tmp), version)
+        composition(job, tl, ASSETS)
+        return (job.home / "montaje.json").read_text(encoding="utf-8")
+
+
 class CompatTests(unittest.TestCase):
     def test_v1_score_is_byte_identical(self):
         self.assertEqual(render(build_reference_scores()), FIXTURE.read_text(encoding="utf-8"))
 
+    def test_v1_composition_is_byte_identical(self):
+        golden = COMPOSITION.read_text(encoding="utf-8")
+        self.assertEqual(written_composition(), golden)
+        self.assertEqual(written_composition(1), golden)
+
+    def test_version_2_marks_every_scene_score(self):
+        v1 = json.loads(written_composition())
+        v2 = json.loads(written_composition(2))
+        self.assertTrue(all("version" not in s for s in v1["scenes"]))
+        self.assertEqual([s.get("version") for s in v2["scenes"]], [2, 2])
+        self.assertNotIn("version", v2["cover"])
+        for a, b in zip(v1["scenes"], v2["scenes"]):
+            self.assertEqual({k: v for k, v in b.items() if k != "version"}, a)
+
 
 if __name__ == "__main__":
-    if not FIXTURE.exists():
-        FIXTURE.parent.mkdir(exist_ok=True)
+    import sys
+
+    if "--update" not in sys.argv:
+        sys.exit("Esto reescribe los montajes de referencia v1. Repite con --update si el cambio es intencionado.")
+    FIXTURE.parent.mkdir(exist_ok=True)
     FIXTURE.write_text(render(build_reference_scores()), encoding="utf-8", newline="\n")
+    COMPOSITION.write_text(written_composition(), encoding="utf-8", newline="\n")

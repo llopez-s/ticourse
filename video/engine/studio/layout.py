@@ -548,9 +548,8 @@ def composition(job, tl, assets):
     artwork = Artwork(job)
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
-    scores = [scene_score(artwork, s, tl, assets, track, order, job.cfg.get("designVersion", 1))
-        for s in job.scenes
-    ]
+    version = job.cfg.get("designVersion", 1)
+    scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())
