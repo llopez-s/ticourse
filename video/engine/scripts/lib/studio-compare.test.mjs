@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { comparisonPoints, sampleSeconds, makeComparison, pairedTakes, listeningSources } from './studio-compare.mjs';
+import {
+  comparisonPoints,
+  sampleSeconds,
+  makeComparison,
+  pairedTakes,
+  listeningSources,
+  stillnessPanel,
+} from './studio-compare.mjs';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -63,6 +70,30 @@ test('missing reference never makes a delivery depend on another production or a
   assert.match(html, /\.\.\/entrega\/test\.mp4/);
   assert.ok(!html.includes(root));
   await assert.rejects(makeComparison({ ...request, review: { sha256: 'cambio' } }), /máster/);
+});
+
+test('el panel de quietud solo se ofrece con una medición completa y rutas propias', () => {
+  const stillness = {
+    summary: { pct: 12.5, longest: 11, exemptPct: 3, overTen: [[0, 11]] },
+    reference: { ntp: { pct: 43, longest: 14.3 } },
+    compositions: 2,
+    duration: 90,
+    pending: true,
+    spans: [[0, 11]],
+    exempt: [],
+    band: 'quietud/banda.png',
+    sheet: 'quietud/hoja.jpg',
+  };
+  const options = { logs: join('home', 'logs', 'r1'), local: (p) => p.split(/[\\/]/).join('/'), exists: () => true };
+  const panel = stillnessPanel({ stillness }, options);
+  assert.equal(panel.band, 'home/logs/r1/quietud/banda.png');
+  assert.equal(panel.pending, true);
+  assert.equal(panel.sheet, 'home/logs/r1/quietud/hoja.jpg');
+  assert.equal(stillnessPanel({}, options), null);
+  assert.equal(stillnessPanel({ stillness: { error: 'x', pending: false } }, options), null);
+  assert.equal(stillnessPanel({ stillness: { ...stillness, band: '../fuera.png' } }, options), null);
+  assert.equal(stillnessPanel({ stillness }, { ...options, exists: () => false }), null);
+  assert.equal(stillnessPanel({ stillness: { ...stillness, sheet: 'otra.jpg' } }, options).sheet, null);
 });
 
 test('a late summary card and a dense calculation get their own cues', () => {

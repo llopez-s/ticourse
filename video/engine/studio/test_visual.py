@@ -72,6 +72,112 @@ class ScoreTests(unittest.TestCase):
         b.quiz(0, 650, q, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}})
         return validate(b.data)
 
+    QUESTION = {
+        "tag": "Ejemplo",
+        "objective": "Reloj",
+        "q": "¿Cuántas horas hay en un día?",
+        "options": ["Veinte", "Veinticuatro", "Dieciocho", "Doce"],
+        "count": 100,
+        "revealAt": "ok",
+        "trapAt": "nota",
+        "answer": 1,
+        "trap": 3,
+        "why": "Dos veces doce.",
+        "trapWhy": "Doce es medio día.",
+    }
+    MODEL = ("network", 1, [120, 90, 1000, 930])  # opaque box in pose pixels
+
+    def quiz_v2(self, **changes):
+        b = Board(self.art, "prueba", 650)
+        q = {**self.QUESTION, **changes}
+        b.quiz(0, 650, q, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}}, version=2, model=self.MODEL)
+        return b.data
+
+    def test_answer_image_when_explanation_fits(self):
+        score = self.quiz_v2()
+        (row,) = [r for r in score["items"] if r["kind"] == "model"]
+        self.assertEqual((row["a"], row["b"]), (250, 650))  # not a frame before the answer
+        self.assertEqual(score["questions"][0]["answerAt"], 250)
+        x0, y0, x1, y1 = row["box"]
+        self.assertTrue(1150 <= x0 < x1 <= 1780 and y1 <= 693)  # right column, above the trap panel
+        self.assertLessEqual(row["scale"], 1.0)
+        self.assertEqual(row["keys"][0][4], 0)  # it slides in
+        answer = [i for i in score["items"] if i.get("role") in ("answer", "label") and i["a"] == 250]
+        self.assertTrue(answer and all(i["box"][2] <= 1070 for i in answer if i["a"] == 250 and i["size"] >= 44))
+        validate(score, 2)
+
+    def test_answer_full_width_when_too_long(self):
+        why = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+        long = self.quiz_v2(why=why)
+        self.assertFalse([r for r in long["items"] if r["kind"] == "model"])
+        today = Board(self.art, "prueba", 650)
+        today.quiz(0, 650, {**self.QUESTION, "why": why}, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}})
+        self.assertEqual(long["items"], today.data["items"])
+
+    def test_answer_sizes_and_explanation_row(self):
+        score = self.quiz_v2()
+        rows = {i["text"]: i for i in score["items"] if i["kind"] == "text" and i["a"] == 250}
+        self.assertGreaterEqual(rows["Veinticuatro"]["size"], 56)
+        self.assertGreaterEqual(rows["Dos veces doce."]["size"], 44)
+        self.assertLessEqual(rows["Dos veces doce."]["box"][2], 1070)
+
+    def test_trap_panel_lowers_the_floor_for_the_explanation(self):
+        why = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+        with_trap = self.quiz_v2(why=why)
+        self.assertFalse([r for r in with_trap["items"] if r["kind"] == "model"])
+        b = Board(self.art, "prueba", 650)
+        q = {k: v for k, v in self.QUESTION.items() if k not in ("trapAt", "trap", "trapWhy")}
+        b.quiz(0, 650, {**q, "why": why}, {}, {"from": 0, "marks": {"ok": 250}}, version=2, model=self.MODEL)
+        self.assertTrue([r for r in b.data["items"] if r["kind"] == "model"])
+
+    def test_answer_model_needs_a_preview_box(self):
+        b = Board(self.art, "prueba", 650)
+        with self.assertRaisesRegex(ValueError, "caja de vista previa"):
+            b.quiz(0, 650, self.QUESTION, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}},
+                   version=2, model=("network", 1, None))  # fmt: skip
+
+    AFTER = {"after": {"top": "12 ms", "bottom": "30 ms", "result": "42 ms", "note": "Suma de los dos tramos."}}
+
+    def after_v2(self, end=650, **changes):
+        b = Board(self.art, "prueba", end)
+        q = {**self.QUESTION, **changes}
+        b.quiz(0, end, q, self.AFTER, {"from": 0, "marks": {"ok": 250, "nota": 368}}, version=2, model=self.MODEL)
+        return b.data
+
+    def test_after_panel_builds_up_in_version_2(self):
+        score = self.after_v2()
+        starts = {i["text"]: i["a"] for i in score["items"] if i["kind"] == "text" and i["a"] >= 250}
+        starts["Suma"] = next(a for t, a in starts.items() if t.startswith("Suma"))
+        self.assertEqual([starts[t] for t in ("Veinticuatro", "12 ms", "30 ms", "42 ms", "Suma")],
+                         [250, 295, 340, 385, 430])  # fmt: skip
+        self.assertFalse([r for r in score["items"] if r["kind"] == "model"])
+        result = next(i for i in score["items"] if i.get("text") == "42 ms")
+        self.assertEqual(result["keys"][0][4], 0)
+        self.assertEqual({k[3] for k in result["keys"]}, {1})  # no scale change on text
+        today = Board(self.art, "prueba", 650)
+        today.quiz(0, 650, self.QUESTION, self.AFTER, {"from": 0, "marks": {"ok": 250, "nota": 368}})
+        self.assertTrue(all(i["a"] in (250, 368) for i in today.data["items"] if i["kind"] == "text" and i["a"] >= 250))  # v1: all at once
+
+    def test_long_after_window_needs_reveal_still(self):
+        with self.assertRaisesRegex(ValueError, "quieta"):
+            validate(self.after_v2(end=1300), 2)
+        with self.assertRaisesRegex(ValueError, "motivo de la quietud"):
+            self.after_v2(end=1300, reveal={"still": True})
+        score = self.after_v2(end=1300, reveal={"still": True, "stillWhy": "Se lee la cuenta completa"})
+        validate(score, 2)
+
+    def test_after_panel_in_a_short_window_fails_in_spanish(self):
+        with self.assertRaisesRegex(ValueError, "no deja tiempo para entrar poco a poco"):
+            self.after_v2(end=250 + 60, trapAt=None)
+
+    def test_v1_ignores_the_model(self):
+        b = Board(self.art, "prueba", 650)
+        marks = {"from": 0, "marks": {"ok": 250, "nota": 368}}
+        b.quiz(0, 650, self.QUESTION, {}, marks, model=self.MODEL)
+        c = Board(self.art, "prueba", 650)
+        c.quiz(0, 650, self.QUESTION, {}, marks)
+        self.assertEqual(b.data["items"], c.data["items"])
+
     def test_no_answer_can_be_suggested_before_the_reveal(self):
         score = self.build_quiz()
         for role, updates in [

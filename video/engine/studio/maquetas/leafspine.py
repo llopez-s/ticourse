@@ -6,6 +6,20 @@ from maquetas.server import server
 from maquetas.campus import HIDE, toggle
 
 CAMERA = (7.6, 1.35, 14, 25)
+# Rest-pose anchors for 2D labels: top of each leaf switch and of each spine (the fourth appears in «grow»).
+ANCHORS = {
+    "hoja-1": (-2.04, -0.95, 1.22),
+    "hoja-2": (-0.68, -0.95, 1.22),
+    "hoja-3": (0.68, -0.95, 1.22),
+    "hoja-4": (2.04, -0.95, 1.22),
+    "espina-1": (-1.8, 1.05, 1.74),
+    "espina-2": (-0.6, 1.05, 1.74),
+    "espina-3": (0.6, 1.05, 1.74),
+    "espina-4": (1.8, 1.05, 1.74),
+}
+
+# First pose of «grow» in which each late anchor is whole (the spine scales in from pose 38 to 45).
+LATE_ANCHORS = {"espina-4": 45}
 
 LEAVES = (-2.04, -0.68, 0.68, 2.04)
 SPINES = (-1.8, -0.6, 0.6, 1.8)  # The last one only appears in «grow».

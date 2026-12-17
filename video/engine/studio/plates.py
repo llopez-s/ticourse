@@ -1,6 +1,20 @@
 """Model geometry and pose cache isolated from everything on the timeline."""
 
+from functools import lru_cache
+
+from anchors import checked
 from cache import Cache, HERE, atomic, key, load, require
+
+
+@lru_cache(maxsize=None)
+def opaque_box(path):
+    """Bounding box (x0, y0, x1, y1) of pixels with alpha > 16, in image pixels; None if fully transparent."""
+    from PIL import Image
+
+    with Image.open(path) as image:
+        alpha = image.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 16 else 0)
+    return alpha.getbbox()
+
 
 MODELS = load(HERE / "library.json")["actions"]
 # A receipt key binds the exact geometry, settings, options and Blender build.
@@ -40,17 +54,30 @@ def art_store(job):
     return shared
 
 
+def model_entries(art):
+    """The scene art, each beat that names a model and each `doble` second that names one, in order.
+    A second without a model shows another pose of the current one: nothing new to build."""
+    entries = [art]
+    for beat in art.get("beats", []):
+        if beat.get("model"):
+            entries.append(beat)
+        if (beat.get("second") or {}).get("model"):
+            entries.append(beat["second"])
+    return entries
+
+
 def assemble(job):
     store = art_store(job)
-    jobs, by_id = [], {}
+    jobs, by_id, picks = [], {}, {}
     for scene in job.scenes:
         art = scene.get("art") or {}
-        for data in [art, *(beat for beat in art.get("beats", []) if beat.get("model"))]:
+        for data in model_entries(art):
             name = data.get("model", "network")
             require(name in MODELS, "Maqueta desconocida · " + name)
             options = data.get("options", {})
             ident = name + "-" + key(options)[:8]
             data["modelId"] = ident
+            picks[ident] = options
             if ident in by_id:
                 continue
             params = dict(name=name, options=options, id=ident, samples=8, adaptive=True)
@@ -76,6 +103,7 @@ def assemble(job):
             name=name,
             source=str(item.file),
             uncalibrated=WINDOWS.get(ident, {}).get("key") != item.key,
+            anchors=checked(name, picks[ident]),
             **item.receipt,
         )
     job.cache.absorb(store)

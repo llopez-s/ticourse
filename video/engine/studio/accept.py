@@ -74,6 +74,7 @@ def accept(job, tl, specs, assets, master, package, known, page):
             "passages.py",
             "frames.py",
             "motion.py",
+            "stillness.py",
             "layout.py",
             "portable.py",
             "vse.py",
