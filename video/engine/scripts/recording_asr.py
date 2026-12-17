@@ -54,30 +54,27 @@ def main(argv: list[str] | None = None) -> int:
     clips = parse_clips(args.clips)
 
     from faster_whisper import WhisperModel
-    from faster_whisper.transcribe import WhisperModel as _WhisperModel
 
-    # faster-whisper raises IndexError in find_alignment on a segment it cannot align (a few
-    # non-speech frames) and takes the whole batch down. Align the batch; if it fails, align the
-    # segments one by one and leave the failing ones without word timings (empty alignment).
-    _find_alignment = _WhisperModel.find_alignment
-
-    def _safe_find_alignment(self, tokenizer, text_tokens, *a, **k):
-        try:
-            return _find_alignment(self, tokenizer, text_tokens, *a, **k)
-        except IndexError:
-            out = []
-            for tokens in text_tokens:
-                try:
-                    out.extend(_find_alignment(self, tokenizer, [tokens], *a, **k))
-                except IndexError:
-                    out.append([])
-            return out
-
-    _WhisperModel.find_alignment = _safe_find_alignment
+    class RecordingModel(WhisperModel):
+        # Keep the fallback local to this recording. A class-level patch leaked
+        # into following jobs and wrapped the previous fallback on every call.
+        def find_alignment(self, tokenizer, text_tokens, *args, **kwargs):
+            align = super().find_alignment
+            try:
+                return align(tokenizer, text_tokens, *args, **kwargs)
+            except IndexError:
+                # A non-speech segment can prevent alignment of the whole batch.
+                result = []
+                for tokens in text_tokens:
+                    try:
+                        result.extend(align(tokenizer, [tokens], *args, **kwargs))
+                    except IndexError:
+                        result.append([])
+                return result
 
     started = time.monotonic()
     log(f"recording_asr: loading whisper {args.model} on CPU…")
-    model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=4)
+    model = RecordingModel(args.model, device="cpu", compute_type="int8", cpu_threads=4)
     segments, info = model.transcribe(
         args.audio,
         language=args.language,

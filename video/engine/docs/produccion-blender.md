@@ -6,9 +6,62 @@ Usa Blender para la puesta en escena y Norte para la locución sintética en esp
 Si el encargo incluye una grabación humana u otro formato, respétalo y conserva el mismo nivel de
 claridad, sincronía, accesibilidad y revisión. Deja intactos los episodios ya grabados, aprobados o publicados.
 
-Empieza con una copia de la [ficha de revisión](ficha-calidad.md) en `video/<slug>/out/`. Anota
-evidencias durante el trabajo. Solo se entrega una versión cuando ha pasado el control técnico **y**
+Usa la [ficha de revisión](ficha-calidad.md) para recoger evidencias desde el primer boceto.
+Al terminar la reproducción, el estudio deja una ficha por versión en `revision/fichas/`.
+Completa las decisiones y comprobaciones pendientes en esa copia. En otros flujos guarda la
+ficha con la entrega privada en `video/<slug>/out/`. Solo se entrega una versión cuando ha pasado el control técnico **y**
 se ha visto y escuchado completa. Si falta una comprobación, identifícala como pendiente.
+
+## Encargo común para las tres pistas
+
+> Produce el siguiente vídeo pendiente de Alertópolis en local.
+
+Esta frase sirve en Codex y Claude Code desde la raíz de la copia que tiene acceso a los medios.
+Si el encargo ya identifica un vídeo o una pista, respeta esa elección. Si pide continuar, recupera el
+diseño, el alcance, el estado y la ficha de esa producción. Para un **vídeo nuevo** sin título indicado
+actualiza las referencias con `git fetch origin main` y ejecuta `npm run video:studio -- siguiente`.
+Puedes acotar la búsqueda con `--pista opo`, `--pista gcti` o `--pista secplus`.
+
+1. **Elegir y comprobar.** `siguiente` solo lee. Ofrece el primer guion disponible en orden alfabético
+   del identificador, salvo que haya una prioridad editorial explícita. Descarta los que ya tienen un
+   piloto o episodio local iniciado y los protegidos por las comprobaciones del estudio. Usa `selected.slug`
+   para todo el encargo. Si no queda ninguno, informa de ello. Contrasta los encargos de grabación y los
+   materiales externos antes de sintetizar. No sustituyas por otro un vídeo pedido por nombre.
+2. **Preparar y dirigir.** Ejecuta la orden `next` que devuelve el selector o `validar` para el identificador
+   elegido. Comprueba el equipo con `doctor` y crea el desglose con `preparar`. Sigue la guía de diseño para
+   resolver la historia, la acción 3D propia y la pregunta. Conserva el mismo `--design` cuando lo uses.
+3. **Producir y revisar.** Comprueba la previa y ejecuta `producir` y `revisar --detalle`. Revisa de principio
+   a fin el MP4 con subtítulos y sonido, compara con NTP y completa la ficha. Si hay fallos, corrige solo
+   lo afectado y vuelve a verificar. Si el encargo es de piloto, termina aquí. Para un episodio, tras la
+   revisión del piloto completa la dirección de todas las escenas y repite con `--episodio`.
+4. **Entregar en local.** Devuelve los enlaces al visor con subtítulos, MP4, editable y ficha de la versión
+   final. Indica qué se verificó, qué necesita escucha o decisión humana y cualquier bloqueo. Conserva las
+   referencias y medios fuera de Git. La orden común no autoriza subida, publicación ni cambio del curso.
+
+Las instrucciones siguientes son la referencia técnica tanto para el piloto como para el episodio entero.
+
+## Producción local con el motor compartido
+
+Sigue la [guía del estudio](estudio-local.md) para configurar las herramientas, diseñar las acciones,
+reanudar trabajos y corregir una sola toma. El [informe de producción](mediciones-blender.md) recoge
+la reconstrucción de NTP. Usa el [balance del piloto](balance-piloto.md) para estimar costes y los
+[ensayos por componente](resultados-estudio.md) para aislar una corrección.
+Desde la raíz, empieza con la última copia de `origin/main`.
+Estas órdenes suponen un guion pendiente y un equipo preparado.
+
+```sh
+npm run video:studio -- --video <slug> validar
+npm run video:studio -- --video <slug> preparar
+npm run video:studio -- --video <slug> producir
+npm run video:studio -- --video <slug> revisar
+```
+
+Por defecto se produce el **piloto**. `producir` resuelve las dependencias, genera la previa, monta el
+máster local con la voz Norte y comprueba el archivo y los paquetes. Para una primera dirección visual
+intercala `maquetas`, `bocetos`, `previa` y `revisar --previa` antes de `producir`. La revisión en
+navegador reproduce el vídeo silenciado con subtítulos. Escucha además **toda la entrega con sonido**
+y completa la ficha. Solo tras la revisión del piloto pasa a `producir --episodio` y repite las pruebas
+con `--episodio`. El comando no toca YouTube, el inventario ni la aplicación.
 
 ## Qué comparar
 
@@ -37,7 +90,7 @@ Distingue los bloques didácticos del guion de los puntos de navegación. NTP ti
    Define qué se ve antes y después de cada marca y qué dato debe seguir visible. Deja constancia de
    la versión congelada en `frozen` al cerrar las revisiones de exactitud y naturalidad.
 3. En los manifiestos nuevos activa `"clarity": true`, indica `music` de la [biblioteca](../music/LICENSES.md)
-   y empieza sin ajustes heredados de `mix`. Guarda la producción efectiva en `out/blender/produccion.json`.
+   y empieza sin ajustes heredados de `mix`. El estudio escribe `entrega/blender/produccion.json` en su carpeta de trabajo.
    En NTP el guion decía `recording/lidia`. El máster usa Norte. Para créditos y auditoría manda la toma utilizada.
 4. Antes de sintetizar o renderizar el episodio entero, monta la apertura, el pasaje más denso y una
    pregunta completa o la decisión equivalente. Incluye la voz candidata, la música, los subtítulos y
@@ -124,12 +177,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   una sola acción vinculada a la lección.
 - **Edición.** En el secuenciador separa maquetas, pases RGBA, diagramas, textos editables y marcadores.
   Conserva las escenas 3D y una portada editable. Usa rutas relativas. Mantén voz, música y efectos
-  por separado y activa únicamente la mezcla final al exportar. Los cambios de voz invalidan tiempos,
-  rótulos, preguntas, animaciones, música, subtítulos, capítulos y exportaciones posteriores.
+  por separado y activa únicamente la mezcla final al exportar. Al cambiar la voz, recalcula las dependencias.
+  Conserva las escenas con contenido local y tiempos relativos idénticos aunque cambie su inicio absoluto.
 - **Coste.** Prueba primero ambos extremos de cada plano, sus momentos de máxima extensión y un corte
   corto con varias uniones. Revisa un pase completo a media resolución antes del definitivo. En CPU,
   limita hilos y prioridad, mide el primer tramo y deja memoria libre. Alterna síntesis, Whisper y Cycles.
-  Los procesos externos de Blender no toman automáticamente el candado de Remotion. Reanuda por escenas
+  El estudio usa `heavy-lock` en todas las fases de cálculo. Blender iniciado aparte queda fuera del candado. Reanuda por escenas
   solo si coinciden proyecto, medios, ajustes, intervalo, fotogramas y huellas. Nunca cierres sesiones ajenas.
 
 ## Mezcla y entrega
@@ -147,7 +200,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
    fotograma clave al comienzo de cada capítulo, `faststart`, AAC estéreo de 48 kHz a 256 kb/s
    y subtítulos `mov_text` opcionales. En el MP4 decodificado exige **−16 LUFS ±0,4 LU y pico real
    ≤ −1,5 dBTP**. NTP dio −16,0 LUFS y −4,4 dBTP. Conserva el margen si la voz ya se entiende.
-4. **Entrega local.** Guarda el MP4, el póster 16:9, la transcripción, VTT y SRT en `out/`. Conserva un
+4. **Entrega local.** Guarda el MP4, el póster 16:9, la transcripción, VTT y SRT en `out/estudio/piloto/entrega/`
+   o `out/estudio/episodio/entrega/`. Conserva un
    ZIP editable con `.blend`, medios, fuentes y licencias, guion, datos y guía. Extráelo en una carpeta
    distinta y comprueba la portada y fotogramas de inicio, centro, preguntas y cierre. Rechaza rutas rotas,
    material fucsia, huecos, recortes y audio duplicado. En una entrega completa incluye el visor de estudio
@@ -173,7 +227,10 @@ $env:FFMPEG = (Resolve-Path -LiteralPath 'video/hora-arcedo/out/blender/tools/li
 node video/engine/scripts/qa-blender.mjs --video hora-arcedo
 ```
 
-El comando sigue la estructura local de NTP. En `video/<slug>/out/` espera lo siguiente.
+El comando sin `--studio` lee la estructura histórica de NTP en `video/<slug>/out/`. Para el estudio usa
+`--studio piloto --design <plan.json>` o `--studio episodio` en el mismo comando. Lee los siguientes
+archivos en la carpeta `entrega/` del alcance pedido. El control de archivo es de solo lectura.
+La fase `qa` del estudio también reconstruye dependencias si faltan y repite la apertura del ZIP y el análisis de imagen.
 
 | Entrada | Contenido que debe preparar el montaje |
 | --- | --- |

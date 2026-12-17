@@ -1,0 +1,257 @@
+// Cheap checks before loading Blender, ASR or the voice model. Actual durations and
+// pixels are checked again after synthesis and when reopening the editable.
+import { readFileSync } from 'node:fs';
+import { requireQuality as check } from './blender-quality.mjs';
+
+const { actions, mixes } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
+const record = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const text = (s) => typeof s === 'string' && Boolean(s.trim());
+const within = (value, lo, hi) => Number.isFinite(value) && value >= lo && value <= hi;
+const token = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^a-z0-9]/g, '');
+const styles = ['normal', 'formula', 'steps', 'times', 'levers', 'closing', 'question', 'warning'];
+const syncTargets = new Set(['top', 'bottom', 'line', 'detail', 'conversion', 'step1', 'step2']);
+
+export function checkMix(options = {}) {
+  check(record(options) && Object.hasOwn(mixes, options.profile ?? 'claro'), 'Perfil de mezcla no válido');
+  const profile = mixes[options.profile ?? 'claro'];
+  const { musicDb = 0, fxGain = 1, musicEnergy = 0.4 } = options;
+  check(Number.isFinite(musicDb) && within(profile.bedLufs + musicDb, -31, -21), 'Nivel musical fuera de rango');
+  check(Number.isFinite(fxGain) && within(profile.fxGain * fxGain, 0.1, 1.25), 'Nivel de efectos fuera de rango');
+  check(within(musicEnergy, 0, 1), 'Energía musical fuera de rango');
+}
+
+export function checkTake(id, cfg, display) {
+  check(record(cfg), 'Ajuste de voz no válido · ' + id);
+  if (Object.hasOwn(cfg, 'breath')) {
+    check(Array.isArray(cfg.breath), 'Atenuaciones no válidas · ' + id);
+    let last = 0;
+    for (const span of cfg.breath) {
+      check(Array.isArray(span) && span.length === 3 && span.every(Number.isFinite), 'Atenuación no válida · ' + id);
+      const [a, b, db] = span;
+      check(a >= last && b - a > 0.06 && b - a < 1 && db > 0 && db <= 12, 'Atenuación fuera de rango o solapada · ' + id);
+      last = b;
+    }
+  }
+  if (Object.hasOwn(cfg, 'captionBreaks')) {
+    const parts = cfg.captionBreaks;
+    check(
+      Array.isArray(parts) && parts.length && parts.every(text) && parts.join(' ').replace(/\s+/g, ' ') === display,
+      'La corrección cambia el guion · ' + id
+    );
+    for (const part of parts) {
+      const lines = part.split('\n');
+      check(
+        lines.length <= 2 && lines.every((s) => s.trim() && s.trim() === s && [...s].length <= 42),
+        'Salto de subtítulo no válido · ' + id
+      );
+    }
+  }
+}
+
+function checkModel(id, component, model) {
+  const params = component.options ?? {};
+  check(Object.hasOwn(actions, model), 'Maqueta desconocida · ' + id);
+  check(record(params) && Object.values(params).every(Number.isFinite), 'Parámetro de maqueta no numérico · ' + id);
+  for (const name of Object.keys(params)) {
+    check(
+      ['scale', 'angle', 'elevation', 'width'].includes(name) ||
+        (name === 'units' && ['network', 'switches'].includes(model)),
+      'Parámetro de maqueta desconocido · ' + id + ' · ' + name
+    );
+    if (['width', 'scale'].includes(name)) check(params[name] > 0, 'Tamaño no válido · ' + id);
+    if (name === 'units')
+      check(Number.isSafeInteger(params.units) && params.units > 0, 'Número de unidades no válido · ' + id);
+  }
+  if (Object.hasOwn(component, 'scale'))
+    check(Number.isFinite(component.scale) && component.scale > 0, 'Escala de montaje no válida · ' + id);
+}
+
+// Check only a literal division with one consistent unit and a percentage.
+// Symbolic expressions and unit conversions still need an editorial calculation.
+function checkPercentage(top, bottom, result, here) {
+  if (!result) return;
+  check(text(result), 'Resultado sin texto · ' + here);
+  const target = /^(\d+(?:,(\d+))?)\s*%$/u.exec(result);
+  if (!target) return;
+  function sum(terms) {
+    let unit,
+      total = 0;
+    for (const term of terms.split('+')) {
+      const m = /^(\d+(?:[\s\u202f]\d{3})*(?:,\d+)?)\s*(\p{L}*)$/u.exec(term.trim());
+      if (!m || (unit !== undefined && unit !== m[2])) return;
+      unit = m[2];
+      total += Number(m[1].replace(/\s/g, '').replace(',', '.'));
+    }
+    return { unit, total };
+  }
+  const a = sum(top),
+    b = sum(bottom);
+  if (!a || !b || a.unit !== b.unit) return;
+  const scale = 10 ** (target[2]?.length ?? 0);
+  const stated = Number(target[1].replace(',', '.'));
+  check(
+    b.total > 0 && Math.abs((100 * a.total) / b.total - stated) <= 0.5 / scale + 1e-10,
+    'Porcentaje incoherente · ' + here
+  );
+}
+
+function checkBoard(id, art, takes) {
+  if (art.proposals != null || art.ask != null || art.prompt != null) {
+    check(
+      takes.some((t) => t.question) &&
+        text(art.ask) &&
+        text(art.prompt) &&
+        Array.isArray(art.proposals) &&
+        art.proposals.length === 2 &&
+        art.proposals.every(text),
+      'Se necesitan una pregunta y dos propuestas · ' + id
+    );
+  }
+  if (art.after != null) {
+    const a = art.after;
+    check(
+      takes.some((t) => t.question) && record(a) && [a.top, a.bottom, a.note, a.result].every(text),
+      'Resolución incompleta · ' + id
+    );
+    if (a.equalPercent) {
+      for (const row of [a.top, a.bottom]) {
+        const operands = row.split('/');
+        check(operands.length === 2 && operands.every(text), 'Falta una fracción · ' + id);
+        checkPercentage(...operands, a.result, id);
+      }
+    }
+  }
+}
+
+export function checkScene({ id, art, takes }) {
+  if (!art) return;
+  check(record(art) && Array.isArray(art.beats ?? []), 'Estructura de planos no válida · ' + id);
+  let current = art.model ?? 'network';
+  checkModel(id, art, current);
+  checkBoard(id, art, takes);
+  const anchors = new Map();
+  for (const take of takes) {
+    for (const cue of take.cues) anchors.set(cue.id, take.display.split(/\s+/).slice(cue.displayIndex).map(token));
+  }
+  for (const beat of art.beats ?? []) {
+    check(record(beat) && anchors.has(beat.at), 'El rótulo necesita una marca incluida en el montaje · ' + id);
+    const here = id + ' · ' + beat.at;
+    current = beat.model ?? current;
+    checkModel(here, beat, current);
+    check(!beat.options || beat.model, 'Indica la maqueta para aplicar sus parámetros · ' + here);
+    const style = beat.style ?? 'normal';
+    check(styles.includes(style) && text(beat.big), 'Falta un rótulo o el estilo no es válido · ' + here);
+    if (style === 'formula') {
+      check([beat.detail, beat.top, beat.bottom].every(text), 'Fracción incompleta · ' + here);
+      checkPercentage(beat.top, beat.bottom, beat.result, here);
+    }
+    if (['steps', 'times'].includes(style) && beat.rows)
+      check(
+        Array.isArray(beat.rows) &&
+          within(beat.rows.length, 1, 3) &&
+          beat.rows.every((row) => Array.isArray(row) && row.length === 2 && row.every(text)),
+        'Pasos incompletos · ' + here
+      );
+    else if (['steps', 'times', 'levers'].includes(style)) check(text(beat.detail), 'Falta la explicación · ' + here);
+    if (beat.comparison)
+      check(
+        Array.isArray(beat.comparison) &&
+          beat.comparison.length === 2 &&
+          beat.comparison.every((s) => typeof s === 'string'),
+        'Comparación incompleta · ' + here
+      );
+    const sync = beat.sync ?? {},
+      poses = beat.actionCues ?? {};
+    check(
+      record(sync) && record(poses) && Object.keys(sync).every((name) => syncTargets.has(name)),
+      'Entrada no válida · ' + here
+    );
+    const words = anchors.get(beat.at);
+    for (const word of [beat.word, beat.resultAt, ...Object.values(sync), ...Object.values(poses)]) {
+      if (word !== undefined)
+        check(text(word) && token(word) && words.includes(token(word)), 'No se encuentra «' + word + '» desde ' + here);
+    }
+    if (beat.motion || beat.firstPose != null || Object.keys(poses).length) {
+      check(Object.hasOwn(actions[current], beat.motion), 'Acción desconocida · ' + current + ' · ' + here);
+      const [start, end] = actions[current][beat.motion];
+      const first = beat.firstPose ?? start;
+      check(
+        Number.isInteger(first) &&
+          within(first, start, end) &&
+          Object.keys(poses).every((f) => /^[1-9]\d*$/.test(f) && within(Number(f), first, end)),
+        'Pose fuera de la acción · ' + here
+      );
+    }
+  }
+}
+
+// Generated locally by preparar. Source wording and identifiers stay together.
+export function directionSheet(plan) {
+  const clean = (val) =>
+    String(val).replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('|', '\\|').replace(/\s+/g, ' ').trim();
+  const list = [
+    '# ' + clean(plan.title),
+    '',
+    'Desglose generado para ' + plan.scope + ' · ' + plan.manifest.track + ' · ' + plan.manifest.slug + '.',
+    'Edita el diseño JSON. El comando de preparación vuelve a generar esta hoja.',
+    '',
+    'Guion SHA-256 · ' + plan.sourceHash,
+    '',
+    '## Antes de grabar',
+    '',
+    'Confirma la voz prevista y el estado del guion. Decide qué cambia en el plano, qué debe seguir visible y qué podrá resolver el alumno al final.',
+    '',
+    '| Maqueta | Acción y poses |',
+    '| --- | --- |',
+  ];
+  for (const [name, clips] of Object.entries(actions))
+    list.push(
+      '| ' +
+        name +
+        ' | ' +
+        Object.entries(clips)
+          .map(([k, [a, b]]) => k + ' ' + a + '–' + b)
+          .join(' · ') +
+        ' |'
+    );
+  for (const scene of plan.scenes) {
+    list.push('', '## ' + scene.id + ' · ' + clean(scene.title), '');
+    if (!scene.art?.beats?.length) list.push('Falta dirigir el movimiento y los rótulos de esta escena.', '');
+    for (const take of scene.takes) {
+      list.push('### ' + take.id + ' · pausa de ' + take.pauseMs + ' ms', '', clean(take.display), '');
+      if (take.display !== take.spoken) list.push('Lectura de Norte · ' + clean(take.spoken), '');
+      if (take.scriptedSpoken)
+        list.push('Contrasta la pronunciación alternativa con el guion · ' + clean(take.scriptedSpoken), '');
+      if (take.intercept) list.push('Mensaje de la simulación · ' + clean(take.intercept.text), '');
+      if (take.exam) list.push('Para el examen · ' + clean(take.exam.text) + ' · ' + take.exam.holdSec + ' s', '');
+      if (take.question) {
+        const q = take.question;
+        list.push('Decisión · ' + clean(q.q) + ' · ' + (q.countdownMs ?? 5000) / 1000 + ' s para responder.', '');
+        for (const [i, answer] of q.options.entries())
+          list.push('- ' + String.fromCharCode(65 + i) + '. ' + clean(answer));
+        list.push('', 'Revelación · ' + q.revealAt + ' · ' + clean(q.why), '');
+      }
+      if (take.cues.length) {
+        list.push('| Marca | Desde | Sonido | Acción o rótulo |', '| --- | --- | --- | --- |');
+        for (const c of take.cues) {
+          const words = take.display
+            .split(/\s+/)
+            .slice(c.displayIndex, c.displayIndex + 5)
+            .join(' ');
+          const beats = scene.art?.beats?.filter((b) => b.at === c.id) ?? [];
+          const visual = beats.map((b) => [b.motion, b.word, b.big].filter(Boolean).join(' · ')).join(' / ');
+          list.push(
+            '| ' + [c.id, words || 'Fin de toma', plan.sfx[c.id] ?? '—', visual || '—'].map(clean).join(' | ') + ' |'
+          );
+        }
+        list.push('');
+      }
+    }
+  }
+  if (plan.warnings.length) list.push('## Para revisar', '', ...plan.warnings.map((x) => '- ' + clean(x)), '');
+  return list.join('\n');
+}

@@ -28,6 +28,11 @@ placement test's `exempt` and `placement` fields, and v3 data by adding `practic
 ## New lesson videos
 
 Start with the [production procedure](video/engine/docs/produccion-blender.md) and its review sheet.
+For “Produce el siguiente vídeo pendiente de Alertópolis en local”, follow the
+[shared procedure](video/engine/docs/produccion-blender.md#encargo-común-para-las-tres-pistas).
+Fetch `origin/main` and run `npm run video:studio -- siguiente` for a new video without a specified slug.
+Follow the [local studio guide](video/engine/docs/estudio-local.md) for that slug, through pilot, episode
+and local delivery. Respect any narrower brief. Report any listening or editorial decisions still pending.
 The minimum for future videos on all three tracks is the released **«NTP y la hora»** (`hora-arcedo`, op3m4).
 Use original Blender scenes and the Norte es-ES reference for synthetic narration by default. Honour a
 requested human recording or another brief and apply the same quality checks. Verify the actual voice

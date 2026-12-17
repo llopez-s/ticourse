@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "slug": "nueves-arcedo",
+  "title": "Alta disponibilidad",
+  "pilot": [
+    "s01-01",
+    "s04-01",
+    "s04-02",
+    "s04-03",
+    "s04-04",
+    "s04-05",
+    "s04-06",
+    "s05-01",
+    "s05-02",
+    "s05-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "seed": 727
+    },
+    "s04-01": {
+      "seed": 857
+    },
+    "s04-02": {
+      "seed": 870,
+      "captionBreaks": [
+        "Pasa como con el ascensor de tu edificio.",
+        "Se avería cada tanto, y después\nhay que esperar a que vuelva a funcionar."
+      ]
+    },
+    "s04-03": {
+      "seed": 883,
+      "breath": [
+        [
+          1.525,
+          1.796,
+          10
+        ],
+        [
+          6.06,
+          6.26,
+          9
+        ],
+        [
+          8.29,
+          8.52,
+          7
+        ]
+      ]
+    },
+    "s04-04": {
+      "seed": 896,
+      "breath": [
+        [
+          0.72,
+          0.966,
+          9
+        ]
+      ]
+    },
+    "s04-05": {
+      "seed": 909,
+      "captionBreaks": [
+        "Un ejemplo.",
+        "Un equipo falla cada ciento cincuenta días\ny tarda una hora en volver.",
+        "Pues se queda en un\nnoventa y nueve coma noventa y siete."
+      ]
+    },
+    "s04-06": {
+      "seed": 922
+    },
+    "s05-01": {
+      "seed": 935,
+      "breath": [
+        [
+          5.39,
+          5.635,
+          6
+        ]
+      ]
+    },
+    "s05-02": {
+      "seed": 948,
+      "breath": [
+        [
+          1.615,
+          1.852,
+          11
+        ]
+      ]
+    },
+    "s05-03": {
+      "seed": 961,
+      "breath": [
+        [
+          2.18,
+          2.51,
+          10
+        ],
+        [
+          6.84,
+          7.138,
+          7
+        ],
+        [
+          9.69,
+          9.96,
+          6
+        ]
+      ]
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "portal",
+      "label": "ARCEDO  ·  CASO FICTICIO",
+      "heading": "La sede electrónica",
+      "beats": [
+        {
+          "at": "sede",
+          "big": "«Siempre en marcha»",
+          "detail": "sede.arcedo.example",
+          "motion": "connect"
+        },
+        {
+          "at": "always",
+          "big": "¿Cuánto es «siempre»?",
+          "detail": "Hace falta una cifra.",
+          "style": "question"
+        }
+      ]
+    },
+    "s04-mtbf": {
+      "model": "lift",
+      "label": "EL CICLO DE SERVICIO",
+      "heading": "Dos tiempos",
+      "beats": [
+        {
+          "at": "where",
+          "big": "¿De dónde sale la disponibilidad?",
+          "detail": "Un ejemplo cotidiano",
+          "label": "DISPONIBILIDAD"
+        },
+        {
+          "at": "lift",
+          "big": "Un ciclo de servicio",
+          "detail": "El ascensor funciona.",
+          "motion": "up"
+        },
+        {
+          "at": "lift",
+          "word": "avería",
+          "big": "Fuera de servicio",
+          "detail": "El ascensor se para.",
+          "motion": "fault",
+          "style": "warning"
+        },
+        {
+          "at": "lift",
+          "word": "vuelva",
+          "big": "Vuelve a funcionar",
+          "detail": "Termina la espera.",
+          "motion": "recover"
+        },
+        {
+          "at": "mtbf",
+          "style": "times",
+          "big": "MTBF",
+          "detail": "Tiempo medio entre fallos",
+          "comparison": [
+            "MTBF",
+            ""
+          ],
+          "label": "DOS TIEMPOS"
+        },
+        {
+          "at": "mttr",
+          "style": "times",
+          "big": "MTTR",
+          "detail": "Tiempo medio de recuperación",
+          "comparison": [
+            "MTBF",
+            "MTTR"
+          ],
+          "label": "DOS TIEMPOS"
+        },
+        {
+          "at": "formula",
+          "style": "formula",
+          "big": "Disponibilidad",
+          "top": "MTBF",
+          "bottom": "MTBF + MTTR",
+          "detail": "Tiempo en servicio / ciclo completo",
+          "comparison": [
+            "MTBF",
+            "MTTR"
+          ],
+          "sync": {
+            "top": "tiempo",
+            "line": "dividido",
+            "bottom": "ciclo"
+          },
+          "label": "LA FÓRMULA"
+        },
+        {
+          "at": "example",
+          "style": "formula",
+          "big": "150 días en servicio",
+          "top": "3 600 h",
+          "bottom": "3 600 h + 1 h",
+          "result": "99,97 %",
+          "detail": "1 hora de recuperación",
+          "resultAt": "Pues",
+          "conversion": "150 × 24 = 3 600 h",
+          "sync": {
+            "conversion": "ciento",
+            "top": "días",
+            "detail": "una",
+            "line": "tarda",
+            "bottom": "hora"
+          },
+          "label": "EJEMPLO  ·  DE DÍAS A HORAS"
+        },
+        {
+          "at": "levers",
+          "style": "levers",
+          "big": "Fallar menos",
+          "detail": "Volver antes",
+          "model": "switches",
+          "motion": "lever",
+          "label": "CÓMO MEJORARLA",
+          "sync": {
+            "step1": "falle",
+            "step2": "vuelva"
+          },
+          "actionCues": {
+            "1": "falle",
+            "15": "vuelva"
+          }
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "switches",
+      "label": "PREGUNTA TIPO TEST  ·  EJEMPLO",
+      "heading": "Dos propuestas",
+      "beats": [
+        {
+          "at": "rule-b",
+          "big": "La clave está en la recuperación",
+          "detail": "Un repuesto acorta la espera.",
+          "style": "closing",
+          "motion": "lever",
+          "firstPose": 15,
+          "actionCues": {
+            "15": "recuperar"
+          }
+        }
+      ],
+      "after": {
+        "equalPercent": true,
+        "top": "4 000 / 4 002",
+        "bottom": "2 000 / 2 001",
+        "result": "99,95 %",
+        "note": "La misma proporción en los dos casos"
+      },
+      "prompt": "Un servidor falla cada 2 000 h y tarda 2 h en volver.",
+      "proposals": [
+        "Subir el MTBF a 4 000 h",
+        "Bajar el MTTR a 1 h"
+      ],
+      "ask": "¿Qué da más disponibilidad?"
+    }
+  },
+  "mix": {
+    "profile": "claro",
+    "musicDb": -3
+  }
+}

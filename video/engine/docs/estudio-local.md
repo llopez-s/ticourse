@@ -1,0 +1,459 @@
+# Estudio local de Alertópolis
+
+Elige una historia para la lección, configura sus acciones y genera el **piloto**. El estudio se ocupa de la
+síntesis, los pases, el montaje y las verificaciones técnicas. La dirección del episodio y la aceptación
+de cada entrega siguen el [procedimiento](produccion-blender.md) y la [ficha de revisión](ficha-calidad.md).
+El [informe de mediciones](mediciones-blender.md) distingue la referencia histórica, los ensayos en este equipo
+y las mejoras que requieren comprobación en otra máquina.
+
+## 1. Comprobar el encargo
+
+Para un encargo sin identificador sigue el [procedimiento común](produccion-blender.md#encargo-común-para-las-tres-pistas).
+`npm run video:studio -- siguiente` propone un guion nuevo y devuelve su orden de validación.
+La consulta no reserva el guion ni genera medios. Desde la raíz del repositorio sustituye `<slug>` por la carpeta del guion.
+
+```sh
+git fetch origin main
+npm run video:studio -- --video <slug> validar
+```
+
+`validar` lee el guion completo y devuelve la selección, las marcas, el texto visible y hablado, la semilla
+y los avisos. Funciona incluso en guiones ya cerrados porque no escribe. Añade `--episodio` para examinar
+todas las tomas. Las pistas `opo`, `gcti` y `secplus` comparten el validador del curso y sus perfiles.
+
+Comprueba la ficha de campaña, encargos de locución, ramas, otras copias y entregas fuera del repositorio.
+Las fases de producción exigen un único estado `scripted` en el inventario de la copia y el de `origin/main`.
+Comprueban las versiones distintas del inventario de las ramas locales y remotas conocidas, las carpetas
+de grabación y los árboles de trabajo accesibles, el manifiesto, las entregas y las exclusiones de Git. No consultan servicios externos
+ni detectan un encargo aún sin registrar. Si aparece una grabación, detén la síntesis y consérvala. Para
+proteger una entrega aprobada aún sin integrar, deja el marcador `aprobado` en `out/estudio/` del episodio.
+
+## 2. Preparar una máquina
+
+Usa Git, Node 22 o posterior, Python 3.12, Blender 5.3 con Cycles y secuenciador, y FFmpeg completo con
+`libx264`, AAC, `ebur128`, `blackdetect`, `mov_text` y subtítulos SRT. Se verificó Blender 5.3.1. Cuando
+cambie la versión, prueba los extremos, la cámara, la lectura de los rótulos y la reapertura del ZIP.
+Se requiere también FFprobe. El motor puede usar el de Remotion que instala `npm ci`.
+
+Una instalación aislada en PowerShell evita tocar otras voces o entornos de Python. Si ya hay un entorno
+preparado, activa su intérprete con `STUDIO_PYTHON`. El programa reconoce también `.venv-chatterbox`.
+
+```powershell
+npm ci
+py -3.12 -m venv video/engine/.cache/estudio-python
+$env:STUDIO_PYTHON = (Resolve-Path 'video/engine/.cache/estudio-python/Scripts/python.exe').Path
+& $env:STUDIO_PYTHON -m pip install -r video/engine/studio/requirements.txt
+npm install --prefix video/engine/.cache/studio-browser --ignore-scripts --no-save --no-package-lock playwright-core@1.58.2
+```
+
+La última dependencia sirve para comprobar la reproducción en Chrome instalado. Para usar Edge,
+`npm run video:review -- --video <slug> --browser msedge`. El navegador de pruebas usa un perfil
+temporal sin cuentas. El estudio funciona con modelos ya preparados en disco.
+
+Si `narration.json` pide una voz de simulación (`adversaryVoice`), instala PowerShell 7 y la voz de
+Windows indicada en el propio guion. El estudio lee el mensaje **antes** de la respuesta de Norte,
+aplica el efecto declarado en `adversary_fx.py` y añade la intervención al texto y a los subtítulos.
+Verifica la dicción de esa intervención después del efecto. Sin voz secundaria el mensaje se mantiene
+en pantalla y en el texto de consulta durante la pausa escrita.
+
+| Recurso local | Configuración |
+| --- | --- |
+| Ejecutables | `BLENDER`, `FFMPEG`, `FFPROBE` o PATH. Usa una compilación completa de FFmpeg. |
+| Norte | Recupera la [referencia sintética privada](produccion-blender.md#voz) y comprueba su identidad. |
+| Qwen3-TTS Base 1.7B, 12 Hz | `QWEN_MODELS` o `video/engine/.cache/modelos`. Usa la exportación ONNX compatible con el perfil. |
+| Transcripción | `WHISPER_MODEL` o `video/engine/.cache/whisper-small`. Directorio local del modelo CTranslate2 de faster-whisper, con su vocabulario y tokenizer. |
+| Música | Copia la pista autorizada en `video/engine/music/library/`. Se cotejan su nombre y SHA-256 con [LICENSES.md](../music/LICENSES.md). |
+| Gráfica y efectos | Fuentes variables, licencia y efectos de `video/engine/src/fonts` y `video/engine/sfx`. |
+
+Se necesitan `config.json` y los grafos `talker`, `code_predictor`, `text_embed`, `speaker_encoder`,
+`codec_embed` y `residual_embed` con extensión `.onnx` en `base-1.7B/cpu_int8/`. En `qwen/` van
+`tokenizer.json` y `decoder_12hz_fp32.onnx`. Un conjunto cualquiera de pesos de Qwen no sustituye
+estos grafos. No descargues ni conviertas otra voz para suplir un perfil ausente.
+
+Puedes guardar las rutas de la máquina en `video/engine/.cache/studio.local.json`. Las relativas se
+resuelven desde `.cache`. Las variables de entorno tienen prioridad. Ejemplo de estructura local.
+
+```json
+{
+  "studio_python": "estudio-python/Scripts/python.exe",
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "ffmpeg": "C:/Herramientas/ffmpeg/bin/ffmpeg.exe",
+  "ffprobe": "C:/Herramientas/ffmpeg/bin/ffprobe.exe",
+  "models": "modelos",
+  "asr": "whisper-small"
+}
+```
+
+```sh
+node video/engine/scripts/qa-blender.mjs --norte video/engine/voices/qwc-norte-plaza
+npm run video:studio -- --video <slug> doctor
+npm run video:studio -- --video <slug> preparar
+```
+
+`doctor` muestra versiones, memoria, espacio y dispositivos que detectan ONNX Runtime y Cycles. La ruta
+validada trabaja con CPU. La presencia de una GPU en Windows no garantiza que sea compatible con ambos
+motores. `preparar` deja `plan.json` y `desglose-generado.md`. La hoja agrupa por toma el texto,
+la lectura, las marcas, los efectos y las pausas. Señala las escenas que necesitan dirección. El estudio
+la vuelve a generar al preparar el proyecto. El diseño elegido se conserva. Si el guion tiene reservada
+una grabación real, respeta ese encargo. Esta ruta está pensada para producir con Norte.
+
+Antes de cargar el modelo, cada orden de producción comprueba los programas, paquetes y archivos que
+necesitará hasta la última fase solicitada. Esto permite corregir de antemano una ruta de fuente errónea,
+una pista sin licencia verificada o la ausencia del modelo de transcripción.
+
+## 3. Diseñar el piloto
+
+Cuando falta un diseño, `preparar` crea `out/estudio/piloto/diseno-sugerido.json` sin sobrescribir un
+borrador anterior. Edítalo ahí o guarda una copia y pásala mediante `--design`. La sugerencia toma la apertura,
+la escena con la frase más larga y la primera pregunta, si la hay. Ajusta la selección para que incluya el
+concepto difícil y la decisión completa. Revisa las escenas con diseño automático, el orden, la puesta en escena
+y el ritmo antes de considerar terminado el vídeo.
+
+El archivo [nueves-arcedo.json](../studio/episodes/nueves-arcedo.json) ilustra la apertura, el ascensor,
+la fórmula y la pregunta. Es la dirección de **un piloto**, no la dirección de las doce escenas del episodio.
+Elige para cada guion una metáfora visual y un movimiento ligado a los datos. Mantén en pantalla lo que haya
+que comparar. Un fondo común por sí solo no resuelve el relato.
+
+El diseño predeterminado es `video/engine/studio/episodes/<slug>.json`. Usa `--design ruta/plan.json` para
+probar cambios privados. Guarda solo instrucciones de edición en un diseño compartido. Ejemplo abreviado
+para una escena cuyo guion ya contiene la marca `inicio` y las palabras que activan las dos palancas.
+
+```json
+{
+  "version": 1,
+  "slug": "ejemplo",
+  "title": "Dos maneras de mejorar",
+  "pilot": ["s01-01"],
+  "takes": {"s01-01": {"seed": 727}},
+  "scenes": {
+    "s01": {
+      "model": "switches",
+      "label": "UN SERVIDOR",
+      "beats": [{
+        "at": "inicio",
+        "style": "levers",
+        "big": "Fallar menos",
+        "detail": "Volver antes",
+        "sync": {"step1": "falle", "step2": "vuelva"},
+        "motion": "lever",
+        "actionCues": {"1": "falle", "15": "vuelva"}
+      }]
+    }
+  },
+  "mix": {"profile": "claro", "musicDb": -3}
+}
+```
+
+- `pilot` enumera tomas en el orden del guion. Incluye la resolución, el distractor y las marcas necesarias.
+  Conserva las escenas en el mismo orden para aprovechar la caché. Los cambios de plano se sitúan en `at`
+  o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
+- `shortTitle` acorta el título de cabecera. `label` admite una etiqueta general o propia de un paso.
+  `big`, `detail`, `title`, `rows` y `comparison` controlan el titular, los datos y las comparaciones.
+  Usa los estilos `normal`, `question`, `warning`, `times`, `steps`, `formula`, `levers` y `closing`.
+  La fórmula admite `top`, `bottom`, `result`, `conversion`, `resultAt`. En `sync` enlaza `top`,
+  `bottom`, `line`, `detail`, `conversion`, `step1` y `step2` con sus palabras de entrada.
+- `model` selecciona una acción física en [models.py](../studio/models.py). `portal` y `network` tienen
+  `connect`. `lift` usa `up`, `fault` y `recover`. `switches` anima `lever`. El plano puede cambiar de
+  maqueta en un paso. `firstPose` elige el inicio y `actionCues` ordena esperas antes de poses concretas.
+  Se conserva cada fotograma en movimiento. El motor se detiene si falta tiempo para completar la acción.
+- `options` permite ajustar `width`, `angle`, `elevation` y `scale` de la maqueta. `network` y `switches`
+  aceptan `units` para el servidor. `scale` dentro de un paso cambia el tamaño en el montaje. Comprueba
+  el encuadre tras cada cambio. Las cámaras personalizadas usan el cuadro completo.
+- Las preguntas de cuatro opciones, tarjetas de examen, pausas de reflexión y mensajes simulados se derivan
+  del guion. Para dos propuestas puedes resumir el escenario con `prompt`, `ask` y `proposals`. El bloque
+  `after` permite mostrar dos cálculos después de la cuenta. Coteja cualquier resumen numérico con la fuente.
+- Cuando `style` es `formula`, el validador comprueba una fracción numérica y su porcentaje redondeado
+  si los términos tienen la misma unidad. En `after`, usa `equalPercent: true` para comprobar que dos
+  divisiones numéricas dan el porcentaje común mostrado. Las conversiones entre unidades, las fórmulas
+  simbólicas y los supuestos del ejercicio requieren comprobación editorial.
+- `music` toma una pista firmada de la biblioteca. Los perfiles de `mix` son `claro` y `suave`.
+  Ajusta el fondo con `musicDb` y los efectos con `fxGain`. `musicEnergy` entre 0 y 1 dirige la selección
+  de los compases. Estos ajustes se aplican antes del limitador. La sonoridad y el pico real se miden
+  sobre el WAV y sobre el AAC decodificado.
+- Para un nuevo recurso 3D, combina `person`, `building`, `server`, `router`, `terminal` y `link_signal`
+  con los materiales, cámara, luces, mallas compartidas y curvas de [props.py](../studio/props.py).
+  Crea `maquetas/<nombre>.py` con `CAMERA` y `build(parent, cfg)`, como [el ascensor](../studio/maquetas/lift.py).
+  Registra los intervalos devueltos en [library.json](../studio/library.json). Importa los componentes
+  mediante `from maquetas.server import server` o un módulo explícito equivalente. El estudio rastrea esos
+  imports para invalidar solo las maquetas que usan cada pieza. Usa `maquetas/__init__.py` para las
+  constantes comunes. Evita las importaciones dinámicas dentro de las maquetas.
+  El validador del diseño y el constructor de pases deben coincidir en las acciones. Actualiza la
+  prueba de planos. Comprueba el movimiento completo, las sombras y reflejos antes de permitir cualquier recorte.
+  Estas escenas usan claves y controladores deterministas. No se simulan partículas ni fluidos.
+
+## 4. Producir y revisar
+
+Una vez configurado el episodio, la producción habitual del piloto requiere una orden.
+
+```sh
+npm run video:studio -- --video <slug> producir
+```
+
+Todas las fases calculan sus dependencias. Se puede inspeccionar el trabajo antes de invertir en la versión
+de máxima calidad. Sustituye `producir` por la fase que corresponda.
+
+| Fase | Resultado o uso |
+| --- | --- |
+| `voz`, `alinear`, `subtitulos` | WAV por toma, transcripción de contraste, timbre y alertas, cronología, VTT, SRT y texto. |
+| `escuchar` | Copias privadas igualadas a −18 LUFS o al nivel común que evita saturación. Añade `--contra ruta/tomas.json` para una escucha A/B en orden ciego. |
+| `maquetas` | Construcción y extremos a media resolución. Examina `pruebas/`. |
+| `pases`, `comparar` | Acciones 3D a resolución final. `pases --hitos` solo procesa extremos y centros. `comparar` genera mapas de diferencia. Añade `--todas` para comprobar cada pose o `--proponer` para buscar fondos reutilizables. |
+| `montar`, `bocetos` | Planos y textos, comprobación geométrica, muestras del secuenciador. |
+| `mezcla` | Voz, música, efectos, mezcla PCM y AAC. Solo suena la mezcla en el editable. |
+| `previa`, `revisar --previa` | Montaje continuo a 960 × 540 con poses de referencia y el audio definitivo. El visor lo reproduce con subtítulos. |
+| `render` | Vídeo 1080p por escena, sin mezclar el sonido. |
+| `exportar` | Ensamblado con copia de imagen y audio, capítulos y texto opcional. |
+| `editable` | Añade .blend, portada, medios, créditos y ZIP de edición y de estudio. |
+| `qa` | Repite el control de archivo, la comprobación de medios y el contraste visual aun con aciertos de caché. |
+| `revisar` | Reproduce la copia de estudio extraída sin conexión. Comprueba los subtítulos y los controles de lectura a 800 y 480 px. Añade `--detalle` para guardar también las imágenes de cada subtítulo. |
+
+Para un guion nuevo, examina los bocetos y la previa con sonido antes de producir el máster. Tras aceptar
+el piloto, completa su dirección visual y cierra el guion. Repite con `--episodio` en la orden de producción,
+la de revisión y las de seguimiento. El episodio usa el guion completo y los límites de su perfil.
+Una orden nunca sube el vídeo ni lo incorpora a la aplicación.
+
+```sh
+npm run video:studio -- --video <slug> estado --resumen
+npm run video:studio -- --video <slug> pausa
+npm run video:studio -- --video <slug> reanudar
+npm run video:studio -- --video <slug> producir --episodio
+npm run video:studio -- --video <slug> revisar --episodio
+```
+
+Los resultados privados viven en `video/<slug>/out/estudio/piloto/` o `episodio/`. En cada alcance,
+`entrega/` contiene MP4, HTML, póster, transcripción, VTT, SRT, ZIP de estudio y ZIP editable.
+Abre el HTML junto al MP4 o extrae el ZIP de estudio entero en otra carpeta. La revisión de navegador
+es **silenciosa** y comprueba reproducción, textos y controles. Escucha el MP4 completo, las uniones y
+la mezcla en altavoz y auriculares. La aceptación de contenido, naturalidad, ritmo y legibilidad es humana.
+El comando `revisar` guarda una ficha por ejecución verificada y SHA en
+`revision/fichas/<ejecución>-<huella>/ficha-calidad.md`. Extrae las medidas del control del máster
+y conserva los informes de esa revisión. Los campos humanos y las fuentes siguen pendientes. Una
+nueva reproducción de la misma versión respeta las anotaciones. Tras una corrección, repite el
+visionado y completa la ficha del nuevo máster. Con controles anteriores a esta función, repite
+`qa` y luego `revisar` para crearla.
+
+Consulta `control.json` junto a la reproducción. El bloque `frames.motion` contrasta el movimiento de las
+maquetas con los cambios observados en la película a 480 px. La lista `insufficientSignal` señala los
+pasos con pocos píxeles útiles o durante una entrada gradual. Fuera de las entradas graduales, el
+estudio vuelve a medir esos pares en el máster a 1.920 × 1.080. En `fullResolution`, `verified` indica
+movimiento comprobado y `samePose` una coincidencia en las guías de luminancia. Revisa las coincidencias
+y las dudas restantes a tamaño completo. Una pose puede repetir exactamente la anterior entre dos
+acciones. El análisis separa las esperas previstas de los movimientos y busca el cambio en la zona
+que debe moverse, aunque aparezca un título en otra parte. Comprueba también el instante en que cambia
+cada cifra del contador. Las comprobaciones de contraste y cobertura del texto no reconocen su significado.
+
+Con `revisar --detalle` el estudio crea `revision/lecturas/<huella>/index.html`. Abre el índice que
+indica la consola o el enlace de la ficha generada con esa opción. Puedes saltar a cada escena o al
+bloque con mayor velocidad de lectura. Cada fila une el texto y su intervalo con las capturas del
+mismo fotograma a 480 y 800 px. Haz clic para abrir una captura a tamaño natural. El estudio verifica
+las imágenes copiadas y conserva el índice si una revisión posterior produce otras capturas.
+El visionado completo permite comprobar además las entradas, las pausas y los cambios de plano.
+
+Abre `revision/comparar.html` para revisar la apertura, la acción, la explicación densa, las preguntas y
+el cierre. La página busca los archivos locales de NTP y coteja sus huellas con el registro de entrega.
+Si faltan o han cambiado, ofrece el enlace a la referencia publicada. Enlaza las escuchas que corresponden
+a las tomas de la copia revisada. Guarda la carpeta en privado y conserva la estructura de directorios.
+La comparación no se distribuye con el material del alumno.
+
+Con `revisar --detalle` y una referencia local verificada, el navegador también guarda parejas
+`par-480-01.png`, `par-800-01.png` y sucesivas. El encabezado identifica el vídeo y el reloj de cada
+captura. `reproduccion.json` conserva los tiempos de ambos archivos en `comparison.samples`.
+Los botones reproducen la explicación desde su inicio. Las capturas estáticas esperan a que se
+vea la última cifra cuando el paso tiene marcas de entrada.
+
+En **Escucha por pistas** prueba `Voz`, `Mezcla` y `AAC` en la misma sección. Cada botón vuelve al
+inicio del pasaje. Al pasar a otra pista se detiene la anterior. `Esc` interrumpe la escucha.
+Los botones reproducen la voz nivelada del montaje, la mezcla WAV y el audio del propio MP4,
+respectivamente. Usa un volumen común para juzgar el cambio. Aquí se conservan los niveles reales
+del programa. Para comparar dos interpretaciones de la misma frase a igual sonoridad usa `escuchar`.
+
+El control busca dos ventanas de tres segundos dentro de las tomas de Norte. La comparación de
+sonoridad usa la voz mono en ambos canales y descarta las ventanas con más del 24 % de bloques
+de 50 ms por debajo del umbral de actividad. En tomas breves acorta la ventana y, si falta evidencia,
+omite los extremos. También incluye la primera transición, las cuentas de respuesta y el cierre.
+Anota la escucha de cada sección en la tabla de la ficha. Para controles anteriores sin este apartado,
+repite `qa` y `revisar`.
+
+## 5. Corregir sin rehacer
+
+| Cambio | Qué revisar y qué se conserva |
+| --- | --- |
+| Una frase | Cambia el guion, su lectura `[visible\|hablado]`, el léxico del episodio o `takes.<id>.spoken`. Para otra interpretación ajusta solo `seed`. Usa `voz --take <id>` y `alinear --take <id>`. Se conservan las demás tomas. |
+| Respiración confirmada | `breath` contiene ternas de segundo inicial, final y atenuación en dB de la toma cruda. Se aplican rampas suaves sin recortar tiempo. `tempo` acepta 0,858–1. Escucha el resultado en contexto. |
+| Subtítulos | `captionBreaks` enumera todos los bloques de esa toma. Usa `\n` para un salto dentro de un bloque. El texto y el orden deben coincidir. Se conserva la imagen y el AAC. |
+| Rótulo | Edita un paso y prueba `bocetos --scene <id>` o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
+| Música | Ajusta `music` o `mix.musicDb` y vuelve a producir. No se vuelven a renderizar las escenas. |
+
+`voz --take <id>` genera `parciales/tomas/<id>/<id>.wav`. `render --scene <id>` guarda el vídeo sin
+sonido en `parciales/escenas/<id>/<id>-imagen.mp4`. Para ver una escena con sonido y subtítulos, ejecuta
+`previa --scene <id>` y `revisar --previa --scene <id>`. Vuelve a ejecutar `producir` con el mismo diseño
+para integrar las correcciones. Una variación de duración desplaza capítulos y subtítulos posteriores.
+Solo exige recalcular la imagen de las escenas cuyos elementos o tiempos internos cambien.
+Las variantes `spoken` aparecen en el desglose y en la revisión de dicción aunque coincidan con el audio
+reconocido. Se conservan las marcas del texto original al alinear. El léxico del episodio tiene prioridad
+sobre [el común](../studio/lexicon.json). En `diccion.json`, `adjustedStarts` conserva las marcas
+originales y los inicios ajustados sobre el WAV de una toma. Comprueba en contexto las pausas
+y las palabras afectadas, sobre todo si activan un rótulo. Whisper puede escribir
+«2.000» donde la voz dice «dos mil». Revisa `diccion.json`, las palabras sin duración, las discrepancias,
+la energía de las sibilantes y respiraciones, los niveles y la similitud con Norte. El reconocimiento no
+certifica una pronunciación.
+
+## 6. Recursos y recuperación
+
+El proceso de Node adquiere `heavy-lock` para toda la operación. Los hijos de Blender, Python y FFmpeg
+se ejecutan por fases. No inicies otro render manual ni desactives la exclusión. En Windows trabajan con
+prioridad reducida. `--threads N` y `--batch N` establecen techos. El presupuesto usa núcleos físicos,
+procesadores lógicos, carga y memoria disponible. Reserva memoria adicional para Windows y al menos
+1 GiB de disco además de la estimación de la fase. Una petición de pausa se aplica en un punto seguro,
+por ejemplo al terminar una pose, un lote o una escena. Algunos procesos externos tardan hasta el final
+de la unidad en devolver el control. Nunca se cierra una aplicación ajena.
+
+Para Cycles se vuelve a medir el presupuesto al despachar cada grupo de poses. Si solo queda un hilo
+en un equipo de varios núcleos, se realiza un pase y se comprueba de nuevo. Con más holgura el proceso
+conserva los datos de escena durante hasta 32 poses. Solo se reduce la prioridad de procesos propios y se
+restaura cuando vuelve a haber margen. El visor espera a tener 1.536 MiB libres en Windows.
+
+Ante ocho muestras consecutivas por debajo de 512 MiB durante los pases, el motor permite que
+Cycles termine la pose y cierre su proceso. Comprueba los recursos antes de lanzar el siguiente grupo
+desde la primera pose pendiente. Se admiten hasta dos recuperaciones de memoria por orden. La columna
+`memoryYields` del estado registra esta intervención. Si la presión se repite, no hay espacio en disco
+o se pide una pausa manual, el trabajo se detiene. Son motivos independientes.
+
+Conserva el mismo perfil de hilos y tamaño de lote al corregir una frase. La voz depende de los cálculos
+de ONNX y una modificación puede cambiar el sonido y la duración, aun con la misma semilla. La política
+normal en este equipo usa cuatro hilos y lotes de hasta cuatro tomas. Si no caben el modelo y la reserva,
+el proceso espera hasta cinco minutos y queda en pausa para reanudarlo. En caso de presión sostenida
+de memoria o menos de 1 GiB libre en disco, también solicita una pausa. El código de salida 75 identifica
+la pausa. Comprueba `estado` antes de reanudar. Las unidades sin recibo válido se recalculan.
+
+En otra consola usa `estado --resumen`. Resume el avance por fases, la operación en curso, la
+velocidad y las estimaciones restantes, junto con la CPU, la memoria y el disco. Distingue las fases
+terminadas del progreso de la operación. El coste de cada fase depende de la caché y la carga del equipo.
+Omite `--resumen` para recibir los campos completos en JSON. Repite el alcance y `--ensayo`, si
+corresponden. Cuando otra orden ocupa el equipo, el estado del último trabajo puede seguir visible.
+
+Consulta `estado.json` y `logs/<ejecución>/`. `unitsPerSecond` y `operationRemaining` describen la tarea
+en curso. Cycles cuenta las poses por segundo y estima lo que queda ponderando la superficie de
+cada pase pendiente, con un 4 % de coste fijo por pose. Los fondos cuentan como un cuadro entero. `stageRemaining` estima la
+fase y `etaSeconds` el conjunto según la última ejecución completa de la misma orden y configuración
+en esa carpeta, descontando la espera de recursos. Se distinguen, por ejemplo, los renders completos
+y los que emplean regiones. Los tiempos están en segundos y pueden ser nulos durante una espera o
+si falta historial. La carga, la iluminación y la caché pueden cambiar mucho el tiempo real.
+La RAM es la suma muestreada de los procesos de cálculo. La variación de espacio libre del volumen
+puede incluir otras aplicaciones. La cola, la espera por recursos y el cálculo se registran por separado.
+El bloque `utilization` resume las lecturas del equipo y de cada fase. Muestra cuántas muestras hubo,
+la carga media propia y externa y el porcentaje de intervalos con al menos un 75 % de CPU externa.
+Se estima la carga externa por diferencia. No identifica qué otras aplicaciones están activas.
+Los intervalos muy cortos pueden no tener muestras.
+
+Si transcurren más de 30 segundos sin observación, `sampleGapSeconds` conserva la mayor laguna.
+Se mantiene el tiempo de reloj. El estudio deja de estimar el resto de esa fase, conserva el historial
+anterior y señala el problema en `estado --resumen`. El informe rechaza el ensayo afectado. También
+descarta registros de más de un minuto con menos de una lectura por cada tres segundos en promedio.
+Para volver a medir usa otro nombre de ensayo. La entrega y sus recibos siguen disponibles.
+
+- `reanudar` recupera la solicitud, vuelve a leer las fuentes y comprueba las huellas. Repite `--ensayo` o
+  `--episodio` si el trabajo los llevaba. Si la máquina tiene poca memoria, espera a que vuelva a estar
+  disponible. No borres el candado de una sesión activa. Un lanzador nuevo espera también a los hijos
+  supervivientes registrados para la sesión anterior. Las recuperaciones de un candado abandonado
+  se hacen por turnos. Si Windows deniega el acceso de forma persistente, el motor informa del fallo.
+- Una tarea escribe primero un archivo parcial. Solo un resultado con recibo, versión compatible, tamaño,
+  dependencias y SHA-256 válidos puede reutilizarse. Las salidas dañadas se reconstruyen en otra parte y
+  se instalan de forma atómica. Para recalcular las huellas de todos los modelos usa `STUDIO_REHASH=1`.
+- La revisión técnica necesita el cierre correcto de la ejecución y las copias verificadas del control,
+  las tomas y la dicción. Si se perdieron, `producir` repite la verificación. Si solo se perdió la
+  copia extraída del visor, vuelve a extraerla del ZIP y verifica sus huellas. `qa` siempre repite
+  la comprobación completa y guarda la nueva evidencia.
+- `cache/` bajo `out/estudio/` sirve al piloto y al episodio. `video/engine/.cache/` comparte la referencia
+  procesada, las proyecciones de vocabulario, los pases 3D y el análisis musical. Conserva todo este material
+  fuera de Git. Los modelos y las voces privadas quedan también fuera de los ZIP de entrega.
+- `--sin-recorte` fuerza poses de cuadro completo. `--vse` exporta todo el montaje en Blender.
+  `--compacto` guarda imágenes del secuenciador cuando cambia un elemento y reconstruye los intervalos
+  estáticos a 30 fps en FFmpeg. En [el ensayo de montaje](resultados-estudio.md#montaje-de-las-tres-escenas)
+  adelantó la pregunta y retrasó la apertura. Las escrituras de disco aumentaron. El secuenciador
+  nativo es la opción normal. Compara en el mismo equipo, sobre todo con pausas largas.
+- En la salida nativa se encargan hasta tres escenas por sesión de Blender. El estudio vuelve a
+  comprobar los recursos entre sesiones. Para el máster, si quedan menos de 3.200 MiB disponibles,
+  el límite de caché del secuenciador baja de 640 a 256 MiB. La reserva de la tarea baja de 2.160
+  a 1.824 MiB, además del margen de 768 MiB para otras aplicaciones. Si falta memoria, el estudio
+  espera. En `tasks.jsonl`, busca `presupuesto-vse` para saber qué perfil se utilizó. La resolución,
+  el muestreo de Cycles y los ajustes de vídeo se conservan.
+
+### Calibrar una nueva animación
+
+1. Elige la escena y abre sus extremos con `maquetas --scene <id>`. Verifica encuadre, sombras y función
+   de cada movimiento. Un perfil de cámara sin calibrar renderiza siempre el cuadro entero.
+2. Usa `comparar --scene <id> --proponer` para renderizar la referencia a resolución final y estudiar
+   todas las poses. En `comparacion/candidatas.json`, `models` identifica cada maqueta por su huella exacta.
+   En `windows` cada fila contiene la primera y la última pose del
+   intervalo, la pose de fondo y los límites izquierdo, inferior, derecho y superior entre 0 y 1. Los ejes
+   son los de la región de Blender. Las poses originales no se modifican. `relativeArea` es la fracción
+   estimada de superficie nueva. No mide tiempo ahorrado.
+3. Inspecciona la propuesta. El algoritmo compara también la transparencia, reserva margen para el filtro
+   y cuenta el coste de cada fondo completo. La iluminación indirecta y el reductor de ruido pueden
+   comportarse de forma distinta al renderizar un borde. La simulación no habilita recortes por sí sola.
+4. Prueba la propuesta con `comparar --scene <id> --regiones <ruta-a-candidatas.json>` en el mismo
+   ensayo privado. Se verifican la versión de la maqueta, los intervalos, el fondo y los límites.
+   El motor compara todas las poses reales y solo admite perfiles de prueba en esta fase. Revisa
+   `comparacion/comparacion.json` y los PNG `-x6`. El control señala pares con PSNR inferior a 47,5 dB
+   o más de un 0,001 % de píxeles con desvío superior a 32 niveles. Son avisos de este estudio.
+   Examina también los límites entre ventanas y el movimiento a velocidad normal. Si hay saltos, pérdidas
+   o una región sin verificar, usa `--sin-recorte` y revisa el diseño.
+5. Tras comprobar el resultado, integra solo las entradas validadas en [regions.json](../studio/regions.json).
+   No cambies la huella a mano para adaptar un perfil antiguo. Vuelve a verificar con `comparar --todas`.
+   Las maquetas de otra versión de Blender o con geometría, materiales o cámara distintos necesitan su
+   propia calibración. Mientras tanto se usa el cuadro completo.
+
+## 7. Pruebas y mediciones
+
+`npm run video:studio:test` agrupa las pruebas específicas y usa el mismo intérprete que el estudio.
+Para cubrir también el motor anterior, la tipificación y la web, ejecuta las suites completas.
+
+```sh
+node --test "video/engine/scripts/lib/*.test.mjs"
+python -B -m unittest discover -s video/engine/studio -p "test_*.py"
+python -B -m unittest discover -s video/engine/scripts -p "test_*.py"
+npm run video:check
+npm run check
+```
+
+Usa el Python del entorno preparado. Los ensayos de regresión no necesitan voces privadas ni arrancar
+Blender. La prueba de las tres pistas usa fuentes reales y tiempos artificiales. No acredita la sincronía
+de una grabación. Para medir el ciclo completo ejecuta en carpetas nuevas y alterna el orden de las parejas.
+
+```sh
+npm run video:bench -- --video <slug> --ensayo control-1 --sin-recorte --vse --threads 7 --batch 4
+npm run video:bench -- --video <slug> --ensayo estudio-1 --threads 7 --batch 4
+```
+
+Cada orden mide una ejecución sin resultados previos y una repetición caliente. Usa `--calientes 2` para
+dos repeticiones, `--fase voz` para aislar síntesis, o `--fase render` para medir la cadena de imagen.
+Para simular **otro episodio** con recursos del estudio ya preparados, usa un tercer ensayo nuevo con
+`--biblioteca`. Empieza sin tomas, montaje ni máster del episodio. Puede reutilizar el análisis de música,
+la referencia, las proyecciones y las maquetas y poses comunes. El registro distingue este caso de la
+caché totalmente aislada. El sistema operativo puede mantener archivos y modelos en memoria en ambos casos.
+La salida `out/estudio/ensayos/<nombre>/mediciones.json` contiene tiempos, hardware, memoria, huellas,
+escenas, pases y resultados técnicos. No borres una caché de producción para medir. Mantén el mismo
+guion, diseño, voz y criterios de aceptación. Compara cada operación con su equivalente y declara
+si cambian la carga, los hilos efectivos, los modelos, la duración o las imágenes.
+
+Para comparar ensayos ya terminados indica los nombres separados por comas. La orden lee los informes
+privados y escribe Markdown en la consola. No vuelve a producir el vídeo.
+
+```sh
+npm run --silent video:bench -- --video <slug> --informe control-1,estudio-1,estudio-2,control-2
+```
+
+El cálculo agrupa por caché, render, montaje, hilos y lote. La primera configuración es la referencia.
+El informe muestra la mediana de tiempo neto, la cola, la espera por recursos, las fases y los picos
+observados. También indica la media, los extremos y el tiempo ahorrado por primera ejecución frente a
+la referencia. Una cifra negativa indica tiempo adicional. Quedan fuera del promedio las vueltas en
+caliente. Para calcular la aceleración y el ahorro hacen falta dos primeras ejecuciones por grupo
+como mínimo, con iguales versiones registradas de las herramientas, tomas y cronología. Asegúrate de
+que el equipo, las versiones y los criterios visuales son comparables. Los ensayos con pausa quedan
+fuera de la tabla. Consulta sus registros de fase para estudiar la recuperación.
+
+Para medir el coste de cada corrección sobre un ensayo terminado, usa
+[`--cambio` y los diseños de prueba](resultados-estudio.md#ensayos-de-corrección). La orden comprueba
+las pistas del MP4 y la restauración del máster original. El [balance del piloto](balance-piloto.md)
+distingue el tiempo de producción, el de revisión y las intervenciones manuales.

@@ -1,0 +1,12 @@
+{
+  "actions": {
+    "network": { "connect": [1, 38] },
+    "portal": { "connect": [1, 32] },
+    "lift": { "up": [1, 31], "fault": [32, 37], "recover": [47, 78] },
+    "switches": { "lever": [1, 28] }
+  },
+  "mixes": {
+    "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },
+    "suave": { "voiceLufs": -19.5, "bedLufs": -27, "fxGain": 0.8 }
+  }
+}

@@ -49,6 +49,27 @@ class MainTest(unittest.TestCase):
             self.assertEqual(main(["--audio", "a.wav", "--out", str(out), *extra]), 0)
             return FakeWhisper.calls[0], json.loads(out.read_text(encoding="utf-8"))
 
+    def test_bad_segment_does_not_affect_other_words_or_other_model_users(self):
+        def align(model, tokenizer, tokens, *, width):
+            self.assertEqual(width, 5)
+            if [0] in tokens:
+                raise IndexError("silence")
+            return tokens
+
+        transcribe = FakeWhisper.transcribe
+
+        def recording(model, audio, **kwargs):
+            result = model.find_alignment(None, [[1], [0], [2]], width=5)
+            self.assertEqual(result, [[1], [], [2]])
+            return transcribe(model, audio, **kwargs)
+
+        with mock.patch.object(FakeWhisper, "find_alignment", align, create=True), mock.patch.object(
+            FakeWhisper, "transcribe", recording
+        ):
+            for _ in range(2):
+                self.run_main()
+                self.assertIs(FakeWhisper.find_alignment, align)
+
     def test_clips_go_to_whisper_and_into_the_result(self):
         kwargs, result = self.run_main("--clips", "27,346")
         self.assertEqual(kwargs["clip_timestamps"], [27.0, 346.0])
