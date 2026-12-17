@@ -127,6 +127,20 @@ def envelope(path, size=96):
     _icon(path, size, paint)
 
 
+def arrow(path, length, height, color, thickness, head):
+    """Horizontal arrow pointing right, `length` x `height` px, drawn at 4x.
+    With head=0 it is the bare shaft that grows; the VSE rotates either to the edge's direction."""
+    k = 4
+    out = Image.new("RGBA", (length * k, height * k))
+    d = ImageDraw.Draw(out)
+    mid, half = height * k / 2, thickness * k / 2
+    tip, base = length * k - 1, (length - head) * k
+    d.rectangle((0, mid - half, base + (k if head else 0), mid + half - 1), fill=color)
+    if head:
+        d.polygon([(base, 0), (tip, mid), (base, height * k - 1)], fill=color)
+    out.resize((length, height), Image.Resampling.LANCZOS).save(path, compress_level=2)
+
+
 class Artwork:
     def __init__(self, job):
         self.store = job.cache
