@@ -4,6 +4,10 @@ from collections import defaultdict
 from functools import lru_cache
 
 from cache import require
+from keys import sample
+
+# Luma of the #123047 backdrop that guide() paints under the strip.
+BACKDROP = 0.2126 * 0x12 + 0.7152 * 0x30 + 0.0722 * 0x47
 
 
 def runs(frames, first, label):
@@ -120,9 +124,19 @@ class Motion:
 
     def pose(self, item, i, factor=4):
         number = item["frames"][i]
-        return self.read(
-            self.folder / item["id"] / f"f{number:04}.png", item["scale"], item["x"], item["y"], factor
+        # Pose index i is relative to the row start; transform keys use scene-local frames.
+        x, y, scale, alpha = sample(item, item["a"] + i)
+        if not item.get("keys"):
+            # Static rows keep the exact values they always had.
+            x, y, scale, alpha = item["x"], item["y"], item["scale"], 1
+        # Rounded so float noise from the easing cannot defeat the cache; sub-0.01 px and 1e-4 scale are invisible.
+        footprint = self.read(
+            self.folder / item["id"] / f"f{number:04}.png", round(scale, 4), round(x, 2), round(y, 2), factor
         )
+        if alpha >= 1:
+            return footprint
+        # A translucent strip changes the backdrop proportionally less.
+        return BACKDROP + (footprint - BACKDROP) * alpha
 
     def update(self, frame, gray, previous):
         if frame in self.digits:

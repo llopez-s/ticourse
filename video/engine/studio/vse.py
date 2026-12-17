@@ -88,6 +88,22 @@ def animate(strip, row, start):
         tr.offset_y = 540 - row["y"]
         scale = row.get("scale", 1.0) * (2 if preview and row["kind"] == "model" else 1)
         tr.scale_x = tr.scale_y = scale
+    if row.get("keys"):
+        # Same mapping as the static placement above; text strips move relative to their anchor.
+        mult = 2 if preview and row["kind"] == "model" else 1
+        for frame, x, y, scale, alpha in row["keys"]:
+            t = start + frame - row["a"]
+            if row["kind"] == "text":
+                tr.offset_x, tr.offset_y = x - row["x"], row["y"] - y
+            else:
+                tr.offset_x, tr.offset_y = x - 960, 540 - y
+            tr.scale_x = tr.scale_y = scale * mult
+            strip.blend_alpha = alpha
+            for path in ("offset_x", "offset_y", "scale_x", "scale_y"):
+                tr.keyframe_insert(data_path=path, frame=t)
+            strip.keyframe_insert(data_path="blend_alpha", frame=t)
+        # Scene frames whose segment runs at constant speed (keys.sample); the rest ease.
+        return frozenset(start + f - row["a"] for f in row.get("linear", ()))
     if row.get("grow", 0) > 0:
         length = min(row["grow"], row["b"] - row["a"] - 1)
         for t, k in [(start, 0.001), (start + length, 1)]:
@@ -102,7 +118,9 @@ def animate(strip, row, start):
 
 
 def add(scene, score, base, fonts):
+    """Build the strips of one score; return {name: linear frames} for those driven by transform keys."""
     se = scene.sequence_editor
+    keyed = {}
     scene.timeline_markers.new(score["id"], frame=base + 1)
     for name, pos in score["markers"].items():
         scene.timeline_markers.new(name, frame=base + pos + 1)
@@ -147,21 +165,32 @@ def add(scene, score, base, fonts):
             )
         s.select = False
         s.blend_type = "REPLACE" if row["ch"] == 5 else "ALPHA_OVER"
-        animate(s, row, start)
+        linear = animate(s, row, start)
+        if linear is not None:
+            keyed[s.name] = linear
         require(
             (s.channel, s.left_handle, s.right_handle) == (row["ch"], start, start + length),
             "Blender desplazó una tira · " + name,
         )
+    return keyed
 
 
-def regular(scene):
+def regular(scene, eased=None):
+    """Linear everywhere, except the curves of keyed strips: SINE ease-in-out (keys.ease), unless the
+    key's frame is one of the strip's linear frames. `eased` maps strip name -> linear frames."""
+    eased = eased or {}
     if scene.animation_data and scene.animation_data.action:
         for layer in scene.animation_data.action.layers:
             for strip in layer.strips:
                 for bag in strip.channelbags:
                     for curve in bag.fcurves:
+                        smooth = curve.data_path.split('"')[1] in eased if curve.data_path.count('"') >= 2 else False
+                        linear = eased.get(curve.data_path.split('"')[1], ()) if smooth else ()
                         for point in curve.keyframe_points:
-                            point.interpolation = "LINEAR"
+                            sine = smooth and round(point.co[0]) not in linear
+                            point.interpolation = "SINE" if sine else "LINEAR"
+                            if sine:
+                                point.easing = "EASE_IN_OUT"
 
 
 def begin(scores, audio=False):
@@ -187,10 +216,11 @@ def begin(scores, audio=False):
             se.channels[ch].name = track
             require(abs(s.duration - duration) <= 1, "Longitud de sonido incorrecta · " + track)
     base = 0
+    eased = {}
     for score in scores:
-        add(scene, score, base, fonts)
+        eased.update(add(scene, score, base, fonts))
         base += score["duration"]
-    regular(scene)
+    regular(scene, eased)
     scene.frame_set(1)
     return scene, fonts
 

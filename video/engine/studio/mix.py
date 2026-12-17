@@ -30,6 +30,39 @@ def spoken_cuts(store, segments, audio):
     return [(s["id"], s["from"], s["audioFrames"], store.digest(audio[s["id"]])) for s in segments]
 
 
+AUTO_GAP = 120  # minimum frames between automatic effects, and from a directed one
+AUTO_WINDOW, AUTO_MAX = 1800, 6
+
+
+def auto_sfx(specs, tl, directed, enabled, bank=None):
+    """Admit the montage's automatic effects (absolute frames) and report the dropped ones."""
+    if not enabled:
+        return [], []
+    bank = bank if bank is not None else load(HERE.parent / "sfx/sfx.json")["sounds"]
+    found = []
+    for score, source in zip(specs["scenes"], tl["scenes"], strict=True):
+        windows = [(q["from"], q["answerAt"]) for q in score.get("questions", [])]
+        for name, frame, why in score.get("sfx", []):
+            require(name in bank, f"Sonido automático desconocido: {name}")
+            found.append((source["from"] + frame, name, why, windows, source["from"]))
+    kept, dropped = [], []
+    for frame, name, why, windows, origin in sorted(found, key=lambda x: x[0]):
+        reason = None
+        if any(a <= frame - origin <= b for a, b in windows):
+            reason = "pregunta"
+        elif any(abs(frame - f) < AUTO_GAP for _, f in directed):
+            reason = "dirigido"
+        elif kept and frame - kept[-1][1] < AUTO_GAP:
+            reason = "ritmo"
+        elif sum(1 for _, f in kept if frame - f < AUTO_WINDOW) >= AUTO_MAX:
+            reason = "ritmo"
+        if reason:
+            dropped.append(dict(name=name, frame=frame, event=why, reason=reason))
+        else:
+            kept.append((name, frame))
+    return kept, dropped
+
+
 def mix(job, tl, audio):
     store = job.cache
     cfg = job.cfg
@@ -48,6 +81,13 @@ def mix(job, tl, audio):
     cues = tl["cues"]
     events = [(fx, cues[m]) for m, fx in cfg.get("sfx", {}).items() if m in cues]
     bank = load(job.engine / "sfx/sfx.json")["sounds"]
+    automatic = None
+    if cfg.get("designVersion", 1) == 2 and cfg.get("autoSfx", True):
+        # The montage is written by the «montar» phase; no montage means nothing to add.
+        montage = job.home / "montaje.json"
+        scenes = load(montage)["scenes"] if montage.exists() else []
+        automatic = auto_sfx({"scenes": scenes}, {"scenes": tl["scenes"][: len(scenes)]}, events, True, bank)
+        events = events + automatic[0]
     for q in tl["questions"]:
         require(not any(q["count"] <= f < cues[q["revealAt"]] for _, f in events), "Pista sonora prematura")
     sfx_rev = {
@@ -120,6 +160,7 @@ def mix(job, tl, audio):
             "energy": energy,
             "score": music.receipt["score"],
             "duckDb": bed_item.receipt["duckDb"],
+            **({} if automatic is None else {"autoSfx": {"admitted": automatic[0], "dropped": automatic[1]}}),
         },
     )
     return stems, aac.file

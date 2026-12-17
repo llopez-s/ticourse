@@ -170,6 +170,22 @@ for (const track of ['opo', 'gcti', 'secplus']) {
   });
 }
 
+test('plan acepta version 2 y la expone', () => {
+  const req = production();
+  assert.equal(plan(req).designVersion, 1);
+  assert.equal(plan(req).autoSfx, true);
+  const v2 = plan({ ...req, design: { ...req.design, version: 2 } });
+  assert.equal(v2.designVersion, 2);
+});
+
+test('plan rechaza version 3', () => {
+  const req = production();
+  assert.throws(
+    () => plan({ ...req, design: { ...req.design, version: 3 } }),
+    /El plan de planos no corresponde al guion/
+  );
+});
+
 test('reject invalid production settings before allocating models', () => {
   const req = production();
   const invalid = [

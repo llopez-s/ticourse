@@ -5,6 +5,7 @@ import time
 from cache import atomic, key, require
 from edit import common, sources, visual_key
 from plates import recover
+from keys import keyed_frames, sample
 from encode_stills import encode
 
 
@@ -47,6 +48,7 @@ def changes(score):
         a, b = row["a"], row["b"]
         frames.update([a, b])
         frames.update(range(a, min(b, a + max(row.get("fade", 0), row.get("grow", 0)) + 1)))
+        frames.update(keyed_frames(row))
         if row["kind"] == "model":
             poses = row["frames"]
             frames.update(a + i for i, f in enumerate(poses) if i and f != poses[i - 1])
@@ -72,6 +74,16 @@ def compressed(score, frames, tasks):
             if row.get(prop):
                 span = min(row[prop], row["b"] - row["a"] - 1)
                 require(index[row["a"] + span] == a + span, "Interpolación incompleta")
+        keys = row.get("keys")
+        if keys:
+            for f in keyed_frames(row):
+                require(f in index, "Interpolación incompleta")
+            # A moving span stays contiguous; a hold between two equal keys may collapse.
+            for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
+                require(p == q or index[f1] - index[f0] == f1 - f0, "Interpolación incompleta")
+            data["keys"] = [[index[k[0]], *k[1:]] for k in keys]
+            if row.get("linear"):
+                data["linear"] = [index[f] for f in row["linear"]]
         rows.append(data)
     reel = dict(id=score.get("id", "reel"), items=rows, markers={}, duration=len(frames))
     return dict(scores=[reel], tasks={str(index[int(f)]): spec for f, spec in tasks.items()})
@@ -82,10 +94,13 @@ def identity(score, frame, media, rev):
     for row in score["items"]:
         if not row["a"] <= frame < row["b"]:
             continue
-        data = {k: v for k, v in row.items() if k not in ("a", "b", "name", "frames", "role", "paper", "box")}
+        skip = ("a", "b", "name", "frames", "role", "paper", "box", "linear")  # keys: sampled below
+        data = {k: v for k, v in row.items() if k not in skip}
         if row["kind"] == "model":
             frames = row["frames"]
             data["frames"] = [frames[min(frame - row["a"], len(frames) - 1)]]
+        if row.get("keys"):
+            data["keys"] = [round(v, 6) for v in sample(row, frame)]
         for prop in ["grow", "fade"]:
             if row.get(prop):
                 span = min(row[prop], row["b"] - row["a"] - 1)
