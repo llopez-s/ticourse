@@ -81,6 +81,52 @@ def shape(path, w, h, color, radius, border, thickness):
     out.save(path, compress_level=2)
 
 
+def _icon(path, size, painter):
+    """Traveller icon: drawn at 4x, dark outline under a cyan body so it reads on dark and white."""
+    k = 4
+    out = Image.new("RGBA", (size * k, size * k))
+    painter(ImageDraw.Draw(out), size * k, k)
+    out.resize((size, size), Image.Resampling.LANCZOS).save(path, compress_level=2)
+
+
+def packet(path, size=96):
+    """Network packet: rounded box with a header stripe."""
+
+    def paint(d, s, k):
+        m, t = int(s * 0.08), 3 * k
+        box = (m, int(s * 0.16), s - m, int(s * 0.84))
+        r = int(s * 0.1)
+        d.rounded_rectangle(box, r, fill=DARK)
+        d.rounded_rectangle(
+            (box[0] + t, box[1] + t, box[2] - t, box[3] - t), r - t // 2, fill=CYAN, outline=WHITE, width=2 * k
+        )
+        top, bottom = box[1] + t + k, int(s * 0.42)
+        d.rectangle((box[0] + t + 2 * k, top, box[2] - t - 2 * k, bottom), fill=PANEL)
+        d.line((box[0] + t + k, bottom + k, box[2] - t - k, bottom + k), fill=WHITE, width=k)
+        for i in range(3):
+            y = int(s * 0.55) + i * int(s * 0.1)
+            d.line((int(s * 0.24), y, int(s * (0.76 if i < 2 else 0.56)), y), fill=DARK, width=2 * k)
+
+    _icon(path, size, paint)
+
+
+def envelope(path, size=96):
+    """Envelope: body with a closed flap."""
+
+    def paint(d, s, k):
+        m, t = int(s * 0.06), 3 * k
+        box = (m, int(s * 0.2), s - m, int(s * 0.8))
+        d.rounded_rectangle(box, int(s * 0.06), fill=DARK)
+        inner = (box[0] + t, box[1] + t, box[2] - t, box[3] - t)
+        d.rounded_rectangle(inner, int(s * 0.04), fill=CYAN, outline=WHITE, width=2 * k)
+        mid = (s // 2, int(s * 0.55))
+        d.line([(inner[0] + k, inner[1] + k), mid, (inner[2] - k, inner[1] + k)], fill=DARK, width=3 * k, joint="curve")
+        d.line([(inner[0] + k, inner[3] - k), (int(s * 0.38), int(s * 0.5))], fill=DARK, width=2 * k)
+        d.line([(inner[2] - k, inner[3] - k), (int(s * 0.62), int(s * 0.5))], fill=DARK, width=2 * k)
+
+    _icon(path, size, paint)
+
+
 class Artwork:
     def __init__(self, job):
         self.store = job.cache
