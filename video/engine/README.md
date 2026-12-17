@@ -5,6 +5,11 @@ La referencia mínima para las tres pistas es «NTP y la hora». Allí encontrar
 España, el montaje en Blender, las pruebas sobre la entrega y la incorporación a la lección. El resto de
 este README documenta la ruta de Remotion. Los comandos de Remotion no montan un proyecto de Blender.
 
+Configura el [estudio local de Blender](docs/estudio-local.md) una vez. Para un guion pendiente,
+`npm run video:studio -- --video <slug> producir` genera y verifica el piloto en una carpeta privada.
+`npm run video:studio -- --video <slug> estado` muestra la fase, el avance, la memoria y la estimación.
+Consulta las [mediciones y límites](docs/mediciones-blender.md) antes de elegir ajustes de rendimiento.
+
 Tubería compartida, hecha con [Remotion](https://www.remotion.dev/) 4, para los vídeos que se incrustan en
 las lecciones de Alertópolis (bloques `t: 'video'`). Cada vídeo vive en su carpeta
 `video/<slug>/`; este motor pone los scripts, la interfaz, las superposiciones (subtítulos, raíl de

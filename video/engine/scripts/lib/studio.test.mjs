@@ -1,0 +1,327 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import {
+  checkDestination,
+  inventoryStatus,
+  partialDestination,
+  plan,
+  preflight,
+  protectedSnapshots,
+  safe,
+  selectSources,
+} from './studio.mjs';
+
+function tmp(t) {
+  const root = mkdtempSync(join(tmpdir(), 'estudio-prueba-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  return root;
+}
+
+function production(track = 'opo') {
+  const segment = { id: 's1-a', scene: 's1', text: '{marca}Una frase corta.' };
+  const manifest = { slug: 'prueba', output: 'prueba', track };
+  const design = { version: 1, slug: manifest.slug, pilot: [segment.id], scenes: {} };
+  const storyboard = { title: 'Un reloj', scenes: [{ id: 's1', title: 'El inicio', requiredCues: ['marca'] }] };
+  const parsed = {
+    display: 'Una frase corta.',
+    spoken: 'Una frase corta.',
+    directions: [],
+    displayTokens: [],
+    cues: [{ id: 'marca', displayIndex: 0 }],
+  };
+  return {
+    manifest,
+    design,
+    scope: 'piloto',
+    sources: { storyboard, narration: { segments: [segment] }, lexicon: {} },
+    script: { segments: [{ id: segment.id, parsed, pauseMs: 200 }], warnings: [] },
+  };
+}
+
+const inventory = (status) =>
+  'export const VIDEO_INVENTORY: Row[] = ' + JSON.stringify([{ id: 'prueba', status }]) + ';\n';
+
+function checkout(t) {
+  const root = tmp(t);
+  const episode = join(root, 'video/prueba');
+  mkdirSync(episode, { recursive: true });
+  mkdirSync(join(root, 'src/data/security'), { recursive: true });
+  writeFileSync(join(root, 'src/data/security/video-inventory.ts'), inventory('scripted'));
+  let origin = 'scripted',
+    branch = '',
+    ignored = true;
+  const probe = (cmd) =>
+    ({
+      'rev-parse': 'abc',
+      'for-each-ref': branch,
+      show: inventory(origin),
+      worktree: 'worktree ' + root + '\0\0',
+      'check-ignore': ignored ? 'probe.wav' : '',
+    })[cmd];
+  return {
+    root,
+    episode,
+    attempt: () => preflight(root, 'prueba', { probe, batch: (_, refs) => refs.map((r) => r + ' missing').join('\n') }),
+    mark: (state) => {
+      origin = state;
+    },
+    branch: (ref) => {
+      branch = ref;
+    },
+    expose: () => {
+      ignored = false;
+    },
+  };
+}
+
+test('a writable production must be pending locally and on the remote snapshot', (t) => {
+  const env = checkout(t);
+  assert.deepEqual(env.attempt(), { upstream: 'abc', trees: 1, refs: 0 });
+  for (const status of ['recorded', 'published', 'integrated', 'approved', 'other']) {
+    env.mark(status);
+    assert.throws(env.attempt, /protegida/);
+  }
+  env.mark('scripted');
+  env.branch('origin/grabacion-prueba');
+  assert.throws(env.attempt, /protegida/);
+  assert.equal(inventoryStatus(inventory('scripted'), 'sin-ficha'), undefined);
+  env.branch('');
+  env.expose();
+  assert.throws(env.attempt, /sin excluir/);
+});
+
+test('different refs can protect the same script even if no branch name mentions it', () => {
+  const a = 'a'.repeat(40),
+    b = 'b'.repeat(40);
+  const refs = ['main', 'generic', 'duplicate', 'no-inventory'];
+  const batch = (mode, lines) => {
+    if (mode === '--batch-check') {
+      assert.deepEqual(
+        lines,
+        refs.map((r) => r + ':inventory.ts')
+      );
+      return [a + ' blob 72', b + ' blob 70', b + ' blob 70', 'no-inventory:inventory.ts missing', ''].join('\n');
+    }
+    assert.equal(mode, '--batch');
+    assert.deepEqual(lines, [a, b]);
+    return [a + ' blob 72', inventory('scripted'), b + ' blob 70', inventory('finished'), ''].join('\n');
+  };
+  assert.deepEqual(protectedSnapshots(refs, 'inventory.ts', 'prueba', batch), ['generic · finished']);
+  assert.deepEqual(protectedSnapshots(refs, 'inventory.ts', 'otro', batch), []);
+  assert.throws(() => protectedSnapshots(refs, 'inventory.ts', 'prueba', () => ''), /inventarios/);
+});
+
+for (const name of [
+  'tts/nueva.wav',
+  'out/primero.blend',
+  'out/estudio/piloto/approved',
+  'out/estudio/aprobado',
+  'locucion.wav',
+  'out/rodaje.mkv',
+  'voz.aiff',
+  'out/estudio/episodio/aprobado',
+]) {
+  test('preserve existing material in ' + name, (t) => {
+    const env = checkout(t);
+    const file = join(env.episode, name);
+    mkdirSync(join(file, '..'), { recursive: true });
+    writeFileSync(file, 'original');
+    assert.throws(env.attempt, /protegida/);
+  });
+}
+
+test('partial renders keep the same cache and separate the delivery paths', (t) => {
+  const root = tmp(t);
+  const studio = join(root, 'video/prueba/out/estudio');
+  const work = join(studio, 'piloto');
+  assert.equal(partialDestination(work, {}), undefined);
+  const folder = partialDestination(work, { scene: 'dos' });
+  assert.equal(folder, join(work, 'parciales/escenas/dos'));
+  assert.notEqual(folder, partialDestination(work, { take: 'dos' }));
+  checkDestination(studio, folder);
+  mkdirSync(join(work, 'entrega'), { recursive: true });
+  writeFileSync(join(work, 'entrega/aprobado'), '');
+  assert.throws(() => checkDestination(studio, work), /protegida/);
+  assert.throws(() => checkDestination(studio, root), /pertenecer/);
+  for (const id of ['../otro', 'x.mov', 'con', 'nul', 'x:y', 'lpt1', 'a\\b', '', undefined]) assert.ok(!safe(id));
+  assert.throws(() => partialDestination(work, { scene: '../otro' }), /válida/);
+});
+
+for (const track of ['opo', 'gcti', 'secplus']) {
+  test('same local plan and stable seed in pilot and full production for ' + track, () => {
+    const req = production(track);
+    const pilot = plan(req);
+    const episode = plan({ ...req, scope: 'episodio' });
+    assert.equal(pilot.release, false);
+    assert.match(pilot.sourceHash, /^[a-f0-9]{64}$/);
+    assert.deepEqual(pilot.scenes, episode.scenes);
+    assert.equal(pilot.warnings.length, 1);
+    req.design.takes = { 's1-a': { spoken: 'La frase corregida.', seed: 555 } };
+    const [take] = plan(req).scenes[0].takes;
+    assert.equal(take.spoken, 'La frase corregida.');
+    assert.equal(take.display, 'Una frase corta.');
+    assert.equal(take.seed, 555);
+    assert.equal(plan(req).sourceHash, pilot.sourceHash);
+    req.sources.lexicon = { MTTR: 'eme te te erre' };
+    assert.notEqual(plan(req).sourceHash, pilot.sourceHash);
+  });
+}
+
+test('reject invalid production settings before allocating models', () => {
+  const req = production();
+  const invalid = [
+    { version: 5 },
+    { music: '../voz.mp3' },
+    { mix: { profile: 'falso' } },
+    { scenes: { otro: {} } },
+    { pilot: ['falta'] },
+    { pilot: [] },
+    { takes: { 's1-a': { tempo: 1.3 } } },
+    { scenes: { s1: { beats: [{ at: 'otra' }] } } },
+    { takes: { 's1-a': { seed: -9 } } },
+  ];
+  for (const override of invalid) assert.throws(() => plan({ ...req, design: { ...req.design, ...override } }));
+  assert.throws(() => plan({ ...req, take: 's2-a' }), /ausente/);
+  assert.throws(() => plan({ ...req, scene: 's3' }), /ausente/);
+  assert.throws(() => plan({ ...req, manifest: { ...req.manifest, output: '../../otro' } }));
+  assert.throws(() => plan({ ...req, manifest: { ...req.manifest, track: 'sin-pista' } }));
+});
+
+test('pilot must preserve the order, resolution and distractor of each question', () => {
+  const { storyboard, narration } = production().sources;
+  narration.segments[0].question = { revealAt: 'ok', trapAt: 'trampa' };
+  const ids = ['s1-a', 's1-b', 's1-c'];
+  narration.segments.push(
+    { id: ids[1], scene: 's1', text: '{ok}Sí.' },
+    { id: ids[2], scene: 's1', text: '{trampa}Fin.' }
+  );
+  for (const bad of [ids.slice(0, 2), ids.toReversed(), [...ids, ids[0]]]) {
+    assert.throws(() => selectSources(storyboard, narration, bad));
+  }
+  const picked = selectSources(storyboard, narration, ids);
+  assert.equal(picked.narration.segments.length, 3);
+  assert.deepEqual(picked.storyboard.scenes[0].requiredCues, ['marca']);
+});
+
+test('fallbacks follow the narration parser and honor the full five seconds', () => {
+  const req = production();
+  const row = req.script.segments[0];
+  row.exam = { text: 'Una frase', objective: 'Tiempo', at: null, holdSec: 5 };
+  assert.equal(plan(req).scenes[0].takes[0].exam.holdSec, 5);
+  delete row.exam;
+  row.question = { revealAt: 'marca', countdownMs: 4999 };
+  assert.throws(() => plan(req), /pausa/);
+  row.question.countdownMs = 5000;
+  const q = plan(req).scenes[0].takes[0].question;
+  assert.equal(q.trapAt, 'marca');
+  assert.ok(q.tag);
+});
+
+test('validate costly mistakes without loading a synthesizer or rendering a frame', () => {
+  const cfg = production();
+  const valid = { at: 'marca', big: 'Un reloj', motion: 'connect', word: 'frase', actionCues: { 15: 'corta' } };
+  const scene = (beat, opts = {}) => ({
+    ...cfg,
+    design: { ...cfg.design, scenes: { s1: { model: 'portal', ...opts, beats: [beat] } } },
+  });
+  assert.equal(plan(scene(valid)).scenes[0].art.beats.length, 1);
+  for (const extra of [
+    { word: 'inexistente' },
+    { resultAt: 'antes' },
+    { sync: { line: 'ausente' } },
+    { sync: { otro: 'frase' } },
+    { style: 'ninguno' },
+    { style: 'formula' },
+    { style: 'steps', rows: [['uno']] },
+    { motion: 'up' },
+    { actionCues: { 33: 'frase' } },
+    { firstPose: 20 },
+    { scale: 0 },
+    { comparison: ['solo'] },
+    { options: { width: -2 }, model: 'lift' },
+    { model: 'portal', options: { units: 4 } },
+  ])
+    assert.throws(() => plan(scene({ ...valid, ...extra })));
+  for (const mix of [{ musicDb: 17 }, { musicEnergy: -0.2 }, { musicEnergy: 1.2 }, { fxGain: 0 }, { fxGain: '1' }]) {
+    assert.throws(() => plan({ ...cfg, design: { ...cfg.design, mix } }));
+  }
+  function override(take) {
+    return plan({ ...cfg, design: { ...cfg.design, takes: { 's1-a': take } } });
+  }
+  assert.equal(override({ captionBreaks: ['Una frase\ncorta.'], breath: [[0.45, 0.62, 8]] }).ids.length, 1);
+  for (const take of [
+    { captionBreaks: ['Una frase'] },
+    { captionBreaks: ['Una\nfrase\ncorta.'] },
+    { breath: [[-0.3, 1, 7]] },
+    { breath: [[0.4, 0.8, 13]] },
+    {
+      breath: [
+        [0.4, 0.8, 5],
+        [0.6, 0.9, 6],
+      ],
+    },
+  ]) {
+    assert.throws(() => override(take));
+  }
+});
+
+test('direction sheet follows real script cues and keeps the spoken and display forms distinct', async () => {
+  const { directionSheet } = await import('./studio-plan.mjs');
+  const req = production();
+  req.design.takes = { 's1-a': { spoken: 'Un ejemplo para Norte.' } };
+  const p = plan(req);
+  assert.ok(p.warnings.some((w) => w.includes('alternativa')));
+  const text = directionSheet(p);
+  assert.match(text, /alternativa con el guion · Una frase corta/);
+  assert.match(text, /s1-a · pausa de 200 ms/);
+  assert.match(text, /Lectura de Norte · Un ejemplo para Norte/);
+  assert.match(text, /marca \| Una frase corta/);
+  assert.match(text, /Falta dirigir/);
+});
+
+test('formulas with consistent units and literal percentages require correct arithmetic', () => {
+  const req = production();
+  const beat = {
+    at: 'marca',
+    style: 'formula',
+    big: 'Porcentaje',
+    detail: 'Fracción',
+    top: '3 600 h',
+    bottom: '3 600 h + 1 h',
+    result: '99,97 %',
+  };
+  req.design.scenes.s1 = { beats: [beat] };
+  assert.doesNotThrow(() => plan(req));
+  beat.result = '99,95 %';
+  assert.throws(() => plan(req), /Porcentaje/);
+  beat.top = 'MTBF';
+  beat.bottom = 'MTBF + MTTR';
+  assert.doesNotThrow(() => plan(req));
+  beat.top = '345';
+  beat.bottom = '0';
+  assert.throws(() => plan(req), /Porcentaje/);
+});
+
+test('check both fractions of an equivalent pair and do not accept a broken question board', () => {
+  const req = production();
+  const art = (req.design.scenes.s1 = { proposals: ['Subir', 'Bajar'], prompt: 'Dos opciones', ask: '¿Cuál?' });
+  assert.throws(() => plan(req), /propuestas/);
+  req.script.segments[0].question = { revealAt: 'marca', countdownMs: 5000 };
+  art.after = {
+    top: '4 000 / 4 002',
+    bottom: '2 000 / 2 001',
+    equalPercent: true,
+    result: '99,95 %',
+    note: 'Misma proporción',
+  };
+  assert.doesNotThrow(() => plan(req));
+  art.after.bottom = '2 000 / 2 002';
+  assert.throws(() => plan(req), /Porcentaje/);
+  delete art.after.note;
+  assert.throws(() => plan(req), /Resolución/);
+  art.proposals.pop();
+  assert.throws(() => plan(req), /propuestas/);
+});

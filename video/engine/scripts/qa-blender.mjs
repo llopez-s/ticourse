@@ -7,12 +7,13 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { acquireHeavyLock } from './lib/heavy-lock.mjs';
 import { findFfmpeg, nodeFs } from './lib/produce.mjs';
+import { safe, selectSources } from './lib/studio.mjs';
 import { profileFor } from './lib/profiles.mjs';
 import {
   checkCaptions, checkDecode, checkFastStart, checkMedia, checkSync, checkTimeline, checkTranscript, requireQuality,
 } from './lib/blender-quality.mjs';
 
-const usage = 'node video/engine/scripts/qa-blender.mjs --norte <carpeta del perfil> | --video <slug> [--guion]';
+const usage = 'node video/engine/scripts/qa-blender.mjs --norte <carpeta del perfil> | --video <slug> [--guion | --studio piloto|episodio [--design plan.json] [--ensayo nombre]]';
 const text = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const json = file => JSON.parse(text(file));
 
@@ -46,18 +47,32 @@ function run(binary, args, encoding = 'utf8') {
   return result;
 }
 
-function audioWindow(ffmpeg, input, seconds) {
+// Decode once per source. Trim by sample, including AAC priming, before concatenating windows.
+function audioWindows(ffmpeg, input, points) {
+  const size = 3 * 48000;
+  const graph = ['[0:a:0]asplit=' + points.length + points.map((_, i) => '[s' + i + ']').join('')];
+  for (const [i, seconds] of points.entries()) {
+    const start = seconds * 48000;
+    graph.push('[s' + i + ']atrim=start_sample=' + start + ':end_sample=' + (start + size) + ',asetpts=PTS-STARTPTS[w' + i + ']');
+  }
+  graph.push(points.map((_, i) => '[w' + i + ']').join('') + 'concat=n=' + points.length + ':v=0:a=1[out]');
   const { stdout } = run(ffmpeg, [
-    '-v', 'error', '-nostdin', '-xerror', '-ss', String(seconds), '-i', input, '-map', '0:a:0',
-    '-t', '3', '-ac', '1', '-ar', '48000', '-f', 's16le', '-',
+    '-v', 'error', '-nostdin', '-xerror', '-threads', '1', '-i', input,
+    '-filter_complex_threads', '1', '-filter_complex', graph.join(';'), '-map', '[out]',
+    '-ac', '1', '-ar', '48000', '-f', 's16le', '-',
   ], 'buffer');
-  return new Int16Array(stdout.buffer, stdout.byteOffset, stdout.byteLength / 2);
+  requireQuality(stdout.byteLength === 2 * points.length * size, 'Ventanas de audio incompletas');
+  const data = new Int16Array(stdout.buffer, stdout.byteOffset, stdout.byteLength / 2);
+  return points.map((_, i) => data.subarray(i * size, (i + 1) * size));
 }
 
-async function checkVideo(slug, scriptOnly) {
-  const { PATHS, REPO_ROOT } = await import('./lib/paths.mjs');
-  const { manifest, outDir, video } = PATHS;
-  requireQuality(manifest.slug === slug && manifest.profile.endsWith('-yt'), 'Se necesita un vídeo de lección con perfil de YouTube');
+async function checkVideo(slug, scriptOnly, studio, design, ensayo) {
+  const { PATHS, REPO_ROOT, ENGINE_DIR } = await import('./lib/paths.mjs');
+  const { manifest } = PATHS;
+  const work = join(PATHS.outDir, 'estudio', ...(ensayo ? ['ensayos', ensayo] : []), studio || '');
+  const outDir = studio ? join(work, 'entrega') : PATHS.outDir;
+  const video = studio ? join(outDir, manifest.output + '.mp4') : PATHS.video;
+  requireQuality(manifest.slug === slug && (studio || manifest.profile.endsWith('-yt')), 'Se necesita un vídeo de lección con perfil de YouTube');
   const { analyzeNarration, loadSources, reportOrThrow } = await import('./lib/narration.mjs');
   const sources = loadSources(PATHS);
   const script = analyzeNarration(sources, { ...profileFor(manifest.profile), track: manifest.track });
@@ -76,7 +91,17 @@ async function checkVideo(slug, scriptOnly) {
   const production = json(join(base, 'produccion.json'));
   const timelineFile = join(base, 'timeline.json');
   const timeline = json(timelineFile);
-  const { questionFrames, maxCps } = checkTimeline(manifest, production, sources.storyboard, sources.narration, timeline);
+  let ids;
+  if (studio) {
+    requireQuality(production.scope === studio, 'No coincide el alcance de la entrega local');
+    if (studio === 'piloto') {
+      const chosen = json(design || join(ENGINE_DIR, 'studio/episodes', slug + '.json'));
+      requireQuality(chosen.slug === slug && chosen.pilot?.length, 'Falta el diseño del piloto');
+      ids = chosen.pilot;
+    }
+  }
+  const { storyboard, narration } = selectSources(sources.storyboard, sources.narration, ids);
+  const { questionFrames, maxCps } = checkTimeline(manifest, production, storyboard, narration, timeline, { pilot: ids });
   checkTranscript(text(file('-transcript.txt')), timeline);
   checkCaptions(text(file('-captions.vtt')), timeline.captions, 'WebVTT', true);
   checkCaptions(text(file('-captions.srt')), timeline.captions, 'SRT');
@@ -101,8 +126,15 @@ async function checkVideo(slug, scriptOnly) {
     'Mezcla.wav debe cubrir todo el montaje en estéreo a 48 kHz');
   const subs = run(ffmpeg, ['-v', 'error', '-nostdin', '-xerror', '-i', video, '-map', '0:s:0', '-c:s', 'srt', '-f', 'srt', '-']);
   checkCaptions(subs.stdout, timeline.captions, 'Pista del MP4');
-  const points = new Set([...chapters.map(c => c.start + 1), Math.floor(seconds) - 7]);
-  const sync = [...points].map(at => checkSync(audioWindow(ffmpeg, mix, at), audioWindow(ffmpeg, video, at), at));
+  const last = Math.floor(seconds) - 3;
+  const points = [...new Set([...chapters.map(c => Math.max(0, Math.min(last, c.start + 1))), Math.max(0, last - 4)])];
+  const sync = [];
+  for (let i = 0; i < points.length; i += 32) {
+    const starts = points.slice(i, i + 32);
+    const reference = audioWindows(ffmpeg, mix, starts);
+    const decoded = audioWindows(ffmpeg, video, starts);
+    sync.push(...starts.map((at, index) => checkSync(reference[index], decoded[index], at)));
+  }
 
   const result = run(ffmpeg, [
     '-loglevel', 'info', '-nostdin', '-xerror', '-nostats', '-progress', 'pipe:1',
@@ -112,7 +144,7 @@ async function checkVideo(slug, scriptOnly) {
   ]);
   const decoded = checkDecode(result.stdout, result.stderr, timeline.durationInFrames);
   return {
-    slug, control: 'MP4 y subtítulos verificados. Falta la revisión editorial, de escucha y de portabilidad.',
+    slug, scope: studio, control: 'MP4 y subtítulos verificados. Falta la revisión editorial, de escucha y de portabilidad.',
     ...decoded, seconds, voice: production.locucion.id, faststart: true, sync,
     audioKbps: Number(metadata.streams.find(s => s.codec_type === 'audio').bit_rate) / 1000,
     questions: questionFrames.length, captions: timeline.captions.length, maxCps, chapters,
@@ -122,15 +154,18 @@ async function checkVideo(slug, scriptOnly) {
 }
 
 try {
-  const { values: { video, norte, guion, help } } = parseArgs({ options: {
+  const { values: { video, norte, guion, studio, design, ensayo, help } } = parseArgs({ options: {
+    studio: { type: 'string' }, design: { type: 'string' }, ensayo: { type: 'string' },
     video: { type: 'string' }, norte: { type: 'string' }, guion: { type: 'boolean' }, help: { type: 'boolean' },
   } });
   if (help) console.log(usage);
   else {
     requireQuality(Boolean(video) !== Boolean(norte) && (!guion || video), usage);
+    requireQuality(!studio || (['piloto', 'episodio'].includes(studio) && video && !guion), usage);
+    requireQuality((!ensayo || studio && safe(ensayo)) && (!design || studio === 'piloto'), usage);
     const release = video && !guion ? acquireHeavyLock('qa-blender ' + video, { log: { log: console.error } }) : () => {};
     try {
-      console.log(JSON.stringify(norte ? await checkNorte(norte) : await checkVideo(video, guion), null, 2));
+      console.log(JSON.stringify(norte ? await checkNorte(norte) : await checkVideo(video, guion, studio, design, ensayo), null, 2));
     } finally {
       release();
     }

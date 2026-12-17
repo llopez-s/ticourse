@@ -13,6 +13,23 @@ Tras cualquier cambio, abre de nuevo las comprobaciones afectadas y vincúlalas 
 | Blender, escenas, música, créditos y licencias | |
 | Fecha de revisión, responsable y SHA-256 del MP4 | |
 
+Anota el alcance, el diseño usado y el identificador de ejecución que figura en `estado.json`. En el
+[estudio local](estudio-local.md) acompaña la ficha con `control.json`, `diccion.json`,
+`logs/<ejecución>/fases.json` y `revision/reproduccion.json`. Verifica que el SHA-256 del archivo revisado
+coincide en ambos controles. Conserva los informes previos al corregir una toma. El estudio guarda la
+ficha de cada versión bajo `revision/fichas/`, junto a las copias de los controles y de la dicción.
+La copia automática se conserva al repetir la reproducción. Completa la parte humana y las fuentes.
+En el panel de sonido de `revision/comparar.html` reproduce las tres pistas de cada intervalo y anota
+en la ficha qué cambia en la voz, el fondo y los efectos.
+
+| Medición | Resultado, unidad y condiciones |
+| --- | --- |
+| Versión de Blender, CPU o GPU, hilos y lote de voz | |
+| Trabajo en frío, en caliente, espera por memoria y cola | |
+| Pico de memoria y almacenamiento, reutilización y correcciones | |
+| Alertas de voz revisadas, comparación a igual sonoridad y dispositivo de escucha | |
+| Fotogramas de lectura, pausas, capítulos y reapertura del editable y del visor | |
+
 ## Antes de producir
 
 Compara las mismas tareas con [NTP](produccion-blender.md#qué-comparar) y las mismas frases entre
@@ -42,7 +59,7 @@ las tomas candidatas. Anota tiempos concretos. Una descripción como «suena bie
 | --- | --- | --- | --- |
 | | | | |
 
-**Decisión de entrega** · Pendiente. Si falta una prueba aplicable o persiste un defecto, corrige y vuelve a comprobar.
+**Decisión de entrega** · Pendiente. Identifica quién escuchó la pieza completa y en qué dispositivo. La reproducción automática del navegador se ejecuta en silencio. Si falta una prueba aplicable o persiste un defecto, corrige y vuelve a comprobar.
 
 ## Cuando se haya pedido la publicación
 

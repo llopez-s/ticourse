@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Lectura de subtítulos · Alertópolis</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#6aebf4;--ink:#f6fafc;--muted:#bad0e0;--gold:#ffca78}
+body{margin:0;background:#091628;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1304px,94%);margin:0 auto;padding:4rem 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+a:hover{color:var(--cyan)}
+h1{font-size:clamp(2rem,4vw,4.2rem);font-weight:680;line-height:1.08;letter-spacing:-.043em;margin:.22em 0}
+h1 em{font-style:normal;color:var(--cyan)}
+main>p{max-width:70ch;color:var(--muted);margin:1rem 0}
+small,figcaption{font-weight:650;font-size:.81rem;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan)}
+nav{display:flex;gap:.8rem 2rem;flex-wrap:wrap;margin:2.5rem 0 1rem}
+nav a:last-child{color:var(--gold)}
+article{border-top:1px solid #37526c;scroll-margin-top:1.5rem;margin-top:2rem;padding-top:1.5rem}
+article:target{border-top-color:var(--gold)}
+header{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:1.5rem;align-items:start}
+b{font:500 2rem/1.3 ui-monospace,Consolas,monospace;color:var(--gold)}
+header p{margin:0;font-size:clamp(1.05rem,2vw,1.45rem);white-space:pre-line;font-weight:550;overflow-wrap:anywhere}
+header div{font-variant-numeric:tabular-nums;text-align:right}
+header span,footer{color:var(--muted);font-size:.92rem}
+.pair{display:grid;grid-template-columns:minmax(0,480px) minmax(0,800px);gap:24px;align-items:start;margin-top:1.35rem}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:.55rem}
+figure a{display:block;width:fit-content;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+footer{padding-top:2.5rem;display:grid;gap:.8rem;overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .pair{display:flex;flex-direction:column}
+  figure{max-width:100%}
+  header{grid-template-columns:auto 1fr;gap:.7rem 1rem}
+  header div{grid-column:2;text-align:left}
+  main{padding-top:2rem}
+}
+@media(max-width:520px){
+  header{display:block}
+  header p{margin:.5rem 0}
+  main{width:91%}
+  b{font-size:1.4rem}
+}
+@media print{article{break-inside:avoid}a{text-decoration:none}nav,footer a{display:none}}
+</style>
+<main id="principio">
+<small>Alertópolis · Revisión local</small>
+<h1>Lectura de <em>subtítulos</em></h1>
+<p>Compara los {{count}} bloques con la imagen que acompaña a cada frase. Las dos capturas se tomaron en el mismo fotograma. Ábrelas para comprobar su tamaño original. Revisa las pausas y los cambios de plano al reproducir el vídeo completo.</p>
+<nav aria-label="Ir a un bloque">{{links}}<a href="#{{denseId}}">Mayor velocidad · {{dense}} · {{speed}} car/s</a></nav>
+{{cards}}
+<footer><a href="#principio">Volver al índice</a><code>MP4 · SHA-256 · {{sha256}}</code></footer>
+</main>
+</html>

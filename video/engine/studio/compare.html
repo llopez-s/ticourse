@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar montajes · Alertópolis</title>
+<style>
+:root{--ink:#11293a;--teal:#006556;--rule:#bcc8c5;--paper:#f8f6ef;--bay:#0b1c2a;--mono:"Cascadia Mono",Consolas,monospace;--gutter:clamp(16px,4vw,70px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 "Segoe UI",Candara,sans-serif}
+.wrap{max-width:1840px;margin:auto;padding-inline:var(--gutter)}
+header,.title,.tools,.heading,.choose,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);min-height:62px;padding:12px 0}
+a{color:var(--teal);text-underline-offset:.25em;text-decoration-thickness:1px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+.wordmark{font:900 1.08rem Georgia,serif;letter-spacing:-.03em}
+.wordmark::before{content:"";display:inline-block;background:var(--teal);width:.7em;height:.7em;transform:rotate(45deg);margin:0 12px 1px 3px}
+.label,dt,.stamp{font:600 .79rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.label{color:var(--teal)}
+.title{align-items:flex-end;margin:clamp(16px,2.4vw,40px) 0}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(38px,4.7vw,82px)/1.07 Georgia,serif;letter-spacing:-.047em;text-wrap:balance}
+h1{max-width:27ch}
+em{color:var(--teal);font-weight:normal}
+.totals{display:flex;flex-wrap:wrap;gap:1em 2em;margin:0}
+dt{color:#3f5d61}
+dd{margin:0;font:1.55rem/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+dd small{color:#426162;font:14px var(--mono)}
+button{cursor:pointer;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:8px 11px;min-height:44px}
+button:focus-visible,a:focus-visible,video:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #df6820;outline-offset:3px}
+#tasks{display:flex;gap:3px 22px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+#tasks button{position:relative;padding:14px 0 11px;font-weight:600;border-bottom:4px solid transparent}
+#tasks button small{color:var(--teal);font:13px var(--mono);margin-right:.45rem}
+#tasks button[aria-pressed=true],#tasks button:hover{border-color:var(--teal);color:var(--teal)}
+#tasks button[aria-pressed=true]{background:linear-gradient(transparent 62%,#d1eee4 62%)}
+.bay{background:var(--bay);color:#e8f4f6;padding-block:20px 24px}
+.tools{gap:10px 24px;align-items:center}
+#guide{max-width:77ch;flex:1 1 36rem;text-wrap:pretty;color:#e3edf1}
+.choose{display:flex;gap:0;justify-content:flex-start;border:1px solid #657781;line-height:1;font-size:15px}
+.choose [aria-pressed=true]{background:#e5eee9;color:#10273a}
+.choose button:hover{box-shadow:inset 0 -3px #40dec7}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding-top:20px;align-items:flex-end}
+figure{margin:0;flex:1 1 0;min-width:0;max-width:100%}
+.pair[data-size="480"] figure{flex:0 1 480px}
+.pair[data-size="800"] figure{flex:0 1 800px}
+.heading{padding:9px 0;align-items:baseline;border-top:1px solid #61797f;gap:5px}
+.heading b{font-weight:500;overflow-wrap:anywhere}
+.heading b::before{margin-right:12px;display:inline-block;font:600 .91rem var(--mono);color:#68eddf;content:"A"}
+#pilot b::before{color:#ffc870;content:"B"}
+time{font:16px var(--mono);color:#9bbdc5}
+video{display:block;width:100%;aspect-ratio:16/9;background:#07141e}
+video::cue{background-color:rgba(1,10,19,.9);color:white}
+.bay a{color:#87efe1}
+.transport,.sound{display:flex;align-items:center;font-size:15px;gap:12px}
+.transport{border-bottom:1px solid #536e79;padding-top:4px}
+.transport button{padding-inline:0;color:#7bf0e2;font-weight:600;white-space:nowrap;min-width:5.5em;text-align:left}
+.transport button:hover{text-decoration:underline;text-underline-offset:.2em}
+.transport button:last-child{min-width:auto}
+input[type=range]{cursor:pointer;min-width:0;accent-color:#58dacc;display:block;margin:0;height:40px}
+.transport input{flex:1}
+.sound{margin-inline-start:auto}
+.sound input{width:7.8rem}
+video{cursor:pointer}
+.heading time{font-variant-numeric:tabular-nums}
+@media(max-width:940px){.sound{margin-inline-start:0}}
+@media(max-width:560px){.sound{flex:1}.sound input{flex:1}.transport{font-size:14px}}
+.fallback{border:1px dashed #6e8995;aspect-ratio:16/9;display:grid;align-content:center;justify-items:start;gap:10px;padding:2rem;color:#c0d3d5}
+.hint{margin:15px 0 0;font-size:15px;color:#b5cbd2}
+#error{background:#ffcf80;color:#181d25;padding:12px}
+h2{font-size:clamp(31px,3vw,49px)}
+.proof{display:grid;grid-template-columns:1fr 1.7fr;gap:20px 48px;padding-block:30px}
+#notes{max-width:46ch;margin-top:12px;color:#445963}
+.links{gap:6px 24px;justify-content:flex-start}
+.links a{display:inline-block;padding-block:8px}
+.links+.links{border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
+#sounds:empty{display:none}
+footer{padding-block:14px;border-top:1px solid var(--rule);color:#425969}
+footer code{font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+@media(max-width:940px){
+ .pair{display:grid;grid-template-columns:100%;gap:16px}
+ .pair[data-size="480"] figure{width:min(480px,100%);margin:auto}
+ .pair[data-size="800"] figure{width:min(800px,100%);margin:auto}
+ .proof{grid-template-columns:1fr}
+ .totals{gap:1.5em}
+ #tasks{gap:0 16px}
+}
+@media(max-width:560px){
+ header .stamp{display:none}
+ .totals{gap:6px 19px}
+ dd{font-size:1.25rem}
+ #tasks button{font-size:15px;padding-block:9px 6px}
+ #tasks button small{display:none}
+ .bay{padding-block:14px}
+ .heading b,.heading time,.label,dt{font-size:.87rem}
+ .hint{font-size:14px}
+}
+#stems{border-bottom:1px solid var(--rule)}
+#stems h2{margin-block:8px 15px}
+.intro{color:#405a61;max-width:44ch;font-size:1rem}
+.intro+.intro{margin-top:8px;font-size:15px}
+.listen-row{border-bottom:1px solid var(--rule);padding-block:7px;display:grid;grid-template-columns:1fr repeat(3,minmax(78px, .34fr));align-items:center;gap:8px}
+.listen-row:first-child{border-top:1px solid var(--rule)}
+.listen-row b{font-weight:600;display:block}
+.listen-row small{font:13px/1.5 var(--mono);color:#445963}
+.listen-row button{font-size:.95rem;font-weight:600;color:var(--teal);border:1px solid #879e9c;padding:6px;white-space:nowrap}
+.listen-row button::before{content:"";display:inline-block;width:0;height:0;border-left:.52em solid currentColor;border-block:.33em solid transparent;margin-right:.45em}
+.listen-row button:hover{background:#e2eee8}
+.listen-row [aria-pressed=true]{color:white;background:var(--teal)}
+.listen-row [aria-pressed=true]::before{border:0;width:.55em;height:.55em;background:currentColor}
+.readout{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:12px}
+#now{font-size:15px}
+#meter{flex:1;min-width:50px;height:7px;border:0;background:#cfd9d8;accent-color:var(--teal)}
+#meter::-webkit-progress-bar{background:#cfd9d8}
+#meter::-webkit-progress-value{background:var(--teal)}
+@media(max-width:670px){
+ .listen-row{grid-template-columns:repeat(3,1fr);padding-block:12px}
+ .listen-row>div{grid-column:span 3;display:flex;gap:5px 12px;align-items:baseline;flex-wrap:wrap}
+}
+[hidden]{display:none!important}
+</style>
+<body>
+<div class="wrap">
+<header><span class="wordmark">ALERTÓPOLIS</span><span class="stamp">Sala de montaje · revisión local</span><a id="open">Abrir visor completo ↗</a></header>
+<main>
+<div class="title">
+<div><p id="kicker" class="label"></p><h1 id="title"></h1></div>
+<dl class="totals">
+<div><dt>Duración</dt><dd id="duration"></dd></div>
+<div><dt>Mezcla</dt><dd><span id="mix"></span> <small>LUFS</small></dd></div>
+<div><dt>Pico real</dt><dd><span id="peak"></span> <small>dBTP</small></dd></div>
+</dl>
+</div>
+<nav id="tasks" aria-label="Pasajes comparables"></nav>
+</main>
+</div>
+<section class="bay" aria-label="Escucha y visionado">
+<div class="wrap">
+<div class="tools">
+<p id="guide" aria-live="polite"></p>
+<label class="sound">Volumen <input id="audio" aria-label="Volumen común de escucha" type="range" min="0" max="100" step="1" value="100"></label>
+<div class="choose" role="group" aria-label="Anchura máxima de cada vídeo">
+<button type="button" aria-pressed="true" data-size="fit">Ajustar</button>
+<button type="button" aria-pressed="false" data-size="800">800 px</button>
+<button type="button" aria-pressed="false" data-size="480">480 px</button>
+</div></div>
+<div class="pair" id="pair" data-size="fit">
+<figure id="reference"><figcaption class="heading"><b>NTP y la hora</b><time></time></figcaption>
+<div class="fallback" hidden><p>La copia local de NTP falta o no coincide con su registro de entrega.</p>
+<a target="_blank" rel="noopener noreferrer" id="remote">Abrir el pasaje publicado ↗</a></div></figure>
+<figure id="pilot"><figcaption class="heading"><b></b><time></time></figcaption></figure>
+</div>
+<p class="hint">Al elegir un pasaje se detienen los dos vídeos. Reproduce A y B por turnos al mismo volumen. El tamaño se adapta al espacio disponible.</p>
+<p id="error" role="alert" hidden>Vuelve a generar la comparación junto a los archivos de vídeo originales.</p>
+</div>
+</section>
+<section id="stems" class="wrap proof" aria-labelledby="stem-title" hidden>
+<div><p class="label">Control de sonido</p><h2 id="stem-title">Escucha por <em>pistas</em></h2>
+<p class="intro">Compara el mismo pasaje sin cambiar el volumen. Fíjate en las consonantes, el fondo musical y la entrada de la voz después de una pausa.</p>
+<p class="intro">La medida en LUFS corresponde a la voz en ambos canales antes de la mezcla.</p>
+</div>
+<div>
+<div id="stem-rows"></div>
+<div class="readout"><span id="now" role="status">Elige una pista para escuchar el pasaje.</span><progress id="meter" aria-label="Progreso del pasaje" value="0" max="1"></progress></div>
+</div>
+</section>
+<section class="wrap proof" aria-label="Comprobaciones">
+<div><h2>Evidencias del <em>montaje</em></h2><p id="notes"></p></div>
+<div>
+<div class="links"><a href="../control.json">Informe técnico</a><a href="reproduccion.json">Reproducción</a><a href="../diccion.json">Dicción</a><a id="read">Transcripción</a></div>
+<div class="links" id="shots"><a href="800-inicio.png">Inicio a 800 px</a><a href="480-inicio.png">Inicio a 480 px</a><a href="480-final.png">Cierre</a></div>
+<div class="links" id="sounds"></div>
+</div>
+</section>
+<footer class="wrap"><code id="digest"></code></footer>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('data').textContent);
+const fmt=s=>[Math.floor(s/60),Math.floor(s)%60].map(n=>String(n).padStart(2,'0')).join(':');
+const num=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const base='../entrega/'+encodeURIComponent(data.slug);
+byId('open').href=base+'.html';
+byId('read').href=base+'-transcript.txt';
+const title=data.title.trim().split(/\s+/);
+const last=document.createElement('em');last.textContent=title.pop();
+byId('title').append(title.length?title.join(' ')+' ':'',last);
+document.title=data.title+' · Comparar montajes';
+byId('pilot').querySelector('b').textContent=data.title;
+byId('kicker').textContent=cap(data.scope)+' · 1080p · 30 fps';
+byId('duration').textContent=fmt(Math.round(data.seconds));
+byId('mix').textContent=num(data.lufs);
+byId('peak').textContent=num(data.dbtp);
+byId('digest').textContent='SHA-256 · '+data.digest;
+byId('notes').textContent=data.frames+' fotogramas, '+data.cues+' subtítulos y un máximo de '+num(data.cps)+' caracteres por segundo. '+
+  (data.alerts.length?'Revisa las tomas '+data.alerts.join(', ')+'. ':'')+'La aceptación editorial requiere escucha y visionado completos.';
+function link(container,url,label){const a=document.createElement('a');a.textContent=label;a.href=url;byId(container).append(a)}
+if(data.points.some(p=>p.label.startsWith('Pregunta'))){
+ link('shots','480-pregunta-0.png','Pregunta');link('shots','480-pausa-0.png','Pausa');link('shots','480-solucion-0.png','Solución');
+}
+for(const a of data.auditions)link('sounds',a.url,'Escuchar A/B · '+a.matched+' de '+a.total+' WAV idénticos');
+let selected=0;
+const players=[];
+let listening;
+const stems=[];
+function stopListening(){
+ const item=listening;
+ if(!item)return;
+ listening=null;
+ item.audio.pause();
+ cancelAnimationFrame(item.ticket);
+ item.button.setAttribute('aria-pressed','false');
+ byId('now').textContent='Última escucha · '+item.caption;
+ byId('meter').value=0;
+}
+function updateListening(){
+ const active=listening;
+ if(!active)return;
+ const time=active.audio.currentTime;
+ if(!active.audio.seeking && time>=active.end)return stopListening();
+ byId('meter').value=Math.max(0,Math.min(1,(time-active.start)/(active.end-active.start)));
+ active.ticket=requestAnimationFrame(updateListening);
+}
+function listen(source,point,button){
+ const wasPlaying=listening?.button===button;
+ stopListening();
+ if(wasPlaying)return;
+ for(const {v} of players)v.pause();
+ const audio=source.audio;
+ const current={audio,button,start:point.start/30,end:point.end/30,caption:point.label+' · '+source.label};
+ listening=current;
+ button.setAttribute('aria-pressed','true');
+ byId('now').textContent='Escuchando · '+current.caption;
+ audio.currentTime=current.start;
+ audio.play().then(()=>{
+  if(listening===current)updateListening();
+ }).catch(()=>{
+  if(listening!==current)return;
+  stopListening();byId('now').textContent='No se ha podido abrir la pista. Comprueba los medios del editable.';
+ });
+}
+function prepareListening(){
+ const {listening:panel}=data;
+ if(!panel)return;
+ const container=byId('stems');
+ container.hidden=false;
+ for(const [label,url] of [['Voz',panel.voice],['Mezcla',panel.mix],['AAC',data.local.mp4]]){
+  const audio=document.createElement('audio');
+  audio.preload='metadata';audio.src=url;
+  audio.addEventListener('ended',()=>{if(listening?.audio===audio)stopListening()});
+  audio.addEventListener('timeupdate',()=>{if(listening?.audio===audio&&!audio.seeking&&audio.currentTime>=listening.end)stopListening()});
+  audio.addEventListener('error',()=>{if(listening?.audio===audio)stopListening();byId('error').hidden=false});
+  container.append(audio);stems.push({label,audio});
+ }
+ const stamp=f=>fmt(f/30)+','+String(Math.floor(10*(f%30)/30));
+ for(const point of panel.points){
+  const row=document.createElement('div');row.className='listen-row';
+  const holder=document.createElement('div');
+  const label=document.createElement('b');label.textContent=point.label;
+  const time=document.createElement('small');time.textContent=stamp(point.start)+' – '+stamp(point.end)+
+   (Number.isFinite(point.lufs)?' · '+num(point.lufs)+' LUFS':'');
+  holder.append(label,time);row.append(holder);
+  for(const source of stems){
+   const b=document.createElement('button');b.type='button';b.textContent=source.label;
+   b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',source.label+' · '+point.label);
+   b.onclick=()=>listen(source,point,b);row.append(b);
+  }
+  byId('stem-rows').append(row);
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopListening()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')stopListening()});
+}
+
+const level=byId('audio');
+level.oninput=()=>{
+ for(const v of [...players.map(p=>p.v), ...stems.map(s=>s.audio)]){v.volume=level.valueAsNumber/100;v.muted=v.volume===0}
+};
+function build(source,container,side){
+ const figure=byId(container);
+ if(!source){figure.querySelector('.fallback').hidden=false;return;}
+ const v=document.createElement('video');v.preload='metadata';v.playsInline=true;
+ const name=figure.querySelector('b').textContent;
+ v.setAttribute('aria-label',name);
+ const transport=document.createElement('div');transport.className='transport';
+ const play=document.createElement('button');play.type='button';
+ const timeline=document.createElement('input');timeline.type='range';timeline.min=0;timeline.value=0;timeline.step='0.03333333333';
+ timeline.setAttribute('aria-label','Posición de '+name);
+ const repeat=document.createElement('button');repeat.type='button';repeat.textContent='Al inicio';
+ repeat.setAttribute('aria-label','Inicio del pasaje de '+name);
+ transport.append(play,timeline,repeat);
+ function state(){
+   play.textContent=v.paused?'Reproducir':'Pausar';
+   play.setAttribute('aria-label',play.textContent+' '+name);
+ }
+ function position(){
+   if(!Number.isFinite(v.duration))return;
+   timeline.max=v.duration;timeline.value=v.currentTime;
+   timeline.setAttribute('aria-valuetext',fmt(v.currentTime)+' de '+fmt(v.duration));
+   figure.querySelector('time').textContent=fmt(v.currentTime);
+ }
+ play.onclick=v.onclick=()=>{if(v.paused)v.play().catch(()=>byId('error').hidden=false);else v.pause()};
+ timeline.oninput=()=>{if(v.readyState>=1)v.currentTime=timeline.valueAsNumber};
+ repeat.onclick=()=>{v.pause();jump()};
+ v.addEventListener('pause',state);
+ v.addEventListener('play',state);
+ v.addEventListener('loadedmetadata',position);
+ v.addEventListener('seeked',position);
+ state();
+ const track=document.createElement('track');
+ track.kind='captions';track.label='Español de España';track.srclang='es-ES';track.default=true;
+ track.src='data:text/vtt;charset=utf-8;base64,'+source.cc;v.append(track);
+ function jump(){
+   if(v.readyState>=1)v.currentTime=data.points[selected][side];
+ }
+ v.addEventListener('loadedmetadata',jump);
+ v.addEventListener('timeupdate',position);
+ v.addEventListener('error',()=>byId('error').hidden=false);
+ v.addEventListener('play',()=>{stopListening();for(const other of players)if(other.v!==v)other.v.pause()});
+ v.addEventListener('volumechange',()=>{level.value=v.muted?0:Math.round(v.volume*100);for(const {v:other} of players)if(other!==v){
+   if(other.volume!==v.volume)other.volume=v.volume;
+   if(other.muted!==v.muted)other.muted=v.muted;
+ }});
+ v.src=source.mp4;figure.append(v,transport);players.push({v,jump});
+}
+build(data.reference,'reference','ntp');build(data.local,'pilot','local');
+prepareListening();
+function pick(i){
+ stopListening();selected=i;
+ const p=data.points[i];byId('guide').textContent=p.guide;
+ [...byId('tasks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ byId('remote').href='https://llopez-s.github.io/ticourse/#/learn/op3m4?video=hora-arcedo&start='+Math.floor(p.ntp);
+ byId('reference').querySelector('time').textContent=fmt(p.ntp);
+ byId('pilot').querySelector('time').textContent=fmt(p.local);
+ for(const player of players){player.v.pause();player.jump()}
+}
+data.points.forEach((p,i)=>{
+ const b=document.createElement('button');b.type='button';
+ const ix=document.createElement('small');ix.textContent=String(i+1).padStart(2,'0');ix.setAttribute('aria-hidden','true');
+ b.append(ix,p.label);b.onclick=()=>pick(i);byId('tasks').append(b);
+});
+pick(0);
+for(const button of document.querySelectorAll('.choose button')){
+ button.onclick=()=>{
+  byId('pair').dataset.size=button.dataset.size;
+  for(const other of button.parentElement.children)other.setAttribute('aria-pressed',other===button);
+ };
+}
+</script>
+</body></html>

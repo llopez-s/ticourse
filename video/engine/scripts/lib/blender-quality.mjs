@@ -12,7 +12,7 @@ export function requireQuality(condition, message) {
 const frame = Number.isSafeInteger;
 const words = text => text.trim().replace(/\s+/g, ' ');
 
-export function checkTimeline(manifest, production, story, narration, timeline) {
+export function checkTimeline(manifest, production, story, narration, timeline, { pilot } = {}) {
   const profile = profileFor(manifest.profile);
   const { scenes, segments, cues, captions, questions, durationInFrames: total } = timeline;
   for (const key of ['slug', 'output', 'profile', 'track', 'lesson']) {
@@ -21,7 +21,11 @@ export function checkTimeline(manifest, production, story, narration, timeline) 
   requireQuality(production.clarity === true && production.music?.trim(), 'Falta claridad o música de biblioteca');
   requireQuality(production.locucion?.idioma === 'es-ES' && production.locucion.id?.trim(), 'Identifica la voz real es-ES en produccion.json');
   requireQuality(timeline.draft === false && timeline.fps === FPS && frame(total), 'Hace falta el montaje final a 30 fps');
-  requireQuality(total >= profile.minTotalSec * FPS && total <= profile.maxTotalSec * FPS, 'Duración fuera del perfil');
+  if (pilot) {
+    requireQuality(production.scope === 'piloto' && Array.isArray(pilot) && pilot.length && total >= FPS * 3
+      && isDeepStrictEqual(pilot, production.selected) && isDeepStrictEqual(pilot, segments.map(s => s.id)),
+    'El piloto no coincide con la selección del diseño');
+  } else requireQuality(total >= profile.minTotalSec * FPS && total <= profile.maxTotalSec * FPS, 'Duración fuera del perfil');
   requireQuality(scenes.length === story.scenes.length && scenes.at(-1)?.end === total, 'Faltan escenas o el final no coincide');
   const inside = (n, scene) => frame(n) && n >= scene.from && n < scene.end;
   const byId = new Map();
@@ -37,23 +41,46 @@ export function checkTimeline(manifest, production, story, narration, timeline) 
   requireQuality(segments.length === narration.segments.length && segments.length > 0, 'Número de tomas distinto al guion');
   const questionFrames = [];
   const wordTimes = [];
+  const spoken = [];
+  const cards = timeline.intercepts ?? [];
+  let cardIndex = 0;
+  function verifyWords(take, expected) {
+    const times = take.wordFrames;
+    requireQuality(times?.length === expected + 1 && times[0] === take.from
+      && times.at(-1) === take.from + take.audioFrames, 'Faltan tiempos de palabra o límites de la toma: ' + take.id);
+    for (let k = 1; k < times.length; k++) {
+      requireQuality(frame(times[k]) && times[k] > times[k - 1], 'Palabra sin duración en ' + take.id + ', posición ' + k);
+      wordTimes.push([times[k - 1], times[k]]);
+    }
+    spoken.push(take.text);
+  }
   let previousEnd = 0;
   for (const [i, take] of segments.entries()) {
-    const { id, scene, text, question } = narration.segments[i];
+    const { id, scene, text, question, intercept } = narration.segments[i];
     const parsed = parseSegmentText(text);
     const shot = byId.get(scene);
     const end = take.from + take.audioFrames;
     requireQuality(take.id === id && words(take.text) === parsed.display, 'Toma distinta al guion: ' + id);
     requireQuality(shot && inside(take.from, shot) && take.from >= previousEnd
       && frame(take.audioFrames) && take.audioFrames > 0 && end <= shot.end, 'Toma solapada o fuera de escena: ' + id);
+    if (intercept) {
+      const card = cards[cardIndex++];
+      requireQuality(card?.id === id && words(card.text) === words(intercept.text)
+        && inside(card.from, shot) && card.from >= previousEnd
+        && card.from + card.durationInFrames === take.from
+        && card.durationInFrames >= Math.round(intercept.holdMs * FPS / 1000)
+        && Boolean(card.voice) === Boolean(narration.adversaryVoice), 'Mensaje de simulación fuera de orden: ' + id);
+      if (card.voice) {
+        const v = card.voice;
+        requireQuality(v.id === id + '-intercept' && words(v.text) === words(intercept.text)
+          && v.from === card.from + 4 && frame(v.audioFrames) && v.audioFrames > 0
+          && v.from + v.audioFrames + 10 <= take.from, 'Voz del mensaje desincronizada: ' + id);
+        verifyWords(v, words(v.text).split(' ').length);
+      }
+    }
     previousEnd = end;
     const times = take.wordFrames;
-    requireQuality(times?.length === parsed.displayTokens.length + 1 && times[0] === take.from && times.at(-1) === end,
-      'Faltan tiempos de palabra o límites de la toma: ' + id);
-    for (let k = 1; k < times.length; k++) {
-      requireQuality(frame(times[k]) && times[k] > times[k - 1], 'Palabra sin duración en ' + id + ', posición ' + k);
-      wordTimes.push([times[k - 1], times[k]]);
-    }
+    verifyWords(take, parsed.displayTokens.length);
     for (const { id: key, displayIndex } of parsed.cues) {
       requireQuality(cues[key] === times[displayIndex], 'Marca fuera de su palabra: ' + key);
     }
@@ -70,9 +97,10 @@ export function checkTimeline(manifest, production, story, narration, timeline) 
     'Cuenta atrás incompleta o respuesta adelantada: ' + id);
     questionFrames.push(shot.from);
   }
-  requireQuality(questions.length === questionFrames.length && questions.length >= profile.examQuestions[0]
-    && questions.length <= profile.examQuestions[1], 'Número de preguntas distinto al guion o al perfil');
-  requireQuality(words(captions.map(c => c.text).join(' ')) === words(segments.map(s => s.text).join(' ')),
+  requireQuality(questions.length === questionFrames.length && (pilot || questions.length >= profile.examQuestions[0]
+    && questions.length <= profile.examQuestions[1]), 'Número de preguntas distinto al guion o al perfil');
+  requireQuality(cardIndex === cards.length, 'Mensaje ajeno al guion');
+  requireQuality(words(captions.map(c => c.text).join(' ')) === words(spoken.join(' ')),
     'Los subtítulos no reproducen el guion completo');
   let maxCps = 0;
   let wordIndex = 0;
@@ -107,6 +135,8 @@ export function checkTranscript(source, timeline) {
     cursor = index + words(text).length;
   }
   for (const segment of timeline.segments) {
+    const card = timeline.intercepts?.find(c => c.id === segment.id);
+    if (card) match(card.text, card.id);
     match(segment.text, segment.id);
     const question = timeline.questions.find(q => q.from === segment.from);
     question?.options.forEach((option, i) => match('ABCD'[i] + '. ' + option, segment.id));

@@ -137,3 +137,29 @@ test('el control depende de la decodificación completa y de las mediciones del 
   assert.throws(() => checkDecode(progress, log.replace('-16.0', '-16.5'), 30), /LUFS/);
   assert.throws(() => checkDecode(progress, log.replace('-4.4', '-1.4'), 30), /dBTP/);
 });
+
+test('la segunda voz se coteja con el mensaje antes de la respuesta, también en subtítulos', () => {
+  const { narration, t, check } = example();
+  const id = 's2c', from = 5200;
+  narration.adversaryVoice = { voice:'sapi/Microsoft Pablo' };
+  const intercept = { text:'Mensaje de prueba.', holdMs:3500 };
+  narration.segments.push({ id, scene:'s2', text:'Respuesta.', intercept });
+  const voice = { id:id+'-intercept', text:intercept.text, from:5204, audioFrames:60, wordFrames:[5204,5224,5244,5264] };
+  const card = { ...intercept, id, from, durationInFrames:105, voice };
+  t.intercepts = [card];
+  t.segments.push({ id, text:'Respuesta.', from:5305, audioFrames:60, wordFrames:[5305,5365] });
+  t.captions.push({ a:5204,b:5264,text:voice.text },{ a:5305,b:5365,text:'Respuesta.' });
+  check();
+  const transcript = t.segments.flatMap(s=>s.id===id?[card.text,s.text]:
+    t.questions.some(q=>q.from===s.from)?[s.text,'A. A B. B C. C D. D']:[s.text]).join(' ');
+  checkTranscript(transcript,t);
+  assert.throws(()=>checkTranscript(transcript.replace(card.text,''),t),/transcripción/);
+  card.from++;
+  assert.throws(check,/fuera de orden/);
+  card.from--;
+  voice.audioFrames=110;
+  assert.throws(check,/desincronizada/);
+  voice.audioFrames=60;
+  t.captions.splice(-2,1);
+  assert.throws(check,/guion completo/);
+});
