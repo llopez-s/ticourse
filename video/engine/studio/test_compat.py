@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import resources  # noqa: F401  (puts the engine's private site-packages on sys.path, like the other modules)
 from cache import HERE, Cache
@@ -160,10 +161,28 @@ def stub_job(home, cache, version=None):
     return job, tl
 
 
-def written_composition(version=None):
+def fake_previews(folder, box=(100, 60, 460, 450), calls=None):
+    """Stand-in for plates.frames_for(preview=True): one 560 x 512 pose with an opaque block."""
+    from PIL import Image
+
+    image = Path(folder) / "previa.png"
+    pose = Image.new("RGBA", (560, 512), (0, 0, 0, 0))
+    pose.paste((200, 200, 200, 255), box)
+    pose.save(image)
+
+    def frames_for(job, assets, requests, preview=False, **_):
+        if calls is not None:
+            calls.append((requests, preview))
+        return {uid: {f: image for f in frames} for uid, frames in requests.items()}
+
+    return frames_for
+
+
+def written_composition(version=None, calls=None):
     with tempfile.TemporaryDirectory() as tmp:
         job, tl = stub_job(Path(tmp) / "job", Cache(tmp), version)
-        composition(job, tl, ASSETS)
+        with patch("plates.frames_for", fake_previews(tmp, calls=calls)):
+            composition(job, tl, ASSETS)
         return (job.home / "montaje.json").read_text(encoding="utf-8")
 
 
@@ -182,8 +201,12 @@ class CompatTests(unittest.TestCase):
         self.assertTrue(all("version" not in s for s in v1["scenes"]))
         self.assertEqual([s.get("version") for s in v2["scenes"]], [2, 2])
         self.assertNotIn("version", v2["cover"])
+        # Version 2 adds default motion (keys, one continuous model strip); timing and texts stay.
         for a, b in zip(v1["scenes"], v2["scenes"]):
-            self.assertEqual({k: v for k, v in b.items() if k != "version"}, a)
+            for field in ("id", "duration", "markers", "beats", "questions"):
+                self.assertEqual(b[field], a[field])
+            texts = lambda s: sorted({(r["text"], r["x"], r["y"]) for r in s["items"] if r["kind"] == "text"})
+            self.assertEqual(texts(b), texts(a))
 
 
 if __name__ == "__main__":

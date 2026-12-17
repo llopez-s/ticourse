@@ -76,12 +76,14 @@ def compressed(score, frames, tasks):
                 require(index[row["a"] + span] == a + span, "Interpolación incompleta")
         keys = row.get("keys")
         if keys:
-            first = keys[0][0]
-            for k in keys:
-                require(index.get(k[0]) == index[first] + k[0] - first, "Interpolación incompleta")
             for f in keyed_frames(row):
-                require(index.get(f) == index[first] + f - first, "Interpolación incompleta")
+                require(f in index, "Interpolación incompleta")
+            # A moving span stays contiguous; a hold between two equal keys may collapse.
+            for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
+                require(p == q or index[f1] - index[f0] == f1 - f0, "Interpolación incompleta")
             data["keys"] = [[index[k[0]], *k[1:]] for k in keys]
+            if row.get("linear"):
+                data["linear"] = [index[f] for f in row["linear"]]
         rows.append(data)
     reel = dict(id=score.get("id", "reel"), items=rows, markers={}, duration=len(frames))
     return dict(scores=[reel], tasks={str(index[int(f)]): spec for f, spec in tasks.items()})
@@ -92,7 +94,8 @@ def identity(score, frame, media, rev):
     for row in score["items"]:
         if not row["a"] <= frame < row["b"]:
             continue
-        data = {k: v for k, v in row.items() if k not in ("a", "b", "name", "frames", "role", "paper", "box")}
+        skip = ("a", "b", "name", "frames", "role", "paper", "box", "linear")  # keys: sampled below
+        data = {k: v for k, v in row.items() if k not in skip}
         if row["kind"] == "model":
             frames = row["frames"]
             data["frames"] = [frames[min(frame - row["a"], len(frames) - 1)]]
