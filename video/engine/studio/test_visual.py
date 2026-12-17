@@ -20,7 +20,7 @@ from edit import needed, sources, visual_key
 from frames import decoded, review, schedule, stills, visible
 from graphics import Artwork, DARK, WHITE
 from layout import Board, contrast, scene_score, validate
-from plates import compose_region, pose_plan, WINDOWS, MODELS, matching_windows
+from plates import compose_region, pose_plan, twins, WINDOWS, MODELS, matching_windows
 
 
 class ScoreTests(unittest.TestCase):
@@ -285,6 +285,17 @@ class AnimationTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 pose_plan(lift, [6], rules=unsafe)
+
+    def test_twin_poses_need_the_same_fingerprint_and_crop(self):
+        box = [0.1, 0.2, 0.3, 0.4]
+        plan = {1: (None, None), 2: (None, None), 3: (1, box), 4: (1, box), 5: (None, None), 6: (None, None)}
+        states = {"1": "a", "2": "a", "3": "a", "4": "a", "5": "b", "6": "a"}
+        # Same fingerprint and no crop: copy the first. A crop only matches the same crop.
+        self.assertEqual(twins(plan, states), {2: 1, 4: 3, 6: 1})
+        # A model without fingerprints, or a frame without one, always renders.
+        self.assertEqual(twins(plan, None), {})
+        self.assertEqual(twins(plan, {"1": "a"}), {})
+        self.assertEqual(twins(plan, {"2": "a", "6": "a"}), {6: 2})
 
     def test_static_backdrop_and_animated_region_replace_alpha_correctly(self):
         with tempfile.TemporaryDirectory() as name:

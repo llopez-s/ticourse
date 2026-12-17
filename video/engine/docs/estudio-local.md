@@ -313,6 +313,13 @@ en un equipo de varios núcleos, se realiza un pase y se comprueba de nuevo. Con
 conserva los datos de escena durante hasta 32 poses. Solo se reduce la prioridad de procesos propios y se
 restaura cuando vuelve a haber margen. El visor espera a tener 1.536 MiB libres en Windows.
 
+Antes de calcular las poses, `estados.py` guarda una huella de cada fotograma de la maqueta: la posición,
+la escala y la visibilidad de cada objeto. Si dos poses tienen la misma huella y el mismo recorte, Cycles
+calcula solo la primera y la otra recibe una copia de su PNG, con `sameAs` en el recibo. La semilla es
+fija, así que la imagen es la misma. Si la maqueta anima otra cosa (materiales, luces, cámara,
+modificadores o canales que la huella no ve), el registro anota el motivo y se calculan todas las poses.
+La medición de tiempos al comparar calcula siempre cada pose.
+
 Ante ocho muestras consecutivas por debajo de 512 MiB durante los pases, el motor permite que
 Cycles termine la pose y cierre su proceso. Comprueba los recursos antes de lanzar el siguiente grupo
 desde la primera pose pendiente. Se admiten hasta dos recuperaciones de memoria por orden. La columna
