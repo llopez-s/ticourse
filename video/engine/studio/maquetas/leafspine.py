@@ -18,6 +18,9 @@ ANCHORS = {
     "espina-4": (1.8, 1.05, 1.74),
 }
 
+# First pose of «grow» in which each late anchor is whole (the spine scales in from pose 38 to 45).
+LATE_ANCHORS = {"espina-4": 45}
+
 LEAVES = (-2.04, -0.68, 0.68, 2.04)
 SPINES = (-1.8, -0.6, 0.6, 1.8)  # The last one only appears in «grow».
 LEAF_Y, SPINE_Y = -0.95, 1.05

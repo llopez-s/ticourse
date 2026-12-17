@@ -407,6 +407,35 @@ class LayoutTests(unittest.TestCase):
             self.score(tl, [{"at": "c1", "big": "x", "detail": "a", "layout": "doble", "second": second}],
                        collect_only=True)  # fmt: skip
 
+    def test_first_pass_skips_pins_and_rings(self):
+        assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"DIST1": [400, 600]}}}
+        beats = [{"at": "c1", "big": "Una idea", "pins": [{"anchor": "DIST1", "text": "DIST1"}],
+                  "rings": [{"anchor": "DIST1"}]}]  # fmt: skip
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la maqueta"):
+            self.score(clock(240, {"c1": 5}), beats, assets=assets)  # pins need the box
+        score = self.score(clock(240, {"c1": 5}), beats, assets=assets, collect_only=True)
+        self.assertFalse([r for r in score["items"] if r.get("role") in ("pin", "ring")])
+        self.assertEqual(len(models(score)), 1)
+
+    def test_doble_pin_follows_the_first_model(self):
+        # The second model carries on from the first doble beat, so its strip comes before the new first one.
+        assets = {"network": {"clips": {"connect": [1, 38]}}, "sede": {"clips": {"open": [1, 20]}, "anchors": {"CPD": [400, 600]}}}
+        second = {"modelId": "network", "pose": 38, "label": "Después"}
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble", "second": second},
+            {"at": "c2", "big": "Otra sede", "detail": "Ahora", "layout": "doble", "second": second,
+             "modelId": "sede", "pins": [{"anchor": "CPD", "text": "CPD"}]},
+        ]  # fmt: skip
+        tl = clock(400, {"c1": 5, "c2": 150})
+        score = self.score(tl, beats, self.pose("small", (300, 412, 820, 612)), assets)
+        sede = next(r for r in models(score) if r["id"] == "sede")
+        kept = next(r for r in models(score) if set(r["frames"]) == {38})
+        self.assertLess(score["items"].index(kept), score["items"].index(sede))
+        (stroke,) = [r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "image"]
+        f = stroke["a"] + 20
+        cx = sample(stroke, f)[0]
+        self.assertLess(abs(screen([400, 600], sede, f)[0] - cx), abs(screen([400, 600], kept, f)[0] - cx))
+
     def test_composition_places_protagonista_with_the_preview_box(self):
         from unittest.mock import patch
 
