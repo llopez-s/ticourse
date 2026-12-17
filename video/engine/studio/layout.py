@@ -5,7 +5,7 @@ from math import ceil, log
 from cache import require
 from alignment import norm
 from blocking import bind, perform
-from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop
+from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop, packet, envelope
 from keys import ease, sample
 
 TRACKS = {"opo": "REDES Y ENS", "gcti": "INTELIGENCIA · GCTI", "secplus": "SECURITY+"}
@@ -21,6 +21,15 @@ PIN_SIZE = 40  # a pin label is never smaller than this
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
 RING_FRAMES, RING_SIZE = 14, 140
+
+# Version 2 travellers (spec §3).
+ICONS = {"packet": packet, "envelope": envelope}
+TRAVELLER = 96  # icon size in pixels
+TRAVEL_IN = 6  # fade in on the departure point, before leaving
+TRAVEL_OUT = 7  # fade out on the destination, after arriving (6-8, like exit)
+TRAVEL_REACH = 1400  # never more than this many pixels...
+TRAVEL_SPAN = 15  # ...in less than this many frames
+TRAVEL_LAYER = 11  # above the model and the bars, below the labels
 
 
 def luminance(color):
@@ -537,6 +546,41 @@ class Board:
                  width=RING_SIZE, keys=keys)  # fmt: skip
         return strip
 
+    def travel(self, icon, points, a, b, size=TRAVELLER):
+        """A traveller (spec §3): an icon through screen points [(frame, x, y)], one eased key per point.
+        It fades in on the first point before leaving and fades out on the last one after arriving,
+        inside [a, b). Returns the row index."""
+        name = "Viajero · " + icon
+        half = size / 2
+        for _, x, y in points:
+            require(
+                40 + half <= x <= 1880 - half and 24 + half <= y <= 870 - half, "Viajero fuera del escenario · " + icon
+            )
+        depart, arrive = points[0][0], points[-1][0]
+        require(a <= depart and arrive < b, "Viajero fuera de su paso · " + icon)
+        tail = min(TRAVEL_OUT, b - 1 - arrive)
+        require(tail >= 6, "El viajero llega sin tiempo para salir · " + icon)
+        lead = min(TRAVEL_IN, depart - a)
+        keys = [[f, round(x, 2), round(y, 2), 1, 1] for f, x, y in points]
+        if lead:
+            keys.insert(0, [depart - lead, *keys[0][1:3], 1, 0])
+        keys.append([arrive + tail, *keys[-1][1:3], 1, 0])
+        # Distance covered along the eased path, frame by frame: no window under 15 frames above 1,400 px.
+        spots = [sample({"keys": keys}, f)[:2] for f in range(depart, arrive + 1)]
+        run = [0.0]
+        for (x0, y0), (x1, y1) in zip(spots, spots[1:]):
+            run.append(run[-1] + ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5)
+        span = TRAVEL_SPAN - 1
+        require(
+            all(run[min(i + span, len(run) - 1)] - run[i] <= TRAVEL_REACH for i in range(len(run))),
+            "Viajero demasiado rápido · " + icon,
+        )
+        self.put(
+            "image", keys[0][0], keys[-1][0] + 1, *keys[0][1:3], TRAVEL_LAYER, name,
+            path=self.art.texture(ICONS[icon], size), role="traveller", keys=keys,
+        )  # fmt: skip
+        return len(self.items) - 1
+
     def eyebrow(self, a, b, label, color=CYAN):
         self.rect(a, b, 110, 210, 42, 6, color, r=3)
         self.text(a, b, 176, 213, label, 37, 736, color, "Cifras")
@@ -764,16 +808,30 @@ def extend_strip(board, runs, a, b, uid, frames, placement, spot, still, push=Tr
     runs.append(dict(index=index, spot=spot, still=still, push=push and not still, focus=spot[3]))
 
 
-def preview_boxes(job, assets, wanted, pad=4):
-    """Opaque box of each (model, pose) in full pose pixels (1120 x 1024), measured on the cached
-    560 x 512 preview renders and padded. Returns the accessor `pose_box(uid, frame)`."""
+def preview_boxes(job, assets, wanted, pad=12):
+    """Opaque box of each (model, pose) in full pose pixels (1120 x 1024). Only the start, middle and
+    end of each clip the strips use are measured, on the 560 x 512 previews that `previa` renders
+    anyway; every pose of the clip gets the union of those boxes, padded to cover the poses between.
+    A pose outside every clip is measured on its own. Returns the accessor `pose_box(uid, frame)`."""
     from PIL import Image
 
     from plates import frames_for, opaque_box
 
-    images = frames_for(job, assets, {uid: sorted(f) for uid, f in wanted.items()}, preview=True)
-    boxes = {}
+    groups = {}  # (uid, measured frames) -> poses that take their union
     for uid, frames in wanted.items():
+        clips = list(assets[uid]["clips"].values())
+        for frame in frames:
+            spans = [(lo, hi) for lo, hi in clips if lo <= frame <= hi]
+            for lo, hi in spans:
+                groups.setdefault((uid, (lo, (lo + hi) // 2, hi)), set()).update(range(lo, hi + 1))
+            if not spans:
+                groups.setdefault((uid, (frame,)), set()).add(frame)
+    requests = {}
+    for uid, measured in groups:
+        requests.setdefault(uid, set()).update(measured)
+    images = frames_for(job, assets, {uid: sorted(f) for uid, f in requests.items()}, preview=True)
+    measures = {}
+    for uid, frames in requests.items():
         for frame in frames:
             path = images.get(uid, {}).get(frame)
             require(path is not None, f"Falta la pose de vista previa · {uid} · {frame}")
@@ -782,8 +840,17 @@ def preview_boxes(job, assets, wanted, pad=4):
             box = opaque_box(str(path))
             require(box, f"Pose vacía · {uid} · {frame}")
             kx, ky = POSE[0] / w, POSE[1] / h
-            boxes[uid, frame] = [max(0, box[0] * kx - pad), max(0, box[1] * ky - pad),
-                                 min(POSE[0], box[2] * kx + pad), min(POSE[1], box[3] * ky + pad)]  # fmt: skip
+            measures[uid, frame] = [box[0] * kx, box[1] * ky, box[2] * kx, box[3] * ky]
+    boxes = {}
+    for (uid, measured), poses in groups.items():
+        found = [measures[uid, f] for f in measured]
+        union = [min(b[0] for b in found), min(b[1] for b in found), max(b[2] for b in found), max(b[3] for b in found)]
+        for frame in poses:
+            old = boxes.get((uid, frame), union)
+            boxes[uid, frame] = [min(old[0], union[0]), min(old[1], union[1]),
+                                 max(old[2], union[2]), max(old[3], union[3])]  # fmt: skip
+    for key, (x0, y0, x1, y1) in boxes.items():
+        boxes[key] = [max(0, x0 - pad), max(0, y0 - pad), min(POSE[0], x1 + pad), min(POSE[1], y1 + pad)]
 
     def pose_box(uid, frame):
         require((uid, frame) in boxes, f"Falta la caja de la pose · {uid} · {frame}")
@@ -874,6 +941,7 @@ def default_motion(board, runs, explained, assets, pose_box):
             if leaves and b - 8 > (a + 10 if slid else a):
                 board.exit(i)
     models = [r for r in rows if r["kind"] == "model"]
+    blocked = []  # holds that needed a push and had no room for it: (h0, h1, reason)
     for run in runs:
         i = run["index"]
         row = rows[i]
@@ -889,9 +957,13 @@ def default_motion(board, runs, explained, assets, pose_box):
             for r in models
         )
         labels = [t for t in texts if t["a"] < row["b"] and t["b"] > row["a"]]
-        limit = push_room(row, opaque_extent(row, pose_box), focus, labels)
+        extent = opaque_extent(row, pose_box)
+        limit = push_room(row, extent, focus, labels)
         for h0, h1 in holds(row):
             if h1 - h0 <= HOLD:
+                continue
+            if limit <= row["scale"] + 1e-3:
+                blocked.append((h0, h1, push_blocker(row, extent, focus, labels)))
                 continue
             # Back to the base scale before the next action, or before the same model continues on a cut.
             back = h1 < row["b"] or follows
@@ -904,6 +976,106 @@ def default_motion(board, runs, explained, assets, pose_box):
         if extent:
             keys = row.get("keys") or []
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
+    return blocked
+
+
+def push_blocker(row, extent, focus, labels):
+    """Why a model held at its base placement cannot be pushed, in words for the author."""
+    x0, y0, s0 = row["x"], row["y"], row["scale"]
+    if extent is None:
+        return "la maqueta ya está a su escala máxima"
+    box = screen_box(extent, [(x0, y0, s0)])
+    if not (40 <= box[0] and box[2] <= 1880 and 24 <= box[1] and box[3] <= 870):
+        return "la maqueta ya toca el borde del escenario o la franja de subtítulos"
+    dx, dy = (focus[0] - POSE[0] / 2, focus[1] - POSE[1] / 2) if focus else (0, 0)
+    s = min(MAX_SCALE, s0 * 1.01)
+    grown = screen_box(extent, [(x0 - dx * (s - s0), y0 - dy * (s - s0), s)])
+    hit = next((t for t in labels if overlaps(grown, t["box"])), None)
+    if hit:
+        return "el rótulo «" + hit["text"] + "» no deja sitio"
+    return "la maqueta ya está a su escala máxima"
+
+
+def bind_travel(beat, resolve):
+    """Version 2: check each traveller and resolve its words to frames (`timed`: point index → frame).
+    A ring on arrival joins the beat's `rings`, on a new list so the authored design never changes."""
+    if not beat.get("travel"):
+        return beat
+    require(beat.get("at"), "Un viajero necesita la marca de su paso")
+    data, rings, resolved = dict(beat), list(beat.get("rings") or []), []
+    for spec in beat["travel"]:
+        icon = spec.get("icon")
+        require(
+            not isinstance(icon, dict) and "model" not in spec,
+            "Viajero de maqueta sin implementar · usa el icono packet o envelope",
+        )
+        require(icon in ICONS, "Icono de viajero desconocido · " + str(icon))
+        path = spec.get("path") or []
+        require(len(path) >= 2, "Un viajero necesita al menos dos puntos · " + icon)
+        for point in path:
+            if isinstance(point, dict):
+                require("node" not in point, "Nodo de diagrama sin implementar · " + str(point.get("node")))
+                require(isinstance(point.get("anchor"), str), "Punto de viajero no válido · " + str(point))
+            else:
+                require(
+                    isinstance(point, (list, tuple))
+                    and len(point) == 2
+                    and all(isinstance(v, (int, float)) for v in point),
+                    "Punto de viajero no válido · " + str(point),
+                )
+        require(spec.get("from") and spec.get("to"), "Falta la palabra de salida o de llegada del viajero")
+        words = {0: spec["from"], len(path) - 1: spec["to"]}
+        for index, word in (spec.get("stops") or {}).items():
+            require(str(index).isdigit() and 0 < int(index) < len(path) - 1, "Parada fuera del camino · " + str(index))
+            words[int(index)] = word
+        timed = {i: resolve(words[i]) for i in sorted(words)}
+        frames = list(timed.values())
+        require(all(u < v for u, v in zip(frames, frames[1:])), "Viajero sin tiempo entre dos puntos · " + icon)
+        if spec.get("ring"):
+            require(
+                isinstance(path[-1], dict) and path[-1].get("anchor"),
+                "Un anillo de llegada necesita un ancla de destino · " + icon,
+            )
+            rings.append({"anchor": path[-1]["anchor"], "word": spec["to"]})
+        resolved.append({**spec, "timed": timed})
+    data["travel"] = resolved
+    if len(rings) > len(beat.get("rings") or []):
+        data["rings"] = rings
+    return data
+
+
+def place_travellers(board, pending, assets):
+    """After the default motion, so that an anchor follows its model strip, push included."""
+    from anchors import screen  # lazy: anchors pulls in numpy
+
+    for data, a, b, strip in pending:
+        row = board.items[strip]
+        anchors = assets[row["id"]].get("anchors") or {}
+
+        def spot(point, frame):
+            if isinstance(point, dict):
+                require(point["anchor"] in anchors, "Ancla desconocida · " + point["anchor"])
+                return screen(anchors[point["anchor"]], row, frame)
+            return tuple(point)
+
+        for spec in data["travel"]:
+            path, timed = spec["path"], spec["timed"]
+            frames = {}
+            known = sorted(timed)
+            for i, j in zip(known, known[1:]):
+                f0, f1 = timed[i], timed[j]
+                # Points without a word are spread by distance between their timed neighbours.
+                where = [spot(p, f0) for p in path[i : j + 1]]
+                run = [0.0]
+                for (x0, y0), (x1, y1) in zip(where, where[1:]):
+                    run.append(run[-1] + ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5)
+                for k in range(i, j + 1):
+                    share = run[k - i] / run[-1] if run[-1] else (k - i) / (j - i)
+                    frames[k] = round(f0 + (f1 - f0) * share)
+            order = [frames[k] for k in range(len(path))]
+            require(all(u < v for u, v in zip(order, order[1:])), "Viajero sin tiempo entre dos puntos · " + spec["icon"])
+            points = [(f, *spot(p, f)) for f, p in zip(order, path)]
+            board.travel(spec["icon"], points, a, b)
 
 
 def late_pose(model, anchor):
@@ -977,6 +1149,11 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         beat = bind(
             beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
         )
+        if beat.get("travel"):
+            require(version >= 2, "Los viajeros exigen la versión 2 del diseño · " + uid)
+            beat = bind_travel(
+                beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
+            )
         at = time_of(beat, "word", marks, takes, segments, start)
         result_at = time_of(beat, "resultAt", marks, takes, segments, start) if beat.get("resultAt") else None
         events.append((at, "beat", beat, result_at))
@@ -1035,6 +1212,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
     earlier = []
     directed = []
     runs, explained = [], []  # version 2: continuous model strips, and the label rows of each beat
+    pending = []  # version 2: travellers of each beat, placed once the model strips are final
     for i, (frm, kind, data, result_at) in enumerate(events):
         a, b = frm if i else 0, events[i + 1][0] if i + 1 < len(events) else n
         require(b > frm and (result_at is None or frm <= result_at < b), "Dos acciones sin espacio · " + uid)
@@ -1077,6 +1255,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
             # The model goes first so that a strip continued over several beats keeps its channel.
             spot = (current, placement["y"], placement["scale"], data.get("focus"), data.get("layout"), inset)
             extend_strip(board, runs, a, b, current, frames, placement, spot, still, push=not inset)
+            if data.get("travel"):
+                pending.append((data, a, b, runs[-1]["index"]))
         board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         first = len(board.items)
         board.explain(a, b, data, earlier, result_at, exam)
@@ -1127,11 +1307,34 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
                 key=True,
             )
         earlier.append(data)
+    blocked = []
     if version >= 2:
-        default_motion(board, runs, explained, assets, getattr(artwork, "pose_box", None))
+        blocked = default_motion(board, runs, explained, assets, getattr(artwork, "pose_box", None))
+        place_travellers(board, pending, assets)
         anchored(board, directed, assets)
         board.data["version"] = 2
-    return validate(board.data)
+    try:
+        return validate(board.data)
+    except ValueError as error:
+        gaps = stillness(board.data)["gaps"] if blocked and "quieta" in str(error) else []
+        why = [
+            (h0, h1, reason) for h0, h1, reason in blocked if any(lo < h1 and h0 < hi for lo, hi in gaps)
+        ]
+        if not why:
+            raise
+        notes = "; ".join(
+            f"paso {beat_name(board.data, h0)} (fotogramas {h0}-{h1}): sin sitio para acercar la maqueta, {reason}"
+            for h0, h1, reason in why
+        )
+        raise ValueError(f"{error} · escena {uid} · {notes}. Cambia la composición o dirige el paso.") from None
+
+
+def beat_name(score, frame):
+    """The beat that shows a frame, named by its cue, its word or its first frame."""
+    for beat in score["beats"]:
+        if beat["a"] <= frame < beat["b"]:
+            return beat.get("mark") or beat.get("word") or "desde el fotograma " + str(beat["a"])
+    return "desde el fotograma " + str(frame)
 
 
 def composition(job, tl, assets):
@@ -1147,8 +1350,8 @@ def composition(job, tl, assets):
 
         # A first pass, without boxes, tells which poses the strips use; their opaque boxes come from the
         # cached preview renders, so the first run already stores every box and the result is stable.
-        first = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
-        artwork.pose_box = preview_boxes(job, assets, needed(first))
+        unboxed = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
+        artwork.pose_box = preview_boxes(job, assets, needed(unboxed))
     scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
