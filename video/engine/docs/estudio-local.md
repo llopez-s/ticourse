@@ -189,17 +189,25 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
 ### Versión 2: movimiento 2D
 
 Con `"version": 2` en el diseño, el montaje añade movimiento por defecto y varios controles. Con
-`"version": 1` todo queda como antes, fotograma a fotograma. Un diseño de versión 2 no se rehace a mano:
-basta con cambiar el número y revisar.
+`"version": 1` todo queda como antes, fotograma a fotograma. Un diseño de versión 1 no se rehace a mano:
+basta con cambiar el número y revisar. Pruébalo primero como ensayo (`--ensayo <id>`) sobre `nueves-arcedo`,
+nunca sobre un episodio entregado.
 
 Qué hace sin pedírselo (versión 2):
 
-- Cada rótulo de `explain` entra desplazándose desde abajo y sale con un fundido corto, salvo si el mismo
-  rótulo ya continúa de un paso al siguiente.
-- La maqueta se acerca despacio mientras mantiene la pose más de 4 s, sin pasar de la resolución disponible.
-  Se acerca hacia el ancla `foco` de la maqueta; `focus` en un paso nombra otra ancla.
+- Cada rótulo de `explain` entra desplazándose 32 px desde abajo (10 fotogramas) y sale con un fundido de 7,
+  salvo si el mismo rótulo continúa de un paso al siguiente.
+- La maqueta se acerca a velocidad constante en cada espera de pose fija de más de 120 fotogramas, sin pasar
+  de la escala 1,0 de la pose, sin tapar un rótulo ni la franja de subtítulos. El acercamiento pivota sobre el
+  ancla `foco` de la maqueta; `focus` en un paso nombra otra ancla. Antes de la acción siguiente vuelve a la
+  escala base en 14 fotogramas.
 - Los pasos seguidos con la misma maqueta y la misma colocación forman una sola tira, sin saltos.
-- El validador calcula los instantes en que cambia algo y falla si pasan más de 10 s sin ningún cambio.
+- La caja de cada maqueta sale de las vistas previas (inicio, medio y final de cada clip), así que no cuesta
+  renders nuevos. En la primera ejecución de un episodio falta esa caja y el montaje puede cambiar en la segunda.
+- Si una espera larga no tiene sitio para acercar la maqueta, falla con «sin sitio para acercar la maqueta»,
+  el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
+- El validador calcula los instantes en que cambia algo y falla con «Escena quieta más de 10 s» si pasan más de
+  10 s sin ningún cambio.
 
 Ejemplo abreviado (el resto del diseño es igual que en versión 1):
 
@@ -214,19 +222,24 @@ Ejemplo abreviado (el resto del diseño es igual que en versión 1):
         {
           "at": "inicio",
           "layout": "protagonista",
-          "pins": [{"anchor": "DIST2", "text": "Distribución 2", "word": "segunda"}],
+          "big": "La planta se queda sin respaldo",
+          "detail": "Un solo enlace",
+          "pins": [{"anchor": "DIST1", "text": "Distribución 1", "word": "primera"}],
           "rings": [{"anchor": "fault", "word": "falla"}],
           "motion": "fault",
           "focus": "fault"
         },
-        {"word": "después", "layout": "doble", "second": {"model": "perimetro", "pose": 0, "label": "EL BORDE"}},
+        {
+          "word": "después",
+          "layout": "doble",
+          "detail": "La sede",
+          "second": {"model": "perimetro", "pose": 0, "label": "El borde"}
+        },
         {
           "word": "recorrido",
-          "style": "diagram",
-          "nodes": [{"id": "a", "label": "Equipo", "color": "cyan", "word": "equipo"},
-                    {"id": "b", "label": "Servidor", "color": "amber", "word": "servidor"}],
-          "edges": [{"from": "a", "to": "b", "label": "petición", "word": "pide"},
-                    {"from": "b", "to": "a", "label": "respuesta", "word": "responde", "back": true}]
+          "layout": "lateral",
+          "travel": [{"icon": "packet", "path": [{"anchor": "internet"}, {"anchor": "router"}, {"anchor": "CPD"}],
+                      "from": "sale", "to": "llega", "stops": {"1": "pasa"}, "ring": true}]
         },
         {"word": "pausa", "still": true, "stillWhy": "El oyente lee la regla"}
       ]
@@ -240,21 +253,26 @@ Vocabulario nuevo. Todos los campos son del paso (`beats[]`) salvo `version` y `
 | Campo | Qué hace |
 | --- | --- |
 | `version` | `2` activa el movimiento por defecto y los controles de esta sección. Sin él, o con `1`, nada cambia. |
-| `layout` | Composición del paso: `lateral` (la de siempre), `protagonista` (maqueta grande en vertical con titular y detalle), `doble` (dos maquetas con su rótulo) o `diagrama`. Al cambiar de composición con la misma maqueta, la tira se mueve entre 12 y 15 fotogramas. Si la maqueta cambia, se mantiene el fundido. <!-- verificar: tarea 6 --> |
-| `second` | Solo con `doble`: `{"model", "options", "pose", "label"}` es la segunda maqueta. <!-- verificar: tarea 6 --> |
-| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la maqueta, unido a un ancla por un trazo. Si no hay sitio, falla con el nombre del ancla. <!-- verificar: tarea 8 --> |
-| `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre un ancla, en 12 a 15 fotogramas. Si un `motion` coincide con el nombre de un ancla, el anillo se añade solo. <!-- verificar: tarea 8 --> |
-| `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto del recorrido es `{"anchor"}`, `{"node"}` o `[x, y]`. Llegan al punto en su palabra. Falla si recorren más de 1.400 px en menos de 15 fotogramas. <!-- verificar: tarea 9 --> |
+| `layout` | Composición del paso: `lateral` (la de siempre, por omisión), `protagonista` (maqueta grande con titular y detalle), `doble` (dos maquetas con su rótulo) o `diagrama` (aún sin implementar; falla con «Composición sin implementar · diagrama»). Un valor desconocido falla con «Composición desconocida». Fuera de `lateral` solo valen los estilos `normal`, `warning` y `closing`, sin `comparison` ni `conversion` («Estilo solo en lateral»), y las tarjetas de examen solo van en `lateral`. Al cambiar de composición con la misma maqueta, la tira se mueve 12 fotogramas con suavizado; si cambia la maqueta, se mantiene el fundido de 6. Un tramo más corto que ese movimiento falla con «Composición demasiado breve para el cambio». |
+| `protagonista` | La maqueta se coloca entre 250 y 770 de alto, con la mayor escala que cabe (nunca más de 1,0): se reduce la maqueta, nunca el texto. El titular (`big`, 52 px) va en la franja 190-250 y el detalle (`detail`, 44 px) en 780-850. |
+| `doble` y `second` | Dos maquetas, la primera a la izquierda y la segunda a la derecha, cada una con su rótulo de 44 px debajo: `detail` para la primera y `second.label` para la segunda. `second` es `{"model", "options", "pose", "label"}`; sin `model` usa otra pose de la maqueta del paso. Si falta un rótulo, falla con «Falta el rótulo de cada maqueta · doble». La segunda maqueta tiene una pose fija y no se acerca. |
+| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
+| `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre el ancla durante 14 fotogramas y desaparece. Si el nombre de la acción (`motion`) coincide con el de un ancla, el anillo se añade solo al empezar la acción. Sin sitio, «Sin sitio para el anillo · ancla». |
+| `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto de `path` es `{"anchor"}` o `[x, y]` (`{"node"}` espera a los diagramas). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. |
 | `diagram` | Con `style: "diagram"`: `nodes` (hasta 5, con `id`, `label`, `color`, `word`), `edges` (`from`, `to`, `label`, `word`, `back`) y `marks` (`edge`, `text`, `word`, `side`). Cada pieza aparece en su palabra y se queda hasta el final del paso. <!-- verificar: tarea 10 --> |
 | `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
-| `reveal` | En una pregunta, `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta. Empieza en `answerAt` o después. <!-- verificar: tarea 11 --> |
-| `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo y `whoosh` en un cambio de composición. <!-- verificar: tarea 12 --> |
-| `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. <!-- verificar: tarea 12 --> |
+| `reveal` | En una pregunta, `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». |
+| `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo y `whoosh` en un cambio de composición. |
+| `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. |
 
-Reglas de los efectos automáticos: como máximo uno cada 4 s y seis cada minuto, nunca entre `from` y `answerAt`
-de una pregunta y nunca a menos de 4 s de un efecto dirigido en `narration.json`. Los descartados quedan con su motivo
-en el informe.
-<!-- verificar: tarea 12 -->
+En una pregunta, desde `answerAt` la respuesta (56 px) y la explicación (44 px) van en una columna de 960 px y la
+maqueta de la escena entra a su derecha, entre x 1150 y 1780. Si la explicación no cabe en alto, se mantiene la
+composición de ancho completo, sin maqueta. Nada de esto aparece antes de `answerAt`.
+
+Reglas de los efectos automáticos: un efecto cada 4 s como mínimo y seis cada 1.800 fotogramas como máximo, nunca
+entre `from` y `answerAt` de una pregunta y nunca a menos de 4 s de un efecto dirigido en `narration.json`. Un
+viajero que llega con anillo suena solo como anillo. Los efectos descartados quedan con su motivo («pregunta»,
+«dirigido» o «ritmo»).
 
 La **quietud** de la escena se mide dos veces. El validador del montaje falla si pasan más de 10 s sin cambios
 (la lectura de una pregunta entre `from` y `answerAt` no cuenta, ni un paso `still`). Al revisar, el informe añade la
