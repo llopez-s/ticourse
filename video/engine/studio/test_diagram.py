@@ -191,7 +191,7 @@ class DiagramScene(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
 
-    def score(self, *beats, n=600, version=2, cues=None, think=()):
+    def score(self, *beats, n=600, version=2, cues=None, think=(), collect_only=False):
         from layout import scene_score
 
         take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}, {"id": "c2", "displayIndex": 17}]}
@@ -204,7 +204,7 @@ class DiagramScene(unittest.TestCase):
         }
         sc = {"id": "s", "title": "La hora", "takes": [take], "art": {"modelId": "network", "beats": list(beats)}}
         assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"CPD": [560, 512]}}}
-        return scene_score(self.art, sc, clock, assets, "opo", ["s"], version=version)
+        return scene_score(self.art, sc, clock, assets, "opo", ["s"], version=version, collect_only=collect_only)
 
     def with_next(self, beat):
         return self.score(beat, {"at": "c2", "big": "Vuelve la maqueta"})
@@ -333,6 +333,9 @@ class DiagramBeatTests(DiagramScene):
         for message, extra in cases:
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 self.score(ntp(**extra))
+        # Every error of a diagram names its beat.
+        with self.assertRaisesRegex(ValueError, "Nodo desconocido · xx · diagrama «Cuatro marcas de tiempo»"):
+            self.score(ntp(edges=[{"from": "cli", "to": "xx", "word": "que"}], marks=[]))
         three = [{"id": k, "label": k.upper(), "color": "cyan", "word": w} for k, w in (("a", "cliente"), ("b", "pregunta"), ("c", "la"))]
         with self.assertRaisesRegex(ValueError, "La flecha cruza otro nodo · a → c"):
             self.score(ntp(arrange="linea", nodes=three, edges=[{"from": "a", "to": "c", "word": "hora"}], marks=[]))
@@ -348,6 +351,26 @@ class DiagramBeatTests(DiagramScene):
             self.score(ntp(detail="Algo más"))
         with self.assertRaisesRegex(ValueError, "Un diagrama no lleva"):
             self.score(ntp(motion="connect"))
+        for field in ("pins", "rings"):
+            with self.subTest(field), self.assertRaisesRegex(ValueError, "Un diagrama no lleva " + field):
+                self.score(ntp(**{field: [{"anchor": "CPD", "word": "hora"}]}))
+
+    def test_vertical_arrow_label_and_mark_on_one_side(self):
+        # In `pila` an unpaired arrow puts its label on the right, as a `bottom` mark: the mark steps one row out.
+        nodes = [{"id": "a", "label": "Núcleo", "color": "cyan", "word": "cliente"},
+                 {"id": "b", "label": "Acceso", "color": "coral", "word": "pregunta"}]  # fmt: skip
+        edges = [{"from": "a", "to": "b", "label": "enlace", "word": "hora"}]
+        marks = [{"edge": 0, "text": "T1", "word": "al", "side": "bottom"}]
+        score = self.score(ntp(arrange="pila", nodes=nodes, edges=edges, marks=marks), n=360, cues={"c1": 5})
+        label, mark = rows_named(score, "enlace")[0], rows_named(score, "T1")[0]
+        self.assertGreaterEqual(abs(mark["y"] - label["y"]), 42)
+        self.assertEqual(mark["x"], label["x"])
+
+    def test_the_collect_pass_builds_the_diagram(self):
+        beat = ntp(travel=[{"icon": "envelope", "path": [{"node": "cli"}, {"node": "srv"}], "from": "marca", "to": "reloj"}])
+        score = self.score(beat, collect_only=True)
+        self.assertEqual(len(rows_named(score, "Flecha · cli → srv")), 2)
+        self.assertFalse([r for r in score["items"] if r.get("role") == "traveller"])  # placed by the full pass only
 
     def test_no_model_on_a_diagram_and_it_fades_back(self):
         score = self.with_next(ntp())
@@ -391,6 +414,12 @@ class DiagramTravellerTests(DiagramScene):
         under = [r for r in score["items"] if r["kind"] == "image" and r is not row and r["a"] < row["b"] and r["b"] > row["a"]]
         self.assertTrue(all(r["ch"] < row["ch"] for r in under))
         self.assertLess(row["ch"], 30)
+
+    def test_traveller_arrival_rings_and_a_diagram_never_whooshes(self):
+        beat = ntp(travel=[self.trip([{"node": "cli"}, {"node": "srv"}], "marca", "reloj")])
+        score = self.score(beat, {"at": "c2", "big": "Vuelve la maqueta"})
+        self.assertEqual(score["sfx"], [["ping2", at("reloj"), "llegada"]])
+        self.assertEqual(self.score(dict(beat, sfx=False))["sfx"], [])
 
     def test_traveller_needs_a_visible_node(self):
         beat = ntp(travel=[self.trip([{"node": "cli"}, {"node": "srv"}], "pregunta", "hora")])

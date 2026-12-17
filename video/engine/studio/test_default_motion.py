@@ -10,9 +10,11 @@ from PIL import Image
 from cache import HERE, Cache
 from frames import schedule
 from graphics import Artwork
-from keys import sample
+from keys import keyed_frames, sample
 from anchors import screen
-from layout import Board, bind_travel, overlaps, scene_score, stillness
+from layout import (
+    POSE, Board, bind_travel, inside, overlaps, push_room, scene_score, screen_box, stillness, validate,
+)
 
 ASSETS = {"network": {"clips": {"connect": [1, 38]}}}
 BASE = {"id": "s", "title": "El tiempo", "takes": [{"id": "t"}]}
@@ -106,11 +108,55 @@ class DefaultMotionTests(unittest.TestCase):
 
     def test_continuous_strip_breaks_at_question(self):
         tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])
-        score = self.score(None, tl, [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}])
+        self.art.pose_box = lambda uid, frame: [200, 200, 900, 800]
+        try:
+            score = self.score(None, tl, [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}])
+        finally:
+            del self.art.pose_box
         strips = models(score)
-        self.assertEqual([(r["a"], r["b"]) for r in strips], [(0, 200), (700, 1200)])
+        self.assertEqual([(r["a"], r["b"]) for r in strips], [(0, 200), (400, 700), (700, 1200)])
         q = score["questions"][0]
         self.assertFalse(any(r["a"] < q["answerAt"] and r["b"] > q["from"] for r in strips))
+
+    def test_reveal_motion_starts_after_answer(self):
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])
+        reveal = {"motion": "connect"}
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]}}
+        tl["questions"] = [{**QUIZ, "reveal": reveal}]
+        self.art.pose_box = lambda uid, frame: [200, 200, 900, 800]
+        try:
+            score = scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2)
+        finally:
+            del self.art.pose_box
+        answer = score["questions"][0]["answerAt"]
+        (strip,) = [r for r in models(score) if r["a"] == answer]
+        poses = strip["frames"]
+        change = next(i for i, f in enumerate(poses) if i and f != poses[i - 1]) + strip["a"]
+        self.assertEqual(strip["a"], answer)
+        self.assertGreaterEqual(change, answer)
+        self.assertEqual(poses[-1], 38)
+
+    def test_collect_pass_tolerates_missing_box_but_the_real_pass_does_not(self):
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])
+        reveal = {"motion": "connect", "pins": [{"anchor": "connect", "text": "Aquí"}]}
+        tl["questions"] = [{**QUIZ, "reveal": reveal}]
+        beats = [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]
+        sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
+        assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"connect": [600, 500]}}}
+        first = scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2, collect_only=True)
+        poses = {f for r in models(first) for f in r["frames"]}
+        self.assertTrue(38 in poses)
+        self.assertFalse([r for r in first["items"] if r.get("role") in ("pin", "ring")])
+        with self.assertRaisesRegex(ValueError, "caja"):
+            scene_score(self.art, sc, tl, assets, "opo", ["s"], version=2)
+
+    def test_reveal_without_room_fails_in_spanish(self):
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700})
+        why = "Cada reloj de la red consulta a su servidor y corrige su propia hora sin saltos bruscos. " * 3
+        tl["questions"] = [{**QUIZ, "why": why, "reveal": {"motion": "connect"}}]
+        sc = {**BASE, "art": {"modelId": "network", "beats": [{"at": "c1", "big": "A"}, {"at": "c2", "big": "B"}]}}
+        with self.assertRaisesRegex(ValueError, "no deja sitio para la maqueta"):
+            scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2)
 
     def test_consecutive_beats_share_one_pushed_strip(self):
         tl = clock(900, {"c1": 5, "c2": 400})
@@ -152,8 +198,10 @@ class DefaultMotionTests(unittest.TestCase):
         # The second headline ends the scene: it enters but never exits.
         second = [r for r in score["items"] if r["kind"] == "text" and r["text"] == "Segunda idea"]
         self.assertEqual([r["keys"][-1][4] for r in second], [1])
-        # A label whose keys sit only at its edges does not count as motion in between.
-        self.assertTrue(all(r["keys"][-1][0] - r["keys"][0][0] <= 12 for r in rows + second))
+        # One row per label: the hold between its entrance and its exit is not motion.
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn(200, keyed_frames(rows[0]))
+        self.assertEqual(len(keyed_frames(rows[0])), 11 + 8)
 
     def test_still_beat_has_no_push(self):
         tl = clock(600, {"c1": 5})
@@ -170,30 +218,147 @@ class DefaultMotionTests(unittest.TestCase):
         schedule({"scenes": [score]}, tl)
 
     def test_model_box_and_push_stay_clear_of_labels(self):
-        pose = self.tmp / "pose.png"
-        image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
-        image.paste((200, 200, 200, 255), (0, 100, 1120, 924))
-        image.save(pose)
-        self.art.pose_path = lambda uid, frame: pose
+        # Wide pose: the stage edge x 1880 stops the push before the header title (y <= 94) does.
+        self.art.pose_box = lambda uid, frame: [0, 300, 1120, 800]
         try:
-            score = self.score(None, clock(900, {"c1": 5}), [{"at": "c1", "big": "Una idea"}])
+            score = self.score(None, clock(700, {"c1": 5}), [{"at": "c1", "big": "Una idea"}])
         finally:
-            del self.art.pose_path
+            del self.art.pose_box
         (strip,) = models(score)
         top = max(k[3] for k in strip["keys"])
-        self.assertTrue(0.85 < top < 0.96, top)
+        self.assertAlmostEqual(top, (1880 - 1395) / 560, delta=2e-3)
         x, y, u, v = strip["box"]
-        self.assertAlmostEqual(y, 488 - 412 * top, delta=1.5)
-        self.assertAlmostEqual(u, 1395 + 560 * top, delta=1.5)
+        self.assertLessEqual(u, 1880)
+        self.assertAlmostEqual(v, 488 + 288 * top, delta=1.5)
         labels = [r for r in score["items"] if r["kind"] == "text"]
         self.assertFalse(any(overlaps(strip["box"], t["box"]) for t in labels))
 
+    def test_push_keeps_the_caption_band_free(self):
+        row = dict(x=1395, y=488, scale=0.77)
+        tall = (POSE, [400, 300, 700, 1000])
+        limit = push_room(row, tall, None, [])
+        self.assertAlmostEqual(limit, (870 - 488) / 488, delta=1e-3)
+        self.assertLessEqual(screen_box(tall, [(1395, 488, limit)])[3], 870)
+        # Already below 870 at the base scale: no push at all.
+        self.assertEqual(push_room(row, (POSE, [0, 0, 1120, 1024]), None, []), 0.77)
+
+    def test_static_plateau_between_equal_keys_is_still(self):
+        b = Board(self.art, "p", 1600)
+        i = b.model(0, 1500, "network", [1])
+        b.push(i, 0, 1486, None, 0.8)
+        b.move(i, 1485, 14, 1395, 488, 0.77)
+        b.model(1500, 1600, "network", [2])
+        reach = b.items[i]["keys"][1][0]
+        self.assertLess(reach, 200)
+        frames = keyed_frames(b.items[i])
+        self.assertNotIn(1000, frames)
+        self.assertEqual(stillness(b.data)["gaps"], [[reach, 1485]])
+        with self.assertRaisesRegex(ValueError, "quieta"):
+            validate({**b.data, "version": 2})
+
+    def test_push_runs_at_constant_speed(self):
+        b = Board(self.art, "p", 600)
+        i = b.model(0, 600, "network", [1], fade=6)
+        b.push(i, 0, 600)
+        row = b.items[i]
+        (_, *_), *_, (end, _, _, last, _) = row["keys"]
+        middle = sample(row, (6 + end) // 2)[2]
+        start = sample(row, 6)[2]
+        self.assertAlmostEqual(middle, start + (last - start) * ((6 + end) // 2 - 6) / (end - 6), places=4)
+        self.assertEqual(sample(row, 0)[3], 0)  # the fade survives as alpha keys
+        self.assertEqual(sample(row, 6)[3], 1)
+
+    def test_clip_boxes_take_the_union_of_start_middle_and_end(self):
+        from layout import preview_boxes
+
+        blocks = {1: (100, 60, 300, 300), 5: (200, 100, 460, 450), 9: (150, 80, 250, 400), 20: (0, 0, 10, 10)}
+        paths = {}
+        for frame, block in blocks.items():
+            pose = Image.new("RGBA", (560, 512), (0, 0, 0, 0))
+            pose.paste((255, 0, 0, 255), block)
+            paths[frame] = self.tmp / f"clip-{frame}.png"
+            pose.save(paths[frame])
+        asked = []
+
+        def frames_for(job, assets, requests, preview=False, **_):
+            asked.append(requests)
+            return {"m": {f: paths[f] for f in requests["m"]}}
+
+        assets = {"m": {"clips": {"a": [1, 9]}}}
+        from unittest.mock import patch
+
+        with patch("plates.frames_for", frames_for):
+            box = preview_boxes(None, assets, {"m": {3, 20}})
+        self.assertEqual(asked, [{"m": [1, 5, 9, 20]}])
+        self.assertEqual(box("m", 3), [188, 108, 932, 912])
+        self.assertEqual(box("m", 9), box("m", 1))
+        self.assertEqual(box("m", 20), [0, 0, 32, 32])
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose"):
+            box("m", 12)
+
+    def test_stillness_names_the_beat_without_room_to_push(self):
+        self.art.pose_box = lambda uid, frame: [0, 200, 1120, 1024]  # base bottom 882: on the caption band
+        try:
+            with self.assertRaisesRegex(ValueError, r"quieta.*escena s.*paso c1.*sin sitio para acercar la maqueta"):
+                self.score(None, clock(600, {"c1": 5}), [{"at": "c1", "big": "Una idea"}])
+        finally:
+            del self.art.pose_box
+
+    def test_compact_reel_keeps_linear_segments_and_drops_holds(self):
+        from compact import changes, compressed, identity
+
+        b = Board(self.art, "p", 1200)
+        i = b.model(0, 1200, "network", [1])
+        b.push(i, 0, 1100, None, 0.8)
+        b.move(i, 1099, 14, 1395, 488, 0.77)
+        score = {**b.data, "duration": 1200}
+        timeline = changes(score)
+        self.assertLess(len(timeline), 400)  # the hold at 0.8 collapses
+        reel = compressed(score, timeline, {})["scores"][0]
+        row = reel["items"][0]
+        self.assertEqual(row["linear"], [timeline.index(b.items[i]["linear"][0])])
+        media = {"media/planos/network/f0001.png": "x"}
+        for j, f in enumerate(timeline):
+            self.assertEqual(identity(score, f, media, "r"), identity(reel, j, media, "r"))
+
+    def test_slide_near_the_caption_band_comes_from_above(self):
+        b = Board(self.art, "p", 100)
+        b.text(0, 100, 110, 840, "Pie de cuadro", 32, 800)
+        i = len(b.items) - 1
+        self.assertGreater(b.items[i]["box"][3] + 32, 870)
+        b.slide(i)
+        k0, k1 = b.items[i]["keys"]
+        self.assertTrue(24 <= k1[2] - k0[2] <= 40)
+        validate(b.data)
+
+    def test_composition_measures_boxes_on_previews(self):
+        from layout import composition
+        from test_compat import fake_previews, stub_job
+
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            job, tl = stub_job(Path(tmp) / "job", Cache(tmp), 2)
+            from unittest.mock import patch
+
+            with patch("plates.frames_for", fake_previews(tmp, calls=calls)):
+                artwork, specs = composition(job, tl, ASSETS)
+            (requests, preview), = calls
+            self.assertTrue(preview)
+            # Only the start, middle and end of the clip the strips use, as `previa` renders them.
+            self.assertEqual(requests, {"network": [1, 19, 38]})
+            used = {f for s in specs["scenes"] for r in models(s) for f in r["frames"]}
+            self.assertGreater(len(used), 3)
+            # 560 x 512 block (100, 60, 460, 450), doubled, and every pose of the clip padded 12 px.
+            for frame in (1, 7, 38):
+                self.assertEqual(artwork.pose_box("network", frame), [188, 108, 932, 912])
+            self.assertTrue(all(r.get("box") for s in specs["scenes"] for r in models(s)))
+            empty = lambda job, assets, requests, preview=False, **_: {}
+            job, tl = stub_job(Path(tmp) / "otro", Cache(tmp), 2)
+            with patch("plates.frames_for", empty), self.assertRaisesRegex(ValueError, "Falta la pose de vista previa"):
+                composition(job, tl, ASSETS)
+
 
 STAGE = (40, 250, 1880, 770)  # protagonista: opaque model box (spec §4)
-
-
-def inside(box, area):
-    return area[0] <= box[0] and area[1] <= box[1] and box[2] <= area[2] and box[3] <= area[3]
 
 
 class LayoutTests(unittest.TestCase):
@@ -207,21 +372,18 @@ class LayoutTests(unittest.TestCase):
         cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
 
     def pose(self, name, box):
-        path = self.tmp / (name + ".png")
-        image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
-        image.paste((200, 200, 200, 255), box)
-        image.save(path)
-        return path
+        """Stub of Task 5's accessor: every pose has this opaque box, in 1120 x 1024 pose pixels."""
+        return list(box)
 
-    def score(self, tl, beats, pose=None, assets=None):
+    def score(self, tl, beats, pose=None, assets=None, collect_only=False):
         sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
         if pose is not None:
-            self.art.pose_path = lambda uid, frame: pose
+            self.art.pose_box = pose if callable(pose) else (lambda uid, frame: pose)
         try:
-            return scene_score(self.art, sc, tl, assets or ASSETS, "opo", ["s"], version=2)
+            return scene_score(self.art, sc, tl, assets or ASSETS, "opo", ["s"], 2, collect_only)
         finally:
             if pose is not None:
-                del self.art.pose_path
+                del self.art.pose_box
 
     def explained(self, score):
         brand = {"ALERT", "ÓPOLIS", "REDES Y ENS"}
@@ -255,12 +417,162 @@ class LayoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Estilo solo en lateral"):
             self.score(clock(240, {"c1": 5}), [beat], self.pose("small", (300, 412, 820, 612)))
 
-    def test_protagonista_needs_the_pose_images(self):
+    def test_protagonista_without_boxes_fails_outside_the_first_pass(self):
         beat = {"at": "c1", "big": "La sede", "layout": "protagonista"}
-        with self.assertRaisesRegex(ValueError, "Falta la imagen de la pose"):
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose para encajar la maqueta · network"):
             self.score(clock(240, {"c1": 5}), [beat])
+        # composition's first pass has no accessor yet: the whole pose stands in for the opaque box.
+        (strip,) = models(self.score(clock(240, {"c1": 5}), [beat], collect_only=True))
+        self.assertAlmostEqual(strip["scale"], 520 / 1024, delta=4e-3)
 
-    def test_unknown_and_unbuilt_layouts_fail_clearly(self):
+        def missing(uid, frame):
+            raise ValueError(f"Falta la caja de la pose · {uid} · {frame}")
+
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose"):
+            self.score(clock(240, {"c1": 5}), [beat], missing)
+
+    def test_first_pass_skips_what_depends_on_the_box_but_not_real_errors(self):
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "La sede", "detail": "De cerca", "layout": "protagonista"},
+        ]
+        tl = clock(300, {"c1": 5, "c2": 150})
+        whole = [0, 0, 1120, 1024]  # a fully opaque pose would cover the header in lateral
+        with self.assertRaisesRegex(ValueError, "tapa un rótulo"):
+            self.score(tl, beats, whole)
+        for pose in (whole, None):
+            score = self.score(tl, beats, pose, collect_only=True)
+            self.assertEqual({f for r in models(score) for f in r["frames"]}, {1})
+        self.score(tl, beats, self.pose("small", (300, 412, 820, 612)))  # the real box fits
+        with self.assertRaisesRegex(ValueError, "Composición desconocida · central"):
+            self.score(tl, [{"at": "c1", "big": "x", "layout": "central"}], collect_only=True)
+        second = {"modelId": "network", "pose": 99, "label": "Después"}
+        with self.assertRaisesRegex(ValueError, "Pose fuera de la maqueta"):
+            self.score(tl, [{"at": "c1", "big": "x", "detail": "a", "layout": "doble", "second": second}],
+                       collect_only=True)  # fmt: skip
+
+    def test_first_pass_skips_pins_and_rings(self):
+        assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"DIST1": [400, 600]}}}
+        beats = [{"at": "c1", "big": "Una idea", "pins": [{"anchor": "DIST1", "text": "DIST1"}],
+                  "rings": [{"anchor": "DIST1"}]}]  # fmt: skip
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la maqueta"):
+            self.score(clock(240, {"c1": 5}), beats, assets=assets)  # pins need the box
+        score = self.score(clock(240, {"c1": 5}), beats, assets=assets, collect_only=True)
+        self.assertFalse([r for r in score["items"] if r.get("role") in ("pin", "ring")])
+        self.assertEqual(len(models(score)), 1)
+
+    def test_stillness_failure_names_scene_and_beat(self):
+        # An inset (conversion) beat has no push: a long hold over it is still, with no blocked push to explain.
+        beat = {"at": "c1", "big": "Una idea", "conversion": "1 h = 3 600 s"}
+        with self.assertRaises(ValueError) as caught:
+            self.score(clock(700, {"c1": 5}), [beat])
+        message = str(caught.exception)
+        self.assertRegex(message, r"^Escena quieta más de 10 s · \[\[\d+, \d+\]\] · escena s · paso c1 \(fotogramas")
+        self.assertNotIn("sin sitio para acercar", message)
+
+    def test_static_model_may_not_cross_an_entering_label(self):
+        from layout import check_motion
+
+        b = Board(self.art, "p", 200)
+        i = b.model(0, 200, "network", [1], x=960, y=510, scale=1.0)
+        b.text(100, 200, 800, 500, "Visible", 42, 400)
+        row = b.items[i]
+        row["extent"] = [[1120, 1024], [300, 412, 820, 612]]
+        row["box"] = [700, 410, 1220, 610]
+        b.slide(len(b.items) - 1, 12)
+        b.items[-1]["b"] = 112  # only seen while it enters: a strip that never changes place gets no waiver
+        with self.assertRaisesRegex(ValueError, "tapa un rótulo · Visible"):
+            check_motion(dict(items=b.items, questions=[]))
+
+    def test_pin_after_a_layout_change_clears_the_headline(self):
+        # Reviewer's probe: opaque box (200, 150, 920, 874), lateral then protagonista, a pin in the second.
+        assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"DIST1": [560, 512]}}}
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "La sede", "detail": "De cerca", "layout": "protagonista",
+             "pins": [{"anchor": "DIST1", "text": "Distribuidor"}]},
+        ]  # fmt: skip
+        score = self.score(clock(330, {"c1": 5, "c2": 200}), beats, [200, 150, 920, 874], assets)
+        (strip,) = models(score)
+        self.assertEqual(strip["cuts"], [200])
+        label = next(r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "text")
+        stroke = next(r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "image")
+        texts = [r for r in self.explained(score) if r.get("role") != "pin" and r["a"] < label["b"] and r["b"] > label["a"]]
+        with Image.open(self.art.media[stroke["path"]]) as image:
+            hw, hh = image.size[0] / 2, image.size[1] / 2
+        extent = strip["extent"]
+        for f in range(label["a"], label["b"]):
+            lx, ly, _, alpha = sample(label, f)
+            if alpha < 1:
+                continue
+            dx, dy = lx - label["x"], ly - label["y"]
+            box = [label["box"][0] + dx, label["box"][1] + dy, label["box"][2] + dx, label["box"][3] + dy]
+            cx, cy = sample(stroke, f)[:2]
+            line = [cx - hw, cy - hh, cx + hw, cy + hh]
+            self.assertFalse(overlaps(box, screen_box(extent, [sample(strip, f)[:3]])), f)
+            for t in texts:
+                self.assertFalse(overlaps(box, t["box"]), (f, t["text"]))
+                self.assertFalse(overlaps(line, t["box"]), (f, t["text"]))
+            if f >= 212:  # in protagonista the 190-250 band belongs to the headline
+                band = [40, 190, 1880, 250]
+                self.assertFalse(overlaps(box, band) or overlaps(line, band), (f, box, line))
+
+    def test_doble_pin_follows_the_first_model(self):
+        # The second model carries on from the first doble beat, so its strip comes before the new first one.
+        assets = {"network": {"clips": {"connect": [1, 38]}}, "sede": {"clips": {"open": [1, 20]}, "anchors": {"CPD": [400, 600]}}}
+        second = {"modelId": "network", "pose": 38, "label": "Después"}
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble", "second": second},
+            {"at": "c2", "big": "Otra sede", "detail": "Ahora", "layout": "doble", "second": second,
+             "modelId": "sede", "pins": [{"anchor": "CPD", "text": "CPD"}]},
+        ]  # fmt: skip
+        tl = clock(400, {"c1": 5, "c2": 150})
+        score = self.score(tl, beats, self.pose("small", (300, 412, 820, 612)), assets)
+        sede = next(r for r in models(score) if r["id"] == "sede")
+        kept = next(r for r in models(score) if set(r["frames"]) == {38})
+        self.assertLess(score["items"].index(kept), score["items"].index(sede))
+        (stroke,) = [r for r in score["items"] if r.get("role") == "pin" and r["kind"] == "image"]
+        f = stroke["a"] + 20
+        cx = sample(stroke, f)[0]
+        self.assertLess(abs(screen([400, 600], sede, f)[0] - cx), abs(screen([400, 600], kept, f)[0] - cx))
+
+    def test_composition_places_protagonista_with_the_preview_box(self):
+        from unittest.mock import patch
+
+        from layout import composition
+        from test_compat import fake_previews
+
+        beat = {"at": "c1", "big": "La sede", "detail": "De cerca", "layout": "protagonista"}
+        cfg = {
+            "manifest": {"track": "opo", "lesson": "op0m0"},
+            "scenes": [{"id": "s"}],
+            "title": "Episodio de prueba",
+            "designVersion": 2,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "job"
+            home.mkdir()
+            scene = {**BASE, "art": {"modelId": "network", "beats": [beat]}}
+            job = SimpleNamespace(cfg=cfg, scenes=[scene], slug="prueba", home=home, engine=HERE.parent,
+                                  cache=Cache(tmp))  # fmt: skip
+            # 560 x 512 block (150, 150, 410, 350): far smaller than the whole pose.
+            with patch("plates.frames_for", fake_previews(tmp, box=(150, 150, 410, 350))):
+                artwork, specs = composition(job, clock(300, {"c1": 5}), ASSETS)
+        (strip,) = models(specs["scenes"][0])
+        self.assertAlmostEqual(strip["scale"], 1.0, delta=1e-3)  # whole pose: 0.5078
+        self.assertTrue(inside(strip["box"], STAGE), strip["box"])
+
+    def test_entering_doble_fades_the_second_in_as_the_move_ends(self):
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+        ]  # fmt: skip
+        score = self.score(clock(400, {"c1": 5, "c2": 200}), beats, self.pose("small", (300, 412, 820, 612)))
+        second = next(r for r in models(score) if r["frames"] == [38])
+        self.assertEqual((second["a"], second["fade"]), (200 + 12 - 6, 6))
+
+    def test_unknown_layout_and_lone_diagram_fail_clearly(self):
         with self.assertRaisesRegex(ValueError, "Un diagrama usa la composición «diagrama» con el estilo «diagram»"):
             self.score(clock(240, {"c1": 5}), [{"at": "c1", "big": "x", "layout": "diagrama"}])
         with self.assertRaisesRegex(ValueError, "Composición desconocida · central"):
@@ -368,6 +680,7 @@ class LayoutTests(unittest.TestCase):
         row = b.items[i]
         row["extent"] = [[1120, 1024], [300, 412, 820, 612]]
         row["box"] = [0, 0, 1920, 1080]
+        row["cuts"] = [100]  # the strip changes place there
         scene = dict(items=b.items, questions=[])
         with self.assertRaisesRegex(ValueError, "tapa un rótulo · Visible"):
             check_motion(scene)  # the label stays visible while the model passes under it
@@ -386,7 +699,6 @@ class LayoutTests(unittest.TestCase):
         ]}  # fmt: skip
         names = [d.get("model") for d in model_entries(art)]
         self.assertEqual(names, ["campus", "sede", "perimetro"])
-
 
 
 # Word index:   0    1       2    3   4    5    6     7    8   9       10  11     12  13
