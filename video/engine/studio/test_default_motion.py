@@ -12,7 +12,7 @@ from frames import schedule
 from graphics import Artwork
 from keys import keyed_frames, sample
 from anchors import screen
-from layout import POSE, Board, bind_travel, overlaps, push_room, scene_score, screen_box, stillness, validate
+from layout import POSE, Board, bind_travel, inside, overlaps, push_room, scene_score, screen_box, stillness, validate
 
 ASSETS = {"network": {"clips": {"connect": [1, 38]}}}
 BASE = {"id": "s", "title": "El tiempo", "takes": [{"id": "t"}]}
@@ -443,6 +443,215 @@ class TravelTests(unittest.TestCase):
                 self.score([spec])
         with self.assertRaisesRegex(ValueError, "versión 2"):
             self.score([trip()], version=1)
+
+
+STAGE = (40, 250, 1880, 770)  # protagonista: opaque model box (spec §4)
+
+
+class LayoutTests(unittest.TestCase):
+    """Version 2 compositions: protagonista, doble and the moves between them (spec §4)."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = Path(tmp.name)
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+
+    def pose(self, name, box):
+        """Stub of Task 5's accessor: every pose has this opaque box, in 1120 x 1024 pose pixels."""
+        return list(box)
+
+    def score(self, tl, beats, pose=None, assets=None):
+        sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
+        if pose is not None:
+            self.art.pose_box = pose if callable(pose) else (lambda uid, frame: pose)
+        try:
+            return scene_score(self.art, sc, tl, assets or ASSETS, "opo", ["s"], version=2)
+        finally:
+            if pose is not None:
+                del self.art.pose_box
+
+    def explained(self, score):
+        brand = {"ALERT", "ÓPOLIS", "REDES Y ENS"}
+        return [r for r in score["items"] if r["kind"] == "text" and r["text"] not in brand and r["y"] > 150]
+
+    def test_protagonista_fits_stage_and_scales_down_not_text(self):
+        beat = {"at": "c1", "big": "La sede", "detail": "Dos distribuidores y un núcleo", "layout": "protagonista"}
+        small = self.score(clock(240, {"c1": 5}), [beat], self.pose("small", (300, 412, 820, 612)))
+        tall = self.score(clock(240, {"c1": 5}), [beat], self.pose("tall", (0, 0, 1120, 1024)))
+        (one,), (two,) = models(small), models(tall)
+        self.assertAlmostEqual(one["scale"], 1.0, delta=1e-3)  # never above native resolution
+        self.assertLess(two["scale"], 0.77)
+        self.assertAlmostEqual(two["scale"], 520 / 1024, delta=4e-3)
+        for strip in (one, two):
+            self.assertTrue(inside(strip["box"], STAGE), strip["box"])
+            # Centred on the opaque part, not on the image.
+            self.assertAlmostEqual((strip["box"][0] + strip["box"][2]) / 2, 960, delta=2)
+            self.assertAlmostEqual((strip["box"][1] + strip["box"][3]) / 2, 510, delta=2)
+        sizes = lambda s: [(r["text"], r["size"]) for r in self.explained(s)]
+        self.assertEqual(sizes(small), sizes(tall))
+        head = next(r for r in self.explained(tall) if r["text"] == "La sede")
+        self.assertGreaterEqual(head["size"], 48)
+        self.assertTrue(190 <= head["box"][1] and head["box"][3] <= 250, head["box"])
+        detail = next(r for r in self.explained(tall) if r["text"] == beat["detail"])
+        self.assertGreaterEqual(detail["size"], 40)
+        self.assertTrue(780 <= detail["box"][1] and detail["box"][3] <= 850, detail["box"])
+        self.assertEqual([b["layout"] for b in tall["beats"]], ["protagonista"])
+
+    def test_protagonista_rejects_formula_style(self):
+        beat = {"at": "c1", "style": "formula", "big": "x", "layout": "protagonista"}
+        with self.assertRaisesRegex(ValueError, "Estilo solo en lateral"):
+            self.score(clock(240, {"c1": 5}), [beat], self.pose("small", (300, 412, 820, 612)))
+
+    def test_protagonista_without_boxes_fits_the_whole_pose(self):
+        # composition's first pass has no accessor yet: the whole pose stands in for the opaque box.
+        beat = {"at": "c1", "big": "La sede", "layout": "protagonista"}
+        (strip,) = models(self.score(clock(240, {"c1": 5}), [beat]))
+        self.assertAlmostEqual(strip["scale"], 520 / 1024, delta=4e-3)
+
+        def missing(uid, frame):
+            raise ValueError(f"Falta la caja de la pose · {uid} · {frame}")
+
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose"):
+            self.score(clock(240, {"c1": 5}), [beat], missing)
+
+    def test_entering_doble_fades_the_second_in_as_the_move_ends(self):
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+        ]  # fmt: skip
+        score = self.score(clock(400, {"c1": 5, "c2": 200}), beats, self.pose("small", (300, 412, 820, 612)))
+        second = next(r for r in models(score) if r["frames"] == [38])
+        self.assertEqual((second["a"], second["fade"]), (200 + 12 - 6, 6))
+
+    def test_unknown_and_unbuilt_layouts_fail_clearly(self):
+        with self.assertRaisesRegex(ValueError, "Composición sin implementar · diagrama"):
+            self.score(clock(240, {"c1": 5}), [{"at": "c1", "big": "x", "layout": "diagrama"}])
+        with self.assertRaisesRegex(ValueError, "Composición desconocida · central"):
+            self.score(clock(240, {"c1": 5}), [{"at": "c1", "big": "x", "layout": "central"}])
+
+    def test_same_model_layout_change_moves_strip(self):
+        beats = [
+            {"at": "c1", "big": "Primera idea"},
+            {"at": "c2", "big": "La sede", "detail": "Vista de cerca", "layout": "protagonista"},
+        ]
+        score = self.score(clock(400, {"c1": 5, "c2": 200}), beats, self.pose("small", (300, 412, 820, 612)))
+        (strip,) = models(score)
+        self.assertEqual((strip["a"], strip["b"]), (0, 400))
+        moves = [(k0, k1) for k0, k1 in zip(strip["keys"], strip["keys"][1:]) if k0[0] == 200]
+        self.assertEqual(len(moves), 1)
+        k0, k1 = moves[0]
+        self.assertTrue(12 <= k1[0] - k0[0] <= 15)
+        self.assertAlmostEqual(k0[1], 1395, delta=1)  # from the lateral place
+        self.assertAlmostEqual(k1[3], 1.0, delta=1e-3)  # to the protagonista scale
+        self.assertAlmostEqual(sample(strip, 300)[0], 960 - (560 - 560), delta=2)
+        self.assertEqual([b["layout"] for b in score["beats"]], ["lateral", "protagonista"])
+        # The new labels enter while the model moves and are fully visible once it lands.
+        head = next(r for r in self.explained(score) if r["text"] == "La sede")
+        self.assertEqual(sample(head, k1[0])[3], 1)
+
+    def test_doble_places_two_models_with_labels(self):
+        beat = {
+            "at": "c1",
+            "big": "Antes y después",
+            "detail": "Antes",
+            "layout": "doble",
+            "second": {"modelId": "network", "pose": 38, "label": "Después"},
+        }
+        score = self.score(clock(240, {"c1": 5}), [beat], self.pose("small", (300, 412, 820, 612)))
+        left, right = sorted(models(score), key=lambda r: r["x"])
+        self.assertEqual(right["frames"], [38])
+        self.assertLess(left["x"], 960)
+        self.assertGreater(right["x"], 960)
+        self.assertFalse(overlaps(left["box"], right["box"]))
+        labels = {r["text"]: r for r in self.explained(score)}
+        under = [labels["Antes"], labels["Después"]]
+        self.assertTrue(all(r["size"] >= 40 for r in under))
+        self.assertLess(labels["Antes"]["x"], 960)
+        self.assertGreater(labels["Después"]["x"], 960)
+        rows = [left["box"], right["box"], *(r["box"] for r in labels.values())]
+        for i, a in enumerate(rows):
+            for b in rows[i + 1 :]:
+                self.assertFalse(overlaps(a, b), (a, b))
+        self.assertEqual([b["layout"] for b in score["beats"]], ["doble"])
+
+    def test_model_change_keeps_crossfade(self):
+        assets = {**ASSETS, "sede": {"clips": {"open": [1, 20]}}}
+        beats = [{"at": "c1", "big": "Primera"}, {"at": "c2", "big": "Segunda", "modelId": "sede"}]
+        score = self.score(clock(220, {"c1": 5, "c2": 100}), beats, assets=assets)
+        first, second = models(score)
+        self.assertEqual((first["id"], second["id"]), ("network", "sede"))
+        self.assertEqual(second["a"], first["b"])
+        self.assertEqual(second["fade"], 6)
+        self.assertFalse(second.get("keys"))
+
+    def test_doble_back_to_lateral_moves_first_and_fades_second(self):
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+            {"at": "c2", "big": "Vuelta al lado"},
+        ]  # fmt: skip
+        score = self.score(clock(400, {"c1": 5, "c2": 200}), beats, self.pose("small", (300, 412, 820, 612)))
+        strips = models(score)
+        first = next(r for r in strips if r["a"] == 0 and r["b"] == 400)
+        self.assertLess(sample(first, 199)[0], 960)
+        self.assertAlmostEqual(sample(first, 212)[0], 1395, delta=0.5)
+        self.assertAlmostEqual(sample(first, 212)[2], 0.77, delta=1e-4)
+        second = [r for r in strips if r["frames"] == [38]]
+        self.assertEqual(max(r["b"] for r in second), 200)
+        last = max(second, key=lambda r: r["b"])
+        self.assertEqual((sample(last, 192)[3], sample(last, 199)[3]), (1, 0))
+        self.assertEqual([b["layout"] for b in score["beats"]], ["doble", "lateral"])
+
+    def test_long_still_doble_is_not_hidden_by_the_second_exit(self):
+        beats = [
+            {"at": "c1", "big": "Dos vistas", "detail": "Antes", "layout": "doble",
+             "second": {"modelId": "network", "pose": 38, "label": "Después"}},
+            {"at": "c2", "big": "Vuelta al lado"},
+        ]  # fmt: skip
+        with self.assertRaisesRegex(ValueError, "Escena quieta"):
+            self.score(clock(440, {"c1": 5, "c2": 400}), beats, self.pose("small", (300, 412, 820, 612)))
+
+    def test_validator_rejects_a_model_above_native_resolution(self):
+        from layout import check_motion
+
+        b = Board(self.art, "p", 200)
+        i = b.model(0, 200, "network", [1])
+        check_motion(dict(items=b.items, questions=[]))
+        b.move(i, 50, 12, 960, 510, 1.2)
+        with self.assertRaisesRegex(ValueError, "Maqueta ampliada"):
+            check_motion(dict(items=b.items, questions=[]))
+
+    def test_check_motion_per_frame_on_a_strip_that_changes_place(self):
+        from layout import check_motion
+
+        b = Board(self.art, "p", 200)
+        i = b.model(0, 200, "network", [1])
+        b.move(i, 100, 12, 960, 510, 1.0)
+        b.text(100, 200, 800, 500, "Visible", 42, 400)
+        row = b.items[i]
+        row["extent"] = [[1120, 1024], [300, 412, 820, 612]]
+        row["box"] = [0, 0, 1920, 1080]
+        scene = dict(items=b.items, questions=[])
+        with self.assertRaisesRegex(ValueError, "tapa un rótulo · Visible"):
+            check_motion(scene)  # the label stays visible while the model passes under it
+        text = b.items[-1]
+        b.slide(len(b.items) - 1, 12)
+        text["b"] = 112  # visible only while the model is still moving in: allowed
+        check_motion(scene)
+
+    def test_assemble_registers_the_second_model(self):
+        from plates import model_entries
+
+        art = {"model": "campus", "beats": [
+            {"big": "a"},
+            {"big": "b", "model": "sede", "second": {"model": "perimetro", "pose": 3}},
+            {"big": "c", "second": {"pose": 5}},  # the same model, another pose: nothing to register
+        ]}  # fmt: skip
+        names = [d.get("model") for d in model_entries(art)]
+        self.assertEqual(names, ["campus", "sede", "perimetro"])
 
 
 if __name__ == "__main__":
