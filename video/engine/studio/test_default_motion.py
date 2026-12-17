@@ -221,6 +221,42 @@ class DefaultMotionTests(unittest.TestCase):
         self.assertEqual(sample(row, 0)[3], 0)  # the fade survives as alpha keys
         self.assertEqual(sample(row, 6)[3], 1)
 
+    def test_clip_boxes_take_the_union_of_start_middle_and_end(self):
+        from layout import preview_boxes
+
+        blocks = {1: (100, 60, 300, 300), 5: (200, 100, 460, 450), 9: (150, 80, 250, 400), 20: (0, 0, 10, 10)}
+        paths = {}
+        for frame, block in blocks.items():
+            pose = Image.new("RGBA", (560, 512), (0, 0, 0, 0))
+            pose.paste((255, 0, 0, 255), block)
+            paths[frame] = self.tmp / f"clip-{frame}.png"
+            pose.save(paths[frame])
+        asked = []
+
+        def frames_for(job, assets, requests, preview=False, **_):
+            asked.append(requests)
+            return {"m": {f: paths[f] for f in requests["m"]}}
+
+        assets = {"m": {"clips": {"a": [1, 9]}}}
+        from unittest.mock import patch
+
+        with patch("plates.frames_for", frames_for):
+            box = preview_boxes(None, assets, {"m": {3, 20}})
+        self.assertEqual(asked, [{"m": [1, 5, 9, 20]}])
+        self.assertEqual(box("m", 3), [188, 108, 932, 912])
+        self.assertEqual(box("m", 9), box("m", 1))
+        self.assertEqual(box("m", 20), [0, 0, 32, 32])
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose"):
+            box("m", 12)
+
+    def test_stillness_names_the_beat_without_room_to_push(self):
+        self.art.pose_box = lambda uid, frame: [0, 200, 1120, 1024]  # base bottom 882: on the caption band
+        try:
+            with self.assertRaisesRegex(ValueError, r"quieta.*escena s.*paso c1.*sin sitio para acercar la maqueta"):
+                self.score(None, clock(600, {"c1": 5}), [{"at": "c1", "big": "Una idea"}])
+        finally:
+            del self.art.pose_box
+
     def test_compact_reel_keeps_linear_segments_and_drops_holds(self):
         from compact import changes, compressed, identity
 
@@ -261,10 +297,13 @@ class DefaultMotionTests(unittest.TestCase):
                 artwork, specs = composition(job, tl, ASSETS)
             (requests, preview), = calls
             self.assertTrue(preview)
+            # Only the start, middle and end of the clip the strips use, as `previa` renders them.
+            self.assertEqual(requests, {"network": [1, 19, 38]})
             used = {f for s in specs["scenes"] for r in models(s) for f in r["frames"]}
-            self.assertEqual(requests, {"network": sorted(used)})
-            # 560 x 512 block (100, 60, 460, 450), doubled and padded 4 px.
-            self.assertEqual(artwork.pose_box("network", 1), [196, 116, 924, 904])
+            self.assertGreater(len(used), 3)
+            # 560 x 512 block (100, 60, 460, 450), doubled, and every pose of the clip padded 12 px.
+            for frame in (1, 7, 38):
+                self.assertEqual(artwork.pose_box("network", frame), [188, 108, 932, 912])
             self.assertTrue(all(r.get("box") for s in specs["scenes"] for r in models(s)))
             empty = lambda job, assets, requests, preview=False, **_: {}
             job, tl = stub_job(Path(tmp) / "otro", Cache(tmp), 2)
