@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 from plates import model_sources, MODELS
 
 # Miniatures built from the porcelain pieces in maquetas/piezas.py.
-PORCELANA = ("sede", "perimetro")
+PORCELANA = ("sede", "perimetro", "balanceo")
 
 
 def without_blender(name):
@@ -91,3 +91,31 @@ class PorcelainTests(unittest.TestCase):
             for label, point in anchors.items():
                 for a, b in zip(point, doubled[label]):
                     self.assertAlmostEqual(2 * a, b, places=3)
+
+    def test_balanceo_follows_the_number_of_servers(self):
+        module = without_blender("balanceo")
+        from maquetas import puntos
+        fixed = {"cliente", "vip", "lb1", "lb2", "foco", "fault", "backup", "fill", "vuelta", "directo"}
+        for units, letters in ((2, "AB"), (3, "ABC"), (4, "ABCD"), (9, "ABCD"), (1, "AB")):
+            anchors = module.anclas({"units": units})
+            self.assertEqual(set(anchors), fixed | set(letters), units)
+            # The row is centred, one step apart, and every server stands right of the balancer pair.
+            xs = [anchors[k][0] for k in letters]
+            self.assertAlmostEqual(sum(xs) / len(xs), puntos.SERVIDOR_CENTRO, places=3)
+            self.assertGreater(min(xs), anchors["lb1"][0])
+            # The backup ring goes to C, or to A when there is no reserve; the fault one to B.
+            reserve = "C" if "C" in letters else "A"
+            self.assertEqual(anchors["backup"][0], anchors[reserve][0])
+            self.assertEqual(anchors["fault"][0], anchors["B"][0])
+            # The fill anchor is the top of A's bar, beside A; the direct arc passes in front of the pair.
+            self.assertGreater(anchors["fill"][0], anchors["A"][0])
+            self.assertLess(anchors["directo"][1], anchors["vip"][1])
+        self.assertEqual(module.anclas({}), module.anclas({"units": 3}))
+        self.assertEqual(module.LATE_ANCHORS, {"fill": module.ACCIONES["fill"][0]})
+        # Six consecutive actions, 20 to 40 poses each.
+        spans = list(module.ACCIONES.values())
+        self.assertEqual(spans[0][0], 1)
+        for (a, b), (c, _) in zip(spans, spans[1:]):
+            self.assertEqual(c, b + 1)
+        for a, b in spans:
+            self.assertTrue(20 <= b - a + 1 <= 40, (a, b))

@@ -59,12 +59,15 @@ function checkModel(id, component, model) {
   for (const name of Object.keys(params)) {
     check(
       ['scale', 'angle', 'elevation', 'width'].includes(name) ||
-        (name === 'units' && ['network', 'switches'].includes(model)),
+        (name === 'units' && ['network', 'switches', 'balanceo'].includes(model)),
       'Parámetro de maqueta desconocido · ' + id + ' · ' + name
     );
     if (['width', 'scale'].includes(name)) check(params[name] > 0, 'Tamaño no válido · ' + id);
     if (name === 'units')
-      check(Number.isSafeInteger(params.units) && params.units > 0, 'Número de unidades no válido · ' + id);
+      check(
+        Number.isSafeInteger(params.units) && params.units > 0 && (model !== 'balanceo' || params.units >= 2 && params.units <= 4),
+        'Número de unidades no válido · ' + id
+      );
   }
   if (Object.hasOwn(component, 'scale'))
     check(Number.isFinite(component.scale) && component.scale > 0, 'Escala de montaje no válida · ' + id);

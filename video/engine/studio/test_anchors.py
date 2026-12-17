@@ -110,6 +110,8 @@ class PureAnchorsTests(unittest.TestCase):
     NAMES = {
         "sede": {"sede", "CPD", "DIST1", "acceso", "router", "internet", "fault", "foco"},
         "perimetro": {"puesto", "persona", "cortafuegos", "internet", "candado", "block", "unlock", "foco"},
+        # Three servers by default; D appears with `units: 4` (see test_options_reach_the_layout).
+        "balanceo": {"cliente", "vip", "lb1", "lb2", "A", "B", "C", "foco", "fault", "backup", "fill", "vuelta", "directo"},
     }
 
     def test_read_without_blender(self):
@@ -140,6 +142,23 @@ class PureAnchorsTests(unittest.TestCase):
         for name, names in self.NAMES.items():
             ok = checked(name, {"scale": 1.2})
             self.assertEqual(set(ok), names)
+
+    def test_options_reach_the_layout(self):
+        from cache import HERE, load
+
+        library = set(load(HERE / "library.json")["anchors"]["balanceo"])
+        self.assertEqual(set(read_anchors("balanceo", options={"units": 4})), library)
+        self.assertEqual(set(checked("balanceo", {"units": 4})), library)
+        two = checked("balanceo", {"units": 2})
+        self.assertEqual(library - set(two), {"C", "D"})
+        # The row is re-centred, so A moves with the number of servers.
+        self.assertNotEqual(two["A"], checked("balanceo", {"units": 4})["A"])
+        # A layout that takes options may show fewer anchors than the library, never one it does not list.
+        with self.assertRaises(ValueError):
+            checked("balanceo", {"units": 4}, {"balanceo": sorted(library - {"D"})})
+        # Layouts without options still have to match the library exactly.
+        with self.assertRaises(ValueError):
+            checked("sede", {}, {"sede": sorted(read_anchors("sede")) + ["extra"]})
 
     def test_missing_anchor_function_is_a_clear_error(self):
         import tempfile

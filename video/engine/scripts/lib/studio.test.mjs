@@ -259,8 +259,12 @@ test('validate costly mistakes without loading a synthesizer or rendering a fram
     { comparison: ['solo'] },
     { options: { width: -2 }, model: 'lift' },
     { model: 'portal', options: { units: 4 } },
+    { model: 'balanceo', options: { units: 1 } },
+    { model: 'balanceo', options: { units: 5 } },
   ])
     assert.throws(() => plan(scene({ ...valid, ...extra })));
+  // The load-balancing set takes from two to four servers.
+  for (const units of [2, 3, 4]) assert.equal(plan(scene({ ...valid, model: 'balanceo', options: { units } })).scenes[0].art.beats.length, 1);
   for (const mix of [{ musicDb: 17 }, { musicEnergy: -0.2 }, { musicEnergy: 1.2 }, { fxGain: 0 }, { fxGain: '1' }]) {
     assert.throws(() => plan({ ...cfg, design: { ...cfg.design, mix } }));
   }
