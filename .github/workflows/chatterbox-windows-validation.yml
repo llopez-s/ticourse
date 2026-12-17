@@ -28,6 +28,10 @@ jobs:
           $python = "${{ runner.temp }}/audio314/Scripts/python.exe"
           & $python -m pip install --only-binary=:all: -r video/engine/scripts/requirements-chatterbox-py314-win-cpu.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python -m pip install --no-deps "https://github.com/resemble-ai/Perth/archive/ff1c8ac55a976971245cdd53c18d6131ca00d993.zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python -c "import perth; assert callable(perth.PerthImplicitWatermarker), 'Perth watermark unavailable'"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & $python -m pip check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & $python video/engine/scripts/smoke_chatterbox_py314.py
@@ -50,6 +54,8 @@ jobs:
               revision="536b0662742c02347bc0e980a01041f333bce120",
               allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt", "preprocessor_config.json"],
               token=False)
+          from spacy_pkuseg import pkuseg
+          pkuseg()  # Preload the upstream tokenizer model before offline inference.
           env = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
           phrase = "Hoy probamos el sonido de una voz sintética."
           with tempfile.TemporaryDirectory() as tmp:
