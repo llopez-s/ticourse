@@ -4,7 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from layout import stillness, validate
+import contextlib
+import io
+
+from layout import still_warnings, stillness, validate
 
 KEYS = [[10, 100, 200, 1, 1], [20, 300, 200, 1, 1]]
 
@@ -26,6 +29,11 @@ def plain(duration, *rows, questions=(), beats=(), **extra):
     )
 
 
+def shown(duration):
+    """A label on screen the whole scene: a version 2 frame is never empty (validate's blank-frame guard)."""
+    return text(0, duration, "rótulo", [110, 700, 700, 760])
+
+
 def quiz_scene(*extra_rows, **extra):
     """A valid question: from 0, count 30, answerAt 180, end 240."""
     rows = [text(0, 180, "opt" + str(i), [200, 300 + 60 * i, 900, 340 + 60 * i], role="option") for i in range(4)]
@@ -40,13 +48,23 @@ def quiz_scene(*extra_rows, **extra):
 
 class StillnessTests(unittest.TestCase):
     def test_stillness_flags_gap_over_300_and_warns_over_240(self):
-        long = plain(301, strip(0, 301))
+        long = plain(301, strip(0, 301), shown(301))
         self.assertEqual(stillness(long)["gaps"], [[0, 301]])
         with self.assertRaisesRegex(ValueError, "Escena quieta más de 10 s"):
             validate(long, version=2)
         warn = stillness(plain(250, strip(0, 250)))
         self.assertEqual(warn["warnings"], [[0, 250]])
         self.assertEqual(warn["gaps"], [])
+
+    def test_warnings_of_8_to_10_s_stay_in_the_v2_score_and_reach_the_log(self):
+        # C1: a v2 score keeps its 8-10 s holds; composition prints them so the job log shows them.
+        scene = validate(plain(250, strip(0, 250), shown(250)), version=2)
+        self.assertEqual(scene["stillWarnings"], [[0, 250]])
+        self.assertNotIn("stillWarnings", validate(plain(250, strip(0, 250)), version=1))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            still_warnings([scene, plain(30, strip(0, 30))])
+        self.assertEqual(out.getvalue().strip(), "Aviso · escena t quieta 8,3 s (fotogramas 0-250)")
 
     def test_progress_strip_does_not_hide_stillness(self):
         bar = strip(0, 400, "bar", role="progress", grow=399)
@@ -60,7 +78,7 @@ class StillnessTests(unittest.TestCase):
 
     def test_still_beat_requires_reason(self):
         beat = dict(a=0, b=400, mark=None, frame=0, word=None, starts={}, still=True)
-        scene = plain(400, strip(0, 400), beats=[beat])
+        scene = plain(400, strip(0, 400), shown(400), beats=[beat])
         with self.assertRaisesRegex(ValueError, "Falta el motivo de la quietud"):
             validate(scene, version=2)
         beat["stillWhy"] = "Lectura del cuadro"
@@ -70,7 +88,7 @@ class StillnessTests(unittest.TestCase):
     def test_still_beat_exempts_only_its_span(self):
         beat = dict(a=0, b=300, mark=None, frame=0, word=None, starts={}, still=True, stillWhy="x")
         rest = dict(a=300, b=700, mark=None, frame=300, word=None, starts={})
-        scene = plain(700, strip(0, 700), beats=[beat, rest])
+        scene = plain(700, strip(0, 700), shown(700), beats=[beat, rest])
         got = stillness(scene)
         self.assertEqual(got["exempt"], [[0, 300]])
         self.assertEqual(got["gaps"], [[300, 700]])

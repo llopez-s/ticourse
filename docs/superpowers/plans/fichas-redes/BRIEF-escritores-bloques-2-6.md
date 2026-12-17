@@ -1,6 +1,6 @@
 # Brief común para escribir un guion de vídeo de la pista «Redes y ENS» (bloques op2–op6)
 
-Repositorio: la copia de trabajo `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/opo-guiones` (rama
+Repositorio: la copia de trabajo `%TEMP%/alertopolis-voz/opo-guiones` (rama
 `video-opo-guiones`, desde origin/main). Trabaja SOLO ahí. Node: en Git Bash ejecuta antes `eval "$(fnm env)"`.
 Ojo: los comandos con comillas invertidas fallan en el Bash de este entorno; escribe ficheros con Write/Edit.
 
@@ -74,7 +74,7 @@ Ojo: los comandos con comillas invertidas fallan en el Bash de este entorno; esc
 ## Validar antes de terminar
 
 ```bash
-eval "$(fnm env)"; cd C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/opo-guiones
+eval "$(fnm env)"; cd %TEMP%/alertopolis-voz/opo-guiones
 node video/engine/scripts/build-timeline.mjs --video <slug> --estimate
 node video/engine/scripts/canon-check.mjs --video <slug>
 ```

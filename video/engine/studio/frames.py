@@ -10,6 +10,21 @@ from motion import Motion, runs
 from resources import child_flags
 
 W, H = 480, 270
+BRIEF = 15  # version 2: a keyed model change this short is a move, a slide or a fade, never a slow push
+
+
+def moved(item):
+    """Version 2: frames where a model strip changes fast, as the montage directs it (a layout move, the doble
+    second model's entry or crossfade, a fade back in after a diagram or a question). QA expects large
+    changes there; a slow push or a hold is left out, so a jump during one is still an error."""
+    frames = set()
+    if item.get("fade"):
+        frames.update(range(item["a"], item["a"] + item["fade"] + 1))
+    keys = item.get("keys") or []
+    for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
+        if p != q and f1 - f0 <= BRIEF:
+            frames.update(range(f0, f1 + 1))
+    return frames
 
 
 def schedule(specs, tl):
@@ -34,6 +49,8 @@ def schedule(specs, tl):
             cuts.update([a, b])
             if item["kind"] == "text":
                 text[(a + b) // 2].append(item)
+            if item["kind"] == "model" and score.get("version", 1) >= 2:
+                cuts.update(base + f for f in moved(item))
             if item["kind"] == "model" and len(set(item["frames"])) > 1:
                 actions.extend(runs(item["frames"], a, item["id"]))
         for q in score["questions"]:
@@ -209,7 +226,9 @@ def review(job, master, tl, specs, proof):
         minContrastDelta=min(x["delta"] for x in widths),
         framesCompared=comparisons,
         # Stillness is a warning, never a failure: stillness.report catches its own errors.
-        stillness=stillness.report(job.tools["ffmpeg"], master, tl, specs, job.logs / "quietud"),
+        stillness=stillness.report(
+            job.tools["ffmpeg"], master, tl, specs, job.logs / "quietud", job.cfg.get("designVersion", 1)
+        ),
     )
     atomic(job.logs / "imagen.json", report)
     return report

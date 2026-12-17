@@ -158,6 +158,32 @@ class ScoreTests(unittest.TestCase):
         today.quiz(0, 650, self.QUESTION, self.AFTER, {"from": 0, "marks": {"ok": 250, "nota": 368}})
         self.assertTrue(all(i["a"] in (250, 368) for i in today.data["items"] if i["kind"] == "text" and i["a"] >= 250))  # v1: all at once
 
+    def test_after_panel_shows_the_answer_fully_at_answer_time(self):
+        # R22 slid the answer line in from alpha 0: at answerAt the body was empty («Fotograma negro»).
+        score = self.after_v2()
+        for text in ("RESPUESTA", "Veinticuatro"):
+            row = next(i for i in score["items"] if i.get("text", "").startswith(text) and i["a"] >= 250)
+            self.assertEqual(row["a"], 250)
+            self.assertFalse(row.get("keys"))  # appears as in version 1
+            self.assertFalse(row.get("fade"))
+        later = next(i for i in score["items"] if i.get("text") == "12 ms")
+        self.assertEqual(later["keys"][0][4], 0)  # the later entries still slide in
+        validate(score, 2)
+
+    def test_validate_v2_rejects_a_frame_with_nothing_visible_in_the_body(self):
+        b = Board(self.art, "vacia", 120)
+        b.text(0, 60, 110, 400, "Primero", 50, 770)
+        b.text(60, 120, 110, 400, "Segundo", 50, 770)
+        b.slide(len(b.items) - 1)  # enters from alpha 0 with nothing else on screen
+        b.data["version"] = 2
+        with self.assertRaisesRegex(ValueError, "Fotograma sin imagen · escena vacia · fotograma 60"):
+            validate(b.data, 2)
+        validate(b.data, 1)  # version 1 is not checked
+        # A header above the body (the brand at y 75) does not count as something on screen.
+        b.text(0, 120, 144, 75, "ALERT", 34, 125)
+        with self.assertRaisesRegex(ValueError, "Fotograma sin imagen"):
+            validate(b.data, 2)
+
     def test_long_after_window_needs_reveal_still(self):
         with self.assertRaisesRegex(ValueError, "quieta"):
             validate(self.after_v2(end=1300), 2)

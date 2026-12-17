@@ -89,6 +89,17 @@ test('el panel de quietud solo se ofrece con una medición completa y rutas prop
   assert.equal(panel.band, 'home/logs/r1/quietud/banda.png');
   assert.equal(panel.pending, true);
   assert.equal(panel.sheet, 'home/logs/r1/quietud/hoja.jpg');
+  assert.equal(panel.informative, false);
+  const old = stillnessPanel({ stillness: { ...stillness, pending: false, informative: true } }, options);
+  assert.equal(old.informative, true);
+  assert.equal(old.pending, false);
+  // C7: «quieto» lists only what no exempt span covers, cut at its edges, like the band and the summary.
+  const cut = stillnessPanel(
+    { stillness: { ...stillness, spans: [[0, 11], [20, 26], [30, 34], [40, 45]], exempt: [[22, 24], [29, 35], [44, 50]] } },
+    options
+  );
+  assert.deepEqual(cut.quiet, [[20, 22], [24, 26], [40, 44]]);
+  assert.equal(panel.quiet.length, 0); // the 11 s span is over ten: it is listed as such, not as «quieto»
   assert.equal(stillnessPanel({}, options), null);
   assert.equal(stillnessPanel({ stillness: { error: 'x', pending: false } }, options), null);
   assert.equal(stillnessPanel({ stillness: { ...stillness, band: '../fuera.png' } }, options), null);

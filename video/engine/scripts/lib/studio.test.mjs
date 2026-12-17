@@ -341,3 +341,83 @@ test('check both fractions of an equivalent pair and do not accept a broken ques
   art.proposals.pop();
   assert.throws(() => plan(req), /propuestas/);
 });
+
+test('a version 2 design may draw a diagram and use the new beat fields; Python checks them in detail', () => {
+  const req = production();
+  const diagram = {
+    at: 'marca',
+    big: 'Cuatro marcas',
+    style: 'diagram',
+    layout: 'diagrama',
+    arrange: 'extremos',
+    nodes: [
+      { id: 'a', label: 'Cliente', color: 'cyan', word: 'frase' },
+      { id: 'b', label: 'Servidor', color: 'amber', word: 'corta' },
+    ],
+    edges: [{ from: 'a', to: 'b', word: 'corta' }],
+    marks: [{ edge: 0, text: 'T1', word: 'corta', side: 'top' }],
+    travel: [{ icon: 'packet', path: [{ node: 'a' }, { node: 'b' }], from: 'frase', to: 'corta' }],
+  };
+  const moving = {
+    at: 'marca',
+    big: 'Una planta',
+    layout: 'protagonista',
+    keys: [[0, 1, 1, 1, 1]],
+    move: { to: 'lateral' },
+    pins: [{ anchor: 'CPD', text: 'CPD', word: 'frase' }],
+    rings: [{ anchor: 'CPD', word: 'corta' }],
+    still: true,
+    stillWhy: 'Se lee',
+    second: { pose: 2, label: 'Después' },
+    focus: 'CPD',
+    sfx: false,
+  };
+  req.design.scenes.s1 = { beats: [diagram, moving] };
+  assert.throws(() => plan(req), /estilo no es válido/); // version 1 knows no diagram
+  req.design.version = 2;
+  assert.doesNotThrow(() => plan(req));
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [beat] } } } });
+  assert.throws(() => only({ ...diagram, layout: 'lateral' }), /diagrama/);
+  const { big, ...nameless } = diagram;
+  assert.ok(big);
+  assert.throws(() => only(nameless), /rótulo/);
+});
+
+test('reveal goes per take in the design and reaches the question; a beat refuses it', () => {
+  const req = production();
+  req.script.segments[0].question = { revealAt: 'marca', countdownMs: 5000 };
+  const reveal = { motion: 'connect', rings: [{ anchor: 'CPD', word: 'frase' }] };
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /versión 2/); // version 1 has no answer image
+  req.design.version = 2;
+  assert.deepEqual(plan(req).scenes[0].takes[0].question.reveal, reveal);
+  req.design.takes = { 's1-a': { reveal: 'still' } };
+  assert.throws(() => plan(req), /reveal no válido/);
+  req.design.takes = {};
+  req.script.segments[0].question.reveal = { still: true, stillWhy: 'Se lee' }; // the narration's, as a fallback
+  assert.equal(plan(req).scenes[0].takes[0].question.reveal.still, true);
+  delete req.script.segments[0].question;
+  req.design.takes = { 's1-a': { reveal } };
+  assert.throws(() => plan(req), /pregunta/);
+  req.design.takes = {};
+  req.design.scenes.s1 = { beats: [{ at: 'marca', big: 'Un paso', reveal }] };
+  assert.throws(() => plan(req), /design\.takes/);
+});
+
+test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { checkScene } = await import('./studio-plan.mjs');
+  const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
+  assert.equal(blocks.length, 1);
+  const design = JSON.parse(blocks[0]);
+  const [[id, art]] = Object.entries(design.scenes);
+  const display = 'La primera planta falla Ahora comparamos En este recorrido Una pausa';
+  const cues = [
+    { id: 'inicio', displayIndex: 0 },
+    { id: 'comparar', displayIndex: 4 },
+    { id: 'recorrido', displayIndex: 6 },
+    { id: 'pausa', displayIndex: 9 },
+  ];
+  assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
+});

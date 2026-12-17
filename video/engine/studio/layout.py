@@ -38,6 +38,7 @@ STAGES = {
     "derecha": (990, 250, 1860, 750),
 }
 MOVE = 12  # frames of a layout change on the same model (12-15)
+CROSS = 6  # frames of a crossfade between two second models of doble
 SCREEN = (40, 24, 1880, 870)  # stage of every opaque model box: the caption band stays free
 
 # Version 2 travellers (spec §3).
@@ -151,6 +152,89 @@ def covers(row, text, waive=False):
     return False
 
 
+BODY = (72, 116, 1848, 868)  # the area QA reads for a black frame (frames.review, 480 px rows 29-217)
+SEEN = 0.5  # a row at this alpha or more counts as on screen
+
+
+def alpha_at(row, f):
+    """Opacity of a row on scene frame f: its keys, or the VSE's linear fade from 0.08 (vse.animate)."""
+    if row.get("keys"):
+        return sample(row, f)[3]
+    fade = min(row.get("fade") or 0, row["b"] - row["a"] - 1)
+    if fade > 0 and f < row["a"] + fade:
+        return 0.08 + 0.92 * (f - row["a"]) / fade
+    return 1
+
+
+def in_body(row, f):
+    """True if a text or model row lies in the body area on frame f (its box follows its keys)."""
+    if row["kind"] == "model" and not row.get("box"):
+        x, y = sample(row, f)[:2]
+        return BODY[0] <= x < BODY[2] and BODY[1] <= y < BODY[3]
+    box = row["box"]
+    if row["kind"] == "text":
+        x, y = sample(row, f)[:2]
+        dx, dy = x - row["x"], y - row["y"]
+        box = [box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy]
+    return overlaps(box, BODY)
+
+
+def blank_frames(scene):
+    """Version 2: frames on which no text or model row of the body area is at alpha 0.5 or more.
+    Only the frames where something changes are checked: between them nothing does."""
+    from compact import changes  # lazy: compact pulls in the render stack
+
+    rows = [r for r in scene["items"] if r["kind"] in ("text", "model")]
+    frames = set(changes(scene)) | {r["b"] - 1 for r in rows}
+    return [
+        f
+        for f in sorted(frames)
+        if 0 <= f < scene["duration"]
+        and not any(r["a"] <= f < r["b"] and alpha_at(r, f) >= SEEN and in_body(r, f) for r in rows)
+    ]
+
+
+def opaque_ramp(row, f):
+    """Raise to 1 the alpha of the entrance or exit around frame f; the row still moves, only fully visible."""
+    if not row.get("keys"):
+        row["fade"] = 0
+        return
+    keys = row["keys"]
+    j = max([i for i, k in enumerate(keys) if k[0] <= f] or [0])
+    near = next((i for i in (j, j + 1) if i < len(keys) and keys[i][4] < 1), None)
+    if near is None:
+        return
+    ramp = {near}
+    for step in (-1, 1):
+        i = near + step
+        while 0 <= i < len(keys) and keys[i][4] < 1:
+            ramp.add(i)
+            i += step
+    for i in ramp:
+        keys[i] = [*keys[i][:4], 1]
+
+
+def bridge(board):
+    """Version 2: the body never goes empty (spec §4: labels slide and exit; here nothing else is on screen,
+    such as a diagram's first frames, its last ones, or a model fading in after a question or a diagram).
+    On such a frame the largest label of the body keeps its movement at full alpha: it slides without
+    the fade, or is cut instead of fading out. A frame with no label to keep is left to validate."""
+    rows = board.items
+    for _ in range(len(rows)):
+        blank = blank_frames(board.data)
+        if not blank:
+            return
+        f = blank[0]
+        candidates = [
+            i
+            for i, r in enumerate(rows)
+            if r["kind"] == "text" and r["a"] <= f < r["b"] and in_body(r, f) and (r.get("keys") or r.get("fade"))
+        ]
+        if not candidates:
+            return
+        opaque_ramp(rows[max(candidates, key=lambda i: (rows[i]["size"], -i))], f)
+
+
 def validate(scene, version=None):
     if version is None:
         version = scene.get("version", 1)
@@ -219,9 +303,20 @@ def validate(scene, version=None):
         for beat in scene["beats"]:
             require(not beat.get("still") or beat.get("stillWhy"), "Falta el motivo de la quietud")
         check_motion(scene)
+        blank = blank_frames(scene)
+        require(not blank, f"Fotograma sin imagen · escena {scene['id']} · fotograma {blank[0] if blank else ''}")
         still = stillness(scene)
         require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
+        scene["stillWarnings"] = still["warnings"]  # 8-10 s holds: allowed, but composition reports them
     return scene
+
+
+def still_warnings(scores):
+    """Print each scene's 8-10 s holds (version 2) to the job log; they warn, they never fail."""
+    for score in scores:
+        for a, b in score.get("stillWarnings", []):
+            seconds = f"{(b - a) / 30:.1f}".replace(".", ",")
+            print(f"Aviso · escena {score['id']} quieta {seconds} s (fotogramas {a}-{b})", flush=True)
 
 
 class Board:
@@ -230,6 +325,7 @@ class Board:
         self.duration = duration
         self.items = []
         self.data = dict(id=name, duration=duration, items=self.items, questions=[], markers={}, beats=[])
+        self.answer = None  # version 2: the answer strip of the last question, and its room (answer_model)
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
         keys = cfg.get("keys")
@@ -855,9 +951,13 @@ class Board:
         return None
 
     def answer_model(self, reveal, end, model, floor):
-        """Version 2: the scene's model enters at the answer, on the right. Returns its strip index."""
+        """Version 2: the scene's model enters at the answer, on the right. Returns its strip index.
+        The box may be a callable: it is read only here, once the column is known to be used, so a question
+        whose answer takes the full width never asks for a box the first pass did not list.
+        `self.answer` keeps the strip and its room (the column above the floor) for the default push."""
         uid, frame, box = model
         frames = list(frame) if isinstance(frame, (list, tuple)) else [frame]
+        box = box() if callable(box) else box
         cx, top = (ANSWER_LEFT + ANSWER_RIGHT) / 2, 150
         require(box, "La maqueta no tiene caja de vista previa · " + self.data["id"])
         wide, high = box[2] - box[0], box[3] - box[1]
@@ -866,7 +966,8 @@ class Board:
         y = (top + floor - 12) / 2 - ((box[1] + box[3]) / 2 - POSE[1] / 2) * scale
         frame_box = screen_box((POSE, box), [(x, y, scale)])
         i = self.model(reveal, end, uid, frames, round(x, 2), round(y, 2), round(scale, 4), 0, frame_box)
-        return self.slide(i)
+        self.answer = dict(index=i, stage=(ANSWER_LEFT, top, ANSWER_RIGHT, floor - 12), settled=reveal + 10)
+        return self.slide(i, 10)
 
     def quiz(self, a, end, q, art, clock, version=1, model=None):
         """One neutral board through countdown. Explanation starts on the first frame after it.
@@ -946,7 +1047,6 @@ class Board:
             require((q["reveal"]).get("stillWhy"), "Falta el motivo de la quietud · pregunta " + self.data["id"])
             self.data["questions"][-1]["still"] = True
             self.data["questions"][-1]["stillWhy"] = q["reveal"]["stillWhy"]
-        answer_rows = len(self.items)
         column = self.answer_column(q, trap < end) if version >= 2 and model and not after else None
         if column:
             size, pt, count_lines, middle, floor = column
@@ -964,7 +1064,7 @@ class Board:
             reveal, end, 106, 302, q["options"][q["answer"]], 67, 1640, WHITE, "Titulo", lines=2, key=True
         )
         if after and version >= 2:
-            self.after_panel(reveal, end, after, answer_rows)
+            self.after_panel(reveal, end, after)
         elif after:
             for i, name in enumerate(("top", "bottom")):
                 y = 465 + i * 119
@@ -978,14 +1078,13 @@ class Board:
         if trap < end:
             self.trap_panel(trap, end, q)
 
-    def after_panel(self, reveal, end, after, first):
-        """Version 2 (R22): the calculation builds up. The answer line enters at the answer, then top, bottom,
-        the divider with the result, and the note, ~45 frames apart, each text sliding in."""
+    def after_panel(self, reveal, end, after):
+        """Version 2 (R22): the calculation builds up. The answer line («RESPUESTA · X» and the option) is on
+        screen, fully visible, at the answer, as in version 1: the question rows are gone on that frame, so
+        sliding it in from alpha 0 left the body empty. Then top, bottom, the divider with the result, and the
+        note enter ~45 frames apart, each text sliding in."""
         step = min(AFTER_STEP, (end - reveal - 2 * AFTER_SLIDE) // 4)
         require(step >= 12, "La explicación no deja tiempo para entrar poco a poco · " + self.data["id"])
-        for row in range(first, len(self.items)):
-            if self.items[row]["kind"] == "text":
-                self.slide(row, AFTER_SLIDE)  # the answer line
         at = reveal
 
         def enter(draw):
@@ -1271,7 +1370,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
     starts = {(same(r), r["a"]) for r in texts}
     ends = {(same(r), r["b"]) for r in texts}
     cuts = {a for run in runs for a, _ in run["places"][1:]}  # a layout change moves the model there
-    for lo, hi, still in explained:
+    for lo, hi, still, layout in explained:
+        heads = [i for i in range(lo, hi) if rows[i]["kind"] == "text"][:1] if layout != "lateral" else []
         for i in range(lo, hi):
             row = rows[i]
             if row["kind"] != "text" or still:
@@ -1285,7 +1385,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
             if not enters and row.get("fade"):
                 row["fade"] = 0
             if slid:
-                board.slide(i, frames)
+                # Outside lateral the headline sits above the model: from below it would cross it (C3).
+                board.slide(i, frames, -32 if i in heads else 32)
             if leaves and b - 8 > (a + frames if slid else a):
                 board.exit(i)
     models = [r for r in rows if r["kind"] == "model"]
@@ -1315,7 +1416,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
                 for r in models
             )  # fmt: skip
         for k, (lo, hi, place, base) in enumerate(parts):
-            start = lo
+            start = run.get("start", lo) if not k else lo  # the answer strip is pushed once it has slid in
             if k:
                 require(hi - lo > MOVE, "Composición demasiado breve para el cambio · " + place[0])
                 board.move(i, lo, MOVE, *base)  # from wherever the push of the previous place left it
@@ -1325,7 +1426,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
             last = k == len(parts) - 1
             labels = [t for t in texts if t["a"] < hi and t["b"] > start]
             extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box)
-            stage = STAGES.get(place[0])
+            stage = place[4] if place[0] == "respuesta" else STAGES.get(place[0])
             limit = push_room(row, extent, focus, labels, base, stage)
             for h0, h1 in holds(row):
                 h0, h1 = max(h0, start), min(h1, hi)
@@ -1341,7 +1442,11 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
                 board.push(i, h0, stop, focus, limit)
                 if back and tuple(sample(row, stop - 1)[:3]) != base:
                     board.move(i, stop - 1, SETTLE, *base)
-        if run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
+        if run.get("cross"):
+            # Crossfaded into the next doble's second model (C8): linear, like the VSE fade it meets.
+            board.exit(i, CROSS)
+            board.linear(i, row["b"] - 1 - CROSS, row["b"])
+        elif run.get("leave") and row["b"] < n and row["b"] - row["a"] > 20:
             board.exit(i)  # a doble's second model fades out when the composition ends
     for row in models:
         extent = opaque_extent(row, pose_box)
@@ -1384,6 +1489,8 @@ def settle(row, lo, hi, place, pose_box, collect_only=False):
     there the whole pose stands in for the opaque box."""
     if place[0] == "lateral":
         return LATERAL_X, place[1], place[2]
+    if place[0] == "respuesta":
+        return tuple(place[1:4])  # the answer column, as answer_model placed it
     extent = pose_extent(row["id"], poses_between(row, lo, hi), pose_box)
     if extent is None:
         require(collect_only, "Falta la caja de la pose para encajar la maqueta · " + row["id"])
@@ -1405,6 +1512,7 @@ def bind_travel(beat, resolve):
             "Viajero de maqueta sin implementar · usa el icono packet o envelope",
         )
         require(icon in ICONS, "Icono de viajero desconocido · " + str(icon))
+        require(not spec.get("curve"), "Camino curvo sin implementar · el viajero va en tramos rectos · " + icon)
         path = spec.get("path") or []
         require(len(path) >= 2, "Un viajero necesita al menos dos puntos · " + icon)
         for point in path:
@@ -1648,6 +1756,10 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     board.brand(track, art.get("shortTitle", sc["title"]), order.index(uid), len(order), bool(questions))
     events = []
     for beat in art.get("beats", []):
+        require("reveal" not in beat, "reveal va en design.takes[<toma>].reveal, no en un paso · " + uid)
+        big = beat.get("big")
+        name = str(beat.get("at") or beat.get("word") or "sin marca")
+        require(isinstance(big, str) and big.strip(), f"Falta el titular big del paso · {name} · {uid}")
         beat = bind(
             beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
         )
@@ -1733,7 +1845,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             if version < 2:
                 board.quiz(a, b, data, art, {**clock, "marks": marks})
                 continue
-            hidden = False  # a question clears the screen: what follows enters as after any question
+            hidden = True  # a question clears the screen: the model that follows fades back in (C5)
             frames, directing = [frame], data.get("reveal") or {}
             answer_at = marks[data["revealAt"]]
             if directing.get("motion"):
@@ -1741,14 +1853,25 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 require(motion in assets[current]["clips"], "Acción desconocida · " + motion)
                 x, y = assets[current]["clips"][motion]
                 frames = perform(directing, x, y, answer_at, answer_at + REVEAL_DELAY)
-            seen = opaque_extent(dict(id=current, frames=frames), getattr(artwork, "pose_box", None))
-            # The collect-only pass has no boxes yet: it only names the poses, so the whole pose stands in.
-            stand_in = [0, 0, *POSE] if collect_only else None
+            def answer_box(frames=frames):
+                # Read only when the answer column is used (B1): the collect-only pass has no boxes yet and
+                # only names the poses, so there the whole pose stands in.
+                seen = opaque_extent(dict(id=current, frames=frames), getattr(artwork, "pose_box", None))
+                return seen[1] if seen else ([0, 0, *POSE] if collect_only else None)
+
             before = len(board.items)
-            board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, seen[1] if seen else stand_in))
+            board.answer = None
+            board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, answer_box))
             shown = any(r["kind"] == "model" for r in board.items[before:])
             require(shown or not any(directing.get(k) for k in ("motion", "pins", "rings")), "La respuesta no deja sitio para la maqueta · " + uid)
             if shown:  # reveal pins and rings are placed by `anchored`, which the collect-only pass skips
+                # The answer strip is pushed like any other (B2), inside its column and above the floor.
+                strip = board.items[board.answer["index"]]
+                still_answer = bool(directing.get("still"))
+                place = ("respuesta", strip["x"], strip["y"], strip["scale"], board.answer["stage"])
+                runs.append(dict(index=board.answer["index"], spot=(current, None, "respuesta"), still=still_answer,
+                                 push=not still_answer, focus=None, places=[(answer_at, place)],
+                                 start=board.answer["settled"]))  # fmt: skip
                 frame = frames[-1]
                 when = answer_at + REVEAL_DELAY
                 panel = [[110, 693, 1780, 836]] if data.get("trapAt") in marks else []  # the trap panel
@@ -1762,7 +1885,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 a, b, 110, 440, data["q"] if kind == "think" else data["text"], 74, 793, lines=5, key=True
             )
             board.rect(a, b, 110, 746, 710, 7, AMBER, grow=min(data["durationInFrames"], b - a) - 1)
-            board.model(a, b, current, [frame])
+            board.model(a, b, current, [frame], fade=6 if version >= 2 and hidden else 0)
             hidden = False  # the model is back on screen
             continue
         require(all(frm <= f < b for f in data.get("starts", {}).values()), "Entrada fuera de plano · " + uid)
@@ -1821,15 +1944,28 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 # Entering doble moves the first model aside: the second fades in as that move ends.
                 moved = len(runs[-1]["places"]) > 1 and runs[-1]["places"][-1][0] == a
                 enter = a + MOVE - 6 if moved else a
+                before = seconds[-1] if seconds else None
+                kept = board.items[before["index"]] if before else None
+                if kept and kept["b"] == a and before["spot"] != spot and not moved and b - a > CROSS + 1:
+                    # doble to doble with another second model: crossfade in place (C8). The old one is
+                    # stretched first, so the new one takes another channel, and fades out over the same
+                    # frames the new one fades in: the right half never goes empty.
+                    require(
+                        not any(r is not kept and r["ch"] == kept["ch"] and r["a"] < a + CROSS + 1 and r["b"] > a
+                                for r in board.items),
+                        "Demasiadas capas · " + other,
+                    )  # fmt: skip
+                    kept["b"] = a + CROSS + 1
+                    before["cross"] = True
                 extend_strip(board, seconds, enter, b, other, [pose], dict(fade=6), spot, still, False, ("derecha",))
             if data.get("travel"):
                 pending.append((data, a, b, runs[-1]["index"], None))
+        first = len(board.items)  # version 2: the eyebrow slides like the other labels (C4); its bar is cut
         if layout == "lateral":
             board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
-        first = len(board.items)
         board.explain(a, b, data, earlier, result_at, exam, layout)
         if version >= 2:
-            explained.append((first, len(board.items), still))
+            explained.append((first, len(board.items), still, layout))
 
             def when(item, data=data, frm=frm):
                 if item.get("word"):
@@ -1900,6 +2036,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             return board.data
         place_travellers(board, pending, assets)
         anchored(board, directed, assets)
+        bridge(board)
         record_sfx(board, directed, runs)
     try:
         return validate(board.data)
@@ -1908,6 +2045,23 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             raise
         # Name the scene and the beats of each still span; with a blocked push, say why it could not move.
         gaps = stillness(board.data)["gaps"]
+        asked = board.data["questions"]
+
+        def question(lo, hi):
+            return next((k for k, q in enumerate(asked) if q["answerAt"] <= lo and hi <= q["end"]), None)
+
+        answers = [(lo, hi, question(lo, hi)) for lo, hi in gaps if question(lo, hi) is not None]
+        if answers:
+            # A still answer is directed with reveal, not with a beat's still.
+            notes = []
+            for lo, hi, k in answers:
+                reason = next((r for h0, h1, r in blocked if lo < h1 and h0 < hi), None)
+                room = f", sin sitio para acercar la maqueta: {reason}" if reason else ""
+                notes.append(f"pregunta «{questions[k]['q']}» (fotogramas {lo}-{hi}){room}")
+            raise ValueError(
+                f"{error} · escena {uid} · {'; '.join(notes)}. Dirige la respuesta con reveal: reveal.still y "
+                "reveal.stillWhy, o una acción reveal.motion."
+            ) from None
         why = [
             (h0, h1, reason) for h0, h1, reason in blocked if any(lo < h1 and h0 < hi for lo, hi in gaps)
         ]
@@ -1945,6 +2099,7 @@ def composition(job, tl, assets):
         unboxed = [scene_score(artwork, s, tl, assets, track, order, version, True) for s in job.scenes]
         artwork.pose_box = preview_boxes(job, assets, needed(unboxed))
     scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
+    still_warnings(scores)
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())

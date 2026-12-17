@@ -195,22 +195,37 @@ nunca sobre un episodio entregado.
 
 Qué hace sin pedírselo (versión 2):
 
-- Cada rótulo de `explain` entra desplazándose 32 px desde abajo (10 fotogramas) y sale con un fundido de 7,
-  salvo si el mismo rótulo continúa de un paso al siguiente.
+- Cada rótulo de `explain`, y el antetítulo de `lateral`, entra desplazándose 32 px desde abajo (10 fotogramas) y
+  sale con un fundido de 7, salvo si el mismo rótulo continúa de un paso al siguiente. La barra del antetítulo no se
+  desplaza. En `protagonista`, `doble` y `diagrama` el titular entra desde arriba, para no cruzar la maqueta.
+- La maqueta que vuelve tras una pregunta o tras un diagrama (también la de un «para pensar» que sigue a un
+  diagrama) entra con un fundido de 6 fotogramas. Entre dos pasos `doble` con otra segunda maqueta, la nueva aparece mientras la anterior se funde, en
+  los mismos 6 fotogramas.
 - La maqueta se acerca a velocidad constante en cada espera de pose fija de más de 120 fotogramas, sin pasar
   de la escala 1,0 de la pose, sin tapar un rótulo ni la franja de subtítulos. El acercamiento pivota sobre el
   ancla `foco` de la maqueta; `focus` en un paso nombra otra ancla. Antes de la acción siguiente vuelve a la
   escala base en 14 fotogramas.
 - Los pasos seguidos con la misma maqueta y la misma colocación forman una sola tira, sin saltos. Un cambio de `focus` por sí solo abre una tira nueva: hay un corte, no un movimiento.
 - En una pregunta, el cálculo de `after` de la respuesta se construye por etapas.
-- La caja de cada maqueta sale de las vistas previas (inicio, medio y final de cada clip), así que no cuesta
-  renders nuevos. En la primera ejecución de un episodio falta esa caja y el montaje puede cambiar en la segunda.
+- La caja de cada maqueta sale de las vistas previas de Cycles (inicio, medio y final de cada clip). Si `previa` no
+  ha corrido aún, el primer `montar` de un episodio en versión 2 renderiza esas vistas previas, que quedan en caché
+  para las siguientes. Ya en esa primera ejecución están todas las cajas, así que el montaje no cambia en la segunda.
 - Si una espera larga no tiene sitio para acercar la maqueta, falla con «sin sitio para acercar la maqueta»,
   el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
+- En `protagonista` y `doble` la maqueta ya llena su sitio (o llega a su escala 1,0), así que no se acerca sola:
+  una espera de más de 10 s ahí necesita `motion` o `still` con `stillWhy`.
+- Un paso con recuadro (`comparison`, `conversion`) o `still` abre una tira nueva: su cambio de composición es un
+  corte, no un movimiento.
+- Un viajero que sea una pose fija de una maqueta y un camino curvo (`curve`) no están construidos: fallan con
+  «Viajero de maqueta sin implementar» y «Camino curvo sin implementar». Usa el icono `packet` o `envelope` y
+  tramos rectos.
 - El validador calcula los instantes en que cambia algo y falla con «Escena quieta más de 10 s», con el nombre de la escena y del paso, si pasan más de
   10 s sin ningún cambio.
 
-Ejemplo abreviado (el resto del diseño es igual que en versión 1):
+Ejemplo abreviado (el resto del diseño es igual que en versión 1). Cada paso necesita su marca `at`, que el guion
+de la escena contiene (aquí `inicio`, `comparar`, `recorrido` y `pausa`), y su titular `big`; sin `big` falla con
+«Falta el titular big del paso». Las palabras de `pins`, `rings` y `travel` se buscan a partir de la marca del paso.
+[test_docs.py](../studio/test_docs.py) monta este ejemplo tal cual.
 
 ```json
 {
@@ -231,18 +246,20 @@ Ejemplo abreviado (el resto del diseño es igual que en versión 1):
           "focus": "fault"
         },
         {
-          "word": "después",
+          "at": "comparar",
           "layout": "doble",
+          "big": "Dentro y fuera",
           "detail": "La sede",
-          "second": {"model": "perimetro", "pose": 0, "label": "El borde"}
+          "second": {"model": "perimetro", "pose": 1, "label": "El borde"}
         },
         {
-          "word": "recorrido",
+          "at": "recorrido",
           "layout": "lateral",
+          "big": "Un paquete cruza la sede",
           "travel": [{"icon": "packet", "path": [{"anchor": "internet"}, {"anchor": "router"}, {"anchor": "CPD"}],
                       "from": "sale", "to": "llega", "stops": {"1": "pasa"}, "ring": true}]
         },
-        {"word": "pausa", "still": true, "stillWhy": "El oyente lee la regla"}
+        {"at": "pausa", "big": "La regla", "still": true, "stillWhy": "El oyente lee la regla"}
       ]
     }
   }
@@ -262,7 +279,7 @@ Vocabulario nuevo. Todos los campos son del paso (`beats[]`) salvo `version` y `
 | `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. |
 | `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?: "packet"\|"envelope", "word"}`; cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `detail`, `motion`, `second`, `focus`, `comparison`, `conversion` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
 | `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
-| `reveal` | En una pregunta, `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». |
+| `reveal` | Va por toma, en `design.takes["<toma>"].reveal` de la toma que hace la pregunta (no en un paso: ahí falla con «reveal va en design.takes»); exige la versión 2 y, si la narración trae otro, manda el del diseño. `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta, que entra en su columna (1150-1780) y se acerca como cualquier tira si nadie la dirige. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». Una respuesta quieta más de 10 s falla nombrando la pregunta y pide `reveal.still` con `stillWhy` o una acción `reveal.motion`. |
 | `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo y `whoosh` en un cambio de composición. |
 | `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. |
 

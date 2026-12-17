@@ -127,7 +127,9 @@ function checkBoard(id, art, takes) {
   }
 }
 
-export function checkScene({ id, art, takes }) {
+// `version` is the design's: version 2 adds the diagram style. Its other fields (layout, keys, move, pins,
+// rings, travel, still, second, nodes, edges, marks...) pass untouched; Python checks them in detail.
+export function checkScene({ id, art, takes }, version = 1) {
   if (!art) return;
   check(record(art) && Array.isArray(art.beats ?? []), 'Estructura de planos no válida · ' + id);
   let current = art.model ?? 'network';
@@ -140,11 +142,15 @@ export function checkScene({ id, art, takes }) {
   for (const beat of art.beats ?? []) {
     check(record(beat) && anchors.has(beat.at), 'El rótulo necesita una marca incluida en el montaje · ' + id);
     const here = id + ' · ' + beat.at;
+    check(!Object.hasOwn(beat, 'reveal'), 'reveal va en design.takes[<toma>].reveal, no en un paso · ' + here);
     current = beat.model ?? current;
     checkModel(here, beat, current);
     check(!beat.options || beat.model, 'Indica la maqueta para aplicar sus parámetros · ' + here);
     const style = beat.style ?? 'normal';
-    check(styles.includes(style) && text(beat.big), 'Falta un rótulo o el estilo no es válido · ' + here);
+    const known = styles.includes(style) || (style === 'diagram' && version >= 2);
+    check(known && text(beat.big), 'Falta un rótulo o el estilo no es válido · ' + here);
+    if (style === 'diagram')
+      check(beat.layout === 'diagrama', 'Un diagrama usa la composición «diagrama» con el estilo «diagram» · ' + here);
     if (style === 'formula') {
       check([beat.detail, beat.top, beat.bottom].every(text), 'Fracción incompleta · ' + here);
       checkPercentage(beat.top, beat.bottom, beat.result, here);

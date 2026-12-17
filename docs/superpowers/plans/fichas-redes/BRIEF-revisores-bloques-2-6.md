@@ -1,6 +1,6 @@
 # Brief de revisión de guiones (pista «Redes y ENS», bloques op2–op6)
 
-Repositorio: `C:/Users/lidie/AppData/Local/Temp/alertopolis-voz/opo-guiones`. **Solo lees**; el único fichero que
+Repositorio: `%TEMP%/alertopolis-voz/opo-guiones`. **Solo lees**; el único fichero que
 escribes es tu informe, en `docs/superpowers/plans/fichas-redes/revisiones/<nombre que te dé el encargo>.md`.
 No edites guiones, fichas ni el registro. No hagas commit.
 

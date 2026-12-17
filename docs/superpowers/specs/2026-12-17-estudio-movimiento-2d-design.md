@@ -354,6 +354,51 @@ El motor coloca solo un efecto suave en los eventos nuevos:
   `leafspine` (hojas y espinas), para el banco de pruebas.
 - Qué iconos 2D de viajero se dibujan primero (al menos el paquete y el sobre).
 
+## Resultado del banco de pruebas (2026-12-17)
+
+El banco no se hizo sobre `campus-arcedo`: su carpeta tiene una subida privada y el estudio la protege
+(«Producción protegida»). Se hizo sobre **`nueves-arcedo`** con `--ensayo`, que escribe aparte y no toca el episodio
+(`out/estudio/ensayos/…`). El diseño del banco vive fuera de Git (`out/estudio/diseno-v2.json`) y cambia la maqueta de
+la apertura de `portal` a `sede`, porque las maquetas de nueves no tienen anclas. Lleva:
+
+- `protagonista` en la apertura, con un rótulo anclado y un anillo sobre la sede;
+- `lateral` → `protagonista` → `doble` con el ascensor («Fuera de servicio» a la derecha);
+- un diagrama `extremos` del MTTR («Avería» → «En servicio») con un paquete viajando de nodo a nodo;
+- la pregunta de las dos propuestas, con el cálculo que entra por partes.
+
+| | Imagen quieta | Tramo quieto más largo | Composiciones |
+|---|---|---|---|
+| **Banco con el motor nuevo** (1:47) | **34,3 %** | **6,2 s** | 4 |
+| NTP (`hora-arcedo`) | 43 % | 14,3 s | — |
+| Campus (`campus-arcedo`) | 94 % | 23,2 s | — |
+
+La pregunta (19,8 % del vídeo) se cuenta aparte. Ningún tramo pasa de 10 s y la ficha no queda pendiente. La revisión
+detallada (`revisar --detalle`) no encontró problemas: 26 de 26 subtítulos, como mucho dos líneas a 480 px.
+
+El banco destapó cuatro fallos que las pruebas unitarias no veían, todos corregidos en la tanda posterior a PR #283:
+
+- un fotograma casi negro al revelar la respuesta (la respuesta entraba desde transparente);
+- el control previo de Node rechazaba `style: "diagram"`;
+- el control técnico tomaba el movimiento de composición por un corte ajeno al montaje;
+- un paso de pregunta con `after` quedaba quieto más de 10 s (ahora el cálculo entra por partes).
+
+**Coste:** el render del máster tardó 2010 s la primera vez, con el diseño mínimo. El banco completo tardó 1060 s,
+reutilizando parte de ese render. La primera ejecución de `montar` en un episodio v2 añade las vistas previas de
+Cycles de cada clip que se usa.
+
+**Sin comprobar todavía:** el suavizado LINEAR del secuenciador y el crecimiento de flechas giradas solo se han visto en
+estos fotogramas, no medidos fotograma a fotograma; y el diseño mínimo sin dirección nueva (solo movimiento por
+defecto) no se midió aparte con el banco completo.
+
+## Resultado: desviaciones aceptadas
+
+- **Sin control de quietud en `revisar --previa` (§11).** El vídeo previo no sirve para medir la quietud:
+  `edit.materialize` ajusta cada pose de la maqueta al inicio, la mitad o el final de su clip, así que en la previa
+  una maqueta en movimiento aparece congelada y la banda marcaría tramos quietos que el máster no tiene. Además, esa
+  revisión es solo de Node (`revisar-blender.mjs` lee `previa.mp4`) y no ejecuta `frames.review` ni
+  `stillness.report`. La banda, la hoja de contacto, las cifras frente a NTP y campus y la fila de la ficha salen solo
+  en el `revisar` del máster. El control de `validate` al montar (escena quieta más de 10 s) sigue cubriendo el piloto.
+
 ## Después (fuera de este diseño)
 
 - **EEVEE.** Primera prueba (2026-12-17) con la maqueta de campus en el portátil de producción, en segundos por pose
