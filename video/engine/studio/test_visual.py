@@ -136,6 +136,36 @@ class ScoreTests(unittest.TestCase):
             b.quiz(0, 650, self.QUESTION, {}, {"from": 0, "marks": {"ok": 250, "nota": 368}},
                    version=2, model=("network", 1, None))  # fmt: skip
 
+    AFTER = {"after": {"top": "12 ms", "bottom": "30 ms", "result": "42 ms", "note": "Suma de los dos tramos."}}
+
+    def after_v2(self, end=650, **changes):
+        b = Board(self.art, "prueba", end)
+        q = {**self.QUESTION, **changes}
+        b.quiz(0, end, q, self.AFTER, {"from": 0, "marks": {"ok": 250, "nota": 368}}, version=2, model=self.MODEL)
+        return b.data
+
+    def test_after_panel_builds_up_in_version_2(self):
+        score = self.after_v2()
+        starts = {i["text"]: i["a"] for i in score["items"] if i["kind"] == "text" and i["a"] >= 250}
+        starts["Suma"] = next(a for t, a in starts.items() if t.startswith("Suma"))
+        self.assertEqual([starts[t] for t in ("Veinticuatro", "12 ms", "30 ms", "42 ms", "Suma")],
+                         [250, 295, 340, 385, 430])  # fmt: skip
+        self.assertFalse([r for r in score["items"] if r["kind"] == "model"])
+        result = next(i for i in score["items"] if i.get("text") == "42 ms")
+        self.assertEqual(result["keys"][0][4], 0)
+        self.assertEqual({k[3] for k in result["keys"]}, {1})  # no scale change on text
+        today = Board(self.art, "prueba", 650)
+        today.quiz(0, 650, self.QUESTION, self.AFTER, {"from": 0, "marks": {"ok": 250, "nota": 368}})
+        self.assertTrue(all(i["a"] in (250, 368) for i in today.data["items"] if i["kind"] == "text" and i["a"] >= 250))  # v1: all at once
+
+    def test_long_after_window_needs_reveal_still(self):
+        with self.assertRaisesRegex(ValueError, "quieta"):
+            validate(self.after_v2(end=1300), 2)
+        with self.assertRaisesRegex(ValueError, "motivo de la quietud"):
+            self.after_v2(end=1300, reveal={"still": True})
+        score = self.after_v2(end=1300, reveal={"still": True, "stillWhy": "Se lee la cuenta completa"})
+        validate(score, 2)
+
     def test_v1_ignores_the_model(self):
         b = Board(self.art, "prueba", 650)
         marks = {"from": 0, "marks": {"ok": 250, "nota": 368}}

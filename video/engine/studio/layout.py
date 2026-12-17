@@ -20,6 +20,7 @@ POSE = (1120, 1024)  # pose pixels in which anchors are expressed (anchors.POSE)
 PIN_SIZE = 40  # a pin label is never smaller than this
 ANSWER_WIDTH = 960  # the answer column of version 2 (spec §8)
 ANSWER_LEFT, ANSWER_RIGHT = 1150, 1780  # and the room of its model
+AFTER_STEP, AFTER_SLIDE = 45, 10  # R22: stagger of the `after` panel entries, and their slide
 REVEAL_DELAY = 12  # the model slides in first; what the answer shows starts after it
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
@@ -73,6 +74,7 @@ def stillness(score):
     # The progress strip grows through the whole scene and would hide every real still.
     rows = [r for r in score["items"] if r.get("role") != "progress"]
     exempt = [[q["from"], q["answerAt"]] for q in score["questions"]]
+    exempt += [[q["answerAt"], q["end"]] for q in score["questions"] if q.get("still")]  # reveal.still
     exempt += [[beat["a"], beat["b"]] for beat in score["beats"] if beat.get("still")]
     points = sorted({*changes({**score, "items": rows}), n, *(f for span in exempt for f in span)})
     gaps, warnings = [], []
@@ -797,6 +799,11 @@ class Board:
             )
         ans = "ABCD"[q["answer"]]
         after = art.get("after")
+        if version >= 2 and (q.get("reveal") or {}).get("still"):
+            require((q["reveal"]).get("stillWhy"), "Falta el motivo de la quietud · pregunta " + self.data["id"])
+            self.data["questions"][-1]["still"] = True
+            self.data["questions"][-1]["stillWhy"] = q["reveal"]["stillWhy"]
+        answer_rows = len(self.items)
         column = self.answer_column(q, trap < end) if version >= 2 and model and not after else None
         if column:
             size, pt, count_lines, middle, floor = column
@@ -813,7 +820,9 @@ class Board:
         self.text(
             reveal, end, 106, 302, q["options"][q["answer"]], 67, 1640, WHITE, "Titulo", lines=2, key=True
         )
-        if after:
+        if after and version >= 2:
+            self.after_panel(reveal, end, after, answer_rows)
+        elif after:
             for i, name in enumerate(("top", "bottom")):
                 y = 465 + i * 119
                 self.index(reveal, end, 113, y, "AB"[i])
@@ -825,6 +834,41 @@ class Board:
             self.text(reveal, end, 110, 515, q["why"], 50, 1650, MUTED, "Medio", lines=4)
         if trap < end:
             self.trap_panel(trap, end, q)
+
+    def after_panel(self, reveal, end, after, first):
+        """Version 2 (R22): the calculation builds up. The answer line enters at the answer, then top, bottom,
+        the divider with the result, and the note, ~45 frames apart, each text sliding in."""
+        step = min(AFTER_STEP, (end - reveal - 2 * AFTER_SLIDE) // 4)
+        require(step >= 12, "La explicación no deja tiempo para entrar poco a poco · " + self.data["id"])
+        for row in range(first, len(self.items)):
+            if self.items[row]["kind"] == "text":
+                self.slide(row, AFTER_SLIDE)  # the answer line
+        at = reveal
+
+        def enter(draw):
+            nonlocal at
+            at += step
+            before = len(self.items)
+            draw(at)
+            for row in range(before, len(self.items)):
+                if self.items[row]["kind"] == "text":
+                    self.slide(row, AFTER_SLIDE)
+
+        for i, name in enumerate(("top", "bottom")):
+            y = 465 + i * 119
+
+            def draw(t, i=i, name=name, y=y):
+                self.index(t, end, 113, y, "AB"[i])
+                self.text(t, end, 226, y, after[name], 60, 660, WHITE, "Cifras", key=True)
+
+            enter(draw)
+
+        def result(t):
+            self.rect(t, end, 860, 421, 3, 200, LINE)
+            self.text(t, end, 956, 486, after["result"], 91, 760, AMBER, "Titulo", key=True)
+
+        enter(result)
+        enter(lambda t: self.text(t, end, 960, 590, after["note"], 40, 820, MUTED, "Medio", lines=2))
 
     def trap_panel(self, trap, end, q):
         self.rect(trap, end, 110, 693, 1670, 143, PANEL, 22)
@@ -1475,7 +1519,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             before = len(board.items)
             board.quiz(a, b, data, art, {**clock, "marks": marks}, version, (current, frames, seen[1] if seen else stand_in))
             shown = any(r["kind"] == "model" for r in board.items[before:])
-            require(shown or not directing, "La respuesta no deja sitio para la maqueta · " + uid)
+            require(shown or not any(directing.get(k) for k in ("motion", "pins", "rings")), "La respuesta no deja sitio para la maqueta · " + uid)
             if shown:  # reveal pins and rings are placed by `anchored`, which the collect-only pass skips
                 frame = frames[-1]
                 when = answer_at + REVEAL_DELAY
