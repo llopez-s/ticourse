@@ -26,13 +26,14 @@ def overlaps(a, b):
 
 
 def stillness(score):
-    """Spans between visible changes. Questions (from to answerAt) and `still` scenes are exempt."""
+    """Spans between visible changes. Questions (from to answerAt) and `still` beats are exempt."""
     from compact import changes  # lazy: compact pulls in the render stack
 
     n = score["duration"]
     # The progress strip grows through the whole scene and would hide every real still.
     rows = [r for r in score["items"] if r.get("role") != "progress"]
-    exempt = [[0, n]] if score.get("still") else [[q["from"], q["answerAt"]] for q in score["questions"]]
+    exempt = [[q["from"], q["answerAt"]] for q in score["questions"]]
+    exempt += [[beat["a"], beat["b"]] for beat in score["beats"] if beat.get("still")]
     points = sorted({*changes({**score, "items": rows}), n, *(f for span in exempt for f in span)})
     gaps, warnings = [], []
     for a, b in zip(points, points[1:]):
@@ -136,7 +137,8 @@ def validate(scene, version=None):
             "Contador incompleto",
         )
     if version >= 2:
-        require(not scene.get("still") or scene.get("stillWhy"), "Falta el motivo de la quietud")
+        for beat in scene["beats"]:
+            require(not beat.get("still") or beat.get("stillWhy"), "Falta el motivo de la quietud")
         check_motion(scene)
         still = stillness(scene)
         require(not still["gaps"], "Escena quieta más de 10 s · " + str(still["gaps"]))
@@ -557,11 +559,13 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         )
         board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
         board.explain(a, b, data, earlier, result_at, exam)
-        board.data["beats"].append(
-            dict(
-                a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
-            )
+        entry = dict(
+            a=a, b=b, mark=data.get("at"), frame=frm, word=data.get("word"), starts=data.get("starts", {})
         )
+        for field in ("still", "stillWhy"):  # only when authored: version 1 output must not change
+            if field in data:
+                entry[field] = data[field]
+        board.data["beats"].append(entry)
         previous = current
         current = data.get("modelId", current)
         if current != previous:
@@ -612,7 +616,9 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
         earlier.append(data)
     if version >= 2:
         board.data["version"] = 2
-    # Version 2 motion controls run in frames.schedule, once default motion exists (later tasks).
+    # INTERIM: version 2 scores are validated here as version 1 because default motion does not exist yet
+    # (the stillness check would reject every v2 scene). The v2 controls already run in frames.schedule;
+    # Task 5 switches this call to the real version.
     return validate(board.data, 1)
 
 

@@ -20,8 +20,10 @@ def strip(a, b, name="s", **extra):
     return dict(kind="image", a=a, b=b, name=name, x=500, y=500, ch=9, path="p.png", **extra)
 
 
-def plain(duration, *rows, questions=(), **extra):
-    return dict(id="t", duration=duration, items=list(rows), questions=list(questions), markers={}, beats=[], **extra)
+def plain(duration, *rows, questions=(), beats=(), **extra):
+    return dict(
+        id="t", duration=duration, items=list(rows), questions=list(questions), markers={}, beats=list(beats), **extra
+    )
 
 
 def quiz_scene(*extra_rows, **extra):
@@ -57,12 +59,23 @@ class StillnessTests(unittest.TestCase):
         self.assertEqual(got["gaps"], [])
 
     def test_still_beat_requires_reason(self):
-        scene = plain(400, strip(0, 400), still=True)
+        beat = dict(a=0, b=400, mark=None, frame=0, word=None, starts={}, still=True)
+        scene = plain(400, strip(0, 400), beats=[beat])
         with self.assertRaisesRegex(ValueError, "Falta el motivo de la quietud"):
             validate(scene, version=2)
-        scene["stillWhy"] = "Lectura del cuadro"
+        beat["stillWhy"] = "Lectura del cuadro"
         validate(scene, version=2)
         self.assertEqual(stillness(scene)["exempt"], [[0, 400]])
+
+    def test_still_beat_exempts_only_its_span(self):
+        beat = dict(a=0, b=300, mark=None, frame=0, word=None, starts={}, still=True, stillWhy="x")
+        rest = dict(a=300, b=700, mark=None, frame=300, word=None, starts={})
+        scene = plain(700, strip(0, 700), beats=[beat, rest])
+        got = stillness(scene)
+        self.assertEqual(got["exempt"], [[0, 300]])
+        self.assertEqual(got["gaps"], [[300, 700]])
+        with self.assertRaisesRegex(ValueError, "Escena quieta más de 10 s"):
+            validate(scene, version=2)
 
     def test_nothing_moves_during_question_v2(self):
         validate(quiz_scene(), version=2)  # the counter ticks and that is fine
@@ -90,7 +103,7 @@ class StillnessTests(unittest.TestCase):
 
     def test_v1_validate_unchanged(self):
         # a scene that v2 rejects for stillness, and a still flag without reason, pass untouched in v1
-        validate(plain(1000, strip(0, 1000), still=True), version=1)
+        validate(plain(1000, strip(0, 1000), beats=[dict(a=0, b=1000, still=True)]), version=1)
         self.assertEqual(validate(plain(1000, strip(0, 1000))), plain(1000, strip(0, 1000)))
 
 
