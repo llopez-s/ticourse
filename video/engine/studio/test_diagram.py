@@ -191,14 +191,14 @@ class DiagramScene(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
 
-    def score(self, *beats, n=600, version=2, cues=None):
+    def score(self, *beats, n=600, version=2, cues=None, think=()):
         from layout import scene_score
 
         take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}, {"id": "c2", "displayIndex": 17}]}
         clock = {
             "scenes": [{"id": "s", "from": 0, "end": n, "durationInFrames": n}],
             "segments": [{"id": "t", "from": 12, "wordFrames": WORD_FRAMES}],
-            "think": [],
+            "think": list(think),
             "questions": [],
             "cues": cues or {"c1": 5, "c2": 400},
         }
@@ -356,6 +356,14 @@ class DiagramBeatTests(DiagramScene):
         self.assertEqual(back["a"], 400)
         self.assertTrue(back.get("fade") or (back.get("keys") and back["keys"][0][4] == 0))
         self.assertEqual([b["layout"] for b in score["beats"]], ["diagrama", "lateral"])
+
+    def test_a_reading_pause_after_a_diagram_shows_the_model_without_a_blink(self):
+        pause = {"from": 400, "durationInFrames": 60, "q": "¿Qué marca falta?"}
+        score = self.score(ntp(), think=[pause], cues={"c1": 5})
+        during, after = sorted(models_in(score, 400, 600), key=lambda r: r["a"])
+        self.assertEqual((during["a"], after["a"]), (400, 460))
+        self.assertFalse(after.get("fade"))  # same model, already on screen: no fade from black
+        self.assertFalse(after.get("keys") and after["keys"][0][4] == 0)
 
 
 def models_in(score, lo, hi):

@@ -1278,6 +1278,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1):
             )
             board.rect(a, b, 110, 746, 710, 7, AMBER, grow=min(data["durationInFrames"], b - a) - 1)
             board.model(a, b, current, [frame])
+            hidden = False  # the model is back on screen
             continue
         require(all(frm <= f < b for f in data.get("starts", {}).values()), "Entrada fuera de plano · " + uid)
         exam = data.get("card") or exams.get(data.get("at"))
