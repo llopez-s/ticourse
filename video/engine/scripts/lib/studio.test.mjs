@@ -341,3 +341,44 @@ test('check both fractions of an equivalent pair and do not accept a broken ques
   art.proposals.pop();
   assert.throws(() => plan(req), /propuestas/);
 });
+
+test('a version 2 design may draw a diagram and use the new beat fields; Python checks them in detail', () => {
+  const req = production();
+  const diagram = {
+    at: 'marca',
+    big: 'Cuatro marcas',
+    style: 'diagram',
+    layout: 'diagrama',
+    arrange: 'extremos',
+    nodes: [
+      { id: 'a', label: 'Cliente', color: 'cyan', word: 'frase' },
+      { id: 'b', label: 'Servidor', color: 'amber', word: 'corta' },
+    ],
+    edges: [{ from: 'a', to: 'b', word: 'corta' }],
+    marks: [{ edge: 0, text: 'T1', word: 'corta', side: 'top' }],
+    travel: [{ icon: 'packet', path: [{ node: 'a' }, { node: 'b' }], from: 'frase', to: 'corta' }],
+  };
+  const moving = {
+    at: 'marca',
+    big: 'Una planta',
+    layout: 'protagonista',
+    keys: [[0, 1, 1, 1, 1]],
+    move: { to: 'lateral' },
+    pins: [{ anchor: 'CPD', text: 'CPD', word: 'frase' }],
+    rings: [{ anchor: 'CPD', word: 'corta' }],
+    still: true,
+    stillWhy: 'Se lee',
+    second: { pose: 2, label: 'Después' },
+    focus: 'CPD',
+    sfx: false,
+  };
+  req.design.scenes.s1 = { beats: [diagram, moving] };
+  assert.throws(() => plan(req), /estilo no es válido/); // version 1 knows no diagram
+  req.design.version = 2;
+  assert.doesNotThrow(() => plan(req));
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [beat] } } } });
+  assert.throws(() => only({ ...diagram, layout: 'lateral' }), /diagrama/);
+  const { big, ...nameless } = diagram;
+  assert.ok(big);
+  assert.throws(() => only(nameless), /rótulo/);
+});

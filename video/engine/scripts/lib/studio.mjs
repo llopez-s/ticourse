@@ -284,7 +284,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
       s.takes.length && s.takes.every((t) => !t.exam?.at || marks.has(t.exam.at)),
       'Faltan tomas o tarjeta en ' + s.id
     );
-    checkScene(s);
+    checkScene(s, design.version);
   }
   let adversaryVoice;
   if (narration.adversaryVoice && scenes.some((s) => s.takes.some((t) => t.intercept))) {
