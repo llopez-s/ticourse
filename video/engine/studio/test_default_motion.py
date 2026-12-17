@@ -11,7 +11,8 @@ from cache import HERE, Cache
 from frames import schedule
 from graphics import Artwork
 from keys import keyed_frames, sample
-from layout import POSE, Board, overlaps, push_room, scene_score, screen_box, stillness, validate
+from anchors import screen
+from layout import POSE, Board, bind_travel, overlaps, push_room, scene_score, screen_box, stillness, validate
 
 ASSETS = {"network": {"clips": {"connect": [1, 38]}}}
 BASE = {"id": "s", "title": "El tiempo", "takes": [{"id": "t"}]}
@@ -243,6 +244,42 @@ class DefaultMotionTests(unittest.TestCase):
         self.assertEqual(sample(row, 0)[3], 0)  # the fade survives as alpha keys
         self.assertEqual(sample(row, 6)[3], 1)
 
+    def test_clip_boxes_take_the_union_of_start_middle_and_end(self):
+        from layout import preview_boxes
+
+        blocks = {1: (100, 60, 300, 300), 5: (200, 100, 460, 450), 9: (150, 80, 250, 400), 20: (0, 0, 10, 10)}
+        paths = {}
+        for frame, block in blocks.items():
+            pose = Image.new("RGBA", (560, 512), (0, 0, 0, 0))
+            pose.paste((255, 0, 0, 255), block)
+            paths[frame] = self.tmp / f"clip-{frame}.png"
+            pose.save(paths[frame])
+        asked = []
+
+        def frames_for(job, assets, requests, preview=False, **_):
+            asked.append(requests)
+            return {"m": {f: paths[f] for f in requests["m"]}}
+
+        assets = {"m": {"clips": {"a": [1, 9]}}}
+        from unittest.mock import patch
+
+        with patch("plates.frames_for", frames_for):
+            box = preview_boxes(None, assets, {"m": {3, 20}})
+        self.assertEqual(asked, [{"m": [1, 5, 9, 20]}])
+        self.assertEqual(box("m", 3), [188, 108, 932, 912])
+        self.assertEqual(box("m", 9), box("m", 1))
+        self.assertEqual(box("m", 20), [0, 0, 32, 32])
+        with self.assertRaisesRegex(ValueError, "Falta la caja de la pose"):
+            box("m", 12)
+
+    def test_stillness_names_the_beat_without_room_to_push(self):
+        self.art.pose_box = lambda uid, frame: [0, 200, 1120, 1024]  # base bottom 882: on the caption band
+        try:
+            with self.assertRaisesRegex(ValueError, r"quieta.*escena s.*paso c1.*sin sitio para acercar la maqueta"):
+                self.score(None, clock(600, {"c1": 5}), [{"at": "c1", "big": "Una idea"}])
+        finally:
+            del self.art.pose_box
+
     def test_compact_reel_keeps_linear_segments_and_drops_holds(self):
         from compact import changes, compressed, identity
 
@@ -283,15 +320,151 @@ class DefaultMotionTests(unittest.TestCase):
                 artwork, specs = composition(job, tl, ASSETS)
             (requests, preview), = calls
             self.assertTrue(preview)
+            # Only the start, middle and end of the clip the strips use, as `previa` renders them.
+            self.assertEqual(requests, {"network": [1, 19, 38]})
             used = {f for s in specs["scenes"] for r in models(s) for f in r["frames"]}
-            self.assertEqual(requests, {"network": sorted(used)})
-            # 560 x 512 block (100, 60, 460, 450), doubled and padded 4 px.
-            self.assertEqual(artwork.pose_box("network", 1), [196, 116, 924, 904])
+            self.assertGreater(len(used), 3)
+            # 560 x 512 block (100, 60, 460, 450), doubled, and every pose of the clip padded 12 px.
+            for frame in (1, 7, 38):
+                self.assertEqual(artwork.pose_box("network", frame), [188, 108, 932, 912])
             self.assertTrue(all(r.get("box") for s in specs["scenes"] for r in models(s)))
             empty = lambda job, assets, requests, preview=False, **_: {}
             job, tl = stub_job(Path(tmp) / "otro", Cache(tmp), 2)
             with patch("plates.frames_for", empty), self.assertRaisesRegex(ValueError, "Falta la pose de vista previa"):
                 composition(job, tl, ASSETS)
+
+
+# Word index:   0    1       2    3   4    5    6     7    8   9       10  11     12  13
+SPOKEN = "El paquete sale de la sede pasa por el switch y llega al centro"
+WORD_FRAMES = [20, 30, 60, 70, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280]
+ANCHORED = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"DIST1": [400, 600], "CPD": [750, 550]}}}
+
+
+def spoken_clock(n):
+    return {
+        "scenes": [{"id": "s", "from": 0, "end": n, "durationInFrames": n}],
+        "segments": [{"id": "t", "from": 12, "wordFrames": WORD_FRAMES}],
+        "think": [],
+        "questions": [],
+        "cues": {"c1": 5},
+    }
+
+
+def trip(**extra):
+    return {
+        "icon": "packet",
+        "path": [{"anchor": "DIST1"}, [700, 300], {"anchor": "CPD"}],
+        "from": "sale",
+        "stops": {"1": "switch"},
+        "to": "centro",
+        **extra,
+    }
+
+
+def travellers(score):
+    return [r for r in score["items"] if r.get("role") == "traveller"]
+
+
+class TravelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+
+    def score(self, travel, n=600, version=2, **beat):
+        take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}]}
+        sc = {
+            **BASE,
+            "takes": [take],
+            "art": {"modelId": "network", "beats": [{"at": "c1", "big": "El viaje", "travel": travel, **beat}]},
+        }
+        return scene_score(self.art, sc, spoken_clock(n), ANCHORED, "opo", ["s"], version=version)
+
+    def resolver(self, word):
+        return WORD_FRAMES[SPOKEN.split().index(word)]
+
+    def test_travel_reaches_each_point_on_its_word(self):
+        score = self.score([trip()])
+        (row,) = travellers(score)
+        (strip,) = models(score)
+        anchors = ANCHORED["network"]["anchors"]
+        expected = {
+            60: screen(anchors["DIST1"], strip, 60),
+            200: (700, 300),
+            280: screen(anchors["CPD"], strip, 280),
+        }
+        for frame, (x, y) in expected.items():
+            got = sample(row, frame)
+            self.assertAlmostEqual(got[0], x, delta=1)
+            self.assertAlmostEqual(got[1], y, delta=1)
+            self.assertEqual(got[3], 1)
+        # The anchor follows the pushed strip: at its base scale the destination would be elsewhere.
+        base = (1395 + (750 - 560) * 0.77, 488 + (550 - 512) * 0.77)
+        self.assertGreater(abs(sample(row, 280)[0] - base[0]), 3)
+        self.assertEqual({k[3] for k in row["keys"]}, {1})
+        schedule({"scenes": [score]}, spoken_clock(600))
+
+    def test_travel_fades_in_before_leaving_and_exits_after_arrival(self):
+        (row,) = travellers(self.score([trip()]))
+        first, second = row["keys"][:2]
+        self.assertEqual((first[4], second[4]), (0, 1))
+        self.assertEqual(second[0], 60)
+        self.assertEqual(first[1:3], second[1:3])
+        last = row["keys"][-1]
+        self.assertEqual(last[4], 0)
+        self.assertTrue(6 <= last[0] - 280 <= 8)
+        self.assertLessEqual(row["b"] - 280, 8)
+        self.assertEqual(row["kind"], "image")
+        self.assertIn("packet", row["path"])
+
+    def test_untimed_points_are_spread_by_distance(self):
+        path = [[200, 500], [500, 500], [1400, 500]]
+        (row,) = travellers(self.score([trip(path=path, stops={})]))
+        moving = [k[0] for k in row["keys"] if k[4] == 1]
+        self.assertEqual(moving[0], 60)
+        self.assertEqual(moving[-1], 280)
+        self.assertEqual(moving[1], 60 + round(220 * 300 / 1200))
+
+    def test_travel_speed_limit(self):
+        far = [[200, 500], [1700, 500]]
+        with self.assertRaisesRegex(ValueError, "Viajero demasiado rápido"):
+            self.score([trip(path=far, stops={}, to="de")])  # 1,500 px in 10 frames
+        (row,) = travellers(self.score([trip(path=far, stops={}, to="la")]))  # 40 frames: fine
+        self.assertEqual(row["keys"][-2][0], 100)
+
+    def test_travel_ring_on_arrival(self):
+        beat = {"at": "c1", "big": "x", "rings": [{"anchor": "DIST1", "word": "sale"}], "travel": [trip(ring=True)]}
+        data = bind_travel(beat, self.resolver)
+        self.assertEqual(data["rings"], [{"anchor": "DIST1", "word": "sale"}, {"anchor": "CPD", "word": "centro"}])
+        self.assertEqual(len(beat["rings"]), 1)  # the authored design is never changed
+        # The ring word is the arrival word: it starts on the frame the traveller reaches the anchor.
+        (spec,) = data["travel"]
+        self.assertEqual(self.resolver(data["rings"][-1]["word"]), spec["timed"][2])
+        (row,) = travellers(self.score([trip(ring=True)]))
+        self.assertEqual(max(k[0] for k in row["keys"] if k[4] == 1), self.resolver("centro"))
+        plain = {"at": "c1", "big": "x", "travel": [trip()]}
+        self.assertNotIn("rings", bind_travel(plain, self.resolver))
+
+    def test_ring_needs_an_anchor_at_the_destination(self):
+        with self.assertRaisesRegex(ValueError, "anillo"):
+            self.score([trip(path=[[200, 500], [600, 500]], stops={}, ring=True)])
+
+    def test_travel_rejections(self):
+        cases = [
+            ("Nodo de diagrama sin implementar", trip(path=[{"node": "R1"}, [600, 500]], stops={})),
+            ("Viajero de maqueta", trip(icon={"model": "network", "pose": 3})),
+            ("Icono de viajero desconocido", trip(icon="globo")),
+            ("Ancla desconocida · XX", trip(path=[{"anchor": "XX"}, [600, 500]], stops={})),
+            ("Parada fuera del camino", trip(stops={"2": "switch"})),
+            ("Viajero sin tiempo", trip(stops={"1": "centro"}, to="switch")),
+            ("Viajero fuera del escenario", trip(path=[[10, 500], [600, 500]], stops={})),
+        ]
+        for message, spec in cases:
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                self.score([spec])
+        with self.assertRaisesRegex(ValueError, "versión 2"):
+            self.score([trip()], version=1)
 
 
 if __name__ == "__main__":
