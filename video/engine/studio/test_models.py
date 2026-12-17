@@ -21,6 +21,11 @@ class GeometryTests(unittest.TestCase):
         self.assertIn("maquetas/server.py", names["switches"])
         self.assertIn("maquetas/signal.py", names["network"])
         self.assertIn("maquetas/signal.py", names["portal"])
+        self.assertIn("maquetas/server.py", names["campus"])
+        self.assertNotIn("maquetas/signal.py", names["campus"])
+        # The leaf-spine set borrows the visibility switch from the campus set.
+        self.assertIn("maquetas/campus.py", names["leafspine"])
+        self.assertNotIn("maquetas/leafspine.py", names["campus"])
         with self.assertRaises(ValueError):
             model_sources("../archivo")
 

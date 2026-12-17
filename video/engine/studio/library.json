@@ -3,7 +3,12 @@
     "network": { "connect": [1, 38] },
     "portal": { "connect": [1, 32] },
     "lift": { "up": [1, 31], "fault": [32, 37], "recover": [47, 78] },
-    "switches": { "lever": [1, 28] }
+    "switches": { "lever": [1, 28] },
+    "campus": { "connect": [1, 30], "fault": [31, 44], "single": [45, 58], "vlan": [59, 62], "storm": [63, 80], "border": [81, 84], "contain": [85, 100] },
+    "leafspine": { "ecmp": [1, 36], "grow": [37, 58] },
+    "city": { "streets": [1, 24], "ring": [25, 48], "collapsed": [49, 60], "jam": [61, 82], "signs": [83, 100], "own": [101, 118] },
+    "access": { "lanes": [1, 30], "down": [31, 48] },
+    "vrf": { "route": [1, 24], "split": [25, 42], "cut": [43, 60] }
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },
