@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 import { requireQuality as check } from './blender-quality.mjs';
 
 const { actions, mixes } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
+// Any other key is a typo: «emotion» would silently leave the take neutral.
+const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'reveal'];
+// Norte's intonation examples, shared with studio/emociones.py. «neutra» is the original reference.
+const emotions = Object.keys(JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8')));
+export const NEUTRAL = 'neutra';
 const record = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const text = (s) => typeof s === 'string' && Boolean(s.trim());
 const within = (value, lo, hi) => Number.isFinite(value) && value >= lo && value <= hi;
@@ -26,6 +31,13 @@ export function checkMix(options = {}) {
 
 export function checkTake(id, cfg, display) {
   check(record(cfg), 'Ajuste de voz no válido · ' + id);
+  for (const name of Object.keys(cfg))
+    check(takeKeys.includes(name), 'Ajuste de toma desconocido · ' + id + ' · ' + name + '. Usa ' + takeKeys.join(', '));
+  if (Object.hasOwn(cfg, 'emocion'))
+    check(
+      cfg.emocion === NEUTRAL || emotions.includes(cfg.emocion),
+      'Emoción desconocida · ' + id + ' · ' + cfg.emocion + '. Usa ' + [NEUTRAL, ...emotions].join(', ')
+    );
   if (Object.hasOwn(cfg, 'breath')) {
     check(Array.isArray(cfg.breath), 'Atenuaciones no válidas · ' + id);
     let last = 0;
@@ -310,6 +322,7 @@ export function directionSheet(plan) {
     for (const take of scene.takes) {
       list.push('### ' + take.id + ' · pausa de ' + take.pauseMs + ' ms', '', clean(take.display), '');
       if (take.display !== take.spoken) list.push('Lectura de Norte · ' + clean(take.spoken), '');
+      if (take.emocion) list.push('Emoción de Norte · ' + clean(take.emocion), '');
       if (take.scriptedSpoken)
         list.push('Contrasta la pronunciación alternativa con el guion · ' + clean(take.scriptedSpoken), '');
       if (take.intercept) list.push('Mensaje de la simulación · ' + clean(take.intercept.text), '');

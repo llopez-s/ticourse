@@ -288,6 +288,26 @@ test('validate costly mistakes without loading a synthesizer or rendering a fram
   }
 });
 
+test('the emotion of a take is declared in the design and leaves neutral requests unchanged', async () => {
+  const { directionSheet } = await import('./studio-plan.mjs');
+  const req = production();
+  const ask = (emocion) => plan({ ...req, design: { ...req.design, takes: { 's1-a': { seed: 5, emocion } } } });
+  const original = JSON.stringify(plan({ ...req, design: { ...req.design, takes: { 's1-a': { seed: 5 } } } }));
+  assert.ok(!original.includes('emocion'));
+  assert.equal(JSON.stringify(ask('neutra')), original);
+  const listed = JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(listed), ['intriga', 'sorpresa', 'calidez', 'alegria']);
+  for (const name of Object.keys(listed)) {
+    const p = ask(name);
+    assert.equal(p.scenes[0].takes[0].emocion, name);
+    assert.equal(p.sourceHash, JSON.parse(original).sourceHash);
+    assert.match(directionSheet(p), new RegExp('Emoción de Norte · ' + name));
+  }
+  assert.doesNotMatch(directionSheet(ask('neutra')), /Emoción de Norte/);
+  for (const bad of ['enfado', 'Intriga', 'toString', '', null, 3, ['intriga']])
+    assert.throws(() => ask(bad), /Emoción desconocida · s1-a · .*sorpresa/);
+});
+
 test('direction sheet follows real script cues and keeps the spoken and display forms distinct', async () => {
   const { directionSheet } = await import('./studio-plan.mjs');
   const req = production();

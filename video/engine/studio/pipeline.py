@@ -1,6 +1,7 @@
 """Resolve dependencies of the requested phase. No implicit skip of a stale input."""
 
-from voice import synthesize, recognize, voice_checks
+from emociones import synthesize
+from voice import recognize, voice_checks
 from cache import publish
 
 ROUTES = {

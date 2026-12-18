@@ -72,3 +72,7 @@ def check_inputs(job, phases):
     missing.extend(name for name in sorted(tools) if not shutil.which(job.tools.get(name, name)))
     missing.extend("Python · " + name for name in sorted(modules) if find_spec(name) is None)
     require(not missing, "Faltan recursos para " + job.phase + "\n" + "\n".join(missing))
+    if "voz" in phases:
+        from emociones import check_examples
+
+        check_examples(job)
