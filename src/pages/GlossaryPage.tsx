@@ -5,7 +5,7 @@ import type { GlossaryEntry } from '../lib/types';
 import StudyAidsGate from '../components/StudyAidsGate';
 import { PageTitle } from '../components/Bits';
 import { useTrackCatalog } from '../components/Layout';
-import { glossaryMatches } from '../lib/glossarySearch';
+import { createGlossaryFilter } from '../lib/glossarySearch';
 import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
@@ -40,9 +40,8 @@ function GlossaryView({ glossary }: { glossary: GlossaryEntry[] }) {
     () => [...glossary].sort((a, b) => a.term.localeCompare(b.term)),
     [glossary],
   );
-  const entries = useMemo(() => sorted.filter((entry) =>
-    (!filter || entry.sectionId === filter) && glossaryMatches(entry, query),
-  ), [query, filter, sorted]);
+  const filterGlossary = useMemo(() => createGlossaryFilter(sorted), [sorted]);
+  const entries = useMemo(() => filterGlossary(query, filter), [query, filter, filterGlossary]);
 
   // A keystroke updates inputValue before the router commits the query.
   // Keep the existing tree for that render, including the complete print index.

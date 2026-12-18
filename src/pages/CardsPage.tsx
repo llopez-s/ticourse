@@ -67,26 +67,6 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
     [cards],
   );
 
-  const newUsed = day.date === today ? day.newCards : 0;
-  const pending = buildQueue(
-    srs,
-    cards.map((c) => c.id),
-    today,
-    NEW_PER_DAY - newUsed,
-  );
-  const ids = new Set(cards.map((c) => c.id));
-  const matureCount = Object.entries(srs).filter(
-    ([id, c]) => ids.has(id) && isMature(c),
-  ).length;
-  const learnedCount = Object.keys(srs).filter((id) => ids.has(id)).length;
-
-  const start = () => {
-    setQueue([...pending.due, ...pending.fresh]);
-    setDone(0);
-    setAgain([]);
-    setRevealed(false);
-  };
-
   // ---------------------------------------------------------------- session
   if (queue) {
     const currentId = queue[0];
@@ -226,6 +206,26 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
   }
 
   // -------------------------------------------------------------------- hub
+  const newUsed = day.date === today ? day.newCards : 0;
+  const pending = buildQueue(
+    srs,
+    cards.map((c) => c.id),
+    today,
+    NEW_PER_DAY - newUsed,
+  );
+  const ids = new Set(cards.map((c) => c.id));
+  const matureCount = Object.entries(srs).filter(
+    ([id, c]) => ids.has(id) && isMature(c),
+  ).length;
+  const learnedCount = Object.keys(srs).filter((id) => ids.has(id)).length;
+
+  const start = () => {
+    setQueue([...pending.due, ...pending.fresh]);
+    setDone(0);
+    setAgain([]);
+    setRevealed(false);
+  };
+
   const total = pending.due.length + pending.fresh.length;
   return (
     <div>
