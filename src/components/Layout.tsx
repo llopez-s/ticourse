@@ -26,6 +26,7 @@ function ProfileNotice() {
           ? 'No se puede leer el progreso local. Comprueba los permisos de almacenamiento del navegador.'
           : 'No se ha podido guardar el progreso local. Comprueba el espacio disponible y los permisos del navegador.'}
       {' '}Puedes seguir practicando. Al recargar podrías perder los cambios de esta sesión.
+      {issue === 'unsaved' && <> <Link to="/profile" className="font-semibold underline">Descarga el progreso de esta sesión desde tu perfil</Link>.</>}
     </p>
   );
 }
