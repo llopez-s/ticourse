@@ -30,7 +30,9 @@ en la ficha qué cambia en la voz, el fondo y los efectos.
 | Alertas de voz revisadas, comparación a igual sonoridad y dispositivo de escucha | |
 | Fotogramas de lectura, pausas, capítulos y reapertura del editable y del visor | |
 | Quietud: % quieto, tramo más largo, composiciones distintas, frente a NTP 43 % / 14,3 s | |
-| Variedad: avisos «Variedad · …» de `validar` (ninguno), maquetas usadas, imágenes marcadas como tales | |
+| Variedad: avisos «Variedad · …» de `validar` (ninguno, o el motivo de cada uno), imágenes marcadas como tales | |
+| Maquetas distintas y mínimo pedido, cuántas son nuevas y pasos con acción 3D, frente a NTP (14 maquetas en 5:18) | |
+| Detalle: protagonista reconocible a 480 px, color y cámara propios y reacción en cada acción, maqueta a maqueta | |
 
 ## Antes de producir
 

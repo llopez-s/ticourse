@@ -29,7 +29,7 @@ Puedes acotar la búsqueda con `--pista opo`, `--pista gcti` o `--pista secplus`
    materiales externos antes de sintetizar. No sustituyas por otro un vídeo pedido por nombre.
 2. **Preparar y dirigir.** Ejecuta la orden `next` que devuelve el selector o `validar` para el identificador
    elegido. Comprueba el equipo con `doctor` y crea el desglose con `preparar`. Sigue la guía de diseño para
-   resolver la historia, la acción 3D propia y la pregunta. Conserva el mismo `--design` cuando lo uses.
+   resolver la historia, el [reparto de maquetas](estudio-local.md#ambición-y-variedad), sus acciones 3D y la pregunta. Conserva el mismo `--design` cuando lo uses.
 3. **Producir y revisar.** Comprueba la previa y ejecuta `producir` y `revisar --detalle`. Revisa de principio
    a fin el MP4 con subtítulos y sonido, compara con NTP y completa la ficha. Si hay fallos, corrige solo
    lo afectado y vuelve a verificar. Si el encargo es de piloto, termina aquí. Para un episodio, tras la
@@ -166,9 +166,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   con una función didáctica. Sigue un mismo objeto o señal. Por ejemplo, la carta enseña qué reloj marca
   cada instante. Anima la geometría y la cámara en Blender. Dibuja fórmulas, flechas, rótulos y datos
   técnicos en capas independientes. Revisa cada signo y unidad. Evita láminas estáticas con zoom constante.
-- **Variedad.** Cada escena explicativa dirige al menos una acción 3D y, en la versión 2, usa más de una composición; `validar`
-  avisa si no. Cambia de maqueta cuando cambia la idea y marca como imagen lo que no es el caso. Con maquetas
-  nuevas, trabaja en paralelo desde un contrato: voz en segundo plano, un subagente por maqueta y por bloque de
+- **Variedad.** Antes de las escenas, haz el reparto de maquetas: una distinta por cada 100 palabras (unos 40 s), ninguna
+  en más del 30 % de los pasos, acción 3D en el 80 % y ningún gesto más de dos veces. Cada escena explicativa dirige
+  al menos una acción y, en la versión 2, usa más de una composición. `validar` avisa si algo falta; no pases al
+  render con avisos de variedad sin corregir o explicar. Marca como imagen lo que no es el caso.
+- **Detalle.** Cada maqueta tiene un protagonista que se reconoce a 480 px, piezas y acabados, color y cámara propios y
+  al menos tres acciones en las que una pieza provoca la reacción de otra. Con maquetas nuevas, trabaja en paralelo desde un contrato: voz en segundo plano, un subagente por maqueta y por bloque de
   escenas, y una revisión de exactitud de los rótulos (ver [Ambición y variedad](estudio-local.md#ambición-y-variedad)).
 - **Lectura.** Mantén la identidad de Alertópolis, azul noche, títulos claros, cian y ámbar con significado
   estable. Acompaña el color con texto o forma. Usa Inter y monoespaciada para cifras. A 1920 × 1080,
