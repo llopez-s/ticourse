@@ -10,7 +10,10 @@ from unittest.mock import MagicMock, patch
 from plates import model_sources, MODELS
 
 # Miniatures built from the porcelain pieces in maquetas/piezas.py.
-PORCELANA = ("sede", "perimetro", "balanceo", "triaje", "niveles", "obra")
+PORCELANA = (
+    "sede", "perimetro", "balanceo", "triaje", "niveles", "obra",
+    "distintivo", "examen", "inspeccion", "plazo", "chequeo", "robo", "bandejas", "avisos",
+)
 
 
 def without_blender(name):

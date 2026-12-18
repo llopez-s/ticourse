@@ -72,6 +72,7 @@ export function fillSheet({ template, control, review, script, takes, diction, s
   const manifest = script.manifest;
   const voice = Object.values(takes)[0];
   const pending = Object.keys(control.voiceAlerts);
+  const moods = Object.entries(takes).filter(([, t]) => t.emocion);
   const fields = {
     'Episodio, pista, lección y perfil': [script.title, m.slug, manifest.track, manifest.lesson, manifest.profile].join(
       ' · '
@@ -82,6 +83,7 @@ export function fillSheet({ template, control, review, script, takes, diction, s
       scope + ' local. Sin subida ni integración desde el estudio.',
     'Voz real, procedencia, versión, léxico y referencia':
       [m.voice, voice.modelo, voice.lang, voice.reference].join(' · ') +
+      (moods.length ? ' · Emociones: ' + moods.map(([uid, t]) => uid + ' ' + t.emocion).join(', ') : '') +
       ' · Revisar el léxico y las intervenciones secundarias.',
     'Blender, escenas, música, créditos y licencias':
       control.evidence.blender +

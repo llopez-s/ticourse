@@ -4,7 +4,7 @@ import { join, basename, resolve, relative, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { adversaryConfig, adversaryVoiceErrors } from './adversary.mjs';
-import { checkScene, checkMix, checkTake, episodeVariety, varietyWarnings } from './studio-plan.mjs';
+import { checkScene, checkMix, checkTake, episodeVariety, NEUTRAL, varietyWarnings } from './studio-plan.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
 
 export const read = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -276,6 +276,8 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
           breath: override.breath ?? [],
           tempo: override.tempo,
           captionBreaks: override.captionBreaks,
+          // Left out when neutral, so the request and the take log of a video without emotions do not change.
+          emocion: override.emocion === NEUTRAL ? undefined : override.emocion,
         };
       });
     return { id: s.id, title: s.title, chapter: s.chapter, takes, art };

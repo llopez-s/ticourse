@@ -147,6 +147,9 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
 - `pilot` enumera tomas en el orden del guion. Incluye la resolución, el distractor y las marcas necesarias.
   Conserva las escenas en el mismo orden para aprovechar la caché. Los cambios de plano se sitúan en `at`
   o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
+- `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks` y `emocion`, el
+  [ejemplo de entonación de Norte](produccion-blender.md#voz) (`intriga`, `sorpresa`, `calidez`,
+  `alegria` o `neutra`). Otra clave falla con «Ajuste de toma desconocido».
 - `shortTitle` acorta el título de cabecera. `label` admite una etiqueta general o propia de un paso.
   `big`, `detail`, `title`, `rows` y `comparison` controlan el titular, los datos y las comparaciones.
   Usa los estilos `normal`, `question`, `warning`, `times`, `steps`, `formula`, `levers` y `closing`.

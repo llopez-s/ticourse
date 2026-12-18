@@ -14,7 +14,15 @@
     "balanceo": { "connect": [1, 32], "fault": [33, 54], "backup": [55, 92], "fill": [93, 130], "vuelta": [131, 170], "directo": [171, 210] },
     "triaje": { "clasificar": [1, 108], "rasguno": [109, 142], "reclasificar": [143, 200] },
     "niveles": { "encender": [1, 36], "escalon": [37, 61], "vaciar": [62, 77], "nomina": [78, 200], "categoria": [201, 219], "alta": [220, 263], "web": [264, 298], "perfil": [299, 322] },
-    "obra": { "encargo": [1, 30], "firma": [31, 98], "levanta": [99, 166], "corrige": [167, 220] }
+    "obra": { "encargo": [1, 30], "firma": [31, 98], "levanta": [99, 166], "corrige": [167, 220] },
+    "distintivo": { "luce": [1, 46], "rechaza": [47, 96], "certifica": [97, 150] },
+    "examen": { "plantilla": [1, 48], "tribunal": [49, 102], "cambio": [103, 150] },
+    "inspeccion": { "autoevalua": [1, 48], "audita": [49, 102], "modulo": [103, 150] },
+    "plazo": { "corre": [1, 60], "cero": [61, 108], "prorroga": [109, 150] },
+    "chequeo": { "cita": [1, 50], "operacion": [51, 100], "reinicia": [101, 150] },
+    "robo": { "entra": [1, 50], "denuncia": [51, 100], "seguro": [101, 150] },
+    "bandejas": { "informe": [1, 50], "incidente": [51, 100], "cruce": [101, 150] },
+    "avisos": { "ataque": [1, 50], "ccn": [51, 100], "agencia": [101, 150] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -24,7 +32,15 @@
     "balanceo": ["A", "B", "C", "D", "backup", "cliente", "directo", "fault", "fill", "foco", "lb1", "lb2", "vip", "vuelta"],
     "triaje": ["ambar", "enfermera", "ficha", "foco", "mostrador", "paciente", "rasguno", "roja", "verde"],
     "niveles": ["A", "C", "D", "I", "T", "alta", "basica", "fichas", "foco", "media", "sello", "torre"],
-    "obra": ["constructora", "corrige", "direccion", "encarga", "encargo", "estructura", "firma", "foco", "grua", "levanta", "lista", "plano"]
+    "obra": ["constructora", "corrige", "direccion", "encarga", "encargo", "estructura", "firma", "foco", "grua", "levanta", "lista", "plano"],
+    "distintivo": ["certifica", "foco", "luce", "nominas", "pie", "rechaza", "web"],
+    "examen": ["cambio", "foco", "mesa", "persona", "plantilla", "propio", "tribunal"],
+    "inspeccion": ["armario", "audita", "autoevalua", "foco", "lista", "lupa", "modulo"],
+    "plazo": ["cero", "corre", "final", "foco", "mes14", "origen", "prorroga", "sistema"],
+    "chequeo": ["calendario", "cita", "foco", "lejano", "operacion", "paciente", "reinicia"],
+    "robo": ["aseguradora", "casa", "comisaria", "denuncia", "entra", "foco", "hueco", "seguro"],
+    "bandejas": ["anual", "cruce", "foco", "incidente", "informe", "sobre", "tomo", "urgente"],
+    "avisos": ["agencia", "ataque", "ccn", "datos", "foco", "nivel", "organismo1", "organismo2", "web"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

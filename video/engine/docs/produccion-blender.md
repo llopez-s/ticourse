@@ -140,10 +140,21 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
 - **Timbre.** [VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) creó la voz una vez.
   Usa [Qwen3-TTS Base 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), idioma `Spanish`, con
   `referencia.wav` limpio (mono, 24 kHz) y la transcripción literal `referencia.txt`. Mantén esa pareja
-  para todas las tomas. La ruta ONNX local conserva también `referencia.npy`. `perfil.json` documenta
+  para todas las tomas sin emoción. La ruta ONNX local conserva también `referencia.npy`. `perfil.json` documenta
   revisiones, semillas, léxico y ajustes. Para repetir el piloto con ONNX, parte del modo `contexto`
   y los ajustes de la primera toma en `sintesis.tomas`. `muestra.wav` sirve para comparar de oído. Diseñar otra vez con
   la misma descripción puede cambiar el timbre.
+- **Emoción por toma.** Cada toma puede tomar la entonación de otro ejemplo de Norte sin cambiar de persona. Declárala en el
+  diseño del episodio, junto a la semilla: `"takes": {"s01-01": {"emocion": "intriga"}}`. Las claves son `intriga`,
+  `sorpresa`, `calidez` y `alegria` ([emociones.json](../studio/emociones.json) describe la intención de cada una). Se
+  eligieron a ciegas el 2026-12-18; en complicidad y tensión ganó la voz de siempre. Sin declarar, o con `neutra`, la toma sale como siempre. Cada ejemplo ocupa
+  `emociones/<clave>/` dentro del perfil, fuera de Git, con `referencia.npy` (códigos `[tramas, 16]`, int64), `referencia.txt` (su
+  transcripción literal) y `referencia.wav` (mono, 24 kHz, solo para escuchar). El timbre sale siempre del
+  `referencia.wav` original. Usa solo ejemplos sintéticos de Norte. El ZIP
+  de la voz es anterior a ellos: en otro equipo, copia también la carpeta `emociones`. La fase de voz comprueba los tres archivos
+  antes de cargar modelos. Cambiar la emoción, los códigos o el texto del ejemplo renueva solo las tomas que
+  lo usan. Las etiquetas del guion, como `<curious>`, no eligen emoción. Escucha cada toma emotiva junto a sus vecinas y compárala
+  con la neutra mediante `escuchar --contra`. El aviso `timbre` de `diccion.json` mide el parecido con la referencia original.
 - **Si falta el paquete**, intenta recuperarlo de la copia privada. Puedes avanzar con guion y diseño.
   Para usar otra voz, compara las mismas frases a ciegas, sin música y a igual sonoridad (en NTP, −18 LUFS
   en las muestras). Exige continuidad, naturalidad y dicción al menos equivalentes. Documenta la elección
