@@ -212,6 +212,69 @@ export function varietyWarnings(scenes, version = 1) {
   return out;
 }
 
+// The same advice for the whole selection, version 2 only. NTP shows a new maquette every 23 s; the floor asked here
+// is one per 100 spoken words (about 40 s). Diagrams and declared still steps do not count as steps without action.
+// A later stage of the same action (another firstPose) is new movement, and what an answer shows counts as seen.
+const WORDS_PER_MODEL = 100;
+const MODEL_SHARE = 0.3;
+const ACTION_SHARE = 0.8;
+const ACTION_REPEATS = 2;
+const ENOUGH_STEPS = 4;
+export function episodeVariety(scenes, version = 1) {
+  if (version < 2) return [];
+  const models = new Map(),
+    motions = new Map(),
+    seen = new Set();
+  const add = (map, name) => map.set(name, (map.get(name) ?? 0) + 1);
+  const play = (model, { motion, firstPose }) => {
+    const later = firstPose != null && firstPose !== actions[model]?.[motion]?.[0];
+    add(motions, model + '.' + motion + (later ? ' desde ' + firstPose : ''));
+  };
+  let words = 0,
+    steps = 0,
+    moving = 0;
+  for (const { art, takes } of scenes) {
+    words += takes.flatMap((t) => t.display.split(/\s+/).filter(Boolean)).length;
+    if (!art) continue;
+    let model = art.model ?? 'network';
+    for (const beat of art.beats ?? []) {
+      model = beat.model ?? model;
+      if (beat.layout === 'diagrama') continue;
+      seen.add(model);
+      if (beat.second?.model) seen.add(beat.second.model);
+      if (beat.motion) play(model, beat);
+      if (beat.still) continue;
+      steps += 1;
+      add(models, model);
+      if (beat.motion) moving += 1;
+    }
+    // The answer shows the maquette in use when the question comes in, unless `after` takes its place.
+    const told = new Set();
+    for (const { question, cues } of takes) {
+      if (question && !art.after) {
+        const before = (art.beats ?? []).filter((b) => b.model && told.has(b.at)).at(-1);
+        const shown = before?.model ?? art.model ?? 'network';
+        seen.add(shown);
+        if (question.reveal?.motion) play(shown, question.reveal);
+      }
+      for (const cue of cues ?? []) told.add(cue.id);
+    }
+  }
+  if (!seen.size) return [];
+  const out = [],
+    wanted = Math.ceil(words / WORDS_PER_MODEL);
+  if (seen.size < wanted) out.push('Variedad · pocas maquetas · ' + seen.size + ' de ' + wanted);
+  if (steps >= ENOUGH_STEPS) {
+    for (const [name, n] of models)
+      if (n > 2 && n / steps > MODEL_SHARE)
+        out.push('Variedad · maqueta demasiado repetida · ' + name + ' · ' + n + ' de ' + steps + ' pasos');
+    if (moving / steps < ACTION_SHARE) out.push('Variedad · pocos pasos con acción 3D · ' + moving + ' de ' + steps);
+  }
+  for (const [name, n] of motions)
+    if (n > ACTION_REPEATS) out.push('Variedad · acción repetida · ' + name + ' · ' + n + ' veces');
+  return out;
+}
+
 // Generated locally by preparar. Source wording and identifiers stay together.
 export function directionSheet(plan) {
   const clean = (val) =>

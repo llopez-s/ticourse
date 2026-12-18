@@ -4,7 +4,7 @@ import { join, basename, resolve, relative, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { adversaryConfig, adversaryVoiceErrors } from './adversary.mjs';
-import { checkScene, checkMix, checkTake, varietyWarnings } from './studio-plan.mjs';
+import { checkScene, checkMix, checkTake, episodeVariety, varietyWarnings } from './studio-plan.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
 
 export const read = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -336,6 +336,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
         .filter((s) => !s.art?.beats?.length && !s.takes.some((t) => t.question))
         .map((s) => 'Diseño automático pendiente de dirección visual · ' + s.id),
       ...varietyWarnings(scenes, design.version ?? 1),
+      ...episodeVariety(scenes, design.version ?? 1),
     ],
     release: false,
   };

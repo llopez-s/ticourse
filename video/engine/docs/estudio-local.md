@@ -305,10 +305,27 @@ número de composiciones distintas. Es un aviso, no frena la revisión; se compa
 
 ### Ambición y variedad
 
-El mínimo es NTP; el objetivo es un vídeo que cambie de plano con la idea. `validar` avisa con
+El mínimo es NTP: 14 maquetas en 5:18, cada una con su objeto, su color y su gesto. Un vídeo que vuelve una y otra
+vez a la misma maqueta se ve repetido aunque cada escena tenga acción. Por eso, **antes de escribir las escenas,
+haz el reparto de maquetas**: una fila por idea del guion con el objeto que la cuenta, el gesto que hace, los
+detalles que lo hacen creíble y las escenas donde sale. Pasa a las escenas cuando el reparto cumpla estos mínimos.
+
+| Mínimo por vídeo (versión 2) | Aviso de `validar` si falta |
+| --- | --- |
+| Una maqueta distinta por cada 100 palabras de guion, unos 40 s. Son 8 en un vídeo de 5 min y medio y 13 en uno de 9. | «Variedad · pocas maquetas · 7 de 13» |
+| Ninguna maqueta en más del 30 % de los pasos. | «Variedad · maqueta demasiado repetida · niveles · 31 de 55 pasos» |
+| Acción 3D en al menos el 80 % de los pasos con maqueta. No cuentan los diagramas ni los pasos `still`. | «Variedad · pocos pasos con acción 3D · 41 de 55» |
+| La misma acción desde la misma pose, dos veces como mucho: al explicarla y, si hace falta, en el resumen. Otra etapa (otro `firstPose`) es un gesto nuevo. Lo que mueve una respuesta también cuenta. | «Variedad · acción repetida · obra.firma · 5 veces» |
+
+Los porcentajes se miden desde cuatro pasos con maqueta. Además, al menos la mitad de las maquetas son nuevas o no han salido en los dos vídeos anteriores de la pista. Esto
+no lo mide `validar`: anótalo en la ficha. Las maquetas de la biblioteca sirven para el lugar del caso (`sede`,
+`portal`, `campus`); la idea que se explica merece su propio objeto.
+
+`validar` también mira cada escena. Avisa con
 «Variedad · escena sin acción 3D» cuando una escena explicativa (sin pregunta) no dirige ninguna acción, y en la
-versión 2 con «Variedad · escena con una sola composición» cuando todos sus pasos usan la misma. Son avisos: un
-episodio terminado no debería tener ninguno. Para cada escena:
+versión 2 con «Variedad · escena con una sola composición» cuando todos sus pasos usan la misma. Son avisos y no
+detienen la producción, pero no pases al render con ninguno pendiente: corrige el diseño o explica el motivo en la
+ficha. Para cada escena:
 
 - **Una metáfora por idea, no por vídeo.** Una maqueta por concepto: cambia de maqueta cuando cambia la pregunta que responde la escena. Con `model`
   en el paso, la escena salta de una a otra (en `categoria-arcedo`: las cinco columnas de niveles, el triaje de urgencias
@@ -318,6 +335,12 @@ episodio terminado no debería tener ninguno. Para cada escena:
 - **Alterna composiciones.** `lateral` para las tarjetas y las tablas, `protagonista` para el gesto principal,
   `doble` para comparar dos estados y `diagrama` para una relación de 2 a 5 piezas. Lo que no esté en el canon
   lleva «supuesto» en el rótulo, el detalle o la etiqueta.
+- **Cambia el punto de vista al volver.** Si una maqueta sale otra vez, enséñala desde otro ángulo: repite `model` en
+  el paso y añade `options` con `angle` y `elevation`. Los rótulos anclados y los anillos siguen a la nueva cámara.
+  Cada punto de vista es otra tanda de poses que renderizar, así que reserva el cambio para cuando enseñe algo
+  nuevo, y comprueba en `maquetas` que el objeto importante no queda tapado.
+- **Que la pregunta también se mueva.** Al dar la respuesta, dirige la maqueta con `reveal.motion`: que el gesto
+  demuestre por qué es esa la opción correcta.
 - **Divide las acciones en etapas.** Una acción siempre se reproduce hasta su último fotograma dentro del paso, y las
   palabras de `actionCues` solo se buscan en la toma del paso. Si una acción tiene que pararse a mitad (tres bloques
   encendidos de cinco, la torre aún sin sello), pártela en la maqueta: `escalon` y `vaciar`, `nomina` y `categoria`.
@@ -329,12 +352,35 @@ episodio terminado no debería tener ninguno. Para cada escena:
   lista de la obra). Un anillo sobre el ancla, en la palabra que la dispara, lo hace visible y pasa el control. Los
   saltos de una o dos poses antes de una espera no cuentan.
 
-**Producción en paralelo.** Con varias maquetas nuevas, escribe primero un contrato breve: nombre de cada maqueta,
-acciones con sus intervalos, anclas, cámara y qué escenas las usan. Luego:
+**Detalle de cada maqueta.** Pide esto en el encargo de cada una y compruébalo en `pruebas/` antes de dirigir escenas:
+
+- **Un protagonista claro.** Un objeto grande que se reconoce a 480 px sin leer el rótulo (en NTP, un reloj, un
+  candado, una carta) y ocupa al menos la mitad del ancho de la maqueta. Evita el disco lleno de piezas pequeñas
+  del mismo tamaño.
+- **Tres capas de detalle.** La silueta; las piezas que la explican (puertas, cajones, pantallas, cables, asas); y el
+  acabado (cantos, tornillos, juntas, pilotos, letras grabadas, sombras de contacto).
+- **Contexto con vida.** Dos o tres elementos secundarios del lugar, como personas, mobiliario, plantas o papeles,
+  que no compiten con el protagonista.
+- **Color propio.** Además del azul de la marca, un volumen grande en otro color de la paleta (ámbar, coral, marfil o
+  menta). Dos maquetas seguidas no comparten silueta ni color dominante. El coral sigue significando fallo o alerta.
+- **Tres acciones como mínimo, de gesto completo.** Cada una con preparación, gesto y asiento, y con una reacción
+  en otra pieza: cae la ficha y se enciende el piloto, se abre la puerta y la persona entra. Mueve al menos dos
+  piezas y cambia algo que se vea a 480 px. Una luz que se enciende sola no cuenta como gesto.
+- **Su propia cámara.** `CAMERA` cambia de giro y elevación de una maqueta a otra. No copies la de la anterior. Lo que
+  tenga que mirar a cámara toma el giro de `cfg.get("angle", CAMERA[2])`, para que siga de frente desde otro ángulo.
+- **Etapas para repartir el movimiento.** Cada pose dura un fotograma: una acción de 30 poses pasa en un segundo. Divide
+  cada acción en tres o cuatro etapas que acaben en reposo, para que `actionCues` las reparta por las palabras de la toma.
+- **Un límite de poses.** De 30 a 60 poses por acción y unas 150 por maqueta. El render crece con las poses, así que suma
+  las del reparto antes de encargar nada.
+
+**Producción en paralelo.** Con varias maquetas nuevas, escribe primero un contrato breve a partir del reparto:
+nombre de cada maqueta, protagonista, detalles, color dominante, acciones con sus intervalos, anclas, cámara y qué
+escenas las usan. Luego:
 
 1. Lanza la voz en segundo plano (`subtitulos --episodio`, que encadena voz, alineación y subtítulos; unos 25 s por toma con Norte en CPU). Mientras corre no
    abras Blender: solo texto, código y diseño.
-2. Un subagente por maqueta escribe `maquetas/<nombre>.py` y nada más. El coordinador registra las acciones y anclas
+2. Un subagente por maqueta escribe `maquetas/<nombre>.py` y nada más, en tandas de tres o cuatro. Pásale la lista de
+   detalle de arriba y una maqueta terminada como ejemplo (`triaje` por las personas, aunque su ficha solo mira a la cámara original; `niveles` por los rebotes). El coordinador registra las acciones y anclas
    en `library.json`, añade la maqueta a `PORCELANA` en `test_models.py` y pasa las pruebas.
 3. Un subagente por bloque de escenas escribe su fragmento de diseño con los fotogramas reales de las acciones. El
    coordinador los une en un diseño (`--design`), y otro subagente, de solo lectura, coteja cada rótulo con la

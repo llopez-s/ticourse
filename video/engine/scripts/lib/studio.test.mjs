@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
@@ -409,7 +409,6 @@ test('reveal goes per take in the design and reaches the question; a beat refuse
 });
 
 test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
-  const { readFileSync } = await import('node:fs');
   const { checkScene } = await import('./studio-plan.mjs');
   const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
@@ -442,4 +441,64 @@ test('variety warnings flag explanatory scenes with no 3D action or a single com
   assert.deepEqual(warned([still, moving]), []);
   // Version 1 has no compositions to vary; only the missing action is reported.
   assert.deepEqual(warned([still], 1), ['Variedad · escena sin acción 3D · s1']);
+});
+
+test('episode variety asks for more maquettes, more action and no repeated gesture', async () => {
+  const { episodeVariety } = await import('./studio-plan.mjs');
+  const words = (n) => Array(n).fill('voz').join(' ');
+  const scene = (id, beats, n, extra = {}) => ({ id, art: { model: 'portal', beats }, takes: [{ display: words(n), ...extra }] });
+  const step = (model, motion, more = {}) => ({ at: 'a', big: 'x', model, ...(motion && { motion }), ...more });
+
+  const poor = [
+    scene('s1', [step('niveles', 'nomina'), step('niveles', 'nomina'), step('niveles', 'nomina'), step('niveles')], 300),
+    scene('s2', [step('niveles'), step('triaje', 'clasificar')], 250),
+  ];
+  assert.deepEqual(episodeVariety(poor, 2), [
+    'Variedad · pocas maquetas · 2 de 6',
+    'Variedad · maqueta demasiado repetida · niveles · 5 de 6 pasos',
+    'Variedad · pocos pasos con acción 3D · 4 de 6',
+    'Variedad · acción repetida · niveles.nomina · 3 veces',
+  ]);
+
+  const rich = [
+    scene('s1', [step('portal', 'connect'), step('sede', 'connect'), step('triaje', 'clasificar')], 200),
+    scene('s2', [step('obra', 'firma', { second: { model: 'campus' } }), step('niveles', 'alta')], 250),
+  ];
+  assert.deepEqual(episodeVariety(rich, 2), []);
+  // Diagrams have no maquette and a declared still step is allowed: neither counts as a step without action.
+  const quiet = [step('obra', null, { layout: 'diagrama' }), step('obra', null, { still: true })];
+  assert.deepEqual(episodeVariety([scene('s0', quiet, 10), ...rich], 2), []);
+  // The model carries over from step to step, as in the montage.
+  const carried = [scene('s1', [step('obra', 'firma'), { at: 'a', big: 'x' }, { at: 'a', big: 'x' }, { at: 'a', big: 'x' }], 90)];
+  assert.deepEqual(episodeVariety(carried, 2), [
+    'Variedad · maqueta demasiado repetida · obra · 4 de 4 pasos',
+    'Variedad · pocos pasos con acción 3D · 1 de 4',
+  ]);
+  // An action told in stages moves something new each time; replaying it from the same pose does not.
+  const stages = [60, 80, null].map((firstPose) => step('obra', 'firma', firstPose ? { firstPose } : {}));
+  assert.deepEqual(episodeVariety([scene('s1', stages, 90)], 2), []);
+  const { actions } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
+  const same = [null, actions.obra.firma[0], null].map((firstPose) => step('obra', 'firma', firstPose ? { firstPose } : {}));
+  assert.deepEqual(episodeVariety([scene('s1', same, 90)], 2), ['Variedad · acción repetida · obra.firma · 3 veces']);
+  // An answer shows the maquette in use when the question comes in: one seen and a gesture played, but not a step.
+  const asked = (id, reveal, n) => ({
+    id,
+    art: { model: 'portal', beats: [{ ...step('triaje', 'clasificar'), at: 'a' }, { ...step('obra'), at: 'z', still: true }] },
+    takes: [
+      { display: words(n), cues: [{ id: 'a' }] },
+      { display: 'voz', cues: [{ id: 'q' }], question: { reveal } },
+      { display: 'voz', cues: [{ id: 'z' }] },
+    ],
+  });
+  const ask = (reveal) => ['s1', 's2', 's3'].map((id) => asked(id, reveal, 20));
+  assert.deepEqual(episodeVariety(ask({ motion: 'rasguno' }), 2), [
+    'Variedad · acción repetida · triaje.clasificar · 3 veces',
+    'Variedad · acción repetida · triaje.rasguno · 3 veces',
+  ]);
+  // Without directed movement the maquette still shows, so a lone question counts it.
+  const lone = { id: 's1', art: { model: 'sede', beats: [] }, takes: [{ display: words(90), question: {} }] };
+  assert.deepEqual(episodeVariety([lone], 2), []);
+  assert.deepEqual(episodeVariety([{ ...lone, takes: [{ display: words(190), question: {} }] }], 2), ['Variedad · pocas maquetas · 1 de 2']);
+  // Delivered version 1 designs keep their own rules.
+  assert.deepEqual(episodeVariety(poor, 1), []);
 });
