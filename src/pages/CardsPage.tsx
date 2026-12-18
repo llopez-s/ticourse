@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { buildQueue, isMature, NEW_PER_DAY, reviewHint } from '../lib/srs';
@@ -16,6 +17,11 @@ const GRADE_BTNS: { g: Grade; label: string; cls: string }[] = [
 ];
 
 // A display choice, not progress: local, tiny, never synced.
+function plainKey(event: KeyboardEvent): boolean {
+  return !event.defaultPrevented && !event.repeat && !event.nativeEvent.isComposing
+    && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey;
+}
+
 const EXPLAIN_KEY = 'alertopolis:cards:v1:explain';
 
 export default function CardsPage() {
@@ -44,13 +50,14 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
   const prompt = useRef<HTMLHeadingElement>(null);
   const answer = useRef<HTMLParagraphElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
+  const emptyHeading = useRef<HTMLHeadingElement>(null);
   const wasStudying = useRef(false);
 
   useLayoutEffect(() => {
     if (queue) {
       (revealed ? answer : prompt).current?.focus();
     } else if (wasStudying.current) {
-      startButton.current?.focus();
+      (startButton.current ?? emptyHeading.current)?.focus();
     }
     wasStudying.current = Boolean(queue);
   }, [queue, revealed]);
@@ -145,7 +152,14 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
           <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400">
             Pregunta
           </div>
-          <h1 ref={prompt} tabIndex={-1} lang={trackId === 'opo' ? 'es' : 'en'}
+          <h1 ref={prompt} tabIndex={-1} aria-describedby={!revealed ? 'cards-keyboard' : undefined}
+            aria-keyshortcuts={!revealed ? 'Enter Space' : undefined}
+            onKeyDown={(event) => {
+              if (revealed || !plainKey(event) || (event.key !== 'Enter' && event.key !== ' ')) return;
+              event.preventDefault();
+              setRevealed(true);
+            }}
+            lang={trackId === 'opo' ? 'es' : 'en'}
             className={`scroll-mt-40 break-words text-lg font-medium leading-relaxed text-slate-100 ${
               revealed ? '' : 'min-h-28'
             }`}
@@ -157,7 +171,13 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
               <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
                 Respuesta
               </div>
-              <p ref={answer} tabIndex={-1} lang={trackId === 'opo' ? 'es' : 'en'} className="scroll-mt-40 break-words text-lg font-medium leading-relaxed text-cyan-100">
+              <p ref={answer} tabIndex={-1} aria-describedby="cards-keyboard" aria-keyshortcuts="1 2 3 4"
+                onKeyDown={(event) => {
+                  if (!plainKey(event) || !/^[1-4]$/.test(event.key)) return;
+                  event.preventDefault();
+                  grade(GRADE_BTNS[Number(event.key) - 1].g);
+                }}
+                lang={trackId === 'opo' ? 'es' : 'en'} className="scroll-mt-40 break-words text-lg font-medium leading-relaxed text-cyan-100">
                 {card.back}
               </p>
             </div>
@@ -178,18 +198,22 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
           ) : (
             <fieldset className="mt-6 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
               <legend className="mb-3 text-sm text-slate-300">¿Cómo te ha ido? Elige cuándo volver a repasar.</legend>
-              {GRADE_BTNS.map((b) => (
+              {GRADE_BTNS.map((b, index) => (
                 <button
                   key={b.g}
                   onClick={() => grade(b.g)}
-                  className={`rounded-xl border bg-ink-850 py-2.5 text-sm font-bold transition-colors ${b.cls}`}
+                  className={`min-h-11 rounded-xl border bg-ink-850 py-2.5 text-sm font-bold transition-colors ${b.cls}`}
                 >
-                  {b.label}
+                  {b.label} <kbd aria-hidden="true" className="text-xs opacity-70">{index + 1}</kbd>
                   <span className="block text-xs font-medium">{reviewHint(cs, b.g, today)}</span>
                 </button>
               ))}
             </fieldset>
           )}
+          <p id="cards-keyboard" className="mt-3 text-xs text-slate-400">
+            {revealed ? 'Con el foco en la respuesta, elige una valoración con 1, 2, 3 o 4.'
+              : 'Con el foco en la pregunta, pulsa Intro o Espacio para ver la respuesta.'}
+          </p>
         </div>
         <button
           onClick={() => setQueue(null)}
@@ -251,9 +275,9 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
       ) : (
         <Panel className="text-center">
           <div className="text-3xl">😌</div>
-          <div className="mt-2 font-bold text-slate-100">
+          <h2 ref={emptyHeading} tabIndex={-1} className="mt-2 font-bold text-slate-100">
             Nada pendiente por hoy
-          </div>
+          </h2>
           <p className="mt-1 text-sm text-slate-400">
             Vuelve mañana — la constancia diaria es lo que fija la memoria a
             largo plazo (y tu racha 🔥).
