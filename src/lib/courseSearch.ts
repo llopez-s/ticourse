@@ -108,7 +108,7 @@ function buildIndex(scope: SearchScope): IndexedItem[] {
       kind: 'glossary', key: `${entry.sectionId}-${entry.term}`, title: entry.term,
       section: sectionLabels.get(entry.sectionId) ?? '', to: `/glossary?q=${encodeURIComponent(entry.term)}`,
     }, [
-      indexField(entry.ca ? `${entry.term} ${entry.ca}` : entry.term, 9),
+      indexField([entry.term, entry.ca, ...(entry.aliases ?? [])].filter(Boolean).join(' '), 9),
       indexField(entry.def, 3),
     ], entry.def));
   }

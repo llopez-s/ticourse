@@ -6,7 +6,7 @@ import { useProfileIssue } from '../lib/profileStorage';
 import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
 import { levelInfo, nextRank, rankFor } from '../lib/xp';
-import { buildQueue, NEW_PER_DAY } from '../lib/srs';
+import { countQueue, NEW_PER_DAY } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import { isDone } from '../lib/placement';
 import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/courseProgress';
@@ -26,6 +26,7 @@ function ProfileNotice() {
           ? 'No se puede leer el progreso local. Comprueba los permisos de almacenamiento del navegador.'
           : 'No se ha podido guardar el progreso local. Comprueba el espacio disponible y los permisos del navegador.'}
       {' '}Puedes seguir practicando. Al recargar podrías perder los cambios de esta sesión.
+      {issue === 'unsaved' && <> <Link to="/profile" className="font-semibold underline">Descarga el progreso de esta sesión desde tu perfil</Link>.</>}
     </p>
   );
 }
@@ -56,13 +57,12 @@ export function useCardCounts() {
   const track = useTrackCatalog();
   const today = todayStr();
   const newUsed = day.date === today ? day.newCards : 0;
-  const q = buildQueue(
+  return countQueue(
     srs,
     track.flashcardIds,
     today,
     NEW_PER_DAY - newUsed,
   );
-  return { due: q.due.length, fresh: q.fresh.length };
 }
 
 const navLink = ({ isActive }: { isActive: boolean }) =>

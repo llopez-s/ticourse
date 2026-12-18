@@ -1,6 +1,13 @@
 import type { CardState, Grade } from './types';
 import { addDays } from './util';
 
+function nextInterval(cs: CardState | undefined, grade: Grade): number {
+  if (grade === 0) return 0;
+  if (!cs || cs.reps === 0) return grade === 5 ? 3 : 1;
+  const mult = grade === 3 ? 1.2 : grade === 4 ? cs.ease : cs.ease * 1.3;
+  return Math.max(cs.interval + 1, Math.round(cs.interval * mult));
+}
+
 /**
  * Simplified SM-2 spaced repetition.
  * Grades: 0 = Again, 3 = Hard, 4 = Good, 5 = Easy.
@@ -23,12 +30,7 @@ export function review(
     return c;
   }
 
-  if (c.reps === 0) {
-    c.interval = grade === 5 ? 3 : 1;
-  } else {
-    const mult = grade === 3 ? 1.2 : grade === 4 ? c.ease : c.ease * 1.3;
-    c.interval = Math.max(c.interval + 1, Math.round(c.interval * mult));
-  }
+  c.interval = nextInterval(c, grade);
   if (grade === 3) c.ease = Math.max(1.3, c.ease - 0.15);
   if (grade === 5) c.ease = Math.min(3.0, c.ease + 0.1);
   c.reps += 1;
@@ -37,8 +39,8 @@ export function review(
 }
 
 /** Preview the same interval that gradeCard will save. */
-export function reviewHint(cs: CardState | undefined, grade: Grade, today: string): string {
-  const { interval } = review(cs, grade, today);
+export function reviewHint(cs: CardState | undefined, grade: Grade, _today: string): string {
+  const interval = nextInterval(cs, grade);
   if (interval === 0) return 'esta sesión';
   return interval === 1 ? 'mañana' : `en ${interval} días`;
 }
@@ -61,11 +63,38 @@ export function buildQueue(
   today: string,
   newRemaining: number,
 ): Queue {
-  const due = allIds
-    .filter((id) => srs[id] && srs[id].due <= today)
-    .sort((a, b) => (srs[a].due.localeCompare(srs[b].due)));
-  const fresh = allIds
-    .filter((id) => !srs[id])
-    .slice(0, Math.max(0, newRemaining));
+  const due: string[] = [];
+  const fresh: string[] = [];
+  const limit = Math.max(0, Math.trunc(newRemaining));
+  for (const id of allIds) {
+    const card = srs[id];
+    if (card) {
+      if (card.due <= today) due.push(id);
+    } else if (fresh.length < limit) {
+      fresh.push(id);
+    }
+  }
+  due.sort((a, b) => srs[a].due.localeCompare(srs[b].due));
+  return { due, fresh };
+}
+
+/** Badge counts do not need the review queue's arrays or its due-date sort. */
+export function countQueue(
+  srs: Record<string, CardState>,
+  allIds: string[],
+  today: string,
+  newRemaining: number,
+): { due: number; fresh: number } {
+  let due = 0;
+  let fresh = 0;
+  const freshLimit = Math.trunc(Math.max(0, newRemaining));
+  for (const id of allIds) {
+    const card = srs[id];
+    if (card) {
+      if (card.due <= today) due++;
+    } else if (fresh < freshLimit) {
+      fresh++;
+    }
+  }
   return { due, fresh };
 }

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { saveProfileBackup } from './profileBackup';
 import { profileStorage } from './profileStorage';
 import { persist } from 'zustand/middleware';
 import { useSyncStore } from './syncStore';
@@ -123,6 +124,38 @@ export interface Store extends ProgressSnapshot {
   gradeCard: (id: string, grade: Grade) => void;
   resetAll: () => void;
   _check: () => void;
+}
+
+// Share the persisted allowlist with the explicit, offline profile export.
+const profileState = (s: Store) => ({
+  resetGeneration: s.resetGeneration,
+  track: s.track,
+  xp: s.xp,
+  streak: s.streak,
+  activity: s.activity,
+  lessons: s.lessons,
+  quizBest: s.quizBest,
+  labs: s.labs,
+  bosses: s.bosses,
+  exams: s.exams,
+  srs: s.srs,
+  calibration: s.calibration,
+  totals: s.totals,
+  achievements: s.achievements,
+  exempt: s.exempt,
+  placement: s.placement,
+  practical: s.practical,
+  supuestos: s.supuestos,
+  day: s.day,
+});
+
+export function serializeCurrentProfile(): string {
+  return JSON.stringify({ version: PROGRESS_VERSION, state: profileState(useStore.getState()) }, null, 2);
+}
+
+export function restoreFreshProfile(raw: string): void {
+  const { code, status } = useSyncStore.getState();
+  saveProfileBackup(window.localStorage, profileState(useStore.getState()), !code && status === 'off', raw);
 }
 
 export const useStore = create<Store>()(
@@ -519,27 +552,7 @@ export const useStore = create<Store>()(
       version: PROGRESS_VERSION,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version) as Store,
-      partialize: (s) => ({
-        resetGeneration: s.resetGeneration,
-        track: s.track,
-        xp: s.xp,
-        streak: s.streak,
-        activity: s.activity,
-        lessons: s.lessons,
-        quizBest: s.quizBest,
-        labs: s.labs,
-        bosses: s.bosses,
-        exams: s.exams,
-        srs: s.srs,
-        calibration: s.calibration,
-        totals: s.totals,
-        achievements: s.achievements,
-        exempt: s.exempt,
-        placement: s.placement,
-        practical: s.practical,
-        supuestos: s.supuestos,
-        day: s.day,
-      }),
+      partialize: profileState,
     },
   ),
 );
