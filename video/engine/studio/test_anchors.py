@@ -242,10 +242,10 @@ class PinRingTests(unittest.TestCase):
     def test_stroke_is_a_three_pixel_image_that_meets_the_anchor_at_every_frame(self):
         b, i = self.board()
         b.push(i, 0, 900, focus=(1000, 900))  # far from the anchor, so the anchor really moves
-        b.pin(i, [100, 100], "DIST1", "DIST1", 20, 600)
-        moved = {screen([100, 100], b.items[i], f) for f in (30, 300, 590)}
+        b.pin(i, [100, 300], "DIST1", "DIST1", 20, 600)  # below the header row (PIN_TOP)
+        moved = {screen([100, 300], b.items[i], f) for f in (30, 300, 590)}
         self.assertGreater(max(p[0] for p in moved) - min(p[0] for p in moved), 5)
-        label, stroke = self.follows(b, i, [100, 100], 20, 600)
+        label, stroke = self.follows(b, i, [100, 300], 20, 600)
         with Image.open(self.art.media[stroke["path"]]) as image:
             self.assertEqual(min(image.size), 3)
         # A linear push is mirrored with a few keys, not one per frame.
@@ -299,16 +299,31 @@ class PinRingTests(unittest.TestCase):
         self.assertEqual(str(caught.exception), "Sin sitio para el rótulo · DIST2")
 
     def test_pin_avoids_blocked_rectangles(self):
-        b, i = self.board()
+        low = (964, 300, 1826, 880)  # room above the model, under the header row, for the second side
+        b, i = self.board(low)
         b.pin(i, [400, 400], "DIST1", "Distribución uno", 20, 400)
         free = next(r for r in self.pins(b) if r["kind"] == "text")["box"]
-        c, j = self.board()
+        c, j = self.board(low)
         with self.assertRaisesRegex(ValueError, "Sin sitio para el rótulo"):
             c.pin(j, [400, 400], "DIST1", "Distribución uno", 20, 400, None, [[0, 0, 1920, 1080]])
-        d, k = self.board()
+        d, k = self.board(low)
         d.pin(k, [400, 400], "DIST1", "Distribución uno", 20, 400, None, [free])
         moved = next(r for r in self.pins(d) if r["kind"] == "text")["box"]
         self.assertFalse(overlaps(moved, free))
+
+    def test_pin_keeps_a_margin_from_other_text(self):
+        low = (964, 300, 1826, 880)
+        b, i = self.board(low)
+        b.pin(i, [400, 400], "DIST1", "Distribución uno", 20, 400)
+        alone = next(r for r in self.pins(b) if r["kind"] == "text")["box"]
+        d, k = self.board(low)
+        d.text(0, 900, alone[0], alone[3] + 30, "Otra idea", 40, 600)
+        other = d.items[-1]["box"]
+        self.assertTrue(0 < other[1] - alone[3] < 24, other)  # without the margin the pin would sit right there
+        d.pin(k, [400, 400], "DIST1", "Distribución uno", 20, 400)
+        label = next(r for r in self.pins(d) if r["kind"] == "text")["box"]
+        grown = [label[0] - 23, label[1] - 23, label[2] + 23, label[3] + 23]
+        self.assertFalse(overlaps(grown, other))
 
     def test_ring_runs_12_to_15_frames_once(self):
         b, i = self.board()
@@ -419,7 +434,7 @@ class SceneAnchorTests(unittest.TestCase):
         assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
         with self.assertRaises(ValueError) as caught:
             self.score(beats, assets, poses=True)
-        self.assertEqual(str(caught.exception), "Palabra sin marca en el paso · hora")
+        self.assertEqual(str(caught.exception), "Palabra sin marca en el paso · hora · paso «Una idea»")
 
     def test_traveller_ring_is_drawn_once_at_the_arrival_frame(self):
         from test_default_motion import ANCHORED, BASE, SPOKEN, spoken_clock, trip
@@ -442,7 +457,7 @@ class SceneAnchorTests(unittest.TestCase):
         assets = {"network": {"clips": {"single": [1, 38]}, "anchors": {"DIST1": [300, 400]}}}
         with self.assertRaises(ValueError) as caught:
             self.score(beats, assets)
-        self.assertEqual(str(caught.exception), "Ancla desconocida · CPD")
+        self.assertEqual(str(caught.exception), "Ancla desconocida · CPD · paso «Una idea» (c1)")
 
 
 if __name__ == "__main__":

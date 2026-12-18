@@ -198,6 +198,20 @@ export function checkScene({ id, art, takes }, version = 1) {
   }
 }
 
+// Variety is advice, not a gate: an explanatory scene with no 3D action, or that never changes composition in a
+// version 2 design, reads as a static slide. Questions are left out, since their panel covers the scene.
+export function varietyWarnings(scenes, version = 1) {
+  const out = [];
+  for (const scene of scenes) {
+    const beats = scene.art?.beats ?? [];
+    if (!beats.length || scene.takes.some((t) => t.question)) continue;
+    if (!beats.some((b) => b.motion)) out.push('Variedad · escena sin acción 3D · ' + scene.id);
+    if (version >= 2 && new Set(beats.map((b) => b.layout ?? 'lateral')).size < 2)
+      out.push('Variedad · escena con una sola composición · ' + scene.id);
+  }
+  return out;
+}
+
 // Generated locally by preparar. Source wording and identifiers stay together.
 export function directionSheet(plan) {
   const clean = (val) =>

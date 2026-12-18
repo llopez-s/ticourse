@@ -150,6 +150,10 @@ def stills(inactive, movement, minimum=45):
             start = i + 1
     for begin, end, label in movement:
         duration = end - begin
+        if duration < 3:
+            # A one- or two-pose nudge before a hold (an action cue that waits on its first poses) may change
+            # no visible pixel at 480 px; it is not an action the viewer is meant to see.
+            continue
         actual = sum(not quiet for quiet in inactive[begin:end])
         require(actual >= max(1, duration // 4), f"Acción congelada · {label} · f{begin}")
     return result

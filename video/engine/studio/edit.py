@@ -50,9 +50,9 @@ def sources(score):
 
 
 def visual_key(score, media, revision, preview):
-    return key(
-        [score["duration"], score["items"], [[rel, media[rel]] for rel in sources(score)], revision, preview]
-    )
+    # poseExtents only feeds the layout check: it draws nothing, so it must not change what is cached.
+    items = [{k: v for k, v in item.items() if k != "poseExtents"} for item in score["items"]]
+    return key([score["duration"], items, [[rel, media[rel]] for rel in sources(score)], revision, preview])
 
 
 def common(job, root, action, preview=False):

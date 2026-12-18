@@ -166,6 +166,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   con una función didáctica. Sigue un mismo objeto o señal. Por ejemplo, la carta enseña qué reloj marca
   cada instante. Anima la geometría y la cámara en Blender. Dibuja fórmulas, flechas, rótulos y datos
   técnicos en capas independientes. Revisa cada signo y unidad. Evita láminas estáticas con zoom constante.
+- **Variedad.** Cada escena explicativa dirige al menos una acción 3D y, en la versión 2, usa más de una composición; `validar`
+  avisa si no. Cambia de maqueta cuando cambia la idea y marca como imagen lo que no es el caso. Con maquetas
+  nuevas, trabaja en paralelo desde un contrato: voz en segundo plano, un subagente por maqueta y por bloque de
+  escenas, y una revisión de exactitud de los rótulos (ver [Ambición y variedad](estudio-local.md#ambición-y-variedad)).
 - **Lectura.** Mantén la identidad de Alertópolis, azul noche, títulos claros, cian y ámbar con significado
   estable. Acompaña el color con texto o forma. Usa Inter y monoespaciada para cifras. A 1920 × 1080,
   respeta 32 px mínimos en el texto necesario tras escalar, 48–60 px en los datos clave y la banda
