@@ -13,15 +13,22 @@ export type ExamScope = Pick<TrackMeta, 'name' | 'id' | 'exam' | 'examBank' | 'd
 export function planScope(t: ExamScope, n: number) {
   // Optional sections (the SY0-801 novelties) have their own quizzes but sit
   // outside the exam the track prepares for, so they never reach the mock.
-  const quiz = t.modules
-    .filter((m) => !isOptionalSection(m.sectionId))
-    .flatMap((m) => m.quiz);
-  const bank = t.examBank ?? [];
+  const quiz = new Map<string, Question[]>();
+  const bank = new Map<string, Question[]>();
+  const add = (index: Map<string, Question[]>, q: Question) => {
+    const group = index.get(q.domain);
+    if (group) group.push(q);
+    else index.set(q.domain, [q]);
+  };
+  for (const m of t.modules) {
+    if (!isOptionalSection(m.sectionId)) for (const q of m.quiz) add(quiz, q);
+  }
+  for (const q of t.examBank ?? []) add(bank, q);
   const pools = t.domains
     .map((d) => ({
       d,
-      bank: bank.filter((q) => q.domain === d),
-      quiz: quiz.filter((q) => q.domain === d),
+      bank: bank.get(d) ?? [],
+      quiz: quiz.get(d) ?? [],
     }))
     .map((p) => ({ ...p, capacity: p.bank.length + (t.quizCounts?.[p.d] ?? p.quiz.length) }))
     .filter((p) => p.capacity > 0);
