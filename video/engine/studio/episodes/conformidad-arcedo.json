@@ -25,7 +25,12 @@
       "emocion": "calidez"
     },
     "s02-05": {
-      "emocion": "alegria"
+      "emocion": "alegria",
+      "captionBreaks": [
+        "Viene una entidad de fuera,\naudita el sistema",
+        "y, si todo cuadra, lo certifica.",
+        "Y entonces el distintivo\nlo firma esa entidad."
+      ]
     },
     "s03-01": {
       "reveal": {
@@ -80,6 +85,15 @@
     },
     "s08-04": {
       "emocion": "calidez"
+    },
+    "s06-07": {
+      "captionBreaks": [
+        "Y a la agencia se avisa\nsea cual sea el nivel del incidente.",
+        "Cuanto antes y, si se puede,\nantes de que pasen setenta y dos horas."
+      ]
+    },
+    "s06-02": {
+      "seed": 20261218
     }
   },
   "scenes": {
@@ -109,7 +123,7 @@
           "at": "payroll",
           "style": "warning",
           "big": "Las nóminas no pueden llevarlo",
-          "detail": "Categoría MEDIA · certificación pendiente de auditoría",
+          "detail": "El mismo Consorcio, otro sistema",
           "motion": "rechaza",
           "actionCues": {
             "47": "nóminas",
@@ -484,7 +498,7 @@
           "at": "change",
           "model": "inspeccion",
           "layout": "doble",
-          "big": "Si puede afectar a las medidas, auditoría extraordinaria",
+          "big": "Si puede afectar a las medidas de seguridad",
           "detail": "Cambio en el sistema",
           "second": {
             "model": "chequeo",
@@ -504,7 +518,7 @@
           "model": "inspeccion",
           "style": "closing",
           "big": "Modificación sustancial",
-          "detail": "Puede repercutir en las medidas de seguridad requeridas",
+          "detail": "Obliga a una auditoría extraordinaria",
           "rings": [
             {
               "anchor": "modulo",
@@ -584,7 +598,7 @@
           "layout": "protagonista",
           "style": "warning",
           "big": "Un ataque tumba la web",
-          "detail": "Y detrás, un acceso a datos del personal",
+          "detail": "Y no es lo único",
           "motion": "ataque",
           "actionCues": {
             "1": "ataque",
@@ -714,14 +728,26 @@
           "model": "avisos",
           "style": "closing",
           "big": "A la AEPD, sea cual sea el nivel",
-          "detail": "72 h desde que hay constancia, salvo riesgo improbable",
+          "detail": "Salvo que el riesgo sea improbable",
           "motion": "agencia",
           "actionCues": {
             "101": "cual",
-            "111": "nivel",
+            "111": "nivel"
+          }
+        },
+        {
+          "at": "any",
+          "model": "avisos",
+          "style": "closing",
+          "big": "A la AEPD, sea cual sea el nivel",
+          "detail": "72 h desde que hay constancia, salvo riesgo improbable",
+          "motion": "agencia",
+          "actionCues": {
             "127": "antes",
             "136": "setenta"
-          }
+          },
+          "word": "cuanto",
+          "firstPose": 127
         },
         {
           "at": "home",
