@@ -25,6 +25,7 @@ AFTER_STEP, AFTER_SLIDE = 45, 10  # R22: stagger of the `after` panel entries, a
 REVEAL_DELAY = 12  # the model slides in first; what the answer shows starts after it
 PIN_GAP = 24  # clear space between a label and the opaque part of the model
 PIN_SLIDE, PIN_EXIT, PIN_STROKE = 10, 7, 3
+PIN_TEXT_GAP = 24  # clear space between a pin label and any other text: touching, they read as one line
 RING_FRAMES, RING_SIZE = 14, 140
 
 # Version 2 compositions (spec §4). `diagrama` goes with `style: "diagram"` (spec §6).
@@ -137,17 +138,24 @@ def check_motion(scene):
                     raise ValueError(f"La maqueta tapa un rótulo · {text['text']}")
 
 
+# Pins stay clear of the header row (brand and chapter title, centred at y 75): one just under it reads as a
+# second line of the header.
+PIN_TOP = 120
+
+
 def covers(row, text, waive=False):
     """True if the model's opaque box meets the label on some frame. With `waive` (a strip that changes place)
     only frames where the label is fully visible count: a label entering or leaving (alpha below 1) may be
     crossed by the model while it moves."""
     x, y, u, v = text["box"]
+    per, poses = row.get("poseExtents") or {}, row.get("frames") or []
     for f in range(max(row["a"], text["a"]), min(row["b"], text["b"])):
         tx, ty, _, alpha = sample(text, f)
         if waive and alpha < 1:
             continue
         dx, dy = tx - text["x"], ty - text["y"]
-        if overlaps(screen_box(row["extent"], [sample(row, f)[:3]]), [x + dx, y + dy, u + dx, v + dy]):
+        extent = per.get(str(poses[min(f - row["a"], len(poses) - 1)]), row["extent"]) if poses else row["extent"]
+        if overlaps(screen_box(extent, [sample(row, f)[:3]]), [x + dx, y + dy, u + dx, v + dy]):
             return True
     return False
 
@@ -662,9 +670,11 @@ class Board:
                 start = at_rest[0]
                 first = [start[0], start[1] + enter, start[2], start[3] + enter]  # where the slide begins
                 inside = all(
-                    40 <= m[0] and m[2] <= 1880 and 24 <= m[1] and m[3] <= 870 for m in [first, *at_rest]
+                    40 <= m[0] and m[2] <= 1880 and PIN_TOP <= m[1] and m[3] <= 870 for m in [first, *at_rest]
                 )
-                clear = not any(overlaps(m, o) for m in at_rest for o in [*others, *solid, *blocked])
+                near = [[o[0] - PIN_TEXT_GAP, o[1] - PIN_TEXT_GAP, o[2] + PIN_TEXT_GAP, o[3] + PIN_TEXT_GAP]
+                        for o in others]  # fmt: skip
+                clear = not any(overlaps(m, o) for m in at_rest for o in [*near, *solid, *blocked])
                 clear = clear and not any(overlaps(first, o) for o in others)
                 # The stroke may cross the model, never a label (a headline above, a detail below).
                 lx0, ly0, lx1, ly1 = line
@@ -1453,8 +1463,16 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
         if extent:
             keys = row.get("keys") or []
             row["box"] = screen_box(extent, [(row["x"], row["y"], row["scale"])] + [k[1:4] for k in keys])
-            # The box is a union over the strip; check_motion refines it per frame with the extent.
+            # The box is a union over the strip; check_motion refines it per frame with the extent of the pose
+            # shown then, so a strip whose other actions reach further (a seal that hops, cards that enter) is
+            # not blamed for them in a composition where it only shows its quieter poses.
             row["extent"] = [list(extent[0]), list(extent[1])]
+            if pose_box is not None and row.get("frames"):
+                row["poseExtents"] = {
+                    str(f): [list(e[0]), list(e[1])]
+                    for f in set(row["frames"])
+                    for e in [pose_extent(row["id"], [f], pose_box)]
+                }
     return blocked
 
 
@@ -1707,35 +1725,42 @@ def anchored(board, directed, assets):
         return anchors[name], late_pose(assets[row["id"]].get("name", row["id"]), name)
 
     for d in directed:
-        data, a, b = d["data"], d["a"], d["b"]
-        accent = AMBER if data.get("style") == "warning" else CYAN
-        explicit = set()
-        for pin in data.get("pins", []):
-            at = d["when"](pin)
-            require(a <= at < b, "Palabra fuera del paso · " + str(pin.get("word")))
-            i, row = strip_at(at, pin["anchor"], d.get("strip"))
-            px, late = anchor_of(row, pin["anchor"])
-            board.pin(i, px, pin["anchor"], pin["text"], at, b, late, d.get("avoid", ()))
-        for ring in data.get("rings", []):
-            at = d["when"](ring)
-            require(a <= at < b, "Palabra fuera del paso · " + str(ring.get("word")))
-            i, row = strip_at(at, ring["anchor"], d.get("strip"))
-            px, late = anchor_of(row, ring["anchor"])
-            explicit.add(ring["anchor"])
-            board.ring(i, px, ring["anchor"], at, late, accent)
-        motion = data.get("motion")
-        if motion and not data.get("still") and motion not in explicit:
-            hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= d["frm"] < r["b"]]
-            own = d.get("strip")
-            if own in hit:
-                hit = [own]
-            if hit and motion in (assets[board.items[hit[0]]["id"]].get("anchors") or {}):
-                row = board.items[hit[0]]
-                px, late = anchor_of(row, motion)
-                at = d["frm"]
-                # No room before the strip ends, off stage, or the part not whole yet: the engine does not guess.
-                if at + RING_FRAMES <= row["b"] and board.visible(row, late, at, at + RING_FRAMES) and board.ring_fits(row, px, at):
-                    board.ring(hit[0], px, motion, at, late, accent)
+        try:
+            data, a, b = d["data"], d["a"], d["b"]
+            accent = AMBER if data.get("style") == "warning" else CYAN
+            explicit = set()
+            for pin in data.get("pins", []):
+                at = d["when"](pin)
+                require(a <= at < b, "Palabra fuera del paso · " + str(pin.get("word")))
+                i, row = strip_at(at, pin["anchor"], d.get("strip"))
+                px, late = anchor_of(row, pin["anchor"])
+                board.pin(i, px, pin["anchor"], pin["text"], at, b, late, d.get("avoid", ()))
+            for ring in data.get("rings", []):
+                at = d["when"](ring)
+                require(a <= at < b, "Palabra fuera del paso · " + str(ring.get("word")))
+                i, row = strip_at(at, ring["anchor"], d.get("strip"))
+                px, late = anchor_of(row, ring["anchor"])
+                explicit.add(ring["anchor"])
+                board.ring(i, px, ring["anchor"], at, late, accent)
+            motion = data.get("motion")
+            if motion and not data.get("still") and motion not in explicit:
+                hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= d["frm"] < r["b"]]
+                own = d.get("strip")
+                if own in hit:
+                    hit = [own]
+                if hit and motion in (assets[board.items[hit[0]]["id"]].get("anchors") or {}):
+                    row = board.items[hit[0]]
+                    px, late = anchor_of(row, motion)
+                    at = d["frm"]
+                    # No room before the strip ends, off stage, or the part not whole yet: the engine does not guess.
+                    if at + RING_FRAMES <= row["b"] and board.visible(row, late, at, at + RING_FRAMES) and board.ring_fits(row, px, at):
+                        board.ring(hit[0], px, motion, at, late, accent)
+        except ValueError as error:
+            # Name the beat: «Sin sitio para el rótulo · torre» alone does not say which beat failed.
+            at = d["data"].get("at")
+            big = d["data"].get("big")
+            where = f"paso «{big}»" if big else "respuesta"  # a reveal has no headline of its own
+            raise ValueError(f"{error} · {where}" + (f" ({at})" if at else "")) from error
 
 
 def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=False):
@@ -2042,7 +2067,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
         return validate(board.data)
     except ValueError as error:
         if "quieta" not in str(error):
-            raise
+            # The checks run per scene; say which one, since the same label text can appear in several.
+            raise ValueError(str(error) if "escena " in str(error) else f"{error} · escena {uid}") from error
         # Name the scene and the beats of each still span; with a blocked push, say why it could not move.
         gaps = stillness(board.data)["gaps"]
         asked = board.data["questions"]

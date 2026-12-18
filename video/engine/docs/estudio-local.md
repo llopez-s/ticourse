@@ -153,7 +153,10 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   La fórmula admite `top`, `bottom`, `result`, `conversion`, `resultAt`. En `sync` enlaza `top`,
   `bottom`, `line`, `detail`, `conversion`, `step1` y `step2` con sus palabras de entrada.
 - `model` selecciona una acción física en [models.py](../studio/models.py). `portal` y `network` tienen
-  `connect`. `lift` usa `up`, `fault` y `recover`. `switches` anima `lever`. El plano puede cambiar de
+  `connect`. `lift` usa `up`, `fault` y `recover`. `switches` anima `lever`. Las acciones de cada maqueta
+  están en [library.json](../studio/library.json): por ejemplo, `triaje` (`clasificar`, `rasguno`, `reclasificar`),
+  `niveles` (cinco dimensiones con sus niveles y la torre de la categoría) y `obra` (encargo, firma, levanta,
+  corrige: quien encarga, quien decide y quien construye). El plano puede cambiar de
   maqueta en un paso. `firstPose` elige el inicio y `actionCues` ordena esperas antes de poses concretas.
   Se conserva cada fotograma en movimiento. El motor se detiene si falta tiempo para completar la acción.
 - `options` permite ajustar `width`, `angle`, `elevation` y `scale` de la maqueta. `network`, `switches` y `balanceo`
@@ -276,7 +279,7 @@ Vocabulario nuevo. Todos los campos son del paso (`beats[]`) salvo `version` y `
 | `layout` | Composición del paso: `lateral` (la de siempre, por omisión), `protagonista` (maqueta grande con titular y detalle), `doble` (dos maquetas con su rótulo) o `diagrama` (con `style: "diagram"`, ver `diagram`). Un valor desconocido falla con «Composición desconocida». Fuera de `lateral` solo valen los estilos `normal`, `warning` y `closing`, sin `comparison` ni `conversion` («Estilo solo en lateral»), y las tarjetas de examen solo van en `lateral`. Al cambiar de composición con la misma maqueta, la tira se mueve 12 fotogramas con suavizado; si cambia la maqueta, se mantiene el fundido de 6. Un tramo más corto que ese movimiento falla con «Composición demasiado breve para el cambio». |
 | `protagonista` | La maqueta se coloca entre 250 y 770 de alto, con la mayor escala que cabe (nunca más de 1,0): se reduce la maqueta, nunca el texto. El titular (`big`, 52 px) va en la franja 190-250 y el detalle (`detail`, 44 px) en 780-850. |
 | `doble` y `second` | Dos maquetas, la primera a la izquierda y la segunda a la derecha, cada una con su rótulo de 44 px debajo: `detail` para la primera y `second.label` para la segunda. `second` es `{"model", "options", "pose", "label"}`; sin `model` usa otra pose de la maqueta del paso. Si falta un rótulo, falla con «Falta el rótulo de cada maqueta · doble». La segunda maqueta tiene una pose fija y no se acerca. |
-| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
+| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, por debajo de la cabecera (y ≥ 120) y a 24 px como mínimo de cualquier otro texto (pegados, se leen como una sola frase), en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
 | `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre el ancla durante 14 fotogramas y desaparece. Si el nombre de la acción (`motion`) coincide con el de un ancla, el anillo se añade solo al empezar la acción. Sin sitio, «Sin sitio para el anillo · ancla». |
 | `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. |
 | `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?: "packet"\|"envelope", "word"}`; cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `detail`, `motion`, `second`, `focus`, `comparison`, `conversion` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
@@ -299,6 +302,50 @@ La **quietud** de la escena se mide dos veces. El validador del montaje falla si
 medida sobre el vídeo terminado: porcentaje quieto, tramo más largo, banda de tiempo y hoja de contactos, con el
 número de composiciones distintas. Es un aviso, no frena la revisión; se compara con NTP (43 %, 14,3 s) y campus
 (94 %, 23,2 s).
+
+### Ambición y variedad
+
+El mínimo es NTP; el objetivo es un vídeo que cambie de plano con la idea. `validar` avisa con
+«Variedad · escena sin acción 3D» cuando una escena explicativa (sin pregunta) no dirige ninguna acción, y en la
+versión 2 con «Variedad · escena con una sola composición» cuando todos sus pasos usan la misma. Son avisos: un
+episodio terminado no debería tener ninguno. Para cada escena:
+
+- **Una metáfora por idea, no por vídeo.** Una maqueta por concepto: cambia de maqueta cuando cambia la pregunta que responde la escena. Con `model`
+  en el paso, la escena salta de una a otra (en `categoria-arcedo`: las cinco columnas de niveles, el triaje de urgencias
+  para «el síntoma más grave», la obra para «quién valora, quién decide, quién construye»). Toda imagen que no sea el
+  caso lo dice en pantalla («imagen · no es el Consorcio»), y un dato del caso dentro de esa imagen lo nombra en el
+  detalle («imagen · en el Consorcio, la Unidad de Seguridad»).
+- **Alterna composiciones.** `lateral` para las tarjetas y las tablas, `protagonista` para el gesto principal,
+  `doble` para comparar dos estados y `diagrama` para una relación de 2 a 5 piezas. Lo que no esté en el canon
+  lleva «supuesto» en el rótulo, el detalle o la etiqueta.
+- **Divide las acciones en etapas.** Una acción siempre se reproduce hasta su último fotograma dentro del paso, y las
+  palabras de `actionCues` solo se buscan en la toma del paso. Si una acción tiene que pararse a mitad (tres bloques
+  encendidos de cinco, la torre aún sin sello), pártela en la maqueta: `escalon` y `vaciar`, `nomina` y `categoria`.
+  Pídelo al escribir la maqueta, no después.
+- **Detalles legibles a 480 px.** Un objeto que explica algo ocupa al menos 1/20 del ancho del cuadro; un sello, una
+  ficha o un piloto pequeño necesitan un anillo o un rótulo para leerse.
+  El control final lo comprueba: una acción de tres poses o más que no cambia nada visible a 480 px falla con
+  «Acción congelada · maqueta · f<fotograma>» al final del render (en `categoria-arcedo`, una línea tachada en la
+  lista de la obra). Un anillo sobre el ancla, en la palabra que la dispara, lo hace visible y pasa el control. Los
+  saltos de una o dos poses antes de una espera no cuentan.
+
+**Producción en paralelo.** Con varias maquetas nuevas, escribe primero un contrato breve: nombre de cada maqueta,
+acciones con sus intervalos, anclas, cámara y qué escenas las usan. Luego:
+
+1. Lanza la voz en segundo plano (`subtitulos --episodio`, que encadena voz, alineación y subtítulos; unos 25 s por toma con Norte en CPU). Mientras corre no
+   abras Blender: solo texto, código y diseño.
+2. Un subagente por maqueta escribe `maquetas/<nombre>.py` y nada más. El coordinador registra las acciones y anclas
+   en `library.json`, añade la maqueta a `PORCELANA` en `test_models.py` y pasa las pruebas.
+3. Un subagente por bloque de escenas escribe su fragmento de diseño con los fotogramas reales de las acciones. El
+   coordinador los une en un diseño (`--design`), y otro subagente, de solo lectura, coteja cada rótulo con la
+   lección, las fuentes y el canon.
+4. Cuando termina la voz, prueba cada maqueta con `maquetas --ensayo maq-<nombre>` y examina `pruebas/`.
+5. Itera `montar --episodio --design <archivo>` (unos 6 s por pase cuando las poses están en caché). Los errores
+   nombran el paso y la escena: «Sin sitio para el rótulo · torre · paso «Titular del paso» (inicio)». Corrige el rótulo o el
+   ancla que se nombran y repite hasta que pase; después `bocetos`, `previa` y el piloto.
+
+El error «La maqueta tapa un rótulo» se calcula con la extensión de la pose visible en cada fotograma, no con la
+unión de toda la tira. Así, una acción que se extiende en otro paso no bloquea este.
 
 ## 4. Producir y revisar
 

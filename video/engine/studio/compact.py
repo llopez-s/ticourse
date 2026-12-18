@@ -94,7 +94,7 @@ def identity(score, frame, media, rev):
     for row in score["items"]:
         if not row["a"] <= frame < row["b"]:
             continue
-        skip = ("a", "b", "name", "frames", "role", "paper", "box", "linear")  # keys: sampled below
+        skip = ("a", "b", "name", "frames", "role", "paper", "box", "linear", "poseExtents")  # keys: sampled below
         data = {k: v for k, v in row.items() if k not in skip}
         if row["kind"] == "model":
             frames = row["frames"]

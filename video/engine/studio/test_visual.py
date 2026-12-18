@@ -248,6 +248,12 @@ class ScoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "congelada"):
             stills(frozen, [(10, 58, "modelo")])
 
+    def test_freeze_check_skips_a_one_pose_nudge_before_a_hold(self):
+        frozen = [False] * 10 + [True] * 48
+        self.assertEqual(stills(frozen, [(20, 21, "empujón"), (30, 32, "dos poses")]), [[10, 58]])
+        with self.assertRaisesRegex(ValueError, "congelada"):
+            stills(frozen, [(20, 23, "tres poses")])
+
     @unittest.skipUnless(shutil.which(os.environ.get("FFMPEG", "ffmpeg")), "Se requiere FFmpeg")
     def test_limited_luma_expansion_is_independent_of_chroma(self):
         # The same Y plane must not be rematrixed when its blue chroma changes.

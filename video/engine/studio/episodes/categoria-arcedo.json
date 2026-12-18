@@ -1,0 +1,1646 @@
+{
+  "version": 2,
+  "slug": "categoria-arcedo",
+  "title": "Categorizar un sistema en el ENS: dimensiones, niveles y quién decide",
+  "shortTitle": "Categorizar un sistema en el ENS",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s04-01",
+    "s04-02",
+    "s04-03",
+    "s05-01",
+    "s05-02",
+    "s05-03",
+    "s05-04",
+    "s05-05",
+    "s05-06",
+    "s05-07",
+    "s05-08"
+  ],
+  "takes": {
+    "s04-01": {
+      "reveal": {
+        "motion": "fault",
+        "rings": [
+          {
+            "anchor": "DIST2",
+            "word": "mermadas"
+          }
+        ]
+      }
+    },
+    "s06-01": {
+      "reveal": {
+        "motion": "web",
+        "pins": [
+          {
+            "anchor": "basica",
+            "text": "Categoría BÁSICA",
+            "word": "básica"
+          }
+        ],
+        "rings": [
+          {
+            "anchor": "I",
+            "word": "integridad"
+          }
+        ]
+      }
+    },
+    "s08-01": {
+      "reveal": {
+        "motion": "encargo",
+        "pins": [
+          {
+            "anchor": "grua",
+            "text": "Imagen · no es el Consorcio",
+            "word": "valora"
+          }
+        ]
+      }
+    },
+    "s10-01": {
+      "reveal": {
+        "motion": "alta",
+        "pins": [
+          {
+            "anchor": "C",
+            "text": "Supuesto · C en ALTO",
+            "word": "sube"
+          }
+        ]
+      }
+    },
+    "s12-01": {
+      "reveal": {
+        "motion": "perfil",
+        "rings": [
+          {
+            "anchor": "media",
+            "word": "concreta"
+          }
+        ],
+        "pins": [
+          {
+            "anchor": "torre",
+            "text": "Lo valida y publica el CCN",
+            "word": "valida"
+          }
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "portal",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO  ·  DATOS FICTICIOS",
+      "heading": "Dos sistemas, una pregunta",
+      "beats": [
+        {
+          "at": "web",
+          "layout": "protagonista",
+          "big": "Una web de noticias",
+          "detail": "Noticias · horarios de las oficinas comarcales · cursos de Valdecierzo",
+          "motion": "connect",
+          "actionCues": {
+            "1": "conviven"
+          }
+        },
+        {
+          "at": "payroll",
+          "layout": "doble",
+          "big": "¿Les hace falta la misma protección?",
+          "detail": "Web de noticias",
+          "second": {
+            "model": "sede",
+            "pose": 30,
+            "label": "Gestión de nóminas · CPD de la sede"
+          }
+        },
+        {
+          "at": "title",
+          "model": "niveles",
+          "big": "Categorizar un sistema en el ENS",
+          "detail": "Real Decreto 311/2022 · anexo I",
+          "label": "REDES Y ENS  ·  ENS Y NORMATIVA"
+        },
+        {
+          "at": "promise",
+          "model": "niveles",
+          "style": "steps",
+          "title": "Qué vamos a ver",
+          "big": "Qué vamos a ver",
+          "rows": [
+            [
+              "Cómo se valora",
+              "un sistema"
+            ],
+            [
+              "Qué categoría",
+              "le sale"
+            ],
+            [
+              "Quién decide",
+              "y firma"
+            ]
+          ],
+          "label": "REDES Y ENS  ·  ENS Y NORMATIVA",
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "valora"
+            },
+            {
+              "anchor": "torre",
+              "word": "categoría"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-dimensiones": {
+      "model": "niveles",
+      "label": "DIMENSIONES DE SEGURIDAD  ·  ANEXO I",
+      "heading": "Cinco preguntas a la nómina",
+      "beats": [
+        {
+          "at": "five",
+          "layout": "protagonista",
+          "big": "Cinco preguntas a la nómina",
+          "detail": "Datos de nómina · importes, retenciones y cuentas bancarias",
+          "motion": "encender",
+          "actionCues": {
+            "3": "conoce",
+            "10": "cinco",
+            "17": "sobre",
+            "24": "pasaría",
+            "31": "algo"
+          }
+        },
+        {
+          "at": "conf",
+          "big": "¿Y si la lee quien no debe?",
+          "detail": "Confidencialidad [C]",
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "confidencialidad"
+            }
+          ]
+        },
+        {
+          "at": "integ",
+          "layout": "protagonista",
+          "big": "¿Y si alguien cambia un importe?",
+          "detail": "Integridad [I]",
+          "rings": [
+            {
+              "anchor": "I",
+              "word": "importe"
+            },
+            {
+              "anchor": "I",
+              "word": "integridad"
+            }
+          ]
+        },
+        {
+          "at": "trace",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "¿Y si nadie sabe quién hizo qué y cuándo?",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "t",
+              "label": "Trazabilidad [T]",
+              "color": "cyan",
+              "word": "sabe"
+            },
+            {
+              "id": "quien",
+              "label": "¿Quién?",
+              "color": "cyan",
+              "word": "quién"
+            },
+            {
+              "id": "que",
+              "label": "¿Qué?",
+              "color": "cyan",
+              "word": "qué"
+            },
+            {
+              "id": "cuando",
+              "label": "¿Cuándo?",
+              "color": "cyan",
+              "word": "cuándo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "quien",
+              "to": "t",
+              "word": "quién"
+            },
+            {
+              "from": "que",
+              "to": "t",
+              "word": "qué"
+            },
+            {
+              "from": "cuando",
+              "to": "t",
+              "word": "cuándo"
+            }
+          ]
+        },
+        {
+          "at": "auth",
+          "big": "¿Y si alguien se hace pasar por el personal de nóminas?",
+          "detail": "Autenticidad [A]",
+          "rings": [
+            {
+              "anchor": "A",
+              "word": "pasar"
+            },
+            {
+              "anchor": "A",
+              "word": "autenticidad"
+            }
+          ]
+        },
+        {
+          "at": "avail",
+          "model": "sede",
+          "layout": "protagonista",
+          "big": "¿Y si no está el día de pago?",
+          "detail": "Disponibilidad [D]",
+          "motion": "fault",
+          "actionCues": {
+            "31": "no"
+          },
+          "rings": [
+            {
+              "anchor": "fault",
+              "word": "no"
+            },
+            {
+              "anchor": "CPD",
+              "word": "disponibilidad"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "CPD",
+              "text": "Gestión de nóminas",
+              "word": "pago"
+            }
+          ]
+        },
+        {
+          "at": "dims",
+          "model": "niveles",
+          "big": "Las cinco dimensiones",
+          "detail": "C, I, T, A y D · anexo I",
+          "motion": "encender"
+        },
+        {
+          "at": "seven",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Artículo 1 · siete propiedades",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "acceso",
+              "label": "Acceso",
+              "color": "amber",
+              "word": "siete"
+            },
+            {
+              "id": "cinco",
+              "label": "C, I, T, A y D",
+              "color": "cyan",
+              "word": "cosas"
+            },
+            {
+              "id": "conservacion",
+              "label": "Conservación",
+              "color": "amber",
+              "word": "protege"
+            }
+          ]
+        },
+        {
+          "at": "extra",
+          "style": "closing",
+          "big": "Acceso y conservación, no",
+          "detail": "No son dimensiones · no se valoran para categorizar"
+        }
+      ]
+    },
+    "s03-niveles": {
+      "model": "niveles",
+      "label": "NIVELES DE CADA DIMENSIÓN  ·  ANEXO I",
+      "heading": "Cuánto duele",
+      "beats": [
+        {
+          "at": "levels",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Niveles de cada dimensión",
+          "arrange": "pila",
+          "nodes": [
+            {
+              "id": "alto",
+              "label": "ALTO",
+              "color": "coral",
+              "word": "alto"
+            },
+            {
+              "id": "medio",
+              "label": "MEDIO",
+              "color": "amber",
+              "word": "medio"
+            },
+            {
+              "id": "bajo",
+              "label": "BAJO",
+              "color": "cyan",
+              "word": "bajo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "bajo",
+              "to": "medio",
+              "word": "marca"
+            },
+            {
+              "from": "medio",
+              "to": "alto",
+              "word": "grave"
+            }
+          ]
+        },
+        {
+          "at": "low",
+          "model": "sede",
+          "layout": "doble",
+          "big": "Molesto, pero fácil de arreglar",
+          "detail": "Un día de retraso en el pago",
+          "motion": "recover",
+          "actionCues": {
+            "45": "arreglar"
+          },
+          "rings": [
+            {
+              "anchor": "fault",
+              "word": "molesto"
+            }
+          ],
+          "second": {
+            "model": "niveles",
+            "pose": 45,
+            "label": "BAJO · perjuicio limitado"
+          }
+        },
+        {
+          "at": "mid",
+          "model": "perimetro",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Perjuicio grave: nivel MEDIO",
+          "detail": "Significativo y de difícil reparación",
+          "motion": "allow",
+          "actionCues": {
+            "1": "filtren"
+          },
+          "pins": [
+            {
+              "anchor": "internet",
+              "text": "Filtración (supuesto)",
+              "word": "persona"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "envelope",
+              "path": [
+                {
+                  "anchor": "puesto"
+                },
+                {
+                  "anchor": "cortafuegos"
+                },
+                {
+                  "anchor": "internet"
+                }
+              ],
+              "from": "importes",
+              "stops": {
+                "1": "cuentas"
+              },
+              "to": "bancarias",
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "high",
+          "model": "sede",
+          "layout": "doble",
+          "big": "Perjuicio muy grave, quizá sin arreglo",
+          "detail": "Anulación efectiva de la capacidad",
+          "motion": "fault",
+          "actionCues": {
+            "31": "anular"
+          },
+          "rings": [
+            {
+              "anchor": "fault",
+              "word": "anular"
+            }
+          ],
+          "second": {
+            "model": "niveles",
+            "pose": 61,
+            "label": "ALTO · perjuicio muy grave"
+          }
+        },
+        {
+          "at": "none",
+          "model": "perimetro",
+          "big": "Una cuarta salida",
+          "detail": "Tablas salariales y calendario de pagos · ya son públicos",
+          "label": "SIN NIVEL  ·  ANEXO I",
+          "motion": "allow",
+          "actionCues": {
+            "1": "filtran"
+          },
+          "travel": [
+            {
+              "icon": "envelope",
+              "path": [
+                {
+                  "anchor": "puesto"
+                },
+                {
+                  "anchor": "cortafuegos"
+                },
+                {
+                  "anchor": "internet"
+                }
+              ],
+              "from": "filtran",
+              "stops": {
+                "1": "no"
+              },
+              "to": "pasa",
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "nolevel",
+          "model": "niveles",
+          "layout": "protagonista",
+          "big": "Sin nivel",
+          "detail": "La dimensión no se ve afectada",
+          "motion": "vaciar",
+          "actionCues": {
+            "63": "confidencialidad"
+          },
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "afectada"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "C",
+              "text": "— · sin nivel",
+              "word": "entonces"
+            }
+          ]
+        }
+      ]
+    },
+    "s04-p1": {
+      "model": "campus",
+      "label": "GRAVE O MUY GRAVE",
+      "heading": "Grave o muy grave",
+      "beats": [
+        {
+          "at": "rule-a",
+          "model": "niveles",
+          "style": "closing",
+          "big": "Limitado, grave, muy grave",
+          "detail": "limitado = BAJO · grave = MEDIO · muy grave = ALTO",
+          "motion": "escalon",
+          "actionCues": {
+            "38": "bajo",
+            "46": "medio",
+            "54": "alto"
+          }
+        }
+      ]
+    },
+    "s05-regla": {
+      "model": "niveles",
+      "label": "DE LOS NIVELES A LA CATEGORÍA",
+      "heading": "El síntoma más grave",
+      "beats": [
+        {
+          "at": "steps",
+          "big": "De los niveles a la categoría",
+          "detail": "Se saca en dos pasos",
+          "motion": "encender",
+          "rings": [
+            {
+              "anchor": "torre",
+              "word": "categoría"
+            }
+          ]
+        },
+        {
+          "at": "table",
+          "style": "steps",
+          "title": "Gestión de nóminas",
+          "big": "Gestión de nóminas",
+          "rows": [
+            [
+              "Dos informaciones",
+              "Datos de nómina · tablas salariales"
+            ],
+            [
+              "Dos servicios",
+              "Cálculo y pago · consulta de recibos"
+            ],
+            [
+              "Nivel del sistema",
+              "El mayor de cada dimensión"
+            ]
+          ],
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "nomina",
+          "actionCues": {
+            "87": "informaciones",
+            "95": "presta",
+            "103": "cada",
+            "111": "Primer"
+          },
+          "rings": [
+            {
+              "anchor": "fichas",
+              "word": "valoraciones"
+            }
+          ]
+        },
+        {
+          "at": "nomean",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Ni media ni mayoría",
+          "detail": "Cuenta el nivel más alto"
+        },
+        {
+          "at": "nomean",
+          "word": "Con",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Basta una sola en MEDIO",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "una",
+              "label": "Una sola en MEDIO",
+              "color": "amber",
+              "word": "sola"
+            },
+            {
+              "id": "dim",
+              "label": "La dimensión, en MEDIO",
+              "color": "amber",
+              "word": "dimensión"
+            }
+          ],
+          "edges": [
+            {
+              "from": "una",
+              "to": "dim",
+              "label": "ya no baja de MEDIO",
+              "word": "ya"
+            }
+          ]
+        },
+        {
+          "at": "triage",
+          "model": "triaje",
+          "layout": "protagonista",
+          "big": "Te clasifican por el síntoma más grave",
+          "detail": "imagen · no es el Consorcio",
+          "motion": "clasificar",
+          "actionCues": {
+            "28": "clasifican",
+            "54": "síntoma",
+            "61": "grave"
+          },
+          "rings": [
+            {
+              "anchor": "mostrador",
+              "word": "triaje"
+            },
+            {
+              "anchor": "verde",
+              "word": "demás"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "roja",
+              "text": "Grupo rojo",
+              "word": "igual"
+            }
+          ]
+        },
+        {
+          "at": "rule",
+          "model": "niveles",
+          "style": "steps",
+          "title": "Paso 2 · la categoría",
+          "big": "Paso 2 · la categoría",
+          "rows": [
+            [
+              "Categoría BÁSICA",
+              "alguna en BAJO y ninguna por encima"
+            ],
+            [
+              "Categoría MEDIA",
+              "alguna en MEDIO y ninguna por encima"
+            ],
+            [
+              "Categoría ALTA",
+              "alguna dimensión en ALTO"
+            ]
+          ],
+          "label": "LA REGLA  ·  ANEXO I",
+          "motion": "nomina",
+          "actionCues": {
+            "111": "dimensión"
+          },
+          "rings": [
+            {
+              "anchor": "alta",
+              "word": "alta"
+            },
+            {
+              "anchor": "media",
+              "word": "media"
+            }
+          ],
+          "firstPose": 111
+        },
+        {
+          "at": "basic",
+          "style": "closing",
+          "big": "Si ninguna pasa de BAJO, BÁSICA",
+          "detail": "Alguna en BAJO y ninguna por encima: categoría BÁSICA",
+          "rings": [
+            {
+              "anchor": "basica",
+              "word": "básica"
+            }
+          ]
+        },
+        {
+          "at": "result",
+          "layout": "protagonista",
+          "big": "Nóminas: categoría MEDIA",
+          "detail": "MEDIO en C, I y A · BAJO en T y D",
+          "pins": [
+            {
+              "anchor": "media",
+              "text": "Categoría MEDIA",
+              "word": "categoría"
+            }
+          ],
+          "motion": "categoria",
+          "actionCues": {
+            "211": "categoría"
+          },
+          "word": "Así"
+        },
+        {
+          "at": "keep",
+          "style": "warning",
+          "big": "La disponibilidad sigue en BAJO",
+          "detail": "Anexo I, 4.2: la categoría no altera el nivel de las dimensiones que no influyeron",
+          "label": "LO QUE MÁS SE OLVIDA",
+          "rings": [
+            {
+              "anchor": "D",
+              "word": "disponibilidad"
+            },
+            {
+              "anchor": "media",
+              "word": "media"
+            }
+          ]
+        },
+        {
+          "at": "cont",
+          "layout": "protagonista",
+          "big": "No le piden el análisis de impacto",
+          "detail": "op.cont.1: desde D MEDIO; aquí no aplica",
+          "rings": [
+            {
+              "anchor": "D",
+              "word": "disponibilidad"
+            }
+          ]
+        },
+        {
+          "at": "scratch",
+          "model": "triaje",
+          "layout": "doble",
+          "big": "El rasguño se cura como rasguño",
+          "detail": "imagen · no es el Consorcio",
+          "second": {
+            "model": "niveles",
+            "pose": 219,
+            "label": "Nóminas: categoría MEDIA, D en BAJO"
+          },
+          "motion": "rasguno",
+          "actionCues": {
+            "122": "rasguño",
+            "125": "curando"
+          },
+          "rings": [
+            {
+              "anchor": "roja",
+              "word": "grupo"
+            }
+          ]
+        }
+      ]
+    },
+    "s06-p2": {
+      "model": "niveles",
+      "label": "CADA PALABRA EN SU SITIO",
+      "heading": "Categoría y nivel",
+      "beats": [
+        {
+          "at": "trap-2",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "«Sistema de nivel BAJO»: expresión mal formada",
+          "detail": "El sistema tiene categoría; cada dimensión, su nivel",
+          "rings": [
+            {
+              "anchor": "torre",
+              "word": "sistema"
+            },
+            {
+              "anchor": "I",
+              "word": "bajo"
+            }
+          ]
+        },
+        {
+          "at": "rule-b",
+          "style": "closing",
+          "big": "Niveles, de las dimensiones; categorías, del sistema",
+          "detail": "Web: C — · I BAJO · A BAJO · D BAJO · categoría BÁSICA",
+          "motion": "web",
+          "actionCues": {
+            "281": "dimensiones",
+            "289": "categorías"
+          },
+          "rings": [
+            {
+              "anchor": "I",
+              "word": "dimensiones"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "basica",
+              "text": "Categoría BÁSICA",
+              "word": "sistema"
+            }
+          ]
+        }
+      ]
+    },
+    "s07-quien": {
+      "model": "niveles",
+      "label": "ARTÍCULO 41",
+      "heading": "La obra",
+      "beats": [
+        {
+          "at": "who",
+          "big": "Quién valora y quién determina",
+          "detail": "Lo reparte el artículo 41",
+          "label": "ARTÍCULO 41",
+          "motion": "nomina",
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "valora"
+            },
+            {
+              "anchor": "torre",
+              "word": "decide"
+            }
+          ]
+        },
+        {
+          "at": "build",
+          "model": "obra",
+          "layout": "protagonista",
+          "big": "Quien encarga sabe qué necesita",
+          "detail": "imagen · no es el Consorcio",
+          "motion": "encargo",
+          "actionCues": {
+            "9": "necesita"
+          },
+          "pins": [
+            {
+              "anchor": "encarga",
+              "text": "Quien encarga",
+              "word": "encarga"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "lista",
+              "word": "sabe"
+            }
+          ]
+        },
+        {
+          "at": "build",
+          "word": "dirección",
+          "layout": "protagonista",
+          "big": "La dirección de obra decide y firma",
+          "detail": "imagen · no es el Consorcio",
+          "motion": "firma",
+          "actionCues": {
+            "43": "decide",
+            "72": "firma"
+          },
+          "pins": [
+            {
+              "anchor": "direccion",
+              "text": "Dirección de obra",
+              "word": "dirección"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "plano",
+              "word": "proyecto"
+            }
+          ]
+        },
+        {
+          "at": "build",
+          "word": "constructora",
+          "layout": "protagonista",
+          "big": "La constructora levanta, pero no decide",
+          "detail": "imagen · no es el Consorcio",
+          "motion": "levanta",
+          "pins": [
+            {
+              "anchor": "constructora",
+              "text": "Constructora",
+              "word": "constructora"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "grua",
+              "word": "levanta"
+            }
+          ]
+        },
+        {
+          "at": "value",
+          "style": "steps",
+          "title": "Quién hace qué",
+          "big": "Valoran · art. 41.1",
+          "detail": "El de la información o el del servicio",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "encargo",
+          "actionCues": {
+            "9": "responsables"
+          },
+          "rings": [
+            {
+              "anchor": "encarga",
+              "word": "dimensiones"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "encarga",
+              "text": "Consorcio: Gerencia y responsables de servicio",
+              "word": "gerencia"
+            }
+          ]
+        },
+        {
+          "at": "decide",
+          "layout": "protagonista",
+          "big": "Determina: el responsable de la seguridad (art. 41.2)",
+          "detail": "imagen · en el Consorcio, la Unidad de Seguridad",
+          "motion": "firma",
+          "actionCues": {
+            "43": "decide",
+            "72": "seguridad"
+          },
+          "travel": [
+            {
+              "icon": "envelope",
+              "path": [
+                {
+                  "anchor": "encarga"
+                },
+                {
+                  "anchor": "direccion"
+                }
+              ],
+              "from": "valoraciones",
+              "to": "categoría",
+              "ring": true
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "direccion",
+              "text": "Unidad de Seguridad",
+              "word": "Unidad"
+            }
+          ]
+        },
+        {
+          "at": "system",
+          "style": "steps",
+          "title": "Quién hace qué",
+          "big": "Implanta · art. 13.2",
+          "detail": "Responsable del sistema",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "levanta",
+          "actionCues": {
+            "99": "implanta"
+          },
+          "pins": [
+            {
+              "anchor": "constructora",
+              "text": "Consorcio: Jefatura de Informática",
+              "word": "Informática"
+            },
+            {
+              "anchor": "grua",
+              "text": "Ni valora ni determina",
+              "word": "Pero"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "encarga",
+              "word": "valora"
+            },
+            {
+              "anchor": "direccion",
+              "word": "decide"
+            }
+          ],
+          "rows": [
+            [
+              "Valoran · art. 41.1",
+              "Responsables de información o servicio"
+            ],
+            [
+              "Determina · art. 41.2",
+              "Responsable de la seguridad"
+            ],
+            [
+              "Implanta · art. 13.2",
+              "Responsable del sistema"
+            ]
+          ]
+        },
+        {
+          "at": "apart",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "La Unidad cuelga de la Gerencia, no del Servicio de Informática",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "unidad",
+              "label": "Unidad de Seguridad",
+              "color": "amber",
+              "word": "seguridad"
+            },
+            {
+              "id": "gerencia",
+              "label": "Gerencia",
+              "color": "cyan",
+              "word": "cuelga"
+            },
+            {
+              "id": "informatica",
+              "label": "Servicio de Informática",
+              "color": "coral",
+              "word": "depender"
+            }
+          ],
+          "edges": [
+            {
+              "from": "unidad",
+              "to": "informatica",
+              "label": "sin dependencia jerárquica",
+              "word": "ella"
+            },
+            {
+              "from": "unidad",
+              "to": "gerencia",
+              "label": "depende de",
+              "word": "Gerencia"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 13.3",
+              "word": "Servicio",
+              "side": "bottom"
+            }
+          ]
+        }
+      ]
+    },
+    "s08-p3": {
+      "model": "obra",
+      "label": "UN DESACUERDO",
+      "heading": "¿Quién cambia la valoración?",
+      "beats": [
+        {
+          "at": "trap-3",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "La Unidad determina con valoraciones de otros",
+          "detail": "imagen · en el Consorcio, la Unidad de Seguridad",
+          "motion": "firma",
+          "actionCues": {
+            "43": "decide",
+            "72": "valoraciones"
+          },
+          "pins": [
+            {
+              "anchor": "direccion",
+              "text": "Unidad de Seguridad",
+              "word": "categoría"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "encargo",
+              "word": "otros"
+            }
+          ]
+        },
+        {
+          "at": "rule-c",
+          "style": "closing",
+          "big": "Valorar, y modificar después la valoración",
+          "detail": "Art. 41.1 · al responsable de la información o del servicio",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "corrige",
+          "actionCues": {
+            "167": "obra",
+            "186": "falta",
+            "200": "encarga"
+          },
+          "rings": [
+            {
+              "anchor": "encarga",
+              "word": "obra"
+            },
+            {
+              "anchor": "corrige",
+              "word": "falta"
+            }
+          ]
+        }
+      ]
+    },
+    "s09-revision": {
+      "model": "niveles",
+      "label": "REVISIÓN DE LA CATEGORÍA",
+      "heading": "Dos relojes",
+      "beats": [
+        {
+          "at": "date",
+          "layout": "protagonista",
+          "big": "La categoría no es para siempre",
+          "detail": "Reevaluar la categoría · anexo I · anualmente",
+          "motion": "categoria",
+          "firstPose": 201,
+          "actionCues": {
+            "211": "volver"
+          },
+          "rings": [
+            {
+              "anchor": "media",
+              "word": "categoría"
+            }
+          ]
+        },
+        {
+          "at": "change",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "O antes: modificaciones significativas",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "cambio",
+              "label": "Cambia algo que se tuvo en cuenta",
+              "color": "coral",
+              "word": "cambia"
+            },
+            {
+              "id": "revisar",
+              "label": "Se revisa ya, sin esperar al año",
+              "color": "cyan",
+              "word": "importante"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cambio",
+              "to": "revisar",
+              "label": "o antes",
+              "word": "tuvo"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "anexo I",
+              "word": "cuenta",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "retriage",
+          "model": "triaje",
+          "layout": "protagonista",
+          "big": "Te reclasifican en ese momento",
+          "detail": "Como en urgencias · imagen · no es el Consorcio",
+          "motion": "reclasificar",
+          "actionCues": {
+            "150": "cambian",
+            "166": "vuelven"
+          },
+          "pins": [
+            {
+              "anchor": "ambar",
+              "text": "Espera en ámbar",
+              "word": "espera"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "roja",
+              "word": "momento"
+            }
+          ]
+        },
+        {
+          "at": "audit",
+          "model": "niveles",
+          "style": "closing",
+          "big": "Dos relojes distintos",
+          "detail": "Auditoría ordinaria · art. 31 · al menos cada dos años",
+          "motion": "categoria",
+          "firstPose": 219,
+          "focus": "torre",
+          "rings": [
+            {
+              "anchor": "torre",
+              "word": "relojes"
+            }
+          ]
+        }
+      ]
+    },
+    "s10-p4": {
+      "model": "niveles",
+      "label": "UNA INFORMACIÓN NUEVA",
+      "heading": "Una información nueva",
+      "beats": [
+        {
+          "at": "trap-4",
+          "style": "warning",
+          "label": "LA TRAMPA  ·  SUPUESTO",
+          "big": "La revisión anual es el mínimo",
+          "detail": "No es una fecha para esperar: la categoría se revisa ya",
+          "motion": "alta",
+          "firstPose": 244,
+          "focus": "torre"
+        },
+        {
+          "at": "rule-d",
+          "layout": "protagonista",
+          "big": "Las demás dimensiones no suben",
+          "detail": "Información nueva (supuesto): C ALTO · I, T, A y D siguen igual",
+          "focus": "torre",
+          "rings": [
+            {
+              "anchor": "I",
+              "word": "demás"
+            },
+            {
+              "anchor": "T",
+              "word": "dimensiones"
+            },
+            {
+              "anchor": "A",
+              "word": "suben"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "D",
+              "text": "D sigue en BAJO",
+              "word": "nivel"
+            }
+          ]
+        }
+      ]
+    },
+    "s11-declaracion": {
+      "model": "niveles",
+      "label": "ARTÍCULO 28  ·  ANEXO II",
+      "heading": "La lista firmada",
+      "beats": [
+        {
+          "at": "pick",
+          "layout": "protagonista",
+          "big": "Se eligen las medidas del anexo II",
+          "detail": "Artículo 28 · con la categoría y los niveles",
+          "motion": "nomina",
+          "firstPose": 111,
+          "pins": [
+            {
+              "anchor": "media",
+              "text": "Por categoría",
+              "word": "unas"
+            }
+          ]
+        },
+        {
+          "at": "minimum",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Esas medidas son el mínimo",
+          "arrange": "pila",
+          "nodes": [
+            {
+              "id": "adicionales",
+              "label": "Medidas adicionales",
+              "color": "amber",
+              "word": "añadir"
+            },
+            {
+              "id": "minimos",
+              "label": "Mínimos · anexo II",
+              "color": "cyan",
+              "word": "mínimo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "minimos",
+              "to": "adicionales",
+              "label": "las añade seguridad · art. 28.2",
+              "word": "llaman"
+            }
+          ]
+        },
+        {
+          "at": "doc",
+          "model": "obra",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "La Declaración de Aplicabilidad",
+          "detail": "La lista de medidas elegidas, en un documento",
+          "motion": "encargo",
+          "firstPose": 30,
+          "pins": [
+            {
+              "anchor": "plano",
+              "text": "Declaración de Aplicabilidad",
+              "word": "aplicabilidad"
+            }
+          ]
+        },
+        {
+          "at": "sign",
+          "style": "closing",
+          "big": "La firma el responsable de la seguridad",
+          "detail": "Art. 28.2 · aquí, la Unidad de Seguridad de la Información",
+          "motion": "firma",
+          "actionCues": {
+            "72": "proyecto"
+          },
+          "pins": [
+            {
+              "anchor": "direccion",
+              "text": "Imagen · no es el Consorcio",
+              "word": "firma"
+            }
+          ]
+        },
+        {
+          "at": "swap",
+          "word": "cambiar",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Medida compensatoria",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "anexo",
+              "label": "Medida del anexo II",
+              "color": "cyan",
+              "word": "cambiar"
+            },
+            {
+              "id": "otra",
+              "label": "Otra medida",
+              "color": "amber",
+              "word": "otra"
+            }
+          ],
+          "edges": [
+            {
+              "from": "anexo",
+              "to": "otra",
+              "word": "proteja"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "igual o mejor",
+              "word": "proteja",
+              "side": "top"
+            },
+            {
+              "edge": 0,
+              "text": "por escrito",
+              "word": "escrito",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "approve",
+          "model": "obra",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "La aprueba el responsable de la seguridad",
+          "detail": "Art. 28.3 · anotada en la Declaración de Aplicabilidad",
+          "motion": "firma",
+          "firstPose": 72,
+          "actionCues": {
+            "72": "aprueba"
+          },
+          "rings": [
+            {
+              "anchor": "plano",
+              "word": "compensatoria"
+            }
+          ]
+        }
+      ]
+    },
+    "s12-p5": {
+      "model": "niveles",
+      "label": "UN NOMBRE QUE SE CONFUNDE",
+      "heading": "Un nombre que se confunde",
+      "beats": [
+        {
+          "at": "trap-5",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "La trampa: no hay categoría intermedia",
+          "arrange": "pila",
+          "nodes": [
+            {
+              "id": "alta",
+              "label": "ALTA",
+              "color": "coral",
+              "word": "alta"
+            },
+            {
+              "id": "media",
+              "label": "MEDIA",
+              "color": "amber",
+              "word": "media"
+            },
+            {
+              "id": "basica",
+              "label": "BÁSICA",
+              "color": "cyan",
+              "word": "básica"
+            }
+          ]
+        },
+        {
+          "at": "rule-e",
+          "style": "closing",
+          "big": "El perfil no crea categorías",
+          "detail": "Art. 30 · lo valida y publica el CCN (Centro Criptológico Nacional)",
+          "motion": "perfil",
+          "actionCues": {
+            "301": "reúne"
+          },
+          "rings": [
+            {
+              "anchor": "torre",
+              "word": "categorías"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "media",
+              "text": "Perfil de cumplimiento específico",
+              "word": "medidas"
+            }
+          ]
+        }
+      ]
+    },
+    "s13-cierre": {
+      "model": "niveles",
+      "label": "PARA LLEVAR",
+      "heading": "Para llevar",
+      "beats": [
+        {
+          "at": "recap",
+          "layout": "protagonista",
+          "big": "Cinco dimensiones que valorar",
+          "detail": "BAJO, MEDIO, ALTO… o sin nivel",
+          "motion": "escalon",
+          "actionCues": {
+            "38": "bajo",
+            "46": "medio",
+            "54": "alto"
+          },
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "dimensiones"
+            }
+          ]
+        },
+        {
+          "at": "rule-1",
+          "word": "sin",
+          "layout": "protagonista",
+          "big": "Cinco dimensiones que valorar",
+          "detail": "BAJO, MEDIO, ALTO… o sin nivel",
+          "motion": "vaciar"
+        },
+        {
+          "at": "rule-2",
+          "model": "triaje",
+          "layout": "doble",
+          "big": "Manda el nivel más alto",
+          "detail": "Imagen · no es el Consorcio",
+          "second": {
+            "model": "niveles",
+            "pose": 263,
+            "label": "Una dimensión marca la categoría"
+          },
+          "motion": "clasificar",
+          "actionCues": {
+            "54": "alto"
+          }
+        },
+        {
+          "at": "rule-3",
+          "layout": "protagonista",
+          "big": "La categoría no sube el nivel de las demás",
+          "detail": "El rasguño, como rasguño · imagen · no es el Consorcio",
+          "motion": "rasguno",
+          "actionCues": {
+            "122": "sube"
+          },
+          "rings": [
+            {
+              "anchor": "roja",
+              "word": "categoría"
+            }
+          ]
+        },
+        {
+          "at": "rule-4",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "La categoría se revisa cada año",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "cat",
+              "label": "Categoría",
+              "color": "amber",
+              "word": "categoría"
+            },
+            {
+              "id": "rev",
+              "label": "Revisión cada año",
+              "color": "cyan",
+              "word": "revisa"
+            },
+            {
+              "id": "cambio",
+              "label": "Cambio significativo",
+              "color": "coral",
+              "word": "cambio"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cat",
+              "to": "rev",
+              "word": "año"
+            },
+            {
+              "from": "cambio",
+              "to": "rev",
+              "label": "o antes",
+              "word": "significativo"
+            }
+          ]
+        },
+        {
+          "at": "rule-5",
+          "model": "obra",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Valoran unos; decide y firma el responsable de la seguridad",
+          "detail": "Valoran los responsables de la información y de los servicios",
+          "motion": "firma",
+          "actionCues": {
+            "72": "decide"
+          },
+          "pins": [
+            {
+              "anchor": "encarga",
+              "text": "Valoran",
+              "word": "valoran"
+            },
+            {
+              "anchor": "direccion",
+              "text": "Decide y firma",
+              "word": "decide"
+            }
+          ]
+        },
+        {
+          "at": "phrase",
+          "model": "niveles",
+          "layout": "protagonista",
+          "big": "La categoría sale del peor daño posible",
+          "detail": "Y ese daño lo valora su responsable",
+          "motion": "categoria",
+          "actionCues": {
+            "219": "posible"
+          },
+          "rings": [
+            {
+              "anchor": "C",
+              "word": "valora"
+            }
+          ]
+        },
+        {
+          "at": "next",
+          "style": "closing",
+          "big": "Tu turno",
+          "detail": "El cuestionario de la lección",
+          "label": "ALERTÓPOLIS"
+        }
+      ]
+    }
+  }
+}

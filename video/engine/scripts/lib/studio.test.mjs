@@ -425,3 +425,21 @@ test('the version 2 example of estudio-local.md passes the cheap checks', async 
   ];
   assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
 });
+
+test('variety warnings flag explanatory scenes with no 3D action or a single composition', () => {
+  const cfg = production();
+  const at = (beats, version) => ({
+    ...cfg,
+    design: { ...cfg.design, version, scenes: { s1: { model: 'portal', beats } } },
+  });
+  const warned = (beats, version = 2) => plan(at(beats, version)).warnings.filter((w) => w.startsWith('Variedad'));
+  const still = { at: 'marca', big: 'Un reloj' };
+  const moving = { at: 'marca', big: 'Un reloj', motion: 'connect', layout: 'protagonista' };
+  assert.deepEqual(warned([still]), [
+    'Variedad · escena sin acción 3D · s1',
+    'Variedad · escena con una sola composición · s1',
+  ]);
+  assert.deepEqual(warned([still, moving]), []);
+  // Version 1 has no compositions to vary; only the missing action is reported.
+  assert.deepEqual(warned([still], 1), ['Variedad · escena sin acción 3D · s1']);
+});
