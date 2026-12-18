@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { saveProfileBackup } from './profileBackup';
 import { profileStorage } from './profileStorage';
 import { persist } from 'zustand/middleware';
 import { useSyncStore } from './syncStore';
@@ -150,6 +151,11 @@ const profileState = (s: Store) => ({
 
 export function serializeCurrentProfile(): string {
   return JSON.stringify({ version: PROGRESS_VERSION, state: profileState(useStore.getState()) }, null, 2);
+}
+
+export function restoreFreshProfile(raw: string): void {
+  const { code, status } = useSyncStore.getState();
+  saveProfileBackup(window.localStorage, profileState(useStore.getState()), !code && status === 'off', raw);
 }
 
 export const useStore = create<Store>()(
