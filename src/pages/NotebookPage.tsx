@@ -290,7 +290,7 @@ function Notebook({ track, generation, questions }: {
           <option value="repeat">Recurrentes</option><option value="blank">En blanco</option><option value="all">Todo el historial</option>
         </select>
       </div>
-      <p role="status">{queue.length ? queue.length === 1 ? '1 pregunta' : queue.length + ' preguntas · errores más recientes primero' : reading.length ? 'Sin más preguntas para hoy.' : 'No hay errores para esta selección.'}</p>
+      <p role="status">{queue.length ? queue.length === 1 ? '1 pregunta' : queue.length + ' preguntas' : reading.length ? 'Sin más preguntas para hoy.' : 'No hay errores para esta selección.'}</p>
       {queue.length > 1 && <p className="text-sm text-slate-300">La serie prioriza los repasos vencidos y después los fallos recurrentes.</p>}
       <div className="flex flex-wrap gap-3">
         {!paused && [3,5,10].filter(n => n <= queue.length || (n === 3 && queue.length > 0)).map(n =>
