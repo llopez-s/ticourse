@@ -399,9 +399,30 @@ function PausedExam({ track, stored, generation, onResume, onDiscard }: {
   onDiscard: () => void;
 }) {
   const draft = stored.status === 'ok' ? stored.draft : null;
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!draft) return;
+    let timer: ReturnType<typeof setTimeout>;
+    function refresh() {
+      clearTimeout(timer);
+      const current = Date.now();
+      setNow(current);
+      const left = draft!.deadline - current;
+      if (left > 0) timer = setTimeout(refresh, (left - 1) % 60_000 + 1);
+    }
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, [draft]);
+  const expiredAt = draft && now >= draft.deadline ? draft.deadline : 0;
   const check = useMemo(
-    () => draft && checkExamDraft(draft, sampleScope(track, draft.n, draft.seed), generation, Date.now()),
-    [draft, track, generation],
+    () => draft && checkExamDraft(draft, sampleScope(track, draft.n, draft.seed), generation, expiredAt),
+    [draft, track, generation, expiredAt],
   );
   // Started before a profile reset: it belongs to progress that no longer exists.
   useEffect(() => {
@@ -438,7 +459,7 @@ function PausedExam({ track, stored, generation, onResume, onDiscard }: {
   }
   const answered = check.review.length;
   const expired = check.state === 'expired';
-  const minutesLeft = Math.max(1, Math.ceil((draft.deadline - Date.now()) / 60_000));
+  const minutesLeft = Math.max(1, Math.ceil((draft.deadline - now) / 60_000));
   return (
     <Panel className="mb-4 border-cyan-500/50">
       <h2 className="text-sm font-bold text-slate-100">

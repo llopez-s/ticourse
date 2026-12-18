@@ -5,13 +5,14 @@ import type { GlossaryEntry } from '../lib/types';
 import StudyAidsGate from '../components/StudyAidsGate';
 import { PageTitle } from '../components/Bits';
 import { useTrackCatalog } from '../components/Layout';
+import { glossaryMatches } from '../lib/glossarySearch';
 import { APP_NAME } from '../lib/brand';
 
 export default function GlossaryPage() {
   const track = useTrackCatalog();
   return (
     <StudyAidsGate track={track.id} title="📖 Glosario · Índice">
-      {(aids) => <GlossaryView glossary={aids.GLOSSARY} />}
+      {(aids) => <GlossaryView key={track.id} glossary={aids.GLOSSARY} />}
     </StudyAidsGate>
   );
 }
@@ -39,17 +40,9 @@ function GlossaryView({ glossary }: { glossary: GlossaryEntry[] }) {
     () => [...glossary].sort((a, b) => a.term.localeCompare(b.term)),
     [glossary],
   );
-  const entries = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return sorted.filter(
-      (e) =>
-        (!filter || e.sectionId === filter) &&
-        (!q ||
-          e.term.toLowerCase().includes(q) ||
-          (e.ca ?? '').toLowerCase().includes(q) ||
-          e.def.toLowerCase().includes(q)),
-    );
-  }, [query, filter, sorted]);
+  const entries = useMemo(() => sorted.filter((entry) =>
+    (!filter || entry.sectionId === filter) && glossaryMatches(entry, query),
+  ), [query, filter, sorted]);
 
   // A keystroke updates inputValue before the router commits the query.
   // Keep the existing tree for that render, including the complete print index.
