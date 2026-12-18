@@ -69,3 +69,24 @@ export function buildQueue(
     .slice(0, Math.max(0, newRemaining));
   return { due, fresh };
 }
+
+/** Badge counts do not need the review queue's arrays or its due-date sort. */
+export function countQueue(
+  srs: Record<string, CardState>,
+  allIds: string[],
+  today: string,
+  newRemaining: number,
+): { due: number; fresh: number } {
+  let due = 0;
+  let fresh = 0;
+  const freshLimit = Math.trunc(Math.max(0, newRemaining));
+  for (const id of allIds) {
+    const card = srs[id];
+    if (card) {
+      if (card.due <= today) due++;
+    } else if (fresh < freshLimit) {
+      fresh++;
+    }
+  }
+  return { due, fresh };
+}
