@@ -38,25 +38,25 @@
     {
       "id": "s02-02",
       "scene": "s02-sello",
-      "text": "<steady> {basic}La web es de categoría básica, así que se revisa a sí misma, con una autoevaluación por escrito.",
+      "text": "<steady> {basic}La web es de categoría básica, así que se revisa a sí misma. Por escrito, eso sí, con una autoevaluación.",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-03",
       "scene": "s02-sello",
-      "text": "<calm> {self}Y el propio Consorcio expide el resultado, una declaración de conformidad.",
+      "text": "<calm> {self}Y el propio Consorcio expide el papel que lo dice, una declaración de conformidad.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-sello",
-      "text": "<engaging> {medium}Las nóminas son de categoría media, y ahí no vale con mirarse al espejo.",
+      "text": "<engaging> {medium}Con las nóminas, que son de categoría media, ya no vale mirarse al espejo.",
       "pauseAfterMs": 250
     },
     {
       "id": "s02-05",
       "scene": "s02-sello",
-      "text": "<confident> {audit}Viene una entidad de fuera, la audita y, si todo cuadra, la certifica. {stamp}Y entonces el distintivo lo firma esa entidad.",
+      "text": "<confident> {audit}Viene una entidad de fuera, audita el sistema y, si todo cuadra, lo certifica. {stamp}Y entonces el distintivo lo firma esa entidad.",
       "pauseAfterMs": 300
     },
     {
@@ -68,7 +68,7 @@
     {
       "id": "s02-07",
       "scene": "s02-sello",
-      "text": "<thoughtful> {both}Los dos caminos se repiten, como mucho, cada dos años. {optional}Una básica también puede certificarse, si su organismo quiere. {publish}Y todo se publica.",
+      "text": "<thoughtful> {both}Los dos caminos se repiten al menos cada dos años. {optional}Una básica también puede certificarse, si su organismo quiere. {publish}Y todo se publica.",
       "pauseAfterMs": 400
     },
     {
@@ -89,7 +89,7 @@
         ],
         "answer": 1,
         "trap": 0,
-        "why": "Si se certifica, el distintivo lo firma la entidad de certificación",
+        "why": "Como un tribunal de examen: la entidad audita y firma el distintivo",
         "trapWhy": "El Consorcio firma cuando se declara, pero aquí ha elegido certificarse",
         "countdownMs": 5000,
         "revealAt": "ok-1",
@@ -99,13 +99,13 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}La entidad de certificación. Si la web se certifica, su distintivo es el de certificación, y ese lo firma quien audita.",
+      "text": "<confident> {ok-1}La entidad de certificación. Si la web se certifica, su distintivo es el de certificación, y lo firma ella, que para eso audita.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}El propio Consorcio firma el distintivo de una declaración, no el de una certificación. Ser básica te deja declarar, pero no te obliga.",
+      "text": "<firm> {trap-1}Tentaba el propio Consorcio, pero firma el distintivo de una declaración, no el de una certificación. Ser básica te deja declarar, no te obliga.",
       "pauseAfterMs": 300
     },
     {
@@ -123,7 +123,7 @@
     {
       "id": "s04-01",
       "scene": "s04-auditoria",
-      "text": "<clear> {cycle}Vamos con las nóminas, que se auditan. La auditoría de siempre, la ordinaria, toca como mucho cada dos años.",
+      "text": "<clear> {cycle}Vamos con las nóminas, que se auditan. La auditoría de siempre, la ordinaria, toca al menos cada dos años.",
       "pauseAfterMs": 250
     },
     {
@@ -141,7 +141,7 @@
     {
       "id": "s04-04",
       "scene": "s04-auditoria",
-      "text": "<thoughtful> {reset}Y esto se olvida. Con la extraordinaria, el reloj de los dos años vuelve a cero, igual que el chequeo tras la operación.",
+      "text": "<thoughtful> {reset}Y esto se olvida. Con la extraordinaria, el reloj de los dos años vuelve a cero. Igual que el chequeo tras la operación.",
       "pauseAfterMs": 300
     },
     {
@@ -178,13 +178,13 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}Dentro de dos años, porque la extraordinaria pone el reloj a cero, y los dos años cuentan desde hoy.",
+      "text": "<confident> {ok-2}Dentro de dos años. Da igual que ya llevara catorce meses, porque la extraordinaria pone el reloj a cero y se cuenta desde hoy.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Los diez meses salen de contar desde la ordinaria antigua, y ese reloj ya no corre. {rule-b}Cambio sustancial, auditoría extraordinaria, y el plazo empieza de nuevo.",
+      "text": "<firm> {trap-2}Si te salían diez meses, es que contabas desde la ordinaria antigua, y ese reloj ya no corre. {rule-b}Así que, con un cambio sustancial, auditoría extraordinaria, y el plazo empieza de nuevo.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -196,7 +196,7 @@
     {
       "id": "s06-01",
       "scene": "s06-avisos",
-      "text": "<clear> {attack}Queda el día malo. Un ataque tumba la web informativa y, detrás, aparece un acceso a datos del personal.",
+      "text": "<clear> {attack}Queda el día malo. Un ataque tumba la web informativa. Y detrás aparece un acceso a datos del personal.",
       "pauseAfterMs": 300
     },
     {
@@ -208,13 +208,13 @@
     {
       "id": "s06-03",
       "scene": "s06-avisos",
-      "text": "<firm> {levels}Es obligatorio, y en el momento en que se produce, sin esperar a tenerlo todo claro.",
+      "text": "<firm> {levels}Es obligatorio. Y en el momento en que se produce, sin esperar a tenerlo todo claro.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
       "scene": "s06-avisos",
-      "text": "<engaging> {lucia}Y le avisa con una herramienta que se llama LUCIA.",
+      "text": "<engaging> {lucia}Se avisa con una herramienta que tiene nombre de persona, LUCIA.",
       "pauseAfterMs": 250
     },
     {
@@ -226,7 +226,7 @@
     {
       "id": "s06-06",
       "scene": "s06-avisos",
-      "text": "<thoughtful> {data}Como hay datos personales, va un segundo aviso, a la Agencia Española de Protección de Datos.",
+      "text": "<thoughtful> {data}Pero hay datos personales, así que va un segundo aviso, a la Agencia Española de Protección de Datos.",
       "pauseAfterMs": 250
     },
     {
@@ -250,7 +250,7 @@
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Otra, para no liar las herramientas. Esta semana, el Consorcio tiene que enviar el informe anual del estado de la seguridad y notificar un incidente alto. ¿Cuál va con cada tarea?",
+      "text": "<intrigued> {q3}Y la última, para que no te líes con las herramientas. Al Consorcio se le juntan el informe anual del estado de la seguridad y un incidente alto que hay que notificar ya. ¿Qué herramienta usa para cada cosa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
@@ -287,7 +287,7 @@
     {
       "id": "s07-04",
       "scene": "s07-p3",
-      "text": "<steady> {rule-c}El incidente alto o más, al CCN, con LUCIA y en el momento.",
+      "text": "<steady> {rule-c}Quédate con esto. Un incidente alto o más se notifica al CCN con LUCIA, y en el momento.",
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
@@ -305,7 +305,7 @@
     {
       "id": "s08-02",
       "scene": "s08-cierre",
-      "text": "<clear> {r2}Un cambio sustancial pone a cero el reloj de los dos años.",
+      "text": "<clear> {r2}La auditoría extraordinaria pone a cero el reloj de los dos años.",
       "pauseAfterMs": 250
     },
     {
@@ -317,7 +317,7 @@
     {
       "id": "s08-04",
       "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Un distintivo en la web vale poco si nadie mira lo que hay detrás. {next}Para mirar detrás, tienes {endcard}las preguntas de la lección.",
+      "text": "<engaging> {phrase}Un distintivo en la web vale poco si nadie mira lo que hay detrás. {next}Y ahora te toca a ti, con {endcard}las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]

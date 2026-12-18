@@ -1,0 +1,887 @@
+{
+  "version": 2,
+  "slug": "conformidad-arcedo",
+  "title": "Conformidad, auditoría e incidentes: el distintivo, el reloj y los avisos",
+  "shortTitle": "Conformidad, auditoría e incidentes",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s03-01",
+    "s03-02",
+    "s03-03",
+    "s03-04",
+    "s04-01",
+    "s04-02",
+    "s04-03",
+    "s04-04",
+    "s04-05"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-02": {
+      "emocion": "calidez"
+    },
+    "s02-05": {
+      "emocion": "alegria"
+    },
+    "s03-01": {
+      "reveal": {
+        "motion": "cambio",
+        "rings": [
+          {
+            "anchor": "tribunal",
+            "word": "audita"
+          }
+        ]
+      },
+      "emocion": "intriga"
+    },
+    "s03-02": {
+      "emocion": "sorpresa"
+    },
+    "s04-02": {
+      "emocion": "calidez"
+    },
+    "s04-04": {
+      "emocion": "sorpresa",
+      "seed": 1834720242
+    },
+    "s05-01": {
+      "reveal": {
+        "motion": "cero"
+      }
+    },
+    "s05-02": {
+      "emocion": "alegria"
+    },
+    "s05-03": {
+      "emocion": "calidez"
+    },
+    "s06-06": {
+      "emocion": "sorpresa"
+    },
+    "s06-08": {
+      "emocion": "calidez",
+      "seed": 3856428052
+    },
+    "s07-01": {
+      "reveal": {
+        "motion": "informe"
+      }
+    },
+    "s07-02": {
+      "emocion": "alegria"
+    },
+    "s08-01": {
+      "emocion": "alegria"
+    },
+    "s08-04": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "distintivo",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Dos sistemas, un distintivo",
+      "beats": [
+        {
+          "at": "web",
+          "big": "Distintivo de Declaración de Conformidad",
+          "detail": "Web informativa · PDF-A · firmado o sellado por el Consorcio",
+          "motion": "luce",
+          "actionCues": {
+            "1": "web",
+            "13": "distintivo",
+            "29": "propio"
+          },
+          "rings": [
+            {
+              "anchor": "pie",
+              "word": "firma"
+            }
+          ]
+        },
+        {
+          "at": "payroll",
+          "style": "warning",
+          "big": "Las nóminas no pueden llevarlo",
+          "detail": "Categoría MEDIA · certificación pendiente de auditoría",
+          "motion": "rechaza",
+          "actionCues": {
+            "47": "nóminas",
+            "57": "no",
+            "69": "llevarlo",
+            "81": "por"
+          }
+        },
+        {
+          "at": "title",
+          "model": "inspeccion",
+          "big": "Conformidad, auditoría e incidentes",
+          "detail": "RD 311/2022 (ENS) · capítulos IV y V · anexo III",
+          "label": "REDES Y ENS  ·  ENS Y NORMATIVA",
+          "motion": "audita",
+          "actionCues": {
+            "49": "conformidad",
+            "65": "auditorías",
+            "77": "incidentes"
+          },
+          "layout": "protagonista"
+        },
+        {
+          "at": "promise",
+          "model": "plazo",
+          "style": "steps",
+          "title": "Qué vamos a ver",
+          "big": "Qué vamos a ver",
+          "rows": [
+            [
+              "Quién da",
+              "el visto bueno"
+            ],
+            [
+              "Cuándo toca",
+              "volver a auditar"
+            ],
+            [
+              "A quién",
+              "se avisa"
+            ]
+          ],
+          "label": "REDES Y ENS  ·  ENS Y NORMATIVA",
+          "motion": "corre",
+          "actionCues": {
+            "1": "visto",
+            "21": "volver",
+            "38": "avisa"
+          }
+        }
+      ]
+    },
+    "s02-sello": {
+      "model": "distintivo",
+      "label": "DECLARAR O CERTIFICAR",
+      "heading": "Te corriges tú o te corrige el tribunal",
+      "beats": [
+        {
+          "at": "category",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Todo depende de la categoría",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "cat",
+              "label": "Categoría del sistema",
+              "color": "cyan",
+              "word": "depende"
+            },
+            {
+              "id": "basica",
+              "label": "BÁSICA",
+              "color": "cyan",
+              "word": "básica"
+            },
+            {
+              "id": "alta",
+              "label": "ALTA",
+              "color": "coral",
+              "word": "alta"
+            },
+            {
+              "id": "media",
+              "label": "MEDIA",
+              "color": "amber",
+              "word": "media"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cat",
+              "to": "basica",
+              "word": "básica"
+            },
+            {
+              "from": "cat",
+              "to": "media",
+              "word": "media"
+            },
+            {
+              "from": "cat",
+              "to": "alta",
+              "word": "alta"
+            }
+          ]
+        },
+        {
+          "at": "basic",
+          "model": "inspeccion",
+          "label": "WEB  ·  CATEGORÍA BÁSICA",
+          "big": "La web se revisa a sí misma",
+          "detail": "Autoevaluación documentada, por quien administra el sistema",
+          "motion": "autoevalua",
+          "actionCues": {
+            "1": "web",
+            "14": "básica",
+            "26": "revisa",
+            "38": "escrito"
+          }
+        },
+        {
+          "at": "self",
+          "model": "distintivo",
+          "label": "WEB  ·  CATEGORÍA BÁSICA",
+          "big": "Declaración de Conformidad",
+          "detail": "La expide el propio Consorcio",
+          "motion": "luce",
+          "actionCues": {
+            "1": "propio",
+            "13": "expide",
+            "29": "declaración"
+          },
+          "rings": [
+            {
+              "anchor": "pie",
+              "word": "conformidad"
+            }
+          ]
+        },
+        {
+          "at": "medium",
+          "model": "distintivo",
+          "style": "warning",
+          "label": "NÓMINAS  ·  CATEGORÍA MEDIA",
+          "big": "Con las nóminas no basta",
+          "detail": "Categoría MEDIA · hace falta una auditoría",
+          "motion": "rechaza",
+          "firstPose": 57,
+          "actionCues": {
+            "57": "nóminas",
+            "69": "media",
+            "81": "espejo"
+          }
+        },
+        {
+          "at": "audit",
+          "model": "inspeccion",
+          "layout": "protagonista",
+          "big": "Auditoría para la certificación",
+          "detail": "La hace una entidad de certificación",
+          "motion": "audita",
+          "actionCues": {
+            "49": "viene",
+            "65": "fuera",
+            "77": "audita",
+            "88": "cuadra"
+          },
+          "rings": [
+            {
+              "anchor": "lupa",
+              "word": "certifica"
+            }
+          ]
+        },
+        {
+          "at": "stamp",
+          "model": "distintivo",
+          "label": "NÓMINAS  ·  CATEGORÍA MEDIA",
+          "big": "Distintivo de Certificación",
+          "detail": "Si aprueba, lo firma la entidad de certificación",
+          "motion": "certifica",
+          "firstPose": 109,
+          "actionCues": {
+            "109": "distintivo",
+            "123": "firma"
+          }
+        },
+        {
+          "at": "exam",
+          "model": "examen",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Te corriges tú, con la plantilla",
+          "detail": "Como en la autoevaluación",
+          "motion": "plantilla",
+          "actionCues": {
+            "1": "exámenes",
+            "11": "corriges",
+            "24": "plantilla"
+          }
+        },
+        {
+          "at": "exam",
+          "word": "el",
+          "model": "examen",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Te corrige el tribunal",
+          "detail": "Alguien de fuera, como en la auditoría",
+          "motion": "tribunal"
+        },
+        {
+          "at": "both",
+          "model": "inspeccion",
+          "layout": "doble",
+          "big": "Los dos caminos, al menos cada dos años",
+          "detail": "Autoevaluación · BÁSICA",
+          "second": {
+            "model": "inspeccion",
+            "pose": 102,
+            "label": "Auditoría · MEDIA o ALTA"
+          },
+          "motion": "autoevalua",
+          "firstPose": 26,
+          "actionCues": {
+            "26": "repiten",
+            "38": "cada"
+          }
+        },
+        {
+          "at": "optional",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Una BÁSICA también puede certificarse",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "b",
+              "label": "Categoría BÁSICA",
+              "color": "cyan",
+              "word": "básica"
+            },
+            {
+              "id": "c",
+              "label": "Certificación",
+              "color": "amber",
+              "word": "certificarse"
+            }
+          ],
+          "edges": [
+            {
+              "from": "b",
+              "to": "c",
+              "label": "si la entidad quiere",
+              "word": "certificarse"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 38",
+              "word": "organismo",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "publish",
+          "model": "distintivo",
+          "big": "Y todo se publica",
+          "detail": "En el portal o la sede electrónica (art. 38)",
+          "motion": "luce",
+          "firstPose": 29,
+          "actionCues": {
+            "29": "todo"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "examen",
+      "label": "DECLARAR O CERTIFICAR",
+      "heading": "Declarar o certificar",
+      "beats": [
+        {
+          "at": "trap-1",
+          "model": "inspeccion",
+          "style": "warning",
+          "big": "Firma el distintivo de declaración",
+          "detail": "Aquí certifica la entidad que ha auditado la web",
+          "motion": "autoevalua",
+          "firstPose": 26,
+          "actionCues": {
+            "26": "Consorcio",
+            "38": "declaración"
+          }
+        },
+        {
+          "at": "rule-a",
+          "model": "distintivo",
+          "style": "steps",
+          "title": "Dos caminos",
+          "big": "Dos caminos",
+          "rows": [
+            [
+              "BÁSICA",
+              "autoevaluación y declaración"
+            ],
+            [
+              "MEDIA o ALTA",
+              "auditoría y certificación"
+            ]
+          ],
+          "motion": "certifica",
+          "actionCues": {
+            "97": "media",
+            "109": "auditoría",
+            "123": "certificación"
+          }
+        }
+      ]
+    },
+    "s04-auditoria": {
+      "model": "plazo",
+      "label": "AUDITORÍA  ·  ART. 31 Y ANEXO III",
+      "heading": "El reloj de los dos años",
+      "beats": [
+        {
+          "at": "cycle",
+          "big": "Auditoría ordinaria",
+          "detail": "Gestión de nóminas · al menos cada dos años",
+          "motion": "corre",
+          "actionCues": {
+            "1": "auditan",
+            "21": "ordinaria",
+            "38": "toca",
+            "48": "dos"
+          },
+          "rings": [
+            {
+              "anchor": "sistema",
+              "word": "nóminas"
+            }
+          ]
+        },
+        {
+          "at": "checkup",
+          "model": "chequeo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Como un chequeo médico",
+          "detail": "Tiene su fecha en el calendario",
+          "motion": "cita",
+          "actionCues": {
+            "1": "chequeo",
+            "18": "calendario"
+          }
+        },
+        {
+          "at": "checkup",
+          "word": "operan",
+          "model": "chequeo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Si te operan, el chequeo se adelanta",
+          "detail": "Sin esperar a la fecha",
+          "motion": "operacion",
+          "actionCues": {
+            "51": "operan",
+            "68": "revisan",
+            "83": "sin"
+          }
+        },
+        {
+          "at": "change",
+          "model": "inspeccion",
+          "layout": "doble",
+          "big": "Si puede afectar a las medidas, auditoría extraordinaria",
+          "detail": "Cambio en el sistema",
+          "second": {
+            "model": "chequeo",
+            "pose": 97,
+            "label": "Imagen · la operación"
+          },
+          "motion": "modulo",
+          "actionCues": {
+            "103": "si",
+            "115": "cambia",
+            "126": "afectar",
+            "136": "auditoría"
+          }
+        },
+        {
+          "at": "name",
+          "model": "inspeccion",
+          "style": "closing",
+          "big": "Modificación sustancial",
+          "detail": "Puede repercutir en las medidas de seguridad requeridas",
+          "rings": [
+            {
+              "anchor": "modulo",
+              "word": "cambio"
+            }
+          ]
+        },
+        {
+          "at": "reset",
+          "layout": "protagonista",
+          "model": "plazo",
+          "big": "El reloj vuelve a cero",
+          "detail": "La extraordinaria reinicia el cómputo de los dos años",
+          "motion": "cero",
+          "actionCues": {
+            "61": "extraordinaria",
+            "77": "reloj",
+            "89": "vuelve"
+          }
+        },
+        {
+          "at": "reset",
+          "word": "igual",
+          "model": "chequeo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Igual que el chequeo",
+          "detail": "Tras la operación, se vuelve a contar",
+          "motion": "reinicia",
+          "actionCues": {
+            "101": "igual",
+            "119": "chequeo",
+            "136": "operación"
+          }
+        },
+        {
+          "at": "force",
+          "model": "plazo",
+          "style": "closing",
+          "big": "Prórroga de tres meses",
+          "detail": "Fuerza mayor no imputable a la entidad titular",
+          "motion": "prorroga",
+          "actionCues": {
+            "109": "alarga",
+            "121": "tres"
+          }
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "plazo",
+      "label": "EL RELOJ DE LOS DOS AÑOS",
+      "heading": "Catorce meses",
+      "beats": [
+        {
+          "at": "rule-b",
+          "model": "inspeccion",
+          "style": "closing",
+          "big": "Extraordinaria, y el plazo a cero",
+          "detail": "Los dos años cuentan desde la extraordinaria",
+          "motion": "modulo",
+          "actionCues": {
+            "103": "cambio",
+            "126": "auditoría",
+            "136": "extraordinaria"
+          }
+        }
+      ]
+    },
+    "s06-avisos": {
+      "model": "avisos",
+      "label": "EJEMPLO DE LA LECCIÓN",
+      "heading": "Dos avisos a la vez",
+      "beats": [
+        {
+          "at": "attack",
+          "model": "avisos",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Un ataque tumba la web",
+          "detail": "Y detrás, un acceso a datos del personal",
+          "motion": "ataque",
+          "actionCues": {
+            "1": "ataque",
+            "15": "web",
+            "28": "detrás",
+            "41": "datos"
+          },
+          "rings": [
+            {
+              "anchor": "datos",
+              "word": "personal"
+            }
+          ]
+        },
+        {
+          "at": "ccn",
+          "model": "avisos",
+          "label": "INCIDENTES  ·  ART. 33.2 E ITS",
+          "big": "Primer aviso, al CCN",
+          "detail": "Si el impacto es alto, muy alto o crítico",
+          "motion": "ccn",
+          "actionCues": {
+            "51": "pública",
+            "66": "avisa",
+            "77": "CCN",
+            "86": "centro"
+          },
+          "rings": [
+            {
+              "anchor": "organismo1",
+              "word": "nacional"
+            },
+            {
+              "anchor": "nivel",
+              "word": "impacto"
+            }
+          ]
+        },
+        {
+          "at": "levels",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Obligatorio, y sin esperar",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "i",
+              "label": "Incidente alto, muy alto o crítico",
+              "color": "coral",
+              "word": "obligatorio"
+            },
+            {
+              "id": "c",
+              "label": "Aviso al CCN",
+              "color": "cyan",
+              "word": "momento"
+            }
+          ],
+          "edges": [
+            {
+              "from": "i",
+              "to": "c",
+              "label": "en el momento",
+              "word": "produce"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "sin esperar",
+              "word": "esperar",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "lucia",
+          "model": "bandejas",
+          "label": "HERRAMIENTAS  ·  INCIDENTES",
+          "big": "LUCIA, para el incidente",
+          "detail": "Con ella se notifica al CCN",
+          "motion": "incidente",
+          "actionCues": {
+            "51": "avisa",
+            "66": "herramienta",
+            "83": "lucia"
+          }
+        },
+        {
+          "at": "ines",
+          "model": "bandejas",
+          "label": "HERRAMIENTAS  ·  INFORME",
+          "big": "INES, para el informe anual",
+          "detail": "Estado de la seguridad · no notifica incidentes",
+          "motion": "informe",
+          "actionCues": {
+            "1": "confundas",
+            "15": "ines",
+            "32": "anual"
+          }
+        },
+        {
+          "at": "data",
+          "model": "avisos",
+          "label": "DATOS PERSONALES  ·  ART. 33 RGPD",
+          "big": "Hay datos personales",
+          "detail": "Segundo aviso, a la Agencia (AEPD)",
+          "motion": "ataque",
+          "firstPose": 28,
+          "actionCues": {
+            "28": "datos",
+            "41": "segundo"
+          },
+          "rings": [
+            {
+              "anchor": "datos",
+              "word": "segundo"
+            },
+            {
+              "anchor": "organismo2",
+              "word": "agencia"
+            }
+          ]
+        },
+        {
+          "at": "any",
+          "model": "avisos",
+          "style": "closing",
+          "big": "A la AEPD, sea cual sea el nivel",
+          "detail": "72 h desde que hay constancia, salvo riesgo improbable",
+          "motion": "agencia",
+          "actionCues": {
+            "101": "cual",
+            "111": "nivel",
+            "127": "antes",
+            "136": "setenta"
+          }
+        },
+        {
+          "at": "home",
+          "model": "robo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Como un robo en casa",
+          "detail": "Hay que avisar a dos sitios",
+          "motion": "entra"
+        },
+        {
+          "at": "home",
+          "word": "lo",
+          "model": "robo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Como un robo en casa",
+          "detail": "Denuncia en comisaría",
+          "motion": "denuncia",
+          "firstPose": 63
+        },
+        {
+          "at": "home",
+          "word": "avisas",
+          "model": "robo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Como un robo en casa",
+          "detail": "Y aviso al seguro",
+          "motion": "seguro",
+          "firstPose": 113
+        },
+        {
+          "at": "parallel",
+          "model": "avisos",
+          "layout": "doble",
+          "big": "Un aviso no sustituye al otro",
+          "detail": "Al CCN y a la AEPD",
+          "second": {
+            "model": "robo",
+            "pose": 150,
+            "label": "Imagen · denuncia y seguro"
+          },
+          "motion": "agencia",
+          "firstPose": 136,
+          "actionCues": {
+            "136": "aviso"
+          }
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "bandejas",
+      "label": "DOS TAREAS, DOS HERRAMIENTAS",
+      "heading": "Dos nombres de persona",
+      "beats": [
+        {
+          "at": "trap-3",
+          "model": "bandejas",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Al revés no vale",
+          "detail": "INES no notifica incidentes: recoge el estado cada año",
+          "motion": "cruce",
+          "actionCues": {
+            "101": "revés",
+            "119": "porque",
+            "135": "incidentes"
+          }
+        },
+        {
+          "at": "rule-c",
+          "model": "avisos",
+          "style": "closing",
+          "big": "ALTO o más: al CCN, en el momento",
+          "detail": "Obligatorio · se notifica con LUCIA",
+          "motion": "ccn",
+          "actionCues": {
+            "51": "incidente",
+            "66": "más",
+            "77": "CCN",
+            "86": "LUCIA"
+          }
+        }
+      ]
+    },
+    "s08-cierre": {
+      "model": "examen",
+      "label": "PARA LLEVAR",
+      "heading": "Para llevarte",
+      "beats": [
+        {
+          "at": "recap",
+          "model": "examen",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "La BÁSICA se declara",
+          "detail": "Como el examen que corriges tú",
+          "motion": "plantilla",
+          "actionCues": {
+            "11": "la",
+            "24": "declara"
+          }
+        },
+        {
+          "at": "r1",
+          "word": "media",
+          "model": "examen",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "La MEDIA o la ALTA se certifica",
+          "detail": "Como el examen que corrige el tribunal",
+          "motion": "tribunal"
+        },
+        {
+          "at": "r2",
+          "model": "plazo",
+          "big": "El reloj vuelve a cero",
+          "detail": "La auditoría extraordinaria reinicia los dos años",
+          "motion": "cero",
+          "firstPose": 77,
+          "actionCues": {
+            "77": "extraordinaria",
+            "89": "cero"
+          }
+        },
+        {
+          "at": "r3",
+          "model": "avisos",
+          "layout": "protagonista",
+          "big": "Incidente ALTO o más: aviso al CCN",
+          "detail": "En el momento, y con LUCIA",
+          "motion": "ccn",
+          "firstPose": 77,
+          "actionCues": {
+            "77": "más",
+            "86": "CCN"
+          }
+        },
+        {
+          "at": "phrase",
+          "model": "inspeccion",
+          "layout": "doble",
+          "big": "Vale poco si nadie mira detrás",
+          "detail": "Lo que hay detrás",
+          "second": {
+            "model": "distintivo",
+            "pose": 46,
+            "label": "El distintivo en la web"
+          },
+          "motion": "audita",
+          "firstPose": 77,
+          "actionCues": {
+            "77": "nadie",
+            "88": "detrás"
+          }
+        },
+        {
+          "at": "next",
+          "style": "closing",
+          "label": "ALERTÓPOLIS",
+          "big": "Tu turno",
+          "detail": "Las preguntas de la lección"
+        }
+      ]
+    }
+  }
+}
