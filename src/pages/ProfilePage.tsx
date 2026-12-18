@@ -16,6 +16,7 @@ import { useTrackCatalog } from '../components/Layout';
 import type { Conf } from '../lib/types';
 import { Bar, PageTitle, Panel, StatBox } from '../components/Bits';
 import SyncPanel from '../components/SyncPanel';
+import ProfileExportPanel from '../components/ProfileExportPanel';
 import { EvidencePanel } from '../components/EvidencePanel';
 import { formatGrade } from '../components/supuestos/SupuestoCard';
 
@@ -291,6 +292,7 @@ export default function ProfilePage() {
       )}
 
       <SyncPanel />
+      <ProfileExportPanel />
 
       <Panel className="border-rose-900/50">
         <h2 className="mb-2 font-bold text-rose-300">⚠️ Zona de peligro</h2>

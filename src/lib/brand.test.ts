@@ -20,7 +20,8 @@ vi.hoisted(() => {
 
 import { APP_NAME, APP_TAGLINE, APP_WORDMARK, SITE_URL, WORDMARK_PARTS } from './brand';
 import { TRACKS, TRACK_IDS } from '../data/tracks';
-import { useStore } from './store';
+import { serializeCurrentProfile, useStore } from './store';
+import { parseProfile } from './parseProfile';
 import { useSyncStore } from './syncStore';
 
 type Fs = {
@@ -87,4 +88,17 @@ describe('brand', () => {
     expect(useStore.persist.getOptions().name).toBe('intelforge-v1');
     expect(useSyncStore.persist.getOptions().name).toBe('intelforge-sync');
   });
+});
+
+it('exports the current profile through the same persistence allowlist without sync or draft data', () => {
+  const options = useStore.persist.getOptions();
+  const current = useStore.getState();
+  const raw = serializeCurrentProfile();
+  expect(parseProfile(raw)).toEqual({
+    version: options.version,
+    state: options.partialize?.(current),
+  });
+  for (const key of ['code', 'syncCode', 'resetAll', 'draft', 'notebook']) {
+    expect(JSON.parse(raw).state).not.toHaveProperty(key);
+  }
 });
