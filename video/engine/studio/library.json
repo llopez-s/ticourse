@@ -22,7 +22,15 @@
     "chequeo": { "cita": [1, 50], "operacion": [51, 100], "reinicia": [101, 150] },
     "robo": { "entra": [1, 50], "denuncia": [51, 100], "seguro": [101, 150] },
     "bandejas": { "informe": [1, 50], "incidente": [51, 100], "cruce": [101, 150] },
-    "avisos": { "ataque": [1, 50], "ccn": [51, 100], "agencia": [101, 150] }
+    "avisos": { "ataque": [1, 50], "ccn": [51, 100], "agencia": [101, 150] },
+    "pasaportes": { "seis": [1, 40], "pide": [41, 85], "ley": [86, 125], "interes": [126, 165] },
+    "ventanilla": { "alta": [1, 36], "trabas": [37, 66], "iguala": [67, 96], "pide": [97, 140], "opone": [141, 174] },
+    "telefonia": { "cambia": [1, 50], "contrato": [51, 90], "ley": [91, 130] },
+    "cocina": { "decide": [1, 40], "planos": [41, 90], "llama": [91, 120], "permiso": [121, 150] },
+    "portatil": { "desaparece": [1, 45], "cuenta": [46, 100], "cifrado": [101, 150] },
+    "gotera": { "avisa": [1, 45], "gota": [46, 85], "vecina": [86, 130] },
+    "rali": { "reconoce": [1, 44], "sube": [45, 80], "canta": [81, 124], "consulta": [125, 160] },
+    "pared": { "rebota": [1, 30], "multa": [31, 60], "declara": [61, 94], "corrige": [95, 128], "mide": [129, 155] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -40,7 +48,15 @@
     "chequeo": ["calendario", "cita", "foco", "lejano", "operacion", "paciente", "reinicia"],
     "robo": ["aseguradora", "casa", "comisaria", "denuncia", "entra", "foco", "hueco", "seguro"],
     "bandejas": ["anual", "cruce", "foco", "incidente", "informe", "sobre", "tomo", "urgente"],
-    "avisos": ["agencia", "ataque", "ccn", "datos", "foco", "nivel", "organismo1", "organismo2", "web"]
+    "avisos": ["agencia", "ataque", "ccn", "datos", "foco", "nivel", "organismo1", "organismo2", "web"],
+    "pasaportes": ["barrera", "carrusel", "foco", "interes", "ley", "libro", "pasaporte", "pide", "seis"],
+    "ventanilla": ["alta", "bandeja", "cajon", "casilla", "cinta", "foco", "iguala", "opone", "pide", "puerta", "trabas"],
+    "telefonia": ["atril", "cambia", "contrato", "edificio", "foco", "ley", "ranura", "tarjeta"],
+    "cocina": ["decide", "foco", "llama", "mueble", "papel", "permiso", "plano", "planos", "puerta"],
+    "portatil": ["cifrado", "copia", "cronometro", "cuaderno", "cuenta", "desaparece", "foco", "llave", "perdida", "portatil"],
+    "gotera": ["administrador", "avisa", "foco", "gota", "libro", "techo", "tuberia", "vecina"],
+    "rali": ["barrera", "canta", "consulta", "copiloto", "curva", "foco", "piloto", "reconoce", "sube", "torre"],
+    "pared": ["caja", "corrige", "cubo", "declara", "foco", "mancha1", "mancha2", "mide", "multa", "placa", "rebota"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

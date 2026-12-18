@@ -49,7 +49,7 @@
     {
       "id": "s02-03",
       "scene": "s02-bases",
-      "text": "<thoughtful> Te lo piden porque una ley les encarga esa función.",
+      "text": "<thoughtful> {law}Te lo piden porque una ley les encarga esa función.",
       "pauseAfterMs": 300
     },
     {
@@ -73,7 +73,7 @@
     {
       "id": "s02-06",
       "scene": "s02-bases",
-      "text": "<firm> {legit}Lo que no vale es el interés legítimo, o sea, el porque me conviene. El reglamento se lo niega a las autoridades públicas cuando ejercen sus funciones.",
+      "text": "<firm> {legit}Lo que no vale es el interés legítimo, o sea, tratar los datos porque le conviene. El reglamento se lo niega a las autoridades públicas cuando ejercen sus funciones.",
       "pauseAfterMs": 300
     },
     {
@@ -146,7 +146,7 @@
     {
       "id": "s04-04",
       "scene": "s04-derechos",
-      "text": "<thoughtful> {base}Por eso solo cabe si la base es tu consentimiento o un contrato. Y una administración casi nunca trata así, porque se apoya en la ley.",
+      "text": "<thoughtful> {base}Por eso solo cabe si la base es tu consentimiento o un contrato. Y una administración casi nunca trata los datos con esa base, porque se apoya en la ley.",
       "pauseAfterMs": 400
     },
     {
@@ -183,7 +183,7 @@
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Pensar que frente a la misión de interés público no cabe nada es el error de fondo. Lo que no cabe es la portabilidad. {rule-b}O sea, oposición sí, portabilidad no.",
+      "text": "<firm> {trap-2}El error de fondo es pensar que, frente a la misión de interés público, no cabe nada. Lo que no cabe es la portabilidad. {rule-b}O sea, oposición sí, portabilidad no.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
@@ -201,7 +201,7 @@
     {
       "id": "s06-02",
       "scene": "s06-encargo",
-      "text": "<warm> {kitchen}Es como una reforma de cocina. Tú decides qué cocina quieres. El albañil la hace con tus planos, por tu cuenta, no por la suya.",
+      "text": "<warm> {kitchen}Es como una reforma de cocina. Tú decides qué cocina quieres. El albañil la hace con tus planos y por cuenta tuya, no por la suya.",
       "pauseAfterMs": 300
     },
     {
@@ -219,13 +219,13 @@
     {
       "id": "s06-05",
       "scene": "s06-encargo",
-      "text": "<firm> {ens}Y un detalle que une todo el bloque. La empresa aplica las medidas de seguridad del Consorcio, las del Esquema Nacional de Seguridad. {da1}Lo manda la ley española.",
+      "text": "<firm> {ens}Y ojo con esto. La empresa aplica las medidas de seguridad del Consorcio, las del Esquema Nacional de Seguridad. {da1}Lo manda la ley española.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-06",
       "scene": "s06-encargo",
-      "text": "<calm> {inventory}Además, el Consorcio apunta todo lo que trata, y lo publica en un inventario con su base legal.",
+      "text": "<calm> {inventory}Además, el Consorcio apunta qué tratamientos hace, y publica un inventario con la base legal de cada uno.",
       "pauseAfterMs": 400
     },
     {
@@ -236,7 +236,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "La empresa que lleva las nóminas del Consorcio quiere pasar parte del trabajo a otra empresa, que trataría los mismos datos.",
+        "scenario": "Supón que la empresa que lleva las nóminas del Consorcio quiere pasar parte del trabajo a otra empresa, que trataría los mismos datos.",
         "q": "¿Qué necesita antes de hacerlo?",
         "options": [
           "Avisar al Consorcio en cuanto la otra empresa empiece",
@@ -286,7 +286,7 @@
     {
       "id": "s08-04",
       "scene": "s08-brecha",
-      "text": "<confident> Y lo hace enseguida, sin dejarlo para luego, y si puede ser, en setenta y dos horas como mucho.",
+      "text": "<confident> {hours}Y lo hace enseguida, sin dejarlo para luego, y si puede ser, en setenta y dos horas como mucho.",
       "pauseAfterMs": 300
     },
     {
@@ -304,7 +304,7 @@
     {
       "id": "s08-06",
       "scene": "s08-brecha",
-      "text": "<calm> {aepd}Cuál es esa autoridad depende de dónde esté el Consorcio, y la suya la tienes en pantalla.",
+      "text": "<calm> {aepd}La autoridad del Consorcio es la Agencia Española de Protección de Datos, porque su comunidad autónoma no tiene una propia.",
       "pauseAfterMs": 300
     },
     {
@@ -316,7 +316,7 @@
     {
       "id": "s08-08",
       "scene": "s08-brecha",
-      "text": "<calm> {cipher}Si el disco iba cifrado y la clave está a salvo, no hace falta. Pero la brecha se documenta igual.",
+      "text": "<calm> {cipher}Si el disco iba cifrado y la clave está a salvo, no hace falta avisarlas. Pero la brecha se documenta igual.",
       "pauseAfterMs": 400
     },
     {
@@ -328,7 +328,7 @@
     {
       "id": "s09-02",
       "scene": "s09-delegado",
-      "text": "<calm> Es la evaluación de impacto, y va antes de empezar.",
+      "text": "<calm> {impact}Es la evaluación de impacto, y va antes de empezar.",
       "pauseAfterMs": 300
     },
     {
@@ -340,13 +340,13 @@
     {
       "id": "s09-04",
       "scene": "s09-delegado",
-      "text": "<engaging> Canta las curvas y avisa, pero no conduce. Y nadie le dice qué tiene que cantar.",
+      "text": "<engaging> {notes}Canta las curvas y avisa, pero no conduce. Y nadie le dice qué tiene que cantar.",
       "pauseAfterMs": 300
     },
     {
       "id": "s09-05",
       "scene": "s09-delegado",
-      "text": "<steady> {mandatory}En un organismo público es obligatorio, tenga la plantilla que tenga. Rinde cuentas al nivel más alto, y no se le puede castigar por hacer su trabajo.",
+      "text": "<steady> {mandatory}En un organismo público, el delegado es obligatorio, tenga la plantilla que tenga. Rinde cuentas al nivel más alto, y no se le puede castigar por hacer su trabajo.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
@@ -358,18 +358,18 @@
     {
       "id": "s09-06",
       "scene": "s09-delegado",
-      "text": "<engaging> {usi}En el Consorcio es una figura distinta del responsable de la seguridad, la Unidad de Seguridad.",
+      "text": "<engaging> {usi}Y en el Consorcio no hay que confundirlo con el responsable de la seguridad, que es la Unidad de Seguridad.",
       "pauseAfterMs": 400
     },
     {
       "id": "s10-01",
       "scene": "s10-p4",
-      "text": "<curious> {q4}Siéntate en esa reunión. Imagina que el Consorcio ha evaluado el impacto de un tratamiento nuevo. Con las medidas previstas, el riesgo sigue siendo alto. ¿Qué toca antes de empezar?",
+      "text": "<curious> {q4}Imagina que el Consorcio ha evaluado el impacto de un tratamiento nuevo. Con las medidas previstas, el riesgo sigue siendo alto. ¿Qué toca antes de empezar?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "El Consorcio ha hecho la evaluación de impacto de un tratamiento nuevo y, con las medidas previstas, el riesgo sigue siendo alto.",
+        "scenario": "Supón que el Consorcio ha hecho la evaluación de impacto de un tratamiento nuevo y, con las medidas previstas, el riesgo sigue siendo alto.",
         "q": "¿Qué toca antes de empezar a tratar los datos?",
         "options": [
           "Empezar, y notificar en 72 horas si algo falla",
@@ -389,7 +389,7 @@
     {
       "id": "s10-02",
       "scene": "s10-p4",
-      "text": "<confident> {ok-4}Una consulta previa a la autoridad de control. Que responde en ocho semanas, y puede alargarlo seis más.",
+      "text": "<confident> {ok-4}Una consulta previa a la autoridad de control. Tiene ocho semanas para responder, y puede añadir seis más.",
       "pauseAfterMs": 400
     },
     {
@@ -437,12 +437,12 @@
     {
       "id": "s12-01",
       "scene": "s12-p5",
-      "text": "<intrigued> {q5}La quinta va de gravedad. Pongamos que el Consorcio sufre una brecha con riesgo para las personas, y no avisa a la autoridad. ¿Cómo se califica?",
+      "text": "<intrigued> {q5}La última pregunta va de gravedad. Pongamos que el Consorcio sufre una brecha con riesgo para las personas, y no avisa a la autoridad. ¿Cómo se califica esa infracción?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Una violación de datos del Consorcio, con riesgo para las personas, no se notifica a la autoridad de control.",
+        "scenario": "Supón que una violación de datos del Consorcio, con riesgo para las personas, no se notifica a la autoridad de control.",
         "q": "Según la ley española, ¿cómo se califica esa infracción?",
         "options": [
           "Muy grave, por tratarse de una entidad pública",
@@ -472,7 +472,7 @@
       "pauseAfterMs": 2300,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "No notificar una brecha es grave, también en un consorcio",
+        "text": "Brecha con riesgo sin notificar: grave, también consorcios",
         "at": "rule-e",
         "holdSec": 5
       }
@@ -480,7 +480,7 @@
     {
       "id": "s13-01",
       "scene": "s13-cierre",
-      "text": "<cheerful> {recap}Apunta las que más se confunden. {rule-1}Una administración se apoya en la ley, nunca en el interés legítimo.",
+      "text": "<cheerful> {recap}Apunta lo que más se confunde. {rule-1}Cuando ejerce sus funciones, una administración se apoya en la ley, nunca en el interés legítimo.",
       "pauseAfterMs": 250
     },
     {
@@ -492,7 +492,7 @@
     {
       "id": "s13-03",
       "scene": "s13-cierre",
-      "text": "<clear> {rule-3}El encargado trabaja por cuenta del Consorcio, y no subcontrata sin permiso por escrito. {rule-4}A la autoridad, setenta y dos horas desde que se sabe.",
+      "text": "<clear> {rule-3}El encargado trabaja por cuenta del Consorcio, y no subcontrata sin permiso escrito. {rule-4}Una brecha con riesgo va a la autoridad en setenta y dos horas desde que se sabe.",
       "pauseAfterMs": 250
     },
     {
