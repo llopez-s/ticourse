@@ -13,6 +13,7 @@ from plates import model_sources, MODELS
 PORCELANA = (
     "sede", "perimetro", "balanceo", "triaje", "niveles", "obra",
     "distintivo", "examen", "inspeccion", "plazo", "chequeo", "robo", "bandejas", "avisos",
+    "pasaportes", "ventanilla", "telefonia", "cocina", "portatil", "gotera", "rali", "pared",
 )
 
 

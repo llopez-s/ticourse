@@ -948,7 +948,7 @@ class TravelTests(unittest.TestCase):
             ("Nodo de diagrama fuera de un diagrama · R1", trip(path=[{"node": "R1"}, [600, 500]], stops={})),
             ("Viajero de maqueta", trip(icon={"model": "network", "pose": 3})),
             ("Icono de viajero desconocido", trip(icon="globo")),
-            ("Camino curvo sin implementar", trip(curve=True)),  # C2: only straight segments are built
+            ("Curva de viajero no válida", trip(curve=500)),  # true, or a height up to 400 px (test_creative)
             ("Ancla desconocida · XX", trip(path=[{"anchor": "XX"}, [600, 500]], stops={})),
             ("Parada fuera del camino", trip(stops={"2": "switch"})),
             ("Viajero sin tiempo", trip(stops={"1": "centro"}, to="switch")),

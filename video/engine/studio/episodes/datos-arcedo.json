@@ -1,0 +1,2062 @@
+{
+  "version": 2,
+  "slug": "datos-arcedo",
+  "title": "Protección de datos en la administración: un pasaporte, una cocina y un copiloto",
+  "shortTitle": "Protección de datos en la administración",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s02-06",
+    "s02-07",
+    "s03-01",
+    "s03-02",
+    "s03-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-02": {
+      "emocion": "calidez"
+    },
+    "s02-06": {
+      "emocion": "sorpresa"
+    },
+    "s03-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "iguala",
+        "rings": [
+          {
+            "anchor": "casilla",
+            "word": "casilla"
+          }
+        ]
+      }
+    },
+    "s04-03": {
+      "emocion": "calidez"
+    },
+    "s05-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "opone"
+      }
+    },
+    "s06-02": {
+      "emocion": "calidez"
+    },
+    "s06-05": {
+      "emocion": "sorpresa"
+    },
+    "s07-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "permiso",
+        "firstPose": 121
+      }
+    },
+    "s07-02": {
+      "emocion": "calidez"
+    },
+    "s08-01": {
+      "emocion": "intriga"
+    },
+    "s08-05": {
+      "emocion": "sorpresa"
+    },
+    "s09-03": {
+      "emocion": "calidez"
+    },
+    "s10-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "consulta",
+        "rings": [
+          {
+            "anchor": "curva",
+            "word": "consulta"
+          }
+        ]
+      }
+    },
+    "s11-02": {
+      "emocion": "sorpresa"
+    },
+    "s12-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "mide",
+        "rings": [
+          {
+            "anchor": "mancha2",
+            "word": "misma"
+          }
+        ]
+      }
+    },
+    "s13-01": {
+      "emocion": "alegria"
+    },
+    "s13-05": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "sede",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO  ·  DATOS FICTICIOS",
+      "heading": "Sin multa",
+      "beats": [
+        {
+          "at": "building",
+          "layout": "protagonista",
+          "big": "El Consorcio trata datos a diario",
+          "detail": "Caso de ejemplo · nóminas, expedientes, cursos",
+          "motion": "connect",
+          "actionCues": {
+            "1": "Consorcio"
+          },
+          "travel": [
+            {
+              "icon": "folder",
+              "path": [
+                {
+                  "anchor": "sede"
+                },
+                [
+                  280,
+                  640
+                ]
+              ],
+              "from": "datos",
+              "to": "nóminas",
+              "curve": 120,
+              "trail": true
+            },
+            {
+              "icon": "folder",
+              "path": [
+                {
+                  "anchor": "sede"
+                },
+                [
+                  1640,
+                  460
+                ]
+              ],
+              "from": "personas",
+              "to": "expedientes",
+              "curve": 120,
+              "trail": true
+            },
+            {
+              "icon": "folder",
+              "color": "amber",
+              "path": [
+                {
+                  "anchor": "sede"
+                },
+                [
+                  1640,
+                  700
+                ]
+              ],
+              "from": "diario",
+              "to": "cursos",
+              "curve": 140,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "nofine",
+          "model": "pared",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Y nadie le pone una multa",
+          "detail": "A una administración no se la multa (LOPDGDD, art. 77)",
+          "motion": "rebota",
+          "actionCues": {
+            "11": "nadie",
+            "21": "una"
+          },
+          "stamps": [
+            {
+              "text": "SIN MULTA",
+              "word": "le",
+              "anchor": "rebota",
+              "color": "amber",
+              "tilt": -8
+            }
+          ]
+        },
+        {
+          "at": "title",
+          "model": "sede",
+          "label": "REDES Y ENS  ·  ENS Y NORMATIVA",
+          "big": "Protección de datos en la administración",
+          "detail": "Reglamento (UE) 2016/679 · Ley Orgánica 3/2018",
+          "motion": "recover",
+          "firstPose": 48
+        },
+        {
+          "at": "promise",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Vamos por partes",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "apoyo",
+              "label": "En qué se apoya",
+              "color": "cyan",
+              "icon": "key",
+              "word": "apoya"
+            },
+            {
+              "id": "persona",
+              "label": "Qué puede pedir",
+              "color": "amber",
+              "icon": "person",
+              "word": "pedir"
+            },
+            {
+              "id": "fallo",
+              "label": "Qué pasa si falla",
+              "color": "coral",
+              "icon": "bell",
+              "word": "pasa"
+            }
+          ],
+          "edges": [
+            {
+              "from": "apoyo",
+              "to": "persona",
+              "word": "cada"
+            },
+            {
+              "from": "persona",
+              "to": "fallo",
+              "word": "cuando"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "folder",
+              "path": [
+                {
+                  "node": "apoyo"
+                },
+                {
+                  "node": "persona"
+                },
+                {
+                  "node": "fallo"
+                }
+              ],
+              "from": "tratarlos",
+              "to": "algo",
+              "stops": {
+                "1": "persona"
+              },
+              "curve": true,
+              "trail": true
+            }
+          ]
+        }
+      ]
+    },
+    "s02-bases": {
+      "model": "pasaportes",
+      "label": "BASES JURÍDICAS  ·  RGPD, ART. 6",
+      "heading": "El control de pasaportes",
+      "beats": [
+        {
+          "at": "reason",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Tratar datos exige una razón",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "org",
+              "label": "Cualquier organización",
+              "color": "cyan",
+              "word": "organización"
+            },
+            {
+              "id": "datos",
+              "label": "Datos personales",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "datos"
+            }
+          ],
+          "edges": [
+            {
+              "from": "org",
+              "to": "datos",
+              "label": "una razón que la ley acepte",
+              "word": "razón"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "key",
+              "color": "amber",
+              "path": [
+                {
+                  "node": "org"
+                },
+                {
+                  "node": "datos"
+                }
+              ],
+              "from": "necesita",
+              "to": "ley",
+              "curve": true,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "reason",
+          "word": "reglamento",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Seis bases jurídicas",
+          "detail": "RGPD, art. 6 · Reglamento (UE) 2016/679",
+          "motion": "seis",
+          "actionCues": {
+            "15": "seis",
+            "29": "bases"
+          },
+          "pins": [
+            {
+              "anchor": "carrusel",
+              "text": "Letras a) a f)",
+              "word": "conocen"
+            }
+          ]
+        },
+        {
+          "at": "passport",
+          "layout": "protagonista",
+          "big": "Te piden el pasaporte",
+          "detail": "Imagen · ni por capricho ni porque tú les dejes",
+          "motion": "pide",
+          "actionCues": {
+            "41": "control",
+            "57": "piden",
+            "71": "capricho"
+          },
+          "pins": [
+            {
+              "anchor": "barrera",
+              "text": "La barrera sigue bajada",
+              "word": "porque"
+            }
+          ]
+        },
+        {
+          "at": "law",
+          "layout": "protagonista",
+          "big": "Porque una ley se lo encarga",
+          "detail": "Imagen · ni capricho ni permiso: una función legal",
+          "motion": "ley",
+          "actionCues": {
+            "98": "porque",
+            "112": "encarga"
+          },
+          "pins": [
+            {
+              "anchor": "libro",
+              "text": "El libro de leyes",
+              "word": "ley"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "ley",
+              "word": "esa"
+            }
+          ]
+        },
+        {
+          "at": "legal",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "O una ley obliga a tratarlos",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "ley",
+              "label": "Una ley",
+              "color": "cyan",
+              "icon": "document",
+              "word": "ley"
+            },
+            {
+              "id": "adm",
+              "label": "La administración",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "administración"
+            },
+            {
+              "id": "c",
+              "label": "c) Obligación legal",
+              "color": "amber",
+              "word": "eso"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ley",
+              "to": "adm",
+              "label": "obliga",
+              "word": "obliga"
+            },
+            {
+              "from": "adm",
+              "to": "c",
+              "word": "es"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "path": [
+                {
+                  "node": "ley"
+                },
+                {
+                  "node": "adm"
+                }
+              ],
+              "from": "obliga",
+              "to": "datos",
+              "curve": true,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "mission",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "O una ley le encarga una función",
+          "detail": "RGPD, art. 6.1 e) · con rango de ley: LOPDGDD, art. 8.2",
+          "motion": "seis",
+          "firstPose": 29,
+          "actionCues": {
+            "29": "encarga"
+          },
+          "rings": [
+            {
+              "anchor": "seis",
+              "word": "misión"
+            }
+          ]
+        },
+        {
+          "at": "legit",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "El interés legítimo no vale",
+          "detail": "Imagen · f) tratar los datos porque le conviene",
+          "motion": "interes",
+          "actionCues": {
+            "126": "vale",
+            "139": "legítimo",
+            "152": "porque"
+          },
+          "stamps": [
+            {
+              "text": "NO VALE",
+              "word": "sea",
+              "anchor": "pasaporte",
+              "color": "coral",
+              "tilt": 6
+            }
+          ]
+        },
+        {
+          "at": "legit",
+          "word": "reglamento",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "A las autoridades públicas, no",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "f",
+              "label": "f) Interés legítimo",
+              "color": "coral",
+              "word": "reglamento"
+            },
+            {
+              "id": "aut",
+              "label": "Autoridades públicas",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "autoridades"
+            }
+          ],
+          "edges": [
+            {
+              "from": "f",
+              "to": "aut",
+              "label": "no se aplica",
+              "word": "públicas"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "en sus funciones",
+              "word": "ejercen",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "consent",
+          "model": "ventanilla",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "El consentimiento también existe",
+          "detail": "Letra a) del artículo 6 del RGPD",
+          "motion": "alta",
+          "actionCues": {
+            "13": "también",
+            "25": "claro"
+          }
+        },
+        {
+          "at": "consent",
+          "word": "es",
+          "model": "ventanilla",
+          "layout": "doble",
+          "big": "Pero no es la base habitual",
+          "detail": "Imagen · consentimiento, a)",
+          "second": {
+            "model": "pasaportes",
+            "pose": 125,
+            "label": "Imagen · una ley, c) y e)"
+          },
+          "rings": [
+            {
+              "anchor": "casilla",
+              "word": "habitual"
+            }
+          ]
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "ventanilla",
+      "label": "SUPUESTO  ·  BOLETÍN DE VALDECIERZO",
+      "heading": "Una casilla para entrar",
+      "beats": [
+        {
+          "at": "trap-1",
+          "style": "warning",
+          "big": "Aquí el registro solo pone trabas",
+          "detail": "Un cauce válido, mal usado para la baja",
+          "motion": "trabas",
+          "actionCues": {
+            "50": "trabas"
+          }
+        },
+        {
+          "at": "rule-a",
+          "style": "closing",
+          "layout": "protagonista",
+          "big": "Retirar, tan fácil como dar",
+          "detail": "Art. 7 RGPD",
+          "motion": "iguala",
+          "firstPose": 80,
+          "stamps": [
+            {
+              "text": "IGUAL DE FÁCIL",
+              "word": "fácil",
+              "color": "cyan",
+              "tilt": -6,
+              "at": [
+                1500,
+                430
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s04-derechos": {
+      "model": "ventanilla",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Llevarte tu número",
+      "beats": [
+        {
+          "at": "window",
+          "big": "Preguntar, corregir, borrar",
+          "detail": "Acceso, rectificación y supresión · arts. 15, 16 y 17",
+          "motion": "pide",
+          "actionCues": {
+            "97": "qué",
+            "112": "pedir",
+            "127": "o"
+          },
+          "travel": [
+            {
+              "icon": "document",
+              "path": [
+                {
+                  "anchor": "casilla"
+                },
+                {
+                  "anchor": "cajon"
+                }
+              ],
+              "from": "cada",
+              "to": "preguntar",
+              "curve": true,
+              "trail": true,
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "window",
+          "word": "son",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Los derechos, del artículo 15 al 22",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "d",
+              "label": "Derechos · arts. 15 a 22",
+              "color": "cyan",
+              "icon": "person",
+              "word": "son"
+            },
+            {
+              "id": "a",
+              "label": "Acceso 15 · Rectificación 16",
+              "color": "cyan",
+              "word": "sus"
+            },
+            {
+              "id": "s",
+              "label": "Supresión 17 · Limitación 18",
+              "color": "cyan",
+              "word": "derechos"
+            },
+            {
+              "id": "p",
+              "label": "Portabilidad 20 · Oposición 21",
+              "color": "amber",
+              "word": "lista"
+            },
+            {
+              "id": "z",
+              "label": "Decisiones automatizadas 22",
+              "color": "cyan",
+              "word": "entera"
+            }
+          ],
+          "edges": [
+            {
+              "from": "d",
+              "to": "a",
+              "word": "sus"
+            },
+            {
+              "from": "d",
+              "to": "s",
+              "word": "derechos"
+            },
+            {
+              "from": "d",
+              "to": "p",
+              "word": "lista"
+            },
+            {
+              "from": "d",
+              "to": "z",
+              "word": "entera"
+            }
+          ]
+        },
+        {
+          "at": "month",
+          "style": "closing",
+          "big": "Un mes, prorrogable dos más",
+          "detail": "Art. 12 RGPD · sin dilación indebida",
+          "travel": [
+            {
+              "icon": "document",
+              "color": "amber",
+              "path": [
+                {
+                  "anchor": "cajon"
+                },
+                {
+                  "anchor": "casilla"
+                }
+              ],
+              "from": "responder",
+              "to": "mes",
+              "curve": true,
+              "trail": true,
+              "ring": true
+            }
+          ],
+          "stamps": [
+            {
+              "text": "1 MES",
+              "word": "mes",
+              "anchor": "bandeja",
+              "color": "amber",
+              "tilt": -7
+            },
+            {
+              "text": "+ 2 MESES",
+              "word": "dos",
+              "anchor": "cajon",
+              "color": "amber",
+              "tilt": 5
+            }
+          ]
+        },
+        {
+          "at": "free",
+          "word": "gratis",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Responder es gratis, con una excepción",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "g",
+              "label": "Respuesta gratuita",
+              "color": "cyan",
+              "icon": "envelope",
+              "word": "gratis"
+            },
+            {
+              "id": "x",
+              "label": "Infundada o excesiva",
+              "color": "coral",
+              "word": "infundada"
+            }
+          ],
+          "edges": [
+            {
+              "from": "g",
+              "to": "x",
+              "label": "salvo si es manifiestamente",
+              "word": "infundada"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 12 RGPD",
+              "word": "excesiva",
+              "side": "bottom"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "color": "coral",
+              "path": [
+                {
+                  "node": "g"
+                },
+                {
+                  "node": "x"
+                }
+              ],
+              "from": "petición",
+              "to": "excesiva",
+              "curve": 170,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "phone",
+          "model": "telefonia",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "La portabilidad",
+          "detail": "Como cambiar de compañía y llevarte tu número",
+          "motion": "cambia",
+          "actionCues": {
+            "1": "cambiarte",
+            "14": "llevarte",
+            "27": "elegiste",
+            "39": "ir"
+          }
+        },
+        {
+          "at": "base",
+          "model": "telefonia",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Solo con consentimiento o contrato",
+          "detail": "Art. 20 RGPD · y tratamiento automatizado",
+          "motion": "contrato",
+          "actionCues": {
+            "51": "solo",
+            "63": "consentimiento",
+            "77": "contrato"
+          }
+        },
+        {
+          "at": "base",
+          "word": "administración",
+          "model": "telefonia",
+          "layout": "protagonista",
+          "big": "Una administración casi nunca",
+          "detail": "Imagen · se apoya en la ley: obligación o interés público",
+          "motion": "ley",
+          "actionCues": {
+            "91": "administración",
+            "104": "trata",
+            "117": "apoya"
+          }
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "ventanilla",
+      "label": "SUPUESTO  ·  PLAZAS DE VALDECIERZO",
+      "heading": "Al otro lado de la ventanilla",
+      "beats": [
+        {
+          "at": "trap-2",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Frente a la misión de interés público",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "m",
+              "label": "Misión de interés público",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "misión"
+            },
+            {
+              "id": "o",
+              "label": "Oposición · art. 21",
+              "color": "cyan",
+              "word": "público"
+            },
+            {
+              "id": "p",
+              "label": "Portabilidad · art. 20",
+              "color": "coral",
+              "word": "lo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "o",
+              "to": "m",
+              "label": "sí cabe",
+              "word": "nada"
+            },
+            {
+              "from": "p",
+              "to": "m",
+              "label": "no cabe",
+              "word": "portabilidad"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "color": "cyan",
+              "path": [
+                {
+                  "node": "o"
+                },
+                {
+                  "node": "m"
+                }
+              ],
+              "from": "cabe",
+              "to": "nada",
+              "curve": 150,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "rule-b",
+          "style": "closing",
+          "big": "Oposición sí, portabilidad no",
+          "detail": "Arts. 21 y 20 RGPD",
+          "motion": "opone",
+          "firstPose": 160
+        }
+      ]
+    },
+    "s06-encargo": {
+      "model": "cocina",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Una reforma de cocina",
+      "beats": [
+        {
+          "at": "who",
+          "big": "El responsable del tratamiento",
+          "detail": "Decide para qué se tratan los datos y cómo",
+          "motion": "decide",
+          "actionCues": {
+            "1": "responde",
+            "14": "decide",
+            "27": "cómo"
+          },
+          "rings": [
+            {
+              "anchor": "plano",
+              "word": "responsable"
+            }
+          ]
+        },
+        {
+          "at": "kitchen",
+          "layout": "protagonista",
+          "big": "Como una reforma de cocina",
+          "detail": "Imagen · el albañil trabaja con tus planos y por tu cuenta",
+          "motion": "planos",
+          "actionCues": {
+            "41": "decides",
+            "55": "albañil",
+            "67": "planos",
+            "79": "no"
+          }
+        },
+        {
+          "at": "payroll",
+          "model": "inspeccion",
+          "label": "SUPUESTO DE LA LECCIÓN  ·  NÓMINAS",
+          "big": "Una empresa lleva las nóminas",
+          "detail": "El responsable sigue siendo el Consorcio",
+          "motion": "autoevalua",
+          "actionCues": {
+            "1": "contrata",
+            "14": "empresa",
+            "26": "nóminas",
+            "38": "es"
+          }
+        },
+        {
+          "at": "payroll",
+          "word": "y",
+          "model": "inspeccion",
+          "layout": "doble",
+          "big": "Responsable y encargado del tratamiento",
+          "detail": "Encargado · la empresa (supuesto)",
+          "second": {
+            "model": "sede",
+            "pose": 30,
+            "label": "Responsable · el Consorcio"
+          },
+          "motion": "autoevalua",
+          "firstPose": 38,
+          "actionCues": {
+            "38": "encargado"
+          },
+          "travel": [
+            {
+              "icon": "folder",
+              "path": [
+                [
+                  1425,
+                  470
+                ],
+                [
+                  495,
+                  470
+                ]
+              ],
+              "from": "trabaja",
+              "to": "otro",
+              "curve": 180,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "contract",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Contrato u otro acto jurídico",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "e",
+              "label": "La empresa (supuesto)",
+              "color": "amber",
+              "word": "fija"
+            },
+            {
+              "id": "r",
+              "label": "El Consorcio, responsable",
+              "color": "cyan",
+              "word": "relación"
+            },
+            {
+              "id": "o",
+              "label": "Otro organismo público",
+              "color": "amber",
+              "word": "organismo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r",
+              "to": "e",
+              "label": "contrato",
+              "word": "contrato"
+            },
+            {
+              "from": "r",
+              "to": "o",
+              "label": "o una norma",
+              "word": "norma"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 28.3 RGPD",
+              "word": "mínimos",
+              "side": "bottom"
+            },
+            {
+              "edge": 1,
+              "text": "art. 33.5 LOPDGDD",
+              "word": "norma",
+              "side": "bottom"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "path": [
+                {
+                  "node": "r"
+                },
+                {
+                  "node": "e"
+                }
+              ],
+              "from": "contrato",
+              "to": "jurídico",
+              "curve": 150,
+              "trail": true
+            },
+            {
+              "icon": "document",
+              "color": "amber",
+              "path": [
+                {
+                  "node": "r"
+                },
+                {
+                  "node": "o"
+                }
+              ],
+              "from": "también",
+              "to": "norma",
+              "curve": 150,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "ens",
+          "model": "perimetro",
+          "label": "SUPUESTO DE LA LECCIÓN  ·  NÓMINAS",
+          "big": "Aplica las medidas del Consorcio",
+          "detail": "Las medidas de la administración de origen",
+          "motion": "allow",
+          "actionCues": {
+            "1": "empresa"
+          },
+          "travel": [
+            {
+              "icon": "shield",
+              "path": [
+                {
+                  "anchor": "puesto"
+                },
+                {
+                  "anchor": "cortafuegos"
+                }
+              ],
+              "from": "medidas",
+              "to": "seguridad",
+              "curve": true,
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "ens",
+          "word": "consorcio",
+          "model": "perimetro",
+          "layout": "protagonista",
+          "big": "Las del Esquema Nacional de Seguridad",
+          "detail": "Supuesto · las mismas medidas del ENS que el Consorcio",
+          "motion": "block",
+          "actionCues": {
+            "27": "esquema"
+          }
+        },
+        {
+          "at": "da1",
+          "model": "perimetro",
+          "layout": "protagonista",
+          "big": "Lo manda la ley española",
+          "detail": "LOPDGDD · disposición adicional primera",
+          "stamps": [
+            {
+              "text": "POR LEY",
+              "word": "manda",
+              "anchor": "cortafuegos",
+              "color": "cyan",
+              "tilt": -6
+            }
+          ]
+        },
+        {
+          "at": "inventory",
+          "model": "bandejas",
+          "label": "RGPD ART. 30  ·  LOPDGDD ART. 31",
+          "big": "Apunta sus tratamientos y los publica",
+          "detail": "Registro de actividades · inventario con su base legal",
+          "motion": "informe",
+          "actionCues": {
+            "1": "apunta",
+            "15": "publica",
+            "32": "base"
+          }
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "cocina",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Un fontanero en casa",
+      "beats": [
+        {
+          "at": "rule-c",
+          "big": "El permiso, antes y por escrito",
+          "detail": "Art. 28 RGPD · autorización previa por escrito",
+          "motion": "permiso",
+          "firstPose": 135,
+          "actionCues": {
+            "135": "y"
+          },
+          "stamps": [
+            {
+              "text": "ANTES",
+              "word": "antes",
+              "anchor": "puerta",
+              "color": "amber",
+              "tilt": 6
+            },
+            {
+              "text": "POR ESCRITO",
+              "word": "por",
+              "anchor": "papel",
+              "color": "cyan",
+              "tilt": -7
+            }
+          ]
+        }
+      ]
+    },
+    "s08-brecha": {
+      "model": "portatil",
+      "label": "ARCEDO  ·  CASO DE LA LECCIÓN",
+      "heading": "Un portátil perdido",
+      "beats": [
+        {
+          "at": "laptop",
+          "model": "portatil",
+          "layout": "protagonista",
+          "big": "Un lunes desaparece un portátil",
+          "detail": "Oficina comarcal · con una copia del registro de entrada",
+          "motion": "desaparece",
+          "actionCues": {
+            "14": "de",
+            "30": "copia"
+          },
+          "rings": [
+            {
+              "anchor": "portatil",
+              "word": "portátil"
+            },
+            {
+              "anchor": "copia",
+              "word": "registro"
+            }
+          ]
+        },
+        {
+          "at": "breach",
+          "model": "portatil",
+          "layout": "lateral",
+          "style": "warning",
+          "label": "RGPD  ·  ARTS. 33 Y 34",
+          "big": "Eso es una brecha",
+          "detail": "Violación de la seguridad de los datos personales",
+          "rings": [
+            {
+              "anchor": "copia",
+              "word": "datos"
+            }
+          ],
+          "stamps": [
+            {
+              "text": "BRECHA",
+              "word": "solemos",
+              "anchor": "desaparece",
+              "color": "coral",
+              "tilt": -8
+            }
+          ]
+        },
+        {
+          "at": "clock",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "El Consorcio avisa a la autoridad",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "c",
+              "label": "El Consorcio",
+              "color": "cyan",
+              "word": "consorcio"
+            },
+            {
+              "id": "a",
+              "label": "Autoridad de control",
+              "color": "amber",
+              "word": "autoridad"
+            }
+          ],
+          "edges": [
+            {
+              "from": "c",
+              "to": "a",
+              "label": "avisa",
+              "word": "autoridad"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 33 RGPD",
+              "word": "control",
+              "side": "bottom"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "bell",
+              "color": "amber",
+              "curve": true,
+              "trail": true,
+              "path": [
+                {
+                  "node": "c"
+                },
+                {
+                  "node": "a"
+                }
+              ],
+              "from": "avisa",
+              "to": "control"
+            }
+          ]
+        },
+        {
+          "at": "clock",
+          "word": "solo",
+          "model": "gotera",
+          "layout": "lateral",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Una gota en el vaso: no se llama",
+          "detail": "Riesgo improbable: no hay aviso, pero se apunta",
+          "motion": "gota",
+          "actionCues": {
+            "46": "solo",
+            "59": "aviso",
+            "73": "personas"
+          },
+          "rings": [
+            {
+              "anchor": "libro",
+              "word": "riesgo"
+            }
+          ]
+        },
+        {
+          "at": "hours",
+          "model": "gotera",
+          "layout": "protagonista",
+          "big": "Avisa enseguida, sin dejarlo para luego",
+          "detail": "Como una gotera · imagen · no es el Consorcio",
+          "motion": "avisa",
+          "actionCues": {
+            "31": "dejarlo"
+          },
+          "rings": [
+            {
+              "anchor": "administrador",
+              "word": "luego"
+            }
+          ]
+        },
+        {
+          "at": "hours",
+          "word": "si",
+          "model": "gotera",
+          "layout": "doble",
+          "big": "Si puede ser, en 72 horas como mucho",
+          "detail": "Imagen · se avisa enseguida",
+          "second": {
+            "model": "portatil",
+            "pose": 45,
+            "label": "Caso · art. 33 RGPD · a la autoridad"
+          },
+          "stamps": [
+            {
+              "text": "72 HORAS",
+              "word": "setenta",
+              "at": [
+                1500,
+                430
+              ],
+              "color": "amber",
+              "tilt": -6
+            }
+          ]
+        },
+        {
+          "at": "since",
+          "model": "portatil",
+          "layout": "lateral",
+          "style": "closing",
+          "big": "Cuentan desde que se entera",
+          "detail": "Art. 33 RGPD · no desde que se perdió el portátil",
+          "motion": "cuenta",
+          "actionCues": {
+            "46": "horas",
+            "61": "consorcio",
+            "84": "no"
+          },
+          "pins": [
+            {
+              "anchor": "cronometro",
+              "text": "Arranca al enterarse",
+              "word": "entera"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "perdida",
+              "word": "perdió"
+            }
+          ]
+        },
+        {
+          "at": "aepd",
+          "model": "avisos",
+          "layout": "lateral",
+          "label": "AUTORIDAD DE CONTROL",
+          "big": "La autoridad del Consorcio: la AEPD",
+          "detail": "Su comunidad autónoma no tiene autoridad propia",
+          "motion": "agencia",
+          "actionCues": {
+            "111": "consorcio",
+            "127": "agencia",
+            "136": "protección"
+          },
+          "pins": [
+            {
+              "anchor": "organismo2",
+              "text": "AEPD",
+              "word": "datos"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "organismo2",
+              "word": "propia"
+            }
+          ],
+          "firstPose": 111
+        },
+        {
+          "at": "people",
+          "model": "gotera",
+          "layout": "protagonista",
+          "big": "Afectados: solo con alto riesgo probable",
+          "detail": "Art. 34 RGPD · imagen · no es el Consorcio",
+          "motion": "vecina",
+          "actionCues": {
+            "101": "avisa",
+            "116": "probable"
+          },
+          "rings": [
+            {
+              "anchor": "techo",
+              "word": "afectadas"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "vecina",
+              "text": "Le cae el agua: se la avisa",
+              "word": "alto"
+            }
+          ]
+        },
+        {
+          "at": "cipher",
+          "model": "portatil",
+          "layout": "lateral",
+          "label": "RGPD  ·  ARTS. 34.3 Y 33.5",
+          "big": "Disco cifrado y clave a salvo",
+          "detail": "No hace falta avisar a los afectados",
+          "motion": "cifrado",
+          "actionCues": {
+            "113": "cifrado",
+            "125": "clave",
+            "138": "pero"
+          },
+          "pins": [
+            {
+              "anchor": "llave",
+              "text": "La clave, a salvo",
+              "word": "salvo"
+            }
+          ],
+          "stamps": [
+            {
+              "text": "SE DOCUMENTA",
+              "word": "brecha",
+              "anchor": "cuaderno",
+              "color": "cyan",
+              "tilt": 5
+            }
+          ]
+        }
+      ]
+    },
+    "s09-delegado": {
+      "model": "rali",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "El copiloto",
+      "beats": [
+        {
+          "at": "before",
+          "model": "rali",
+          "layout": "protagonista",
+          "big": "Antes de que pase nada, se estudia",
+          "detail": "Como reconocer el tramo · imagen · no es el Consorcio",
+          "motion": "reconoce",
+          "actionCues": {
+            "1": "antes",
+            "16": "suponga",
+            "31": "primero"
+          },
+          "pins": [
+            {
+              "anchor": "curva",
+              "text": "Alto riesgo probable",
+              "word": "riesgo"
+            }
+          ]
+        },
+        {
+          "at": "impact",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Evaluación de impacto (EIPD)",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "e",
+              "label": "Evaluación de impacto",
+              "color": "amber",
+              "icon": "document",
+              "word": "evaluación"
+            },
+            {
+              "id": "t",
+              "label": "Empieza el tratamiento",
+              "color": "cyan",
+              "word": "y"
+            }
+          ],
+          "edges": [
+            {
+              "from": "e",
+              "to": "t",
+              "label": "va antes",
+              "word": "va"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "art. 35 RGPD",
+              "word": "empezar",
+              "side": "bottom"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "curve": true,
+              "trail": true,
+              "path": [
+                {
+                  "node": "e"
+                },
+                {
+                  "node": "t"
+                }
+              ],
+              "from": "va",
+              "to": "empezar"
+            }
+          ]
+        },
+        {
+          "at": "copilot",
+          "model": "rali",
+          "layout": "lateral",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "El delegado es como el copiloto",
+          "detail": "DPD: delegado de protección de datos · asesora",
+          "motion": "reconoce",
+          "firstPose": 31,
+          "actionCues": {
+            "31": "asesora"
+          },
+          "rings": [
+            {
+              "anchor": "reconoce",
+              "word": "delegado"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "copiloto",
+              "text": "El delegado (DPD)",
+              "word": "copiloto"
+            }
+          ]
+        },
+        {
+          "at": "notes",
+          "model": "rali",
+          "layout": "protagonista",
+          "big": "Canta las curvas, pero no conduce",
+          "detail": "Y nadie le dicta las notas · imagen · no es el Consorcio",
+          "motion": "canta",
+          "actionCues": {
+            "81": "canta",
+            "96": "conduce",
+            "110": "nadie"
+          },
+          "rings": [
+            {
+              "anchor": "curva",
+              "word": "curvas"
+            },
+            {
+              "anchor": "canta",
+              "word": "cantar"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "piloto",
+              "text": "Conduce el responsable",
+              "word": "conduce"
+            }
+          ]
+        },
+        {
+          "at": "mandatory",
+          "model": "rali",
+          "layout": "lateral",
+          "style": "closing",
+          "big": "DPD obligatorio en organismos públicos",
+          "detail": "Arts. 37.1.a y 38 RGPD · imagen · no es el Consorcio",
+          "motion": "sube",
+          "actionCues": {
+            "45": "organismo",
+            "57": "obligatorio",
+            "69": "rinde"
+          },
+          "rings": [
+            {
+              "anchor": "sube",
+              "word": "cuentas"
+            },
+            {
+              "anchor": "copiloto",
+              "word": "castigar"
+            }
+          ],
+          "pins": [
+            {
+              "anchor": "copiloto",
+              "text": "Rinde cuentas al más alto nivel",
+              "word": "nivel"
+            }
+          ]
+        },
+        {
+          "at": "usi",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "El DPD no es la Unidad de Seguridad",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "c",
+              "label": "El Consorcio",
+              "color": "cyan",
+              "word": "consorcio"
+            },
+            {
+              "id": "d",
+              "label": "DPD · protección de datos",
+              "color": "cyan",
+              "icon": "person",
+              "word": "confundirlo"
+            },
+            {
+              "id": "u",
+              "label": "Responsable de la seguridad",
+              "color": "amber",
+              "icon": "shield",
+              "word": "responsable"
+            }
+          ],
+          "edges": [
+            {
+              "from": "c",
+              "to": "d",
+              "label": "designa",
+              "word": "confundirlo"
+            },
+            {
+              "from": "c",
+              "to": "u",
+              "word": "responsable"
+            }
+          ]
+        }
+      ]
+    },
+    "s10-p4": {
+      "model": "rali",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Antes de dar la salida",
+      "beats": [
+        {
+          "at": "trap-4",
+          "style": "warning",
+          "big": "El delegado asesora, no da la salida",
+          "detail": "El copiloto canta, no arranca",
+          "motion": "sube",
+          "firstPose": 58
+        },
+        {
+          "at": "rule-d",
+          "style": "closing",
+          "big": "Riesgo alto: se pregunta antes",
+          "detail": "Art. 36 RGPD · consulta previa",
+          "motion": "consulta",
+          "firstPose": 140
+        }
+      ]
+    },
+    "s11-multa": {
+      "model": "pared",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "La letra j",
+      "beats": [
+        {
+          "at": "fine",
+          "style": "steps",
+          "title": "Régimen general",
+          "big": "Régimen general",
+          "rows": [
+            [
+              "Art. 83.4 RGPD",
+              "hasta 10 000 000 EUR o el 2 %"
+            ],
+            [
+              "Art. 83.5 RGPD",
+              "hasta 20 000 000 EUR o el 4 %"
+            ]
+          ],
+          "motion": "multa",
+          "actionCues": {
+            "31": "empresa",
+            "41": "multas",
+            "51": "euros"
+          },
+          "rings": [
+            {
+              "anchor": "caja",
+              "word": "cifras"
+            }
+          ]
+        },
+        {
+          "at": "list",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Una lista aparte: las administraciones",
+          "arrange": "estrella",
+          "nodes": [
+            {
+              "id": "lista",
+              "label": "Art. 77.1 LOPDGDD",
+              "color": "cyan",
+              "icon": "document",
+              "word": "ley"
+            },
+            {
+              "id": "c",
+              "label": "c) AGE, CC. AA. y entidades locales",
+              "color": "cyan",
+              "word": "lista"
+            },
+            {
+              "id": "d",
+              "label": "d) Organismos públicos",
+              "color": "cyan",
+              "word": "aparte"
+            },
+            {
+              "id": "i",
+              "label": "i) Universidades públicas",
+              "color": "cyan",
+              "word": "administraciones"
+            },
+            {
+              "id": "j",
+              "label": "j) Los consorcios",
+              "color": "amber",
+              "word": "esa"
+            }
+          ],
+          "edges": [
+            {
+              "from": "lista",
+              "to": "c",
+              "word": "lista"
+            },
+            {
+              "from": "lista",
+              "to": "d",
+              "word": "aparte"
+            },
+            {
+              "from": "lista",
+              "to": "i",
+              "word": "administraciones"
+            },
+            {
+              "from": "lista",
+              "to": "j",
+              "word": "propia"
+            }
+          ]
+        },
+        {
+          "at": "list",
+          "word": "están",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Letra j): los consorcios",
+          "detail": "Art. 77.1 j) y 77.2 LOPDGDD · la autoridad no los multa",
+          "motion": "rebota",
+          "firstPose": 9,
+          "stamps": [
+            {
+              "text": "SIN MULTA",
+              "word": "consorcios",
+              "color": "amber",
+              "tilt": -8,
+              "at": [
+                1420,
+                430
+              ]
+            }
+          ],
+          "actionCues": {
+            "11": "consorcios"
+          }
+        },
+        {
+          "at": "declare",
+          "big": "Se declara la infracción",
+          "detail": "Resolución y, en su caso, medidas · sin multa (art. 77.2)",
+          "motion": "declara",
+          "actionCues": {
+            "73": "resolución",
+            "84": "medidas"
+          }
+        },
+        {
+          "at": "notfree",
+          "layout": "protagonista",
+          "style": "warning",
+          "big": "Sin multa no es gratis",
+          "detail": "Se declara · se corrige · puede haber vía disciplinaria",
+          "motion": "corrige",
+          "actionCues": {
+            "95": "gratis",
+            "106": "corregirla",
+            "117": "disciplinaria"
+          },
+          "stamps": [
+            {
+              "text": "DECLARADA",
+              "word": "declarada",
+              "anchor": "placa",
+              "color": "amber",
+              "tilt": 6
+            }
+          ]
+        }
+      ]
+    },
+    "s12-p5": {
+      "model": "pared",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Lo que pesa",
+      "beats": [
+        {
+          "at": "trap-5",
+          "style": "warning",
+          "big": "Sin multa no quiere decir leve",
+          "detail": "La multa rebota, la mancha sigue",
+          "motion": "multa",
+          "firstPose": 42
+        },
+        {
+          "at": "rule-e",
+          "style": "closing",
+          "big": "Cambia el final, no la gravedad",
+          "detail": "Art. 73 r) LOPDGDD · infracción grave",
+          "motion": "mide",
+          "firstPose": 140,
+          "stamps": [
+            {
+              "text": "GRAVE",
+              "word": "gravedad",
+              "anchor": "mancha2",
+              "color": "coral",
+              "tilt": -8
+            }
+          ]
+        }
+      ]
+    },
+    "s13-cierre": {
+      "model": "pasaportes",
+      "label": "PARA TU LIBRETA",
+      "heading": "Para tu libreta",
+      "beats": [
+        {
+          "at": "recap",
+          "layout": "protagonista",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Lo que más se confunde",
+          "detail": "Seis reglas para tu libreta",
+          "motion": "seis",
+          "firstPose": 29
+        },
+        {
+          "at": "rule-1",
+          "layout": "protagonista",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Una administración se apoya en la ley",
+          "detail": "Obligación legal o misión de interés público",
+          "motion": "ley",
+          "firstPose": 98,
+          "actionCues": {
+            "98": "funciones",
+            "112": "apoya"
+          }
+        },
+        {
+          "at": "rule-1",
+          "word": "nunca",
+          "layout": "protagonista",
+          "style": "warning",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Nunca en el interés legítimo",
+          "detail": "Cuando ejerce sus funciones",
+          "motion": "interes",
+          "firstPose": 139
+        },
+        {
+          "at": "rule-2",
+          "model": "ventanilla",
+          "layout": "doble",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Frente a la misión de interés público",
+          "detail": "Oposición: sí (art. 21)",
+          "second": {
+            "model": "telefonia",
+            "pose": 115,
+            "label": "Portabilidad: no (art. 20)"
+          },
+          "motion": "opone",
+          "firstPose": 152,
+          "actionCues": {
+            "152": "misión",
+            "163": "oposición"
+          },
+          "stamps": [
+            {
+              "text": "SÍ",
+              "word": "oposición",
+              "at": [
+                760,
+                330
+              ],
+              "color": "cyan",
+              "tilt": -6
+            }
+          ]
+        },
+        {
+          "at": "rule-3",
+          "model": "cocina",
+          "layout": "protagonista",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "El encargado no subcontrata sin permiso",
+          "detail": "Autorización previa y por escrito del responsable",
+          "motion": "permiso",
+          "firstPose": 135,
+          "actionCues": {
+            "135": "subcontrata"
+          }
+        },
+        {
+          "at": "rule-4",
+          "model": "portatil",
+          "layout": "doble",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "big": "Brecha con riesgo: 72 horas",
+          "detail": "Desde que se sabe",
+          "second": {
+            "model": "avisos",
+            "pose": 147,
+            "label": "Aviso a la autoridad de control"
+          },
+          "motion": "cuenta",
+          "firstPose": 61,
+          "actionCues": {
+            "61": "brecha",
+            "84": "setenta"
+          },
+          "travel": [
+            {
+              "icon": "bell",
+              "color": "amber",
+              "curve": true,
+              "trail": true,
+              "path": [
+                {
+                  "anchor": "cronometro"
+                },
+                [
+                  1425,
+                  470
+                ]
+              ],
+              "from": "va",
+              "to": "autoridad"
+            }
+          ]
+        },
+        {
+          "at": "rule-5",
+          "model": "rali",
+          "layout": "protagonista",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "El delegado asesora",
+          "detail": "Sin recibir órdenes",
+          "motion": "canta",
+          "firstPose": 96,
+          "actionCues": {
+            "110": "sin"
+          }
+        },
+        {
+          "at": "rule-6",
+          "model": "pared",
+          "layout": "doble",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Sin multa, pero se declara igual",
+          "detail": "Consorcio: se declara la infracción",
+          "second": {
+            "pose": 60,
+            "label": "Empresa: multa"
+          },
+          "motion": "declara",
+          "firstPose": 73,
+          "actionCues": {
+            "73": "pero"
+          }
+        },
+        {
+          "at": "phrase",
+          "model": "pasaportes",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Antes de tocar un dato personal…",
+          "detail": "…busca en qué te apoyas para tratarlo",
+          "motion": "pide",
+          "firstPose": 57,
+          "actionCues": {
+            "71": "busca"
+          }
+        },
+        {
+          "at": "next",
+          "style": "closing",
+          "label": "ALERTÓPOLIS",
+          "big": "Tu turno",
+          "detail": "Las preguntas de la lección"
+        }
+      ]
+    }
+  }
+}

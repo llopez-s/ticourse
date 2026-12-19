@@ -29,7 +29,7 @@ Puedes acotar la búsqueda con `--pista opo`, `--pista gcti` o `--pista secplus`
    materiales externos antes de sintetizar. No sustituyas por otro un vídeo pedido por nombre.
 2. **Preparar y dirigir.** Ejecuta la orden `next` que devuelve el selector o `validar` para el identificador
    elegido. Comprueba el equipo con `doctor` y crea el desglose con `preparar`. Sigue la guía de diseño para
-   resolver la historia, el [reparto de maquetas](estudio-local.md#ambición-y-variedad), sus acciones 3D y la pregunta. Conserva el mismo `--design` cuando lo uses.
+   resolver la historia, el [reparto de maquetas](estudio-local.md#ambición-y-variedad), sus acciones 3D, los viajeros y sellos y la pregunta. Conserva el mismo `--design` cuando lo uses.
 3. **Producir y revisar.** Comprueba la previa y ejecuta `producir` y `revisar --detalle`. Revisa de principio
    a fin el MP4 con subtítulos y sonido, compara con NTP y completa la ficha. Si hay fallos, corrige solo
    lo afectado y vuelve a verificar. Si el encargo es de piloto, termina aquí. Para un episodio, tras la
@@ -184,6 +184,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
 - **Detalle.** Cada maqueta tiene un protagonista que se reconoce a 480 px, piezas y acabados, color y cámara propios y
   al menos tres acciones en las que una pieza provoca la reacción de otra. Con maquetas nuevas, trabaja en paralelo desde un contrato: voz en segundo plano, un subagente por maqueta y por bloque de
   escenas, y una revisión de exactitud de los rótulos (ver [Ambición y variedad](estudio-local.md#ambición-y-variedad)).
+- **Movimiento que cuenta.** Lo que viaja en el guion (una petición, un aviso, un contrato) se ve viajar con su
+  icono, en arco y con estela si es el protagonista del paso. Un sello marca el veredicto que hay que recordar
+  (prohibido, un plazo, «por escrito»): unos diez por vídeo como mucho y nunca antes de la respuesta de una pregunta.
+  Coral es fallo, ámbar es aviso y cian es correcto. Pon al menos un viajero o un sello en cada escena explicativa
+  (ver [Ambición y variedad](estudio-local.md#ambición-y-variedad)).
 - **Lectura.** Mantén la identidad de Alertópolis, azul noche, títulos claros, cian y ámbar con significado
   estable. Acompaña el color con texto o forma. Usa Inter y monoespaciada para cifras. A 1920 × 1080,
   respeta 32 px mínimos en el texto necesario tras escalar, 48–60 px en los datos clave y la banda
