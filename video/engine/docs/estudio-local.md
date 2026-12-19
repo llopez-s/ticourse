@@ -365,6 +365,9 @@ ficha. Para cada escena:
   nuevo, y comprueba en `maquetas` que el objeto importante no queda tapado.
 - **Que la pregunta también se mueva.** Al dar la respuesta, dirige la maqueta con `reveal.motion`: que el gesto
   demuestre por qué es esa la opción correcta.
+  Después de la respuesta, da un paso a la trampa (`trap-N`) y otro a la regla (`rule-x`): una escena de
+  pregunta sin pasos acaba en «Escena quieta más de 10 s». Si esa marca lleva tarjeta de examen, el paso va en
+  `lateral` («Tarjeta de examen solo en lateral»).
 - **Divide las acciones en etapas.** Una acción siempre se reproduce hasta su último fotograma dentro del paso, y las
   palabras de `actionCues` solo se buscan en la toma del paso. Si una acción tiene que pararse a mitad (tres bloques
   encendidos de cinco, la torre aún sin sello), pártela en la maqueta: `escalon` y `vaciar`, `nomina` y `categoria`.
