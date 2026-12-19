@@ -131,13 +131,13 @@
                   "anchor": "sede"
                 },
                 [
-                  300,
-                  380
+                  280,
+                  640
                 ]
               ],
               "from": "datos",
               "to": "nóminas",
-              "curve": true,
+              "curve": 120,
               "trail": true
             },
             {
@@ -147,13 +147,13 @@
                   "anchor": "sede"
                 },
                 [
-                  1620,
-                  380
+                  1640,
+                  460
                 ]
               ],
               "from": "personas",
               "to": "expedientes",
-              "curve": true,
+              "curve": 120,
               "trail": true
             },
             {
@@ -164,13 +164,13 @@
                   "anchor": "sede"
                 },
                 [
-                  1620,
-                  650
+                  1640,
+                  700
                 ]
               ],
               "from": "diario",
               "to": "cursos",
-              "curve": 180,
+              "curve": 140,
               "trail": true
             }
           ]
@@ -391,7 +391,7 @@
           "at": "legal",
           "layout": "diagrama",
           "style": "diagram",
-          "big": "O una ley la obliga",
+          "big": "O una ley obliga a tratarlos",
           "arrange": "linea",
           "nodes": [
             {
@@ -419,7 +419,7 @@
             {
               "from": "ley",
               "to": "adm",
-              "label": "la obliga",
+              "label": "obliga",
               "word": "obliga"
             },
             {
@@ -566,7 +566,7 @@
           "at": "trap-1",
           "style": "warning",
           "big": "Aquí el registro solo pone trabas",
-          "detail": "Imagen · cauce válido, mal usado para la baja",
+          "detail": "Un cauce válido, mal usado para la baja",
           "motion": "trabas",
           "actionCues": {
             "50": "trabas"
@@ -577,16 +577,19 @@
           "style": "closing",
           "layout": "protagonista",
           "big": "Retirar, tan fácil como dar",
-          "detail": "Imagen · art. 7.3 RGPD",
+          "detail": "Art. 7 RGPD",
           "motion": "iguala",
           "firstPose": 80,
           "stamps": [
             {
               "text": "IGUAL DE FÁCIL",
               "word": "fácil",
-              "anchor": "casilla",
               "color": "cyan",
-              "tilt": -6
+              "tilt": -6,
+              "at": [
+                1500,
+                430
+              ]
             }
           ]
         }
@@ -832,7 +835,7 @@
     },
     "s05-p2": {
       "model": "ventanilla",
-      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "label": "SUPUESTO  ·  PLAZAS DE VALDECIERZO",
       "heading": "Al otro lado de la ventanilla",
       "beats": [
         {
@@ -899,7 +902,7 @@
           "at": "rule-b",
           "style": "closing",
           "big": "Oposición sí, portabilidad no",
-          "detail": "Imagen · arts. 21 y 20 RGPD",
+          "detail": "Arts. 21 y 20 RGPD",
           "motion": "opone",
           "firstPose": 160
         }
@@ -1684,22 +1687,15 @@
           "at": "trap-4",
           "style": "warning",
           "big": "El delegado asesora, no da la salida",
-          "detail": "Imagen · el copiloto canta, no arranca",
+          "detail": "El copiloto canta, no arranca",
           "motion": "sube",
-          "firstPose": 58,
-          "pins": [
-            {
-              "anchor": "copiloto",
-              "text": "Asesora",
-              "word": "asesora"
-            }
-          ]
+          "firstPose": 58
         },
         {
           "at": "rule-d",
           "style": "closing",
           "big": "Riesgo alto: se pregunta antes",
-          "detail": "Imagen · art. 36 RGPD, consulta previa",
+          "detail": "Art. 36 RGPD · consulta previa",
           "motion": "consulta",
           "firstPose": 140
         }
@@ -1868,7 +1864,7 @@
           "at": "trap-5",
           "style": "warning",
           "big": "Sin multa no quiere decir leve",
-          "detail": "Imagen · la multa rebota, la mancha sigue",
+          "detail": "La multa rebota, la mancha sigue",
           "motion": "multa",
           "firstPose": 42
         },
@@ -1876,7 +1872,7 @@
           "at": "rule-e",
           "style": "closing",
           "big": "Cambia el final, no la gravedad",
-          "detail": "Imagen · art. 73 r) LOPDGDD, infracción grave",
+          "detail": "Art. 73 r) LOPDGDD · infracción grave",
           "motion": "mide",
           "firstPose": 140,
           "stamps": [
