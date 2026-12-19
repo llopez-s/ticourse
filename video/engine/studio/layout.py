@@ -7,6 +7,7 @@ from alignment import norm
 from blocking import bind, perform
 import diagram
 from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop, packet, envelope, arrow
+import icons
 from keys import ease, sample
 
 TRACKS = {"opo": "REDES Y ENS", "gcti": "INTELIGENCIA · GCTI", "secplus": "SECURITY+"}
@@ -43,13 +44,26 @@ CROSS = 6  # frames of a crossfade between two second models of doble
 SCREEN = (40, 24, 1880, 870)  # stage of every opaque model box: the caption band stays free
 
 # Version 2 travellers (spec §3).
-ICONS = {"packet": packet, "envelope": envelope}
+ICONS = {"packet": packet, "envelope": envelope, **icons.PAINTERS}
 TRAVELLER = 96  # icon size in pixels
 TRAVEL_IN = 6  # fade in on the departure point, before leaving
 TRAVEL_OUT = 7  # fade out on the destination, after arriving (6-8, like exit)
 TRAVEL_REACH = 1400  # never more than this many pixels...
 TRAVEL_SPAN = 15  # ...in less than this many frames
 TRAVEL_LAYER = 11  # above the model and the bars, below the labels
+CURVE_MAX = 400  # px: the highest arc of a curved traveller
+CURVE_AUTO, CURVE_AUTO_MAX = 0.22, 260  # `curve: true`: this share of the leg, never above this height
+CURVE_STEP = 2  # frames between two keys of an arc
+TRAIL = ((2, 0.55, 0.82), (4, 0.34, 0.66), (6, 0.18, 0.5))  # ghosts of a trail: frames behind, alpha, scale
+
+# Version 2 stamps: an ink seal that slams on the picture and stays until its beat ends.
+STAMP_LAYER = 13  # over the rings
+STAMP_IN = ((0, 1.6, 0), (4, 0.92, 1), (8, 1, 1))  # frames after the word, scale and alpha: fall, squash, settle
+STAMP_OUT = 7
+STAMP_MIN = 30  # a stamp shown for less than a second cannot be read
+STAMP_STEP = 4  # frames between two keys of a stamp that follows a moving anchor
+STAMPS_PER_BEAT = 2
+STAMP_AREA = (200, 150, 1700, 800)  # where a stamp placed by `at` may have its centre
 
 # Version 2 diagrams (spec §6).
 NODE_COLORS = {"cyan": CYAN, "amber": AMBER, "coral": "#ff6b6b"}  # system, warning, failure (coral as stillness.py)
@@ -734,10 +748,21 @@ class Board:
                  width=RING_SIZE, keys=keys)  # fmt: skip
         return strip
 
-    def travel(self, icon, points, a, b, size=TRAVELLER, layer=TRAVEL_LAYER):
+    def icon(self, icon, size, color=None):
+        """Texture of a traveller or node icon. The two original icons are cyan only; the others take a tone."""
+        if icon in icons.PAINTERS:
+            require(color is None or color in NODE_COLORS, "Color de icono desconocido · " + str(color))
+            return self.art.texture(ICONS[icon], size, NODE_COLORS[color or "cyan"], icons.REV)
+        require(color in (None, "cyan"), f"El icono {icon} solo va en cian · usa uno de {', '.join(icons.PAINTERS)}")
+        return self.art.texture(ICONS[icon], size)
+
+    def travel(
+        self, icon, points, a, b, size=TRAVELLER, layer=TRAVEL_LAYER, *, linear=False, trail=False, color=None
+    ):
         """A traveller (spec §3): an icon through screen points [(frame, x, y)], one eased key per point.
         It fades in on the first point before leaving and fades out on the last one after arriving,
-        inside [a, b). Returns the row index."""
+        inside [a, b). With `linear` the points already carry their easing (an arc): every leg runs at
+        constant speed. With `trail`, three ghosts follow it and die out. Returns the row index."""
         name = "Viajero · " + icon
         half = size / 2
         for _, x, y in points:
@@ -754,7 +779,9 @@ class Board:
             keys.insert(0, [depart - lead, *keys[0][1:3], 1, 0])
         keys.append([arrive + tail, *keys[-1][1:3], 1, 0])
         # Distance covered along the eased path, frame by frame: no window under 15 frames above 1,400 px.
-        spots = [sample({"keys": keys}, f)[:2] for f in range(depart, arrive + 1)]
+        straight = [k[0] for k in keys if depart <= k[0] < arrive] if linear else []
+        probe = {"keys": keys, "linear": straight}
+        spots = [sample(probe, f)[:2] for f in range(depart, arrive + 1)]
         run = [0.0]
         for (x0, y0), (x1, y1) in zip(spots, spots[1:]):
             run.append(run[-1] + ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5)
@@ -763,9 +790,64 @@ class Board:
             all(run[min(i + span, len(run) - 1)] - run[i] <= TRAVEL_REACH for i in range(len(run))),
             "Viajero demasiado rápido · " + icon,
         )
+        art = self.icon(icon, size, color)
+        if trail:
+            # Put first, so the traveller itself takes a higher channel and stays on top.
+            for delay, alpha, scale in TRAIL:
+                last = arrive + delay
+                ghost = [
+                    [f, *(round(v, 2) for v in spots[min(f - delay, arrive) - depart]), scale,
+                     round(alpha * min(1, (last - f) / delay), 4)]
+                    for f in range(depart + delay, last + 1)
+                ]  # fmt: skip
+                # The traveller's own tail (6 frames or more) covers the longest delay: never dropped in silence.
+                require(len(ghost) > 1 and last <= keys[-1][0], "Estela sin tiempo · " + icon)
+                self.put(
+                    "image", ghost[0][0], last + 1, *ghost[0][1:3], layer, name + " · estela",
+                    path=art, role="trail", keys=ghost, linear=[k[0] for k in ghost[:-1]],
+                )  # fmt: skip
+        extra = {"linear": straight} if straight else {}
         self.put(
             "image", keys[0][0], keys[-1][0] + 1, *keys[0][1:3], layer, name,
-            path=self.art.texture(ICONS[icon], size), role="traveller", keys=keys,
+            path=art, role="traveller", keys=keys, **extra,
+        )  # fmt: skip
+        return len(self.items) - 1
+
+    def stamp(self, text, color, tilt, at, end, spot, moving=False):
+        """An ink stamp (version 2): it falls on `spot(frame)` at `at`, squashes, settles and stays until
+        the beat ends, where it fades out. It follows its anchor when the strip under it moves."""
+        name = "Sello · " + text
+        require(end - at >= STAMP_MIN, "Sello sin tiempo para leerse · " + text)
+        face = self.art.face("Fuerte", icons.SEAL_SIZE)
+        w, h = icons.seal_box(face.getlength(text), tilt)
+        path = self.art.texture(icons.seal, text, NODE_COLORS[color], tilt, str(self.art.fonts["Fuerte"]), icons.REV)
+        out = end - 1 - STAMP_OUT
+        settled = at + STAMP_IN[-1][0]
+        frames = {at + f: (scale, alpha) for f, scale, alpha in STAMP_IN}
+        if moving:
+            frames.update({f: (1, 1) for f in range(settled, out, STAMP_STEP)})
+        frames[out] = (1, 1)
+        frames[end - 1] = (1, 0)
+        keys = []
+        for f in sorted(frames):
+            x, y = spot(f)
+            scale, alpha = frames[f]
+            keys.append([f, round(x, 2), round(y, 2), scale, alpha])
+            if alpha and scale == 1:
+                box = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]
+                require(inside(box, SCREEN), "Sello fuera del escenario · " + text)
+                for row in self.items:
+                    if row["kind"] == "text" and row["a"] <= f < row["b"] and sample(row, f)[3] > 0:
+                        tx, ty = sample(row, f)[:2]
+                        dx, dy = tx - row["x"], ty - row["y"]
+                        x0, y0, x1, y1 = row["box"]
+                        require(
+                            not overlaps(box, [x0 + dx, y0 + dy, x1 + dx, y1 + dy]),
+                            f"El sello pisa un rótulo · {text} · {row['text']}",
+                        )
+        self.put(
+            "image", at, end, *keys[0][1:3], STAMP_LAYER, name, path=path, role="stamp", keys=keys, width=w,
+            linear=[k[0] for k in keys if settled <= k[0] < out],
         )  # fmt: skip
         return len(self.items) - 1
 
@@ -803,7 +885,7 @@ class Board:
             x = cx
             if node.get("icon"):
                 left = cx - w / 2 + diagram.PAD_X
-                icon = self.art.texture(ICONS[node["icon"]], NODE_ICON)
+                icon = self.icon(node["icon"], NODE_ICON)
                 name = "Icono · " + node["id"]
                 self.put("image", f, b, left + NODE_ICON / 2, cy, 9, name, path=icon, role="node-icon")
                 slides.append(len(self.items) - 1)
@@ -1530,7 +1612,20 @@ def bind_travel(beat, resolve):
             "Viajero de maqueta sin implementar · usa el icono packet o envelope",
         )
         require(icon in ICONS, "Icono de viajero desconocido · " + str(icon))
-        require(not spec.get("curve"), "Camino curvo sin implementar · el viajero va en tramos rectos · " + icon)
+        curve = spec.get("curve")
+        require(
+            curve is None
+            or isinstance(curve, bool)
+            or (isinstance(curve, (int, float)) and curve and abs(curve) <= CURVE_MAX),
+            f"Curva de viajero no válida · true o entre -{CURVE_MAX} y {CURVE_MAX} px, sin cero · " + icon,
+        )
+        require(spec.get("trail") is None or isinstance(spec["trail"], bool), "La estela de un viajero es true o false · " + icon)
+        color = spec.get("color")
+        require(color is None or color in NODE_COLORS, "Color de viajero desconocido · " + str(color))
+        require(
+            icon in icons.PAINTERS or color in (None, "cyan"),
+            f"El icono {icon} solo va en cian · usa uno de {', '.join(icons.PAINTERS)}",
+        )
         path = spec.get("path") or []
         require(len(path) >= 2, "Un viajero necesita al menos dos puntos · " + icon)
         for point in path:
@@ -1569,6 +1664,26 @@ def bind_travel(beat, resolve):
     if len(rings) > len(beat.get("rings") or []):
         data["rings"] = rings
     return data
+
+
+def arc(points, curve):
+    """Bend each leg of a traveller into an arc: a key every CURVE_STEP frames along a quadratic curve whose
+    top is `curve` pixels above the straight line (below if negative). `True` picks the height from the
+    length of the leg and keeps the arc on stage. Time is eased along each leg, so the keys run linearly."""
+    half = TRAVELLER / 2
+    out = [points[0]]
+    for (f0, x0, y0), (f1, x1, y1) in zip(points, points[1:]):
+        if curve is True:
+            height = min(CURVE_AUTO * hypot(x1 - x0, y1 - y0), CURVE_AUTO_MAX)
+            height = max(0, min(height, (y0 + y1) / 2 - (24 + half)))  # the top stays on stage
+        else:
+            height = curve
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 2 * height  # control point: the curve passes at half its offset
+        for f in [*range(f0 + CURVE_STEP, f1, CURVE_STEP), f1]:
+            t = ease((f - f0) / (f1 - f0))
+            u = 1 - t
+            out.append((f, u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1))
+    return out
 
 
 def place_travellers(board, pending, assets):
@@ -1614,8 +1729,14 @@ def place_travellers(board, pending, assets):
                 if isinstance(p, dict) and "node" in p:
                     require(f >= nodes[p["node"]][2], "El viajero llega al nodo antes de que aparezca · " + p["node"])
             points = [(f, *spot(p, f)) for f, p in zip(order, path)]
+            curve = spec.get("curve")
+            if curve:
+                points = arc(points, curve)
             try:
-                board.travel(spec["icon"], points, a, b, layer=layer)
+                board.travel(
+                    spec["icon"], points, a, b, layer=layer,
+                    linear=bool(curve), trail=bool(spec.get("trail")), color=spec.get("color"),
+                )  # fmt: skip
             except ValueError as error:
                 raise ValueError(f"{error} · paso «{data.get('big')}»") from error
 
@@ -1694,6 +1815,7 @@ def record_sfx(board, directed, runs):
             if not any(abs(f - arrival) <= SFX_NEAR for f in rings):
                 found.append(("ping2", arrival, "llegada"))
     found += [("whoosh", a, "composición") for run in runs for a, _ in run["places"][1:]]
+    found += [("lock", row["a"] + STAMP_IN[1][0], "sello") for row in board.items if row.get("role") == "stamp"]
     board.data["sfx"] = [list(e) for e in sorted(set(found), key=lambda e: (e[1], e[0])) if not silent(e[1])]
 
 
@@ -1710,6 +1832,8 @@ def late_pose(model, anchor):
 def anchored(board, directed, assets):
     """Version 2: pins and rings of each beat, plus the ring of an action whose name is an anchor (spec §5.3).
     Runs after the default motion, when the strips carry their final keys and boxes."""
+
+    from anchors import screen  # lazy: anchors pulls in numpy
 
     def strip_at(frame, name, prefer=None):
         # The beat's own model strip (the first model in `doble`), if it shows that frame.
@@ -1742,6 +1866,49 @@ def anchored(board, directed, assets):
                 px, late = anchor_of(row, ring["anchor"])
                 explicit.add(ring["anchor"])
                 board.ring(i, px, ring["anchor"], at, late, accent)
+            stamps = data.get("stamps") or []
+            require(
+                isinstance(stamps, list) and len(stamps) <= STAMPS_PER_BEAT,
+                f"Como mucho {STAMPS_PER_BEAT} sellos por paso",
+            )
+            require(not stamps or data.get("layout") != "diagrama", "Un diagrama no admite sellos")
+            for stamp in stamps:
+                text = stamp.get("text")
+                require(
+                    isinstance(text, str) and text.strip() and len(text) <= icons.SEAL_LIMIT and text == text.upper(),
+                    f"Un sello lleva hasta {icons.SEAL_LIMIT} caracteres en mayúsculas · " + str(text),
+                )
+                color = stamp.get("color", "coral")
+                require(color in NODE_COLORS, "Color de sello desconocido · " + str(color))
+                tilt = stamp.get("tilt", -8)
+                require(
+                    isinstance(tilt, (int, float)) and abs(tilt) <= 12, "Giro de sello fuera de ±12 grados · " + text
+                )
+                require(stamp.get("word"), "Falta la palabra del sello · " + text)
+                require(
+                    ("anchor" in stamp) != ("at" in stamp),
+                    "Un sello va en un ancla o en un punto, no en los dos · " + text,
+                )
+                at = d["when"](stamp)
+                require(a <= at < b, "Palabra fuera del paso · " + str(stamp.get("word")))
+                if "anchor" in stamp:
+                    require(d.get("strip") is not None, "Un sello con ancla necesita una maqueta · " + text)
+                    i, row = strip_at(at, stamp["anchor"], d.get("strip"))
+                    px, late = anchor_of(row, stamp["anchor"])
+                    end = min(b, row["b"])
+                    board.require_visible(row, late, at, end, stamp["anchor"])
+                    spot = lambda f, px=px, row=row: screen(px, row, f)  # noqa: E731
+                    moving = board.anchor_moves(row, px, at, end - 1)
+                else:
+                    point = stamp["at"]
+                    require(
+                        isinstance(point, (list, tuple)) and len(point) == 2
+                        and STAMP_AREA[0] <= point[0] <= STAMP_AREA[2] and STAMP_AREA[1] <= point[1] <= STAMP_AREA[3],
+                        "Punto de sello fuera de 200-1700 × 150-800 · " + text,
+                    )  # fmt: skip
+                    end, moving = b, False
+                    spot = lambda f, point=point: tuple(point)  # noqa: E731
+                board.stamp(text, color, tilt, at, end, spot, moving)
             motion = data.get("motion")
             if motion and not data.get("still") and motion not in explicit:
                 hit = [i for i, r in enumerate(board.items) if r["kind"] == "model" and r["a"] <= d["frm"] < r["b"]]
@@ -1793,6 +1960,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             beat = bind_travel(
                 beat, lambda word: time_of({**beat, "target": word}, "target", marks, takes, segments, start)
             )
+        if beat.get("stamps"):
+            require(version >= 2, "Los sellos exigen la versión 2 del diseño · " + uid)
         if beat.get("layout") == "diagrama" or beat.get("style") == "diagram":
             require(version >= 2, "Los diagramas exigen la versión 2 del diseño · " + uid)
             require(beat.get("layout") == "diagrama" and beat.get("style") == "diagram", DIAGRAM_PAIR)

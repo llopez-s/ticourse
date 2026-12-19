@@ -154,7 +154,7 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
 
 ## State & gotchas
 
-- **Studio 2D motion (design `version: 2`, 2026-12-17).** Default zoom/slide/exit, `layout` (`protagonista`/`doble`/`diagrama`), model `ANCHORS` with `pins`/`rings`/`travel`, answer image (`reveal`), `autoSfx` and a stillness check (10 s limit, `still`+`stillWhy`); vocabulary in `video/engine/docs/estudio-local.md` §3, spec `docs/superpowers/specs/2026-12-17-estudio-movimiento-2d-design.md`, plan `docs/superpowers/plans/2026-12-17-estudio-movimiento-2d.md`.
+- **Studio 2D motion (design `version: 2`, 2026-12-17).** Default zoom/slide/exit, `layout` (`protagonista`/`doble`/`diagrama`), model `ANCHORS` with `pins`/`rings`/`travel`, answer image (`reveal`), `autoSfx` and a stillness check (10 s limit, `still`+`stillWhy`); vocabulary in `video/engine/docs/estudio-local.md` §3, spec `docs/superpowers/specs/2026-12-17-estudio-movimiento-2d-design.md`, plan `docs/superpowers/plans/2026-12-17-estudio-movimiento-2d.md`. Since 2026-12-19, opt-in curved travellers (`curve`, `trail`), six new icons with `color`, and ink `stamps` (module `studio/icons.py`, tests `test_creative.py`); vocabulary in estudio-local.md §3.
 
 - **Security+ final forms A/B/C (2026-11-30).** `src/data/security/exams.ts` builds the three 90-item forms
   (`/security/assessment/form-A|B|C`) from `exam-seeds-d1.ts`…`d5.ts`: one seed per slot in slot order (11/20/15/22/18,

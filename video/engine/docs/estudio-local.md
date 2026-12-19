@@ -101,6 +101,11 @@ Antes de cargar el modelo, cada orden de producción comprueba los programas, pa
 necesitará hasta la última fase solicitada. Esto permite corregir de antemano una ruta de fuente errónea,
 una pista sin licencia verificada o la ausencia del modelo de transcripción.
 
+Los recursos privados (`video/engine/.cache`, Norte en `video/engine/voices` y la música de biblioteca) cuelgan
+de la carpeta del motor de cada copia de trabajo y están fuera de Git. Un árbol de trabajo nuevo (`git worktree`)
+no los tiene, y `doctor` falla ahí, por ejemplo con «No module named 'psutil'». Produce desde la copia que tiene
+los medios: cámbiala a la rama del vídeo y deja el árbol de trabajo sin rama (`git switch --detach`).
+
 ## 3. Diseñar el piloto
 
 Cuando falta un diseño, `preparar` crea `out/estudio/piloto/diseno-sugerido.json` sin sobrescribir un
@@ -224,15 +229,14 @@ Qué hace sin pedírselo (versión 2):
   una espera de más de 10 s ahí necesita `motion` o `still` con `stillWhy`.
 - Un paso con recuadro (`comparison`, `conversion`) o `still` abre una tira nueva: su cambio de composición es un
   corte, no un movimiento.
-- Un viajero que sea una pose fija de una maqueta y un camino curvo (`curve`) no están construidos: fallan con
-  «Viajero de maqueta sin implementar» y «Camino curvo sin implementar». Usa el icono `packet` o `envelope` y
-  tramos rectos.
+- Un viajero que sea una pose fija de una maqueta no está construido: falla con «Viajero de maqueta sin
+  implementar · usa el icono packet o envelope». Usa cualquiera de los iconos de `travel`.
 - El validador calcula los instantes en que cambia algo y falla con «Escena quieta más de 10 s», con el nombre de la escena y del paso, si pasan más de
   10 s sin ningún cambio.
 
 Ejemplo abreviado (el resto del diseño es igual que en versión 1). Cada paso necesita su marca `at`, que el guion
 de la escena contiene (aquí `inicio`, `comparar`, `recorrido` y `pausa`), y su titular `big`; sin `big` falla con
-«Falta el titular big del paso». Las palabras de `pins`, `rings` y `travel` se buscan a partir de la marca del paso.
+«Falta el titular big del paso». Las palabras de `pins`, `rings`, `travel` y `stamps` se buscan a partir de la marca del paso.
 [test_docs.py](../studio/test_docs.py) monta este ejemplo tal cual.
 
 ```json
@@ -284,12 +288,28 @@ Vocabulario nuevo. Todos los campos son del paso (`beats[]`) salvo `version` y `
 | `doble` y `second` | Dos maquetas, la primera a la izquierda y la segunda a la derecha, cada una con su rótulo de 44 px debajo: `detail` para la primera y `second.label` para la segunda. `second` es `{"model", "options", "pose", "label"}`; sin `model` usa otra pose de la maqueta del paso. Si falta un rótulo, falla con «Falta el rótulo de cada maqueta · doble». La segunda maqueta tiene una pose fija y no se acerca. |
 | `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, por debajo de la cabecera (y ≥ 120) y a 24 px como mínimo de cualquier otro texto (pegados, se leen como una sola frase), en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
 | `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre el ancla durante 14 fotogramas y desaparece. Si el nombre de la acción (`motion`) coincide con el de un ancla, el anillo se añade solo al empezar la acción. Sin sitio, «Sin sitio para el anillo · ancla». |
-| `travel` | Viajeros: `[{"icon": "packet"\|"envelope", "path", "from", "to", "stops", "ring"}]`. Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. |
-| `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?: "packet"\|"envelope", "word"}`; cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `detail`, `motion`, `second`, `focus`, `comparison`, `conversion` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
+| `travel` | Viajeros: `[{"icon", "path", "from", "to", "stops", "ring", "curve", "trail", "color"}]`. `icon` es `packet`, `envelope`, `document`, `folder`, `key`, `bell`, `person` o `shield`; otro falla con «Icono de viajero desconocido». Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. `curve` lo lleva en arco, y cada tramo entre dos puntos hace el suyo: con `true` la altura es automática (el 22 % del tramo, 260 px como mucho, sin salirse del escenario por arriba) y con un número son los píxeles de altura, entre −400 y 400 (positivo hacia arriba, negativo hacia abajo). Otro valor falla con «Curva de viajero no válida · true o entre -400 y 400 px, sin cero», y un arco que se sale, con «Viajero fuera del escenario». `trail: true` añade una estela: tres copias siguen al viajero y se apagan («La estela de un viajero es true o false»). `color` es `cyan` (por omisión), `amber` o `coral` («Color de viajero desconocido»); `packet` y `envelope` solo van en cian («El icono packet solo va en cian · usa uno de document, folder, key, bell, person, shield»). |
+| `stamps` | Sellos: `[{"text", "word", "anchor" \| "at": [x, y], "color", "tilt"}]`, dos por paso como mucho («Como mucho 2 sellos por paso»). Solo en versión 2 («Los sellos exigen la versión 2 del diseño»). Un ancla que la acción aún no ha mostrado en esa palabra falla con «Ancla oculta en esa pose»: mueve el sello a una palabra posterior o dale un punto `at`. Un sello de tinta cae de golpe en la palabra, se asienta y se queda hasta el final del paso. `text` lleva hasta 14 caracteres en mayúsculas, a 54 px («Un sello lleva hasta 14 caracteres en mayúsculas»). `color` es `coral` (por omisión), `amber` o `cyan` («Color de sello desconocido»). `tilt` es el giro, de ±12 grados como mucho y −8 por omisión («Giro de sello fuera de ±12 grados»). Va en un ancla o en un punto, nunca en los dos ni en ninguno («Un sello va en un ancla o en un punto, no en los dos»). Con `anchor` sigue a la maqueta, y acaba con su tira si esta termina antes que el paso; sin maqueta falla con «Un sello con ancla necesita una maqueta». Con `at` queda fijo, con el centro dentro de 200-1700 × 150-800 («Punto de sello fuera de 200-1700 × 150-800»). Otros errores: «Falta la palabra del sello», «Palabra fuera del paso», «Sello sin tiempo para leerse» (menos de 30 fotogramas hasta el final del paso), «Sello fuera del escenario», «El sello pisa un rótulo» y, en un diagrama, «Un diagrama no admite sellos». |
+| `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?, "word"}`; `icon` es cualquiera de los ocho de `travel`, siempre en cian, y cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `stamps`, `detail`, `motion`, `second`, `focus`, `comparison`, `conversion` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
 | `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
 | `reveal` | Va por toma, en `design.takes["<toma>"].reveal` de la toma que hace la pregunta (no en un paso: ahí falla con «reveal va en design.takes»); exige la versión 2 y, si la narración trae otro, manda el del diseño. `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta, que entra en su columna (1150-1780) y se acerca como cualquier tira si nadie la dirige. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». Una respuesta quieta más de 10 s falla nombrando la pregunta y pide `reveal.still` con `stillWhy` o una acción `reveal.motion`. |
-| `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo y `whoosh` en un cambio de composición. |
+| `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo, `whoosh` en un cambio de composición y `lock` cuando cae un sello. |
 | `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. |
+
+Un paso con un viajero en arco, con estela, y un sello. Es solo un fragmento de `beats[]`, no un diseño completo,
+y ninguna prueba lo monta.
+
+```jsonc
+{
+  "at": "recorrido",
+  "layout": "lateral",
+  "big": "El contrato llega al CPD",
+  "travel": [{"icon": "document", "color": "amber", "curve": true, "trail": true,
+              "path": [{"anchor": "internet"}, {"anchor": "router"}, {"anchor": "CPD"}],
+              "from": "sale", "to": "llega", "stops": {"1": "pasa"}, "ring": true}],
+  "stamps": [{"text": "POR ESCRITO", "word": "escrito", "anchor": "CPD", "color": "amber", "tilt": -8}]
+}
+```
 
 En una pregunta, desde `answerAt` la respuesta (56 px) y la explicación (44 px) van en una columna de 960 px y la
 maqueta de la escena entra a su derecha, entre x 1150 y 1780. Si la explicación no cabe en alto, se mantiene la
@@ -297,7 +317,8 @@ composición de ancho completo, sin maqueta. Nada de esto aparece antes de `answ
 
 Reglas de los efectos automáticos: un efecto cada 4 s como mínimo y seis cada 1.800 fotogramas como máximo, nunca
 entre `from` y `answerAt` de una pregunta y nunca a menos de 4 s de un efecto dirigido en `narration.json`. Un
-viajero que llega con anillo suena solo como anillo. Los efectos descartados quedan con su motivo («pregunta»,
+viajero que llega con anillo suena solo como anillo. El sello suena `lock` cuatro fotogramas después de su
+palabra, cuando golpea, y cumple las mismas reglas: si cae demasiado cerca de otro efecto, se descarta. Los efectos descartados quedan con su motivo («pregunta»,
 «dirigido» o «ritmo»).
 
 La **quietud** de la escena se mide dos veces. El validador del montaje falla si pasan más de 10 s sin cambios
@@ -376,6 +397,18 @@ ficha. Para cada escena:
 - **Un límite de poses.** De 30 a 60 poses por acción y unas 150 por maqueta. El render crece con las poses, así que suma
   las del reparto antes de encargar nada.
 
+**Movimiento que cuenta.** Los viajeros y los sellos de la versión 2 cuentan el guion. No son adorno.
+
+- **Lo que viaja en el guion se ve viajar.** Una petición, un aviso, un contrato o unas carpetas cruzan la pantalla
+  con su icono (`document`, `folder`, `key`, `bell`, `person`, `shield`). Si es el protagonista del paso, va en arco
+  (`curve`) y con estela (`trail`).
+- **Un sello para el veredicto que hay que recordar.** Prohibido, un plazo, «por escrito». Unos diez por vídeo como
+  mucho, y nunca para adelantar la respuesta de una pregunta.
+- **El color conserva su significado.** Coral es fallo o prohibido, ámbar es aviso o plazo y cian es correcto. Vale
+  igual para viajeros y sellos.
+- **Mínimo recomendado.** Al menos un viajero o un sello en cada escena explicativa. `validar` no lo mide: anótalo
+  en la ficha.
+
 **Producción en paralelo.** Con varias maquetas nuevas, escribe primero un contrato breve a partir del reparto:
 nombre de cada maqueta, protagonista, detalles, color dominante, acciones con sus intervalos, anclas, cámara y qué
 escenas las usan. Luego:
@@ -388,8 +421,11 @@ escenas las usan. Luego:
 3. Un subagente por bloque de escenas escribe su fragmento de diseño con los fotogramas reales de las acciones. El
    coordinador los une en un diseño (`--design`), y otro subagente, de solo lectura, coteja cada rótulo con la
    lección, las fuentes y el canon.
-4. Cuando termina la voz, prueba cada maqueta con `maquetas --ensayo maq-<nombre>` y examina `pruebas/`.
-5. Itera `montar --episodio --design <archivo>` (unos 6 s por pase cuando las poses están en caché). Los errores
+4. Mientras corre la voz, el coordinador reparte el resto en paralelo: un subagente por bloque de escenas, uno para
+   las pruebas del motor si se toca, uno para la documentación y, cuando haya fragmentos, uno de solo lectura para la
+   exactitud de los rótulos. Cada uno tiene un único archivo o conjunto de archivos propio, y nadie más lo edita.
+5. Cuando termina la voz, prueba cada maqueta con `maquetas --ensayo maq-<nombre>` y examina `pruebas/`.
+6. Itera `montar --episodio --design <archivo>` (unos 6 s por pase cuando las poses están en caché). Los errores
    nombran el paso y la escena: «Sin sitio para el rótulo · torre · paso «Titular del paso» (inicio)». Corrige el rótulo o el
    ancla que se nombran y repite hasta que pase; después `bocetos`, `previa` y el piloto.
 
