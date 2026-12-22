@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { requireQuality as check } from './blender-quality.mjs';
 
-const { actions, mixes } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
+const { actions, mixes, anchors: anchorsOf } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
 // Any other key is a typo: «emotion» would silently leave the take neutral.
 const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'reveal'];
 // Norte's intonation examples, shared with studio/emociones.py. «neutra» is the original reference.
@@ -18,7 +18,7 @@ const token = (s) =>
     .normalize('NFD')
     .replace(/[^a-z0-9]/g, '');
 const styles = ['normal', 'formula', 'steps', 'times', 'levers', 'closing', 'question', 'warning'];
-// Version 2 fields of 2026-12-22. Python checks their limits; here, only their shape and their spoken words.
+// Version 2 fields of 2026-12-22.
 const modernFields = ['transition', 'shots', 'data', 'emphasis', 'enter', 'rowCues'];
 const dataKinds = ['cifra', 'barras', 'linea'];
 const syncTargets = new Set(['top', 'bottom', 'line', 'detail', 'conversion', 'step1', 'step2']);
@@ -179,8 +179,243 @@ function modernWords(beat, version, here) {
   ];
 }
 
-// `version` is the design's: version 2 adds the diagram and figure styles. Its other fields (layout, keys, move, pins,
-// rings, travel, still, second, nodes, edges, marks...) pass untouched; Python checks them in detail.
+// The limits that studio/transitions.py, shots.py, datos.py, emphasis.py and diagram.py always refuse, whatever the
+// voice lasts and the labels measure, so a design does not fail after the synthesis. Same messages as there.
+// What depends on real times or on measured text stays in Python.
+const transitionKinds = ['fundido', 'empuje', 'relevo', 'cortina'];
+const modelStages = ['lateral', 'protagonista'];
+const tones = ['cyan', 'amber', 'coral'];
+const nodeIcons = ['packet', 'envelope', 'document', 'folder', 'key', 'bell', 'person', 'shield'];
+const arrangements = ['linea', 'extremos', 'pila', 'estrella'];
+const marksOfEmphasis = ['subraya', 'tacha', 'marca', 'recuadra'];
+const entrances = ['sube', 'lado', 'escalonada'];
+const dataFields = {
+  cifra: ['kind', 'from', 'to', 'unit', 'word', 'decimals', 'note'],
+  barras: ['kind', 'unit', 'rows', 'max', 'decimals'],
+  linea: ['kind', 'items'],
+};
+const undirected = ['detail', 'motion', 'second', 'comparison', 'conversion', 'focus', 'rows', 'label', 'pins', 'rings'];
+
+// Python skips an empty field, so [], {} and '' count as absent.
+const filled = (x) => (Array.isArray(x) ? x.length > 0 : record(x) ? Object.keys(x).length > 0 : Boolean(x));
+const unknown = (item, allowed) => Object.keys(item).filter((name) => !allowed.includes(name)).sort();
+
+function checkTransition(beat, here) {
+  if (!filled(beat.transition)) return;
+  check(transitionKinds.includes(beat.transition), 'Transición desconocida · ' + beat.transition + '. Usa ' + transitionKinds.join(', ') + ' · ' + here);
+  // A beat without `model` keeps the one on screen. A repeated model is found on mounting, in order of time.
+  check(
+    beat.model && modelStages.includes(beat.layout ?? 'lateral'),
+    'Transición sin cambio de maqueta en la misma composición · ' + here
+  );
+}
+
+function checkShots(beat, model, here, place) {
+  const { shots } = beat;
+  if (!filled(shots)) return;
+  check(shots.length <= 3, 'Como mucho 3 planos por paso · ' + here);
+  const odd = ['pins', 'still', 'comparison', 'conversion', 'second'].find((name) => filled(beat[name]));
+  check(!odd, 'Un paso con shots no lleva ' + odd + ' · ' + here);
+  check(modelStages.includes(beat.layout ?? 'lateral'), 'Los planos van en lateral o en protagonista · ' + here);
+  let before;
+  for (const shot of shots) {
+    const { anchor, zoom, whole, word } = shot;
+    const extra = unknown(shot, ['anchor', 'zoom', 'whole', 'word']);
+    check(!extra.length, 'Campo de plano desconocido · ' + extra.join(', ') + ' · ' + here);
+    check(text(word), 'Falta la palabra del plano · ' + here);
+    check(
+      [undefined, null, true].includes(whole) && (whole === true) !== Object.hasOwn(shot, 'anchor'),
+      'Un plano va a un ancla (anchor) o al conjunto (whole) · ' + here
+    );
+    if (whole) {
+      check(zoom == null, 'El conjunto no lleva zoom · ' + here);
+      check(before?.anchor, 'El conjunto va después de un acercamiento · ' + here);
+    } else {
+      check((anchorsOf[model] ?? []).includes(anchor), 'Ancla desconocida · ' + anchor + ' · ' + here);
+      check(within(zoom, 1.2, 2.2), 'El zoom de un plano va de 1,2 a 2,2 · ' + anchor + ' · ' + here);
+    }
+    check(!before || place(word) > place(before.word), 'Dos planos sin tiempo entre ellos · cada uno necesita 18 fotogramas · ' + word + ' · ' + here);
+    before = shot;
+  }
+}
+
+function checkData(beat, here, place) {
+  const { data } = beat;
+  if (data == null) return;
+  const places = (value) => {
+    let n = 0;
+    while (n < 20 && Number(value.toFixed(n)) !== value) n += 1;
+    return n;
+  };
+  const number = (value, what) => {
+    check(Number.isFinite(value), 'Número no válido · ' + what + ' = ' + JSON.stringify(value) + '. Escríbelo sin comillas ni espacios y con punto decimal: 0.95, 8760 · ' + here);
+    check(Math.abs(value) < 1e12, 'Número demasiado grande · ' + what + ' · ' + here);
+  };
+  const decimals = (values) => {
+    const own = data.decimals ?? null;
+    check(own === null || (Number.isInteger(own) && within(own, 0, 3)), 'decimals va de 0 a 3 · ' + here);
+    for (const value of values)
+      check(
+        places(value) <= (own ?? 3),
+        String(value).replace('.', ',') + ' necesita ' + places(value) + ' decimales y ' + (own === null ? 'el máximo es 3' : 'decimals dice ' + own) + ' · ' + here
+      );
+  };
+  const fields = (item, allowed, what) => {
+    const [odd] = unknown(item, allowed);
+    check(!odd, 'Campo desconocido en ' + what + ' · ' + odd + '. Usa ' + allowed.join(', ') + ' · ' + here);
+  };
+  const entry = (item, what) => check(text(item.word), 'Falta la palabra de entrada (word) · ' + what + ' · ' + here);
+  const members = (list, name, kind) =>
+    check(Array.isArray(list) && within(list.length, 2, 5), 'Un dato «' + data.kind + '» lleva de 2 a 5 ' + kind + ' en ' + name + ' · ' + here);
+
+  fields(data, dataFields[data.kind], 'data');
+  if (data.kind === 'cifra') {
+    const from = data.from === undefined ? 0 : data.from;
+    number(from, 'from');
+    number(data.to, 'to');
+    decimals([from, data.to]);
+    check(from !== data.to, 'La cifra empieza y acaba en el mismo valor · ' + here);
+    check(text(data.unit), 'Falta la unidad de la cifra (unit) · ' + here);
+    check(data.note == null || text(data.note), 'note es una línea de texto · ' + here);
+    entry(data, 'cifra');
+  } else if (data.kind === 'barras') {
+    const { rows, max } = data;
+    members(rows, 'rows', 'barras');
+    check(text(data.unit), 'Falta la unidad de las barras (unit) · ' + here);
+    for (const row of rows) {
+      fields(row, ['label', 'value', 'word', 'color'], 'una barra');
+      check(text(row.label), 'Falta el rótulo de una barra (label) · ' + here);
+      const name = 'barra «' + row.label + '»';
+      number(row.value, 'value de la ' + name);
+      check(row.value >= 0, 'El valor de una barra no puede ser negativo · ' + name + ' · ' + here);
+      check(row.color === undefined || tones.includes(row.color), 'Color de barra desconocido · ' + row.color + '. Usa ' + tones.join(', ') + ' · ' + here);
+      entry(row, name);
+    }
+    decimals(rows.map((row) => row.value));
+    const top = rows.reduce((a, b) => (b.value > a.value ? b : a));
+    if (max != null) {
+      number(max, 'max');
+      check(max >= top.value, 'max es menor que la barra «' + top.label + '» · ' + here);
+    }
+    check((max ?? top.value) > 0, 'Todas las barras valen cero · esa comparación necesita otra imagen · ' + here);
+  } else {
+    const { items } = data;
+    members(items, 'items', 'hitos');
+    for (const item of items) {
+      fields(item, ['label', 'when', 'word', 'at'], 'un hito');
+      check(text(item.label), 'Falta el rótulo de un hito (label) · ' + here);
+      check(text(item.when), 'Falta cuándo ocurre (when) · hito «' + item.label + '» · ' + here);
+      entry(item, 'hito «' + item.label + '»');
+    }
+    const scaled = items.filter((item) => item.at != null);
+    check([0, items.length].includes(scaled.length), 'Pon at en todos los hitos o en ninguno · ' + here);
+    for (const item of scaled) number(item.at, 'at del hito «' + item.label + '»');
+    check(scaled.every((item, i) => !i || item.at > scaled[i - 1].at), 'Los hitos van en orden, con at de menor a mayor · ' + here);
+    for (const [i, item] of items.entries())
+      check(
+        !i || place(item.word) > place(items[i - 1].word),
+        'El punto se queda sin tiempo para llegar · de «' + items[i - 1]?.label + '» a «' + item.label + '» · ' + here
+      );
+  }
+}
+
+function checkEmphasis(beat, here, place) {
+  const { emphasis, enter, rows, still } = beat,
+    rowCues = beat.rowCues ?? {};
+  if (filled(emphasis)) {
+    check(emphasis.length <= 2, 'Como mucho 2 énfasis por paso · ' + here);
+    for (const mark of emphasis) {
+      check(text(mark.text), 'Un énfasis necesita su texto · ' + here);
+      const odd = unknown(mark, ['text', 'as', 'word']);
+      check(!odd.length, 'Campo de énfasis desconocido · ' + odd.join(', ') + ' · ' + mark.text + ' · ' + here);
+      check(marksOfEmphasis.includes(mark.as), 'Énfasis desconocido · ' + mark.as + ' · usa ' + marksOfEmphasis.join(', ') + ' · ' + here);
+      check(text(mark.word), 'Falta la palabra · énfasis ' + mark.text + ' · ' + here);
+    }
+  }
+  if (enter) {
+    check(entrances.includes(enter), 'Entrada desconocida · ' + enter + ' · usa ' + entrances.join(', ') + ' · ' + here);
+    check(!filled(still), 'Un paso con still no mueve sus rótulos · quita enter · ' + here);
+  }
+  if (!filled(rowCues)) return;
+  check(['steps', 'times'].includes(beat.style), 'rowCues solo vale con el estilo steps o times · ' + here);
+  const cued = Object.keys(rowCues); // whole numbers come in ascending order
+  for (const row of cued) {
+    check(['1', '2', '3'].includes(row), 'Fila desconocida · ' + row + ' · usa de 1 a 3 · ' + here);
+    check(text(rowCues[row]), 'Falta la palabra · fila ' + row + ' · ' + here);
+  }
+  for (const [i, row] of cued.entries())
+    check(!i || place(rowCues[row]) >= place(rowCues[cued[i - 1]]), 'La fila ' + row + ' entra antes que la ' + cued[i - 1] + ' · ' + here);
+  if (!filled(rows)) return; // `detail` adds one row per step so far: counted on mounting
+  check(Number(cued.at(-1)) <= rows.length, 'La fila ' + cued.at(-1) + ' no existe · el paso muestra ' + rows.length + ' · ' + here);
+  for (let row = Number(cued[0]); row <= rows.length; row += 1)
+    check(cued.includes(String(row)), 'Falta la palabra de la fila ' + row + ' · entraría antes que la anterior · ' + here);
+}
+
+function checkDiagram(beat, here, place) {
+  const { arrange } = beat,
+    [nodes, edges, marks] = ['nodes', 'edges', 'marks'].map((name) => {
+      const list = beat[name] ?? [];
+      check(Array.isArray(list) && list.every(record), name + ' es una lista de objetos · ' + here);
+      return list;
+    });
+  const entry = (item, what) => {
+    check(text(item.word), 'Falta la palabra de entrada · ' + what + ' · ' + here);
+    return place(item.word);
+  };
+  check(arrangements.includes(arrange), 'Disposición desconocida · ' + arrange + '. Usa ' + arrangements.join(', ') + ' · ' + here);
+  check(within(nodes.length, 2, 5), 'Un diagrama admite de 2 a 5 nodos · ' + here);
+  check(arrange !== 'extremos' || nodes.length === 2, 'La disposición «extremos» lleva exactamente 2 nodos · ' + here);
+  const ids = nodes.map((node) => node.id);
+  check(ids.every((id) => typeof id === 'string' && id) && new Set(ids).size === ids.length, 'Nodos sin identificador único · ' + here);
+  const entered = nodes.map((node) => {
+    check(text(node.label), 'Un nodo necesita una etiqueta · nodo ' + node.id + ' · ' + here);
+    check(tones.includes(node.color), 'Color de nodo desconocido · ' + node.color + ' · ' + here);
+    check(node.icon == null || nodeIcons.includes(node.icon), 'Icono de nodo desconocido · ' + node.icon + ' · ' + here);
+    return entry(node, 'nodo ' + node.id);
+  });
+  const arrows = edges.map((edge) => {
+    const name = edge.from + ' → ' + edge.to;
+    for (const end of [edge.from, edge.to]) check(ids.includes(end), 'Nodo desconocido · ' + end + ' · ' + here);
+    check(edge.from !== edge.to, 'Una flecha necesita dos nodos distintos · ' + name + ' · ' + here);
+    const at = entry(edge, 'flecha ' + name);
+    const [i, j] = [ids.indexOf(edge.from), ids.indexOf(edge.to)].sort((a, b) => a - b);
+    check(at >= Math.max(entered[i], entered[j]), 'La flecha entra antes que sus nodos · ' + name + ' · ' + here);
+    // The smallest node (160 × 70 px) is wider than the shift of a paired arrow (22 px), so it is always in the way.
+    // In a star the first node is the centre, 1 and 2 are its sides, and 3 and 4 stand above and below.
+    const through = arrange === 'estrella' ? (i === 1 && j === 2) || (i === 3 && j === 4) : j - i > 1;
+    check(!through, 'La flecha cruza otro nodo · ' + name + ' · ' + here);
+    return at;
+  });
+  for (const mark of marks) {
+    const k = typeof mark.edge === 'string' ? edges.findLastIndex((edge) => edge.id === mark.edge) : mark.edge;
+    check(Number.isInteger(k) && k >= 0 && k < edges.length, 'Flecha desconocida · ' + mark.edge + ' · ' + here);
+    check(['top', 'bottom'].includes(mark.side), 'Lado de marca desconocido · ' + mark.side + '. Usa top o bottom · ' + here);
+    check(text(mark.text), 'Una marca necesita texto · ' + here);
+    check(entry(mark, 'marca ' + mark.text) >= arrows[k], 'La marca entra antes que su flecha · ' + mark.text + ' · ' + here);
+  }
+}
+
+function checkModern(beat, model, here, words) {
+  const place = (word) => {
+    const i = token(word) ? words.indexOf(token(word)) : -1;
+    check(i >= 0, 'No se encuentra «' + word + '» desde ' + here);
+    return i;
+  };
+  checkData(beat, here, place);
+  checkEmphasis(beat, here, place);
+  checkShots(beat, model, here, place);
+  checkTransition(beat, here);
+  const stage = beat.layout === 'datos';
+  if (!stage && beat.layout !== 'diagrama') return;
+  if (stage) check((beat.style ?? 'normal') === 'normal', 'Un paso de datos no lleva estilo · ' + here);
+  else checkDiagram(beat, here, place);
+  const odd = [...undirected, ...(stage ? ['travel', 'stamps', 'model'] : [])].find((name) => filled(beat[name]));
+  check(!odd, 'Un ' + (stage ? 'paso de datos' : 'diagrama') + ' no lleva ' + odd + ' · ' + here);
+  check(!filled(beat.stamps), 'Un diagrama no admite sellos · ' + here);
+}
+
+// `version` is the design's: version 2 adds the diagram and figure styles. Its other fields (keys, move, pins, rings,
+// travel, still, second...) pass untouched; Python checks them in detail.
 export function checkScene({ id, art, takes }, version = 1) {
   if (!art) return;
   check(record(art) && Array.isArray(art.beats ?? []), 'Estructura de planos no válida · ' + id);
@@ -201,9 +436,11 @@ export function checkScene({ id, art, takes }, version = 1) {
     const style = beat.style ?? 'normal';
     const spoken = modernWords(beat, version, here);
     const known = styles.includes(style) || (['diagram', 'cifra'].includes(style) && version >= 2);
-    check(known && text(beat.big), 'Falta un rótulo o el estilo no es válido · ' + here);
-    if (style === 'diagram')
-      check(beat.layout === 'diagrama', 'Un diagrama usa la composición «diagrama» con el estilo «diagram» · ' + here);
+    check(known, 'El estilo no es válido · ' + style + ' · ' + here);
+    check(text(beat.big), 'Falta el titular big del paso · ' + beat.at + ' · ' + id);
+    if (version >= 2 && (style === 'diagram' || beat.layout === 'diagrama'))
+      check(style === 'diagram' && beat.layout === 'diagrama', 'Un diagrama usa la composición «diagrama» con el estilo «diagram» · ' + here);
+    if (version >= 2) checkModern(beat, current, here, anchors.get(beat.at));
     if (style === 'formula') {
       check([beat.detail, beat.top, beat.bottom].every(text), 'Fracción incompleta · ' + here);
       checkPercentage(beat.top, beat.bottom, beat.result, here);

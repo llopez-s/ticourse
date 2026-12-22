@@ -3,6 +3,7 @@ from pathlib import Path
 
 from PIL import ImageFont
 
+import resources  # noqa: F401 - adds the dependencies of the studio to the path
 import diagram
 
 FONT = Path(__file__).resolve().parents[1] / "src/fonts/InterVariable-latin.woff2"

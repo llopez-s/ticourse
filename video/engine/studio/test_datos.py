@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 from cache import HERE, Cache
@@ -154,6 +155,19 @@ class CounterTests(Datos):
         # The largest label holds the picture until the cut to the model (layout.bridge).
         last = role(score, "tally")[-1]
         self.assertEqual((last["b"], last["keys"][-1][0]), (340, 339))
+
+    def test_a_long_wait_with_only_the_headline_is_rejected(self):
+        with patch.object(datos, "EMPTY", at("cliente")):
+            self.score(CIFRA)
+        with patch.object(datos, "EMPTY", at("cliente") - 1):
+            with self.assertRaisesRegex(ValueError, "solo con el titular"):
+                self.score(CIFRA)
+        # «sin escala» is on screen from the start and says nothing by itself.
+        unscaled = {**LINEA, "items": [{k: v for k, v in item.items() if k != "at"} for item in LINEA["items"]]}
+        for data in (BARRAS, LINEA, unscaled):
+            with self.subTest(data=data), patch.object(datos, "EMPTY", 5):
+                with self.assertRaisesRegex(ValueError, "solo con el titular"):
+                    self.score(data)
 
     def test_short_unit_stays_beside_the_figure(self):
         self.assertTrue(all(r["text"].endswith(" %") for r in role(self.score({**CIFRA, "unit": "%"}), "tally")))

@@ -6,6 +6,7 @@ from math import cos, radians, sin
 from pathlib import Path
 from types import SimpleNamespace
 
+import resources  # noqa: F401 - adds the dependencies of the studio to the path
 from PIL import Image
 
 from anchors import checked, project, read_anchors, read_camera, screen

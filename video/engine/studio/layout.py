@@ -2354,6 +2354,29 @@ def beat_name(score, frame):
     return "desde el fotograma " + str(frame)
 
 
+def compose_each(scenes, compose, errors):
+    """Compose the scenes that no earlier pass rejected. Their errors join the list."""
+    done, broken = [], {uid for uid, _ in errors}
+    for scene in scenes:
+        if scene["id"] in broken:
+            continue
+        try:
+            done.append(compose(scene))
+        except ValueError as error:
+            errors.append((scene["id"], error))
+    return done
+
+
+def report_scenes(errors):
+    """Every broken scene in one message: each new attempt costs a whole phase."""
+    if len(errors) == 1:
+        raise errors[0][1]
+    if errors:
+        raise ValueError(
+            f"Hay {len(errors)} escenas por corregir:" + "".join(f"\n- {uid} · {error}" for uid, error in errors)
+        )
+
+
 def composition(job, tl, assets):
     from graphics import Artwork
     from cache import atomic
@@ -2362,14 +2385,16 @@ def composition(job, tl, assets):
     track = job.cfg["manifest"]["track"]
     order = [s["id"] for s in job.cfg["scenes"]]
     version = job.cfg.get("designVersion", 1)
+    errors = []
     if version >= 2:
         from edit import needed
 
         # A first pass, without boxes, tells which poses the strips use; their opaque boxes come from the
         # cached preview renders, so the first run already stores every box and the result is stable.
-        unboxed = [scene_score(artwork, s, tl, assets, track, order, version, True) for s in job.scenes]
+        unboxed = compose_each(job.scenes, lambda s: scene_score(artwork, s, tl, assets, track, order, version, True), errors)
         artwork.pose_box = preview_boxes(job, assets, needed(unboxed))
-    scores = [scene_score(artwork, s, tl, assets, track, order, version) for s in job.scenes]
+    scores = compose_each(job.scenes, lambda s: scene_score(artwork, s, tl, assets, track, order, version), errors)
+    report_scenes(errors)
     still_warnings(scores)
     cover = Board(artwork, "portada", 1)
     cover.brand(track, "", 0, 1)

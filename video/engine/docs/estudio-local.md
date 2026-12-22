@@ -154,7 +154,8 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
 - `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks` y `emocion`, el
   [ejemplo de entonación de Norte](produccion-blender.md#voz) (`intriga`, `sorpresa`, `calidez`,
-  `alegria` o `neutra`). Otra clave falla con «Ajuste de toma desconocido».
+  `alegria` o `neutra`). En la versión 2 también admite [`reveal`](#versión-2-movimiento-2d).
+  Otra clave falla con «Ajuste de toma desconocido».
 - `shortTitle` acorta el título de cabecera. `label` admite una etiqueta general o propia de un paso.
   `big`, `detail`, `title`, `rows` y `comparison` controlan el titular, los datos y las comparaciones.
   Usa los estilos `normal`, `question`, `warning`, `times`, `steps`, `formula`, `levers` y `closing`. La
@@ -224,8 +225,8 @@ Qué hace sin pedírselo (versión 2):
 - La caja de cada maqueta sale de las vistas previas de Cycles (inicio, medio y final de cada clip). Si `previa` no
   ha corrido aún, el primer `montar` de un episodio en versión 2 renderiza esas vistas previas, que quedan en caché
   para las siguientes. Ya en esa primera ejecución están todas las cajas, así que el montaje no cambia en la segunda.
-- Si una espera larga no tiene sitio para acercar la maqueta, falla con «sin sitio para acercar la maqueta»,
-  el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
+- Si una espera larga no tiene sitio para acercar la maqueta y la imagen pasa más de 10 s sin otro cambio, falla con
+  «sin sitio para acercar la maqueta», el paso, los fotogramas y el motivo, y pide cambiar la composición o dirigir el paso.
 - En `protagonista` y `doble` la maqueta ya llena su sitio (o llega a su escala 1,0), así que no se acerca sola:
   una espera de más de 10 s ahí necesita `motion` o `still` con `stillWhy`.
 - Un paso con recuadro (`comparison`, `conversion`) o `still` abre una tira nueva: su cambio de composición es un
@@ -292,7 +293,7 @@ los acercamientos, los datos y los énfasis tienen su propia tabla en [Montaje y
 | `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre el ancla durante 14 fotogramas y desaparece. Si el nombre de la acción (`motion`) coincide con el de un ancla, el anillo se añade solo al empezar la acción. Sin sitio, «Sin sitio para el anillo · ancla». |
 | `travel` | Viajeros: `[{"icon", "path", "from", "to", "stops", "ring", "curve", "trail", "color"}]`. `icon` es `packet`, `envelope`, `document`, `folder`, `key`, `bell`, `person` o `shield`; otro falla con «Icono de viajero desconocido». Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. `curve` lo lleva en arco, y cada tramo entre dos puntos hace el suyo: con `true` la altura es automática (el 22 % del tramo, 260 px como mucho, sin salirse del escenario por arriba) y con un número son los píxeles de altura, entre −400 y 400 (positivo hacia arriba, negativo hacia abajo). Otro valor falla con «Curva de viajero no válida · true o entre -400 y 400 px, sin cero», y un arco que se sale, con «Viajero fuera del escenario». `trail: true` añade una estela: tres copias siguen al viajero y se apagan («La estela de un viajero es true o false»). `color` es `cyan` (por omisión), `amber` o `coral` («Color de viajero desconocido»); `packet` y `envelope` solo van en cian («El icono packet solo va en cian · usa uno de document, folder, key, bell, person, shield»). |
 | `stamps` | Sellos: `[{"text", "word", "anchor" \| "at": [x, y], "color", "tilt"}]`, dos por paso como mucho («Como mucho 2 sellos por paso»). Solo en versión 2 («Los sellos exigen la versión 2 del diseño»). Un ancla que la acción aún no ha mostrado en esa palabra falla con «Ancla oculta en esa pose»: mueve el sello a una palabra posterior o dale un punto `at`. Un sello de tinta cae de golpe en la palabra, se asienta y se queda hasta el final del paso. `text` lleva hasta 14 caracteres en mayúsculas, a 54 px («Un sello lleva hasta 14 caracteres en mayúsculas»). `color` es `coral` (por omisión), `amber` o `cyan` («Color de sello desconocido»). `tilt` es el giro, de ±12 grados como mucho y −8 por omisión («Giro de sello fuera de ±12 grados»). Va en un ancla o en un punto, nunca en los dos ni en ninguno («Un sello va en un ancla o en un punto, no en los dos»). Con `anchor` sigue a la maqueta, y acaba con su tira si esta termina antes que el paso; sin maqueta falla con «Un sello con ancla necesita una maqueta». Con `at` queda fijo, con el centro dentro de 200-1700 × 150-800 («Punto de sello fuera de 200-1700 × 150-800»). Otros errores: «Falta la palabra del sello», «Palabra fuera del paso», «Sello sin tiempo para leerse» (menos de 30 fotogramas hasta el final del paso), «Sello fuera del escenario», «El sello pisa un rótulo» y, en un diagrama, «Un diagrama no admite sellos». |
-| `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?, "word"}`; `icon` es cualquiera de los ocho de `travel`, siempre en cian, y cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `stamps`, `detail`, `motion`, `second`, `focus`, `comparison`, `conversion` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
+| `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?, "word"}`; `icon` es cualquiera de los ocho de `travel`, siempre en cian, y cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `stamps`, `detail`, `label`, `rows`, `motion`, `second`, `focus`, `comparison`, `conversion`, `transition`, `shots` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
 | `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
 | `reveal` | Va por toma, en `design.takes["<toma>"].reveal` de la toma que hace la pregunta (no en un paso: ahí falla con «reveal va en design.takes»); exige la versión 2 y, si la narración trae otro, manda el del diseño. `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta, que entra en su columna (1150-1780) y se acerca como cualquier tira si nadie la dirige. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». Una respuesta quieta más de 10 s falla nombrando la pregunta y pide `reveal.still` con `stillWhy` o una acción `reveal.motion`. |
 | `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo, `whoosh` en un cambio de composición y `lock` cuando cae un sello. |
@@ -313,7 +314,7 @@ y ninguna prueba lo monta.
 }
 ```
 
-En una pregunta, desde `answerAt` la respuesta (56 px) y la explicación (44 px) van en una columna de 960 px y la
+En una pregunta, desde `answerAt` la respuesta (de 67 a 56 px) y la explicación (de 50 a 44 px) van en una columna de 960 px y la
 maqueta de la escena entra a su derecha, entre x 1150 y 1780. Si la explicación no cabe en alto, se mantiene la
 composición de ancho completo, sin maqueta. Nada de esto aparece antes de `answerAt`.
 
@@ -324,7 +325,7 @@ palabra, cuando golpea, y cumple las mismas reglas: si cae demasiado cerca de ot
 «dirigido» o «ritmo»).
 
 La **quietud** de la escena se mide dos veces. El validador del montaje falla si pasan más de 10 s sin cambios
-(la lectura de una pregunta entre `from` y `answerAt` no cuenta, ni un paso `still`). Al revisar, el informe añade la
+(la lectura de una pregunta entre `from` y `answerAt` no cuenta, ni un paso `still`, ni una respuesta con `reveal.still`). Al revisar, el informe añade la
 medida sobre el vídeo terminado: porcentaje quieto, tramo más largo, banda de tiempo y hoja de contactos, con el
 número de composiciones distintas. Es un aviso, no frena la revisión; se compara con NTP (43 %, 14,3 s) y campus
 (94 %, 23,2 s).
@@ -362,6 +363,7 @@ importante y el plazo se cuenta a la vista.
         },
         {
           "at": "aviso",
+          "word": "Agencia",
           "layout": "datos",
           "big": "El aviso a la Agencia",
           "data": {"kind": "cifra", "from": 0, "to": 72, "unit": "horas", "note": "Desde que se conoce", "word": "setenta"}
@@ -373,13 +375,14 @@ importante y el plazo se cuenta a la vista.
 ```
 
 Las palabras de `data`, `emphasis`, `shots` y `rowCues` se buscan a partir de la marca del paso, dentro de su toma.
-`validar` comprueba que estén todas. Las medidas y las posiciones se comprueban al montar.
+`validar` comprueba que estén todas, y también los nombres, las cantidades y los campos incompatibles de estos
+controles y de los diagramas. Las medidas, las posiciones y los tiempos reales se comprueban al montar.
 
 | Campo | Qué hace |
 | --- | --- |
 | `transition` | Cómo entra la maqueta nueva: `fundido` (6 fotogramas, por omisión), `empuje` (la anterior sube y sale mientras la nueva llega desde abajo, 14), `relevo` (la anterior encoge hacia su ancla `foco` y la nueva crece, 14) o `cortina` (una línea cian cruza y la descubre, 16). Termina en la palabra del paso, así que empieza sobre el final del anterior. La maqueta que sale tiene que estar quieta en ese tramo («La maqueta anterior aún se mueve · transición»), y si venía de un acercamiento, haber vuelto al conjunto («El plano anterior no vuelve al conjunto · transición»). Los anillos, rótulos anclados, viajeros y sellos del paso anterior terminan cuando empieza la transición. Solo vale si cambia la maqueta y los dos pasos usan `lateral`, o los dos `protagonista` («Transición sin cambio de maqueta en la misma composición»); tampoco al empezar la escena ni justo después de una pregunta. Si el paso anterior lleva `comparison` o `conversion`, usa el fundido: la maqueta nueva pasaría por encima de sus números. |
 | `shots` | Hasta tres planos por paso: `[{"anchor": "router", "zoom": 1.8, "word": "router"}, {"whole": true, "word": "conjunto"}]`. La imagen se acerca al ancla, puede pasar a otra y volver al conjunto con `whole`. Cada movimiento empieza en su palabra y dura 18 fotogramas. `zoom` es obligatorio al ir a un ancla y va de 1,2 a 2,2. Si falta resolución, el error dice el máximo posible («Sin resolución para acercar el plano · router · como mucho 2,00»). La maqueta tiene que estar quieta, así que con acción los planos van después («El plano empieza antes de que la maqueta esté quieta»). El último necesita 18 fotogramas antes de acabar el paso. Solo en `lateral` y `protagonista`, y sin `pins`, `still`, `comparison` ni `conversion`. Un anillo o un sello cuya ancla quede fuera falla con «Ancla fuera del plano». Si el paso no acaba con `whole`, el siguiente entra por corte. |
-| `layout: "datos"` y `data` | Un dato a todo el ancho, sin maqueta, con el titular `big` arriba. `data.kind` elige la forma: `cifra`, `barras` o `linea`, que se explican debajo. No admite `motion`, `detail`, `label`, `rows`, `second`, `focus`, `comparison`, `conversion`, `transition`, `shots`, `pins`, `rings`, `travel`, `stamps` ni tarjeta de examen. Con `emphasis` solo puedes destacar palabras del titular. |
+| `layout: "datos"` y `data` | Un dato a todo el ancho, sin maqueta, con el titular `big` arriba. `data.kind` elige la forma: `cifra`, `barras` o `linea`, que se explican debajo. No admite `motion`, `detail`, `label`, `rows`, `second`, `focus`, `comparison`, `conversion`, `transition`, `shots`, `pins`, `rings`, `travel`, `stamps`, `model`, otro `style` que `normal` ni tarjeta de examen. Con `emphasis` solo puedes destacar palabras del titular. |
 | `style: "cifra"` | La misma cifra al lado de la maqueta, en `lateral`. Lleva `data` con `kind: "cifra"` y ocupa el sitio del titular grande; `big` va encima, más pequeño. Debajo cabe una sola línea: `detail` o `note`. |
 | `emphasis` | Hasta dos por paso: `[{"text": "diez días", "as": "subraya", "word": "diez"}]`. `as` puede ser `subraya` (una línea crece debajo), `tacha` (una línea coral cruza una idea falsa, que se sigue leyendo), `marca` (un fondo ámbar crece detrás y el texto pasa a tinta oscura) o `recuadra` (un marco se dibuja alrededor). `text` son palabras enteras de un rótulo del paso, que salen una sola vez y en una sola línea; los números de una `cifra` no se pueden destacar. Errores frecuentes: «El texto del énfasis no está en los rótulos del paso», «El texto del énfasis aparece 2 veces en el paso», «El texto del énfasis queda partido en dos líneas», «El énfasis llega antes que su rótulo» y «Énfasis sin tiempo antes de acabar el paso» (necesita cerca de un segundo desde su palabra). |
 | `enter` | Cómo entran los rótulos del paso: `sube` (por omisión), `lado` (32 px desde la izquierda) o `escalonada` (cada línea, 4 fotogramas después de la anterior; pide un paso más largo cuantas más líneas haya). No va con `still`. En un paso de `datos` o un diagrama solo mueve el titular. |
@@ -394,7 +397,8 @@ Las tres formas de `data`:
 | `linea` | `{"kind": "linea", "items": [{"label": "Lo sabemos", "when": "0 h", "word": "sabe", "at": 0}, {"label": "Aviso", "when": "72 h", "word": "aviso", "at": 72}]}`, con 2 a 5 hitos en orden. | Un punto sale hacia cada hito en su palabra, llega 12 fotogramas después y deja la línea pintada. Con `at` en todos, las distancias son proporcionales. Sin `at`, son iguales y se lee «sin escala». Dos palabras muy seguidas fallan con «El punto se queda sin tiempo para llegar». |
 
 Escribe los números sin comillas, sin espacios y con punto decimal (`0.95`, `8760`). En pantalla salen con coma y con
-espacio en los miles. Una cifra necesita unos 50 fotogramas desde su palabra hasta el final del paso para que dé
+espacio en los miles. En `layout: "datos"`, el primer dato entra como mucho 75 fotogramas después del titular:
+con más espera la pantalla parece vacía y el montaje lo rechaza. Una cifra necesita unos 50 fotogramas desde su palabra hasta el final del paso para que dé
 tiempo a leerla; si no los tiene, falla con «Entra sin tiempo dentro de su paso».
 
 **Cuándo usar cada uno, y cuándo no.**
@@ -500,7 +504,7 @@ ficha. Para cada escena:
   Pídelo al escribir la maqueta, no después.
 - **Detalles legibles a 480 px.** Un objeto que explica algo ocupa al menos 1/20 del ancho del cuadro; un sello, una
   ficha o un piloto pequeño necesitan un anillo o un rótulo para leerse.
-  El control final lo comprueba: una acción de tres poses o más que no cambia nada visible a 480 px falla con
+  El control final lo comprueba: una acción de tres poses o más que a 480 px cambia en menos de la cuarta parte de sus fotogramas falla con
   «Acción congelada · maqueta · f<fotograma>» al final del render (en `categoria-arcedo`, una línea tachada en la
   lista de la obra). Un anillo sobre el ancla, en la palabra que la dispara, lo hace visible y pasa el control. Los
   saltos de una o dos poses antes de una espera no cuentan.
@@ -580,7 +584,7 @@ de máxima calidad. Sustituye `producir` por la fase que corresponda.
 | `maquetas` | Construcción y extremos a media resolución. Examina `pruebas/`. |
 | `pases`, `comparar` | Acciones 3D a resolución final. `pases --hitos` solo procesa extremos y centros. `comparar` genera mapas de diferencia. Añade `--todas` para comprobar cada pose o `--proponer` para buscar fondos reutilizables. |
 | `montar`, `bocetos` | Planos y textos, comprobación geométrica, muestras del secuenciador. |
-| `mezcla` | Voz, música, efectos, mezcla PCM y AAC. Solo suena la mezcla en el editable. |
+| `mezcla` | Voz, música, efectos, mezcla PCM y AAC. En la versión 2 monta antes, porque los efectos automáticos salen del montaje. Solo suena la mezcla en el editable. |
 | `previa`, `revisar --previa` | Montaje continuo a 960 × 540 con poses de referencia y el audio definitivo. El visor lo reproduce con subtítulos. |
 | `render` | Vídeo 1080p por escena, sin mezclar el sonido. |
 | `exportar` | Ensamblado con copia de imagen y audio, capítulos y texto opcional. |
@@ -718,7 +722,8 @@ o se pide una pausa manual, el trabajo se detiene. Son motivos independientes.
 Conserva el mismo perfil de hilos y tamaño de lote al corregir una frase. La voz depende de los cálculos
 de ONNX y una modificación puede cambiar el sonido y la duración, aun con la misma semilla. La política
 normal en este equipo usa cuatro hilos y lotes de hasta cuatro tomas. Si no caben el modelo y la reserva,
-el proceso espera hasta cinco minutos y queda en pausa para reanudarlo. En caso de presión sostenida
+el proceso lo dice («Esperando recursos»), espera hasta cinco minutos y queda en pausa. Si falta sitio
+para la voz, adelanta los pases con `reanudar pases`: piden menos memoria y no la necesitan. En caso de presión sostenida
 de memoria o menos de 1 GiB libre en disco, también solicita una pausa. El código de salida 75 identifica
 la pausa. Comprueba `estado` antes de reanudar. Las unidades sin recibo válido se recalculan.
 
@@ -748,7 +753,10 @@ anterior y señala el problema en `estado --resumen`. El informe rechaza el ensa
 descarta registros de más de un minuto con menos de una lectura por cada tres segundos en promedio.
 Para volver a medir usa otro nombre de ensayo. La entrega y sus recibos siguen disponibles.
 
-- `reanudar` recupera la solicitud, vuelve a leer las fuentes y comprueba las huellas. Repite `--ensayo` o
+- `reanudar` recupera la solicitud, vuelve a leer las fuentes y comprueba las huellas. Mientras dura una pausa, las demás
+  fases no arrancan. `reanudar <fase>` la levanta para hacer antes otra (por ejemplo, `reanudar voz` con los pases a
+  medias). Conserva el diseño, los hilos y el tamaño de lote de la orden pausada, no su escena ni su toma. Al terminar
+  bien, la orden pausada vuelve a quedar pendiente y `reanudar` la continúa con lo ya terminado. Repite `--ensayo` o
   `--episodio` si el trabajo los llevaba. Si la máquina tiene poca memoria, espera a que vuelva a estar
   disponible. No borres el candado de una sesión activa. Un lanzador nuevo espera también a los hijos
   supervivientes registrados para la sesión anterior. Las recuperaciones de un candado abandonado

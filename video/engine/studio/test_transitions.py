@@ -12,7 +12,7 @@ from crop import visible_at, window_at
 from edit import needed
 from graphics import Artwork
 from keys import sample
-from layout import POSE, STAGES, blank_frames, check_motion, scene_score, screen_box
+from layout import POSE, STAGES, blank_frames, check_motion, compose_each, report_scenes, scene_score, screen_box
 from transitions import FRAMES
 
 ASSETS = {
@@ -354,6 +354,27 @@ class MotionCheckTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "por encima de su resolución"):
                         check_motion(scene)
+
+
+class EverySceneTests(unittest.TestCase):
+    def test_both_passes_report_every_broken_scene_in_one_attempt(self):
+        scenes, errors = [{"id": "s1"}, {"id": "s2"}, {"id": "s3"}], []
+
+        def failing(bad):
+            def compose(scene):
+                if scene["id"] == bad:
+                    raise ValueError("Falla " + bad)
+                return scene["id"]
+
+            return compose
+
+        self.assertEqual(compose_each(scenes, failing("s1"), errors), ["s2", "s3"])
+        with self.assertRaisesRegex(ValueError, "^Falla s1$"):
+            report_scenes(errors)
+        self.assertEqual(compose_each(scenes, failing("s3"), errors), ["s2"])
+        with self.assertRaisesRegex(ValueError, r"2 escenas(.|\n)*s1 · Falla s1(.|\n)*s3 · Falla s3"):
+            report_scenes(errors)
+        report_scenes([])
 
 
 if __name__ == "__main__":

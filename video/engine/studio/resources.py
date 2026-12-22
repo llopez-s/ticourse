@@ -506,7 +506,10 @@ class Job:
         if cpus > 1:
             self.tune()
         try:
-            while psutil.virtual_memory().available // MIB < mib + 768 or self.threads < cpus:
+            while (free := psutil.virtual_memory().available // MIB) < mib + 768 or self.threads < cpus:
+                if "waitingForMiB" not in self.status:
+                    short = f"{free} MiB libres de {mib + 768}" if free < mib + 768 else f"hilos libres: {self.threads} de {cpus}"
+                    print(f"  Esperando recursos · {short}. Cierra otros programas si puedes.")
                 self.status.update(waitingForMiB=mib + 768, waitingForThreads=cpus)
                 self.checkpoint()
                 if time.monotonic() - start > 300:

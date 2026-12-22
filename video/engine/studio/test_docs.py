@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 
+import resources  # noqa: F401 - adds the dependencies of the studio to the path
 from anchors import checked
 from cache import HERE, Cache, load
 from graphics import Artwork

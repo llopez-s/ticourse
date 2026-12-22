@@ -1,7 +1,8 @@
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 from cache import atomic, load
 from pressure import monitor, partial, YieldMemory
@@ -95,3 +96,19 @@ class MemoryTests(unittest.TestCase):
         job.reserve.assert_called_once()
         job.progress.assert_called_once_with(4, 4, "poses")
         self.assertEqual(job.status["memoryYields"], 1)
+
+
+class PausedRunTests(unittest.TestCase):
+    def test_every_pause_leaves_its_mark_for_the_launcher(self):
+        import run
+
+        for phase, marked in (("voz", True), ("doctor", False)):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as folder:
+                job = SimpleNamespace(phase=phase, pause=Path(folder) / "pausa", finish=Mock())
+                stop = Mock(side_effect=run.Paused("Recursos ocupados."))
+                job.checkpoint = stop
+                with patch.object(run, "Job", return_value=job), patch.object(run, "doctor", stop):
+                    with patch.object(run.json, "load", return_value={}):
+                        self.assertEqual(run.main(), 75)
+                self.assertEqual(job.pause.exists(), marked)
+                job.finish.assert_called_once_with("paused", "Recursos ocupados.")

@@ -26,6 +26,7 @@ FIELDS = {
 BIGGEST = 10**12  # nobody reads a longer figure
 
 ENTER, EXIT = 10, 8  # frames of an entrance, and of an exit (Board.exit plus its last frame)
+EMPTY = 75  # frames: with only the headline for longer, the screen looks broken
 HOLD = 12  # frames everything rests on screen before leaving
 LEFT, RIGHT, MIDDLE = 110, 1810, 555  # the stage of a data beat
 
@@ -545,4 +546,13 @@ def line(board, a, b, beat, n):
 
 def draw(board, a, b, beat, n):
     """The `datos` composition. The headline is already drawn; these rows enter and leave by themselves."""
+    first = len(board.items)
     {"cifra": compose, "barras": bars, "linea": line}[beat["data"]["kind"]](board, a, b, beat, n)
+    # The axis, the rail and «sin escala» are there from the start, but they say nothing without a label.
+    labels = [r for r in board.items[first:] if r["kind"] == "text" and r.get("role") != "line-note"]
+    wait = min(row["a"] for row in labels) - a
+    require(
+        wait <= EMPTY,
+        f"La pantalla se queda {wait} fotogramas solo con el titular y admite {EMPTY} · empieza el paso más cerca "
+        "de la palabra del primer dato o dale otra anterior",
+    )
