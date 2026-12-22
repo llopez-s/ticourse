@@ -141,7 +141,7 @@ async function main() {
 
   const studio = join(PATHS.outDir, 'estudio');
   if (opt.ensayo && !safe(opt.ensayo)) throw Error('Nombre de ensayo no válido');
-  if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca solo para medir la reutilización en un ensayo.');
+  if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca con --ensayo: un episodio ya usa la biblioteca común.');
   if (opt.contra && phase !== 'escuchar') throw Error('Usa --contra con escuchar');
   if (opt.vse && opt.compacto) throw Error('Elige --vse o --compacto');
   if (opt.resumen && phase !== 'estado') throw Error('Usa --resumen con estado');

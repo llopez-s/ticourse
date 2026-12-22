@@ -835,7 +835,8 @@ dos repeticiones, `--fase voz` para aislar síntesis, o `--fase render` para med
 Para simular **otro episodio** con recursos del estudio ya preparados, usa un tercer ensayo nuevo con
 `--biblioteca`. Empieza sin tomas, montaje ni máster del episodio. Puede reutilizar el análisis de música,
 la referencia, las proyecciones y las maquetas y poses comunes. El registro distingue este caso de la
-caché totalmente aislada. El sistema operativo puede mantener archivos y modelos en memoria en ambos casos.
+caché totalmente aislada. Úsalo también en un ensayo para **ver** un cambio de diseño: sin `--biblioteca`
+se vuelven a renderizar todas las poses, incluidas las ya hechas, y eso puede costar más de una hora. El sistema operativo puede mantener archivos y modelos en memoria en ambos casos.
 La salida `out/estudio/ensayos/<nombre>/mediciones.json` contiene tiempos, hardware, memoria, huellas,
 escenas, pases y resultados técnicos. No borres una caché de producción para medir. Mantén el mismo
 guion, diseño, voz y criterios de aceptación. Compara cada operación con su equivalente y declara
