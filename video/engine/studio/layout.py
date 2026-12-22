@@ -5,7 +5,9 @@ from math import atan2, ceil, degrees, floor, hypot, log
 from cache import require
 from alignment import norm
 from blocking import bind, perform
+import datos
 import diagram
+import emphasis
 from graphics import CYAN, AMBER, WHITE, MUTED, LINE, PANEL, DARK, shape, backdrop, packet, envelope, arrow
 import icons
 from keys import ease, sample
@@ -30,7 +32,8 @@ PIN_TEXT_GAP = 24  # clear space between a pin label and any other text: touchin
 RING_FRAMES, RING_SIZE = 14, 140
 
 # Version 2 compositions (spec §4). `diagrama` goes with `style: "diagram"` (spec §6).
-LAYOUTS = ("lateral", "protagonista", "doble", "diagrama")
+LAYOUTS = ("lateral", "protagonista", "doble", "diagrama", "datos")
+DRAWN = ("diagrama", "datos")  # compositions without a model on screen
 FRONT_STYLES = ("normal", "warning", "closing")  # the only styles outside `lateral`
 LATERAL_X = 1395
 # Opaque model box allowed per place: protagonista at the centre, doble's two halves.
@@ -347,6 +350,7 @@ class Board:
         self.duration = duration
         self.items = []
         self.data = dict(id=name, duration=duration, items=self.items, questions=[], markers={}, beats=[])
+        self.enter = {}  # version 2: first row of a beat's labels -> its `enter` mode
         self.answer = None  # version 2: the answer strip of the last question, and its room (answer_model)
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
@@ -1214,6 +1218,7 @@ class Board:
 
     def explain(self, a, b, data, earlier, result_at, exam, layout="lateral"):
         style = data.get("style", "normal")
+        start = a
         label = data["big"]
         detail = data.get("detail")
         accent = AMBER if style in ("question", "warning") else CYAN
@@ -1239,11 +1244,14 @@ class Board:
             require(1 <= len(steps) <= 3, "Divide los pasos en dos planos")
             self.text(a, b, 108, 328, data.get("title", "El ciclo de servicio"), 75, 800, key=True)
             for i, (term, explanation) in enumerate(steps):
+                a = data.get("rowFrames", {}).get(i + 1, start)
                 y = 455 + i * (176 if len(steps) < 3 else 138)
                 ink = [CYAN, AMBER, WHITE][i]
                 self.index(a, b, 110, y + 20, str(i + 1), ink)
                 self.text(a, b, 215, y - 5, term, 57, 690, ink, key=True)
                 self.text(a, b, 215, y + 61, explanation, 42, 698, MUTED, "Medio", lines=1)
+        elif style == "cifra":
+            datos.counter(self, a, b, data)
         elif style == "levers":
             self.text(a, b, 107, 336, data.get("title", "Dos palancas"), 79, 800, key=True)
             for i, what in enumerate((label, detail)):
@@ -1272,8 +1280,8 @@ class Board:
                     fade=6,
                 )
         if exam:
-            self.data.setdefault("exam", []).append(dict(a=a, b=b, text=exam["text"], cue=exam["at"]))
-            require(b - a >= round(30 * exam["holdSec"]), "Tarjeta de examen demasiado breve")
+            self.data.setdefault("exam", []).append(dict(a=start, b=b, text=exam["text"], cue=exam["at"]))
+            require(b - start >= round(30 * exam["holdSec"]), "Tarjeta de examen demasiado breve")
 
 
 def time_of(data, field, marks, takes, segments, offset):
@@ -1466,8 +1474,8 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
         heads = [i for i in range(lo, hi) if rows[i]["kind"] == "text"][:1] if layout != "lateral" else []
         for i in range(lo, hi):
             row = rows[i]
-            if row["kind"] != "text" or still:
-                continue
+            if row["kind"] != "text" or still or row.get("role") == "tally":
+                continue  # a counter's figures change in place
             a, b = row["a"], row["b"]
             # Across a layout change the new labels enter for as long as the model moves.
             frames = MOVE if a in cuts else 10
@@ -1478,7 +1486,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
                 row["fade"] = 0
             if slid:
                 # Outside lateral the headline sits above the model: from below it would cross it (C3).
-                board.slide(i, frames, -32 if i in heads else 32)
+                emphasis.entrance(board, i, board.enter.get(lo), i - lo, frames, -32 if i in heads else 32)
             if leaves and b - 8 > (a + frames if slid else a):
                 board.exit(i)
     models = [r for r in rows if r["kind"] == "model"]
@@ -1962,6 +1970,14 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             )
         if beat.get("stamps"):
             require(version >= 2, "Los sellos exigen la versión 2 del diseño · " + uid)
+        extra = next((f for f in ("data", "emphasis", "enter", "rowCues", "transition", "shots") if beat.get(f)), None)
+        if extra or beat.get("layout") == "datos":
+            require(version >= 2, f"{extra or 'datos'} exige la versión 2 del diseño · " + uid)
+
+            def spoken(word, beat=beat):
+                return time_of({**beat, "target": word}, "target", marks, takes, segments, start)
+
+            beat = emphasis.bind(datos.bind(beat, spoken), spoken)
         if beat.get("layout") == "diagrama" or beat.get("style") == "diagram":
             require(version >= 2, "Los diagramas exigen la versión 2 del diseño · " + uid)
             require(beat.get("layout") == "diagrama" and beat.get("style") == "diagram", DIAGRAM_PAIR)
@@ -2107,13 +2123,16 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
         )
         still = bool(data.get("still"))
         layout = data.get("layout", "lateral") if version >= 2 else "lateral"
-        drawn = layout == "diagrama"  # a diagram is its own composition: no model on screen
+        drawn = layout in DRAWN  # its own composition: no model on screen
         if version >= 2:
             require(layout in LAYOUTS, "Composición desconocida · " + str(layout))
             if drawn:
                 odd = ("detail", "motion", "second", "comparison", "conversion", "focus", "rows", "label", "pins", "rings")
+                if layout == "datos":
+                    odd += ("travel", "stamps")
+                    require(data.get("style", "normal") == "normal", "Un paso de datos no lleva estilo · " + data["big"])
                 odd = next((f for f in odd if data.get(f)), None)
-                require(not odd, "Un diagrama no lleva " + str(odd) + " · " + data["big"])
+                require(not odd, f"Un {'paso de datos' if layout == 'datos' else 'diagrama'} no lleva " + str(odd) + " · " + data["big"])
             elif layout != "lateral":
                 style = data.get("style", "normal")
                 odd = next((f for f in ("comparison", "conversion") if data.get(f)), None)
@@ -2160,6 +2179,8 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
         board.explain(a, b, data, earlier, result_at, exam, layout)
         if version >= 2:
             explained.append((first, len(board.items), still, layout))
+            if data.get("enter"):
+                board.enter[first] = data["enter"]
 
             def when(item, data=data, frm=frm):
                 if item.get("word"):
@@ -2170,14 +2191,14 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             # A diagram has no strip of its own (and refuses pins and rings): it is listed only so that
             # its `sfx: false` silences the arrivals of its travellers.
             strip = None if drawn else runs[-1]["index"]
-            directed.append(dict(data=data, a=a, b=b, frm=frm, when=when, strip=strip))
+            directed.append(dict(data=data, a=a, b=b, frm=frm, when=when, strip=strip, rows=(first, len(board.items))))
         if drawn:
             # Drawn after `explained`: default_motion moves the headline, the diagram moves itself.
             # It needs no pose boxes, so the collect-only pass builds it too.
             try:
-                nodes = board.diagram(a, b, data, n)
+                nodes = datos.draw(board, a, b, data, n) if layout == "datos" else board.diagram(a, b, data, n)
             except ValueError as error:
-                raise ValueError(f"{error} · diagrama «{data['big']}»") from error
+                raise ValueError(f"{error} · {'datos' if layout == 'datos' else 'diagrama'} «{data['big']}»") from error
             if data.get("travel"):
                 pending.append((data, a, b, None, nodes))
         entry = dict(
@@ -2230,6 +2251,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             return board.data
         place_travellers(board, pending, assets)
         anchored(board, directed, assets)
+        emphasis.place(board, directed)
         bridge(board)
         record_sfx(board, directed, runs)
     try:
