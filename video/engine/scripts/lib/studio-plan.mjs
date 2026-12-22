@@ -1,6 +1,7 @@
 // Cheap checks before loading Blender, ASR or the voice model. Actual durations and
 // pixels are checked again after synthesis and when reopening the editable.
 import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { requireQuality as check } from './blender-quality.mjs';
 
 const { actions, mixes, anchors: anchorsOf } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
@@ -183,7 +184,9 @@ function modernWords(beat, version, here) {
 // voice lasts and the labels measure, so a design does not fail after the synthesis. Same messages as there.
 // What depends on real times or on measured text stays in Python.
 const transitionKinds = ['fundido', 'empuje', 'relevo', 'cortina'];
+const compositions = ['lateral', 'protagonista', 'doble', 'diagrama', 'datos'];
 const modelStages = ['lateral', 'protagonista'];
+const frontStyles = ['normal', 'warning', 'closing'];
 const tones = ['cyan', 'amber', 'coral'];
 const nodeIcons = ['packet', 'envelope', 'document', 'folder', 'key', 'bell', 'person', 'shield'];
 const arrangements = ['linea', 'extremos', 'pila', 'estrella'];
@@ -194,23 +197,31 @@ const dataFields = {
   barras: ['kind', 'unit', 'rows', 'max', 'decimals'],
   linea: ['kind', 'items'],
 };
+// Measures of studio/datos.py, in pixels: the widest scale of the bars before taking away their labels, the shortest bar,
+// the way of a timeline and the gap between two of its stops, less the one that rounding may add.
+const BAR_SCALE = 1652;
+const BAR_MIN = 6;
+const LINE_WAY = 1320;
+const STOP_GAP = 51;
 const undirected = ['detail', 'motion', 'second', 'comparison', 'conversion', 'focus', 'rows', 'label', 'pins', 'rings'];
 
 // Python skips an empty field, so [], {} and '' count as absent.
 const filled = (x) => (Array.isArray(x) ? x.length > 0 : record(x) ? Object.keys(x).length > 0 : Boolean(x));
 const unknown = (item, allowed) => Object.keys(item).filter((name) => !allowed.includes(name)).sort();
 
-function checkTransition(beat, here) {
+function checkTransition(beat, here, { changed, before, last }) {
   if (!filled(beat.transition)) return;
   check(transitionKinds.includes(beat.transition), 'Transición desconocida · ' + beat.transition + '. Usa ' + transitionKinds.join(', ') + ' · ' + here);
-  // A beat without `model` keeps the one on screen. A repeated model is found on mounting, in order of time.
+  const stage = beat.layout ?? 'lateral';
   check(
-    beat.model && modelStages.includes(beat.layout ?? 'lateral'),
+    changed && modelStages.includes(stage) && [stage, undefined].includes(before),
     'Transición sin cambio de maqueta en la misma composición · ' + here
   );
+  const shot = before !== undefined && beat.transition !== 'fundido' && last?.shots?.at(-1);
+  check(!shot || shot.whole, 'El plano anterior no vuelve al conjunto · transición · ' + here);
 }
 
-function checkShots(beat, model, here, place) {
+function checkShots(beat, model, here, place, { changed, before: shown, opening }) {
   const { shots } = beat;
   if (!filled(shots)) return;
   check(shots.length <= 3, 'Como mucho 3 planos por paso · ' + here);
@@ -224,7 +235,7 @@ function checkShots(beat, model, here, place) {
     check(!extra.length, 'Campo de plano desconocido · ' + extra.join(', ') + ' · ' + here);
     check(text(word), 'Falta la palabra del plano · ' + here);
     check(
-      [undefined, null, true].includes(whole) && (whole === true) !== Object.hasOwn(shot, 'anchor'),
+      Object.hasOwn(shot, 'whole') ? whole === true && !Object.hasOwn(shot, 'anchor') : Object.hasOwn(shot, 'anchor'),
       'Un plano va a un ancla (anchor) o al conjunto (whole) · ' + here
     );
     if (whole) {
@@ -234,7 +245,14 @@ function checkShots(beat, model, here, place) {
       check((anchorsOf[model] ?? []).includes(anchor), 'Ancla desconocida · ' + anchor + ' · ' + here);
       check(within(zoom, 1.2, 2.2), 'El zoom de un plano va de 1,2 a 2,2 · ' + anchor + ' · ' + here);
     }
-    check(!before || place(word) > place(before.word), 'Dos planos sin tiempo entre ellos · cada uno necesita 18 fotogramas · ' + word + ' · ' + here);
+    const at = place(word);
+    // A new model fades in on the first word of its step, unless a transition has already brought it
+    // or the scene opens with it: its picture starts a little before the voice.
+    check(
+      before || !changed || shown === null || at > opening || !['fundido', undefined, null, ''].includes(beat.transition),
+      'El plano empieza antes de que la maqueta esté quieta · ' + word + ' abre el paso · ' + here
+    );
+    check(!before || at > place(before.word), 'Dos planos sin tiempo entre ellos · cada uno necesita 18 fotogramas · ' + word + ' · ' + here);
     before = shot;
   }
 }
@@ -264,7 +282,10 @@ function checkData(beat, here, place) {
     const [odd] = unknown(item, allowed);
     check(!odd, 'Campo desconocido en ' + what + ' · ' + odd + '. Usa ' + allowed.join(', ') + ' · ' + here);
   };
-  const entry = (item, what) => check(text(item.word), 'Falta la palabra de entrada (word) · ' + what + ' · ' + here);
+  const entry = (item, what) => {
+    check(text(item.word), 'Falta la palabra de entrada (word) · ' + what + ' · ' + here);
+    place(item.word);
+  };
   const members = (list, name, kind) =>
     check(Array.isArray(list) && within(list.length, 2, 5), 'Un dato «' + data.kind + '» lleva de 2 a 5 ' + kind + ' en ' + name + ' · ' + here);
 
@@ -277,6 +298,7 @@ function checkData(beat, here, place) {
     check(from !== data.to, 'La cifra empieza y acaba en el mismo valor · ' + here);
     check(text(data.unit), 'Falta la unidad de la cifra (unit) · ' + here);
     check(data.note == null || text(data.note), 'note es una línea de texto · ' + here);
+    check(beat.layout === 'datos' || !beat.detail || !data.note, 'Debajo de la cifra va una sola línea · usa detail o note · ' + here);
     entry(data, 'cifra');
   } else if (data.kind === 'barras') {
     const { rows, max } = data;
@@ -297,7 +319,13 @@ function checkData(beat, here, place) {
       number(max, 'max');
       check(max >= top.value, 'max es menor que la barra «' + top.label + '» · ' + here);
     }
-    check((max ?? top.value) > 0, 'Todas las barras valen cero · esa comparación necesita otra imagen · ' + here);
+    const scale = max ?? top.value;
+    check(scale > 0, 'Todas las barras valen cero · esa comparación necesita otra imagen · ' + here);
+    for (const { label, value } of rows)
+      check(
+        (BAR_SCALE * value) / scale >= BAR_MIN,
+        'La barra «' + label + '» mide menos de ' + BAR_MIN + ' px · esa comparación necesita otra imagen · ' + here
+      );
   } else {
     const { items } = data;
     members(items, 'items', 'hitos');
@@ -311,6 +339,11 @@ function checkData(beat, here, place) {
     check([0, items.length].includes(scaled.length), 'Pon at en todos los hitos o en ninguno · ' + here);
     for (const item of scaled) number(item.at, 'at del hito «' + item.label + '»');
     check(scaled.every((item, i) => !i || item.at > scaled[i - 1].at), 'Los hitos van en orden, con at de menor a mayor · ' + here);
+    for (const [i, item] of scaled.entries())
+      check(
+        !i || (LINE_WAY * (item.at - scaled[i - 1].at)) / (scaled.at(-1).at - scaled[0].at) >= STOP_GAP,
+        'Los hitos «' + scaled[i - 1]?.label + '» y «' + item.label + '» quedan demasiado juntos · quita at para repartirlos por igual o divide la línea en dos pasos · ' + here
+      );
     for (const [i, item] of items.entries())
       check(
         !i || place(item.word) > place(items[i - 1].word),
@@ -319,17 +352,45 @@ function checkData(beat, here, place) {
   }
 }
 
-function checkEmphasis(beat, here, place) {
+// The labels that Board.explain writes in a step and an emphasis may go over. The figures of a counter are left out.
+function labelsOf(beat, { art, title, exam }) {
+  const { big, detail, data, layout = 'lateral', style } = beat;
+  const own = ['steps', 'times'].includes(style) && filled(beat.rows) ? beat.rows.flat() : [big, detail];
+  if (layout !== 'lateral') return [big, layout !== 'datos' && layout !== 'diagrama' && detail, beat.second?.label];
+  return [
+    ...(exam ? ['PARA EL EXAMEN · ' + exam.objective?.toUpperCase(), exam.text, exam.objective] : [beat.label ?? art.label ?? title?.toUpperCase()]),
+    ...[...own, beat.top, beat.bottom, beat.result && '= ' + beat.result, data?.unit, data?.note],
+    ...(['steps', 'times', 'levers'].includes(style) ? [beat.title ?? (style === 'levers' ? 'Dos palancas' : 'El ciclo de servicio'), '1', '2', '3'] : []),
+  ];
+}
+
+const spaced = (s) => s.trim().split(/\s+/).join(' ');
+
+// As emphasis.whole_words: next to the words only punctuation, up to the next space.
+function wholeWords(words, label) {
+  for (let i = label.indexOf(words); i >= 0; i = label.indexOf(words, i + 1)) {
+    const around = label.slice(0, i).split(' ').at(-1) + label.slice(i + words.length).split(' ')[0];
+    if (!/[\p{L}\p{N}]/u.test(around)) return true;
+  }
+  return false;
+}
+
+function checkEmphasis(beat, here, place, scene) {
   const { emphasis, enter, rows, still } = beat,
     rowCues = beat.rowCues ?? {};
   if (filled(emphasis)) {
     check(emphasis.length <= 2, 'Como mucho 2 énfasis por paso · ' + here);
+    const labels = [...labelsOf(beat, scene), ...scene.added.flat()].filter(text).map(spaced);
     for (const mark of emphasis) {
       check(text(mark.text), 'Un énfasis necesita su texto · ' + here);
       const odd = unknown(mark, ['text', 'as', 'word']);
       check(!odd.length, 'Campo de énfasis desconocido · ' + odd.join(', ') + ' · ' + mark.text + ' · ' + here);
       check(marksOfEmphasis.includes(mark.as), 'Énfasis desconocido · ' + mark.as + ' · usa ' + marksOfEmphasis.join(', ') + ' · ' + here);
       check(text(mark.word), 'Falta la palabra · énfasis ' + mark.text + ' · ' + here);
+      place(mark.word);
+      const words = spaced(mark.text);
+      check(labels.some((label) => label.includes(words)), 'El texto del énfasis no está en los rótulos del paso · ' + words + ' · ' + here);
+      check(labels.some((label) => wholeWords(words, label)), 'El énfasis corta una palabra · ' + words + ' · ' + here);
     }
   }
   if (enter) {
@@ -342,12 +403,13 @@ function checkEmphasis(beat, here, place) {
   for (const row of cued) {
     check(['1', '2', '3'].includes(row), 'Fila desconocida · ' + row + ' · usa de 1 a 3 · ' + here);
     check(text(rowCues[row]), 'Falta la palabra · fila ' + row + ' · ' + here);
+    place(rowCues[row]);
   }
   for (const [i, row] of cued.entries())
     check(!i || place(rowCues[row]) >= place(rowCues[cued[i - 1]]), 'La fila ' + row + ' entra antes que la ' + cued[i - 1] + ' · ' + here);
-  if (!filled(rows)) return; // `detail` adds one row per step so far: counted on mounting
-  check(Number(cued.at(-1)) <= rows.length, 'La fila ' + cued.at(-1) + ' no existe · el paso muestra ' + rows.length + ' · ' + here);
-  for (let row = Number(cued[0]); row <= rows.length; row += 1)
+  const count = filled(rows) ? rows.length : scene.added.length + 1; // without rows, each step of the style adds its own
+  check(Number(cued.at(-1)) <= count, 'La fila ' + cued.at(-1) + ' no existe · el paso muestra ' + count + ' · ' + here);
+  for (let row = Number(cued[0]); row <= count; row += 1)
     check(cued.includes(String(row)), 'Falta la palabra de la fila ' + row + ' · entraría antes que la anterior · ' + here);
 }
 
@@ -395,19 +457,62 @@ function checkDiagram(beat, here, place) {
   }
 }
 
-function checkModern(beat, model, here, words) {
+function checkLayout(beat, here, exam) {
+  const { layout = 'lateral', style = 'normal', detail, second } = beat;
+  check(compositions.includes(layout), 'Composición desconocida · ' + layout + '. Usa ' + compositions.join(', ') + ' · ' + here);
+  if (layout === 'lateral') return;
+  check(!exam, 'Tarjeta de examen solo en lateral · ' + here);
+  if (layout === 'diagrama' || layout === 'datos') return;
+  const odd = ['comparison', 'conversion'].find((name) => filled(beat[name]));
+  check(frontStyles.includes(style) && !odd, 'Estilo solo en lateral · ' + (odd ?? style) + ' · ' + here);
+  if (layout !== 'doble') return;
+  check(filled(second), 'Falta la segunda maqueta · doble · ' + here);
+  check(detail && second.label, 'Falta el rótulo de cada maqueta · doble · ' + here);
+}
+
+// Every step with its place in time: the take, and the word that opens it. An exam card is one more step if no beat
+// has its mark. Python sorts them this way too, and its
+// frames grow with every word, so what comes before or after does not depend on the voice.
+function inTime(beats, takes, anchors) {
+  const cards = takes
+    .map((t) => t.exam?.at)
+    .filter((at) => anchors.has(at) && !beats.some((beat) => beat.at === at))
+    .map((at) => ({ at, card: true }));
+  const steps = [...beats, ...cards].map((beat) => {
+    const { take, index, words } = anchors.get(beat.at);
+    const opening = text(beat.word) ? Math.max(words.indexOf(token(beat.word)), 0) : 0;
+    return { beat, take, words, opening, at: index + opening };
+  });
+  return steps.sort((a, b) => a.take - b.take || a.at - b.at);
+}
+
+// Composition of what is on screen before a step, or undefined if a pause, a question or a card without mark may come between.
+// A scene opens with its own lateral step, unless the first one starts on its first word.
+function shownBefore(steps, i, takes) {
+  const { take, at } = steps[i],
+    last = steps[i - 1];
+  if (!last && !take && !at) return null;
+  if (takes.slice(last?.take ?? 0, take + 1).some((t) => t.question || t.think || t.intercept || (t.exam && !t.exam.at))) return;
+  return last ? (last.beat.layout ?? 'lateral') : 'lateral';
+}
+
+function checkModern(step, model, here, scene) {
+  const { beat, words, opening } = step;
   const place = (word) => {
     const i = token(word) ? words.indexOf(token(word)) : -1;
     check(i >= 0, 'No se encuentra «' + word + '» desde ' + here);
+    check(i >= opening, 'Palabra fuera del paso · «' + word + '» se dice antes de que empiece · ' + here);
+    check(i < scene.end, 'Palabra fuera del paso · «' + word + '» se dice cuando ya ha empezado el siguiente · ' + here);
     return i;
   };
   checkData(beat, here, place);
-  checkEmphasis(beat, here, place);
-  checkShots(beat, model, here, place);
-  checkTransition(beat, here);
+  checkEmphasis(beat, here, place, scene);
+  checkShots(beat, model, here, place, { ...scene, opening });
+  checkTransition(beat, here, scene);
+  checkLayout(beat, here, scene.exam);
   const stage = beat.layout === 'datos';
   if (!stage && beat.layout !== 'diagrama') return;
-  if (stage) check((beat.style ?? 'normal') === 'normal', 'Un paso de datos no lleva estilo · ' + here);
+  if (stage) check([undefined, 'normal'].includes(beat.style), 'Un paso de datos no lleva estilo · ' + here);
   else checkDiagram(beat, here, place);
   const odd = [...undirected, ...(stage ? ['travel', 'stamps', 'model'] : [])].find((name) => filled(beat[name]));
   check(!odd, 'Un ' + (stage ? 'paso de datos' : 'diagrama') + ' no lleva ' + odd + ' · ' + here);
@@ -415,22 +520,33 @@ function checkModern(beat, model, here, words) {
 }
 
 // `version` is the design's: version 2 adds the diagram and figure styles. Its other fields (keys, move, pins, rings,
-// travel, still, second...) pass untouched; Python checks them in detail.
-export function checkScene({ id, art, takes }, version = 1) {
+// travel, still...) pass untouched; Python checks them in detail. Steps are read in order of time, as Python does.
+export function checkScene({ id, title, art, takes }, version = 1) {
   if (!art) return;
   check(record(art) && Array.isArray(art.beats ?? []), 'Estructura de planos no válida · ' + id);
   let current = art.model ?? 'network';
   checkModel(id, art, current);
   checkBoard(id, art, takes);
   const anchors = new Map();
-  for (const take of takes) {
-    for (const cue of take.cues) anchors.set(cue.id, take.display.split(/\s+/).slice(cue.displayIndex).map(token));
+  for (const [k, take] of takes.entries()) {
+    const words = take.display.split(/\s+/).map(token);
+    for (const { id: cue, displayIndex: index } of take.cues) anchors.set(cue, { take: k, index, words: words.slice(index) });
   }
-  for (const beat of art.beats ?? []) {
+  for (const beat of art.beats ?? [])
     check(record(beat) && anchors.has(beat.at), 'El rótulo necesita una marca incluida en el montaje · ' + id);
+  const steps = inTime(art.beats ?? [], takes, anchors);
+  let options = art.options ?? {};
+  for (const [i, step] of steps.entries()) {
+    const { beat, words } = step,
+      last = steps[i - 1],
+      next = steps[i + 1],
+      previous = [current, options];
+    if (version >= 2) check(last?.take !== step.take || last.at < step.at, 'Dos pasos empiezan en la misma palabra · ' + id + ' · ' + beat.at);
+    if (beat.card) continue;
     const here = id + ' · ' + beat.at;
     check(!Object.hasOwn(beat, 'reveal'), 'reveal va en design.takes[<toma>].reveal, no en un paso · ' + here);
     current = beat.model ?? current;
+    if (beat.model) options = beat.options ?? {};
     checkModel(here, beat, current);
     check(!beat.options || beat.model, 'Indica la maqueta para aplicar sus parámetros · ' + here);
     const style = beat.style ?? 'normal';
@@ -440,7 +556,19 @@ export function checkScene({ id, art, takes }, version = 1) {
     check(text(beat.big), 'Falta el titular big del paso · ' + beat.at + ' · ' + id);
     if (version >= 2 && (style === 'diagram' || beat.layout === 'diagrama'))
       check(style === 'diagram' && beat.layout === 'diagrama', 'Un diagrama usa la composición «diagrama» con el estilo «diagram» · ' + here);
-    if (version >= 2) checkModern(beat, current, here, anchors.get(beat.at));
+    if (version >= 2) {
+      const same = ['steps', 'times'].includes(style) && !filled(beat.rows) ? steps.slice(0, i).filter((s) => s.beat.style === style) : [];
+      checkModern(step, current, here, {
+        art,
+        title,
+        exam: takes.find((t) => t.exam?.at === beat.at)?.exam,
+        added: same.map((s) => [s.beat.big, s.beat.detail]), // rows that the steps before leave on screen
+        changed: !isDeepStrictEqual(previous, [current, options]),
+        before: shownBefore(steps, i, takes),
+        last: last?.beat,
+        end: next?.take === step.take ? step.opening + next.at - step.at : Infinity,
+      });
+    }
     if (style === 'formula') {
       check([beat.detail, beat.top, beat.bottom].every(text), 'Fracción incompleta · ' + here);
       checkPercentage(beat.top, beat.bottom, beat.result, here);
@@ -466,7 +594,6 @@ export function checkScene({ id, art, takes }, version = 1) {
       record(sync) && record(poses) && Object.keys(sync).every((name) => syncTargets.has(name)),
       'Entrada no válida · ' + here
     );
-    const words = anchors.get(beat.at);
     for (const word of [beat.word, beat.resultAt, ...Object.values(sync), ...Object.values(poses), ...spoken]) {
       if (word !== undefined)
         check(text(word) && token(word) && words.includes(token(word)), 'No se encuentra «' + word + '» desde ' + here);
