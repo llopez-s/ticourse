@@ -609,7 +609,8 @@ class Job:
             # episode to the free thread count of its first second.
             self.tune()
             if offset or retries:
-                self.reserve(1050, 200 + count - offset)
+                memory, disk = payload.get("reserve", (1050, 1))
+                self.reserve(memory, 200 + disk * (count - offset))
             n = pose_window(self.threads, goal, count - offset)
             current = {**payload, "jobs": subjobs(jobs, offset, n)}
             name = label if not offset else f"{label}-{offset + 1:04d}"

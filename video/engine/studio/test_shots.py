@@ -50,6 +50,37 @@ class ShotTests(Montage):
         self.assertEqual({sample(at(rows, f), f)[:3] for f in range(308, 480)}, {rest})
         self.assertNotEqual(sample(at(rows, 307), 307)[:3], rest)
 
+    def test_a_shot_on_the_word_of_the_transition_does_not_hide_the_new_model(self):
+        shot = {"anchor": "cima", "zoom": 1.8}
+        for kind in ("empuje", "cortina", "relevo"):
+            with self.subTest(kind=kind):
+                early, late = (
+                    strips(self.score({}, {"model": "torre", "transition": kind, "shots": [{**shot, "word": word}]}))
+                    for word in ("luego", "viene")
+                )
+                for f in range(186, 200):
+                    one, two = ([r for r in rows if r["id"] == "torre" and r["a"] <= f < r["b"]] for rows in (early, late))
+                    self.assertEqual(len(one), len(two), f)
+                    for r, s in zip(one, two):
+                        for u, v in zip(sample(r, f), sample(s, f)):
+                            self.assertAlmostEqual(u, v, places=2, msg=f)
+                        if kind != "relevo":
+                            for u, v in zip(window_at(r, f), window_at(s, f)):
+                                self.assertAlmostEqual(u, v, places=1, msg=f)
+
+    def test_a_shot_before_another_composition_keeps_its_leave_to_move(self):
+        long = {"big": "Una frase bastante larga que llena la columna entera"}
+        shots = [{"anchor": "puerta", "zoom": 1.8, "word": "entra"}, {"whole": True, "word": "casa"}]
+        for steps in (shots[:1], shots):
+            self.score({"layout": "protagonista", "shots": steps}, long)  # it raised «La maqueta tapa un rótulo»
+
+    def test_a_later_shot_does_not_disguise_a_still_picture(self):
+        shot = {"anchor": "cima", "zoom": 1.8, "word": "final"}
+        words = dict(n=800, sigue=700, todo=710, hasta=720, final=620)
+        for kind in ("fundido", "empuje", "cortina", "relevo"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "Escena quieta más de 10 s"):
+                self.score({}, {"model": "torre", "transition": kind, "shots": [shot]}, **words)
+
     def test_the_anchor_goes_to_the_middle_of_the_window(self):
         # In `protagonista` the frame is narrower than the close-up, which gives up a little centring for no gap.
         for layout, window, near in (("lateral", LATERAL, 1), ("protagonista", FRAMED["protagonista"], 40)):

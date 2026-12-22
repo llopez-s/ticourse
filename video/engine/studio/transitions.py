@@ -90,7 +90,8 @@ def frame_window(row, keys):
     kept = [k for k in old if not first <= k[0] <= last]
     if first - 1 >= row["a"] and (not old or window_at(row, first - 1) == OPEN):
         kept = [k for k in kept if k[0] != first - 1] + [[first - 1, *OPEN]]
-    if last + 1 < row["b"] and not any(k[0] > last for k in kept):
+    later = min((k for k in kept if k[0] > last), default=None)
+    if last + 1 < row["b"] and (later is None or (later[0] > last + 1 and tuple(later[1:]) == OPEN)):
         kept.append([last + 1, *OPEN])
     row["window"] = sorted([*kept, *([int(k[0]), *(round(v, 2) for v in k[1:])] for k in keys)])
 

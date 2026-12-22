@@ -319,9 +319,13 @@ def frames_for(
     if jobs:
         count = sum(len(s["frames"]) for s in jobs)
         # Four times the pixels: more memory for the buffers and the denoiser, and larger files.
-        job.reserve(*((1900, 200 + 8 * count) if detail else (1050, 200 + count)))
+        memory, disk = (1900, 8) if detail else (1050, 1)
+        job.reserve(memory, 200 + disk * count)
         label = "poses-detalle" if detail else "poses-previas" if preview else "poses"
-        job.blender("cycles.py", dict(action="render", jobs=jobs, cache=str(store.base)), label)
+        payload = dict(action="render", jobs=jobs, cache=str(store.base))
+        if detail:
+            payload["reserve"] = [memory, disk]
+        job.blender("cycles.py", payload, label)
     total = sum(len(plan) for plan in tasks.values())
     done = 0
     for ident, tasks_for_asset in tasks.items():

@@ -608,6 +608,12 @@ test('variety warns about one transition for everything, too many emphases and c
     assert.deepEqual(about(same, scene('s1', cut)), []);
   }
 
+  // Between two compositions, or in `doble`, only the fade exists, so those changes are not advice to give.
+  const layouts = ['lateral', 'protagonista', 'lateral', 'protagonista', 'lateral'];
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => ({ layout: layouts[i] })))), []);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ layout: 'doble' })))), []);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ layout: 'protagonista' })))), fades);
+
   const many = 'demasiados énfasis';
   const one = { emphasis: [{ text: 'x', as: 'marca', word: 'x' }] };
   const marked = (n, of) => steps(Array(of).fill('sede'), (i) => (i < n ? one : { emphasis: [] }));

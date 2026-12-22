@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 from cache import HERE, Cache
 from compact import changes, compressed, split_progress
+from frames import schedule
 from graphics import Artwork
 from keys import sample
 from layout import scene_score
@@ -192,6 +193,22 @@ class CounterTests(Datos):
         self.fails("Entra sin tiempo.*cifra", CIFRA, after=70)
         self.fails("Entra sin tiempo.*cifra", CIFRA, after=70, layout="lateral", style="cifra")
         self.fails("detail o note", {**CIFRA, "note": "a"}, layout="lateral", style="cifra", detail="b")
+
+
+class ReadableTests(Datos):
+    def test_the_final_check_reads_the_figure_where_the_count_stops_and_no_other(self):
+        for score in (self.score(CIFRA), self.side()):
+            tl = dict(
+                scenes=[{"id": score["id"], "from": 0, "durationInFrames": score["duration"]}],
+                cues=score["markers"],
+                questions=[],
+            )
+            text = schedule(dict(scenes=[score]), tl)[0]
+            read = [(row, at) for at, rows in text.items() for row in rows]
+            self.assertEqual([row["text"] for row, _ in read if row.get("role") == "tally"], ["72"])
+            for row, at in read:
+                alpha = sample(row, at)[3] if row.get("keys") else 1
+                self.assertGreater(alpha, 0.9, row["text"])
 
 
 class BarTests(Datos):

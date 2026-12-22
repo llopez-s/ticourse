@@ -202,14 +202,23 @@ def piece(row, lo, hi, detail=False):
         keys = part.pop(field, None)
         if not keys:
             continue
-        cut = [k for k in keys if lo <= k[0] < hi]
-        if not cut or cut[0][0] > lo:
-            cut.insert(0, [lo, *(round(v, 5) for v in at(row, lo))])
+        own = {k[0]: k for k in keys if lo <= k[0] < hi}
+        wanted = {lo, *own}
+        for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
+            if p == q or f1 <= lo or f0 >= hi - 1 or (f0 >= lo and f1 < hi):
+                continue
+            first, last = max(f0, lo), min(f1, hi - 1)
+            if field == "keys" and f0 in (row.get("linear") or ()):
+                wanted.update((first, last))
+                part["linear"] = [*part["linear"], first]
+            else:  # an eased move cut by an end of the piece: one key per frame, or its curve would change
+                wanted.update(range(first, last + 1))
+        cut = [own.get(f) or [f, *(round(v, 5) for v in at(row, f))] for f in sorted(wanted)]
         plain = [part["x"], part["y"], part["scale"], 1] if field == "keys" else list(OPEN)
         if any(k[1:] != plain for k in cut):
             part[field] = cut
-    for field, known in (("linear", {k[0] for k in part.get("keys", [])[:-1]}), ("cuts", range(lo + 1, hi))):
-        kept = [f for f in part.pop(field, ()) if f in known]
+    for field, known in (("linear", {k[0] for k in part.get("keys", [])[:-1]}), ("cuts", range(lo, hi))):
+        kept = sorted({f for f in part.pop(field, ()) if f in known})
         if kept:
             part[field] = kept
     if detail:

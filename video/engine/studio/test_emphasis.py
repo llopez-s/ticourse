@@ -15,6 +15,7 @@ from emphasis import FRAMES, HOLD, OUT, SIDE, STAGGER, bind, spot, whole_words
 from graphics import AMBER, Artwork, DARK
 from keys import sample
 from layout import Board, contrast, scene_score
+from test_transitions import Montage
 
 SPOKEN = "El paquete sale de la sede pasa por el switch y llega al centro"
 WORD_FRAMES = [20, 30, 60, 70, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280]
@@ -414,6 +415,26 @@ class EnterTests(Emphasis):
     def test_the_collect_pass_accepts_everything(self):
         step = {"at": "c1", "big": "Diez días", "enter": "escalonada", "emphasis": [mark("Diez días", "marca")]}
         self.assertTrue(self.beats(step, collect_only=True)["items"])
+
+
+class ShortEntrances(Montage):
+    def test_every_label_is_in_place_by_the_middle_of_its_life(self):
+        rows = [["Uno", "a uno"], ["Dos", "a dos"], ["Tres", "a tres"]]
+        steps = {"enter": "escalonada", "style": "steps", "title": "Los pasos", "rows": rows}
+        built = 0
+        for length in (44, 50, 60, 80, 100):
+            end = 200 + length
+            try:
+                score = self.score({}, steps, {}, n=560, sigue=end, todo=end + 20, hasta=end + 30, final=end + 40,
+                                   viene=205, torre=206, despues=207)  # fmt: skip
+            except ValueError as error:
+                self.assertIn("El paso es corto para la entrada escalonada", str(error))
+                continue
+            built += 1
+            for row in score["items"]:
+                if row["kind"] == "text" and row.get("keys"):
+                    self.assertGreater(sample(row, (row["a"] + row["b"]) // 2)[3], 0.9, (length, row["text"]))
+        self.assertGreaterEqual(built, 2)
 
 
 class RowTests(Emphasis):

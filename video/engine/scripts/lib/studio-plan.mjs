@@ -276,11 +276,15 @@ function montageWarnings(scenes) {
     stressed = 0;
   for (const { id, art } of scenes) {
     let model = art?.model ?? 'network',
-      shown = null;
+      shown = null,
+      layout = null;
     for (const beat of art?.beats ?? []) {
       model = beat.model ?? model;
-      const next = withoutModel(beat) ? null : model;
-      if (shown && next && shown !== next) changes.push(beat.transition ?? 'fundido');
+      const next = withoutModel(beat) ? null : model,
+        before = layout;
+      layout = beat.layout ?? 'lateral';
+      // Between two compositions, or in `doble`, there is no other transition to choose.
+      if (shown && next && shown !== next && before === layout && layout !== 'doble') changes.push(beat.transition ?? 'fundido');
       shown = next;
       steps += 1;
       if (beat.emphasis?.length) stressed += 1;

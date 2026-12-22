@@ -114,7 +114,8 @@ def entrance(board, index, mode, order, frames, dy):
     row = board.items[index]
     a = row["a"]
     delay = STAGGER * lines_before(board, index, order) if mode == "escalonada" else 0
-    require(a + delay + frames < row["b"] - OUT - 1, f"El paso es corto para la entrada {mode} · {row['text']}")
+    # The final check reads each label on its middle frame: by then it is in place.
+    require(a + delay + frames < row["b"] - OUT - 1 and 2 * (delay + frames) <= row["b"] - a, f"El paso es corto para la entrada {mode} · {row['text']}")
     if mode == "lado":
         x, y, scale, _ = sample(row, a)
         left, right = row["box"][0], row["box"][2]

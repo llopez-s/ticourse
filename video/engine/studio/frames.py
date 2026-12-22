@@ -4,6 +4,7 @@ import subprocess
 import sys
 from collections import defaultdict
 from cache import atomic, require
+from keys import sample
 from layout import validate
 import stillness
 from motion import Motion, runs
@@ -12,6 +13,7 @@ from resources import child_flags
 W, H = 480, 270
 SHOT = 18  # version 2: length of an approach to a detail (`shots`); uncovering a model takes less
 BRIEF = 15  # version 2: a keyed model change this short is a move, a slide or a fade, never a slow push
+PASSING = 4  # frames: a figure of a counter this brief is not read by itself
 
 
 def moved(item):
@@ -35,6 +37,13 @@ def moved(item):
     return frames
 
 
+def counting(item):
+    """True for a figure of a counter that is passing by: two frames, or still coming in at its middle frame.
+    The one where the count stops is checked like any other label."""
+    middle = (item["a"] + item["b"]) // 2
+    return item.get("role") == "tally" and (item["b"] - item["a"] <= PASSING or sample(item, middle)[3] < 1)
+
+
 def schedule(specs, tl):
     text = defaultdict(list)
     cuts = set()
@@ -55,7 +64,7 @@ def schedule(specs, tl):
         for item in score["items"]:
             a, b = base + item["a"], base + item["b"]
             cuts.update([a, b])
-            if item["kind"] == "text":
+            if item["kind"] == "text" and not counting(item):
                 text[(a + b) // 2].append(item)
             if item["kind"] == "model" and score.get("version", 1) >= 2:
                 cuts.update(base + f for f in moved(item))
