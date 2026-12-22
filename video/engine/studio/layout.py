@@ -248,6 +248,9 @@ def opaque_ramp(row, f):
         keys[i] = [*keys[i][:4], 1]
 
 
+COUNTING = 20  # frames: a counter's figures this close belong to the same count (datos.COUNT)
+
+
 def bridge(board):
     """Version 2: the body never goes empty (spec §4: labels slide and exit; here nothing else is on screen,
     such as a diagram's first frames, its last ones, or a model fading in after a question or a diagram).
@@ -266,7 +269,14 @@ def bridge(board):
         ]
         if not candidates:
             return
-        opaque_ramp(rows[max(candidates, key=lambda i: (rows[i]["size"], -i))], f)
+        row = rows[max(candidates, key=lambda i: (rows[i]["size"], -i))]
+        opaque_ramp(row, f)
+        if row.get("role") == "tally":
+            # The entrance of a counter runs across its first figures, a row each: all of it, or it would dim again.
+            for other in rows:
+                if other.get("role") == "tally" and (other["x"], other["y"]) == (row["x"], row["y"]) and other.get("keys"):
+                    if other["keys"][0][4] < 1 and abs(other["a"] - row["a"]) <= COUNTING:
+                        opaque_ramp(other, other["a"])
 
 
 def validate(scene, version=None):

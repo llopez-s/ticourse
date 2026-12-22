@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from cache import HERE, Cache
 from frames import moved, schedule
@@ -56,6 +57,15 @@ class LayoutMoveTests(unittest.TestCase):
         self.assertEqual(moved(push), set())
         move = dict(a=0, b=400, fade=6, keys=[[100, 1395, 488, 0.77, 1], [112, 960, 510, 1.0, 1]])
         self.assertEqual(moved(move), set(range(0, 7)) | set(range(100, 113)))
+
+    def test_the_bars_of_a_chart_may_fade_together(self):
+        # Three wide bars leaving at once change more of the picture than a cut does.
+        keys = [[92, 900, 400, 1, 1], [99, 900, 400, 1, 0]]
+        bar = dict(kind="image", role="bar", a=10, b=100, keys=keys)
+        score = {"id": "s", "duration": 200, "version": 2, "markers": {}, "beats": [], "questions": [], "items": [bar]}
+        with patch("frames.validate"):
+            _, cuts, _, _ = schedule({"scenes": [score]}, clock(200, {}))
+        self.assertEqual(cuts, {10, 100, *range(92, 100)})
 
 
 if __name__ == "__main__":

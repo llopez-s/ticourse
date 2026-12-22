@@ -66,7 +66,8 @@ def schedule(specs, tl):
             cuts.update([a, b])
             if item["kind"] == "text" and not counting(item):
                 text[(a + b) // 2].append(item)
-            if item["kind"] == "model" and score.get("version", 1) >= 2:
+            # The bars of a chart leave together and cover as much of the picture as a model.
+            if (item["kind"] == "model" or item.get("role") == "bar") and score.get("version", 1) >= 2:
                 cuts.update(base + f for f in moved(item))
             if item["kind"] == "model" and len(set(item["frames"])) > 1:
                 actions.extend(runs(item["frames"], a, item["id"]))

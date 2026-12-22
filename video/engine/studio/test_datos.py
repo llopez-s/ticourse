@@ -60,7 +60,7 @@ class Datos(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
-    def score(self, data, after=None, version=2, **beat):
+    def score(self, data, after=None, version=2, follow=None, **beat):
         n = 460 if after else 330
         cues = [{"id": "c1", "displayIndex": 0}, {"id": "c2", "displayIndex": 17}]
         take = {"id": "t", "display": SPOKEN, "cues": cues}
@@ -73,7 +73,7 @@ class Datos(unittest.TestCase):
         }
         beats = [{"at": "c1", "big": "El plazo", "layout": "datos", "data": data, **beat}]
         if after:
-            beats.append({"at": "c2", "big": "Vuelve la maqueta"})
+            beats.append({"at": "c2", **(follow or {"big": "Vuelve la maqueta"})})
         sc = {"id": "s", "title": "La hora", "takes": [take], "art": {"modelId": "network", "beats": beats}}
         assets = {"network": {"clips": {"connect": [1, 38]}, "anchors": {"CPD": [560, 512]}}}
         self.art.pose_box = lambda uid, frame: [200, 200, 900, 800]
@@ -132,6 +132,17 @@ class CounterTests(Datos):
                     self.assertEqual(tally[0]["font"], "Cifras")
                     # Every frame of the rise, and every figure after it, is a state of its own.
                     self.assertTrue({*range(f, f + 9), *(r["a"] for r in tally)} <= self.reel(score))
+
+    def test_alone_on_the_screen_it_never_dims_while_it_counts(self):
+        # The screen would go empty between two data steps, so the figure enters lit: all of it, not its first rows.
+        words = SPOKEN.split()
+        follow = {"big": "Se cuentan", "layout": "datos", "data": {**CIFRA, "word": words[17].strip(".,:;¿?")}}
+        score = self.score(BARRAS, after=WORD_FRAMES[17], follow=follow)
+        tally = role(score, "tally")
+        light = [sample(r, f)[3] for r in tally for f in range(r["a"], r["b"])]
+        first = tally[0]["a"]
+        self.assertEqual(light[0], 1, first)
+        self.assertEqual({*light}, {1})
 
     def test_moves_towards_the_value_and_never_past_it(self):
         def number(row):
