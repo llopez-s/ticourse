@@ -12,6 +12,7 @@ import emphasis
 from cache import HERE, Cache
 from compact import changes, compressed, identity
 from emphasis import FRAMES, HOLD, OUT, SIDE, STAGGER, bind, spot, whole_words
+from font_store import fonts
 from graphics import AMBER, Artwork, DARK
 from keys import sample
 from layout import Board, contrast, scene_score
@@ -52,7 +53,7 @@ class Emphasis(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def beats(self, *steps, n=600, version=2, second=200, collect_only=False):
         cues = [{"id": "c1", "displayIndex": 0}, {"id": "c2", "displayIndex": 9}]

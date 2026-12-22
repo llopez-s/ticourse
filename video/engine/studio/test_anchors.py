@@ -11,6 +11,7 @@ from PIL import Image
 
 from anchors import checked, project, read_anchors, read_camera, screen
 from cache import HERE, Cache
+from font_store import fonts
 from graphics import Artwork
 from keys import sample
 from layout import Board, check_motion, late_pose, overlaps, scene_score
@@ -183,7 +184,7 @@ class PinRingTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
         cls.pose = cls.tmp / "pose.png"
         image = Image.new("RGBA", (1120, 1024), (0, 0, 0, 0))
         image.paste((200, 200, 200, 255), (0, 100, 1120, 924))
@@ -363,7 +364,7 @@ class SceneAnchorTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, beats, assets, version=2, poses=False, frames=900):
         tl = {

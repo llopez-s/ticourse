@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 from cache import HERE, Cache
 from frames import moved, schedule
+from font_store import fonts
 from graphics import Artwork
 from layout import scene_score
 
@@ -28,7 +29,7 @@ class LayoutMoveTests(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
         cls.art.pose_box = lambda uid, frame: [300, 412, 820, 612]
 
     def test_qa_expects_the_frames_of_a_layout_move(self):

@@ -10,6 +10,7 @@ from cache import HERE, Cache
 from compact import changes, compressed, split_progress
 from crop import visible_at, window_at
 from edit import needed
+from font_store import fonts
 from graphics import Artwork
 from keys import sample
 from layout import POSE, STAGES, blank_frames, check_motion, compose_each, report_scenes, scene_score, screen_box
@@ -55,7 +56,7 @@ class Montage(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, *beats, n=480, version=2, boxes=BOXES, order=("s",), questions=(), collect=False, assets=ASSETS,
               **voice):  # fmt: skip

@@ -12,6 +12,7 @@ import mix
 from anchors import screen
 from cache import HERE, Cache
 from frames import schedule
+from font_store import fonts
 from graphics import Artwork, packet
 from keys import sample
 from layout import (
@@ -45,7 +46,7 @@ class Creative(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, travel=None, n=600, version=2, **beat):
         take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}]}

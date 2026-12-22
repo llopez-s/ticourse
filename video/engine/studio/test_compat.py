@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import resources  # noqa: F401  (puts the engine's private site-packages on sys.path, like the other modules)
 from cache import HERE, Cache
+from font_store import fonts
 from graphics import Artwork
 from layout import composition, scene_score
 
@@ -107,7 +108,7 @@ def scenes():
 
 def build_reference_scores():
     with tempfile.TemporaryDirectory() as tmp:
-        art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp)))
+        art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp, reuse=fonts())))
         return {
             name: scene_score(art, sc, tl, ASSETS, "opo", ["s"])
             for name, sc, tl in scenes()
@@ -180,7 +181,7 @@ def fake_previews(folder, box=(100, 60, 460, 450), calls=None):
 
 def written_composition(version=None, calls=None):
     with tempfile.TemporaryDirectory() as tmp:
-        job, tl = stub_job(Path(tmp) / "job", Cache(tmp), version)
+        job, tl = stub_job(Path(tmp) / "job", Cache(tmp, reuse=fonts()), version)
         with patch("plates.frames_for", fake_previews(tmp, calls=calls)):
             composition(job, tl, ASSETS)
         return (job.home / "montaje.json").read_text(encoding="utf-8")

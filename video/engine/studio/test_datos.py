@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 from cache import HERE, Cache
 from compact import changes, compressed, split_progress
+from font_store import fonts
 from frames import schedule
 from graphics import Artwork
 from keys import sample
@@ -57,7 +58,7 @@ class Datos(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, data, after=None, version=2, **beat):
         n = 460 if after else 330

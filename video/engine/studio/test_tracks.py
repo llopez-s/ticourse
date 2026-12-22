@@ -7,6 +7,7 @@ import unittest
 from types import SimpleNamespace
 from cache import HERE, Cache
 from alignment import timeline
+from font_store import fonts
 from frames import schedule
 from graphics import Artwork
 from layout import scene_score
@@ -17,7 +18,7 @@ ACTIONS = json.loads((HERE / "library.json").read_text("utf-8"))["actions"]
 class TrackTests(unittest.TestCase):
     def test_existing_scripts_with_test_timings_and_real_font_metrics(self):
         with tempfile.TemporaryDirectory() as name:
-            art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(name)))
+            art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(name, reuse=fonts())))
             for slug in ["nueves-arcedo", "examen-indice", "capas-halden"]:
                 request = json.loads(
                     subprocess.check_output(

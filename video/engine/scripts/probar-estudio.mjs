@@ -59,7 +59,7 @@ const jobs = [
 ];
 const studio = join(engine, 'studio');
 // The slowest first, so that none of them starts alone at the end. A name missing here only runs later.
-const slow = ['test_emphasis', 'test_datos', 'test_transitions', 'test_shots', 'test_default_motion', 'test_docs'];
+const slow = ['test_visual', 'test_crop', 'test_emphasis', 'test_datos'];
 const modules = readdirSync(studio)
   .filter((file) => /^test_.*\.py$/.test(file))
   .map((file) => file.slice(0, -3))
