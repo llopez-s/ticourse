@@ -16,6 +16,8 @@ from transitions import OPEN, STAGES, frame_window, resting, stage
 MOVE = 18  # frames of each move, from its word
 LIMIT = 3  # shots of a beat
 ZOOM = (1.2, 2.2)  # over the resting scale
+# The close-up frame of each composition. In `protagonista` it hugs the model and leaves air under the headline.
+FRAMED = {**STAGES, "protagonista": (420, 268, 1500, 768)}
 BORDER, BORDER_LAYER = 3, 11  # thin frame of the window: over the model, under the labels
 EDGE = 2  # px of the frame outside the window: it covers the rounding of the crop
 
@@ -116,7 +118,7 @@ def apply(board, run, assets, pose_box):
     for shown in run.get("shots") or ():
         b, steps, who = shown["b"], shown["steps"], shown["who"]
         first = steps[0]["frame"]
-        window = STAGES[shown["layout"]]
+        window = FRAMED[shown["layout"]]
         extent = pose_extent(row["id"], poses_between(row, first, first + 1), pose_box)
         x, y, s, _ = sample(row, first)
         rest = (x, y, s), stage(shown["layout"], resting(row, first, pose_box))

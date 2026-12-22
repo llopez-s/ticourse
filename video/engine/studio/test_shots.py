@@ -16,8 +16,8 @@ from crop import window_at
 from edit import materialize, needed, sources
 from frames import SHOT, moved
 from keys import keyed_frames, sample
-from layout import POSE, STAGES, preview_boxes, screen_box
-from shots import MOVE, frame_anchor
+from layout import POSE, preview_boxes, screen_box
+from shots import FRAMED, MOVE, frame_anchor
 from test_transitions import ASSETS, BOXES, VOICE, Montage, roled, seen, strips, whole
 
 DOOR = {"anchor": "puerta", "zoom": 1.8, "word": "luego"}
@@ -51,12 +51,13 @@ class ShotTests(Montage):
         self.assertNotEqual(sample(at(rows, 307), 307)[:3], rest)
 
     def test_the_anchor_goes_to_the_middle_of_the_window(self):
-        for layout, window in (("lateral", LATERAL), ("protagonista", STAGES["protagonista"])):
+        # In `protagonista` the frame is narrower than the close-up, which gives up a little centring for no gap.
+        for layout, window, near in (("lateral", LATERAL, 1), ("protagonista", FRAMED["protagonista"], 40)):
             with self.subTest(layout=layout):
                 rows = strips(self.shots({**FOCUS, "zoom": 1.8}, layout=layout, first={"layout": layout}))
                 row = at(rows, 300)
                 x, y = screen(ASSETS["casa"]["anchors"]["foco"], row, 300)
-                self.assertAlmostEqual(x, (window[0] + window[2]) / 2, delta=1)
+                self.assertAlmostEqual(x, (window[0] + window[2]) / 2, delta=near)
                 self.assertTrue(window[1] < y < window[3])
                 self.assertEqual(window_at(row, 300), window)
 
