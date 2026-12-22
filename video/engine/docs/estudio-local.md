@@ -666,7 +666,7 @@ repite `qa` y `revisar`.
 | Una frase | Cambia el guion, su lectura `[visible\|hablado]`, el léxico del episodio o `takes.<id>.spoken`. Para otra interpretación ajusta solo `seed`. Usa `voz --take <id>` y `alinear --take <id>`. Se conservan las demás tomas. |
 | Respiración confirmada | `breath` contiene ternas de segundo inicial, final y atenuación en dB de la toma cruda. Se aplican rampas suaves sin recortar tiempo. `tempo` acepta 0,858–1. Escucha el resultado en contexto. |
 | Subtítulos | `captionBreaks` enumera todos los bloques de esa toma. Usa `\n` para un salto dentro de un bloque. El texto y el orden deben coincidir. Se conserva la imagen y el AAC. |
-| Rótulo | Edita un paso y prueba `bocetos --scene <id>` o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
+| Rótulo | Edita un paso y prueba `bocetos --scene <id>` (deja en la carpeta solo los de esa escena) o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
 | Música | Ajusta `music` o `mix.musicDb` y vuelve a producir. No se vuelven a renderizar las escenas. |
 
 `voz --take <id>` genera `parciales/tomas/<id>/<id>.wav`. `render --scene <id>` guarda el vídeo sin

@@ -39,6 +39,7 @@ test('un cambio de texto conserva las dos pistas y no renderiza ni sintetiza', (
     { audio: 'otra' },
     { frames: 99 },
     { created: ['previo-lift'] },
+    { created: ['detalle-lift-0004'] },
     { created: ['video-s1'] },
     { created: ['asr-t1'] },
     { created: ['modelo-red'] },

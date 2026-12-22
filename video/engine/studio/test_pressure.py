@@ -112,3 +112,20 @@ class PausedRunTests(unittest.TestCase):
                         self.assertEqual(run.main(), 75)
                 self.assertEqual(job.pause.exists(), marked)
                 job.finish.assert_called_once_with("paused", "Recursos ocupados.")
+
+
+class BrakeTests(unittest.TestCase):
+    def test_a_brake_left_by_an_earlier_batch_does_not_stop_the_next(self):
+        import resources
+
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            job = SimpleNamespace(
+                logs=home, run_id="r", status={"stage": "montar"}, pause=home / "pausa", signal=home / "avance",
+                threads=2, record=Mock(), progress=Mock(), checkpoint=Mock(),
+            )  # fmt: skip
+            atomic(home / "poses.ceder", {"cause": "Presión de memoria"})
+            seen = []
+            with patch.object(resources, "run", lambda *a, **k: seen.append((home / "poses.ceder").exists())):
+                Job.worker(job, ["blender"], {"jobs": []}, "poses", window=(0, 1, 0.0, {}))
+            self.assertEqual(seen, [False])

@@ -12,6 +12,14 @@ export function requireQuality(condition, message) {
 const frame = Number.isSafeInteger;
 const words = text => text.trim().replace(/\s+/g, ' ');
 
+// The timeline is built in Python, whose round() sends a half to the even neighbour (154.5 → 154).
+function framesOf(ms) {
+  const value = Number((ms * FPS / 1000).toFixed(6));
+  const floor = Math.floor(value);
+  return value - floor === 0.5 ? floor + floor % 2 : Math.round(value);
+}
+
+// `question.reveal` is left out of the comparison: the design of the take overrides the narration's.
 export function checkTimeline(manifest, production, story, narration, timeline, { pilot } = {}) {
   const profile = profileFor(manifest.profile);
   const { scenes, segments, cues, captions, questions, durationInFrames: total } = timeline;
@@ -68,7 +76,7 @@ export function checkTimeline(manifest, production, story, narration, timeline, 
       requireQuality(card?.id === id && words(card.text) === words(intercept.text)
         && inside(card.from, shot) && card.from >= previousEnd
         && card.from + card.durationInFrames === take.from
-        && card.durationInFrames >= Math.round(intercept.holdMs * FPS / 1000)
+        && card.durationInFrames >= framesOf(intercept.holdMs)
         && Boolean(card.voice) === Boolean(narration.adversaryVoice), 'Mensaje de simulación fuera de orden: ' + id);
       if (card.voice) {
         const v = card.voice;
@@ -88,11 +96,11 @@ export function checkTimeline(manifest, production, story, narration, timeline, 
     const q = questions[questionFrames.length];
     const reveal = cues[question.revealAt];
     const countdown = question.countdownMs ?? 5000;
-    requireQuality(q?.from === take.from && Object.entries(question).every(([k, v]) => isDeepStrictEqual(q[k], v))
+    requireQuality(q?.from === take.from && Object.entries(question).every(([k, v]) => k === 'reveal' || isDeepStrictEqual(q[k], v))
       && q.options.length === 4 && q.answer !== q.trap && q.options[q.answer] && q.options[q.trap] && q.why && q.trapWhy,
     'Pregunta, solución o distractor incoherentes: ' + id);
     requireQuality(countdown >= 5000 && frame(q.count) && q.count >= end
-      && reveal === q.count + Math.round(countdown * FPS / 1000) && inside(reveal, shot)
+      && reveal === q.count + framesOf(countdown) && inside(reveal, shot)
       && segments[i + 1]?.from >= reveal && cues[q.trapAt ?? q.revealAt] >= reveal,
     'Cuenta atrás incompleta o respuesta adelantada: ' + id);
     questionFrames.push(shot.from);

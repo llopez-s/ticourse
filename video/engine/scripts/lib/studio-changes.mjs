@@ -44,7 +44,7 @@ export function checkCorrection(before, after, { type, id }) {
     audio = before.audio !== after.audio,
     captions = before.captions !== after.captions;
   const built = after.created;
-  check(!built.some((t) => /^(?:region|completo|previo|modelo|pase)-/.test(t)), 'Se recalculó una maqueta o una pose');
+  check(!built.some((t) => /^(?:region|completo|detalle|previo|modelo|pase)-/.test(t)), 'Se recalculó una maqueta o una pose');
   check(same(voices, type === 'voz' ? [id] : []), 'Han cambiado otras tomas o falta la nueva');
   for (const name of ['codigo-', 'voz-', 'asr-']) {
     const ids = built.filter((t) => t.startsWith(name)).map((t) => t.slice(name.length));

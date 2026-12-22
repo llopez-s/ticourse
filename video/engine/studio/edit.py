@@ -105,11 +105,17 @@ def sample(job, specs, artwork, assets):
     root, scores = materialize(job, specs, artwork, assets, True)
     folder = job.home / "bocetos"
     folder.mkdir(exist_ok=True)
+    frames = markers(scores)
+    current = {f"f{frame:05d}.png" for frame in frames}
+    # Sketches of an earlier timing or of another selection would be reviewed as if they were current.
+    for old in folder.glob("f[0-9]*.png"):
+        if old.name not in current:
+            old.unlink()
     job.reserve(740)
     job.blender(
         "vse.py",
         dict(
-            **common(job, root, "samples", True), scores=scores, frames=markers(scores), samples=str(folder)
+            **common(job, root, "samples", True), scores=scores, frames=frames, samples=str(folder)
         ),
         "bocetos",
     )

@@ -163,3 +163,23 @@ test('la segunda voz se coteja con el mensaje antes de la respuesta, también en
   t.captions.splice(-2,1);
   assert.throws(check,/guion completo/);
 });
+
+test('la revelación del diseño manda sobre la del guion sin invalidar la entrega', () => {
+  const { narration, t, check } = example();
+  narration.segments[0].question.reveal = { motion: { clip: 'abre' } };
+  t.questions[0].reveal = { still: true, stillWhy: 'La respuesta se lee sobre la maqueta' };
+  check();
+  t.questions[0].why = 'Otra';
+  assert.throws(check, /Pregunta, solución/);
+});
+
+test('la cuenta atrás se redondea como al montar la línea de tiempo', () => {
+  // alignment.timeline: round(5150 * 0.03) = round(154.5) = 154, to the even neighbour.
+  const { narration, t, check } = example();
+  narration.segments[0].question.countdownMs = 5150;
+  t.questions[0].countdownMs = 5150;
+  t.questions[0].count = t.cues['ok-0'] - 154;
+  check();
+  t.questions[0].count += 2;
+  assert.throws(check, /Cuenta atrás/);
+});

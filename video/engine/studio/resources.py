@@ -567,6 +567,8 @@ class Job:
     def worker(self, command, payload, label, *, window=None):
         config = self.logs / (label + ".json")
         brake = self.logs / (label + ".ceder") if window else None
+        if brake:  # one left by an earlier batch of the same name would stop this one at its first pose
+            brake.unlink(missing_ok=True)
         atomic(
             config,
             dict(
