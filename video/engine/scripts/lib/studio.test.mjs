@@ -428,12 +428,12 @@ test('reveal goes per take in the design and reaches the question; a beat refuse
   assert.throws(() => plan(req), /design\.takes/);
 });
 
-test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
+test('the version 2 examples of estudio-local.md pass the cheap checks', async () => {
   const { checkScene } = await import('./studio-plan.mjs');
   const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
-  assert.equal(blocks.length, 1);
-  const design = JSON.parse(blocks[0]);
+  assert.equal(blocks.length, 2);
+  const [design, montage] = blocks.map((b) => JSON.parse(b));
   const [[id, art]] = Object.entries(design.scenes);
   const display = 'La primera planta falla Ahora comparamos En este recorrido Una pausa';
   const cues = [
@@ -443,6 +443,17 @@ test('the version 2 example of estudio-local.md passes the cheap checks', async 
     { id: 'pausa', displayIndex: 9 },
   ];
   assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
+  // «Montaje y gestos»: its words are looked up from the mark of their step.
+  const [[other, scene]] = Object.entries(montage.scenes);
+  const told = {
+    display: 'La sede trabaja El cortafuegos corta una conexión El aviso llega en setenta y dos horas',
+    cues: [
+      { id: 'hoy', displayIndex: 0 },
+      { id: 'borde', displayIndex: 3 },
+      { id: 'aviso', displayIndex: 8 },
+    ],
+  };
+  assert.doesNotThrow(() => checkScene({ id: other, art: scene, takes: [told] }, montage.version));
 });
 
 test('variety warnings flag explanatory scenes with no 3D action or a single composition', () => {
@@ -521,4 +532,98 @@ test('episode variety asks for more maquettes, more action and no repeated gestu
   assert.deepEqual(episodeVariety([{ ...lone, takes: [{ display: words(190), question: {} }] }], 2), ['Variedad · pocas maquetas · 1 de 2']);
   // Delivered version 1 designs keep their own rules.
   assert.deepEqual(episodeVariety(poor, 1), []);
+});
+
+test('version 2 accepts data beats, transitions, shots and emphasis, and checks their words early', () => {
+  const req = production();
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [{ at: 'marca', big: 'Un dato', ...beat }] } } } });
+  const figure = { kind: 'cifra', from: 0, to: 72, unit: 'horas', word: 'frase' };
+  const rows = [{ label: 'A', value: 1, word: 'frase' }, { label: 'B', value: 2, word: 'corta' }];
+  const steps = [{ label: 'Aviso', when: 'hoy', word: 'frase' }, { label: 'Informe', when: 'mañana', word: 'corta' }];
+  const good = [
+    { layout: 'datos', data: figure },
+    { style: 'cifra', data: figure },
+    { layout: 'datos', data: { kind: 'barras', unit: 'h', rows } },
+    { layout: 'datos', data: { kind: 'linea', items: steps } },
+    { transition: 'cortina' },
+    { shots: [{ anchor: 'CPD', zoom: 1.8, word: 'frase' }, { whole: true, word: 'corta' }] },
+    { emphasis: [{ text: 'dato', as: 'subraya', word: 'corta' }], enter: 'escalonada' },
+    { style: 'steps', rows: [['Uno', 'a'], ['Dos', 'b']], rowCues: { 1: 'frase', 2: 'corta' } },
+  ];
+  req.design.version = 1; // a version 1 design never had them
+  for (const beat of good) assert.throws(() => only(beat), /exige la versión 2 del diseño/, JSON.stringify(beat));
+  req.design.version = 2;
+  for (const beat of good) assert.doesNotThrow(() => only(beat), JSON.stringify(beat));
+  const lost = /No se encuentra «ausente» desde s1 · marca/;
+  const missing = [
+    { layout: 'datos', data: { ...figure, word: 'ausente' } },
+    { style: 'cifra', data: { ...figure, word: 'ausente' } },
+    { layout: 'datos', data: { kind: 'barras', unit: 'h', rows: [rows[0], { ...rows[1], word: 'ausente' }] } },
+    { layout: 'datos', data: { kind: 'linea', items: [{ ...steps[0], word: 'ausente' }, steps[1]] } },
+    { shots: [{ whole: true, word: 'ausente' }] },
+    { emphasis: [{ text: 'dato', as: 'subraya', word: 'ausente' }] },
+    { style: 'steps', rows: [['Uno', 'a']], rowCues: { 1: 'ausente' } },
+  ];
+  for (const beat of missing) assert.throws(() => only(beat), lost, JSON.stringify(beat));
+});
+
+test('a data beat of the wrong shape fails with a clear message, not a crash', () => {
+  const req = production();
+  req.design.version = 2;
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [{ at: 'marca', big: 'Un dato', ...beat }] } } } });
+  const figure = { kind: 'cifra', to: 72, unit: 'horas', word: 'frase' };
+  assert.throws(() => only({ layout: 'datos' }), /Falta data en el paso · s1 · marca/);
+  assert.throws(() => only({ layout: 'datos', data: { kind: 'tarta' } }), /Dato desconocido · tarta\. Usa cifra, barras, linea/);
+  assert.throws(() => only({ style: 'cifra', data: { kind: 'barras' } }), /Solo la cifra cabe en lateral/);
+  assert.throws(() => only({ style: 'cifra', layout: 'protagonista', data: figure }), /en lateral con el estilo «cifra»/);
+  assert.throws(() => only({ data: figure }), /data va en la composición «datos»/);
+  for (const beat of [{ shots: 'CPD' }, { shots: ['CPD'] }, { emphasis: {} }, { emphasis: [null] }, { layout: 'datos', data: { kind: 'barras', rows: { A: 1 } } }])
+    assert.throws(() => only(beat), /es una lista de objetos/, JSON.stringify(beat));
+  assert.throws(() => only({ rowCues: ['frase'] }), /rowCues/);
+});
+
+test('variety warns about one transition for everything, too many emphases and crowded steps', async () => {
+  const { episodeVariety } = await import('./studio-plan.mjs');
+  const scene = (id, beats) => ({ id, art: { model: 'portal', beats }, takes: [{ display: 'voz' }] });
+  const about = (what, ...scenes) => episodeVariety(scenes, 2).filter((w) => w.startsWith('Variedad · ' + what));
+  const steps = (names, more = () => ({})) => names.map((model, i) => ({ at: 'm' + i, big: 'x', model, ...more(i) }));
+  const five = ['sede', 'obra', 'triaje', 'niveles', 'campus']; // four changes: the first step has none before it
+
+  const same = 'siempre la misma transición';
+  const fades = ['Variedad · siempre la misma transición · fundido · 4 cambios'];
+  assert.deepEqual(about(same, scene('s1', steps(five))), fades);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ transition: 'cortina' })))), [
+    'Variedad · siempre la misma transición · cortina · 4 cambios',
+  ]);
+  assert.deepEqual(about(same, scene('s1', steps(five.slice(1)))), []); // three changes
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => (i === 2 ? { transition: 'empuje' } : {})))), []);
+  // An explicit fade is the default one.
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => (i === 2 ? { transition: 'fundido' } : {})))), fades);
+  // Changes are counted within each scene, and the same maquette again is not a change.
+  assert.deepEqual(about(same, scene('s1', steps(five.slice(0, 3))), scene('s2', steps(five.slice(2)))), fades);
+  assert.deepEqual(about(same, scene('s1', steps(['sede', 'sede', 'obra', 'obra', 'triaje', 'sede']))), []);
+  // After a step without a maquette nothing leaves the screen, so there is no change to dress.
+  for (const layout of ['datos', 'diagrama']) {
+    const cut = steps(['sede', 'obra', 'triaje', 'triaje', 'campus', 'sede'], (i) => (i === 3 ? { layout } : {}));
+    assert.deepEqual(about(same, scene('s1', cut)), []);
+  }
+
+  const many = 'demasiados énfasis';
+  const one = { emphasis: [{ text: 'x', as: 'marca', word: 'x' }] };
+  const marked = (n, of) => steps(Array(of).fill('sede'), (i) => (i < n ? one : { emphasis: [] }));
+  assert.deepEqual(about(many, scene('s1', marked(2, 5))), []); // exactly 40 %
+  assert.deepEqual(about(many, scene('s1', marked(3, 5))), ['Variedad · demasiados énfasis · 3 de 5 pasos']);
+  assert.deepEqual(about(many, scene('s1', marked(3, 3))), []); // too few steps for a share
+
+  const full = 'paso recargado';
+  const three = { pins: [1], rings: [1, 2], travel: [1], stamps: [], enter: 'lado' };
+  assert.deepEqual(about(full, scene('s1', steps(['sede'], () => three))), []);
+  assert.deepEqual(about(full, scene('s1', steps(['sede'], () => ({ ...three, ...one })))), [
+    'Variedad · paso recargado · s1 · m0 · emphasis, travel, pins, rings',
+  ]);
+
+  // They also apply without a single maquette, and never to version 1.
+  const drawn = steps(Array(4).fill('sede'), () => ({ layout: 'datos', ...one }));
+  assert.deepEqual(episodeVariety([scene('s1', drawn)], 2), ['Variedad · demasiados énfasis · 4 de 4 pasos']);
+  assert.deepEqual(episodeVariety([scene('s1', steps(five, () => ({ ...three, ...one })))], 1), []);
 });

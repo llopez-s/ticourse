@@ -57,7 +57,8 @@ def project(job, specs, stems, assets):
 
     paths.update(f"media/fonts/{name}.ttf" for name in FONTS)
     paths.add("media/fonts/OFL.txt")
-    rev = [store.version("vse.py", "editable_vse.py"), job.blender_revision, GUIDE, job.cfg["title"]]
+    code = store.version("vse.py", "editable_vse.py", "crop.py", "keys.py")
+    rev = [code, job.blender_revision, GUIDE, job.cfg["title"]]
     # The .blend uses relative references. Changed external content still invalidates the package.
     signature = [rev, specs, {uid: a["sha256"] for uid, a in assets.items()}, sorted(paths)]
     blend = store.artifact("proyecto", ".blend", signature)

@@ -10,6 +10,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cache import Cache, atomic, load, require, replace
+from crop import crop_at, cropped_frames, density, folder
 
 cfg = load(sys.argv[-1])
 root = Path(cfg["root"])
@@ -82,19 +83,34 @@ def setup(scene, name, duration):
     return scene.sequence_editor_create()
 
 
+def cut(strip, row, start):
+    """Show only the row's window. Whole pixels of the image file, one key per frame where they change
+    (regular() holds them in between); the preview shows the same poses at half size."""
+    half = 2 if preview else 1
+    for frame in sorted({row["a"], *cropped_frames(row)}):
+        left, top, right, bottom = crop_at(row, frame)
+        # Blender counts rows from the bottom.
+        for path, value in dict(min_x=left, max_x=right, min_y=bottom, max_y=top).items():
+            setattr(strip.crop, path, value // half)
+            strip.crop.keyframe_insert(data_path=path, frame=start + frame - row["a"])
+
+
 def animate(strip, row, start):
     tr = strip.transform
+    # `scale` counts pixels of a normal pose: preview poses are half that size, detail poses twice.
+    mult = (2 if preview else 1) / density(row) if row["kind"] == "model" else 1
+    if row.get("window"):
+        cut(strip, row, start)
     if row["kind"] != "text":
         tr.offset_x = row["x"] - 960
         tr.offset_y = 540 - row["y"]
-        scale = row.get("scale", 1.0) * (2 if preview and row["kind"] == "model" else 1)
+        scale = row.get("scale", 1.0) * mult
         tr.scale_x = tr.scale_y = scale
         if "angle" in row:
             # A diagram arrow: screen degrees clockwise (y down); Blender turns counterclockwise.
             tr.rotation = -math.radians(row["angle"])
     if row.get("keys"):
         # Same mapping as the static placement above; text strips move relative to their anchor.
-        mult = 2 if preview and row["kind"] == "model" else 1
         for frame, x, y, scale, alpha in row["keys"]:
             t = start + frame - row["a"]
             if row["kind"] == "text":
@@ -156,7 +172,7 @@ def add(scene, score, base, fonts):
             se.channels[row["ch"]].name = "Rótulos " + str(row["ch"] - 29)
         else:
             if kind == "model":
-                files = [root / "media/planos" / row["id"] / f"f{fr:04}.png" for fr in row["frames"]]
+                files = [root / "media/planos" / folder(row) / f"f{fr:04}.png" for fr in row["frames"]]
             else:
                 files = [root / row["path"]]
             for p in set(files):
@@ -188,13 +204,18 @@ def add(scene, score, base, fonts):
 
 def regular(scene, eased=None):
     """Linear everywhere, except the curves of keyed strips: SINE ease-in-out (keys.ease), unless the
-    key's frame is one of the strip's linear frames. `eased` maps strip name -> linear frames."""
+    key's frame is one of the strip's linear frames. `eased` maps strip name -> linear frames.
+    A crop is keyed in whole pixels on every frame where it changes: it holds, never interpolates."""
     eased = eased or {}
     if scene.animation_data and scene.animation_data.action:
         for layer in scene.animation_data.action.layers:
             for strip in layer.strips:
                 for bag in strip.channelbags:
                     for curve in bag.fcurves:
+                        if ".crop." in curve.data_path.rpartition('"')[2]:
+                            for point in curve.keyframe_points:
+                                point.interpolation = "CONSTANT"
+                            continue
                         smooth = curve.data_path.split('"')[1] in eased if curve.data_path.count('"') >= 2 else False
                         linear = eased.get(curve.data_path.split('"')[1], ()) if smooth else ()
                         for point in curve.keyframe_points:

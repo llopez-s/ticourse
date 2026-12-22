@@ -3,6 +3,7 @@
 from importlib.metadata import version
 import time
 from cache import atomic, key, require
+from crop import crop_at, cropped_frames
 from edit import common, sources, visual_key
 from plates import recover
 from keys import keyed_frames, sample
@@ -49,6 +50,7 @@ def changes(score):
         frames.update([a, b])
         frames.update(range(a, min(b, a + max(row.get("fade", 0), row.get("grow", 0)) + 1)))
         frames.update(keyed_frames(row))
+        frames.update(cropped_frames(row))
         if row["kind"] == "model":
             poses = row["frames"]
             frames.update(a + i for i, f in enumerate(poses) if i and f != poses[i - 1])
@@ -84,6 +86,19 @@ def compressed(score, frames, tasks):
             data["keys"] = [[index[k[0]], *k[1:]] for k in keys]
             if row.get("linear"):
                 data["linear"] = [index[f] for f in row["linear"]]
+        window = row.get("window")
+        if window:
+            for f in cropped_frames(row):
+                require(f in index, "Recorte incompleto")
+
+            def place(f):
+                # A key outside the strip keeps its distance to the nearest end, and so its easing.
+                return a + f - row["a"] if f < row["a"] else b + f - row["b"] if f >= row["b"] else index[f]
+
+            data["window"] = [[place(k[0]), *k[1:]] for k in window]
+            for (f0, *p), (f1, *q) in zip(window, window[1:]):
+                seen = f0 < row["b"] and f1 > row["a"]
+                require(p == q or not seen or place(f1) - place(f0) == f1 - f0, "Recorte incompleto")
         rows.append(data)
     reel = dict(id=score.get("id", "reel"), items=rows, markers={}, duration=len(frames))
     return dict(scores=[reel], tasks={str(index[int(f)]): spec for f, spec in tasks.items()})
@@ -101,6 +116,8 @@ def identity(score, frame, media, rev):
             data["frames"] = [frames[min(frame - row["a"], len(frames) - 1)]]
         if row.get("keys"):
             data["keys"] = [round(v, 6) for v in sample(row, frame)]
+        if row.get("window"):
+            data["window"] = crop_at(row, frame)  # what is cut on this frame, not the course of the window
         for prop in ["grow", "fade"]:
             if row.get(prop):
                 span = min(row[prop], row["b"] - row["a"] - 1)
@@ -113,7 +130,7 @@ def identity(score, frame, media, rev):
 def compact(job, root, scores, preview):
     store = job.cache
     # Rendering the backdrop and encoding the resulting movie have different inputs.
-    rev = [store.version("vse.py", "compact.py"), job.blender_revision, preview]
+    rev = [store.version("vse.py", "compact.py", "crop.py", "keys.py"), job.blender_revision, preview]
     output_rev = [rev, job.ff_revision, store.version("encode_stills.py"), version("Pillow")]
     prefix = "pre-" if preview else "fin-"
     clips = []

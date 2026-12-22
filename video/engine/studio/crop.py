@@ -6,7 +6,7 @@ grows behind it. A row without `window` is never cropped, and its output does no
 A row with `detail` shows its poses rendered at twice the resolution; its `scale` keeps meaning pose pixels.
 """
 
-from math import ceil, floor
+from math import floor
 
 from keys import ease, keyed_frames, sample
 
@@ -40,8 +40,9 @@ def folder(row):
 
 def crop_at(row, frame, size=POSE):
     """Whole image pixels removed on each side (left, top, right, bottom); zeros without a window.
-    Rounded down, so at most one image pixel shows beyond the window. A strip fully outside keeps one
-    row or column of pixels (Blender rejects an empty image); `visible_at` tells that nothing shows."""
+    Rounded down, so less than one image pixel shows beyond each edge of the window. When nothing shows,
+    the crop takes the whole width or height and never more: Blender 5.3 then draws nothing, but it ignores
+    the crop if the two sides add up to more than the image."""
     window = window_at(row, frame)
     if window is None:
         return 0, 0, 0, 0
@@ -52,11 +53,10 @@ def crop_at(row, frame, size=POSE):
         start = centre - length * scale / 2
         before = min(max((lo - start) / scale, 0), length)  # pose pixels hidden before the window
         after = min(max(length - (hi - start) / scale, 0), length)
-        near, far = floor(before * k + 1e-6), floor(after * k + 1e-6)
-        over = near + far - (ceil(length * k) - 1)
-        if over > 0:
-            near, far = (near - over, far) if near >= over else (near, far - over)
-        sides.append((near, far))
+        if before + after > length - 1e-6:  # outside, or a window without width: no sliver from the rounding
+            sides.append((length * k, 0))
+        else:
+            sides.append((floor(before * k + 1e-6), floor(after * k + 1e-6)))
     return sides[0][0], sides[1][0], sides[0][1], sides[1][1]
 
 
@@ -70,12 +70,13 @@ def visible_at(row, frame, box):
 
 
 def cropped_frames(row):
-    """Sorted scene frames where the crop may change: its window moves, or the strip moves behind it."""
+    """Sorted scene frames of the row where the crop may change: every key, and every frame while the
+    window moves or the strip moves behind it. The crop holds in between, and from the start to the first."""
     keys = row.get("window")
     if not keys:
         return []
-    frames = {k[0] for k in keys if row["a"] <= k[0] < row["b"]} | set(keyed_frames(row))
+    frames = {*(k[0] for k in keys), *keyed_frames(row)}
     for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
         if p != q:
             frames.update(range(max(f0, row["a"]), min(f1, row["b"] - 1) + 1))
-    return sorted(frames)
+    return sorted(f for f in frames if row["a"] <= f < row["b"])

@@ -1,6 +1,6 @@
 # Montaje y gestos: más variedad de animación en el estudio
 
-Fecha: 2026-12-22 · Rama: `video-montaje-gestos` · Estado: **pendiente del visto bueno de Lidia**
+Fecha: 2026-12-22 · Rama: `video-montaje-gestos` · Estado: **aprobado por Lidia el 2026-12-22**
 
 ## Qué se busca
 

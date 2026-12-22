@@ -18,6 +18,9 @@ const token = (s) =>
     .normalize('NFD')
     .replace(/[^a-z0-9]/g, '');
 const styles = ['normal', 'formula', 'steps', 'times', 'levers', 'closing', 'question', 'warning'];
+// Version 2 fields of 2026-12-22. Python checks their limits; here, only their shape and their spoken words.
+const modernFields = ['transition', 'shots', 'data', 'emphasis', 'enter', 'rowCues'];
+const dataKinds = ['cifra', 'barras', 'linea'];
 const syncTargets = new Set(['top', 'bottom', 'line', 'detail', 'conversion', 'step1', 'step2']);
 
 export function checkMix(options = {}) {
@@ -142,7 +145,41 @@ function checkBoard(id, art, takes) {
   }
 }
 
-// `version` is the design's: version 2 adds the diagram style. Its other fields (layout, keys, move, pins,
+// The spoken words of the version 2 fields of a beat, once their shape is known to be right.
+function modernWords(beat, version, here) {
+  const used = modernFields.filter((name) => beat[name] != null);
+  const extra = used[0] ?? (beat.layout === 'datos' ? 'La composición «datos»' : beat.style === 'cifra' ? 'El estilo «cifra»' : null);
+  if (!extra) return [];
+  check(version >= 2, extra + ' exige la versión 2 del diseño · ' + here);
+  const { data } = beat,
+    rowCues = beat.rowCues ?? {};
+  const stage = beat.layout === 'datos',
+    side = beat.style === 'cifra';
+  if (stage || side || data != null) {
+    check(data != null, 'Falta data en el paso · ' + here);
+    check(record(data) && dataKinds.includes(data.kind), 'Dato desconocido · ' + (data.kind ?? 'sin kind') + '. Usa ' + dataKinds.join(', ') + ' · ' + here);
+    check(
+      stage || (side && (beat.layout ?? 'lateral') === 'lateral'),
+      'data va en la composición «datos», o en lateral con el estilo «cifra» · ' + here
+    );
+    check(stage || data.kind === 'cifra', 'Solo la cifra cabe en lateral · usa la composición «datos» · ' + here);
+  }
+  const items = (list, name) => {
+    check(Array.isArray(list) && list.every(record), name + ' es una lista de objetos · ' + here);
+    return list.map((item) => item.word);
+  };
+  check(record(rowCues), 'rowCues lleva el número de cada fila y su palabra · ' + here);
+  return [
+    data?.word,
+    ...items(data?.rows ?? [], 'data.rows'), // bars
+    ...items(data?.items ?? [], 'data.items'), // milestones
+    ...items(beat.emphasis ?? [], 'emphasis'),
+    ...items(beat.shots ?? [], 'shots'),
+    ...Object.values(rowCues),
+  ];
+}
+
+// `version` is the design's: version 2 adds the diagram and figure styles. Its other fields (layout, keys, move, pins,
 // rings, travel, still, second, nodes, edges, marks...) pass untouched; Python checks them in detail.
 export function checkScene({ id, art, takes }, version = 1) {
   if (!art) return;
@@ -162,7 +199,8 @@ export function checkScene({ id, art, takes }, version = 1) {
     checkModel(here, beat, current);
     check(!beat.options || beat.model, 'Indica la maqueta para aplicar sus parámetros · ' + here);
     const style = beat.style ?? 'normal';
-    const known = styles.includes(style) || (style === 'diagram' && version >= 2);
+    const spoken = modernWords(beat, version, here);
+    const known = styles.includes(style) || (['diagram', 'cifra'].includes(style) && version >= 2);
     check(known && text(beat.big), 'Falta un rótulo o el estilo no es válido · ' + here);
     if (style === 'diagram')
       check(beat.layout === 'diagrama', 'Un diagrama usa la composición «diagrama» con el estilo «diagram» · ' + here);
@@ -192,7 +230,7 @@ export function checkScene({ id, art, takes }, version = 1) {
       'Entrada no válida · ' + here
     );
     const words = anchors.get(beat.at);
-    for (const word of [beat.word, beat.resultAt, ...Object.values(sync), ...Object.values(poses)]) {
+    for (const word of [beat.word, beat.resultAt, ...Object.values(sync), ...Object.values(poses), ...spoken]) {
       if (word !== undefined)
         check(text(word) && token(word) && words.includes(token(word)), 'No se encuentra «' + word + '» desde ' + here);
     }
@@ -224,8 +262,41 @@ export function varietyWarnings(scenes, version = 1) {
   return out;
 }
 
+// How the montage resources are spread, version 2 only: one transition for every change of maquette, emphasis
+// everywhere, or too much at once in a step. A step without a maquette (diagram or data) leaves none to replace.
+const SAME_TRANSITIONS = 4;
+const EMPHASIS_SHARE = 0.4;
+const STEP_RESOURCES = 3;
+const resources = ['shots', 'emphasis', 'travel', 'stamps', 'pins', 'rings'];
+const withoutModel = (beat) => ['diagrama', 'datos'].includes(beat.layout);
+function montageWarnings(scenes) {
+  const out = [],
+    changes = [];
+  let steps = 0,
+    stressed = 0;
+  for (const { id, art } of scenes) {
+    let model = art?.model ?? 'network',
+      shown = null;
+    for (const beat of art?.beats ?? []) {
+      model = beat.model ?? model;
+      const next = withoutModel(beat) ? null : model;
+      if (shown && next && shown !== next) changes.push(beat.transition ?? 'fundido');
+      shown = next;
+      steps += 1;
+      if (beat.emphasis?.length) stressed += 1;
+      const used = resources.filter((name) => beat[name]?.length);
+      if (used.length > STEP_RESOURCES) out.push('Variedad · paso recargado · ' + id + ' · ' + beat.at + ' · ' + used.join(', '));
+    }
+  }
+  if (steps >= ENOUGH_STEPS && stressed / steps > EMPHASIS_SHARE)
+    out.unshift('Variedad · demasiados énfasis · ' + stressed + ' de ' + steps + ' pasos');
+  if (changes.length >= SAME_TRANSITIONS && new Set(changes).size === 1)
+    out.unshift('Variedad · siempre la misma transición · ' + changes[0] + ' · ' + changes.length + ' cambios');
+  return out;
+}
+
 // The same advice for the whole selection, version 2 only. NTP shows a new maquette every 23 s; the floor asked here
-// is one per 100 spoken words (about 40 s). Diagrams and declared still steps do not count as steps without action.
+// is one per 100 spoken words (about 40 s). Diagrams, data and declared still steps do not count as steps without action.
 // A later stage of the same action (another firstPose) is new movement, and what an answer shows counts as seen.
 const WORDS_PER_MODEL = 100;
 const MODEL_SHARE = 0.3;
@@ -251,7 +322,7 @@ export function episodeVariety(scenes, version = 1) {
     let model = art.model ?? 'network';
     for (const beat of art.beats ?? []) {
       model = beat.model ?? model;
-      if (beat.layout === 'diagrama') continue;
+      if (withoutModel(beat)) continue;
       seen.add(model);
       if (beat.second?.model) seen.add(beat.second.model);
       if (beat.motion) play(model, beat);
@@ -272,7 +343,8 @@ export function episodeVariety(scenes, version = 1) {
       for (const cue of cues ?? []) told.add(cue.id);
     }
   }
-  if (!seen.size) return [];
+  const montage = montageWarnings(scenes);
+  if (!seen.size) return montage;
   const out = [],
     wanted = Math.ceil(words / WORDS_PER_MODEL);
   if (seen.size < wanted) out.push('Variedad · pocas maquetas · ' + seen.size + ' de ' + wanted);
@@ -284,7 +356,7 @@ export function episodeVariety(scenes, version = 1) {
   }
   for (const [name, n] of motions)
     if (n > ACTION_REPEATS) out.push('Variedad · acción repetida · ' + name + ' · ' + n + ' veces');
-  return out;
+  return [...out, ...montage];
 }
 
 // Generated locally by preparar. Source wording and identifiers stay together.

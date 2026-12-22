@@ -2,8 +2,9 @@
 
 from functools import lru_cache
 
-from anchors import checked
+from anchors import checked, literal
 from cache import Cache, HERE, atomic, key, load, require
+from crop import DETAIL, POSE
 
 
 @lru_cache(maxsize=None)
@@ -252,10 +253,31 @@ def copy_pose(artifact, source, frame, leader, box):
     return artifact
 
 
-def frames_for(job, assets, requests, preview=False, full_frame=False, measurements=None, candidates=None):
-    """Resolve the minimal full backgrounds and re-render a damaged frame independently."""
+def peaks(ident, asset):
+    """Poses where a miniature reaches furthest between the ones always measured: its optional EXTREMOS."""
+    name = asset.get("name", ident)
+    if not name.isidentifier() or not (HERE / "maquetas" / (name + ".py")).is_file():
+        return []
+    found = literal(name, "EXTREMOS")
+    if found is None:
+        return []
+    spans = asset["clips"].values()
+    require(
+        isinstance(found, (list, tuple))
+        and all(type(f) is int and any(a <= f <= b for a, b in spans) for f in found),
+        "EXTREMOS lleva poses de sus acciones · " + name,
+    )
+    return sorted(set(found))
+
+
+def frames_for(
+    job, assets, requests, preview=False, full_frame=False, measurements=None, candidates=None, detail=False
+):
+    """Resolve the minimal full backgrounds and re-render a damaged frame independently.
+    With `detail`, only the requested poses, whole and at twice the resolution, for the shots."""
     from PIL import Image
 
+    require(not (detail and preview), "Una pose de detalle no tiene vista previa")
     store = art_store(job)
     jobs, tasks, results, requested = [], {}, {}, {}
     # Timing measurements need real renders of every pose.
@@ -265,17 +287,19 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
         asset = assets[ident]
         queue = []
         tasks[ident] = {}
-        requested[ident] = sorted(set([1, *wanted]))
+        requested[ident] = sorted(set(wanted if detail else [1, *wanted]))
         rules = None
         if candidates is not None:
             require(job.phase == "comparar", "Los recortes de prueba se admiten solo al comparar")
             rules = candidates[ident]
         elif not asset["uncalibrated"]:
             rules = WINDOWS[ident]["windows"]
-        plan = pose_plan(asset, requested[ident], crop=not (preview or full_frame), rules=rules)
+        plan = pose_plan(asset, requested[ident], crop=not (preview or full_frame or detail), rules=rules)
+        if detail:
+            plan = {frame: plan[frame] for frame in requested[ident]}  # without pose 1, which nothing shows
         copies[ident] = twins(plan, states.get(ident))
         for frame, (anchor, box) in sorted(plan.items()):
-            mode = "previo" if preview else "region" if box else "completo"
+            mode = "detalle" if detail else "previo" if preview else "region" if box else "completo"
             kind = f"{mode}-{ident}-{frame:04d}"
             sign = key([asset["key"], frame, box, mode, job.blender_revision, store.version("cycles.py")])
             artifact = store.artifact(kind, ".png", sign)
@@ -285,11 +309,18 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
             tasks[ident][frame] = (artifact, spec)
         if queue:
             jobs.append(
-                dict(name=ident, source=asset["source"], frames=queue, resolution=50 if preview else 100)
+                dict(
+                    name=ident,
+                    source=asset["source"],
+                    frames=queue,
+                    resolution=100 * DETAIL if detail else 50 if preview else 100,
+                )
             )
     if jobs:
-        job.reserve(1050, 200 + sum(len(s["frames"]) for s in jobs))
-        label = "poses-previas" if preview else "poses"
+        count = sum(len(s["frames"]) for s in jobs)
+        # Four times the pixels: more memory for the buffers and the denoiser, and larger files.
+        job.reserve(*((1900, 200 + 8 * count) if detail else (1050, 200 + count)))
+        label = "poses-detalle" if detail else "poses-previas" if preview else "poses"
         job.blender("cycles.py", dict(action="render", jobs=jobs, cache=str(store.base)), label)
     total = sum(len(plan) for plan in tasks.values())
     done = 0
@@ -321,7 +352,7 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
                 )
                 image = target.build(lambda dest: compose_region(dest, base, artifact.file, spec["box"]))
             with Image.open(image) as im:
-                expected = (560, 512) if preview else (1120, 1024)
+                expected = tuple(n * DETAIL if detail else n // 2 if preview else n for n in POSE)
                 require(im.size == expected and im.mode == "RGBA", "Pase incompatible · " + str(image))
                 if fresh or frame == 1:
                     im.verify()
@@ -335,7 +366,7 @@ def frames_for(job, assets, requests, preview=False, full_frame=False, measureme
 
 def extremes(job, assets):
     wanted = {
-        k: sorted({i for a, b in v["clips"].values() for i in [a, (a + b) // 2, b]})
+        k: sorted({*peaks(k, v), *(i for a, b in v["clips"].values() for i in [a, (a + b) // 2, b])})
         for k, v in assets.items()
     }
     result = frames_for(job, assets, wanted, preview=True)

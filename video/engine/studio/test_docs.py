@@ -1,4 +1,4 @@
-"""The version 2 example of estudio-local.md §3 builds a valid score (B4): the docs must not show a design
+"""The version 2 examples of estudio-local.md §3 build a valid score (B4): the docs must not show a design
 that montar refuses."""
 
 import json
@@ -22,20 +22,26 @@ WORDS = (
     "{recorrido} En este recorrido el paquete sale de internet pasa por el router y llega al CPD sin perderse "
     "{pausa} Una pausa breve para leer la regla antes de seguir"
 )
+# The same for the example of «Montaje y gestos».
+MONTAGE_WORDS = (
+    "{hoy} La sede trabaja como cada mañana y nadie sospecha todavía de lo que está a punto de pasar "
+    "{borde} De pronto el cortafuegos corta una conexión extraña y el equipo de guardia recibe la alerta en su puesto "
+    "{aviso} Si hay datos personales el aviso a la Agencia sale en setenta y dos horas como mucho"
+)
 STEP = 12
 
 
-def example():
-    """The fenced JSON block of the doc that declares version 2."""
+def examples():
+    """The fenced JSON blocks of the doc that declare version 2: motion 2D, then montage and gestures."""
     blocks = re.findall(r"```json\n(.*?)\n```", DOC.read_text(encoding="utf-8"), re.S)
     found = [json.loads(b) for b in blocks if '"version": 2' in b]
-    assert len(found) == 1, "the doc must hold exactly one version 2 example"
-    return found[0]
+    assert len(found) == 2, "the doc must hold exactly two version 2 examples"
+    return found
 
 
-def take():
+def take(words=WORDS):
     display, cues, index = [], [], 0
-    for token in WORDS.split():
+    for token in words.split():
         if token.startswith("{"):
             cues.append({"id": token[1:-1], "displayIndex": index})
             continue
@@ -51,14 +57,14 @@ class DocExampleTests(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
 
-    def test_the_version_2_example_of_the_docs_passes_montar(self):
-        design = example()
+    def mount(self, design, script):
+        """The score montar builds from an example of the guide, read with that script, and its timeline."""
         self.assertEqual(design["version"], 2)
         (sid, art), = design["scenes"].items()
         art = json.loads(json.dumps(art))
         for data in model_entries(art):  # plates.assemble names each model by its id
             data["modelId"] = data.get("model", "network")
-        sc_take, words = take()
+        sc_take, words = take(script)
         frames = [12 + i * STEP for i in range(words)]
         cues = {c["id"]: frames[c["displayIndex"]] for c in sc_take["cues"]}
         n = frames[-1] + 60
@@ -76,11 +82,26 @@ class DocExampleTests(unittest.TestCase):
         self.art.pose_box = lambda uid, frame: [200, 200, 900, 800]
         self.addCleanup(delattr, self.art, "pose_box")
         sc = {"id": sid, "title": "La sede", "takes": [sc_take], "art": art}
-        score = scene_score(self.art, sc, tl, assets, "opo", [sid], version=2)
+        return scene_score(self.art, sc, tl, assets, "opo", [sid], version=2), tl
+
+    def test_the_version_2_example_of_the_docs_passes_montar(self):
+        score, tl = self.mount(examples()[0], WORDS)
         self.assertEqual([b["layout"] for b in score["beats"]], ["protagonista", "doble", "lateral", "lateral"])
         roles = {r.get("role") for r in score["items"]}
         self.assertTrue({"pin", "ring", "traveller"} <= roles)
         self.assertEqual(montage_scenes([score], tl), tl["scenes"])  # C6: a real score meets its scene by id
+
+    def test_the_montage_example_of_the_docs_passes_montar(self):
+        design = examples()[1]
+        score, tl = self.mount(design, MONTAGE_WORDS)
+        self.assertEqual([b["layout"] for b in score["beats"]], ["lateral", "lateral", "datos"])
+        beats = design["scenes"]["s05"]["beats"]
+        self.assertTrue(beats[0]["enter"] and beats[1]["transition"] and beats[1]["emphasis"] and beats[2]["data"])
+        # The transition ends on the word of its step, so the new maquette is on screen before it.
+        new = next(r for r in score["items"] if r["kind"] == "model" and r["id"] == "perimetro")
+        self.assertLess(new["a"], score["beats"][1]["a"])
+        self.assertTrue(new.get("window"))
+        self.assertEqual(montage_scenes([score], tl), tl["scenes"])
 
     def test_a_beat_without_big_fails_in_spanish(self):
         art = {"modelId": "network", "beats": [{"at": "inicio"}]}
