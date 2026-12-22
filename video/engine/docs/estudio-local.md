@@ -417,8 +417,8 @@ tiempo a leerla; si no los tiene, falla con «Entra sin tiempo dentro de su paso
   las filas se comentan en conjunto, déjalas salir juntas.
 
 **Cuánto cuesta.** Las transiciones, los datos y los énfasis no añaden poses, solo unos minutos de montaje. `shots` sí
-añade render: cada pose que se enseña de cerca se renderiza además al doble de resolución, alrededor de minuto y medio
-por pose. Es un cálculo que falta medir. La pose queda en caché, así que repetir el montaje no vuelve a costar.
+añade render: cada pose que se enseña de cerca se renderiza además al doble de resolución. En la única medición
+hecha hasta ahora (`sede`, 8 hilos, 22-12-2026) esa pose tardó 46 s; otra maqueta puede tardar más. La pose queda en caché, así que repetir el montaje no vuelve a costar.
 
 **Gestos para las maquetas nuevas.** [gestos.py](../studio/maquetas/gestos.py) trae hechos los movimientos que más se
 repiten. Importa solo los que uses, con `from maquetas.gestos import gesto, cae`. Todos llegan justo al valor final y se
