@@ -31,7 +31,15 @@
     "gotera": { "avisa": [1, 45], "gota": [46, 85], "vecina": [86, 130] },
     "rali": { "reconoce": [1, 44], "sube": [45, 80], "canta": [81, 124], "consulta": [125, 160] },
     "pared": { "rebota": [1, 30], "multa": [31, 60], "declara": [61, 94], "corrige": [95, 128], "mide": [129, 155] },
-    "balanza": { "carga": [1, 46], "inclina": [47, 80], "equilibra": [81, 120] }
+    "balanza": { "carga": [1, 46], "inclina": [47, 80], "equilibra": [81, 120] },
+    "vecina": { "abre": [1, 44], "traduce": [45, 92], "duerme": [93, 136] },
+    "gestoria": { "encarga": [1, 46], "entrega": [47, 92], "copia": [93, 146] },
+    "remisiones": { "raiz": [1, 50], "sigue": [51, 96], "contesta": [97, 138], "sella": [139, 172] },
+    "libreta": { "apunta": [1, 46], "caduca": [47, 100], "negativa": [101, 150] },
+    "mudanza": { "cambia": [1, 48], "antigua": [49, 98], "renueva": [99, 144] },
+    "buzones": { "nadie": [1, 46], "vacio": [47, 96], "igual": [97, 138] },
+    "ediciones": { "mira": [1, 48], "avisa": [49, 86], "copia": [87, 130], "entero": [131, 180] },
+    "postal": { "cabe": [1, 40], "recorta": [41, 86], "certifica": [87, 142] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -58,7 +66,15 @@
     "gotera": ["administrador", "avisa", "foco", "gota", "libro", "techo", "tuberia", "vecina"],
     "rali": ["barrera", "canta", "consulta", "copiloto", "curva", "foco", "piloto", "reconoce", "sube", "torre"],
     "pared": ["caja", "corrige", "cubo", "declara", "foco", "mancha1", "mancha2", "mide", "multa", "placa", "rebota"],
-    "balanza": ["carga", "derecha", "equilibra", "fiel", "foco", "freno", "inclina", "izquierda", "luz", "pesa"]
+    "balanza": ["carga", "derecha", "equilibra", "fiel", "foco", "freno", "inclina", "izquierda", "luz", "pesa"],
+    "vecina": ["abre", "duerme", "edificio", "foco", "gato", "panel", "portatil", "traduce"],
+    "gestoria": ["cartera", "copia", "encarga", "entrega", "foco", "gestora", "hueco", "medalla", "timbre", "vecina"],
+    "remisiones": ["contesta", "flecha1", "flecha2", "foco", "gestora", "medalla", "raiz", "sella", "sigue", "v1", "v2", "v3"],
+    "libreta": ["apunta", "apunte1", "caduca", "foco", "lapiz", "neg1", "neg2", "negativa", "pagina", "reloj"],
+    "mudanza": ["antigua", "cambia", "cartel", "casa", "foco", "mensajero", "nota", "renueva", "vacia"],
+    "buzones": ["bandeja", "foco", "hueco", "igual", "nadie", "puerta", "reloj1", "reloj2", "tarjeta", "vacio"],
+    "ediciones": ["avisa", "cajon", "campana", "catalejo", "copia", "copiado", "entero", "foco", "mira", "original", "portada", "portada2"],
+    "postal": ["cabe", "certifica", "cinta", "entera", "foco", "rampa", "ranura", "recorta", "trozo"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

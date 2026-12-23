@@ -83,7 +83,7 @@
         ],
         "answer": 2,
         "trap": 0,
-        "why": "AA solo lo pone un servidor de la zona, y el resolutor del operador no lo es",
+        "why": "AA solo lo pone un servidor de la zona, y el resolutor no lo es",
         "trapWhy": "El dato salió del proveedor, pero quien responde al equipo es el resolutor",
         "countdownMs": 5000,
         "revealAt": "ok-1",
@@ -237,7 +237,7 @@
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "El secundario de arcedo.example pide por TCP un IXFR desde la versión que tiene. El primario ya no guarda las diferencias desde esa versión.",
+        "scenario": "El secundario, autorizado a copiar la zona, pide por TCP un IXFR desde la versión que tiene. El primario ya no guarda las diferencias desde esa versión.",
         "q": "¿Qué hace el primario?",
         "options": [
           "Le manda la zona completa, como en un AXFR",
