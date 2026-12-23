@@ -889,11 +889,50 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "dns-arcedo",
     "track": "opo",
     "lessonId": "op3m1",
-    "title": "resolución recursiva",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/dns-arcedo/video.json",
-    "chapters": []
+    "title": "DNS: resolución recursiva e iterativa, caché y transferencias de zona",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "z9dHxTbusYU",
+    "poster": "videos/dns-arcedo-poster.png",
+    "transcript": "videos/dns-arcedo-transcript.txt",
+    "captions": "videos/dns-arcedo-captions.vtt",
+    "durationSeconds": 314,
+    "verifiedAgainst": "videos/dns-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Un nombre, una dirección",
+        "start": 0
+      },
+      {
+        "title": "La gestora y las ventanillas",
+        "start": 19
+      },
+      {
+        "title": "La marca de autoritativa",
+        "start": 72
+      },
+      {
+        "title": "La libreta de la gestora",
+        "start": 111
+      },
+      {
+        "title": "Un nombre sin IPv6",
+        "start": 161
+      },
+      {
+        "title": "El manual y su portada",
+        "start": 200
+      },
+      {
+        "title": "Cambios que ya no están",
+        "start": 252
+      },
+      {
+        "title": "Para el expediente",
+        "start": 286
+      }
+    ]
   },
   {
     "id": "documentos-halden",

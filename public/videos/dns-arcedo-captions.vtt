@@ -1,0 +1,285 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.867
+Una vecina abre desde casa
+la web del Consorcio de Arcedo.
+
+00:00:04.867 --> 00:00:07.733
+En un instante,
+el nombre ya es una dirección.
+
+00:00:08.033 --> 00:00:12.767
+Lo hace el DNS,
+sin que el Consorcio mueva un dedo.
+
+00:00:12.767 --> 00:00:15.067
+Veamos quién pregunta a quién,
+
+00:00:15.067 --> 00:00:18.433
+cuánto se recuerda una respuesta
+y cómo se copia la zona.
+
+00:00:19.533 --> 00:00:22.600
+Empecemos por el portátil de la vecina.
+
+00:00:22.600 --> 00:00:25.267
+No sabe ir de servidor en servidor,
+
+00:00:25.267 --> 00:00:29.800
+así que le pasa el encargo entero
+a un resolutor, el de su operador.
+
+00:00:30.100 --> 00:00:32.033
+Es como una gestoría.
+
+00:00:32.033 --> 00:00:36.100
+Tú pides el trámite una vez,
+y la gestora te devuelve el papel hecho.
+
+00:00:36.100 --> 00:00:40.733
+Esa parte, una pregunta y una respuesta,
+es la resolución recursiva.
+
+00:00:41.033 --> 00:00:44.867
+Mientras, la gestora va
+de ventanilla en ventanilla.
+
+00:00:44.867 --> 00:00:48.200
+La primera, la raíz, no sabe la dirección,
+
+00:00:48.200 --> 00:00:51.933
+pero le dice a quién preguntar,
+y la siguiente, igual.
+
+00:00:51.933 --> 00:00:54.367
+Cada «pregunta allí» es una remisión.
+
+00:00:54.667 --> 00:00:59.967
+Ir así, de servidor en servidor siguiendo
+remisiones, es la forma iterativa.
+
+00:00:59.967 --> 00:01:04.967
+Al final contesta el del proveedor, que
+guarda la zona, los nombres del Consorcio.
+
+00:01:05.267 --> 00:01:08.967
+Y su respuesta lleva una marca,
+la de autoritativa.
+
+00:01:08.967 --> 00:01:11.467
+Solo puede ponerla quien tiene la zona.
+
+00:01:12.667 --> 00:01:14.533
+¿Te atreves con esta?
+
+00:01:14.533 --> 00:01:17.467
+Al resolutor le llega
+la dirección del proveedor,
+
+00:01:17.467 --> 00:01:20.733
+con la marca de autoritativa puesta.
+
+00:01:20.733 --> 00:01:23.233
+Y se la pasa al equipo de la vecina.
+
+00:01:23.233 --> 00:01:25.467
+¿Le llega con la marca o sin ella?
+
+00:01:30.733 --> 00:01:32.133
+Sin ella.
+
+00:01:32.133 --> 00:01:35.533
+Esa marca solo la pone
+un servidor de la zona,
+
+00:01:35.533 --> 00:01:38.067
+y el resolutor del operador no lo es.
+
+00:01:38.467 --> 00:01:42.000
+Dejar la marca del proveedor
+es lo que pide el cuerpo,
+
+00:01:42.000 --> 00:01:44.767
+pero quien contesta al equipo es otro.
+
+00:01:44.767 --> 00:01:49.433
+O sea, el dato es bueno,
+pero la respuesta no es autoritativa.
+
+00:01:51.933 --> 00:01:56.567
+La gestora apunta en su libreta
+lo que le cuentan en cada ventanilla.
+
+00:01:56.567 --> 00:01:59.267
+Esa libreta es la caché del resolutor.
+
+00:01:59.567 --> 00:02:02.400
+Cada dato llega con su plazo de caducidad.
+
+00:02:02.400 --> 00:02:07.400
+Se llama TTL, tiempo de vida,
+y es un máximo, no una obligación.
+
+00:02:07.700 --> 00:02:11.867
+En la zona del Consorcio,
+ese plazo es de una hora.
+
+00:02:11.867 --> 00:02:14.533
+Si mañana cambia la dirección de su web,
+
+00:02:14.533 --> 00:02:18.700
+durante una hora como mucho habrá
+resolutores que den la antigua.
+
+00:02:19.000 --> 00:02:22.033
+Y también se apunta lo que no existe.
+
+00:02:22.033 --> 00:02:27.500
+Puede que el nombre no esté en la zona,
+o que esté, pero sin ese tipo de dato.
+
+00:02:27.800 --> 00:02:31.200
+Con la negativa llega
+el registro que abre la zona.
+
+00:02:31.200 --> 00:02:34.100
+Y la negativa dura
+el menor de dos números,
+
+00:02:34.100 --> 00:02:38.500
+uno de sus campos y el tiempo
+de vida del propio registro.
+
+00:02:38.500 --> 00:02:40.967
+En el Consorcio, quince minutos.
+
+00:02:42.167 --> 00:02:44.400
+Ahora, a la libreta.
+
+00:02:44.400 --> 00:02:49.533
+Desde fuera, alguien pide la dirección
+IPv6 de la web del Consorcio.
+
+00:02:49.533 --> 00:02:53.500
+El nombre existe,
+pero el Consorcio no tiene IPv6.
+
+00:02:53.500 --> 00:02:55.100
+¿Qué contesta el proveedor?
+
+00:03:00.367 --> 00:03:05.100
+Una respuesta sin error y vacía,
+con el registro que abre la zona.
+
+00:03:05.100 --> 00:03:08.067
+El nombre existe, solo le falta ese dato.
+
+00:03:08.467 --> 00:03:14.433
+El código de nombre inexistente es para
+cuando no hay nombre, y aquí lo hay.
+
+00:03:14.433 --> 00:03:17.933
+Y las dos negativas se apuntan
+el mismo cuarto de hora.
+
+00:03:20.433 --> 00:03:23.933
+La zona del Consorcio está
+en dos servidores del proveedor,
+
+00:03:23.933 --> 00:03:25.967
+para no depender de uno.
+
+00:03:26.267 --> 00:03:28.767
+En el primario es donde se edita.
+
+00:03:28.767 --> 00:03:32.867
+El secundario tiene una copia,
+que pide por transferencia de zona.
+
+00:03:33.167 --> 00:03:36.967
+Piensa en un manual con el número
+de edición en la portada.
+
+00:03:36.967 --> 00:03:42.700
+Cada cierto tiempo, el secundario mira
+ese número, y solo si ha subido, copia.
+
+00:03:43.000 --> 00:03:46.833
+Para no esperar, el primario
+avisa de que hay cambios.
+
+00:03:46.833 --> 00:03:51.067
+Pero el aviso solo hace que mire
+antes, porque manda el número.
+
+00:03:51.367 --> 00:03:55.300
+La copia puede ser entera
+o solo de lo que ha cambiado.
+
+00:03:55.300 --> 00:04:00.167
+La entera viaja siempre por TCP,
+en el puerto cincuenta y tres.
+
+00:04:00.467 --> 00:04:03.900
+Las consultas van por UDP,
+al mismo puerto.
+
+00:04:03.900 --> 00:04:08.467
+Y si una respuesta no cabe,
+llega recortada y se repite por TCP.
+
+00:04:08.467 --> 00:04:11.467
+O sea, el DNS no es solo UDP.
+
+00:04:12.667 --> 00:04:14.900
+La última va de copias.
+
+00:04:14.900 --> 00:04:18.933
+Supón que el secundario pide solo
+los cambios desde su versión.
+
+00:04:18.933 --> 00:04:23.267
+Pero el primario ya no guarda
+lo que cambió desde entonces. ¿Qué hace?
+
+00:04:28.533 --> 00:04:33.267
+Le manda la zona completa, como si
+le hubiera pedido la copia entera.
+
+00:04:33.667 --> 00:04:37.467
+Un rechazo sería para quien
+no tiene permiso para copiar,
+
+00:04:37.467 --> 00:04:39.533
+y el secundario lo tiene.
+
+00:04:39.533 --> 00:04:43.933
+O sea, si no puede dar solo
+los cambios, va el manual entero.
+
+00:04:47.033 --> 00:04:49.133
+Para cerrar el expediente.
+
+00:04:49.133 --> 00:04:54.033
+La gestora te da la respuesta hecha,
+y ella va de ventanilla en ventanilla.
+
+00:04:54.300 --> 00:04:58.967
+Lo que apunta en la libreta caduca,
+también lo que no existe.
+
+00:04:58.967 --> 00:05:03.100
+Y el secundario copia solo si
+sube el número de la portada.
+
+00:05:03.400 --> 00:05:05.833
+Si un nombre no da lo que esperas,
+
+00:05:05.833 --> 00:05:09.800
+piensa quién te contesta y desde
+cuándo lo tiene apuntado.
+
+00:05:09.800 --> 00:05:12.833
+Y para rematar,
+las preguntas de la lección.
+

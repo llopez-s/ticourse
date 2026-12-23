@@ -520,6 +520,18 @@ describe('lesson videos', () => {
     );
   });
 
+  it('links the eight DNS chapters to the player in op3m1', () => {
+    const video = youtubeVideos.find((v) => v.block.youtube === 'z9dHxTbusYU');
+    expect(video?.module).toBe('op3m1');
+    expect(video?.block.transcript).toBe('videos/dns-arcedo-transcript.txt');
+    const lesson = ALL_MODULES.find((m) => m.id === 'op3m1')!;
+    const links = lesson.blocks.flatMap((b) => b.t === 'links' ? b.items : [])
+      .filter(({ href }) => href.includes('video=dns-arcedo'));
+    expect(links.map(({ href }) => href)).toEqual(
+      [0, 19, 72, 111, 161, 200, 252, 286].map((s) => `/learn/op3m1?video=dns-arcedo&start=${s}`),
+    );
+  });
+
   it('every video block points at relative public assets that exist', async () => {
     expect(videos.length).toBeGreaterThan(0);
     const fs = await loadFs();

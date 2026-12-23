@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'dns-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP3M1 — DNS: cómo funciona
@@ -262,6 +265,21 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
       kind: 'exam',
       title: 'Lo que más se confunde',
       md: '**Raíz:** 13 **nombres** (`a` a `m`.root-servers.net) y **12 operadores** (Verisign lleva la `a` y la `j`). **Límites:** etiqueta de 63 octetos, nombre de 255, UDP clásico de 512. **Delegación:** NS en la zona **padre**; pegamento solo si el servidor está por debajo del corte. **Recursiva o iterativa:** RD lo pide el cliente, RA lo anuncia el servidor en toda respuesta, AA marca al autoritativo; todo servidor debe saber responder sin recursión. **Caché negativa:** NXDOMAIN es RCODE 3; NODATA es RCODE 0 con respuesta vacía; dura el **menor** entre MINIMUM y el TTL del SOA. **MINIMUM** ya no es «el TTL mínimo de la zona». **Códigos:** A 1, NS 2, CNAME 5, SOA 6, PTR 12, MX 15, TXT 16, AAAA 28, SRV 33, OPT 41, IXFR 251, AXFR 252, CAA 257. **Reglas:** nada de CNAME en el ápice ni junto a otros datos; NS, MX y SRV nunca apuntan a un alias; en MX y en la prioridad de SRV gana el número **más bajo**. **Inversa:** octetos al revés bajo `in-addr.arpa`. **Transferencias:** NOTIFY es OPCODE 4 y solo adelanta la comprobación; manda el SERIAL; AXFR solo TCP; IXFR puede probar UDP; si vence EXPIRE, el secundario responde como si no tuviera la zona. **Transporte:** puerto 53 en UDP **y** TCP; TC = 1 obliga a repetir por TCP; EDNS usa OPT (41) y 4096 como punto de partida.',
+    },
+    {
+      t: 'video',
+      title: 'DNS: resolución recursiva e iterativa, caché y transferencias de zona',
+      youtube: 'z9dHxTbusYU',
+      poster: 'videos/dns-arcedo-poster.png',
+      transcript: 'videos/dns-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op3m1?video=dns-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [
