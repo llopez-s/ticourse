@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from cache import Cache, atomic, key, load, publish, sha
 from mux import optional_text
-from pipeline import ROUTES
+from pipeline import ROUTES, route
 from portable import unpack
 from resources import (
     timing_key,
@@ -406,6 +406,12 @@ class DependencyTests(unittest.TestCase):
     def test_batch_groups_equal_lengths_and_keeps_stable_order(self):
         rows = [{"id": i, "spoken": "a" * size} for i, size in enumerate((5, 10, 5, 55, 60))]
         self.assertEqual([[r["id"] for r in group] for group in bundles(rows, 2)], [[4, 3], [1, 0], [2]])
+
+    def test_a_mix_with_automatic_effects_mounts_first(self):
+        self.assertEqual(route("mezcla", {"designVersion": 2})[-3:], ["maquetas", "montar", "mezcla"])
+        for cfg in ({}, {"designVersion": 1}, {"designVersion": 2, "autoSfx": False}):
+            self.assertEqual(route("mezcla", cfg), ROUTES["mezcla"])
+        self.assertEqual(route("previa", {"designVersion": 2}), ROUTES["previa"])
 
     def test_independent_paths_and_full_chain(self):
         self.assertNotIn("maquetas", ROUTES["subtitulos"])

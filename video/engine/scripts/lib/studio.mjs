@@ -253,7 +253,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
         const seed = override.seed ?? parseInt(fingerprint([manifest.slug, t.id]).slice(0, 8), 16);
         check(Number.isSafeInteger(seed) && seed >= 0, 'Semilla inválida · ' + t.id);
         // What the answer shows (version 2) is directed per take, here; the narration's stays as a fallback.
-        const reveal = own(override, 'reveal') ? override.reveal : q?.reveal;
+        const reveal = own(override, 'reveal') ? override.reveal : design.version >= 2 ? t.question?.reveal : undefined;
         if (own(override, 'reveal')) {
           check(design.version >= 2, 'reveal exige la versión 2 del diseño · ' + t.id);
           check(q, 'reveal solo va en la toma de una pregunta · ' + t.id);

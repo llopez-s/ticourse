@@ -368,6 +368,9 @@ test('check both fractions of an equivalent pair and do not accept a broken ques
 
 test('a version 2 design may draw a diagram and use the new beat fields; Python checks them in detail', () => {
   const req = production();
+  const said = req.script.segments[0].parsed;
+  said.display = said.spoken = 'Una frase corta y otra frase corta.';
+  said.cues.push({ id: 'luego', displayIndex: 3 });
   const diagram = {
     at: 'marca',
     big: 'Cuatro marcas',
@@ -383,7 +386,7 @@ test('a version 2 design may draw a diagram and use the new beat fields; Python 
     travel: [{ icon: 'packet', path: [{ node: 'a' }, { node: 'b' }], from: 'frase', to: 'corta' }],
   };
   const moving = {
-    at: 'marca',
+    at: 'luego',
     big: 'Una planta',
     layout: 'protagonista',
     keys: [[0, 1, 1, 1, 1]],
@@ -404,7 +407,7 @@ test('a version 2 design may draw a diagram and use the new beat fields; Python 
   assert.throws(() => only({ ...diagram, layout: 'lateral' }), /diagrama/);
   const { big, ...nameless } = diagram;
   assert.ok(big);
-  assert.throws(() => only(nameless), /rótulo/);
+  assert.throws(() => only(nameless), /Falta el titular big del paso · marca · s1/);
 });
 
 test('reveal goes per take in the design and reaches the question; a beat refuses it', () => {
@@ -428,12 +431,12 @@ test('reveal goes per take in the design and reaches the question; a beat refuse
   assert.throws(() => plan(req), /design\.takes/);
 });
 
-test('the version 2 example of estudio-local.md passes the cheap checks', async () => {
+test('the version 2 examples of estudio-local.md pass the cheap checks', async () => {
   const { checkScene } = await import('./studio-plan.mjs');
   const doc = readFileSync(new URL('../../docs/estudio-local.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const blocks = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]).filter((b) => b.includes('"version": 2'));
-  assert.equal(blocks.length, 1);
-  const design = JSON.parse(blocks[0]);
+  assert.equal(blocks.length, 2);
+  const [design, montage] = blocks.map((b) => JSON.parse(b));
   const [[id, art]] = Object.entries(design.scenes);
   const display = 'La primera planta falla Ahora comparamos En este recorrido Una pausa';
   const cues = [
@@ -443,17 +446,29 @@ test('the version 2 example of estudio-local.md passes the cheap checks', async 
     { id: 'pausa', displayIndex: 9 },
   ];
   assert.doesNotThrow(() => checkScene({ id, art, takes: [{ display, cues }] }, design.version));
+  // «Montaje y gestos»: its words are looked up from the mark of their step.
+  const [[other, scene]] = Object.entries(montage.scenes);
+  const told = {
+    display: 'La sede trabaja El cortafuegos corta una conexión El aviso a la Agencia llega en setenta y dos horas',
+    cues: [
+      { id: 'hoy', displayIndex: 0 },
+      { id: 'borde', displayIndex: 3 },
+      { id: 'aviso', displayIndex: 8 },
+    ],
+  };
+  assert.doesNotThrow(() => checkScene({ id: other, art: scene, takes: [told] }, montage.version));
 });
 
 test('variety warnings flag explanatory scenes with no 3D action or a single composition', () => {
   const cfg = production();
+  cfg.script.segments[0].parsed.cues.push({ id: 'luego', displayIndex: 2 });
   const at = (beats, version) => ({
     ...cfg,
     design: { ...cfg.design, version, scenes: { s1: { model: 'portal', beats } } },
   });
   const warned = (beats, version = 2) => plan(at(beats, version)).warnings.filter((w) => w.startsWith('Variedad'));
   const still = { at: 'marca', big: 'Un reloj' };
-  const moving = { at: 'marca', big: 'Un reloj', motion: 'connect', layout: 'protagonista' };
+  const moving = { at: 'luego', big: 'Un reloj', motion: 'connect', layout: 'protagonista' };
   assert.deepEqual(warned([still]), [
     'Variedad · escena sin acción 3D · s1',
     'Variedad · escena con una sola composición · s1',
@@ -521,4 +536,378 @@ test('episode variety asks for more maquettes, more action and no repeated gestu
   assert.deepEqual(episodeVariety([{ ...lone, takes: [{ display: words(190), question: {} }] }], 2), ['Variedad · pocas maquetas · 1 de 2']);
   // Delivered version 1 designs keep their own rules.
   assert.deepEqual(episodeVariety(poor, 1), []);
+});
+
+test('version 2 accepts data beats, transitions, shots and emphasis, and checks their words early', () => {
+  const req = production();
+  const said = req.script.segments[0].parsed;
+  said.display = said.spoken = 'Esta es una frase corta.';
+  said.cues[0].displayIndex = 1; // on the first word of a scene there is nothing to change from
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [{ at: 'marca', big: 'Un dato', ...beat }] } } } });
+  const figure = { kind: 'cifra', from: 0, to: 72, unit: 'horas', word: 'frase' };
+  const rows = [{ label: 'A', value: 1, word: 'frase' }, { label: 'B', value: 2, word: 'corta' }];
+  const steps = [{ label: 'Aviso', when: 'hoy', word: 'frase' }, { label: 'Informe', when: 'mañana', word: 'corta' }];
+  const good = [
+    { layout: 'datos', data: figure },
+    { style: 'cifra', data: figure },
+    { layout: 'datos', data: { kind: 'barras', unit: 'h', rows } },
+    { layout: 'datos', data: { kind: 'linea', items: steps } },
+    { model: 'sede', transition: 'cortina' },
+    { model: 'sede', shots: [{ anchor: 'CPD', zoom: 1.8, word: 'frase' }, { whole: true, word: 'corta' }] },
+    { emphasis: [{ text: 'dato', as: 'subraya', word: 'corta' }], enter: 'escalonada' },
+    { style: 'steps', rows: [['Uno', 'a'], ['Dos', 'b']], rowCues: { 1: 'frase', 2: 'corta' } },
+  ];
+  req.design.version = 1; // a version 1 design never had them
+  for (const beat of good) assert.throws(() => only(beat), /exige la versión 2 del diseño/, JSON.stringify(beat));
+  req.design.version = 2;
+  for (const beat of good) assert.doesNotThrow(() => only(beat), JSON.stringify(beat));
+  const lost = /No se encuentra «ausente» desde s1 · marca/;
+  const missing = [
+    { layout: 'datos', data: { ...figure, word: 'ausente' } },
+    { style: 'cifra', data: { ...figure, word: 'ausente' } },
+    { layout: 'datos', data: { kind: 'barras', unit: 'h', rows: [rows[0], { ...rows[1], word: 'ausente' }] } },
+    { layout: 'datos', data: { kind: 'linea', items: [{ ...steps[0], word: 'ausente' }, steps[1]] } },
+    { model: 'sede', shots: [{ anchor: 'CPD', zoom: 1.8, word: 'ausente' }] },
+    { emphasis: [{ text: 'dato', as: 'subraya', word: 'ausente' }] },
+    { style: 'steps', rows: [['Uno', 'a']], rowCues: { 1: 'ausente' } },
+  ];
+  for (const beat of missing) assert.throws(() => only(beat), lost, JSON.stringify(beat));
+});
+
+test('a data beat of the wrong shape fails with a clear message, not a crash', () => {
+  const req = production();
+  req.design.version = 2;
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [{ at: 'marca', big: 'Un dato', ...beat }] } } } });
+  const figure = { kind: 'cifra', to: 72, unit: 'horas', word: 'frase' };
+  assert.throws(() => only({ layout: 'datos' }), /Falta data en el paso · s1 · marca/);
+  assert.throws(() => only({ layout: 'datos', data: { kind: 'tarta' } }), /Dato desconocido · tarta\. Usa cifra, barras, linea/);
+  assert.throws(() => only({ style: 'cifra', data: { kind: 'barras' } }), /Solo la cifra cabe en lateral/);
+  assert.throws(() => only({ style: 'cifra', layout: 'protagonista', data: figure }), /en lateral con el estilo «cifra»/);
+  assert.throws(() => only({ data: figure }), /data va en la composición «datos»/);
+  for (const beat of [{ shots: 'CPD' }, { shots: ['CPD'] }, { emphasis: {} }, { emphasis: [null] }, { layout: 'datos', data: { kind: 'barras', rows: { A: 1 } } }])
+    assert.throws(() => only(beat), /es una lista de objetos/, JSON.stringify(beat));
+  assert.throws(() => only({ rowCues: ['frase'] }), /rowCues/);
+});
+
+test('version 2 rejects before the voice what the montage always rejects', () => {
+  const req = production();
+  req.design.version = 2;
+  const parsed = req.script.segments[0].parsed;
+  parsed.display = parsed.spoken = 'cero uno dos tres cuatro cinco';
+  parsed.cues[0].displayIndex = 1; // on the first word of a scene there is nothing to change from
+  const only = (beat) => plan({ ...req, design: { ...req.design, scenes: { s1: { beats: [{ at: 'marca', big: 'Un dato', ...beat }] } } } });
+  const passes = (...beats) => beats.forEach((beat) => assert.doesNotThrow(() => only(beat), JSON.stringify(beat)));
+  const fails = (cases) => cases.forEach(([beat, message]) => assert.throws(() => only(beat), message, JSON.stringify(beat)));
+
+  // Transitions. Python skips empty values.
+  const sede = { model: 'sede' };
+  passes({ ...sede, transition: 'fundido' }, { transition: null }, { transition: '' });
+  const same = /Transición sin cambio de maqueta en la misma composición · s1 · marca/;
+  fails([
+    [{ ...sede, transition: 'giro' }, /Transición desconocida · giro\. Usa fundido, empuje, relevo, cortina · s1 · marca/],
+    [{ transition: 'cortina' }, same],
+    [{ ...sede, layout: 'doble', transition: 'empuje' }, same],
+  ]);
+
+  // Shots.
+  const near = { anchor: 'CPD', zoom: 1.8, word: 'dos' };
+  const whole = { whole: true, word: 'tres' };
+  const shots = (...list) => ({ ...sede, shots: list });
+  passes(shots(near, whole), { ...shots(near), pins: [], still: false }, { ...shots(near), layout: 'protagonista' }, { shots: [] });
+  fails([
+    [shots(near, whole, { ...near, word: 'cuatro' }, { ...whole, word: 'cinco' }), /Como mucho 3 planos por paso/],
+    [{ ...shots(near), pins: [{ anchor: 'CPD', text: 'x', word: 'dos' }] }, /Un paso con shots no lleva pins/],
+    [{ ...shots(near), still: true }, /Un paso con shots no lleva still/],
+    [{ ...shots(near), layout: 'doble' }, /Los planos van en lateral o en protagonista/],
+    [shots({ ...near, scale: 2 }), /Campo de plano desconocido · scale/],
+    [shots({ anchor: 'CPD', zoom: 1.8 }), /Falta la palabra del plano/],
+    [shots({ word: 'dos' }), /Un plano va a un ancla \(anchor\) o al conjunto \(whole\)/],
+    [shots({ ...near, whole: true }), /Un plano va a un ancla/],
+    [shots(near, { ...whole, zoom: 1.5 }), /El conjunto no lleva zoom/],
+    [shots(whole), /El conjunto va después de un acercamiento/],
+    [shots(near, whole, { ...whole, word: 'cuatro' }), /El conjunto va después de un acercamiento/],
+    [shots({ ...near, anchor: 'torre' }), /Ancla desconocida · torre/],
+    [{ shots: [near] }, /Ancla desconocida · CPD/], // network has none
+    [shots({ ...near, zoom: 2.5 }), /El zoom de un plano va de 1,2 a 2,2 · CPD/],
+    [shots({ anchor: 'CPD', word: 'dos' }), /El zoom de un plano/],
+    [shots(near, { ...whole, word: 'uno' }), /Dos planos sin tiempo entre ellos/],
+  ]);
+
+  // Data.
+  const datos = (data) => ({ layout: 'datos', data });
+  const figure = { kind: 'cifra', to: 72, unit: 'horas', word: 'dos' };
+  const bar = (label, value, word, more = {}) => ({ label, value, word, ...more });
+  const bars = (rows, more = {}) => datos({ kind: 'barras', unit: 'h', rows, ...more });
+  const two = [bar('A', 1.5, 'dos'), bar('B', 2, 'uno')]; // bars may grow in any order
+  const stop = (label, word, more = {}) => ({ label, when: 'hoy', word, ...more });
+  const line = (...items) => datos({ kind: 'linea', items });
+  passes(datos(figure), datos({ ...figure, from: 0.125, note: null }), bars(two, { max: 2 }), line(stop('A', 'dos'), stop('B', 'tres')));
+  passes(line(stop('A', 'dos', { at: 0 }), stop('B', 'tres', { at: 72 })), { ...datos(figure), motion: null, pins: [] });
+  fails([
+    [datos({ ...figure, max: 3 }), /Campo desconocido en data · max\. Usa kind, from, to, unit, word, decimals, note/],
+    [datos({ ...figure, to: '72' }), /Número no válido · to/],
+    [datos({ ...figure, to: 1e12 }), /Número demasiado grande · to/],
+    [datos({ ...figure, from: 72 }), /La cifra empieza y acaba en el mismo valor/],
+    [datos({ ...figure, unit: ' ' }), /Falta la unidad de la cifra \(unit\)/],
+    [datos({ ...figure, decimals: 4 }), /decimals va de 0 a 3/],
+    [datos({ ...figure, to: 0.95, decimals: 1 }), /0,95 necesita 2 decimales y decimals dice 1/],
+    [datos({ ...figure, to: 0.1234 }), /necesita 4 decimales y el máximo es 3/],
+    [datos({ ...figure, note: 3 }), /note es una línea de texto/],
+    [datos({ ...figure, word: undefined }), /Falta la palabra de entrada \(word\) · cifra/],
+    [bars([two[0]]), /Un dato «barras» lleva de 2 a 5 barras en rows/],
+    [bars(two, { unit: undefined }), /Falta la unidad de las barras/],
+    [bars([two[0], bar('B', -1, 'tres')]), /El valor de una barra no puede ser negativo/],
+    [bars([two[0], bar('B', 1, 'tres', { color: 'rojo' })]), /Color de barra desconocido · rojo/],
+    [bars([two[0], bar('B', 1)]), /Falta la palabra de entrada \(word\) · barra «B»/],
+    [bars(two, { max: 1 }), /max es menor que la barra «B»/],
+    [bars([bar('A', 0, 'dos'), bar('B', 0, 'tres')]), /Todas las barras valen cero/],
+    [line(stop('A', 'dos')), /Un dato «linea» lleva de 2 a 5 hitos en items/],
+    [line(stop('A', 'dos'), stop('B', 'tres', { when: '' })), /Falta cuándo ocurre \(when\) · hito «B»/],
+    [line(stop('A', 'dos', { at: 0 }), stop('B', 'tres')), /Pon at en todos los hitos o en ninguno/],
+    [line(stop('A', 'dos', { at: 5 }), stop('B', 'tres', { at: 5 })), /Los hitos van en orden/],
+    [line(stop('A', 'tres'), stop('B', 'dos')), /El punto se queda sin tiempo para llegar · de «A» a «B»/],
+    [{ ...datos(figure), detail: 'x' }, /Un paso de datos no lleva detail/],
+    [{ ...datos(figure), model: 'sede' }, /Un paso de datos no lleva model/],
+    [{ ...datos(figure), style: 'warning' }, /Un paso de datos no lleva estilo/],
+  ]);
+
+  // Emphasis, entrances and rows.
+  const mark = { text: 'dato', as: 'subraya', word: 'dos' };
+  const steps = { style: 'steps', rows: [['Uno', 'a'], ['Dos', 'b']] };
+  passes({ emphasis: [mark] }, { enter: 'lado' }, { ...steps, rowCues: { 1: 'dos', 2: 'dos' } }, { ...steps, rowCues: { 2: 'dos' } });
+  fails([
+    [{ emphasis: [mark, mark, mark] }, /Como mucho 2 énfasis por paso/],
+    [{ emphasis: [{ ...mark, text: '' }] }, /Un énfasis necesita su texto/],
+    [{ emphasis: [{ ...mark, color: 'cyan' }] }, /Campo de énfasis desconocido · color · dato/],
+    [{ emphasis: [{ ...mark, as: 'negrita' }] }, /Énfasis desconocido · negrita · usa subraya, tacha, marca, recuadra/],
+    [{ emphasis: [{ text: 'dato', as: 'marca' }] }, /Falta la palabra · énfasis dato/],
+    [{ enter: 'baja' }, /Entrada desconocida · baja · usa sube, lado, escalonada/],
+    [{ enter: 'lado', still: true }, /Un paso con still no mueve sus rótulos/],
+    [{ rowCues: { 1: 'dos' } }, /rowCues solo vale con el estilo steps o times/],
+    [{ ...steps, rowCues: { 4: 'dos' } }, /Fila desconocida · 4 · usa de 1 a 3/],
+    [{ ...steps, rowCues: { 3: 'dos' } }, /La fila 3 no existe · el paso muestra 2/],
+    [{ ...steps, rowCues: { 1: 'dos' } }, /Falta la palabra de la fila 2/],
+    [{ ...steps, rowCues: { 1: 'tres', 2: 'dos' } }, /La fila 2 entra antes que la 1/],
+  ]);
+
+  // Diagrams.
+  const node = (id, word, more = {}) => ({ id, label: id, color: 'cyan', word, ...more });
+  const abc = [node('a', 'uno'), node('b', 'dos'), node('c', 'tres')];
+  const arrow = (from, to, word, more = {}) => ({ from, to, word, ...more });
+  const drawn = (arrange, nodes, more = {}) => ({ layout: 'diagrama', style: 'diagram', arrange, nodes, ...more });
+  const flow = (...edges) => drawn('linea', abc, { edges });
+  const marked = (more) =>
+    drawn('linea', abc, {
+      edges: [arrow('a', 'b', 'tres', { id: 'ida' })],
+      marks: [{ edge: 'ida', text: 'T1', word: 'cuatro', side: 'top', ...more }],
+    });
+  passes(drawn('extremos', abc.slice(0, 2)), drawn('pila', abc), drawn('estrella', abc, { edges: [arrow('b', 'a', 'dos')] }));
+  passes(marked({}), marked({ edge: 0 }), flow(arrow('a', 'b', 'dos'), arrow('b', 'a', 'tres', { back: true })));
+  passes({ ...drawn('linea', abc), detail: '', pins: [] });
+  const crossed = /La flecha cruza otro nodo/;
+  fails([
+    [drawn('extremos', abc), /La disposición «extremos» lleva exactamente 2 nodos · s1 · marca/],
+    [drawn('circulo', abc), /Disposición desconocida · circulo\. Usa linea, extremos, pila, estrella/],
+    [drawn('linea', abc.slice(0, 1)), /Un diagrama admite de 2 a 5 nodos/],
+    [drawn('linea', undefined), /Un diagrama admite de 2 a 5 nodos/],
+    [drawn('linea', [abc[0], abc[0]]), /Nodos sin identificador único/],
+    [drawn('linea', [abc[0], node('b', 'dos', { label: '' })]), /Un nodo necesita una etiqueta · nodo b/],
+    [drawn('linea', [abc[0], node('b', 'dos', { color: 'rojo' })]), /Color de nodo desconocido · rojo/],
+    [drawn('linea', [abc[0], node('b', 'dos', { icon: 'nube' })]), /Icono de nodo desconocido · nube/],
+    [drawn('linea', [abc[0], node('b')]), /Falta la palabra de entrada · nodo b/],
+    [drawn('linea', [abc[0], node('b', 'ausente')]), /No se encuentra «ausente»/],
+    [flow(arrow('a', 'z', 'tres')), /Nodo desconocido · z/],
+    [flow(arrow('a', 'a', 'tres')), /Una flecha necesita dos nodos distintos/],
+    [flow(arrow('a', 'b')), /Falta la palabra de entrada · flecha a → b/],
+    [flow(arrow('b', 'c', 'dos')), /La flecha entra antes que sus nodos · b → c/],
+    [flow(arrow('a', 'c', 'tres')), crossed],
+    [drawn('estrella', abc, { edges: [arrow('b', 'c', 'tres')] }), crossed],
+    [marked({ edge: 'vuelta' }), /Flecha desconocida · vuelta/],
+    [marked({ edge: 1 }), /Flecha desconocida · 1/],
+    [marked({ side: 'left' }), /Lado de marca desconocido · left/],
+    [marked({ text: '' }), /Una marca necesita texto/],
+    [marked({ word: 'dos' }), /La marca entra antes que su flecha · T1/],
+    [{ ...drawn('linea', abc), rows: [['x', 'y']] }, /Un diagrama no lleva rows/],
+    [{ ...drawn('linea', abc), stamps: [{ text: 'OK', word: 'dos', at: [500, 500] }] }, /Un diagrama no admite sellos/],
+    [{ ...drawn('linea', abc), style: 'normal' }, /Un diagrama usa la composición «diagrama» con el estilo «diagram»/],
+  ]);
+});
+
+test('version 2 follows the steps of a scene in time, as the montage does', async () => {
+  const { checkScene } = await import('./studio-plan.mjs');
+  const display = 'cero uno dos «Tres», cuatro el cinco seis el siete';
+  const cues = [{ id: 'a', displayIndex: 0 }, { id: 'b', displayIndex: 2 }, { id: 'c', displayIndex: 6 }];
+  const scene = (beats, take = {}, art = {}, version = 2) =>
+    checkScene({ id: 's1', title: 'La hora', art: { ...art, beats: beats.map((b) => ({ big: 'Un dato', ...b })) }, takes: [{ display, cues, ...take }] }, version);
+  const passes = (...args) => assert.doesNotThrow(() => scene(...args), JSON.stringify(args));
+  const fails = (message, ...args) => assert.throws(() => scene(...args), message, JSON.stringify(args));
+  const a = { at: 'a' }, b = { at: 'b' }, c = { at: 'c' };
+  const mark = (word, text = 'dato') => ({ emphasis: [{ text, as: 'marca', word }] });
+
+  // A word belongs to its step: from the word that opens it to the one that opens the next.
+  passes([a, { ...b, ...mark('TRES') }, c]);
+  passes([a, { ...b, ...mark('siete') }]);
+  const late = /Palabra fuera del paso · «siete» se dice cuando ya ha empezado el siguiente · s1 · b/;
+  const early = /Palabra fuera del paso · «dos» se dice antes de que empiece · s1 · b/;
+  fails(late, [a, { ...b, ...mark('siete') }, c]);
+  fails(late, [c, { ...b, ...mark('siete') }, a]); // the order of the design does not matter
+  const figure = (word) => ({ layout: 'datos', data: { kind: 'cifra', to: 72, unit: 'horas', word } });
+  const rows = [['Uno', 'a'], ['Dos', 'b']];
+  const node = (id, word) => ({ id, label: id, color: 'cyan', word });
+  for (const [word, own, message] of [['siete', {}, late], ['dos', { word: 'tres' }, early]])
+    for (const more of [
+      mark(word),
+      figure(word),
+      { style: 'steps', rows, rowCues: { 2: word } },
+      { model: 'sede', shots: [{ anchor: 'CPD', zoom: 1.5, word }] },
+      { layout: 'diagrama', style: 'diagram', arrange: 'linea', nodes: [node('x', word), node('y', word)] },
+    ])
+      fails(message, [a, { ...b, ...own, ...more }, c]);
+  fails(/Dos pasos empiezan en la misma palabra · s1 · a/, [a, b, { ...a, word: 'dos' }]);
+
+  // The maquette on screen is the last one named in time, with its options.
+  passes([{ ...c, shots: [{ anchor: 'CPD', zoom: 1.5, word: 'siete' }] }, { ...a, model: 'sede' }]);
+  const same = /Transición sin cambio de maqueta en la misma composición/;
+  const push = { model: 'sede', transition: 'empuje' };
+  const wide = { layout: 'protagonista' };
+  const servers = (units) => ({ model: 'balanceo', options: { units } });
+  passes([a, { ...b, ...push }]);
+  passes([{ ...b, ...push }]); // the scene opens by itself before a step that starts later
+  passes([{ ...a, ...wide }, { ...b, ...push, ...wide }]);
+  passes([{ ...a, ...servers(2) }, { ...b, ...servers(3), transition: 'relevo' }]);
+  passes([{ ...a, ...wide }, { ...b, ...push }], { think: { q: '¿Y tú?', holdMs: 3000 } }); // a pause comes between
+  fails(same, [{ ...a, ...push }]);
+  fails(same, [{ ...b, ...push, ...wide }]);
+  fails(same, [{ ...a, model: 'sede' }, { ...b, ...push }]);
+  fails(same, [{ ...a, ...servers(2) }, { ...b, ...servers(2), transition: 'relevo' }]);
+  fails(same, [a, { ...b, ...push }], {}, { model: 'sede' });
+  fails(same, [{ ...a, ...wide }, { ...b, ...push }]);
+
+  // A new maquette fades in, so no shot may start on its first word. A transition brings it already still.
+  const first = { shots: [{ anchor: 'CPD', zoom: 1.5, word: 'dos' }] };
+  passes([a, { ...b, ...first, ...push }]);
+  passes([{ ...a, model: 'sede' }, { ...b, ...first }]);
+  passes([{ ...a, model: 'sede', shots: [{ anchor: 'CPD', zoom: 1.5, word: 'cero' }] }]); // the scene starts before its voice
+  fails(/El plano empieza antes de que la maqueta esté quieta/, [a, { ...b, ...first, model: 'sede' }]);
+
+  // Before a transition, the last shot of the previous step goes back to the whole maquette.
+  const near = { anchor: 'CPD', zoom: 1.5, word: 'uno' };
+  passes([{ ...a, model: 'sede', shots: [near, { whole: true, word: 'dos' }] }, { ...c, model: 'campus', transition: 'relevo' }]);
+  passes([{ ...a, model: 'sede', shots: [near] }, { ...c, model: 'campus', transition: 'fundido' }]);
+  fails(/El plano anterior no vuelve al conjunto · transición/, [{ ...a, model: 'sede', shots: [near] }, { ...c, model: 'campus', transition: 'relevo' }]);
+
+  // An exam card that no step names is one more step, in lateral.
+  const card = { exam: { at: 'b', text: 'Regla clave', objective: 'op3' } };
+  passes([a, { ...c, ...push }], card);
+  passes([{ ...a, ...mark('uno') }], card);
+  fails(late, [{ ...b, ...mark('siete') }], { exam: { ...card.exam, at: 'c' } });
+  fails(same, [{ ...a, ...wide }, { ...c, ...push, ...wide }], card);
+  fails(/Dos pasos empiezan en la misma palabra/, [a, { ...a, word: 'dos' }], card);
+
+  // Without rows, steps add up one row per step.
+  const step = { style: 'steps', detail: 'algo' };
+  passes([{ ...a, ...step }, { ...b, ...step, rowCues: { 2: 'tres' } }]);
+  fails(/La fila 2 no existe · el paso muestra 1/, [a, { ...b, ...step, rowCues: { 2: 'tres' } }]);
+
+  // An emphasis goes over words that the step shows, whole and written the same.
+  const shown = (text, more = {}, ...rest) => [[a, { ...b, ...more, ...mark('tres', text) }], ...rest];
+  passes(...shown('Un  dato'));
+  passes(...shown('LA HORA'));
+  passes(...shown('Redes', {}, {}, { label: 'Redes' }));
+  passes(...shown('= 72 %', { style: 'formula', detail: 'x', top: '72 h', bottom: '100 h', result: '72 %' }));
+  passes(...shown('delta', { style: 'steps', rows: [['Alfa', 'beta'], ['Gamma', 'delta']] }));
+  passes(...shown('El ciclo', step));
+  passes(...shown('horas', { style: 'cifra', data: figure('dos').data }));
+  passes(...shown('Regla', { style: 'closing' }, { exam: { at: 'b', text: 'Regla clave', objective: 'op3' } }));
+  passes(...shown('algo', { ...wide, detail: 'algo' }));
+  fails(/no está en los rótulos/, ...shown('dato', { style: 'steps', rows })); // the rows take the place of the headline
+  const absent = /El texto del énfasis no está en los rótulos del paso/;
+  for (const args of [['plazo'], ['Dato'], ['LA HORA', wide], ['algo', { style: 'levers', detail: 'nada' }], ['horas', figure('dos')]])
+    fails(absent, ...shown(...args));
+  fails(/El énfasis corta una palabra · dat/, ...shown('dat'));
+
+  // Compositions.
+  const pair = { ...b, layout: 'doble', detail: 'Uno', second: { model: 'sede', label: 'Dos' } };
+  passes([a, pair]);
+  passes([{ ...a, layout: 'centro' }], {}, {}, 1); // version 1 does not read it
+  fails(/Composición desconocida · centro\. Usa lateral, protagonista, doble, diagrama, datos/, [{ ...a, layout: 'centro' }]);
+  fails(/Composición desconocida · null/, [{ ...a, layout: null }]);
+  fails(/Falta la segunda maqueta · doble/, [a, { ...pair, second: undefined }]);
+  fails(/Falta el rótulo de cada maqueta · doble/, [a, { ...pair, detail: undefined }]);
+  fails(/Estilo solo en lateral · steps/, [{ ...a, ...wide, style: 'steps', rows, rowCues: { 1: 'uno', 2: 'dos' } }]);
+  fails(/Estilo solo en lateral · conversion/, [{ ...a, ...wide, conversion: '1 h' }]);
+  fails(/Tarjeta de examen solo en lateral/, [{ ...a, ...wide }], { exam: { at: 'a', text: 'x', objective: 'y' } });
+  fails(/Un paso de datos no lleva estilo/, [{ ...a, ...figure('uno'), style: null }]);
+
+  // Limits of the drawings that no label can change.
+  const bars = (value, more) => {
+    const list = [{ label: 'A', value, word: 'cero' }, { label: 'B', value: 100, word: 'uno' }];
+    return [{ ...a, layout: 'datos', data: { kind: 'barras', unit: 'h', ...more, rows: list } }];
+  };
+  passes(bars(1));
+  fails(/La barra «A» mide menos de 6 px · esa comparación necesita otra imagen/, bars(0));
+  fails(/La barra «A» mide menos de 6 px/, bars(0.6, { max: 200 }));
+  const line = (at) => {
+    const items = [['A', 'cero', 0], ['B', 'uno', at], ['C', 'dos', 100]].map(([label, word, x]) => ({ label, when: 'hoy', word, at: x }));
+    return [{ ...a, layout: 'datos', data: { kind: 'linea', items } }];
+  };
+  passes(line(4));
+  fails(/Los hitos «A» y «B» quedan demasiado juntos/, line(3.8));
+  fails(/Los hitos «B» y «C» quedan demasiado juntos/, line(97));
+  const side = { ...a, style: 'cifra', data: { ...figure('uno').data, note: 'Una nota' } };
+  passes([side]);
+  fails(/Debajo de la cifra va una sola línea · usa detail o note/, [{ ...side, detail: 'Otra' }]);
+  fails(/Un plano va a un ancla/, [{ ...b, model: 'sede', shots: [{ anchor: 'CPD', zoom: 1.5, whole: null, word: 'tres' }] }]);
+});
+
+test('variety warns about one transition for everything, too many emphases and crowded steps', async () => {
+  const { episodeVariety } = await import('./studio-plan.mjs');
+  const scene = (id, beats) => ({ id, art: { model: 'portal', beats }, takes: [{ display: 'voz' }] });
+  const about = (what, ...scenes) => episodeVariety(scenes, 2).filter((w) => w.startsWith('Variedad · ' + what));
+  const steps = (names, more = () => ({})) => names.map((model, i) => ({ at: 'm' + i, big: 'x', model, ...more(i) }));
+  const five = ['sede', 'obra', 'triaje', 'niveles', 'campus']; // four changes: the first step has none before it
+
+  const same = 'siempre la misma transición';
+  const fades = ['Variedad · siempre la misma transición · fundido · 4 cambios'];
+  assert.deepEqual(about(same, scene('s1', steps(five))), fades);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ transition: 'cortina' })))), [
+    'Variedad · siempre la misma transición · cortina · 4 cambios',
+  ]);
+  assert.deepEqual(about(same, scene('s1', steps(five.slice(1)))), []); // three changes
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => (i === 2 ? { transition: 'empuje' } : {})))), []);
+  // An explicit fade is the default one.
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => (i === 2 ? { transition: 'fundido' } : {})))), fades);
+  // Changes are counted within each scene, and the same maquette again is not a change.
+  assert.deepEqual(about(same, scene('s1', steps(five.slice(0, 3))), scene('s2', steps(five.slice(2)))), fades);
+  assert.deepEqual(about(same, scene('s1', steps(['sede', 'sede', 'obra', 'obra', 'triaje', 'sede']))), []);
+  // After a step without a maquette nothing leaves the screen, so there is no change to dress.
+  for (const layout of ['datos', 'diagrama']) {
+    const cut = steps(['sede', 'obra', 'triaje', 'triaje', 'campus', 'sede'], (i) => (i === 3 ? { layout } : {}));
+    assert.deepEqual(about(same, scene('s1', cut)), []);
+  }
+
+  // Between two compositions, or in `doble`, only the fade exists, so those changes are not advice to give.
+  const layouts = ['lateral', 'protagonista', 'lateral', 'protagonista', 'lateral'];
+  assert.deepEqual(about(same, scene('s1', steps(five, (i) => ({ layout: layouts[i] })))), []);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ layout: 'doble' })))), []);
+  assert.deepEqual(about(same, scene('s1', steps(five, () => ({ layout: 'protagonista' })))), fades);
+
+  const many = 'demasiados énfasis';
+  const one = { emphasis: [{ text: 'x', as: 'marca', word: 'x' }] };
+  const marked = (n, of) => steps(Array(of).fill('sede'), (i) => (i < n ? one : { emphasis: [] }));
+  assert.deepEqual(about(many, scene('s1', marked(2, 5))), []); // exactly 40 %
+  assert.deepEqual(about(many, scene('s1', marked(3, 5))), ['Variedad · demasiados énfasis · 3 de 5 pasos']);
+  assert.deepEqual(about(many, scene('s1', marked(3, 3))), []); // too few steps for a share
+
+  const full = 'paso recargado';
+  const three = { pins: [1], rings: [1, 2], travel: [1], stamps: [], enter: 'lado' };
+  assert.deepEqual(about(full, scene('s1', steps(['sede'], () => three))), []);
+  assert.deepEqual(about(full, scene('s1', steps(['sede'], () => ({ ...three, ...one })))), [
+    'Variedad · paso recargado · s1 · m0 · emphasis, travel, pins, rings',
+  ]);
+
+  // They also apply without a single maquette, and never to version 1.
+  const drawn = steps(Array(4).fill('sede'), () => ({ layout: 'datos', ...one }));
+  assert.deepEqual(episodeVariety([scene('s1', drawn)], 2), ['Variedad · demasiados énfasis · 4 de 4 pasos']);
+  assert.deepEqual(episodeVariety([scene('s1', steps(five, () => ({ ...three, ...one })))], 1), []);
 });

@@ -83,8 +83,12 @@ def main():
                 produce(job)
         job.finish("complete")
     except (Paused, KeyboardInterrupt) as e:
+        # Every pause blocks the next phases until `reanudar`, also one that nobody asked for: otherwise
+        # another phase would replace the stored request and there would be nothing left to resume.
+        if job.phase != "doctor" and not job.pause.exists():
+            atomic(job.pause, {"cause": str(e)})
         job.finish("paused", str(e))
-        print("En pausa.", e, "Vuelve a ejecutar con reanudar.")
+        print("En pausa.", str(e).rstrip(".") + ".", "Vuelve a ejecutar con reanudar.")
         return 75
     except Exception as e:
         job.finish("failed", str(e))

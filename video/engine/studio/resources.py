@@ -506,7 +506,10 @@ class Job:
         if cpus > 1:
             self.tune()
         try:
-            while psutil.virtual_memory().available // MIB < mib + 768 or self.threads < cpus:
+            while (free := psutil.virtual_memory().available // MIB) < mib + 768 or self.threads < cpus:
+                if "waitingForMiB" not in self.status:
+                    short = f"{free} MiB libres de {mib + 768}" if free < mib + 768 else f"hilos libres: {self.threads} de {cpus}"
+                    print(f"  Esperando recursos · {short}. Cierra otros programas si puedes.")
                 self.status.update(waitingForMiB=mib + 768, waitingForThreads=cpus)
                 self.checkpoint()
                 if time.monotonic() - start > 300:
@@ -564,6 +567,8 @@ class Job:
     def worker(self, command, payload, label, *, window=None):
         config = self.logs / (label + ".json")
         brake = self.logs / (label + ".ceder") if window else None
+        if brake:  # one left by an earlier batch of the same name would stop this one at its first pose
+            brake.unlink(missing_ok=True)
         atomic(
             config,
             dict(
@@ -609,7 +614,8 @@ class Job:
             # episode to the free thread count of its first second.
             self.tune()
             if offset or retries:
-                self.reserve(1050, 200 + count - offset)
+                memory, disk = payload.get("reserve", (1050, 1))
+                self.reserve(memory, 200 + disk * (count - offset))
             n = pose_window(self.threads, goal, count - offset)
             current = {**payload, "jobs": subjobs(jobs, offset, n)}
             name = label if not offset else f"{label}-{offset + 1:04d}"

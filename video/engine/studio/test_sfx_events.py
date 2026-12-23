@@ -5,6 +5,7 @@ import unittest
 from types import SimpleNamespace
 
 from cache import HERE, Cache
+from font_store import fonts
 from graphics import Artwork
 from layout import scene_score
 from test_default_motion import ANCHORED, ASSETS, BASE, SPOKEN, WORD_FRAMES, clock, spoken_clock, trip
@@ -15,7 +16,7 @@ class SfxEventTests(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def travel(self, travel, version=2, **beat):
         take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}]}

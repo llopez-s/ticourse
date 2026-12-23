@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from PIL import Image
 
 from cache import HERE, Cache
+from font_store import fonts
 from frames import schedule
 from graphics import Artwork
 from keys import keyed_frames, sample
@@ -54,7 +55,7 @@ class DefaultMotionTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, art, tl, beats=None):
         sc = {**BASE, "art": {"modelId": "network", **({"beats": beats} if beats else {})}}
@@ -429,7 +430,7 @@ class DefaultMotionTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             calls = []
-            job, tl = stub_job(Path(tmp) / "job", Cache(tmp), 2)
+            job, tl = stub_job(Path(tmp) / "job", Cache(tmp, reuse=fonts()), 2)
             from unittest.mock import patch
 
             with patch("plates.frames_for", fake_previews(tmp, calls=calls)):
@@ -461,7 +462,7 @@ class LayoutTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def pose(self, name, box):
         """Stub of Task 5's accessor: every pose has this opaque box, in 1120 x 1024 pose pixels."""
@@ -646,7 +647,7 @@ class LayoutTests(unittest.TestCase):
             home.mkdir()
             scene = {**BASE, "art": {"modelId": "network", "beats": [beat]}}
             job = SimpleNamespace(cfg=cfg, scenes=[scene], slug="prueba", home=home, engine=HERE.parent,
-                                  cache=Cache(tmp))  # fmt: skip
+                                  cache=Cache(tmp, reuse=fonts()))  # fmt: skip
             # 560 x 512 block (150, 150, 410, 350): far smaller than the whole pose.
             with patch("plates.frames_for", fake_previews(tmp, box=(150, 150, 410, 350))):
                 artwork, specs = composition(job, clock(300, {"c1": 5}), ASSETS)
@@ -863,7 +864,7 @@ class TravelTests(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, travel, n=600, version=2, **beat):
         take = {"id": "t", "display": SPOKEN, "cues": [{"id": "c1", "displayIndex": 0}]}

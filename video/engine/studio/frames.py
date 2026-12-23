@@ -4,27 +4,44 @@ import subprocess
 import sys
 from collections import defaultdict
 from cache import atomic, require
+from keys import sample
 from layout import validate
 import stillness
 from motion import Motion, runs
 from resources import child_flags
 
 W, H = 480, 270
+SHOT = 18  # version 2: length of an approach to a detail (`shots`); uncovering a model takes less
 BRIEF = 15  # version 2: a keyed model change this short is a move, a slide or a fade, never a slow push
+PASSING = 4  # frames: a figure of a counter this brief is not read by itself
 
 
 def moved(item):
     """Version 2: frames where a model strip changes fast, as the montage directs it (a layout move, the doble
     second model's entry or crossfade, a fade back in after a diagram or a question). QA expects large
-    changes there; a slow push or a hold is left out, so a jump during one is still an error."""
+    changes there; a slow push or a hold is left out, so a jump during one is still an error.
+    A strip seen through a window, or in detail, may move for up to SHOT frames; a slow push of it runs at
+    constant speed (`linear`), so BRIEF still applies to it."""
     frames = set()
     if item.get("fade"):
         frames.update(range(item["a"], item["a"] + item["fade"] + 1))
     keys = item.get("keys") or []
     for (f0, *p), (f1, *q) in zip(keys, keys[1:]):
-        if p != q and f1 - f0 <= BRIEF:
+        directed = (item.get("window") or item.get("detail")) and f0 not in item.get("linear", ())
+        if p != q and f1 - f0 <= (SHOT if directed else BRIEF):
             frames.update(range(f0, f1 + 1))
+    window = item.get("window") or []
+    for (f0, *p), (f1, *q) in zip(window, window[1:]):
+        if p != q and f1 - f0 <= SHOT:
+            frames.update(range(max(f0, item["a"]), min(f1, item["b"]) + 1))
     return frames
+
+
+def counting(item):
+    """True for a figure of a counter that is passing by: two frames, or still coming in at its middle frame.
+    The one where the count stops is checked like any other label."""
+    middle = (item["a"] + item["b"]) // 2
+    return item.get("role") == "tally" and (item["b"] - item["a"] <= PASSING or sample(item, middle)[3] < 1)
 
 
 def schedule(specs, tl):
@@ -47,9 +64,10 @@ def schedule(specs, tl):
         for item in score["items"]:
             a, b = base + item["a"], base + item["b"]
             cuts.update([a, b])
-            if item["kind"] == "text":
+            if item["kind"] == "text" and not counting(item):
                 text[(a + b) // 2].append(item)
-            if item["kind"] == "model" and score.get("version", 1) >= 2:
+            # The bars of a chart leave together and cover as much of the picture as a model.
+            if (item["kind"] == "model" or item.get("role") == "bar") and score.get("version", 1) >= 2:
                 cuts.update(base + f for f in moved(item))
             if item["kind"] == "model" and len(set(item["frames"])) > 1:
                 actions.extend(runs(item["frames"], a, item["id"]))

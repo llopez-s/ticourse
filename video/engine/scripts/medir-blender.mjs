@@ -68,7 +68,7 @@ function collect(home, elapsed, warm) {
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line));
-  const poses = stats.filter((t) => t.cached === false && /^(?:completo|region)-/.test(t.task));
+  const poses = stats.filter((t) => t.cached === false && /^(?:completo|region|detalle)-/.test(t.task));
   const control = join(home, 'control.json');
   const acceptance = existsSync(control) ? read(control) : null;
   const media = acceptance?.media;
@@ -132,7 +132,7 @@ function collect(home, elapsed, warm) {
     compact: Boolean(book.compact),
     previewPoses: stats.filter((t) => /^previo-/.test(t.task) && t.cached === false).length,
     libraryHits: stats.filter(
-      (t) => t.cached && /^(?:norte$|tokens-|biblioteca$|compases$|modelo-|completo-|region-|pase-|previo-)/.test(t.task)
+      (t) => t.cached && /^(?:norte$|tokens-|biblioteca$|compases$|modelo-|completo-|region-|detalle-|pase-|previo-)/.test(t.task)
     ).length,
     poses: poses.length,
     poseSeconds: round(total(poses.map((t) => t.seconds))),

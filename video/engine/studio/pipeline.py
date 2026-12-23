@@ -37,8 +37,16 @@ for last in ("exportar", "editable", "qa"):
 ROUTES["producir"] = FULL
 
 
+def route(phase, cfg):
+    """The automatic effects of version 2 come from the montage: a mix on its own must not hear an old one."""
+    phases = list(ROUTES[phase])
+    if phase == "mezcla" and cfg.get("designVersion", 1) >= 2 and cfg.get("autoSfx", True):
+        phases[phases.index("mezcla") :] = ["maquetas", "montar", "mezcla"]
+    return phases
+
+
 def produce(job):
-    phases = ROUTES[job.phase]
+    phases = route(job.phase, job.cfg)
     from resources import run
     from messages import synthesize_messages, message_checks, speech
 

@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { acquireHeavyLock, HEAVY_LOCK_FILE } from './lib/heavy-lock.mjs';
 import { profileFor, trackNotice } from './lib/profiles.mjs';
 import { progressSummary } from './lib/studio-status.mjs';
+import { detour, parsePhase, pausedMessage, resumed } from './lib/studio-resume.mjs';
 import { directionSheet } from './lib/studio-plan.mjs';
 import { studioTools } from './lib/studio-tools.mjs';
 import { checkDestination, partialDestination, plan, preflight, read, safe } from './lib/studio.mjs';
@@ -47,7 +48,7 @@ const usage =
   phases.join('|') +
   ']\n' +
   '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)]\n' +
-  '  Por defecto produce el piloto local. Nunca sube ni publica. Ver docs/produccion-blender.md.';
+  '  Tras una pausa, reanudar sigue donde estaba y reanudar <fase> hace antes esa fase.\n  Por defecto produce el piloto local. Nunca sube ni publica. Ver docs/produccion-blender.md.';
 
 function write(file, data) {
   const temp = file + '.' + process.pid + '.tmp';
@@ -106,8 +107,9 @@ async function main() {
   if (opt.pista !== undefined) throw Error('Usa --pista con siguiente');
   const slug = opt.video;
   const scope = opt.episodio ? 'episodio' : 'piloto';
-  const phase = positionals[0] ?? 'producir';
-  if (!safe(slug) || positionals.length > 1 || !phases.includes(phase)) throw Error(usage);
+  const asked = parsePhase(positionals, phases);
+  if (!safe(slug) || !asked) throw Error(usage);
+  const { phase, resume } = asked;
   for (const [k, max] of [
     ['batch', 8],
     ['threads', 64],
@@ -115,7 +117,7 @@ async function main() {
     if (opt[k] && (!/^[1-9]\d*$/.test(opt[k]) || Number(opt[k]) > max)) throw Error(k + ' fuera de rango');
   }
   if (opt.take && !['voz', 'escuchar', 'alinear', 'validar'].includes(phase))
-    throw Error('Usa --take con voz, escuchar o alinear');
+    throw Error('Usa --take con voz, escuchar, alinear o validar');
   if (
     opt.scene &&
     !(phase === 'revisar' && opt.previa) &&
@@ -139,7 +141,7 @@ async function main() {
 
   const studio = join(PATHS.outDir, 'estudio');
   if (opt.ensayo && !safe(opt.ensayo)) throw Error('Nombre de ensayo no válido');
-  if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca solo para medir la reutilización en un ensayo.');
+  if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca con --ensayo: un episodio ya usa la biblioteca común.');
   if (opt.contra && phase !== 'escuchar') throw Error('Usa --contra con escuchar');
   if (opt.vse && opt.compacto) throw Error('Elige --vse o --compacto');
   if (opt.resumen && phase !== 'estado') throw Error('Usa --resumen con estado');
@@ -210,7 +212,8 @@ async function main() {
   try {
     const acquired = performance.now();
     const manifest = readManifest(slug);
-    if (!['validar', 'reanudar'].includes(phase) && existsSync(pause)) throw Error('Trabajo en pausa. Usa reanudar.');
+    const stored = existsSync(job) ? read(job) : undefined;
+    if (!['validar', 'doctor'].includes(phase) && !resume && existsSync(pause)) throw Error(pausedMessage(stored, phase));
     const origin = !['doctor', 'validar'].includes(phase) ? preflight(root, slug) : undefined;
     const { analyzeNarration, loadSources, reportOrThrow } = await import('./lib/narration.mjs');
     const sources = loadSources(PATHS);
@@ -220,7 +223,8 @@ async function main() {
     }
     const script = analyzeNarration(sources, { ...profileFor(manifest.profile), track: manifest.track });
     reportOrThrow(script, { warn: () => {} });
-    const old = phase === 'reanudar' ? read(job) : {};
+    // Without a pause, `reanudar <fase>` is that phase alone: a finished request lends it nothing.
+    const old = resume && (phase === 'reanudar' || existsSync(pause)) ? resumed(stored, phase) : {};
     const sharedDesign = join(engine, 'studio/episodes', slug + '.json');
     const localDesign = join(work, 'diseno-sugerido.json');
     const designFile = opt.design
@@ -264,7 +268,9 @@ async function main() {
     request.setupSeconds = (performance.now() - began) / 1000 - request.queueSeconds;
     if (phase !== 'doctor') checkDestination(studio, work);
     mkdirSync(work, { recursive: true });
-    if (phase === 'reanudar' && existsSync(pause)) unlinkSync(pause);
+    const aside = detour(work);
+    if (resume) aside.begin(phase);
+    else if (phase === 'doctor' && existsSync(pause)) unlinkSync(pause);
     if (!['doctor', 'preparar'].includes(phase)) write(job, args);
     if (phase !== 'doctor' && createDraft)
       writeFileSync(localDesign, JSON.stringify(design, null, 2) + '\n', { flag: 'wx' });
@@ -304,6 +310,8 @@ async function main() {
     });
     if (result.error) throw result.error;
     process.exitCode = result.status ?? 1;
+    const pending = result.status === 0 && phase !== 'doctor' ? aside.end(args.phase) : null;
+    if (pending) console.log(pending);
   } finally {
     release();
   }

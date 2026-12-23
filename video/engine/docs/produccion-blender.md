@@ -205,7 +205,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
 - **Quietud.** En el diseño de versión 2, ninguna imagen se queda sin cambios más de 10 s. Lo comprueba
   el validador del montaje y, sobre el vídeo terminado, el informe de revisión (porcentaje quieto, tramo más
   largo, banda y hoja de contactos). Solo quedan exentos la lectura de una pregunta, entre `from` y `answerAt`,
-  y los pasos marcados `still` con su `stillWhy`. Rellena el resto con movimiento que explique algo: un viajero,
+  y los pasos o las respuestas (`reveal`) marcados `still` con su `stillWhy`. Rellena el resto con movimiento que explique algo: un viajero,
   un anillo sobre el ancla, un rótulo anclado o un acercamiento.
 - **La imagen en la respuesta.** Al dar la solución, la maqueta de la escena vuelve a la pantalla junto a la respuesta
   y la explicación, y puede dirigirse con `reveal`. Nada de ello aparece antes de `answerAt`. Si la explicación

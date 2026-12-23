@@ -2,14 +2,16 @@
 
 from copy import deepcopy
 from cache import key, require, atomic
+from crop import folder
 from plates import frames_for, recover
 
 
-def needed(scores):
+def needed(scores, detail=None):
+    """Poses the strips use, by model: all of them, or only the ones with (or without) double resolution."""
     by_asset = {}
     for score in scores:
         for item in score["items"]:
-            if item["kind"] == "model":
+            if item["kind"] == "model" and detail in (None, bool(item.get("detail"))):
                 by_asset.setdefault(item["id"], set()).update(item["frames"])
     return by_asset
 
@@ -19,7 +21,12 @@ def materialize(job, specs, artwork, assets, preview):
     # The preview uses the same layout, timing and fonts at 50%, with sparse poses.
     scores = deepcopy(specs["scenes"])
     cover = specs["cover"]
-    requests = needed([*scores, cover])
+    if preview:
+        # A preview shows the close-ups with its normal poses, at half size like everything else.
+        for score in scores:
+            for item in score["items"]:
+                item.pop("detail", None)
+    requests, closeups = needed([*scores, cover], False), needed(scores, True)
     if preview:
         for uid, wanted in requests.items():
             anchors = {i for a, b in assets[uid]["clips"].values() for i in [a, (a + b) // 2, b]}
@@ -34,6 +41,11 @@ def materialize(job, specs, artwork, assets, preview):
     for uid, frames in poses.items():
         for number, src in frames.items():
             job.cache.install(src, root / "media/planos" / uid / f"f{number:04}.png")
+    if closeups:
+        for uid, frames in frames_for(job, assets, closeups, detail=True).items():
+            for number, src in frames.items():
+                name = folder(dict(id=uid, detail=True))
+                job.cache.install(src, root / "media/planos" / name / f"f{number:04}.png")
     return root, scores
 
 
@@ -45,7 +57,7 @@ def sources(score):
         elif item["kind"] == "image":
             paths.add(item["path"])
         elif item["kind"] == "model":
-            paths.update(f"media/planos/{item['id']}/f{f:04}.png" for f in item["frames"])
+            paths.update(f"media/planos/{folder(item)}/f{f:04}.png" for f in item["frames"])
     return sorted(paths)
 
 
@@ -93,11 +105,17 @@ def sample(job, specs, artwork, assets):
     root, scores = materialize(job, specs, artwork, assets, True)
     folder = job.home / "bocetos"
     folder.mkdir(exist_ok=True)
+    frames = markers(scores)
+    current = {f"f{frame:05d}.png" for frame in frames}
+    # Sketches of an earlier timing or of another selection would be reviewed as if they were current.
+    for old in folder.glob("f[0-9]*.png"):
+        if old.name not in current:
+            old.unlink()
     job.reserve(740)
     job.blender(
         "vse.py",
         dict(
-            **common(job, root, "samples", True), scores=scores, frames=markers(scores), samples=str(folder)
+            **common(job, root, "samples", True), scores=scores, frames=frames, samples=str(folder)
         ),
         "bocetos",
     )
@@ -154,7 +172,7 @@ def render_clips(job, root, scores, preview=False):
         from compact import compact
 
         return compact(job, root, scores, preview)
-    revision = [store.version("vse.py"), job.blender_revision]
+    revision = [store.version("vse.py", "crop.py", "keys.py"), job.blender_revision]
     pending, clips = [], []
     for score in scores:
         media = {p: store.digest(root / p) for p in sources(score)}

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from PIL import ImageFont
 
+import resources  # noqa: F401 - adds the dependencies of the studio to the path
 import diagram
 
 FONT = Path(__file__).resolve().parents[1] / "src/fonts/InterVariable-latin.woff2"
@@ -185,11 +186,12 @@ class DiagramScene(unittest.TestCase):
         from types import SimpleNamespace
 
         from cache import HERE, Cache
+        from font_store import fonts
         from graphics import Artwork
 
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name)))
+        cls.art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(tmp.name, reuse=fonts())))
 
     def score(self, *beats, n=600, version=2, cues=None, think=(), collect_only=False):
         from layout import scene_score

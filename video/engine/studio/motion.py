@@ -4,6 +4,7 @@ from collections import defaultdict
 from functools import lru_cache
 
 from cache import require
+from crop import crop_at, density, folder
 from keys import sample
 
 # Luma of the #123047 backdrop that guide() paints under the strip.
@@ -24,17 +25,25 @@ def runs(frames, first, label):
         yield start, first + len(frames), label
 
 
-def guide(path, scale, x, y, factor=4):
+def guide(path, scale, x, y, factor=4, crop=(0, 0, 0, 0)):
     """Predict the footprint at the same resolution as the decoded luma.
 
     Only strong differences in consecutive poses are used. The exact backdrop,
     compositing and resampling filters can vary between VSE and the decoder.
+    `scale` and `crop` (left, top, right, bottom) count pixels of the file.
     """
     import numpy as np
     from PIL import Image
 
     with Image.open(path) as pose:
         w, h = (round(n * scale / factor) for n in pose.size)
+        if any(crop):
+            left, top, right, bottom = crop
+            shown = Image.new("RGBA", pose.size)  # what remains stays in place, as in Blender
+            if left + right < pose.width and top + bottom < pose.height:
+                inside = (left, top, pose.width - right, pose.height - bottom)
+                shown.paste(pose.crop(inside), inside[:2])
+            pose = shown
         small = pose.resize((w, h), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB", (1920 // factor, 1080 // factor), "#123047")
     canvas.paste(small, (round(x / factor - w / 2), round(y / factor - h / 2)), small.getchannel("A"))
@@ -131,7 +140,12 @@ class Motion:
             x, y, scale, alpha = item["x"], item["y"], item["scale"], 1
         # Rounded so float noise from the easing cannot defeat the cache; sub-0.01 px and 1e-4 scale are invisible.
         footprint = self.read(
-            self.folder / item["id"] / f"f{number:04}.png", round(scale, 4), round(x, 2), round(y, 2), factor
+            self.folder / folder(item) / f"f{number:04}.png",
+            round(scale / density(item), 4),
+            round(x, 2),
+            round(y, 2),
+            factor,
+            crop_at(item, item["a"] + i),
         )
         if alpha >= 1:
             return footprint
