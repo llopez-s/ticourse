@@ -1,5 +1,9 @@
 # TICourse · Alertópolis
 
+## Búsqueda acotada
+
+Usa `git ls-files` / `rg -l` y abre coincidencias/rangos. Para lógica/UI empieza en `src/lib/`, `src/components/`, `src/pages/` y tests; amplía a worker/scripts/datos si procede. Para contenido localiza pista/lección por ID en `src/data/tracks.ts` y `src/data/course.ts`; lee su módulo, fuentes y tests necesarios. Para vídeo localiza slug/manifiesto en `video/` y referencias en `public/videos/`; no leas arte, medios, inventarios ni bancos completos por defecto. Consulta documentación por sección. Amplía alcance cuando proceda, sin excluir archivos ni omitir verificaciones exigidas.
+
 ## Producción de vídeos
 
 Para un vídeo nuevo de cualquier pista, sigue el [procedimiento de producción](video/engine/docs/produccion-blender.md)
