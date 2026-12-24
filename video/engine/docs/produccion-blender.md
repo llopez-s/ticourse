@@ -109,6 +109,20 @@ escuchándolas antes de decidir dónde dividirlas. Las marcas y la cuenta atrás
 `frozen: null` indica que el manifiesto carece de fecha de cierre. Esta consulta no graba, renderiza
 ni cambia el estado del guion.
 
+## Corregir un vídeo ya subido
+
+Solo cuando la propietaria lo pide. YouTube no permite cambiar el archivo: la corrección se sube como vídeo nuevo, con otro ID.
+
+1. Si `origin/main` ya lo muestra como integrado, el estudio no lo deja rehacer. Acuerda antes con ella cómo retirarlo de la lección.
+2. Copia `episodio/entrega`, los controles, el diseño y `youtube-upload.json` en `out/estudio/anteriores/<id de YouTube>/`.
+3. Localiza la causa y corrige solo las tomas afectadas. Deja una comparación de antes y después para que ella la escuche.
+4. Añade `--rehacer <id de YouTube>` a cada orden. El estudio comprueba que ese ID es el registrado y que la copia guardada es
+   exactamente el vídeo subido. Sin esa opción, o si hay una grabación o una marca de aprobado, sigue bloqueado.
+5. Empieza por `subtitulos` y `bocetos`, y compara duraciones: si cambian, se mueven capítulos y subtítulos.
+6. Tras `producir` y `revisar --detalle`, sube el vídeo nuevo en privado y sustituye en la lección el ID, los segundos de los capítulos,
+   los subtítulos, la transcripción, las huellas y la prueba que los fija. Regenera el inventario.
+7. El vídeo anterior se queda como está hasta que ella decida. No lo borres ni cambies su privacidad.
+
 ## Voz
 
 **Recuperar Norte.** El perfil sintético `qwc-norte-plaza` se conserva localmente en
@@ -164,6 +178,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   Un ejemplo nuevo debe llevar al menos dos ces o zetas claras y pasar el control. El control mide el seseo, no la melodía ni
   las eses aspiradas, y las tomas sin ces ni zetas salen como «sin medir»: esas hay que escucharlas.
   Medido el 2026-12-24 en siete vídeos: 20 de 33 ces y zetas con el primer ejemplo de intriga, 4 de 401 en neutra y 0 de 47 en el resto.
+  Ese día se cambió la muestra de intriga por `intriga-c15418`, elegida de oído: con la misma frase y semilla pasó de 3 de 3 a 0 de 3.
+  Los vídeos anteriores al cambio conservan sus tomas; al rehacerlos, las de intriga se vuelven a grabar.
 - **Si falta el paquete**, intenta recuperarlo de la copia privada. Puedes avanzar con guion y diseño.
   Para usar otra voz, compara las mismas frases a ciegas, sin música y a igual sonoridad (en NTP, −18 LUFS
   en las muestras). Exige continuidad, naturalidad y dicción al menos equivalentes. Documenta la elección

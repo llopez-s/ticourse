@@ -96,8 +96,21 @@ export function protectedSnapshots(refs, file, slug, batch) {
 
 const recordingFile = /\.(?:wav|flac|mp3|mov|mp4|m4a|m4v|aiff?|opus|ogg|webm|mkv|zip)$/i;
 
+// The owner can ask to correct a video already uploaded. Name the exact delivery it replaces and keep
+// an intact copy first. A recording, an approval mark or a video already on origin/main stay protected.
+export function replaceable(root, slug, id) {
+  check(/^[\w-]{11}$/.test(id), 'Identificador de YouTube no válido');
+  const rows = read(join(root, 'src/data/security/produced-videos.json')).filter((row) => row.id === slug);
+  check(rows.length === 1 && rows[0].youtube === id, 'Ese no es el vídeo registrado de ' + slug + ' · ' + id);
+  const copy = join(root, 'video', slug, 'out/estudio/anteriores', id, 'entrega', slug + '.mp4');
+  check(existsSync(copy), 'Guarda antes la entrega que se sustituye · ' + copy);
+  const digest = createHash('sha256').update(readFileSync(copy)).digest('hex');
+  check(digest === rows[0].production.renderedHash, 'La copia guardada no es el vídeo subido · ' + copy);
+  return true;
+}
+
 // Look beyond this checkout. Only write under an ignored, dedicated namespace.
-export function preflight(root, slug, { probe, list = readdirSync, batch } = {}) {
+export function preflight(root, slug, { probe, list = readdirSync, batch, replacing } = {}) {
   function git(...args) {
     return execFileSync('git', ['-c', 'core.commitGraph=false', ...args], {
       cwd: root,
@@ -117,19 +130,22 @@ export function preflight(root, slug, { probe, list = readdirSync, batch } = {})
   check(safe(slug), 'Identificador de vídeo no válido');
   const inventory = 'src/data/security/video-inventory.ts';
   const upstream = probe('rev-parse', 'origin/main').trim();
+  const redo = replacing !== undefined && replaceable(root, slug, replacing);
   const hazards = [];
   for (const [source, raw] of [
     ['copia', readFileSync(join(root, inventory), 'utf8')],
     ['origin/main', probe('show', upstream + ':' + inventory)],
   ]) {
     const status = inventoryStatus(raw, slug);
-    if (status !== 'scripted') hazards.push(source + ' · ' + (status ?? 'sin inventariar'));
+    if (status !== 'scripted' && !(redo && source === 'copia' && status === 'integrated'))
+      hazards.push(source + ' · ' + (status ?? 'sin inventariar'));
   }
   const refs = probe('for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes')
     .trim()
     .split(/\r?\n/)
     .filter(Boolean);
-  hazards.push(...protectedSnapshots(refs, inventory, slug, batch));
+  const snapshots = protectedSnapshots(refs, inventory, slug, batch);
+  hazards.push(...(redo ? snapshots.filter((ref) => !ref.endsWith(' · integrated')) : snapshots));
   hazards.push(
     ...refs.filter((ref) => ref.includes(slug) && /(?:voz|grabaci[oó]n|recording|entrega|aprobado|publicado)/i.test(ref))
   );
@@ -143,7 +159,7 @@ export function preflight(root, slug, { probe, list = readdirSync, batch } = {})
     const alternate = join(tree, inventory);
     if (resolve(tree) !== resolve(root) && existsSync(alternate)) {
       const status = inventoryStatus(readFileSync(alternate, 'utf8'), slug);
-      if (status && status !== 'scripted') hazards.push(tree + ' · ' + status);
+      if (status && status !== 'scripted' && !(redo && status === 'integrated')) hazards.push(tree + ' · ' + status);
     }
     const episode = join(dir, slug);
     if (existsSync(episode) && list(episode).some((name) => recordingFile.test(name))) {
@@ -159,6 +175,7 @@ export function preflight(root, slug, { probe, list = readdirSync, batch } = {})
         existsSync(folder) &&
         list(folder).some((name) => {
           if (rel !== 'out') return !name.startsWith('.');
+          if (redo && /^(?:youtube-upload\.json|.+-youtube\.(?:jpg|png))$/.test(name)) return false;
           return (
             name !== 'estudio' &&
             (recordingFile.test(name) || /(?:\.blend|youtube|aprobado|approved|recording|blender|entrega)/i.test(name))
@@ -187,7 +204,7 @@ export function preflight(root, slug, { probe, list = readdirSync, batch } = {})
       if (rel !== 'video.json' || ['approved', 'recorded', 'published', 'youtubeId'].some((key) => read(path)[key]))
         hazards.push(path);
     }
-    if (existsSync(join(tree, 'public/videos', slug + '-poster.png'))) hazards.push('póster público');
+    if (!redo && existsSync(join(tree, 'public/videos', slug + '-poster.png'))) hazards.push('póster público');
   }
   check(!hazards.length, 'Producción protegida. Revisa antes de continuar · ' + hazards.join(', '));
   const dest = 'video/' + slug + '/out/estudio';

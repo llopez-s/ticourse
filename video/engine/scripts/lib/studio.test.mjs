@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -64,7 +65,8 @@ function checkout(t) {
   return {
     root,
     episode,
-    attempt: () => preflight(root, 'prueba', { probe, batch: (_, refs) => refs.map((r) => r + ' missing').join('\n') }),
+    attempt: (extra) =>
+      preflight(root, 'prueba', { probe, batch: (_, refs) => refs.map((r) => r + ' missing').join('\n'), ...extra }),
     mark: (state) => {
       origin = state;
     },
@@ -91,6 +93,39 @@ test('a writable production must be pending locally and on the remote snapshot',
   env.branch('');
   env.expose();
   assert.throws(env.attempt, /sin excluir/);
+});
+
+test('an uploaded video can only be redone by naming it, with an intact copy and before it reaches main', (t) => {
+  const env = checkout(t);
+  const id = 'abcdefghi_1';
+  const redo = () => env.attempt({ replacing: id });
+  const data = join(env.root, 'src/data/security');
+  const save = (video) =>
+    writeFileSync(
+      join(data, 'produced-videos.json'),
+      JSON.stringify([
+        { id: 'prueba', youtube: id, production: { renderedHash: createHash('sha256').update(video).digest('hex') } },
+      ])
+    );
+  writeFileSync(join(data, 'video-inventory.ts'), inventory('integrated'));
+  mkdirSync(join(env.episode, 'out'), { recursive: true });
+  writeFileSync(join(env.episode, 'out/youtube-upload.json'), '{}');
+  save('película');
+  assert.throws(env.attempt, /protegida/);
+  assert.throws(redo, /Guarda antes la entrega/);
+  const copy = join(env.episode, 'out/estudio/anteriores', id, 'entrega');
+  mkdirSync(copy, { recursive: true });
+  writeFileSync(join(copy, 'prueba.mp4'), 'otra');
+  assert.throws(redo, /no es el vídeo subido/);
+  writeFileSync(join(copy, 'prueba.mp4'), 'película');
+  assert.equal(redo().upstream, 'abc');
+  assert.throws(env.attempt, /protegida/);
+  assert.throws(() => env.attempt({ replacing: 'abcdefghi_2' }), /no es el vídeo registrado/);
+  env.mark('integrated');
+  assert.throws(redo, /origin\/main · integrated/);
+  env.mark('scripted');
+  writeFileSync(join(env.episode, 'voz.wav'), 'x');
+  assert.throws(redo, /grabación/);
 });
 
 test('different refs can protect the same script even if no branch name mentions it', () => {
