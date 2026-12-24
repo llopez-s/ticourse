@@ -6,7 +6,7 @@ import { useProfileIssue } from '../lib/profileStorage';
 import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
 import { levelInfo, nextRank, rankFor } from '../lib/xp';
-import { countQueue, NEW_PER_DAY } from '../lib/srs';
+import { countQueueForBadge, NEW_PER_DAY } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import { isDone } from '../lib/placement';
 import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/courseProgress';
@@ -57,7 +57,7 @@ export function useCardCounts() {
   const track = useTrackCatalog();
   const today = todayStr();
   const newUsed = day.date === today ? day.newCards : 0;
-  return countQueue(
+  return countQueueForBadge(
     srs,
     track.flashcardIds,
     today,
