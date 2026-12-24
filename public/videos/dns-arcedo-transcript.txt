@@ -1,0 +1,76 @@
+DNS: una gestora, una libreta y un manual
+Alertópolis · Redes y ENS · Servicios de red
+Consorcio Provincial de Arcedo · caso de ejemplo con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Un nombre, una dirección
+
+Una vecina abre desde casa la web del Consorcio de Arcedo. En un instante, el nombre ya es una dirección.
+Lo hace el DNS, sin que el Consorcio mueva un dedo. Veamos quién pregunta a quién, cuánto se recuerda una respuesta y cómo se copia la zona.
+
+00:00:19  La gestora y las ventanillas
+
+Empecemos por el portátil de la vecina. No sabe ir de servidor en servidor, así que le pasa el encargo entero a un resolutor, el de su operador.
+Es como una gestoría. Tú pides el trámite una vez, y la gestora te devuelve el papel hecho. Esa parte, una pregunta y una respuesta, es la resolución recursiva.
+Mientras, la gestora va de ventanilla en ventanilla. La primera, la raíz, no sabe la dirección, pero le dice a quién preguntar, y la siguiente, igual. Cada «pregunta allí» es una remisión.
+Ir así, de servidor en servidor siguiendo remisiones, es la forma iterativa. Al final contesta el del proveedor, que guarda la zona, los nombres del Consorcio.
+Y su respuesta lleva una marca, la de autoritativa. Solo puede ponerla quien tiene la zona.
+
+00:01:12  La marca de autoritativa
+
+¿Te atreves con esta? Al resolutor le llega la dirección del proveedor, con la marca de autoritativa puesta. Y se la pasa al equipo de la vecina. ¿Le llega con la marca o sin ella?
+
+  A. A 1, como le llegó del proveedor
+  B. A 0, porque el equipo no pidió recursión
+  C. A 0, porque el resolutor no es autoritativo de esa zona
+  D. A 1, porque el resolutor siguió las remisiones hasta el final
+
+Sin ella. Esa marca solo la pone un servidor de la zona, y el resolutor del operador no lo es.
+Dejar la marca del proveedor es lo que pide el cuerpo, pero quien contesta al equipo es otro. O sea, el dato es bueno, pero la respuesta no es autoritativa.
+
+00:01:51  La libreta de la gestora
+
+La gestora apunta en su libreta lo que le cuentan en cada ventanilla. Esa libreta es la caché del resolutor.
+Cada dato llega con su plazo de caducidad. Se llama TTL, tiempo de vida, y es un máximo, no una obligación.
+En la zona del Consorcio, ese plazo es de una hora. Si mañana cambia la dirección de su web, durante una hora como mucho habrá resolutores que den la antigua.
+Y también se apunta lo que no existe. Puede que el nombre no esté en la zona, o que esté, pero sin ese tipo de dato.
+Con la negativa llega el registro que abre la zona. Y la negativa dura el menor de dos números, uno de sus campos y el tiempo de vida del propio registro. En el Consorcio, quince minutos.
+
+00:02:41  Un nombre sin IPv6
+
+Ahora, a la libreta. Desde fuera, alguien pide la dirección IPv6 de la web del Consorcio. El nombre existe, pero el Consorcio no tiene IPv6. ¿Qué contesta el proveedor?
+
+  A. Un NXDOMAIN, el código de nombre inexistente
+  B. Una respuesta sin error, vacía y con el SOA de la zona
+  C. El registro A de www, en lugar del AAAA
+  D. Un fallo del servidor, porque falta ese tipo en la zona
+
+Una respuesta sin error y vacía, con el registro que abre la zona. El nombre existe, solo le falta ese dato.
+El código de nombre inexistente es para cuando no hay nombre, y aquí lo hay. Y las dos negativas se apuntan el mismo cuarto de hora.
+
+00:03:20  El manual y su portada
+
+La zona del Consorcio está en dos servidores del proveedor, para no depender de uno.
+En el primario es donde se edita. El secundario tiene una copia, que pide por transferencia de zona.
+Piensa en un manual con el número de edición en la portada. Cada cierto tiempo, el secundario mira ese número, y solo si ha subido, copia.
+Para no esperar, el primario avisa de que hay cambios. Pero el aviso solo hace que mire antes, porque manda el número.
+La copia puede ser entera o solo de lo que ha cambiado. La entera viaja siempre por TCP, en el puerto cincuenta y tres.
+Las consultas van por UDP, al mismo puerto. Y si una respuesta no cabe, llega recortada y se repite por TCP. O sea, el DNS no es solo UDP.
+
+00:04:13  Cambios que ya no están
+
+La última va de copias. Supón que el secundario pide solo los cambios desde su versión. Pero el primario ya no guarda lo que cambió desde entonces. ¿Qué hace?
+
+  A. Le manda la zona completa, como en un AXFR
+  B. Le responde Refused, y el secundario conserva su copia
+  C. Le manda solo el SOA nuevo, para que espere al REFRESH
+  D. No le responde, y el secundario lo reintenta cada RETRY
+
+Le manda la zona completa, como si le hubiera pedido la copia entera.
+Un rechazo sería para quien no tiene permiso para copiar, y el secundario lo tiene. O sea, si no puede dar solo los cambios, va el manual entero.
+
+00:04:47  Para el expediente
+
+Para cerrar el expediente. La gestora te da la respuesta hecha, y ella va de ventanilla en ventanilla.
+Lo que apunta en la libreta caduca, también lo que no existe. Y el secundario copia solo si sube el número de la portada.
+Si un nombre no da lo que esperas, piensa quién te contesta y desde cuándo lo tiene apuntado. Y para rematar, las preguntas de la lección.

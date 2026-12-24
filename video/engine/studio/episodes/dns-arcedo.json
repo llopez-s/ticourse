@@ -1,0 +1,1003 @@
+{
+  "version": 2,
+  "slug": "dns-arcedo",
+  "title": "DNS: una gestora, una libreta y un manual",
+  "shortTitle": "DNS: cómo funciona",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s03-01",
+    "s03-02",
+    "s03-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-02": {
+      "emocion": "calidez"
+    },
+    "s03-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "copia"
+      }
+    },
+    "s04-04": {
+      "emocion": "sorpresa"
+    },
+    "s05-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "vacio"
+      }
+    },
+    "s06-03": {
+      "emocion": "calidez"
+    },
+    "s06-04": {
+      "seed": 3007
+    },
+    "s06-06": {
+      "emocion": "sorpresa"
+    },
+    "s07-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "entero"
+      }
+    },
+    "s08-01": {
+      "emocion": "alegria"
+    },
+    "s08-03": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "vecina",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO  ·  DATOS FICTICIOS",
+      "heading": "Un nombre, una dirección",
+      "beats": [
+        {
+          "at": "home",
+          "layout": "protagonista",
+          "big": "www.arcedo.example",
+          "detail": "Una vecina abre la web del Consorcio",
+          "motion": "abre",
+          "actionCues": {
+            "1": "vecina",
+            "11": "web",
+            "22": "Consorcio"
+          }
+        },
+        {
+          "at": "provider",
+          "layout": "protagonista",
+          "big": "203.0.113.10",
+          "detail": "El nombre ya es una dirección",
+          "motion": "traduce",
+          "actionCues": {
+            "45": "instante",
+            "55": "nombre",
+            "77": "dirección"
+          }
+        },
+        {
+          "at": "title",
+          "label": "REDES Y ENS  ·  SERVICIOS DE RED",
+          "big": "DNS: cómo funciona",
+          "detail": "La zona está en un proveedor externo",
+          "motion": "duerme",
+          "actionCues": {
+            "93": "DNS",
+            "106": "Consorcio",
+            "120": "mueva"
+          }
+        },
+        {
+          "at": "promise",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Tres cosas del DNS",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "quien",
+              "label": "Quién pregunta",
+              "color": "cyan",
+              "icon": "person",
+              "word": "pregunta"
+            },
+            {
+              "id": "cuanto",
+              "label": "Cuánto se recuerda",
+              "color": "amber",
+              "icon": "document",
+              "word": "recuerda"
+            },
+            {
+              "id": "copia",
+              "label": "Cómo se copia",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "copia"
+            }
+          ],
+          "edges": [
+            {
+              "from": "quien",
+              "to": "cuanto",
+              "word": "recuerda"
+            },
+            {
+              "from": "cuanto",
+              "to": "copia",
+              "word": "copia"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-recursiva": {
+      "model": "gestoria",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "La gestora y las ventanillas",
+      "beats": [
+        {
+          "at": "stub",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "El portátil pasa el encargo entero",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "stub",
+              "label": "Portátil de la vecina",
+              "color": "amber",
+              "icon": "person",
+              "word": "portátil"
+            },
+            {
+              "id": "res",
+              "label": "Resolutor del operador",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "servidor"
+            }
+          ],
+          "edges": [
+            {
+              "from": "stub",
+              "to": "res",
+              "label": "consulta A · RD = 1",
+              "word": "pasa"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "pide recursión",
+              "word": "resolutor",
+              "side": "bottom"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "envelope",
+              "color": "cyan",
+              "path": [
+                {
+                  "node": "stub"
+                },
+                {
+                  "node": "res"
+                }
+              ],
+              "from": "encargo",
+              "to": "resolutor",
+              "curve": true,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "gestoria",
+          "layout": "protagonista",
+          "big": "Es como una gestoría",
+          "detail": "Imagen · pides el trámite una vez",
+          "motion": "encarga",
+          "actionCues": {
+            "1": "gestoría",
+            "11": "Tú",
+            "21": "trámite",
+            "30": "vez"
+          }
+        },
+        {
+          "at": "gestoria",
+          "word": "gestora",
+          "layout": "protagonista",
+          "big": "Y te devuelve el papel hecho",
+          "detail": "Imagen · tú no vas a ninguna ventanilla",
+          "motion": "entrega",
+          "actionCues": {
+            "47": "gestora",
+            "57": "devuelve",
+            "69": "papel"
+          }
+        },
+        {
+          "at": "recursive",
+          "big": "Resolución recursiva",
+          "detail": "Una pregunta y una respuesta",
+          "travel": [
+            {
+              "icon": "envelope",
+              "color": "cyan",
+              "path": [
+                {
+                  "anchor": "vecina"
+                },
+                {
+                  "anchor": "gestora"
+                }
+              ],
+              "from": "pregunta",
+              "to": "respuesta",
+              "curve": true,
+              "trail": true,
+              "ring": true
+            }
+          ],
+          "emphasis": [
+            {
+              "text": "recursiva",
+              "as": "marca",
+              "word": "recursiva"
+            }
+          ]
+        },
+        {
+          "at": "root",
+          "model": "remisiones",
+          "transition": "cortina",
+          "big": "De ventanilla en ventanilla",
+          "detail": "La raíz no sabe la dirección",
+          "motion": "raiz",
+          "actionCues": {
+            "1": "gestora",
+            "16": "primera",
+            "27": "sabe",
+            "41": "dice"
+          }
+        },
+        {
+          "at": "root",
+          "word": "siguiente",
+          "model": "remisiones",
+          "layout": "protagonista",
+          "big": "La siguiente, igual",
+          "detail": "Imagen · el servidor del TLD también remite",
+          "motion": "sigue",
+          "stamps": [
+            {
+              "text": "REMISIÓN",
+              "word": "remisión",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1410,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "51": "siguiente",
+            "68": "igual",
+            "79": "Cada",
+            "88": "es"
+          }
+        },
+        {
+          "at": "iterative",
+          "model": "remisiones",
+          "big": "Forma iterativa",
+          "detail": "Imagen · siguiendo remisiones",
+          "emphasis": [
+            {
+              "text": "iterativa",
+              "as": "marca",
+              "word": "iterativa"
+            }
+          ]
+        },
+        {
+          "at": "auth",
+          "model": "remisiones",
+          "big": "Contesta el proveedor",
+          "detail": "Guarda la zona arcedo.example",
+          "motion": "contesta",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "actionCues": {
+            "97": "al",
+            "113": "del",
+            "123": "que",
+            "131": "zona"
+          }
+        },
+        {
+          "at": "aa",
+          "model": "remisiones",
+          "layout": "protagonista",
+          "big": "Respuesta autoritativa: AA = 1",
+          "detail": "Imagen · la marca solo la pone un servidor de la zona",
+          "motion": "sella",
+          "rings": [
+            {
+              "anchor": "medalla",
+              "word": "ponerla"
+            }
+          ],
+          "shots": [
+            {
+              "anchor": "medalla",
+              "zoom": 1.8,
+              "word": "solo"
+            },
+            {
+              "whole": true,
+              "word": "zona"
+            }
+          ],
+          "actionCues": {
+            "139": "marca",
+            "157": "autoritativa"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "gestoria",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "La marca de autoritativa",
+      "beats": [
+        {
+          "at": "trap-1",
+          "style": "warning",
+          "big": "La marca no se hereda",
+          "detail": "Al equipo le contesta el resolutor",
+          "motion": "entrega",
+          "actionCues": {
+            "47": "Dejar",
+            "57": "proveedor",
+            "69": "cuerpo",
+            "80": "contesta"
+          }
+        },
+        {
+          "at": "rule-a",
+          "style": "closing",
+          "big": "El dato es bueno",
+          "detail": "No es autoritativa: AA = 0",
+          "motion": "copia",
+          "stamps": [
+            {
+              "text": "AA = 0",
+              "word": "autoritativa",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1400,
+                715
+              ]
+            }
+          ],
+          "actionCues": {
+            "119": "dato",
+            "128": "bueno"
+          },
+          "firstPose": 119
+        }
+      ],
+      "shortTitle": "La marca de autoritativa"
+    },
+    "s04-cache": {
+      "model": "libreta",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "La libreta de la gestora",
+      "beats": [
+        {
+          "at": "notebook",
+          "layout": "protagonista",
+          "big": "Apunta todo lo que le cuentan",
+          "detail": "Imagen · un apunte por ventanilla",
+          "motion": "apunta",
+          "stamps": [
+            {
+              "text": "CACHÉ",
+              "word": "caché",
+              "color": "cyan",
+              "tilt": -7,
+              "at": [
+                1390,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "1": "gestora",
+            "11": "apunta",
+            "20": "cuentan",
+            "34": "ventanilla"
+          }
+        },
+        {
+          "at": "ttl",
+          "big": "TTL: tiempo de vida",
+          "detail": "Es un máximo, no una obligación",
+          "motion": "caduca",
+          "emphasis": [
+            {
+              "text": "un máximo",
+              "as": "subraya",
+              "word": "máximo"
+            }
+          ],
+          "actionCues": {
+            "47": "plazo",
+            "61": "TTL",
+            "79": "máximo",
+            "88": "obligación"
+          }
+        },
+        {
+          "at": "hour",
+          "layout": "datos",
+          "big": "El plazo en la zona del Consorcio",
+          "data": {
+            "kind": "cifra",
+            "from": 0,
+            "to": 60,
+            "unit": "minutos",
+            "note": "Una hora: TTL de www.arcedo.example, 3600 s",
+            "word": "Consorcio"
+          }
+        },
+        {
+          "at": "change",
+          "model": "mudanza",
+          "layout": "protagonista",
+          "label": "SUPUESTO  ·  CAMBIO DE DIRECCIÓN",
+          "big": "La web se muda de dirección",
+          "detail": "Imagen · supuesto: cambia la de www",
+          "motion": "cambia",
+          "actionCues": {
+            "1": "mañana",
+            "15": "dirección",
+            "33": "web"
+          }
+        },
+        {
+          "at": "change",
+          "word": "durante",
+          "model": "mudanza",
+          "layout": "protagonista",
+          "label": "SUPUESTO  ·  CAMBIO DE DIRECCIÓN",
+          "big": "Y alguien va a la antigua",
+          "detail": "Imagen · supuesto, hasta que caduque su apunte",
+          "motion": "antigua",
+          "stamps": [
+            {
+              "text": "MÁX. 1 HORA",
+              "word": "resolutores",
+              "color": "amber",
+              "tilt": -6,
+              "at": [
+                1400,
+                340
+              ]
+            }
+          ],
+          "actionCues": {
+            "49": "durante",
+            "58": "hora",
+            "78": "habrá",
+            "90": "antigua"
+          }
+        },
+        {
+          "at": "negative",
+          "model": "libreta",
+          "transition": "empuje",
+          "big": "También apunta lo que no existe",
+          "detail": "Es la caché negativa",
+          "motion": "negativa",
+          "layout": "protagonista"
+        },
+        {
+          "at": "nx",
+          "model": "buzones",
+          "layout": "protagonista",
+          "big": "No hay buzón con ese nombre",
+          "detail": "Imagen · NXDOMAIN: el nombre no existe",
+          "motion": "nadie"
+        },
+        {
+          "at": "nodata",
+          "model": "buzones",
+          "layout": "protagonista",
+          "big": "Hay buzón, pero falta ese dato",
+          "detail": "Imagen · NODATA: respuesta vacía, sin error",
+          "motion": "vacio",
+          "actionCues": {
+            "47": "que",
+            "63": "pero",
+            "75": "ese"
+          }
+        },
+        {
+          "at": "soa",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Con la negativa llega el SOA",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "prov",
+              "label": "Servidor de la zona",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "Con"
+            },
+            {
+              "id": "res",
+              "label": "Resolutor",
+              "color": "cyan",
+              "icon": "person",
+              "word": "negativa"
+            }
+          ],
+          "edges": [
+            {
+              "from": "prov",
+              "to": "res",
+              "label": "el registro que abre la zona",
+              "word": "llega"
+            }
+          ],
+          "travel": [
+            {
+              "icon": "document",
+              "color": "amber",
+              "path": [
+                {
+                  "node": "prov"
+                },
+                {
+                  "node": "res"
+                }
+              ],
+              "from": "registro",
+              "to": "zona",
+              "curve": true,
+              "trail": true
+            }
+          ]
+        },
+        {
+          "at": "min",
+          "model": "libreta",
+          "big": "Dura el menor de dos números",
+          "detail": "MINIMUM o el TTL del propio SOA",
+          "motion": "negativa",
+          "emphasis": [
+            {
+              "text": "el menor",
+              "as": "marca",
+              "word": "menor"
+            }
+          ],
+          "actionCues": {
+            "130": "menor",
+            "137": "campos"
+          },
+          "firstPose": 128
+        },
+        {
+          "at": "fifteen",
+          "model": "libreta",
+          "style": "cifra",
+          "big": "Las negativas del Consorcio",
+          "data": {
+            "kind": "cifra",
+            "from": 0,
+            "to": 15,
+            "unit": "minutos",
+            "note": "El menor entre 900 y 3600 s",
+            "word": "Consorcio"
+          },
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "negativa",
+          "firstPose": 147
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "buzones",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Un nombre sin IPv6",
+      "beats": [
+        {
+          "at": "trap-2",
+          "style": "warning",
+          "big": "NXDOMAIN: no hay nombre",
+          "detail": "Pero www sí existe",
+          "motion": "nadie",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "actionCues": {
+            "1": "código",
+            "16": "nombre",
+            "28": "cuando",
+            "38": "hay"
+          }
+        },
+        {
+          "at": "rule-b",
+          "style": "closing",
+          "big": "Las dos caducan igual",
+          "detail": "Máximo, 15 minutos en el Consorcio",
+          "motion": "igual",
+          "actionCues": {
+            "97": "dos",
+            "112": "apuntan",
+            "126": "cuarto"
+          }
+        }
+      ]
+    },
+    "s06-copias": {
+      "model": "ediciones",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "El manual y su portada",
+      "beats": [
+        {
+          "at": "two",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Dos servidores, la misma zona",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "ns1",
+              "label": "ns1 del proveedor",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "zona"
+            },
+            {
+              "id": "ns2",
+              "label": "ns2 del proveedor",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "dos"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ns1",
+              "to": "ns2",
+              "label": "zona arcedo.example",
+              "word": "proveedor"
+            }
+          ]
+        },
+        {
+          "at": "primary",
+          "layout": "protagonista",
+          "big": "En uno se edita, el otro copia",
+          "detail": "Imagen · la copia va por transferencia de zona",
+          "travel": [
+            {
+              "icon": "folder",
+              "color": "amber",
+              "path": [
+                {
+                  "anchor": "original"
+                },
+                {
+                  "anchor": "copiado"
+                }
+              ],
+              "from": "pide",
+              "to": "zona",
+              "curve": true,
+              "trail": true
+            }
+          ],
+          "stamps": [
+            {
+              "text": "PRIMARIO",
+              "word": "primario",
+              "at": [
+                520,
+                335
+              ],
+              "color": "cyan",
+              "tilt": -5
+            },
+            {
+              "text": "SECUNDARIO",
+              "word": "secundario",
+              "at": [
+                1440,
+                335
+              ],
+              "color": "amber",
+              "tilt": 5
+            }
+          ]
+        },
+        {
+          "at": "manual",
+          "layout": "protagonista",
+          "big": "Un manual con número de edición",
+          "detail": "Imagen · en el DNS, el SERIAL del SOA",
+          "stamps": [
+            {
+              "text": "Nº 2",
+              "word": "número",
+              "anchor": "portada",
+              "color": "cyan",
+              "tilt": -4
+            },
+            {
+              "text": "Nº 2",
+              "word": "edición",
+              "anchor": "portada2",
+              "color": "amber",
+              "tilt": 4
+            }
+          ]
+        },
+        {
+          "at": "serial",
+          "big": "Copia solo si ha subido",
+          "detail": "Lo mira cada REFRESH",
+          "motion": "mira",
+          "stamps": [
+            {
+              "text": "Nº 2",
+              "word": "número",
+              "anchor": "portada2",
+              "color": "amber",
+              "tilt": 4
+            },
+            {
+              "text": "Nº 3",
+              "word": "subido",
+              "anchor": "portada",
+              "color": "cyan",
+              "tilt": -4
+            }
+          ],
+          "actionCues": {
+            "1": "tiempo",
+            "13": "secundario",
+            "25": "solo",
+            "34": "subido"
+          }
+        },
+        {
+          "at": "notify",
+          "layout": "protagonista",
+          "big": "NOTIFY: hay cambios",
+          "detail": "Imagen · solo adelanta la comprobación",
+          "motion": "avisa",
+          "stamps": [
+            {
+              "text": "MANDA EL Nº",
+              "word": "manda",
+              "color": "amber",
+              "tilt": -6,
+              "at": [
+                560,
+                420
+              ]
+            }
+          ],
+          "actionCues": {
+            "49": "primario",
+            "61": "avisa",
+            "74": "mire"
+          }
+        },
+        {
+          "at": "axfr",
+          "big": "Entera o solo los cambios",
+          "detail": "AXFR o IXFR",
+          "motion": "copia",
+          "actionCues": {
+            "87": "copia",
+            "100": "solo",
+            "118": "cambiado"
+          }
+        },
+        {
+          "at": "transport",
+          "model": "postal",
+          "transition": "relevo",
+          "big": "La entera, siempre por TCP",
+          "detail": "AXFR: puerto 53",
+          "motion": "certifica",
+          "actionCues": {
+            "87": "entera",
+            "101": "siempre",
+            "119": "TCP",
+            "131": "cincuenta"
+          }
+        },
+        {
+          "at": "udp",
+          "model": "postal",
+          "big": "Las consultas, por UDP",
+          "detail": "Lo normal, también al puerto 53",
+          "motion": "cabe",
+          "actionCues": {
+            "1": "consultas",
+            "14": "van",
+            "24": "UDP"
+          }
+        },
+        {
+          "at": "tc",
+          "model": "postal",
+          "style": "warning",
+          "big": "Si no cabe, llega recortada",
+          "detail": "TC = 1: se repite por TCP",
+          "motion": "recorta",
+          "stamps": [
+            {
+              "text": "TCP 53",
+              "word": "TCP",
+              "anchor": "cinta",
+              "color": "cyan",
+              "tilt": -6
+            }
+          ],
+          "actionCues": {
+            "41": "respuesta",
+            "56": "cabe",
+            "69": "recortada"
+          }
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "ediciones",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "Cambios que ya no están",
+      "beats": [
+        {
+          "at": "trap-3",
+          "model": "perimetro",
+          "style": "warning",
+          "big": "Refused: para quien no tiene permiso",
+          "detail": "Aquí, el secundario sí lo tiene",
+          "motion": "block"
+        },
+        {
+          "at": "full",
+          "layout": "protagonista",
+          "big": "Sin los cambios, va el manual entero",
+          "detail": "Imagen · la zona completa, como en un AXFR",
+          "motion": "entero",
+          "model": "ediciones",
+          "actionCues": {
+            "131": "no",
+            "143": "cambios",
+            "151": "va",
+            "164": "entero"
+          }
+        }
+      ]
+    },
+    "s08-cierre": {
+      "model": "vecina",
+      "label": "PARA EL EXPEDIENTE",
+      "heading": "Para el expediente",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Tres ideas para guardar",
+          "detail": "Quién, cuánto y cómo",
+          "enter": "lado"
+        },
+        {
+          "at": "rule-1",
+          "model": "gestoria",
+          "transition": "empuje",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Ella te da la respuesta hecha",
+          "detail": "Recursiva, para el equipo",
+          "motion": "entrega",
+          "actionCues": {
+            "69": "da",
+            "80": "hecha"
+          },
+          "firstPose": 69
+        },
+        {
+          "at": "rule-1",
+          "word": "ella",
+          "model": "remisiones",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Y va de ventanilla en ventanilla",
+          "detail": "Iterativa, con los servidores",
+          "motion": "sigue"
+        },
+        {
+          "at": "rule-2",
+          "model": "libreta",
+          "layout": "protagonista",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Todo apunte caduca",
+          "detail": "También lo que no existe",
+          "motion": "negativa",
+          "actionCues": {
+            "101": "apunta",
+            "115": "libreta",
+            "130": "también"
+          }
+        },
+        {
+          "at": "rule-3",
+          "model": "ediciones",
+          "layout": "protagonista",
+          "transition": "relevo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "Copia solo si sube el número",
+          "detail": "El SERIAL de la portada",
+          "motion": "copia",
+          "actionCues": {
+            "87": "secundario",
+            "100": "copia",
+            "118": "número"
+          }
+        },
+        {
+          "at": "phrase",
+          "model": "mudanza",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "big": "¿Quién te contesta?",
+          "detail": "¿Y desde cuándo lo tiene apuntado?",
+          "motion": "renueva",
+          "actionCues": {
+            "99": "nombre",
+            "116": "piensa",
+            "124": "contesta"
+          }
+        },
+        {
+          "at": "next",
+          "model": "vecina",
+          "transition": "cortina",
+          "style": "closing",
+          "label": "ALERTÓPOLIS",
+          "big": "Tu turno",
+          "detail": "Las preguntas de la lección"
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}

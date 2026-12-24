@@ -47,7 +47,7 @@ const usage =
   'node video/engine/scripts/blender.mjs --video <slug> [' +
   phases.join('|') +
   ']\n' +
-  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)]\n' +
+  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)] [--rehacer <id de YouTube> (corregir un vídeo subido)]\n' +
   '  Tras una pausa, reanudar sigue donde estaba y reanudar <fase> hace antes esa fase.\n  Por defecto produce el piloto local. Nunca sube ni publica. Ver docs/produccion-blender.md.';
 
 function write(file, data) {
@@ -96,6 +96,7 @@ async function main() {
       previa: flag,
       detalle: flag,
       resumen: flag,
+      rehacer: string,
     },
   });
   if (opt.help) return console.log(usage);
@@ -165,6 +166,7 @@ async function main() {
     if (opt.scene) args.push('--scene', opt.scene);
     if (opt.detalle) args.push('--detalle');
     if (opt.ensayo) args.push('--ensayo', opt.ensayo);
+    if (opt.rehacer) args.push('--rehacer', opt.rehacer);
     const result = spawnSync(process.execPath, [join(engine, 'scripts/revisar-blender.mjs'), ...args], {
       stdio: 'inherit',
       windowsHide: true,
@@ -214,7 +216,7 @@ async function main() {
     const manifest = readManifest(slug);
     const stored = existsSync(job) ? read(job) : undefined;
     if (!['validar', 'doctor'].includes(phase) && !resume && existsSync(pause)) throw Error(pausedMessage(stored, phase));
-    const origin = !['doctor', 'validar'].includes(phase) ? preflight(root, slug) : undefined;
+    const origin = !['doctor', 'validar'].includes(phase) ? preflight(root, slug, { replacing: opt.rehacer }) : undefined;
     const { analyzeNarration, loadSources, reportOrThrow } = await import('./lib/narration.mjs');
     const sources = loadSources(PATHS);
     const shared = read(join(engine, 'studio/lexicon.json'));

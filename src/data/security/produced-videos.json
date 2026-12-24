@@ -760,6 +760,73 @@
     }
   },
   {
+    "id": "dns-arcedo",
+    "track": "opo",
+    "lessonId": "op3m1",
+    "title": "DNS: resolución recursiva e iterativa, caché y transferencias de zona",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "RRg4Kg3EB_o",
+    "poster": "videos/dns-arcedo-poster.png",
+    "transcript": "videos/dns-arcedo-transcript.txt",
+    "captions": "videos/dns-arcedo-captions.vtt",
+    "durationSeconds": 315,
+    "verifiedAgainst": "videos/dns-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Un nombre, una dirección",
+        "start": 0
+      },
+      {
+        "title": "La gestora y las ventanillas",
+        "start": 19
+      },
+      {
+        "title": "La marca de autoritativa",
+        "start": 72
+      },
+      {
+        "title": "La libreta de la gestora",
+        "start": 111
+      },
+      {
+        "title": "Un nombre sin IPv6",
+        "start": 161
+      },
+      {
+        "title": "El manual y su portada",
+        "start": 200
+      },
+      {
+        "title": "Cambios que ya no están",
+        "start": 253
+      },
+      {
+        "title": "Para el expediente",
+        "start": 287
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-24",
+      "project": "video/dns-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "9cc38e3080876ab881c000c150faca1a2243f87d3cd9c7c183269446422df1e3",
+      "audioSourceHash": "d4fa7099b82cae9b3737835f9edb502cef226ebe8a20d7eed2e55dc56c302566",
+      "renderedFiles": [
+        "dns-arcedo.mp4"
+      ],
+      "renderedHash": "a6d0ad653b02dd60c5dcf6004734da0593fe98019a1e2a04e4ff1a088693f6d3",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/dns-arcedo-poster.png": "52f67184d8406754dc2720164ac19ba924b8dbfdc95f5fc2556c08751712573e",
+        "videos/dns-arcedo-transcript.txt": "4d636a08600a7c342d44399c136c34edd73b897dc0adc8cb8087e65c951ec136",
+        "videos/dns-arcedo-captions.vtt": "bf682bd83a3f05b996710233356c8dfef4f2ea94fd941ac854e2960094803957"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "documentos-halden",
     "track": "secplus",
     "lessonId": "sp5m1",

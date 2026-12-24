@@ -172,6 +172,16 @@ const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
     }
   },
   {
+    "lessonId": "op3m1",
+    "block": {
+      "t": "video",
+      "title": "DNS: resolución recursiva e iterativa, caché y transferencias de zona",
+      "youtube": "RRg4Kg3EB_o",
+      "poster": "videos/dns-arcedo-poster.png",
+      "transcript": "videos/dns-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "sp5m1",
     "block": {
       "t": "video",

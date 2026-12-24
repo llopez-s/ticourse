@@ -25,6 +25,7 @@ const { values } = parseArgs({
     ensayo: { type: 'string' },
     scene: { type: 'string' },
     browser: { type: 'string' },
+    rehacer: { type: 'string' },
   },
 });
 const { manifest } = PATHS;
@@ -279,7 +280,7 @@ async function main() {
   const queueSeconds = elapsed(queued);
   let browser;
   try {
-    preflight(REPO_ROOT, values.video);
+    preflight(REPO_ROOT, values.video, { replacing: values.rehacer });
     check(existsSync(mp4), 'Falta el vídeo de estudio');
     timeline = read(scriptPath);
     // Do not open the decoder and extract another copy while Windows is paging.

@@ -14,6 +14,7 @@ PORCELANA = (
     "sede", "perimetro", "balanceo", "triaje", "niveles", "obra",
     "distintivo", "examen", "inspeccion", "plazo", "chequeo", "robo", "bandejas", "avisos",
     "pasaportes", "ventanilla", "telefonia", "cocina", "portatil", "gotera", "rali", "pared",
+    "vecina", "gestoria", "remisiones", "libreta", "mudanza", "buzones", "ediciones", "postal",
 )
 
 

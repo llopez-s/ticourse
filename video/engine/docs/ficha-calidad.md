@@ -14,7 +14,7 @@ Tras cualquier cambio, abre de nuevo las comprobaciones afectadas y vincúlalas 
 | Fecha de revisión, responsable y SHA-256 del MP4 | |
 
 Anota el alcance, el diseño usado y el identificador de ejecución que figura en `estado.json`. En el
-[estudio local](estudio-local.md) acompaña la ficha con `control.json`, `diccion.json`,
+[estudio local](estudio-local.md) acompaña la ficha con `control.json`, `diccion.json`, `acento.json`,
 `logs/<ejecución>/fases.json` y `revision/reproduccion.json`. Verifica que el SHA-256 del archivo revisado
 coincide en ambos controles. Conserva los informes previos al corregir una toma. El estudio guarda la
 ficha de cada versión bajo `revision/fichas/`, junto a las copias de los controles y de la dicción.
@@ -27,6 +27,7 @@ en la ficha qué cambia en la voz, el fondo y los efectos.
 | Versión de Blender, CPU o GPU, hilos y lote de voz | |
 | Trabajo en frío, en caliente, espera por memoria y cola | |
 | Pico de memoria y almacenamiento, reutilización y correcciones | |
+| Acento: ces y zetas medidas y con seseo (`acento.json`), tomas «sin medir» y quién las escuchó | |
 | Alertas de voz revisadas, comparación a igual sonoridad y dispositivo de escucha | |
 | Fotogramas de lectura, pausas, capítulos y reapertura del editable y del visor | |
 | Quietud: % quieto, tramo más largo, composiciones distintas, frente a NTP 43 % / 14,3 s | |
@@ -52,6 +53,7 @@ las tomas candidatas. Anota tiempos concretos. Una descripción como «suena bie
 ## Antes de entregar
 
 - [ ] He comprobado las tomas una a una. Dejo anotadas las discrepancias con la transcripción automática, las repeticiones y los empalmes revisados.
+- [ ] La voz suena a español de España: `acento.json` sin seseo, y una persona ha escuchado las tomas sin medir, la melodía y las eses.
 - [ ] He visto el montaje completo con la voz definitiva. Los datos, las marcas, el resumen y las preguntas se corresponden con la lección.
 - [ ] He comparado la voz, el programa y el AAC en los pasajes suave y fuerte, en una pausa, una transición y el cierre. Anoto los tiempos.
 - [ ] He comprobado los ajustes de exportación de imagen y sonido. Adjunto el informe con tasa del AAC, sonoridad, pico, fotogramas, lectura máxima, capítulos y huellas.

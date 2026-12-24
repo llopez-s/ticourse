@@ -152,7 +152,7 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
 - `pilot` enumera tomas en el orden del guion. Incluye la resolución, el distractor y las marcas necesarias.
   Conserva las escenas en el mismo orden para aprovechar la caché. Los cambios de plano se sitúan en `at`
   o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
-- `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks` y `emocion`, el
+- `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks`, `acento` y `emocion`, el
   [ejemplo de entonación de Norte](produccion-blender.md#voz) (`intriga`, `sorpresa`, `calidez`,
   `alegria` o `neutra`). En la versión 2 también admite [`reveal`](#versión-2-movimiento-2d).
   Otra clave falla con «Ajuste de toma desconocido».
@@ -548,7 +548,8 @@ nombre de cada maqueta, protagonista, detalles, color dominante, acciones con su
 escenas las usan. Luego:
 
 1. Lanza la voz en segundo plano (`subtitulos --episodio`, que encadena voz, alineación y subtítulos; unos 25 s por toma con Norte en CPU). Mientras corre no
-   abras Blender: solo texto, código y diseño.
+   abras Blender: solo texto, código y diseño. Al terminar, resuelve los avisos de acento antes de dirigir las escenas: cambiar una
+   toma mueve los tiempos.
 2. Un subagente por maqueta escribe `maquetas/<nombre>.py` y nada más, en tandas de tres o cuatro. Pásale la lista de
    detalle de arriba y una maqueta terminada como ejemplo (`triaje` por las personas, aunque su ficha solo mira a la cámara original; `niveles` por los rebotes). El coordinador registra las acciones y anclas
    en `library.json`, añade la maqueta a `PORCELANA` en `test_models.py` y pasa las pruebas.
@@ -579,7 +580,7 @@ de máxima calidad. Sustituye `producir` por la fase que corresponda.
 
 | Fase | Resultado o uso |
 | --- | --- |
-| `voz`, `alinear`, `subtitulos` | WAV por toma, transcripción de contraste, timbre y alertas, cronología, VTT, SRT y texto. |
+| `voz`, `alinear`, `subtitulos` | WAV por toma, transcripción de contraste, timbre, [acento](produccion-blender.md#voz) y alertas, cronología, VTT, SRT y texto. |
 | `escuchar` | Copias privadas igualadas a −18 LUFS o al nivel común que evita saturación. Añade `--contra ruta/tomas.json` para una escucha A/B en orden ciego. |
 | `maquetas` | Construcción y extremos a media resolución. Examina `pruebas/`. |
 | `pases`, `comparar` | Acciones 3D a resolución final. `pases --hitos` solo procesa extremos y centros. `comparar` genera mapas de diferencia. Añade `--todas` para comprobar cada pose o `--proponer` para buscar fondos reutilizables. |
@@ -595,7 +596,8 @@ de máxima calidad. Sustituye `producir` por la fase que corresponda.
 Para un guion nuevo, examina los bocetos y la previa con sonido antes de producir el máster. Tras aceptar
 el piloto, completa su dirección visual y cierra el guion. Repite con `--episodio` en la orden de producción,
 la de revisión y las de seguimiento. El episodio usa el guion completo y los límites de su perfil.
-Una orden nunca sube el vídeo ni lo incorpora a la aplicación.
+Una orden nunca sube el vídeo ni lo incorpora a la aplicación. Para rehacer uno ya subido, sigue
+[Corregir un vídeo ya subido](produccion-blender.md#corregir-un-vídeo-ya-subido) y añade `--rehacer <id de YouTube>`.
 
 ```sh
 npm run video:studio -- --video <slug> estado --resumen
@@ -664,6 +666,7 @@ repite `qa` y `revisar`.
 | Cambio | Qué revisar y qué se conserva |
 | --- | --- |
 | Una frase | Cambia el guion, su lectura `[visible\|hablado]`, el léxico del episodio o `takes.<id>.spoken`. Para otra interpretación ajusta solo `seed`. Usa `voz --take <id>` y `alinear --take <id>`. Se conservan las demás tomas. |
+| Acento | `acento.json` nombra la palabra y el segundo. Cambia `seed` en esa toma; si fallan varias con la misma emoción, el problema es el ejemplo. Declara `"acento": "escuchado"` solo si alguien la ha oído y está bien. |
 | Respiración confirmada | `breath` contiene ternas de segundo inicial, final y atenuación en dB de la toma cruda. Se aplican rampas suaves sin recortar tiempo. `tempo` acepta 0,858–1. Escucha el resultado en contexto. |
 | Subtítulos | `captionBreaks` enumera todos los bloques de esa toma. Usa `\n` para un salto dentro de un bloque. El texto y el orden deben coincidir. Se conserva la imagen y el AAC. |
 | Rótulo | Edita un paso y prueba `bocetos --scene <id>` (deja en la carpeta solo los de esa escena) o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
