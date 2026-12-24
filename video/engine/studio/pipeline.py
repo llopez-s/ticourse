@@ -1,5 +1,6 @@
 """Resolve dependencies of the requested phase. No implicit skip of a stale input."""
 
+from acento import check_accent, check_example_accents
 from emociones import synthesize
 from voice import recognize, voice_checks
 from cache import publish
@@ -63,6 +64,8 @@ def produce(job):
     for phase in phases:
         with job.stage(phase):
             if phase == "voz":
+                if "alinear" in phases:
+                    check_example_accents(job)
                 waves = synthesize(job)
                 lines, extras = synthesize_messages(job)
                 if job.phase in {"voz", "alinear", "escuchar"}:
@@ -80,6 +83,7 @@ def produce(job):
                 asr = recognize(job, {**waves, **extras})
                 report = voice_checks(job, waves, asr)
                 message_checks(job, report, lines, asr)
+                check_accent(job, waves, asr, report)
             elif phase == "tiempos":
                 from conform import conform
 

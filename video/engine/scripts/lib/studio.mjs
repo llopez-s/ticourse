@@ -278,6 +278,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
           captionBreaks: override.captionBreaks,
           // Left out when neutral, so the request and the take log of a video without emotions do not change.
           emocion: override.emocion === NEUTRAL ? undefined : override.emocion,
+          acento: override.acento,
         };
       });
     return { id: s.id, title: s.title, chapter: s.chapter, takes, art };

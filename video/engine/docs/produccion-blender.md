@@ -155,6 +155,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   antes de cargar modelos. Cambiar la emoción, los códigos o el texto del ejemplo renueva solo las tomas que
   lo usan. Las etiquetas del guion, como `<curious>`, no eligen emoción. Escucha cada toma emotiva junto a sus vecinas y compárala
   con la neutra mediante `escuchar --contra`. El aviso `timbre` de `diccion.json` mide el parecido con la referencia original.
+- **Español de España.** El modelo solo recibe `Spanish`: el acento lo aprende del ejemplo y aun así puede irse con la semilla.
+  Whisper no lo nota, escribe «vecina» aunque suene «vesina». Por eso `acento.py` mide si cada ce o zeta suena como una ese.
+  Primero revisa los ejemplos de emoción que usa el episodio, antes de sintetizar, y después cada toma, antes de gastar horas
+  en la imagen. `previa`, `render` y `producir` se detienen si hay seseo; `alinear`, `subtitulos` y `qa` solo avisan. El detalle
+  queda en `acento.json`. Para corregirlo cambia la semilla, o la emoción si falla el ejemplo. Si alguien ha **escuchado** la
+  toma y está bien, declara `"acento": "escuchado"`. No lo pongas sin que una persona la oiga.
+  Un ejemplo nuevo debe llevar al menos dos ces o zetas claras y pasar el control. El control mide el seseo, no la melodía ni
+  las eses aspiradas, y las tomas sin ces ni zetas salen como «sin medir»: esas hay que escucharlas.
+  Medido el 2026-12-24 en siete vídeos: 20 de 33 ces y zetas con el primer ejemplo de intriga, 4 de 401 en neutra y 0 de 47 en el resto.
 - **Si falta el paquete**, intenta recuperarlo de la copia privada. Puedes avanzar con guion y diseño.
   Para usar otra voz, compara las mismas frases a ciegas, sin música y a igual sonoridad (en NTP, −18 LUFS
   en las muestras). Exige continuidad, naturalidad y dicción al menos equivalentes. Documenta la elección

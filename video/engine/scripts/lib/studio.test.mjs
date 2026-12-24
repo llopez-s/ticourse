@@ -308,6 +308,14 @@ test('the emotion of a take is declared in the design and leaves neutral request
     assert.throws(() => ask(bad), /Emoción desconocida · s1-a · .*sorpresa/);
 });
 
+test('only a take somebody has heard can overrule the accent check', () => {
+  const req = production();
+  const ask = (acento) => plan({ ...req, design: { ...req.design, takes: { 's1-a': { acento } } } });
+  assert.equal(ask('escuchado').scenes[0].takes[0].acento, 'escuchado');
+  assert.ok(!JSON.stringify(plan(req)).includes('acento'));
+  for (const bad of ['', true, 'ok', null]) assert.throws(() => ask(bad), /solo admite «escuchado» · s1-a/);
+});
+
 test('direction sheet follows real script cues and keeps the spoken and display forms distinct', async () => {
   const { directionSheet } = await import('./studio-plan.mjs');
   const req = production();

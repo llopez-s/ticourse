@@ -6,7 +6,7 @@ import { requireQuality as check } from './blender-quality.mjs';
 
 const { actions, mixes, anchors: anchorsOf } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
 // Any other key is a typo: «emotion» would silently leave the take neutral.
-const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'reveal'];
+const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'acento', 'reveal'];
 // Norte's intonation examples, shared with studio/emociones.py. «neutra» is the original reference.
 const emotions = Object.keys(JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8')));
 export const NEUTRAL = 'neutra';
@@ -42,6 +42,8 @@ export function checkTake(id, cfg, display) {
       cfg.emocion === NEUTRAL || emotions.includes(cfg.emocion),
       'Emoción desconocida · ' + id + ' · ' + cfg.emocion + '. Usa ' + [NEUTRAL, ...emotions].join(', ')
     );
+  // Only someone who has heard the take can overrule the «c/z» check of studio/acento.py.
+  if (Object.hasOwn(cfg, 'acento')) check(cfg.acento === 'escuchado', 'El acento solo admite «escuchado» · ' + id);
   if (Object.hasOwn(cfg, 'breath')) {
     check(Array.isArray(cfg.breath), 'Atenuaciones no válidas · ' + id);
     let last = 0;

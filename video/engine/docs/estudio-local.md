@@ -152,7 +152,7 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
 - `pilot` enumera tomas en el orden del guion. Incluye la resolución, el distractor y las marcas necesarias.
   Conserva las escenas en el mismo orden para aprovechar la caché. Los cambios de plano se sitúan en `at`
   o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
-- `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks` y `emocion`, el
+- `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks`, `acento` y `emocion`, el
   [ejemplo de entonación de Norte](produccion-blender.md#voz) (`intriga`, `sorpresa`, `calidez`,
   `alegria` o `neutra`). En la versión 2 también admite [`reveal`](#versión-2-movimiento-2d).
   Otra clave falla con «Ajuste de toma desconocido».
