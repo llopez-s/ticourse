@@ -1,0 +1,208 @@
+{
+  "title": "Administrar desde fuera: un archivo histórico, un equipo de salto y un registro de accesos",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 511,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Entrar no es llegar"
+    },
+    {
+      "n": 2,
+      "title": "Quién decide cada acceso"
+    },
+    {
+      "n": 3,
+      "title": "Por dónde se administra"
+    },
+    {
+      "n": 4,
+      "title": "Lo que queda apuntado"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Una empresa pide entrar",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Llega un mensaje de «empresa de mantenimiento del registro electrónico», con la nota «la petición es un ejemplo»: «necesitamos entrar en un servidor desde fuera» (`request`). Al lado, un interruptor «escritorio remoto abierto a Internet», sin pulsar (`quick`). Título «Administrar desde fuera» (`title`, antes de los 12 s) y la promesa en tres chips: «cómo se decide cada permiso · por dónde se administra · qué se deja apuntado» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
+      "requiredCues": [
+        "request",
+        "quick",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-lunes",
+      "chapter": 1,
+      "title": "Aquel lunes",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Rótulo fijo «el lunes del registro · supuesto de ejemplo». Una línea del cortafuegos: «01:58:41 · VPN de administración · sesión abierta · adm-reg» (`night`). Las dos siguientes, «02:03:10 · adm-reg hacia REG-DOC · permitido» (`hop1`) y «04:52:19 · adm-reg hacia REG-APP · permitido» (`hop2`); la palabra «permitido» se resalta en las dos (`allowed`). Un segundo factor aparece en gris junto a la entrada, con la nota «el supuesto no dice qué pedía esa VPN además de la contraseña» (`factor`); la pregunta «¿por qué llegaba a los dos?» (`question`). Una zona clara grande con todos los servidores dentro (`zone`) se encoge hasta rodear uno solo: «zona de confianza implícita: lo más pequeña posible · SP 800-207 §2» (`small`), y entra la tarjeta. Rótulo «confianza cero (zero trust)» (`zt`)",
+      "requiredCues": [
+        "night",
+        "hop1",
+        "hop2",
+        "allowed",
+        "factor",
+        "question",
+        "zone",
+        "small",
+        "zt"
+      ]
+    },
+    {
+      "id": "s03-archivo",
+      "chapter": 1,
+      "title": "El archivo histórico",
+      "targetSec": 45,
+      "wordBudget": 122,
+      "goal": "La imagen, rotulada «imagen · no es el Consorcio»: un archivo histórico con un mostrador delante de las estanterías (`archive`). Una persona recibe un solo documento (`one`) y, para otro, vuelve al mostrador (`again`). El dibujo cambia a aplicaciones y servidores, cada uno con su mostrador: «todo dato y todo servicio es un recurso · principio 1» (`resource`) y «acceso por sesión y con mínimo privilegio · principio 3» (`session`). La misma persona, en casa y en la sede, ante el mismo mostrador: «estar en la red corporativa no da confianza · principio 2» (`anywhere`). Rótulo «supuesto: en el Consorcio no consta una arquitectura así» (`nothere`)",
+      "requiredCues": [
+        "archive",
+        "one",
+        "again",
+        "resource",
+        "session",
+        "anywhere",
+        "nothere"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 1,
+      "title": "El segundo servidor",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: dos servidores a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y el segundo servidor abre su propia consulta. En `trap-1`, la trampa: un pase que vale para todo, tachado. Vuelven las dos líneas del lunes, con una consulta nueva delante de la segunda (`rule-a`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s05-mostrador",
+      "chapter": 2,
+      "title": "Tres papeles en un mostrador",
+      "targetSec": 73,
+      "wordBudget": 197,
+      "goal": "Vuelve el archivo, rotulado «imagen · no es el Consorcio», con tres personas: la que mira las normas, la que pasa el encargo y la que atiende (`counter`). Sobre las dos primeras, «motor de políticas (Policy Engine): concede, deniega o revoca, y lo registra» (`pdp`) y «administrador de políticas (Policy Administrator): da la orden y prepara las credenciales de la sesión», con una llave que las une, «PDP (Policy Decision Point)» (`pa`). Sobre la tercera, «PEP (Policy Enforcement Point): habilita, vigila y termina la conexión» (`pep`), y entra la tarjeta. Una ficha con dos mitades, «quién» (`identity`) y «desde qué equipo», con el rótulo «postura · qué se comprueba depende del producto · ejemplos» (`posture`). Dos modelos: «agente y pasarela · SP 800-207 §3.2.1» en un portátil gestionado (`agent`) y «portal de recursos · §3.2.3 · sin agente · se ve poco del equipo» en uno de la empresa (`portal`). Un folleto comercial con las siglas «ZTNA (Zero Trust Network Access) · no aparece en la SP 800-207» y dos lecturas, «Mplify: todo acceso, también dentro de la red» y «Gartner, citado por Mplify: usuario y aplicaciones internas; ha pasado a ser sinónimo de sustituto de la VPN» (`ztna`)",
+      "requiredCues": [
+        "counter",
+        "pdp",
+        "pa",
+        "pep",
+        "identity",
+        "posture",
+        "agent",
+        "portal",
+        "ztna"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Ayer sí, hoy no",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: un portátil cerrado sobre una mesa, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y en el portátil se enciende un aviso sin detalle. En `trap-2`, la trampa. La salida, «registro del motor de políticas: qué condición ha fallado» (`rule-b`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-salto",
+      "chapter": 3,
+      "title": "Un equipo en medio",
+      "targetSec": 74,
+      "wordBudget": 200,
+      "goal": "La pantalla de un servidor manejada desde un portátil: «escritorio remoto · SP 800-46r2 §2.2.3» (`desk`). El servidor queda de cara a Internet y le llegan intentos de contraseña, rotulados «ejemplo» (`direct`); un cortafuegos corta el camino directo (`hard`). Un equipo intermedio recibe una conexión y abre otra (`indirect`). Rótulo «pasarela de Escritorio remoto (RD Gateway) · TCP 443 y UDP 3391 hacia fuera · RDP 3389 dentro · valores del fabricante: Microsoft» (`gateway`), y entra la tarjeta. Una persona entra en un único equipo y desde él pasa a varios servidores: «bastión o equipo de salto (jump host) · idea de diseño, sin fuente primaria» (`jump`). El equipo, con un ojo encima: «autentica y ve el tráfico de las dos conexiones · su seguridad es crítica» (`critical`), y «actualizar y vigilar primero» (`weight`). Rótulo «Consorcio: no consta ningún bastión · gestión por la VLAN 99» (`none`). El acceso de la empresa se enciende para un trabajo y se apaga al acabar: «ENS · op.acc.6 R9: si no es constante, inhabilitado hasta que haga falta» (`revoke`)",
+      "requiredCues": [
+        "desk",
+        "direct",
+        "hard",
+        "indirect",
+        "gateway",
+        "jump",
+        "critical",
+        "weight",
+        "none",
+        "revoke"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "El camino corto",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un equipo de salto y varios servidores a media luz, sin líneas entre ellos. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y los servidores solo conservan la línea que viene del equipo de salto. En `trap-3`, la trampa: una silueta rodea el equipo de salto por la línea directa. La prueba, «entra sin pasar por él: tiene que fallar» (`rule-c`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s09-registro",
+      "chapter": 4,
+      "title": "El rastro de una sesión",
+      "targetSec": 55,
+      "wordBudget": 149,
+      "goal": "Vuelve la línea del lunes, «supuesto de ejemplo», con tres campos encendidos: cuenta, hora y origen (`log`). Debajo, el flujo de uno de los servidores hacia la misma dirección, «198.51.100.77 · 14,2 GB» (`flow`). Una ficha que se rellena: «quién · con qué método · desde dónde · inicio y fin» (`fields`), «resultado, también los fallos» (`fails`) y «a qué recursos llegó» (`reach`). Los relojes de varios equipos se ponen a la vez (`clock`). Rótulo «ENS · op.exp.8: usuario, fecha y hora, información afectada, tipo y resultado · op.acc.6 R5 Registro, desde nivel MEDIO» (`ens`) y «plazo de conservación: lo fija la organización · op.exp.8 R3, desde nivel MEDIO» (`term`)",
+      "requiredCues": [
+        "log",
+        "flow",
+        "fields",
+        "fails",
+        "reach",
+        "clock",
+        "ens",
+        "term"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "Cuatro personas y una cuenta",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: cuatro siluetas iguales a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y las cuatro siluetas señalan la misma cuenta. En `trap-4`, la trampa: la ficha del registro de accesos, completa, sin ningún nombre de persona. La regla, «una cuenta por persona, y baja cuando se va» (`rule-d`), y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "La respuesta a la empresa",
+      "targetSec": 36,
+      "wordBudget": 97,
+      "goal": "El mensaje de s01, con una respuesta que se escribe, rotulada «propuesta de ejemplo» (`recap`). Cuatro fichas: «su servidor y nada más · por sesión» (`rule-1`), «persona y postura del equipo» (`rule-2`), «un equipo intermedio, sin camino directo» (`rule-3`) y «una cuenta por persona · registro de accesos» (`rule-4`). El interruptor «escritorio remoto abierto a Internet» queda apagado (`phrase`). Indicación hacia el cuestionario de op2m3 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

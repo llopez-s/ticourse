@@ -1,0 +1,350 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "examTiming": "sentence-end",
+  "recording": {
+    "maxPauseMs": 250
+  },
+  "adversaryVoice": {
+    "voice": "sapi/Microsoft Pablo",
+    "rate": 0,
+    "fx": "machine"
+  },
+  "sfx": {
+    "call": "alarm",
+    "off": "error",
+    "flip": "glitch",
+    "utilized": "ping2",
+    "gap": "block",
+    "rewrite": "typing"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {call}Imagina que un técnico de Meridian, una empresa aeroespacial, va a apagar un ordenador. El equipo no para de llamar a un servidor raro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<firm> {title}Pídele que espere un momento. {promise}Vas a ver qué recoger antes, cómo juntar lo que cuenta cada fuente y cómo escribir lo que no se pudo ver.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-volatil",
+      "text": "<serious> {reply-i}Suena prudente, pero sale caro. Lo que hay en la memoria y las conexiones abiertas solo existen mientras el equipo está encendido.",
+      "pauseAfterMs": 400,
+      "intercept": {
+        "text": "¿Equipo raro? Apágalo ya y copia el disco con calma. Así de fácil.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-volatil",
+      "text": "<calm> {live}Ahí está lo que pasa ahora mismo, qué programas están en marcha y con quién hablan. {off}El apagado lo borra, {volatile}y por eso se llama información volátil. En inglés, volatile data.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-volatil",
+      "text": "<confident> {first}Así que primero se recogen la memoria, las conexiones y los procesos. El disco puede esperar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-volatil",
+      "text": "<intrigued> {late}Ahora ponte en el peor caso. Llegas tarde y ya está apagado. ¿Has perdido la investigación?",
+      "pauseAfterMs": 300,
+      "think": {
+        "q": "Ya está apagado. ¿Has perdido la investigación?",
+        "holdMs": 4500
+      }
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-volatil",
+      "text": "<warm> {disk}Entera, no. En el disco siguen el programa y la tarea programada que lo pone en marcha. {left}Y la red guarda sus propios registros. Te falta la foto de lo que estaba haciendo.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-volatil",
+      "text": "<steady> {plan}Eso sí, no lo decidas por tu cuenta. Quien lleva la respuesta al incidente tiene un plan, y a veces lo urgente es frenar el daño.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-volatil",
+      "text": "<clear> {note}Y apunta a qué hora recoges cada cosa, y con qué reloj. Enseguida verás para qué.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-siem",
+      "text": "<engaging> {sources}Lo de dentro del equipo lo apunta su programa de seguridad, el EDR. De la red tienes los flujos, que dicen quién habló con quién.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-siem",
+      "text": "<calm> También están el proxy, con las webs que se han pedido, y el DNS, con los nombres que se han buscado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-siem",
+      "text": "<clear> {siem}Para mirarlo junto está el SIEM, el sitio al que cada fuente manda sus registros. {fields}Lo malo es que cada una escribe a su manera. El mismo ordenador se llama cliente en una y origen en otra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-siem",
+      "text": "<steady> {common}Por eso, por el camino, se filtra lo que sobra, se agrupa lo repetido y se pasa todo a un formato común. En inglés verás filtering, aggregation y normalization.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "SIEM: filtrar, agregar y normalizar a un formato común",
+        "at": "common",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-siem",
+      "text": "<confident> {ask}Así preguntas una sola vez por ese ordenador y sale lo suyo, venga de donde venga.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-06",
+      "scene": "s03-siem",
+      "text": "<serious> {missing}Pero el SIEM solo enseña lo que le llega. Antes de decir que no hay rastro, comprueba que esa fuente le estaba mandando datos.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-relojes",
+      "text": "<curious> {clocks}Con todo junto, toca ponerlo en orden. Y un reloj mal puesto te cambia la historia. {flip}Un hecho parece cuarenta y cinco segundos anterior a otro, y en realidad pasó dos minutos después.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-relojes",
+      "text": "<calm> {mail}Vamos con un caso que ya pasó, el ataque de marzo a Meridian. El correo trampa llegó a las [09:41|nueve y cuarenta y uno], en UTC, la hora de referencia. {edr}El EDR apunta el primer paso a las [09:44|nueve y cuarenta y cuatro], sin decir de qué zona.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-relojes",
+      "text": "<engaging> {minutes}En el informe quieres poner cuánto tiempo pasó entre el correo y lo que vio el EDR. ¿Cuántos minutos pones?",
+      "pauseAfterMs": 300,
+      "think": {
+        "q": "Correo en UTC, EDR sin zona. ¿Cuántos minutos?",
+        "holdMs": 4500
+      }
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-relojes",
+      "text": "<firm> {answer}Todavía no lo puedes decir. Restar es fácil, pero no sabes si las dos horas hablan de lo mismo. Si el EDR escribe en hora local, la cuenta puede variar una hora o más.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-relojes",
+      "text": "<thoughtful> {within}Mientras no lo aclares, puedes contar en qué orden pasó todo según el EDR. Lo que no puedes es colocar ahí el correo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-relojes",
+      "text": "<steady> {utc}Para aclararlo, pregunta en qué zona escribe cada una y si su reloj estaba en hora. Después lo pasas todo a UTC, y entonces sí, restas.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-indicadores",
+      "text": "<engaging> {others}El CISO, el responsable de seguridad, quiere saber si el ataque de marzo llegó a más equipos. Para buscarlos necesitas datos de la intrusión que cualquiera pueda comprobar.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-indicadores",
+      "text": "<steady> {indicator}Son los indicadores. Que el grupo sea muy hábil es una opinión, así que no cuenta.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Indicator: describe de forma objetiva una intrusión",
+        "at": "indicator",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-indicadores",
+      "text": "<clear> {atomic}Los hay de tres tipos. El primero es un dato suelto, que si lo partes ya no dice nada. Por ejemplo, la IP del servidor o una dirección de correo. En inglés, atomic.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-indicadores",
+      "text": "<calm> {computed}El segundo se calcula a partir de los datos. Por ejemplo, el hash, que es la huella de un fichero. Se llama computed.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-indicadores",
+      "text": "<confident> {behavioral}El tercero une varios hechos. Un ejecutable recién escrito crea una tarea programada, y luego llama fuera cada minuto. A eso se le llama behavioral.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-indicadores",
+      "text": "<thoughtful> {regex}La que despista es la expresión regular. Es un patrón de texto, por ejemplo para reconocer esas llamadas. Parece un comportamiento, pero se saca de los datos, como el hash. Es computed.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-07",
+      "scene": "s05-indicadores",
+      "text": "<firm> {which}Si buscas solo por la IP, te pueden salir también equipos que entraron en otra web, porque la comparten miles. Mejor busca la secuencia entera.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-ciclo",
+      "text": "<steady> {revealed}Ese indicador va cambiando de etapa. Sale a la luz al reconstruir la intrusión, y está revealed. {matured}Lo conviertes en una búsqueda del EDR, y ya está matured.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-ciclo",
+      "text": "<warm> {utilized}Y cuando la lanzas contra los demás equipos, utilized. {again}Si aparece otro, lo investigas igual, salen indicadores nuevos y vuelta a empezar.",
+      "pauseAfterMs": 650,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Indicator life cycle: cada hallazgo lo vuelve a empezar",
+        "at": "again",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-retencion",
+      "text": "<calm> {july}Pasan los meses. El dos de julio llega un aviso del sector, sobre un dominio registrado a finales de febrero. Hay que mirar si alguien de Meridian lo contactó.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-retencion",
+      "text": "<clear> {keep}Antes de buscar, mira cuántos días guarda cada fuente. Ese plazo es la retención. En Meridian, el EDR guarda noventa, y el proxy y los flujos, treinta.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "Retención en Meridian: EDR 90 días · proxy y flujos, 30",
+        "at": "keep",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-retencion",
+      "text": "<steady> {reach}Echa la cuenta desde el dos de julio. El EDR llega hasta el tres de abril. El proxy y los flujos, solo hasta el dos de junio.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-retencion",
+      "text": "<thoughtful> {onlyedr}De esas tres, en casi todo abril y mayo solo te puede hablar el EDR. ¿Y el DNS? No sabes cuánto se guarda, así que pregúntalo antes de buscar.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-hueco",
+      "text": "<serious> {reply-ii}Depende de si quedaban datos. {gap}De finales de febrero al dos de abril, esas tres fuentes ya no tienen telemetría. Así se llama lo que registran los equipos y la red. En esas fechas la búsqueda da cero, haya pasado algo o no.",
+      "pauseAfterMs": 400,
+      "intercept": {
+        "text": "Si tu búsqueda no encuentra nada, es que no pasó nada. Y a dormir.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-hueco",
+      "text": "<warm> {chat}Es como un chat que borra los mensajes al mes. Si hoy no ves ninguno de enero, no quiere decir que nadie te escribiera.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-hueco",
+      "text": "<firm> {copy}Solo se salva lo que se guardó con el caso de marzo. Por eso, al abrir uno, copia aparte los registros que te hagan falta.",
+      "pauseAfterMs": 650
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-parrafo",
+      "text": "<calm> {draft}Supón que la búsqueda no encuentra nada. El primer borrador dice que nadie de Meridian contactó con ese dominio. Queda muy bien, pero no lo puedes defender.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-parrafo",
+      "text": "<confident> {rewrite}Escríbelo así. No hemos encontrado contactos con ese dominio. En el EDR hemos mirado desde el tres de abril, y en el proxy, desde el dos de junio. De antes solo queda lo guardado con el caso, como el correo de marzo, que salió de ese dominio.",
+      "pauseAfterMs": 350
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-parrafo",
+      "text": "<clear> {three}La frase dice qué has buscado, en qué fuente y desde cuándo. Si hay equipos sin EDR, dilo también. Así, quien la lea sabe hasta dónde llega.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-parrafo",
+      "text": "<steady> {cite}Con lo que sí has visto haces lo mismo. Al lado de cada afirmación va la fuente que la sostiene, y quien dude puede ir a comprobarla.",
+      "pauseAfterMs": 350,
+      "exam": {
+        "objective": "Requirements",
+        "text": "El informe dice qué fuente respalda cada afirmación",
+        "at": "cite",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-parrafo",
+      "text": "<firm> {reply-iii}El CISO necesita saberlo, porque decide con eso. Puede pedir que se guarden más días, o asumir que ese tramo no se verá.",
+      "pauseAfterMs": 650,
+      "intercept": {
+        "text": "¿Para qué cuentas que faltan datos? Solo vas a asustar al CISO.",
+        "holdMs": 3500
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<engaging> {back}¿Y el técnico del principio? Si espera un momento, te da tiempo a recoger la memoria, las conexiones y los procesos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<calm> {recap}Después juntas las fuentes, compruebas los relojes antes de restar horas y sacas una pista para buscar en los demás equipos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<thoughtful> {limit}Y lo que no se pudo ver también se escribe, con su fuente y sus fechas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {next}Ahora sí, haz las doce preguntas de la lección. {endcard}Y averigua cuántos días guarda sus registros tu empresa. Mejor hoy que en mitad de un incidente.",
+      "pauseAfterMs": 700
+    }
+  ]
+}

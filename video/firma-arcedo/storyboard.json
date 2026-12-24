@@ -1,96 +1,100 @@
 {
-  "title": "Firma electrónica: tres peldaños, un tampón y una recepción",
+  "title": "Firma electrónica: el aviso, el justificante y quien no tiene certificado",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 304,
+  "targetTotalSec": 505,
   "chapters": [
     {
       "n": 1,
-      "title": "Tres peldaños de firma"
+      "title": "Qué prueba una firma"
     },
     {
       "n": 2,
-      "title": "Qué vale y quién responde"
+      "title": "Qué firma hace falta"
     },
     {
       "n": 3,
-      "title": "Decir quién eres"
+      "title": "Lo que firma la sede"
+    },
+    {
+      "n": 4,
+      "title": "Sin certificado"
     }
   ],
   "scenes": [
     {
       "id": "s01-hook",
       "chapter": 1,
-      "title": "El registro de madrugada",
-      "targetSec": 20,
-      "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una bandeja de entrada rotulada «registro electrónico de entrada» a la que caen sobres de dos colores, «escritos de vecinos» y «escritos de empresas» (`inbox`). Fuera es de noche: un reloj sin hora concreta y la sede electrónica que devuelve, sola, un «justificante de presentación» por cada sobre, sin ninguna mano a la vista (`night`). Título «Firma e identificación electrónicas» (`title`, antes de los 12 s) y la promesa en tres chips: «tres peldaños de firma · qué vale cada una · cuándo basta identificarse», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
+      "title": "La firma da un aviso",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Suena un teléfono rotulado «oficina de registro»; al lado, una solicitud en PDF, «solicitud de ayuda · Rosa · ejemplo», con una marca de aviso ámbar sobre la firma, sin decir qué falla (`call`). Título «Firma e identificación electrónicas» (`title`, antes de los 12 s) y la promesa en tres chips: «qué prueba una firma · cuál hace falta · qué hace quien no tiene certificado» (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
       "requiredCues": [
-        "inbox",
-        "night",
+        "call",
         "title",
         "promise"
       ]
     },
     {
-      "id": "s02-peldanos",
+      "id": "s02-prueba",
       "chapter": 1,
-      "title": "La escalera",
-      "targetSec": 50,
-      "wordBudget": 135,
-      "goal": "Rótulo de la norma: «Reglamento (UE) 910/2014 · eIDAS · identificación electrónica y servicios de confianza · texto consolidado 18-10-2024» (`law`). Una escalera de tres peldaños, rotulada «imagen · no es el Consorcio» en su primer plano. Primer peldaño: «firma electrónica · art. 3.10» (`base`); al lado, tachado en gris, «“firma simple”: no es un término del Reglamento» (`simple`). Segundo peldaño: «firma electrónica avanzada · art. 26» (`adv`) y sus cuatro requisitos en lista: «a) vinculada al firmante de manera única · b) permite identificarlo · c) datos de creación bajo su control exclusivo · d) detecta cualquier modificación ulterior», con b) y d) resaltados (`four`) y después c) con un candado (`control`). Tercer peldaño: «firma electrónica cualificada · art. 3.12» (`top`) y debajo sus dos medios: «certificado cualificado · art. 28 y anexo I» y «dispositivo cualificado de creación de firma · arts. 29–31 y anexo II» (`means`). Los tres peldaños se iluminan de abajo arriba, cada uno apoyado en el anterior: «cualificada = avanzada + certificado cualificado + dispositivo cualificado» (`stack`)",
+      "title": "El precinto",
+      "targetSec": 69,
+      "wordBudget": 186,
+      "goal": "Rótulo fijo «ejemplo · persona y ayuda inventadas». Un carné digital, «certificado electrónico · dice quién es su titular», que sale de una ventanilla, «prestador · antes comprueba la identidad» (`cert`). Un listado, «lista de confianza · la publica cada Estado miembro · Reglamento eIDAS, art. 22», con la nota «cualificado = supervisado y auditado al menos cada 24 meses · art. 20» y el rótulo «certificado cualificado · solo lo expide un prestador cualificado» (`list`). El PDF de la solicitud y la firma unidos por una línea, «la firma se calcula con el contenido» (`calc`). Una cifra del PDF cambia, la línea se parte y, rotulado «imagen · no es el Consorcio», se rompe el precinto de un bote (`seal`). Cuatro casillas: «a) vinculada al firmante de manera única · b) permite identificarlo · c) bajo su control exclusivo · d) detecta cualquier modificación ulterior» y el nombre, «firma electrónica avanzada · art. 26» (`adv`), y entra la tarjeta. Una tarjeta con chip y un papel con el PIN tapado pasan a otra mano, y se apaga la casilla c) (`pin`). Dos rótulos grises de lo que no prueba: «que lo escrito sea verdad» (`notproof`) y «la hora, por sí sola» (`hour`)",
       "requiredCues": [
-        "law",
-        "base",
-        "simple",
+        "cert",
+        "list",
+        "calc",
+        "seal",
         "adv",
-        "four",
-        "control",
-        "top",
-        "means",
-        "stack"
+        "pin",
+        "notproof",
+        "hour"
       ]
     },
     {
       "id": "s03-p1",
       "chapter": 1,
-      "title": "El PIN prestado",
+      "title": "El número de cuenta",
       "targetSec": 40,
-      "wordBudget": 86,
-      "goal": "Pregunta tipo test 1 (`q1`); el motor dibuja el rótulo «pregunta tipo test · ejemplo · fuera del Consorcio» (campo `tag`). El panel tapa la escena, así que el fondo se queda quieto y sin texto: una mesa vacía a media luz con una tarjeta y un pósit en blanco encima. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (control exclusivo de los datos de firma) y en `trap-1` la trampa (certificado cualificado, que es requisito de la cualificada). Vuelve el candado del requisito c) en una línea (`rule-a`) y entra la tarjeta",
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: un documento a media luz con un precinto borroso, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (el documento cambió después de firmarse). En `trap-1`, la trampa: que el cambio sea de la propia firmante no lo tapa. Al final, dos versiones, «firmada» y «corregida · sin firmar», y la segunda recibe su firma nueva (`fix`). Es un ejemplo",
       "requiredCues": [
         "q1",
         "ok-1",
         "trap-1",
-        "rule-a"
+        "fix"
       ]
     },
     {
-      "id": "s04-sello",
+      "id": "s04-peldanos",
       "chapter": 2,
-      "title": "El tampón y el matasellos",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "Arriba del todo de la escalera, una medalla: «firma cualificada · efecto jurídico equivalente al de una firma manuscrita · art. 25.2» (`value`). Una silueta de persona rotulada «firma · persona física» (`person`) y, enfrente, un edificio rotulado «sello electrónico · de una persona jurídica · arts. 3.24 y 3.25» (`company`), con dos garantías que se encienden: «origen» e «integridad» (`stamp`). La imagen, rotulada «imagen · no es el Consorcio»: un tampón de oficina que deja el nombre de la casa en el papel, sin ninguna mano dibujada (`rubber`). Al lado, el «primo»: un matasellos con fecha y hora, rotulado «sello de tiempo electrónico · dice cuándo · el cualificado presume la exactitud de la fecha y hora · art. 41.2» (`time`). Vuelve la sede del Consorcio de madrugada, con el justificante: «actuación administrativa automatizada · Ley 40/2015, arts. 41 y 42» y la primera opción, «a) sello electrónico de la administración, órgano u organismo» (`auto`), y la segunda, «b) código seguro de verificación (CSV) · se comprueba en la sede» (`csv`). La escena no dice cuál de las dos usa el Consorcio (la lección deja las dos abiertas)",
+      "title": "Tres escalones",
+      "targetSec": 69,
+      "wordBudget": 186,
+      "goal": "Rótulo fijo «ejemplo · persona y ayuda inventadas». La solicitud nueva con la comprobación en verde (`again`) y, al lado, el bocadillo de un compañero, «¿y esta firma es de las buenas?». Rótulo «Reglamento (UE) 910/2014 · eIDAS» y tres escalones. Abajo, «firma electrónica · art. 3.10» (`base`), con «firma simple» en gris y la nota «no es un término del Reglamento» (`simple`). En medio, «avanzada · art. 26» (`mid`). Arriba, «cualificada · art. 3.12 = avanzada + certificado cualificado + dispositivo cualificado de creación» (`top`). El dispositivo se amplía: «crea la firma · certificado para ese uso · arts. 29 a 31» (`device`). Una firma a mano y la cualificada unidas por un signo igual, «efecto jurídico equivalente · art. 25.2» (`value`), y entra la tarjeta. Las otras dos no se apagan: «no se rechazan como prueba solo por ser electrónicas o no cualificadas · art. 25.1» (`evidence`). Segundo rótulo, «Ley 39/2015 · art. 10 · firma de los interesados» (`law39`), y dos escalones iluminados: «cualificada o avanzada · basadas en certificado cualificado», con la nota «y otros sistemas, con registro previo» (`accepts`)",
       "requiredCues": [
+        "again",
+        "base",
+        "simple",
+        "mid",
+        "top",
+        "device",
         "value",
-        "person",
-        "company",
-        "stamp",
-        "rubber",
-        "time",
-        "auto",
-        "csv"
+        "evidence",
+        "law39",
+        "accepts"
       ]
     },
     {
       "id": "s05-p2",
       "chapter": 2,
-      "title": "La bici",
-      "targetSec": 40,
-      "wordBudget": 86,
-      "goal": "Pregunta tipo test 2 (`q2`); rótulo del motor «pregunta tipo test · ejemplo · fuera del Consorcio». Fondo quieto y sin texto: una bici apoyada en una pared, a media luz. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (no se le niegan efectos ni valor de prueba por ser electrónica, art. 25) y en `trap-2` la trampa (no tiene efectos). Vuelve la medalla del peldaño de arriba en una línea (`rule-b`) y entra la tarjeta",
+      "title": "¿Se la devolvemos?",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: una solicitud entre dos bandejas a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (basta la avanzada con certificado cualificado). En `trap-2`, la trampa (exigir la cualificada). La regla (`rule-b`), dos preguntas separadas, «¿equivale a la manuscrita?» y «¿se admite en el trámite?», y entra la tarjeta. Es un ejemplo",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -99,43 +103,77 @@
       ]
     },
     {
-      "id": "s06-identidad",
+      "id": "s06-sello",
       "chapter": 3,
-      "title": "La recepción",
-      "targetSec": 44,
-      "wordBudget": 119,
-      "goal": "La puerta de la sede electrónica del Consorcio con un rótulo «identificarse = decir quién eres» (`door`). Tres llaves, rotuladas con la Ley 39/2015, art. 9: «a) certificado cualificado de firma · b) certificado cualificado de sello · ambos de prestadores de la lista de confianza · c) otros sistemas con registro previo, como las claves concertadas (ejemplo de la AGE: Cl@ve)» (`three`). La imagen, rotulada «imagen · no es el Consorcio»: la recepción de un edificio, alguien enseña el carné y pasa sin firmar nada (`porter`). La regla del art. 11: «basta con identificarse» (`rule`) y la lista de los cinco actos que exigen firma: «formular solicitudes · presentar declaraciones responsables o comunicaciones · interponer recursos · desistir de acciones · renunciar a derechos» (`acts`). Para la letra c): «previa comunicación a la Secretaría General de Administración Digital (SGAD), del Estado + declaración responsable · Ley 39/2015, arts. 9.2.c y 10.2.c» (`notice`) y «eficaz a los dos meses de la comunicación, si el Estado no acude a la vía judicial» (`two`)",
+      "title": "El justificante de la noche",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Rótulo «Consorcio · sede electrónica». De noche, sin ninguna persona a la vista, el registro devuelve un «justificante de presentación» (`receipt`). Dos figuras: «firma electrónica · persona física» (`person`) y «sello electrónico · persona jurídica · origen e integridad · art. 3.25» (`stamp`), y entra la tarjeta. La imagen, rotulada «imagen · no es el Consorcio»: un tampón de oficina que marca el nombre de una casa, sin mano (`rubber`). «Actuación administrativa automatizada · Ley 40/2015, arts. 41 y 42» con dos vías iguales, «a) sello electrónico» (`auto`) y «b) código seguro de verificación (CSV)» (`csv`), y la nota «la ley permite las dos». La escena no dice cuál usa el Consorcio. Un papel con un código de ejemplo al pie; al escribirlo en la sede se abre el documento, «verificación directa y gratuita · RD 203/2021, art. 21» (`check`). Aparte, un reloj, «sello de tiempo · dice cuándo · no dice quién» (`time`)",
       "requiredCues": [
-        "door",
-        "three",
-        "porter",
-        "rule",
-        "acts",
-        "notice",
-        "two"
+        "receipt",
+        "person",
+        "stamp",
+        "rubber",
+        "auto",
+        "csv",
+        "check",
+        "time"
       ]
     },
     {
       "id": "s07-p3",
       "chapter": 3,
-      "title": "Una sola llave",
-      "targetSec": 40,
-      "wordBudget": 86,
-      "goal": "Pregunta tipo test 3 (`q3`); rótulo del motor «pregunta tipo test · ejemplo · supuesto». Fondo quieto y sin texto: la puerta de la sede a media luz con una sola cerradura. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (siempre debe poder usarse un certificado cualificado de firma o de sello), con la fuente en la explicación del panel (campo why: «Ley 39/2015, art. 9.2 (y 10.2)») y en `trap-3` la trampa (el sistema ya es eficaz). Vuelven las tres llaves de s06 con la clave concertada sumada a las otras dos, nunca en su lugar (`keep`), y entra la tarjeta",
+      "title": "La copia del banco",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un papel y una pantalla a media luz, enfrentados, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se ven las dos cantidades, «papel · 7.200 €» y «sede · 1.200 €». En `trap-3`, la trampa: el código existe, pero solo lleva al original. La regla (`rule-c`), «abre y compara», y entra la tarjeta. Es un ejemplo",
       "requiredCues": [
         "q3",
         "ok-3",
         "trap-3",
-        "keep"
+        "rule-c"
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
-      "title": "Para llevarte",
-      "targetSec": 24,
-      "wordBudget": 65,
-      "goal": "Tres ideas, cada una con su icono (la escalera con la medalla arriba · el tampón · la recepción) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Detrás de cada documento electrónico hay alguien que da la cara: una persona o una casa» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "id": "s08-identidad",
+      "chapter": 4,
+      "title": "El padre de Rosa",
+      "targetSec": 69,
+      "wordBudget": 186,
+      "goal": "Rótulo fijo «ejemplo · persona y ayuda inventadas». Una persona mayor ante un ordenador con el hueco «certificado» vacío (`father`). Dos columnas: «identificarse · quién eres» y «firmar · te vinculas a lo que envías» (`two`). La imagen, rotulada «imagen · no es el Consorcio»: la recepción de un edificio donde se enseña el carné y se pasa, sin firmar (`desk`). «Ley 39/2015 · art. 11»: un expediente que se consulta con «basta identificarse» (`enough`) y la lista de lo que pide firma: «solicitudes · declaraciones responsables o comunicaciones · recursos · desistir · renunciar a derechos» (`acts`), y entra la tarjeta. Una pantalla de alta y una clave, «clave concertada · otros sistemas · arts. 9.2.c y 10.2.c», con la nota «ejemplo en la Administración General del Estado: Cl@ve» y sin decir que el Consorcio la tenga (`key`). Un calendario con dos meses marcados, «previa comunicación a la Secretaría General de Administración Digital · eficaz a los dos meses» (`notice`). Un mostrador, «funcionario habilitado · art. 12», donde la persona enseña su documento de identidad (`clerk`), y un papel con «consentimiento expreso» (`consent`)",
+      "requiredCues": [
+        "father",
+        "two",
+        "desk",
+        "enough",
+        "acts",
+        "key",
+        "notice",
+        "clerk",
+        "consent"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Solo con clave",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: la puerta de una sede a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (siempre debe poder usarse un certificado cualificado). En `trap-4`, la trampa (ya es eficaz). La regla (`rule-d`), dos puertas abiertas, «certificado cualificado» y «clave concertada», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 4,
+      "title": "La solicitud sigue adelante",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "La solicitud de Rosa de s01, ahora con la comprobación en verde (`recap`). Tres fichas: «cambió después de firmarse → se firma otra vez» y «avanzada + certificado cualificado: se admite» (`rule-1`), «sello o CSV en lo automático · el papel se compara con la sede» (`rule-2`) y «sin certificado: clave concertada, si la hay, o funcionario habilitado» (`rule-3`). La frase final, «quién responde y si ha cambiado» (`phrase`). Indicación hacia el cuestionario de op6m7 (`next`) y tarjeta final (`endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",

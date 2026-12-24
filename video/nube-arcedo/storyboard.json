@@ -1,9 +1,9 @@
 {
-  "title": "Identidad en la nube y federación: un piso de alquiler, una boda y una carta sellada",
+  "title": "El correo se va a la nube: qué directorio hay allí y quién comprueba la contraseña",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 585,
+  "targetTotalSec": 553,
   "chapters": [
     {
       "n": 1,
@@ -11,32 +11,28 @@
     },
     {
       "n": 2,
-      "title": "Quién comprueba la contraseña"
+      "title": "La misma contraseña en la nube"
     },
     {
       "n": 3,
-      "title": "Una carta sellada que viaja por el navegador"
+      "title": "Preguntar a casa"
     },
     {
       "n": 4,
-      "title": "Actuar en tu nombre sin tu contraseña"
-    },
-    {
-      "n": 5,
-      "title": "Quién eres y cuándo te vas"
+      "title": "Que no te bloqueen desde fuera"
     }
   ],
   "scenes": [
     {
       "id": "s01-hook",
       "chapter": 1,
-      "title": "Sin que cambie nada",
-      "targetSec": 26,
-      "wordBudget": 70,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Desde el primer fotograma, un rótulo fijo toda la escena: «SUPUESTO · hoy el Consorcio no tiene inquilino de Microsoft Entra ID ni correo en la nube». La sede vista desde fuera y una nota de la Gerencia sobre la mesa: «correo y ofimática a la nube · que no cambie nada para nadie» (`building`). Desde el CPD sube un sobre hacia una nube dibujada en línea (`cloud`). Entra el título «Identidad en la nube y federación» (`title`, antes de los 12 s). La promesa en tres chips, que la voz también dice: «qué directorio hay allí · quién comprueba la contraseña · cómo se entra en cada aplicación» (`promise`). Plaquita «REDES Y ENS · Identidad». Ninguna imagen de nube-halden",
+      "title": "La condición de la Gerencia",
+      "targetSec": 27,
+      "wordBudget": 73,
+      "goal": "Rótulo fijo en toda la escena: «SUPUESTO · hoy el Consorcio no tiene inquilino ni correo en la nube». Suena un aviso y llega una nota de la Gerencia, «¿podemos llevar el correo a la nube?» (`call`), con una línea subrayada, «con la contraseña de siempre» (`condition`). Título «Identidad en la nube: quién comprueba la contraseña» (`title`, antes de los 12 s) y la promesa en tres chips: «qué directorio hay allí · quién comprueba la contraseña · qué pasa si prueban claves desde fuera» (`promise`). Plaquita «REDES Y ENS · Identidad»",
       "requiredCues": [
-        "building",
-        "cloud",
+        "call",
+        "condition",
         "title",
         "promise"
       ]
@@ -44,29 +40,28 @@
     {
       "id": "s02-directorio",
       "chapter": 1,
-      "title": "Un piso de alquiler",
-      "targetSec": 63,
-      "wordBudget": 170,
-      "goal": "A la izquierda, «hoy · hecho del Consorcio»: el bosque de un dominio `ad.arcedo.example` con DC1 `10.20.72.11` y DC2 `10.20.72.12` y el árbol de OU bajo `DC=ad,DC=arcedo,DC=example`: `OU=Personal` (`OU=Sede`, `OU=Oficinas`), `OU=Equipos`, `OU=Cuentas de servicio`, `OU=Administracion`, `OU=Grupos` (`home`). Sobre el árbol, el icono genérico de una directiva de grupo que baja a los puestos, rotulado «AD DS: gestión de equipos con directiva de grupo · qué GPO tiene el Consorcio no está fijado» (`gpo`) y dos aplicaciones que hablan con DC1 por «LDAP 389 / LDAPS 636» y «Kerberos» (`apps`). A la derecha, rotulada «supuesto · valor del fabricante: Microsoft»: una nube con «Microsoft Entra ID (antes Azure AD) · inquilino · dominio inicial nombre.onmicrosoft.com, que no se cambia ni se borra» (`tenant`). Entre las dos, un signo igual que se tacha. Cuatro casillas en el lado de la nube que se apagan: «OU · directiva de grupo · LDAP · Kerberos» y debajo «deducción de las páginas de comparación de Microsoft Learn, no una frase de Microsoft» (`missing`, `deduce`) y entra la tarjeta. La imagen, rotulada «imagen · no es el Consorcio»: una casa con sus llaves y, al lado, un piso de alquiler en un bloque con conserje; las cajas de la mudanza entran, y el tabique y la caldera del piso llevan una etiqueta «del edificio» (`flat`). En la nube aparecen «roles integrados (p. ej. Global Administrator)» y un hueco «equipos: ?» que se queda vacío hasta la pregunta (`roles`). Aparte, una tercera caja más pequeña, «Microsoft Entra Domain Services · servicio aparte · dominio administrado con unión a dominio, directiva de grupo, LDAP y Kerberos/NTLM · para trasladar aplicaciones heredadas, no sustituye al AD local» (`ds`)",
+      "title": "Dos directorios",
+      "targetSec": 59,
+      "wordBudget": 159,
+      "goal": "Esquina fija: «supuesto · valor del fabricante: Microsoft». A la izquierda, «directorio de casa · AD DS · ad.arcedo.example · DC1 y DC2», con puestos que le preguntan (`home`). A la derecha, vacío, «inquilino de Microsoft Entra ID · supuesto» (`tenant`). Un signo de igual entre los dos, tachado (`notcopy`). Dos columnas: «AD DS · unidades organizativas» y «Entra ID · roles integrados» (`roles`). Un puesto unido al dominio recibe «directiva de grupo»; un equipo unido solo al inquilino, «Intune (MDM) y acceso condicional» (`devices`). La aplicación de nóminas, NOM-APP, consulta por LDAP a DC1; la línea hacia el inquilino queda cortada, con la nota «deducción de las páginas de comparación de Microsoft, no frase suya», y entra la tarjeta (`apps`). Aparte, un tercer cuadro, «Microsoft Entra Domain Services · servicio distinto · dominio administrado con directiva de grupo, LDAP y Kerberos» (`service`). El sobre del correo cruza a la derecha y el directorio de casa se queda donde está (`moves`)",
       "requiredCues": [
         "home",
-        "gpo",
-        "apps",
         "tenant",
-        "missing",
-        "deduce",
-        "flat",
+        "notcopy",
         "roles",
-        "ds"
+        "devices",
+        "apps",
+        "service",
+        "moves"
       ]
     },
     {
       "id": "s03-p1",
       "chapter": 1,
-      "title": "Unos portátiles nuevos",
-      "targetSec": 34,
-      "wordBudget": 70,
-      "goal": "Pregunta tipo test 1 (`q1`, «Arrancamos con unos portátiles»), con `question.tag` «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft» (el rótulo del fabricante va en el tag porque el velo apaga lo que dibuja la escena). El panel tapa la escena, así que el fondo se queda quieto y sin texto: tres portátiles a media luz junto a la nube. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (Intune y acceso condicional) y en `trap-1` la trampa (directiva de grupo en una OU del inquilino). Al final, el hueco «equipos» de s02 se llena: «unión a Entra · Intune · acceso condicional», y entra la tarjeta (`rule-a`)",
+      "title": "La directiva que no llega",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: cuatro portátiles cerrados a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y los portátiles quedan enganchados al inquilino, no al dominio. En `trap-1`, la trampa: por la línea que va de casa a la nube pasan usuarios y grupos, y la directiva no. La regla (`rule-a`), «primero, a qué está unido el equipo», y entra la tarjeta. Es un supuesto",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -75,33 +70,49 @@
       ]
     },
     {
-      "id": "s04-hibrida",
+      "id": "s04-copia",
       "chapter": 2,
-      "title": "La entrada de una boda",
-      "targetSec": 74,
-      "wordBudget": 200,
-      "goal": "Rótulo fijo en una esquina: «supuesto · valor del fabricante: Microsoft». Del directorio de casa a la nube, una flecha «sincronización» con dos nombres debajo, en pequeño: «Microsoft Entra Connect Sync · Microsoft Entra Cloud Sync» (`sync`). Una pregunta grande: «¿quién comprueba la contraseña?» (`decide`). La imagen, rotulada «imagen · no es el Consorcio»: la entrada de una boda con la organizadora y su lista de invitados (sin portero ni uniforme: mfa-arcedo ya usa el portero de unas oficinas) (`wedding`). Tres carriles, uno por método. Primero: la organizadora con una copia de la lista en clave; rótulo «PHS · sincronización de hash de contraseñas · comprueba Entra ID» (`phs`) y, encima, una cadena que se dibuja paso a paso: «hash MD4 del directorio → + sal de 10 bytes → PBKDF2, 1.000 iteraciones de HMAC-SHA256 → hash del hash · cada 2 min», con el MD4 tachado en la flecha que sube a la nube (`hashofhash`; flechas dibujadas, no texto). Segundo: la organizadora llama por teléfono a los novios; rótulo «PTA · autenticación de paso a través · comprueba el AD local · agentes con salida por 443 · mínimo 3 en producción, hasta 40 por inquilino» (`pta`), y el nombre entero, «autenticación de paso a través», se ilumina (`ptaname`). Tercero: una flecha a otra puerta; rótulo «federación · un sistema externo de confianza, típicamente AD FS · hoy el Consorcio no tiene AD FS» (`fed`). Sobre el primer carril, una marca «recomendado por Microsoft» y entra la tarjeta (`reco`). Sobre el tercero, «AD FS: Microsoft recomienda encarecidamente migrar · sin fecha de retirada en lo leído» (`adfs`)",
+      "title": "Una lista, no dos",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "Esquina fija: «supuesto · valor del fabricante: Microsoft». Dos listas de cuentas que se van separando, con una fila tachada solo en una de ellas (`accounts`). Un programa en un servidor de casa lee el directorio y copia cuentas al inquilino, con el rótulo «Connect Sync: cada 30 min · Cloud Sync: cada 2 min» (`sync`). El directorio de casa lleva la etiqueta «aquí se cambia» y el inquilino, «copia» (`master`). La página de entrada del correo con el hueco de la contraseña y un signo de interrogación (`question`). La imagen, rotulada «imagen · no es el Consorcio»: la taquilla de la piscina de un pueblo y un vecino del pueblo de al lado (`pool`). Tres dibujos en fila: una lista copiada, un teléfono y un papel del ayuntamiento (`three`). Debajo de cada uno, un hueco sin nombre todavía (`options`)",
       "requiredCues": [
+        "accounts",
         "sync",
-        "decide",
-        "wedding",
-        "phs",
-        "hashofhash",
-        "pta",
-        "ptaname",
-        "fed",
-        "reco",
-        "adfs"
+        "master",
+        "question",
+        "pool",
+        "three",
+        "options"
       ]
     },
     {
-      "id": "s05-p2",
+      "id": "s05-hash",
       "chapter": 2,
-      "title": "Diez y diez",
-      "targetSec": 41,
-      "wordBudget": 89,
-      "goal": "Pregunta tipo test 2 (`q2`, «Dos números que cuadrar, con la segunda manera»; la pregunta pasa a PTA: la regla del umbral es de la autenticación de paso a través, no de PHS), con `question.tag` «pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft» (el rótulo del fabricante va en el tag porque el velo apaga lo que dibuja la escena). Fondo quieto: dos contadores a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (bajarlo a 5) y en `trap-2` la trampa (10 en los dos). Al final, una línea con los dos contadores: «dominio del Consorcio: 10 intentos · dato del Consorcio» y «bloqueo inteligente de Entra ID: por defecto 10 · con PTA: el de Entra por debajo, el de AD DS al menos 2-3 veces mayor, y la duración de Entra más larga que la del AD · valor del fabricante: Microsoft», y la nube con un 5 (`rule-b`). Sin tarjeta de examen",
+      "title": "La copia de la lista",
+      "targetSec": 63,
+      "wordBudget": 170,
+      "goal": "Esquina fija: «supuesto · valor del fabricante: Microsoft». El primer dibujo, la lista copiada, recibe su nombre: «PHS · sincronización de hash de contraseñas» (`phs`). En el directorio de casa, una contraseña de muestra tapada con puntos se convierte en una tira de letras y números, «hash», y la flecha de vuelta sale tachada (`hash`). La tira se mezcla con una sal y gira muchas veces, con el detalle «sal de 10 bytes por usuario · PBKDF2 · 1.000 iteraciones de HMAC-SHA256» (`again`). Lo que cruza a la nube lleva la etiqueta «hash del hash» y entra la tarjeta (`hoh`). La nube repite la cuenta con lo tecleado y compara dos tiras iguales (`compare`). Una contraseña cambiada en un puesto y un reloj, «cambios de contraseña: cada 2 min» (`change`). Sello «recomendada por Microsoft para la autenticación en la nube» (`advice`). La nube y el dominio, cada uno con su propio candado y su propio contador (`own`)",
       "requiredCues": [
+        "phs",
+        "hash",
+        "again",
+        "hoh",
+        "compare",
+        "change",
+        "advice",
+        "own"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Una noche de intentos",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 2. Mientras se plantea, se oye teclear y la ventana del correo se llena de intentos fallidos, sin texto legible, con una nota pequeña, «la nube cuenta aparte las ubicaciones conocidas · valor del fabricante: Microsoft» (`night`); después entra la pregunta (`q2`). Fondo quieto: un puesto de oficina a media luz. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se ve el puesto preguntando a DC1, con el contador a cero. En `trap-2`, la trampa: la copia va del dominio a la nube y el candado se queda en la nube. La regla (`rule-b`), «bloqueado, ¿dónde? · correo o puesto», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "night",
         "q2",
         "ok-2",
         "trap-2",
@@ -109,29 +120,30 @@
       ]
     },
     {
-      "id": "s06-saml",
+      "id": "s07-agentes",
       "chapter": 3,
-      "title": "Una carta de recomendación",
-      "targetSec": 57,
-      "wordBudget": 154,
-      "goal": "Una persona del supuesto ante el navegador y una aplicación web de otra empresa, sin marca: «aplicación de otra empresa · supuesto» (`app`). Dos cajas: «IdP · proveedor de identidad» y «SP · proveedor de servicio (la aplicación)», con el rótulo «SAML 2.0 · OASIS Standard, 2005» (`parties`). La imagen, rotulada «imagen · no es el Consorcio»: una carta de recomendación cerrada con un sello de lacre, en la mano de quien la lleva (`letter`). Sobre la carta, el esqueleto de la aserción dibujado en código: `<Issuer>`, `<ds:Signature>`, `<Subject>`, `<Conditions NotBefore NotOnOrAfter>`, `<Audience>`, `<AuthnStatement>`, con horas y emisor de ejemplo y el rótulo «emisor genérico, horas de ejemplo» (`assertion`). Se iluminan `<Audience>` («solo vale para este receptor») y `NotOnOrAfter` («caduca»), y entra la tarjeta (`audience`). El camino de la `<Response>`: «navegador · HTTP POST (formulario) o HTTP Artifact (referencia) · HTTP Redirect: MUST NOT» (`browser`). Al lado de la aplicación, un archivador con una muestra del sello: «metadatos · claves públicas en <KeyDescriptor use=\"signing\">» (`metadata`)",
+      "title": "Llamar cada vez",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Esquina fija: «supuesto · valor del fabricante: Microsoft». El segundo dibujo, el teléfono, recibe su nombre: «PTA · autenticación de paso a través» (`pta`). Unos agentes en servidores de casa abren una línea hacia fuera, «solo conexiones salientes · puerto 443», y preguntan al dominio (`agents`). Una cuenta que se deshabilita en casa y la entrada siguiente que se rechaza, con la nota «deducción: aplicar el estado de la cuenta en cada inicio exige componentes locales» (`live`). La línea se corta y la puerta del correo se queda cerrada (`depends`). Tres agentes en fila, «mínimo 3 en producción · máximo 40 por inquilino · servidores Tier 0, como un controlador» (`three`). El tercer dibujo, el papel, recibe su nombre: la página de la nube te lleva a otra, la de tu organización, y vuelves (`fed`), y entra la tarjeta (`trust`). Rótulo «AD FS: Microsoft recomienda migrar · sin fecha de retirada en lo leído · el Consorcio no tiene AD FS» (`adfs`)",
       "requiredCues": [
-        "app",
-        "parties",
-        "letter",
-        "assertion",
-        "audience",
-        "browser",
-        "metadata"
+        "pta",
+        "agents",
+        "live",
+        "depends",
+        "three",
+        "fed",
+        "trust",
+        "adfs"
       ]
     },
     {
-      "id": "s07-p3",
+      "id": "s08-p3",
       "chapter": 3,
-      "title": "Un sello nuevo",
-      "targetSec": 37,
-      "wordBudget": 78,
-      "goal": "Pregunta tipo test 3 (`q3`, «Salimos del Consorcio»), con `question.tag` «pregunta tipo test · ejemplo · otra organización, no el Consorcio». Fondo quieto: el archivador a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (el SP no puede verificar la firma y no debe fiarse) y en `trap-3` la trampa (el emisor es el de siempre). Vuelve un momento la carta, rotulada «imagen · no es el Consorcio»: el sello nuevo no coincide con la muestra archivada. Una línea: «Core: si la firma no es válida, no fiarse · Metadata: la clave de firma viaja en los metadatos», y entra la tarjeta (`rule-c`)",
+      "title": "Un salto que no encaja",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: dos ventanas de navegador, una detrás de otra, a media luz y sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta: la contraseña se queda sin escribir y sale un aviso a Informática. En `trap-3`, la trampa: los agentes preguntan al dominio por detrás, sin sacarte de la página de la nube. La regla en una línea, «PTA: no sales de la página de la nube · federación: sales, y miras la dirección» (`rule-c`), y una nota pequeña, «la página de la nube también puede llevar el logotipo de tu empresa · valor del fabricante: Microsoft». Es un ejemplo de otra organización",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -140,30 +152,29 @@
       ]
     },
     {
-      "id": "s08-oauth",
+      "id": "s09-bloqueo",
       "chapter": 4,
-      "title": "La llave del aparcacoches",
+      "title": "Cuando los fallos llegan a casa",
       "targetSec": 62,
       "wordBudget": 167,
-      "goal": "Dos columnas, «SAML: entrar en una aplicación» y «OAuth 2.0 (RFC 6749): que una aplicación actúe en tu nombre sin tu contraseña» (`other`). La imagen, rotulada «imagen · no es el Consorcio»: la llave de aparcacoches de un coche, que arranca el motor pero no abre el maletero (`valet`). Rótulo «token de acceso · scope (alcance) · duración · portador: «one hour or less» (RFC 6750)» (`token`). El flujo en una tira dibujada, con cuatro actores rotulados: «propietario del recurso · cliente · servidor de autorización · servidor de recursos»; se marca «código de autorización» (`code`). El código cruza el navegador y una mano lo atrapa (`weak`). Rótulo «PKCE · RFC 7636» y un candado sobre el cliente: «code_verifier · de 43 a 128 caracteres · secreto de un solo uso» (`pkce`); por el navegador solo viaja «code_challenge = BASE64URL(SHA256(code_verifier)) · método S256 (si falta, vale plain: el desafío es el propio verificador) · envía siempre S256» (`challenge`). En el punto de token, «code + code_verifier → recalcula S256 y compara» y entra la tarjeta (`redeem`). En una esquina, pequeño: «RFC 9700 (BCP 240): PKCE MUST en clientes públicos»",
+      "goal": "Esquina fija: «supuesto · valor del fabricante: Microsoft». La ventana de los intentos nocturnos, con la línea de los agentes que llega hasta el dominio (`outside`). Dos contadores: «dominio del Consorcio: 10 fallos · 15 min» y «Entra ID, bloqueo inteligente: 10 fallos · primer bloqueo de 1 min · valores por defecto» (`ten`). Los dos llegan a diez a la vez y el candado cae también sobre el puesto (`hit`). El contador de la nube baja, con el rótulo «con PTA: umbral de AD DS, al menos 2 o 3 veces el de Entra ID» (`lower`), hasta quedar en 5, y entra la tarjeta (`five`). Cinco intentos que llegan al dominio y un candado que corta el sexto en la nube (`first`). Un reloj junto a cada contador, el de la nube con un signo de interrogación; el del dominio sigue en 5 y suma los fallos nuevos, con la nota «dominio: a 0 tras 15 min sin fallos» (`time`)",
       "requiredCues": [
-        "other",
-        "valet",
-        "token",
-        "code",
-        "weak",
-        "pkce",
-        "challenge",
-        "redeem"
+        "outside",
+        "ten",
+        "hit",
+        "lower",
+        "five",
+        "first",
+        "time"
       ]
     },
     {
-      "id": "s09-p4",
+      "id": "s10-p4",
       "chapter": 4,
-      "title": "Un polizón en el móvil",
-      "targetSec": 38,
-      "wordBudget": 81,
-      "goal": "Pregunta tipo test 4 (`q4`, «Un polizón en el móvil»), con `question.tag` «pregunta tipo test · ejemplo · otra organización, no el Consorcio». Fondo quieto: un móvil a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (no tiene el verificador) y en `trap-4` la trampa (state). Al final, una línea: «state: frente a CSRF, lo comprueba el cliente · al punto de token van grant_type, code, redirect_uri, client_id y code_verifier · state no» (`rule-d`). Sin tarjeta de examen",
+      "title": "¿Cuánto dura el corte?",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: dos relojes de pared a media luz, sin números. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se dibuja una línea de tiempo: «5 fallos», «la nube, cerrada 20 min» y, a los 15, «contador del dominio a 0». En `trap-4`, la trampa: quince y quince acaban a la vez. La regla (`rule-d`), «con PTA: antes y más tiempo · con PHS no se aplica», y entra la tarjeta. Es un supuesto con la directiva del dominio del Consorcio",
       "requiredCues": [
         "q4",
         "ok-4",
@@ -172,63 +183,17 @@
       ]
     },
     {
-      "id": "s10-oidc",
-      "chapter": 5,
-      "title": "Quién eres",
-      "targetSec": 35,
-      "wordBudget": 95,
-      "goal": "El token de acceso de s08 con una flecha hacia «servidor de recursos» y un signo de interrogación sobre la aplicación: «¿quién es?» (`who`). Rótulo «OpenID Connect Core 1.0 · ISO/IEC 26131:2024 · capa de identidad sobre OAuth 2.0» (`oidc`); en la petición se ilumina «scope=openid» y sale un segundo token, «ID Token (JWT firmado con JWS)», y entra la tarjeta (`idtoken`). La carga útil de ejemplo de la lección, dibujada en código: `iss`, `sub`, `aud`, `exp`, `iat`, `nonce`, rotulada «ejemplo genérico, valores inventados» (`claims`). Se ilumina `sub`: «único dentro del emisor · nunca reasignado · como mucho 255 caracteres ASCII» (`sub`)",
-      "requiredCues": [
-        "who",
-        "oidc",
-        "idtoken",
-        "claims",
-        "sub"
-      ]
-    },
-    {
-      "id": "s11-p5",
-      "chapter": 5,
-      "title": "Un buzón con dueño nuevo",
-      "targetSec": 37,
-      "wordBudget": 78,
-      "goal": "Pregunta tipo test 5 (`q5`, «un buzón con dueño nuevo»), con `question.tag` «pregunta tipo test · ejemplo · otra organización, no el Consorcio». Fondo quieto: una fila de buzones a media luz, sin nombres. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (`sub` junto con `iss`) y en `trap-5` la trampa (`email`). Al final, una línea: «clave de la cuenta: iss + sub · el correo puede cambiar de dueño» (`rule-e`). Sin tarjeta de examen",
-      "requiredCues": [
-        "q5",
-        "ok-5",
-        "trap-5",
-        "rule-e"
-      ]
-    },
-    {
-      "id": "s12-scim",
-      "chapter": 5,
-      "title": "La cuenta que nadie dio de baja",
-      "targetSec": 38,
-      "wordBudget": 103,
-      "goal": "Una persona entra en tres aplicaciones de la nube y en cada una aparece su ficha de cuenta (`exists`). Rótulo «SCIM 2.0 · RFC 7643 (esquema) y 7644 (protocolo), actualizadas por la 9865 y la 9967» y el ciclo dibujado en código: `POST /Users → 201` · `PATCH active → false` · `DELETE → 204` (`scim`). Se ilumina la línea del PATCH: «baja administrativa: la cuenta queda, desactivada» (`active`). La persona sale por una puerta; dos aplicaciones apagan su ficha y la tercera la deja encendida, con un aviso rojo (`leave`). Sobre esa ficha, el nombre del adversario del bloque: «LA CUENTA QUE NADIE DIO DE BAJA», y entra la tarjeta (`nobody`). En pequeño: «Microsoft aprovisiona aplicaciones con SCIM, junto a SAML u OIDC · valor del fabricante: Microsoft»",
-      "requiredCues": [
-        "exists",
-        "scim",
-        "active",
-        "leave",
-        "nobody"
-      ]
-    },
-    {
-      "id": "s13-cierre",
-      "chapter": 5,
-      "title": "Antes de cerrar sesión",
-      "targetSec": 43,
-      "wordBudget": 116,
-      "goal": "Resumen (`recap`, «un último vistazo») en cinco líneas que entran con cada cue: «la nube no es el AD de casa: sin OU, GPO, LDAP ni Kerberos (deducción)» (`rule-1`), «PHS: la nube · PTA: el dominio con agentes · federación: otro sistema» (`rule-2`), «SAML: aserción firmada, para una audiencia, con caducidad» (`rule-3`), «OAuth autoriza · OpenID Connect identifica · PKCE: el código no sirve sin el verificador» (`rule-4`) y «SCIM: la baja llega a cada aplicación» (`rule-5`). Rótulo fijo en una esquina: «supuesto · el Consorcio no tiene inquilino». La frase final sola en pantalla: «quién responde de ti · quién se fía» (`phrase`). Tarjeta final con las preguntas de la lección op5m4 (`next`, `endcard`)",
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "La respuesta a la Gerencia",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "La nota de la Gerencia de s01, con una respuesta escrita debajo, y el rótulo «SUPUESTO» (`recap`). Tres fichas: «dos directorios · el de casa se queda» (`rule-1`), «PHS: la nube · PTA: el dominio · federación: otro sistema» (`rule-2`) y «PHS: dos bloqueos separados · PTA: umbral menor y duración mayor en Entra ID» (`rule-3`). La página de entrada del correo, con la pregunta «¿quién la comprueba?» (`phrase`). Indicación hacia el segundo vídeo, «aplicaciones de otras empresas» (`next`), y tarjeta final con el cuestionario y el supuesto práctico de la lección (`endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
-        "rule-4",
-        "rule-5",
         "phrase",
         "next",
         "endcard"

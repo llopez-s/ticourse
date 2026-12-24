@@ -1,0 +1,370 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "signed": "ding",
+    "old": "error",
+    "swap": "whoosh",
+    "monday": "alarm",
+    "grow": "ping2"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<serious> {signed}La lista de medidas de las nóminas ya está firmada. {pc}Y a la semana aparece un ordenador que no admite el antivirus.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Firmar la lista no instala nada. {promise}Vamos a ver si una medida funciona de verdad, qué haces cuando no puedes ponerla y cuándo conviene poner más.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-madurez",
+      "text": "<clear> {ask}Antes de ir a por ese ordenador, piensa en las medidas que sí están puestas. ¿Cuánto te puedes fiar de ellas?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-madurez",
+      "text": "<engaging> {scale}El Esquema Nacional de Seguridad lo mide con la madurez. Es una escala del cero al cinco, y se mira medida por medida.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-madurez",
+      "text": "<steady> {low}Vamos con las copias de seguridad. En el cero, no hay. En el uno, alguien las hace cuando se acuerda.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-madurez",
+      "text": "<thoughtful> {two}En el dos salen siempre, pero buena parte está en la cabeza de quien las hace. {three}En el tres está todo escrito, y otra persona podría hacerlas igual.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-madurez",
+      "text": "<warm> {four}En el cuatro, además, se miden. Cuántas fallan, cuánto tardan, y con esos datos se decide. {five}El cinco es estar siempre mejorando, y no se le exige a nadie.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-madurez",
+      "text": "<firm> {minimum}El mínimo depende de la categoría del sistema. Un dos en básica, un tres en media y un cuatro en alta.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Madurez mínima: BÁSICA L2, MEDIA L3, ALTA L4",
+        "at": "minimum",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}En nóminas, cuando alguien se va, le quita los accesos siempre la misma persona. Lo hace bien, y todo de memoria. ¿Qué falta para el mínimo de la categoría media?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: en nóminas (MEDIA), una persona retira los accesos de quien se va. Siempre lo hace bien, pero de memoria y sin nada escrito.",
+        "q": "¿Qué falta para llegar a la madurez mínima exigida?",
+        "options": [
+          "Nada: la medida se aplica y sale bien",
+          "Indicadores para medir si es eficaz",
+          "Un procedimiento escrito que otra persona pueda seguir",
+          "Un programa que retire los accesos solo"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "MEDIA pide L3, Proceso definido: definido y documentado",
+        "trapWhy": "Que salga bien no basta: si depende de la memoria de alguien, no llega a L3",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Un procedimiento escrito, que otra persona pueda seguir. La categoría media pide un tres, y de memoria no llegas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Hoy sale bien porque está quien lo sabe. {vacation}Pero si está de vacaciones, la cuenta de alguien que ya no trabaja aquí puede quedarse abierta. {rule-a}Comprobar con datos si es eficaz, y decidir con ellos, ya es del cuatro, el mínimo de la categoría alta.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-compensar",
+      "text": "<clear> {old}Ahora sí, el ordenador antiguo. Prepara un fichero de las nóminas, y su programa deja de funcionar si le instalas un antivirus.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-compensar",
+      "text": "<serious> {required}La tabla de medidas del Esquema exige protegerlo del código dañino, o sea, de los programas maliciosos. Dejar una nota que diga que es muy viejo no arregla nada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-compensar",
+      "text": "<engaging> {swap}La norma te deja cambiar una medida por otra. A la nueva se la llama compensatoria.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-compensar",
+      "text": "<thoughtful> {risk}Primero piensa en el riesgo. ¿De qué te protegía la que no puedes poner? Pues la nueva tiene que protegerte de eso mismo, igual o mejor.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Compensatoria: sustituye y protege igual o mejor",
+        "at": "risk",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-compensar",
+      "text": "<steady> {write}Después lo justificas por escrito. Y en la lista firmada, la Declaración de Aplicabilidad, apuntas qué has puesto y a qué medida sustituye.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-compensar",
+      "text": "<firm> {approve}Informática puede proponer el cambio y montarlo. Pero lo aprueba el responsable de la seguridad, que en el Consorcio es la Unidad de Seguridad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-compensar",
+      "text": "<calm> {detail}Y la norma no te pide que la medida original sea imposible. Te pide que demuestres que la nueva protege.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}En la reunión salen cuatro propuestas para ese ordenador. ¿Cuál puede servir para compensar la falta de antivirus?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: un equipo antiguo de nóminas no admite antivirus. Se busca una medida que compense a op.exp.6, Protección frente a código dañino.",
+        "q": "¿Qué propuesta puede servir como compensatoria?",
+        "options": [
+          "Hacer cada noche una copia de sus datos",
+          "Cerrar con llave la sala donde está",
+          "Anotar en el inventario que es antiguo",
+          "Aislarlo de la red y analizar antes cada fichero que reciba"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Actúa contra el mismo riesgo: que el código dañino llegue al equipo",
+        "trapWhy": "La copia sirve para recuperar los datos, pero no impide que el equipo se infecte",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Aislarlo de la red, y analizar en otro equipo cada fichero antes de pasárselo. Va contra el mismo riesgo, que entre un programa malicioso.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Las copias te ayudan después, cuando el daño ya está hecho. {prove}Y con la buena no has terminado. Falta justificar que protege igual o mejor, y que la Unidad lo apruebe.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-adicional",
+      "text": "<warm> {registry}Hasta aquí, lo mínimo. Pero a veces interesa poner más. El registro electrónico guardaba una copia en otro edificio, y la tabla no se lo exigía.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-adicional",
+      "text": "<serious> {monday}Un lunes, un ataque cifró sus servidores y también las copias del CPD. La del otro edificio se salvó, y con ella se recuperó el registro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-adicional",
+      "text": "<clear> {extra}Esa copia era una medida adicional. No sustituye a nada, se suma a lo exigido.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Compensatoria: cambia una medida. Adicional: suma otra",
+        "at": "extra",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-adicional",
+      "text": "<steady> {who}La puede añadir el responsable de la seguridad, según los riesgos que vea. El Esquema trae incluso refuerzos opcionales, exigencias de más que puedes sumar a una medida.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-adicional",
+      "text": "<thoughtful> {privacy}Y con datos personales hay otra regla. Si su análisis de riesgos o su evaluación de impacto piden algo más exigente que la tabla, manda eso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-adicional",
+      "text": "<calm> {classified}No confundas las adicionales con las complementarias. El real decreto solo usa ese segundo nombre para sistemas con información clasificada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<curious> {q3}Volvemos a las copias de las nóminas. Una parada haría un daño limitado, y por eso la disponibilidad está en bajo. La tabla solo pide hacer copias. La Unidad de Seguridad quiere, además, probar que se recuperan. ¿Qué hace falta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: nóminas tiene D en BAJO y su celda de copias dice «aplica». La Unidad de Seguridad quiere también las pruebas de recuperación (R1).",
+        "q": "¿Qué hay que hacer para incluirlas?",
+        "options": [
+          "Subir antes la disponibilidad a MEDIO",
+          "Añadirlas como medida adicional, sin tocar los niveles",
+          "Nada: la tabla no deja pasar de lo exigido",
+          "Quitar otra medida, para que una compense a la otra"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Lo de la tabla es el mínimo, y el responsable de la seguridad puede ampliarlo",
+        "trapWhy": "El nivel mide el perjuicio de un fallo; no se sube para justificar una medida",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Añadir esas pruebas como medida adicional. Los niveles se quedan como están.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Subir la disponibilidad sería empezar por el final. El nivel dice cuánto daño haría un fallo, y eso no ha cambiado. {rule-b}La tabla marca el mínimo, y de ahí hacia arriba se puede añadir.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "La tabla es el mínimo: se puede ampliar sin subir niveles",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-cambios",
+      "text": "<clear> {profile}Con todo en marcha, alguien trae otra lista de medidas, ya hecha, y pregunta si vale para las nóminas. Se llama perfil de cumplimiento específico.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-cambios",
+      "text": "<steady> {forwhom}Un perfil se prepara para ciertas entidades o para un sector, y para una categoría concreta. Lo valida y lo publica el Centro Criptológico Nacional.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-cambios",
+      "text": "<thoughtful> {check}Así que hay dos cosas que comprobar. Si está hecho para entidades como la tuya, y si es de la categoría de tu sistema. Si no, sigues con la tabla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-cambios",
+      "text": "<engaging> {grow}Y otras veces lo que cambia es el sistema. Una dimensión sube a alto, y pasa de categoría media a alta. {cells}Entonces relees la tabla, y verás filas que ganan un refuerzo y filas que se quedan igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<intrigued> {q4}Fíjate en una de esas filas, la concienciación del personal. Dice que aplica en las tres categorías. El sistema acaba de pasar de media a alta, y esa medida está en un tres de madurez. ¿Hay que tocarla?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: un sistema pasa de MEDIA a ALTA. La celda de mp.per.3, Concienciación, dice «aplica» en las tres categorías, y su madurez es L3.",
+        "q": "¿Qué hay que hacer con esa medida?",
+        "options": [
+          "Nada: su celda no cambia",
+          "Añadirle un refuerzo, por ser ya de ALTA",
+          "Llevarla a L4: medirla y decidir con esos datos",
+          "Llevarla a L5, el nivel más alto"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "En categoría ALTA, la madurez mínima de cada medida que aplica es L4",
+        "trapWhy": "La celda es la misma, pero con la categoría ha subido la madurez mínima",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}Sí. Hay que llevarla a un cuatro. O sea, medir si funciona y decidir con esos datos. Por ejemplo, cuánta gente avisa cuando recibe un correo sospechoso.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}La celda es la misma, y por eso parece que no hay trabajo. {rule-c}Pero al subir de categoría sube también la madurez que se pide a todas las medidas que aplican.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Si sube la categoría, sube la madurez mínima",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<warm> {solved}El ordenador antiguo sigue trabajando, pero aislado, con su justificación y con el visto bueno de la Unidad. {rule-1}Si cambias una medida, la nueva cubre el mismo riesgo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}Si añades una, no hace falta tocar los niveles. {rule-3}Y una medida que solo vive en la memoria de alguien se queda corta en categoría media.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Un día alguien abrirá esa carpeta y preguntará si lo que pone sigue siendo verdad. {next}Enséñale el procedimiento escrito y quién aprobó cada cambio. {endcard}Para practicar, tienes el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

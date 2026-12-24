@@ -1,62 +1,85 @@
 {
-  "title": "Gobierno de la seguridad: firmas, papeles y medidas",
+  "title": "Gobierno de la seguridad: una norma que nadie cumple",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 302,
+  "targetTotalSec": 555,
   "chapters": [
     {
       "n": 1,
-      "title": "Quién firma qué"
+      "title": "Una norma sin dueño"
     },
     {
       "n": 2,
-      "title": "De la política al puesto"
+      "title": "De la norma al puesto"
     },
     {
       "n": 3,
-      "title": "Medir para mejorar"
+      "title": "Por dónde empezar"
+    },
+    {
+      "n": 4,
+      "title": "¿Se cumple?"
+    },
+    {
+      "n": 5,
+      "title": "Corregir y repetir"
     }
   ],
   "scenes": [
     {
       "id": "s01-hook",
       "chapter": 1,
-      "title": "Una carpeta llena",
-      "targetSec": 20,
-      "wordBudget": 54,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una carpeta de archivo, rotulada «ejemplo», se abre y deja ver tres documentos con sello y firma: «política de seguridad», «declaración de aplicabilidad», «informe de auditoría» (`folder`). Sobre ellos, una ficha de sistema con la casilla «valorado por» vacía y un signo de interrogación (`doubt`). Título «Gobierno de la seguridad en el ENS» (`title`, antes de los 12 s) y la promesa en tres chips: «quién firma qué · de la política al puesto · medir para mejorar», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
+      "title": "El lápiz de la oficina",
+      "targetSec": 21,
+      "wordBudget": 57,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». El mostrador de una oficina comarcal, con un lápiz de memoria de colores conectado al ordenador (`stick`). Al lado, una hoja amarillenta, «normativa de soportes · hace 3 años», con la línea «lápices personales, prohibidos» (`paper`). Título «Gobierno de la seguridad en el ENS» (`title`, antes de los 12 s) y la promesa en tres chips: «¿quién tiene que aprobarla? · ¿cómo llega al puesto? · ¿cómo se sabe si funciona?» (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
       "requiredCues": [
-        "folder",
-        "doubt",
+        "stick",
+        "paper",
         "title",
         "promise"
       ]
     },
     {
-      "id": "s02-firmas",
+      "id": "s02-dueno",
       "chapter": 1,
-      "title": "Cada decisión, un dueño",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "Un organigrama del Consorcio que se va llenando, una casilla por decisión, sin flechas de dependencia entre seguridad y sistema (`owners`). «Gerencia · responsable de la información» y «Secretaría General · responsable del servicio (sede electrónica y registro)», las dos con la etiqueta «valoran · art. 41» (`value`). «Unidad de Seguridad de la Información · responsable de la seguridad · depende de la Gerencia», con «determina la categoría · art. 41» (`unit`); la pluma firma una hoja rotulada «Declaración de Aplicabilidad · art. 28.2» (`soa`), sin tarjeta. Al margen, en pequeño, «jefatura del Servicio de Informática y Comunicaciones · responsable del sistema · implanta y opera · art. 13.2». Arriba, separada, la «Política de seguridad» con un sello «aprobada formalmente por el órgano competente · art. 12.2» (`policy`); el órgano no tiene nombre en pantalla. De la política sale el «Comité de Seguridad de la Información · lo preside la Gerencia», con la nota «la política tiene que decir quién lo forma · art. 12.1.d · org.1» (`committee`). Una lupa rotulada «auditoría · anexo III, 1.1» repasa el organigrama y marca una sola casilla: «roles definidos en la política» (`audit`)",
+      "title": "Tres años en una carpeta",
+      "targetSec": 59,
+      "wordBudget": 159,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». Una persona de la Unidad de Seguridad de la Información habla con quien usa el lápiz; un sobre de correo rebota con «archivo demasiado grande» y el lápiz hace el viaje de la oficina a la sede (`visit`). Una interrogación sobre la hoja de la norma (`unaware`). La hoja se acerca: «redactada por: Informática · aprobada por: (vacío) · repartida a: (vacío)», y le cae el sello «borrador» (`draft`). Se levanta una escalera de papeles. Arriba, «política de seguridad · org.1 · qué se quiere y quién responde», con el sello «aprobada formalmente por el órgano competente · art. 12.2»; el órgano no lleva nombre (`policy`). Debajo, «normativa de seguridad · org.2 · qué se puede, qué no y qué consecuencias tiene» (`rules`). A la normativa le llega su propia firma, «la dirección o el órgano superior correspondiente · art. 15.2», y entra la tarjeta (`sign`)",
       "requiredCues": [
-        "owners",
-        "value",
-        "unit",
-        "soa",
+        "visit",
+        "unaware",
+        "draft",
         "policy",
-        "committee",
-        "audit"
+        "rules",
+        "sign"
       ]
     },
     {
-      "id": "s03-p1",
-      "chapter": 1,
-      "title": "Lo que mira la auditoría",
-      "targetSec": 40,
-      "wordBudget": 86,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo» en `question.tag`: el panel tapa la escena, así que el fondo se queda quieto (el organigrama de s02 a media luz, con la lupa de la auditoría, sin texto legible). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (procedimientos para resolver conflictos entre responsables) y en `trap-1` la trampa (la política firmada por la Unidad). La regla en una línea, «la Unidad firma la declaración · la política la aprueba el órgano competente» (`rule-a`), y entra la tarjeta",
+      "id": "s03-procedimiento",
+      "chapter": 2,
+      "title": "¿Y ahora cómo lo hago?",
+      "targetSec": 57,
+      "wordBudget": 154,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». La hoja recibe la firma de la dirección y sale hacia las oficinas (`approved`). El lápiz personal, retirado, vuelve a salir del cajón (`gap`). Tercer escalón de la escalera: «procedimientos de seguridad · org.3 · cómo se hace y quién lo hace» (`proc`). Una hoja con pasos numerados que se marcan uno a uno: «1 · documentos a la carpeta de red · 2 · si hace falta un lápiz, se pide a Informática · 3 · Informática lo cifra, apunta a quién se lo da y lo entrega» (`steps`). Debajo, «si se pierde o ves algo raro: a quién avisar» (`report`). La escalera completa, con el rótulo «anexo II · marco organizativo · todas las categorías» (`chain`)",
+      "requiredCues": [
+        "approved",
+        "gap",
+        "proc",
+        "steps",
+        "report",
+        "chain"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 2,
+      "title": "La frase colada",
+      "targetSec": 45,
+      "wordBudget": 122,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: una hoja con cuatro líneas a media luz, sin texto legible. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y la frase se muda de la hoja «normativa» a la hoja «procedimiento». En `trap-1`, la trampa: las consecuencias se quedan en la normativa. La regla en una línea, «normativa: qué se puede · procedimiento: cómo y quién» (`rule-a`), y entra la tarjeta. Es un ejemplo",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -65,29 +88,27 @@
       ]
     },
     {
-      "id": "s04-cadena",
+      "id": "s05-autorizacion",
       "chapter": 2,
-      "title": "La piscina",
-      "targetSec": 50,
-      "wordBudget": 135,
-      "goal": "Cuatro documentos en escalera, de lo general a lo concreto, con su código: «org.1 política · org.2 normativa · org.3 procedimientos · org.4 proceso de autorización», y debajo «marco organizativo · anexo II · BÁSICA, MEDIA y ALTA» (`chain`). La imagen, rotulada «imagen · no es el Consorcio»: una piscina municipal. Primero, el cartel de la entrada, «objetivo: un baño seguro · responsable: la dirección de la piscina», que se encaja en el escalón «política» (`pool`). Luego el cartel de normas, «prohibido correr · quien no cumpla, fuera del agua», en el escalón «normativa · lo permitido, lo prohibido y sus consecuencias» (`rules`). La hoja del encargado, «cada mañana: medir el cloro · anotar · avisar si falla», en «procedimientos · cómo y quién» (`steps`). Alguien en la taquilla con una colchoneta pide permiso, en «proceso de autorización · el permiso antes de entrar» (`permit`). Al lado, en el Consorcio: «poner en producción una aplicación nueva · conectar con otro sistema · org.4» (`consorcio`). La escalera entera se ilumina de arriba abajo (`sum`)",
+      "title": "El wifi del fondo",
+      "targetSec": 53,
+      "wordBudget": 143,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». En la misma oficina, un aparato de wifi doméstico enchufado detrás de un armario (`router`). En el plano de la red aparece una puerta nueva, sin nombre, con «¿quién lo actualiza? · ¿quién lo vigila?» (`unknown`). Cuarta pieza junto a la escalera: «proceso de autorización · org.4 · el permiso, antes de entrar» (`permit`). Delante de una barrera hacen cola «un equipo · una aplicación · un enlace con otra entidad · un servicio de terceros», y detrás, «soportes y equipos móviles» (`what`). Un formulario de ejemplo con tres casillas: «quién lo pide · quién decide · fecha y respuesta» (`written`)",
       "requiredCues": [
-        "chain",
-        "pool",
-        "rules",
-        "steps",
+        "router",
+        "unknown",
         "permit",
-        "consorcio",
-        "sum"
+        "what",
+        "written"
       ]
     },
     {
-      "id": "s05-p2",
+      "id": "s06-p2",
       "chapter": 2,
-      "title": "Un papel de verdad",
-      "targetSec": 40,
-      "wordBudget": 86,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: una hoja del Consorcio a media luz, sin texto legible, con el membrete «Servicio de Informática y Comunicaciones». Cuenta atrás de 5 s. En `ok-2` se marca la correcta (procedimiento, org.3) y en `trap-2` la trampa (normativa, org.2). La regla en una línea, «normativa: qué se puede · procedimiento: cómo y quién» (`rule-b`), y entra la tarjeta",
+      "title": "Cuatro peticiones",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: cuatro sobres en una bandeja de entrada, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y su sobre va a la bandeja «procedimiento». En `trap-2`, la trampa: el programa gratuito se queda ante la barrera. La regla en una línea, «si entra algo nuevo, permiso antes» (`rule-b`), y entra la tarjeta. Es un ejemplo",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -96,30 +117,29 @@
       ]
     },
     {
-      "id": "s06-riesgos",
+      "id": "s07-riesgos",
       "chapter": 3,
-      "title": "La revisión anual",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "Un ciclo de cuatro pasos que gira: «analizar riesgos · aplicar medidas · medir · mejorar», con el rótulo «gestión basada en los riesgos · actividad continua (art. 7) · mejora continua (art. 27)» (`cycle`). En el paso «analizar»: «cada organización, el suyo · metodología reconocida internacionalmente · art. 14» (`method`) y la medida «op.pl.1 análisis de riesgos · BÁSICA: informal» (`all`); se completa con «MEDIA: + R1 semiformal · ALTA: + R2 formal» (`formal`). La imagen, rotulada «imagen · no es el Consorcio»: un coche en su revisión anual con la pegatina del año; al lado, «revisión y aprobación anual · lo constata la auditoría (anexo III, 1.1.d) · MEDIA y ALTA» (`yearly`). En el paso «medir»: un cuadro de indicadores, «op.mon.2 sistema de métricas · grado de implantación de las medidas» (`metrics`). De ahí sale un sobre hacia «INES · lo envía el responsable de la seguridad (en el Consorcio, la Unidad) · al menos con carácter anual (ITS de Informe del Estado) · datos según la CCN-STIC 824»; en pequeño, «el art. 32 no fija periodicidad» (`ines`). El ciclo da una vuelta completa: «analizar · medir · mejorar» (`loop`)",
+      "title": "Los dos lápices perdidos",
+      "targetSec": 64,
+      "wordBudget": 173,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». Un mapa con la sede y las tres oficinas comarcales, lleno de puestos, y una sola persona con una lista (`many`). Una tabla sencilla con dos preguntas, «¿es probable? · ¿cuánto daño haría?» (`analysis`). Dos lápices iguales caen del mismo autobús: uno, «carteles de un curso», y otro, «solicitudes de ayudas con datos de salud»; misma barra de probabilidad y barras de daño muy distintas (`compare`). En el mapa se iluminan primero las oficinas que mueven solicitudes, con «en proporción a los riesgos · art. 12.7» (`where`). Rótulo «metodología reconocida internacionalmente · art. 14» (`method`). Tres peldaños, «BÁSICA · MEDIA: + R1, semiformal · ALTA: + R2, formal», con «op.pl.1» y sin nada escrito en BÁSICA; los nombres de los grados van solo en pantalla (`levels`). Un calendario que pasa de año, «revisión y aprobación anual · la comprueba la auditoría (anexo III) · MEDIA y ALTA», y aparte «BÁSICA · autoevaluación» (`yearly`)",
       "requiredCues": [
-        "cycle",
+        "many",
+        "analysis",
+        "compare",
+        "where",
         "method",
-        "all",
-        "formal",
-        "yearly",
-        "metrics",
-        "ines",
-        "loop"
+        "levels",
+        "yearly"
       ]
     },
     {
-      "id": "s07-p3",
+      "id": "s08-p3",
       "chapter": 3,
-      "title": "Media y básica",
-      "targetSec": 38,
-      "wordBudget": 81,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo». Fondo quieto: dos fichas de sistema a media luz, «sede electrónica · MEDIA» y «web informativa · BÁSICA». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (los dos; la sede, además, semiformal) y en `trap-3` la trampa (en BÁSICA no se exige). La escalera del rigor en una línea, «BÁSICA: informal · MEDIA: semiformal · ALTA: formal (anexo II, op.pl.1)» (`rule-c`), y entra la tarjeta",
+      "title": "Solo hay noticias",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: una página de noticias a media luz, sin texto legible. Cuenta atrás de 5 s. En `ok-3` se marca la correcta. En `trap-3`, la trampa: la autoevaluación ocupa el hueco de la auditoría, y el del análisis sigue vacío. Un horario de oficina cambiado en la web y una persona ante una puerta cerrada, rotulado «ejemplo»; al lado, «BÁSICA: informal · MEDIA: semiformal · ALTA: formal (anexo II, op.pl.1)» (`rule-c`), y entra la tarjeta",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -128,17 +148,62 @@
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
-      "title": "Para llevarte",
-      "targetSec": 22,
-      "wordBudget": 59,
-      "goal": "Tres ideas, cada una con su icono (dos sellos distintos · la escalera de cuatro papeles · el ciclo que gira) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la carpeta del principio, ahora con la casilla «valorado por» rellena: «Una carpeta llena no es gobierno» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Las preguntas de la lección te dirán si lo tienes» (`next`, `endcard`). Sin tarjeta de examen",
+      "id": "s09-metricas",
+      "chapter": 4,
+      "title": "Todos han firmado",
+      "targetSec": 50,
+      "wordBudget": 135,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». Una lista con todas las casillas marcadas, «he leído la norma» (`signed`). La lista se aparta y deja ver un puesto con un lápiz personal todavía conectado (`proof`). Un plano de puestos; algunos se encienden al azar y un contador apunta «revisados» y «con lápiz personal» (`sample`). Rótulo «op.mon.2 · sistema de métricas · grado de implantación de las medidas · todas las categorías» (`metrics`). Un sobre sale de la Unidad de Seguridad de la Información hacia «INES · al menos con carácter anual (ITS de Informe del Estado)»; en pequeño, «el art. 32 no fija el plazo», y entra la tarjeta (`ines`)",
+      "requiredCues": [
+        "signed",
+        "proof",
+        "sample",
+        "metrics",
+        "ines"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "¿Mejor o peor?",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: dos montones de fichas a media luz, uno pequeño y otro grande, sin cifras. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se dibujan dos barras del mismo largo, «12 de 40 = 30 %» y «18 de 120 = 15 %». En `trap-4`, la trampa: «+6 puestos», con el montón de revisados tres veces mayor. La regla en una línea, «cuántos has encontrado y cuántos has mirado» (`rule-d`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-mejora",
+      "chapter": 5,
+      "title": "Catorce en la misma oficina",
+      "targetSec": 54,
+      "wordBudget": 146,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». Los 18 puestos sobre el mapa: 14 en una misma oficina y 4 repartidos (`rest`). En esa oficina, un calendario con «lápiz pedido: 7 días de espera» y una copia a la carpeta de red que se corta a la mitad (`cause`). Una rueda de cuatro pasos, «analizar · aplicar · medir · corregir», que da una vuelta, con «mejora continua · art. 27» (`fix`). Al lado, alguien enseña una propuesta con un certificado dibujado, «ISO/IEC 27001:2022 · requisitos de un sistema de gestión de la seguridad de la información (SGSI) · certificable» (`iso`). Dos columnas, «ISO/IEC 27001 · voluntaria» y «ENS · obligatorio para el sector público y sus proveedores (art. 2)», y entra la tarjeta (`both`)",
+      "requiredCues": [
+        "rest",
+        "cause",
+        "fix",
+        "iso",
+        "both"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 5,
+      "title": "La oficina, otra vez",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Rótulo fijo «supuesto de ejemplo · no ha pasado en el Consorcio». El mostrador de s01, sin el lápiz de colores; los documentos salen por la red hacia la sede (`recap`). Cuatro fichas: «política y normativa, aprobadas por quien toca» (`rule-1`), «el procedimiento dice cómo · lo nuevo, con autorización» (`rule-2`), «el riesgo dice por dónde empezar» (`rule-3`) y «las métricas dicen si se cumple» (`rule-4`). La frase final, «¿qué impide cumplirla?», sobre la hoja de la norma, ya firmada (`phrase`). Indicación hacia las guías CCN-STIC y el cuestionario de op6m6 (`next`) y tarjeta final (`endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",
         "rule-2",
         "rule-3",
+        "rule-4",
         "phrase",
         "next",
         "endcard"

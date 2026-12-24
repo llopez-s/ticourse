@@ -1,0 +1,202 @@
+{
+  "title": "El lunes seguía entrando: aplicaciones de otros, permisos y bajas",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 557,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Fiarse de quien te conoce"
+    },
+    {
+      "n": 2,
+      "title": "Un permiso sin contraseña"
+    },
+    {
+      "n": 3,
+      "title": "Quién eres para la aplicación"
+    },
+    {
+      "n": 4,
+      "title": "La baja que no llegó"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "El lunes seguía entrando",
+      "targetSec": 32,
+      "wordBudget": 86,
+      "goal": "Rótulo fijo en toda la escena: «SUPUESTO · hoy el Consorcio no tiene esta plataforma ni cuentas en la nube». Un calendario marca el viernes y una mesa se queda vacía (`friday`). El lunes, en un portátil de casa, la página de una plataforma de cursos sin marca se abre (`monday`). Título «Entrar en aplicaciones de otros, y dejar de entrar» (`title`, antes de los 12 s), con una cuenta en gris, «deshabilitada en el directorio». La palabra «SUPUESTO» se resalta un instante (`supposed`). La promesa en tres chips: «cómo se entra · qué permisos das · cómo llega una baja» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "friday",
+        "monday",
+        "title",
+        "supposed",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-saml",
+      "chapter": 1,
+      "title": "El volante del médico",
+      "targetSec": 81,
+      "wordBudget": 219,
+      "goal": "Rótulo fijo: «supuesto · el Consorcio no tiene esta plataforma ni cuentas en la nube». La plataforma con su propia lista de cuentas y contraseñas, sin ninguna línea hacia el directorio (`own`). Diez aplicaciones con diez candados distintos (`many`). Dos papeles, bajo el rótulo «federación»: «IdP · proveedor de identidad · te conoce» y «SP · proveedor de servicio · la aplicación» (`parties`). La imagen, rotulada «imagen · no es el Consorcio»: un volante médico con nombre, especialista, fecha y firma (`referral`), que la propia persona lleva en la mano (`carry`). El recorrido en el navegador: aplicación, página de tu organización y vuelta, con la nota «la respuesta va por HTTP POST o Artifact, nunca por Redirect» (`flow`). El volante cambia su nombre por «aserción · SAML 2.0» (`assertion`) y se marcan tres casillas, «firma · audiencia · caducidad», y entra la tarjeta (`checks`). La contraseña y el segundo factor se quedan en el lado del proveedor de identidad (`password`)",
+      "requiredCues": [
+        "own",
+        "many",
+        "parties",
+        "referral",
+        "carry",
+        "flow",
+        "assertion",
+        "checks",
+        "password"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Otro viernes, con SAML",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: un calendario de pared a media luz, sin números. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta: el proveedor de identidad no firma nada, y en la plataforma queda una ficha encendida. En `trap-1`, la trampa: la ficha existe, pero sin aserción la puerta no se abre. La regla (`rule-a`), «entrar y tener cuenta son dos cosas», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-oauth",
+      "chapter": 2,
+      "title": "Apuntar cursos en tu calendario",
+      "targetSec": 59,
+      "wordBudget": 159,
+      "goal": "Rótulo fijo: «supuesto · el Consorcio no tiene esta plataforma ni cuentas en la nube». La plataforma quiere escribir en un calendario que está en otro servicio (`calendar`). Una pantalla de la plataforma pide la contraseña del calendario y sale tachada (`bad`), con el rótulo «concesión de contraseña: MUST NOT · RFC 9700» (`sign`). El servicio del calendario enseña su propia página, «¿permites que la plataforma apunte cursos?», con dos botones; al lado, «OAuth 2.0 · autoriza sin entregar la contraseña» (`oauth`). De ahí sale una ficha, «token de acceso» (`token`), con dos datos, «alcance (scope): calendario» y «duración: una hora o menos, recomendado», y entra la tarjeta (`scope`). La ficha se cae al suelo y otra mano la recoge, «portador (bearer): quien lo tiene, lo usa» (`bearer`)",
+      "requiredCues": [
+        "calendar",
+        "bad",
+        "sign",
+        "oauth",
+        "token",
+        "scope",
+        "bearer"
+      ]
+    },
+    {
+      "id": "s05-codigo",
+      "chapter": 2,
+      "title": "Un código y un secreto",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "goal": "Esquina fija: «OAuth 2.0 · código de autorización con PKCE · RFC 7636». Por el navegador pasa un «código de un solo uso», no el token (`code`). En un móvil, otra aplicación alarga la mano hacia el código (`weak`). La aplicación buena escribe un secreto y se lo guarda, «code_verifier» (`secret`); por el navegador sale solo su resumen, «code_challenge · S256» (`summary`). Al canjear, el servidor recibe el código y el secreto, calcula el resumen y compara; el candado se abre y entra la tarjeta (`redeem`). Debajo, el caso contrario, dos resúmenes distintos y ningún token (`nomatch`)",
+      "requiredCues": [
+        "code",
+        "weak",
+        "secret",
+        "summary",
+        "redeem",
+        "nomatch"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "El que llega primero",
+      "targetSec": 35,
+      "wordBudget": 95,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: un móvil boca arriba a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se ve al programa malicioso con el código y las manos vacías. En `trap-2`, la trampa: llegar antes no basta. La regla en una línea, «pregunta si la app móvil usa PKCE con S256 · obligatorio en clientes públicos, RFC 9700» (`rule-b`). Es un ejemplo de otra organización",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-oidc",
+      "chapter": 3,
+      "title": "El botón de entrar con tu cuenta",
+      "targetSec": 58,
+      "wordBudget": 157,
+      "goal": "Una aplicación de trabajo con el botón «entrar con la cuenta de tu organización» (`button`). El token de acceso delante de la aplicación, con la nota «es para el servidor que guarda los datos» (`notid`). Una capa que se posa sobre OAuth, «OpenID Connect · scope openid», y entra la tarjeta (`layer`). Llega una segunda ficha, «ID Token · firmado · iss (quién lo emite) · aud (para qué aplicación) · exp (hasta cuándo)» (`idtoken`). Dentro se ilumina «sub · 7f3c9a2e-0d41», rotulado «valor de ejemplo» (`sub`), con el sello «único en su emisor · nunca se reasigna» (`never`). Al lado, en gris, «email», con un signo de interrogación (`email`)",
+      "requiredCues": [
+        "button",
+        "notid",
+        "layer",
+        "idtoken",
+        "sub",
+        "never",
+        "email"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "Los documentos de otra persona",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: una carpeta entreabierta a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se ven dos personas con el mismo correo y dos «sub» distintos. En `trap-3`, la trampa: la firma es buena y el token dice la verdad. La regla (`rule-c`), «¿con qué dato distingue a cada persona?», y entra la tarjeta. Es un ejemplo de otra organización",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s09-scim",
+      "chapter": 4,
+      "title": "Avisar a cada aplicación",
+      "targetSec": 71,
+      "wordBudget": 192,
+      "goal": "Rótulo fijo: «supuesto · el Consorcio no tiene esta plataforma ni cuentas en la nube». La plataforma de cursos de s03, con la ficha de quien se fue todavía encendida (`back`). Un correo pide la baja y una lista de veinte aplicaciones con una sin tachar (`manual`). Una línea del directorio a la plataforma, «SCIM 2.0 · aprovisionamiento» (`scim`), y tres peticiones, «POST · alta», «PATCH · cambio» y «DELETE · borrado» (`cycle`), y entra la tarjeta. La ficha pasa de «active: true» a «active: false» y, más tarde, se borra (`disable`). Un reloj sin cifras, «el intervalo depende de cada aplicación · valor del fabricante: Microsoft» (`notall`). Una lupa sobre la ficha apagada (`urgent`)",
+      "requiredCues": [
+        "back",
+        "manual",
+        "scim",
+        "cycle",
+        "disable",
+        "notall",
+        "urgent"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "La web de encuestas",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: una hilera de puertas a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta: la línea llega a la plataforma de cursos y la web de encuestas queda suelta. En `trap-4`, la trampa: desactivar en el directorio solo corta lo que depende de él. La regla (`rule-d`), una hoja con tres columnas, «aplicación · quién la usa · cómo se da de baja», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "Cómo se entra y cómo se sale",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "El portátil del lunes de s01, con la página de la plataforma ahora cerrada, y el rótulo «SUPUESTO» (`recap`). Cuatro fichas: «SAML · aserción firmada» (`rule-1`), «OAuth · permiso concreto y corto» (`rule-2`), «OpenID Connect · iss y sub» (`rule-3`) y «SCIM · la baja, a cada app conectada» (`rule-4`). Dos preguntas en pantalla, «¿cómo se entra? · ¿cómo se sale?» (`phrase`). Indicación hacia el cuestionario de op5m4 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

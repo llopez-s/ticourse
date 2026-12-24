@@ -1,0 +1,181 @@
+{
+  "title": "Después de firmar: madurez, medidas que se cambian y medidas de más",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 470,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Cómo de asentada está"
+    },
+    {
+      "n": 2,
+      "title": "Cambiar una medida"
+    },
+    {
+      "n": 3,
+      "title": "Poner más de lo que piden"
+    },
+    {
+      "n": 4,
+      "title": "Cuando cambia la lista"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Firmada y en su carpeta",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una carpeta se cierra: «Declaración de Aplicabilidad · Gestión de nóminas · firmada», con la etiqueta «supuesto» (`signed`). Al lado, un ordenador antiguo con el aviso «no admite el antivirus» (`pc`). Título «Medidas del ENS: después de firmar» (`title`, antes de los 12 s) y la promesa en tres chips: «si la medida funciona de verdad · qué haces si no puedes ponerla · cuándo poner más» (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
+      "requiredCues": [
+        "signed",
+        "pc",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-madurez",
+      "chapter": 1,
+      "title": "Del cero al cinco",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Una celda con «aplica» y una lupa encima, «¿y cómo de bien?» (`ask`). Una escala vertical de L0 a L5 con el rótulo «anexo II, apartado 6 · modelo CMM · se valora cada medida aplicable» (`scale`). Se rellena con el ejemplo de las copias de seguridad, rotulado «ejemplo»: «L0 Inexistente», sin copias, y «L1 Inicial / Ad hoc», una copia suelta (`low`); «L2 Reproducible pero intuitivo», copias regulares y un bocadillo de memoria (`two`); «L3 Proceso definido», las mismas copias y una hoja de instrucciones que pasa a otra persona (`three`); «L4 Gestionado y medible», una gráfica de fallos y tiempos (`four`); «L5 Optimizado», con «ninguna categoría lo exige» (`five`). Tres marcas sobre la escala, «BÁSICA: L2 · MEDIA: L3 · ALTA: L4» (`minimum`), y entra la tarjeta",
+      "requiredCues": [
+        "ask",
+        "scale",
+        "low",
+        "two",
+        "three",
+        "four",
+        "five",
+        "minimum"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Todo en la cabeza",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: una silla vacía ante una mesa, a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y aparece una hoja de instrucciones en la mesa, junto a «MEDIA: L3». En `trap-1`, la trampa: una cuenta que sigue abierta con la persona de vacaciones (`vacation`). En `rule-a`, la escala con «decidir con métricas de eficacia: L4, el mínimo de ALTA». Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "vacation",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-compensar",
+      "chapter": 2,
+      "title": "El ordenador que no admite antivirus",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Rótulo fijo «supuesto». El ordenador antiguo, con «prepara un fichero de las nóminas» y el antivirus rechazado (`old`). La fila «op.exp.6 Protección frente a código dañino · Categoría · MEDIA: + R1 + R2», con una nota adhesiva, «es muy viejo», que cae al suelo (`required`). La medida original sale de su hueco y entra otra, «medida compensatoria · art. 28.3» (`swap`). Una balanza con el mismo riesgo en los dos platos, «protege igual o mejor» (`risk`), y entra la tarjeta. Una línea de la Declaración con dos celdas unidas por un trazo, «medida del anexo II» y «medida que la compensa», y al lado la justificación (`write`). Dos mesas: «Servicio de Informática · propone e implanta» y «Unidad de Seguridad de la Información · aprueba formalmente» (`approve`). Un rótulo final, «no hace falta que sea imposible; hace falta justificarlo», y en pequeño «las del art. 13.3 son otra cosa: compensan que no se separen dos responsables» (`detail`)",
+      "requiredCues": [
+        "old",
+        "required",
+        "swap",
+        "risk",
+        "write",
+        "approve",
+        "detail"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Cuatro propuestas",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: el ordenador antiguo a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta: el ordenador queda fuera de la red y los ficheros pasan antes por otro equipo que los analiza. En `trap-2`, la trampa: una copia guardada al lado de un ordenador ya infectado. La nota final (`prove`), «falta: justificación · línea en la Declaración · aprobación de la Unidad». Es un supuesto",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "prove"
+      ]
+    },
+    {
+      "id": "s06-adicional",
+      "chapter": 3,
+      "title": "La copia que nadie pedía",
+      "targetSec": 59,
+      "wordBudget": 159,
+      "goal": "El «registro electrónico · categoría MEDIA · D en MEDIO», con sus copias en el CPD y otra «en el centro de formación de Valdecierzo», y la fila «mp.info.6 · D · aplica / + R1 / + R1 + R2», donde «R2 · copia en lugar diferente» solo sale en ALTO (`registry`). Un lunes, los servidores y las copias del CPD se cubren de candados; la de Valdecierzo queda intacta (`monday`). El rótulo «medida adicional · art. 28.2» sobre esa copia (`extra`), y entra la tarjeta. «Unidad de Seguridad de la Información · según los riesgos» y un refuerzo suelto, «refuerzos opcionales · anexo II, 2.6.e» (`who`). Una hoja, «protección de datos: análisis de riesgos o evaluación de impacto · art. 3», pesa más que la celda de la tabla cuando «pide algo más exigente» (`privacy`). Aparte, en gris, «medidas complementarias · solo información clasificada · art. 2.2» (`classified`)",
+      "requiredCues": [
+        "registry",
+        "monday",
+        "extra",
+        "who",
+        "privacy",
+        "classified"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "Probar las copias",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: una caja de copias a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y en la Declaración aparece una línea nueva, «mp.info.6 · + R1 · adicional», con «D sigue en BAJO». En `trap-3`, la trampa: el nivel, con «mide el perjuicio de un fallo · lo valora el responsable del servicio». La regla (`rule-b`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s08-cambios",
+      "chapter": 4,
+      "title": "Otra lista, otra categoría",
+      "targetSec": 50,
+      "wordBudget": 135,
+      "goal": "Un documento sobre la mesa, «perfil de cumplimiento específico · art. 30», rotulado «ejemplo» (`profile`). Dos etiquetas cuelgan de él: «¿para qué entidades o sector?» y «¿para qué categoría?», con «lo valida y lo publica el CCN» (`forwhom`). Las dos etiquetas se comparan con las de «tu entidad · tu sistema»; si no coinciden, se vuelve a la tabla (`check`). Un sistema de ejemplo, sin nombre, pasa de MEDIA a ALTA porque una dimensión sube a ALTO (`grow`). Dos filas: «op.exp.5 Gestión de cambios · n.a. / aplica / + R1», que cambia, y «mp.per.3 Concienciación · aplica / aplica / aplica», que se queda igual (`cells`)",
+      "requiredCues": [
+        "profile",
+        "forwhom",
+        "check",
+        "grow",
+        "cells"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "La fila que no cambia",
+      "targetSec": 47,
+      "wordBudget": 127,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: tres celdas iguales a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta, la escala sube de L3 a L4 y sale un indicador, «ejemplo: cuántas personas avisan de un correo sospechoso». En `trap-4`, la trampa: la fila igual y, encima, la categoría que sí ha cambiado. La regla (`rule-c`), y entra la tarjeta. Es un supuesto, de un sistema sin nombre",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 4,
+      "title": "Un año después",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "El ordenador antiguo, aislado, con su línea en la Declaración y el sello «aprobada», rotulado «supuesto» (`solved`). Tres fichas: «cambiar: mismo riesgo, igual o mejor» (`rule-1`), «añadir: adicional, sin tocar niveles» (`rule-2`) y «MEDIA: escrito · ALTA: medido y usado para decidir» (`rule-3`). La carpeta de s01 se vuelve a abrir con el rótulo «¿sigue siendo verdad?» (`phrase`). De ella salen dos hojas, «procedimiento de retirada de accesos» y «compensatoria · aprobada por la Unidad», rotuladas «supuesto» (`next`). Tarjeta final con el cuestionario de op6m3 (`endcard`)",
+      "requiredCues": [
+        "solved",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

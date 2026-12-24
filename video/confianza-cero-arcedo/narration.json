@@ -1,0 +1,412 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "request": "mail",
+    "night": "glitch",
+    "one": "ding",
+    "jump": "lock",
+    "flow": "whoosh"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {request}La empresa que mantiene el registro electrónico de Arcedo pide entrar en un servidor desde fuera. {quick}Y alguien propone abrir su escritorio remoto a Internet.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Hay maneras mejores de hacerlo. {promise}Vamos a ver cómo se decide cada permiso, por dónde se administra y qué conviene dejar apuntado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-lunes",
+      "text": "<serious> {night}Ese registro ya dio un disgusto. Un lunes, casi a las dos de la madrugada, alguien entró en la VPN de administración con una contraseña robada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-lunes",
+      "text": "<steady> {hop1}En menos de cinco minutos estaba en un servidor. {hop2}Y casi tres horas después de entrar, en otro. {allowed}El cortafuegos lo anotó todo como permitido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-lunes",
+      "text": "<thoughtful> {factor}Con un segundo factor, la contraseña sola no habría bastado. {question}Pero queda otra duda. Una vez dentro, ¿por qué esa cuenta llegaba a los dos?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-lunes",
+      "text": "<firm> {zone}Cuando una red se fía de todo lo que tiene dentro, un solo robo da para mucho. {small}Esa zona de confianza debería ser lo más pequeña posible. {zt}De ahí parte la confianza cero.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Zona de confianza implícita: lo más pequeña posible",
+        "at": "small",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-archivo",
+      "text": "<warm> {archive}Piensa en un archivo histórico. No te dejan pasear entre las estanterías. Pides un documento en el mostrador, y miran si puedes verlo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-archivo",
+      "text": "<clear> {one}Si te dicen que sí, te traen ese y nada más. {again}¿Quieres otro? Lo pides, y lo vuelven a mirar, aunque ya te conozcan.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-archivo",
+      "text": "<steady> {resource}La confianza cero hace eso con cada aplicación y cada servidor. {session}El permiso vale para esa sesión, y da lo justo para el trabajo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-archivo",
+      "text": "<engaging> {anywhere}Y da igual desde dónde lo pidas. Estar sentado en la sede no te da ninguna ventaja.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-archivo",
+      "text": "<calm> {nothere}Que sepamos, el Consorcio no tiene nada montado así, de modo que lo que viene es un supuesto.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Una técnica de la empresa trabaja en el servidor que le toca. Con la misma cuenta, prueba a abrir otro. ¿Qué pasa con ese segundo acceso?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Infraestructuras",
+        "scenario": "Supuesto con confianza cero: una técnica tiene permiso y sesión abierta en un servidor. Con la misma cuenta, intenta abrir otro distinto.",
+        "q": "¿Qué pasa con ese segundo acceso?",
+        "options": [
+          "Se abre, porque ya se identificó para el primero",
+          "Se abre si los dos servidores están en la misma red",
+          "Se deniega, y se corta también su sesión en el primero",
+          "Se decide aparte, y la respuesta puede ser que no"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "El permiso es para un recurso y una sesión: el segundo pide su propia decisión",
+        "trapWhy": "Identificarse una vez no abre lo demás: aquel permiso era solo para el primero",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Se decide aparte. Si su trabajo es solo con el primero, lo normal es que le digan que no.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Haberse identificado para uno no le abre los demás. {rule-a}Aquel lunes, una misma cuenta llegó a dos servidores. Con este modelo, el segundo habría pasado por otra decisión.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Confianza cero: acceso por sesión y mínimo privilegio",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-mostrador",
+      "text": "<clear> {counter}¿Y quién decide? En ese archivo trabajan tres personas. Una mira las normas, otra pasa el encargo y la tercera atiende el mostrador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-mostrador",
+      "text": "<steady> {pdp}La primera es el motor de políticas. Dice sí o no, y lo deja apuntado. {pa}La segunda, el administrador de políticas, convierte ese sí en una orden. Juntas son el PDP, el punto donde se decide.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-mostrador",
+      "text": "<engaging> {pep}El mostrador es el PEP, el punto donde se cumple lo decidido. Abre la conexión, la vigila y la corta cuando se lo mandan.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "PDP: decide y ordena. PEP: abre, vigila y corta",
+        "at": "pep",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-mostrador",
+      "text": "<thoughtful> {identity}Para decidir no basta con saber quién eres. {posture}También importa cómo está tu equipo, por ejemplo, si tiene el cortafuegos encendido. A ese estado se le llama postura.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-mostrador",
+      "text": "<warm> {agent}En un portátil de la organización se puede instalar un programa que informe de eso. {portal}En los de la empresa, quizá no. Para ellos encaja mejor un portal, sin instalar nada, aunque del equipo se sabe menos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-mostrador",
+      "text": "<calm> {ztna}Hay productos que se anuncian como acceso de confianza cero. Pregunta qué incluyen. Para unos es controlar todo acceso. Para otros, solo un recambio de la VPN.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}Ayer la técnica entró sin problemas. Hoy repite, con la contraseña y el segundo factor correctos, y se le deniega. No hay ninguna avería. ¿Qué puede explicarlo?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Infraestructuras",
+        "scenario": "Supuesto con confianza cero: ayer una técnica abrió una aplicación. Hoy repite, con sus dos factores correctos y los mismos permisos, y se le deniega.",
+        "q": "¿Qué puede explicarlo, si no hay ninguna avería?",
+        "options": [
+          "Que hoy su equipo no cumple lo que pide la política",
+          "Nada: con la identidad correcta se tiene que entrar",
+          "Que el PEP ha cambiado la política por su cuenta",
+          "Que el permiso de ayer sigue abierto y lo impide"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Cada acceso se decide de nuevo, y la política mira también el estado del equipo",
+        "trapWhy": "La identidad es solo una parte: la política mira además el equipo y el contexto",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Que hoy su equipo no cumpla lo que pide la política. El sí de ayer valía para ayer, y el estado del portátil también importa.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Tener bien la contraseña y el segundo factor es solo una parte. {rule-b}No le cambies la contraseña. Busca en lo que apuntó el motor qué condición ha fallado, y dile qué tiene que arreglar.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Postura: el estado de seguridad del equipo al acceder",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-salto",
+      "text": "<clear> {desk}Volvamos a la petición. La empresa quiere ver la pantalla del servidor y manejarlo desde su oficina. Eso es el escritorio remoto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-salto",
+      "text": "<firm> {direct}Si lo abres a Internet, cualquiera puede ponerse a probar contraseñas. {hard}Además, muchos cortafuegos ni dejan pasar esa conexión directa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-salto",
+      "text": "<steady> {indirect}La otra forma es pasar por un equipo intermedio. Recibe tu conexión, comprueba quién eres y abre otra hasta el servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-salto",
+      "text": "<engaging> {gateway}Hay productos hechos para eso, las pasarelas de escritorio remoto. Desde Internet solo se llega a la pasarela. El escritorio remoto del servidor se queda dentro.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "RD Gateway: TCP 443 y UDP 3391. El 3389 no se publica",
+        "at": "gateway",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-salto",
+      "text": "<warm> {jump}En administración, esa idea se conoce como bastión, o equipo de salto. Entras en uno solo, muy vigilado, y desde él vas a los servidores.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-salto",
+      "text": "<thoughtful> {critical}Ese equipo lo ve todo, porque en él acaba una conexión y empieza la otra. {weight}Si alguien se hace con él, tiene medio camino hecho. Es el primero que hay que actualizar y vigilar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-07",
+      "scene": "s07-salto",
+      "text": "<calm> {none}Si en Arcedo no hay ninguno, habría que montarlo. {revoke}Y si la empresa no entra a diario, su acceso se abre cuando haga falta y luego se cierra.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Supón que el equipo de salto ya está montado. Pero, desde la VPN de administración, todavía se abre directamente el escritorio remoto de cada servidor. ¿Qué falta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Infraestructuras",
+        "scenario": "Supuesto: ya hay un equipo de salto. Aun así, desde la VPN de administración se abre directamente el escritorio remoto de cada servidor.",
+        "q": "¿Qué falta para que nadie pueda saltarse ese equipo?",
+        "options": [
+          "Nada: quien administra ya sabe que debe usarlo",
+          "Cambiar el puerto del escritorio remoto en cada servidor",
+          "Que los servidores solo acepten administración desde él",
+          "Poner otro equipo de salto y repartir los servidores"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Mientras quede un camino directo, se puede rodear el equipo de salto y su control",
+        "trapWhy": "Una norma no cierra el camino: quien robe una cuenta no la va a respetar",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Que los servidores solo acepten esas conexiones si vienen del equipo de salto.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Decirle a la gente que lo use no cierra nada. Quien robe una cuenta irá por el camino corto. {rule-c}Cuando lo montes, haz la prueba. Intenta entrar sin pasar por él, y comprueba que no puedes.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Bastión: solo sirve si no queda otro camino",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-registro",
+      "text": "<clear> {log}Falta el rastro. Lo de aquel lunes se pudo reconstruir porque quedaron anotadas la cuenta, la hora y la dirección de origen.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-registro",
+      "text": "<steady> {flow}Con esa dirección se encontró lo demás. Más de catorce gigas habían salido de uno de los servidores hacia ella.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-registro",
+      "text": "<engaging> {fields}Así que anota quién entra, cómo se identifica, desde dónde, y cuándo empieza y acaba. {fails}También los intentos fallidos, porque muchos seguidos pueden ser el primer aviso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-registro",
+      "text": "<thoughtful> {reach}Y a qué servidores llega cada sesión. {clock}Todo con los relojes en hora, o luego no podrás casar lo que apuntó un equipo con lo de otro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-registro",
+      "text": "<firm> {ens}El Esquema Nacional de Seguridad pide que consten el usuario, la fecha y el resultado, entre otras cosas. {term}El plazo para guardarlo lo pone cada organización, y desde el nivel medio tiene que dejarlo escrito.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}La empresa tiene cuatro técnicos y usa una sola cuenta para todos. Un cambio ha roto el servidor, y repasas los accesos anotados. ¿Qué no vas a encontrar?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Infraestructuras",
+        "scenario": "Ejemplo: cuatro técnicos comparten una cuenta y una dirección de origen. El registro de accesos guarda la cuenta, el origen, la hora y el resultado.",
+        "q": "Un cambio ha roto el servidor. ¿Qué no puede decirte ese registro?",
+        "options": [
+          "A qué hora empezó la sesión en la que se hizo",
+          "Cuál de las cuatro personas lo hizo",
+          "Desde qué dirección se conectó quien lo hizo",
+          "Nada: tiene todos los datos que hacen falta"
+        ],
+        "answer": 1,
+        "trap": 3,
+        "why": "El registro anota la cuenta, y la cuenta es la misma para los cuatro",
+        "trapWhy": "Identifica la cuenta, pero detrás puede estar cualquiera de los cuatro",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Cuál de los cuatro fue. Lo que se anota es la cuenta, y es la misma para todos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Están la hora y el origen, y parece que no falta nada. Pero falta la persona. {rule-d}Pide una cuenta para cada técnico, y da de baja la de quien deje la empresa.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Una cuenta por persona: así se sabe quién hizo qué",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}Ya tienes qué contestar a la empresa. {rule-1}Podrá entrar en su servidor y en nada más, y se decidirá en cada sesión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-2}Se mirará quién es la persona y cómo está su equipo. {rule-3}Pasará por un equipo intermedio, sin ningún camino directo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<steady> {rule-4}Y cada técnico tendrá su cuenta, para saber quién hizo qué.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}Aunque alguien robe otra contraseña, llegará mucho menos lejos que aquel lunes. {next}Repasa la lección si algo no te cuadra, {endcard}y luego haz el cuestionario.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

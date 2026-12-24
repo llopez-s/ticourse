@@ -13,101 +13,88 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
-    "cloud": "whoosh",
-    "letter": "mail",
-    "weak": "error",
-    "redeem": "lock",
-    "nobody": "alarm"
+    "call": "ping2",
+    "sync": "whoosh",
+    "night": "typing",
+    "depends": "error",
+    "hit": "alarm",
+    "five": "lock"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {building}Un día, la Gerencia del Consorcio de Arcedo pide algo que parece sencillo. {cloud}Llevar el correo a la nube, {title}sin que cambie nada para nadie.",
-      "pauseAfterMs": 400
+      "text": "<curious> {call}La Gerencia del Consorcio quiere llevarse el correo a la nube. {condition}Con una condición, que cada persona entre con su contraseña de siempre.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> Ojo, es un supuesto. Hoy el Consorcio no tiene nada en la nube.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s01-03",
-      "scene": "s01-hook",
-      "text": "<engaging> {promise}Pero sirve para ver qué directorio hay allí, quién comprueba tu contraseña y cómo entras en cada aplicación.",
+      "text": "<confident> {title}Es un supuesto, porque hoy ni ese correo ni las cuentas están allí. {promise}Vamos a ver qué directorio hay en la nube y quién comprueba la contraseña. Y qué pasa si alguien prueba claves desde fuera.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-directorio",
-      "text": "<clear> {home}En casa, el Consorcio tiene su directorio de siempre, con dos controladores de dominio. Ahí viven las cuentas, ordenadas en unidades organizativas.",
+      "text": "<clear> {home}Empecemos por el directorio que el Consorcio tiene en casa. Ahí están las cuentas, y los puestos le preguntan cada mañana.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
       "scene": "s02-directorio",
-      "text": "<steady> {gpo}Un directorio así configura los puestos con directivas de grupo. {apps}Y las aplicaciones le preguntan por LDAP, o te dejan entrar con Kerberos.",
+      "text": "<steady> {tenant}La nube trae el suyo, y el espacio de cada organización se llama inquilino. {notcopy}Parece el mismo directorio, pero subido a Internet. Pues no.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
       "scene": "s02-directorio",
-      "text": "<engaging> {tenant}En la nube hay otro directorio, donde cada organización abre su inquilino. Y no es el de casa subido allí.",
+      "text": "<engaging> {roles}En casa repartes el trabajo por unidades organizativas, los cajones donde se ordenan las cuentas. En la nube se reparte con roles.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-directorio",
-      "text": "<thoughtful> {missing}Si comparas lo que documenta el fabricante, ahí no hay unidades organizativas, ni directivas de grupo, ni LDAP, ni Kerberos. {deduce}Eso sí, es una deducción, no una frase suya.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "Identidad",
-        "text": "Entra ID: sin OU, GPO, LDAP ni Kerberos (deducción)",
-        "at": "deduce",
-        "holdSec": 5
-      }
+      "text": "<thoughtful> {devices}Los equipos del dominio reciben sus ajustes por directiva de grupo. Los que se unen a la nube se gestionan con otra herramienta, que tienes en pantalla.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
       "scene": "s02-directorio",
-      "text": "<warm> {flat}Es como mudarte de tu casa a un piso de alquiler. Tus cosas vienen contigo. Pero los tabiques y la caldera ya no los tocas tú.",
-      "pauseAfterMs": 300
+      "text": "<calm> {apps}Y la aplicación de nóminas consulta el directorio por LDAP. A la nube no puedes apuntarla sin más.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Entra ID: sin OU, GPO ni LDAP (deducción)",
+        "at": "apps",
+        "holdSec": 5
+      }
     },
     {
       "id": "s02-06",
       "scene": "s02-directorio",
-      "text": "<calm> {roles}Allí se administra con roles, y los equipos se gestionan de otra manera.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s02-07",
-      "scene": "s02-directorio",
-      "text": "<steady> {ds}Y para lo de antes hay un servicio aparte, un dominio cuyos controladores no mantienes tú.",
+      "text": "<firm> {service}El fabricante ofrece un dominio de los clásicos, pero es otro servicio. {moves}Aquí solo se muda el correo. Las nóminas y los puestos siguen con el directorio de casa.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Arrancamos con unos portátiles, siempre en el supuesto. El Consorcio los une a su inquilino, no al dominio. ¿Cómo se gestionan?",
+      "text": "<intrigued> {q1}Compran cuatro portátiles y los unen al inquilino, no al dominio. En el directorio de casa creas una directiva para que se les bloquee la pantalla, y no les llega. ¿Por qué?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Supuesto: el Consorcio tiene un inquilino de Entra ID y une a él unos portátiles nuevos, sin unirlos al dominio.",
-        "q": "Según la documentación del fabricante, ¿con qué se gestionan esos portátiles?",
+        "scenario": "Supuesto: cuatro portátiles se unen al inquilino de Entra ID y no al dominio. En AD se crea una GPO que bloquea la pantalla.",
+        "q": "¿Por qué no les llega la GPO?",
         "options": [
-          "Con directiva de grupo, vinculada a una OU del inquilino",
-          "Con Intune (MDM) y el acceso condicional",
-          "Con la sincronización, que copia las GPO del dominio",
-          "Con una consulta LDAP del inquilino a DC1"
+          "Falta esperar a que la GPO se copie a la nube",
+          "No están en el dominio: se gestionan con Intune (MDM)",
+          "Falta vincularla a una OU del inquilino",
+          "Falta abrir el puerto de LDAP hacia los portátiles"
         ],
         "answer": 1,
         "trap": 0,
-        "why": "En Entra ID los equipos se unen y se gestionan con Intune y acceso condicional",
-        "trapWhy": "La directiva de grupo es de AD DS; Entra ID no la tiene",
+        "why": "Las GPO son del dominio; los equipos unidos a Entra ID se gestionan con Intune",
+        "trapWhy": "De casa se copian usuarios y grupos, no directivas de grupo",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -116,401 +103,334 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Con la gestión de dispositivos de la propia nube. Su nombre comercial lo tienes en pantalla.",
+      "text": "<confident> {ok-1}Porque no están en el dominio, y las directivas de grupo vienen de ahí. Ese ajuste se les pone desde la herramienta de la nube.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}La directiva de grupo es cosa del directorio de casa, y en el inquilino no existe. {rule-a}En la nube, los equipos se gestionan de otra forma.",
+      "text": "<firm> {trap-1}Esperar a que la directiva se copie a la nube no sirve. De casa se copian usuarios y grupos, no directivas. {rule-a}Antes de revisar la directiva, mira a qué está unido el equipo.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
-        "text": "Equipos unidos a Entra ID: Intune, no directiva de grupo",
+        "text": "Equipo unido solo a Entra ID: Intune, no GPO",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
       "id": "s04-01",
-      "scene": "s04-hibrida",
-      "text": "<clear> {sync}Ahora, las personas. En el supuesto, una herramienta copia sus cuentas del directorio de casa al de la nube.",
+      "scene": "s04-copia",
+      "text": "<clear> {accounts}Pasemos a las cuentas. Nadie quiere llevar dos listas que en dos meses ya no coinciden.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
-      "scene": "s04-hibrida",
-      "text": "<steady> {decide}Y hay que decidir quién comprueba la contraseña al entrar en la nube. Hay tres maneras.",
+      "scene": "s04-copia",
+      "text": "<steady> {sync}Por eso se sincronizan. Un programa instalado en casa lee las cuentas del directorio, las copia en el inquilino y repite cada poco.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
-      "scene": "s04-hibrida",
-      "text": "<warm> {wedding}Imagina la entrada de una boda, con la organizadora y su lista de invitados.",
-      "pauseAfterMs": 250
+      "scene": "s04-copia",
+      "text": "<firm> {master}Las altas y las bajas se siguen haciendo en un solo sitio, el directorio de siempre.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
-      "scene": "s04-hibrida",
-      "text": "<engaging> {phs}En la primera, la organizadora tiene una copia de la lista, pero en clave. Es la sincronización del hash de la contraseña.",
-      "pauseAfterMs": 250
+      "scene": "s04-copia",
+      "text": "<thoughtful> {question}Queda lo que preguntaba la Gerencia. Escribes tu contraseña en la página del correo, que está en la nube. ¿Quién sabe si es la buena?",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
-      "scene": "s04-hibrida",
-      "text": "<thoughtful> {hashofhash}A la nube no viaja tu contraseña, ni su hash. Viaja un hash de ese hash.",
+      "scene": "s04-copia",
+      "text": "<warm> {pool}Imagina la piscina de un pueblo, gratis también para los vecinos del pueblo de al lado. ¿Cómo saben en la taquilla quién lo es?",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-06",
-      "scene": "s04-hibrida",
-      "text": "<calm> {pta}En la segunda, la organizadora llama a los novios por cada invitado. Son agentes en servidores de casa, que solo abren conexiones hacia fuera y preguntan al dominio.",
+      "scene": "s04-copia",
+      "text": "<engaging> {three}Pueden tener una copia de la lista de vecinos. Pueden llamar cada vez al otro ayuntamiento. O pueden mandarte allí a por un papel. {options}Con la contraseña pasa igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-hash",
+      "text": "<clear> {phs}La primera opción es tener la copia. La nube comprueba la contraseña ella sola, sin preguntar a nadie. Pero no se lleva tu contraseña tal cual.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-07",
-      "scene": "s04-hibrida",
-      "text": "<clear> {ptaname}Esa es la autenticación de paso a través. La nube le pasa la pregunta a casa.",
+      "id": "s05-02",
+      "scene": "s05-hash",
+      "text": "<steady> {hash}Tu directorio guarda su hash, que es un resumen calculado a partir de ella. Está pensado para que del resumen no se saque la contraseña.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-08",
-      "scene": "s04-hibrida",
-      "text": "<steady> {fed}Y en la tercera, te mandan a otra puerta de confianza, que es la que te deja pasar. Eso es la federación.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s04-09",
-      "scene": "s04-hibrida",
-      "text": "<firm> {reco}El fabricante recomienda la primera. {adfs}Y a quien federa con su servidor de federación le aconseja migrar, aunque sin fecha de retirada.",
-      "pauseAfterMs": 400,
+      "id": "s05-03",
+      "scene": "s05-hash",
+      "text": "<engaging> {again}Y a la nube no va ni siquiera ese resumen. Antes se mezcla con unos datos distintos para cada persona y se recalcula mil veces. {hoh}Lo que viaja es el hash del hash.",
+      "pauseAfterMs": 300,
       "exam": {
         "objective": "Identidad",
-        "text": "PHS: la nube; PTA: el dominio; federación: otro sistema",
-        "at": "reco",
+        "text": "PHS: comprueba la nube, con el hash del hash",
+        "at": "hoh",
         "holdSec": 5
       }
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<curious> {q2}Dos números que cuadrar, con la segunda manera. El dominio bloquea una cuenta tras diez fallos, y la nube trae diez de fábrica. ¿Qué haces con el de la nube?",
+      "id": "s05-04",
+      "scene": "s05-hash",
+      "text": "<thoughtful> {compare}Cuando entras en el correo, la nube hace los mismos cálculos con lo que has tecleado. Si el resultado coincide, pasas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-hash",
+      "text": "<calm> {change}Los cambios de contraseña se recogen cada dos minutos. Si el correo no acepta la nueva a la primera, espera un poco.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-hash",
+      "text": "<confident> {advice}Es la opción que recomienda el fabricante. {own}Eso sí, ahora comprueban dos, la nube y el dominio. Y cada uno tiene su propio bloqueo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {night}Con esta opción en marcha, alguien se pasa la noche probando claves en el correo de una compañera. La nube corta los intentos y bloquea la cuenta allí. {q2}A las ocho llega ella a la sede. ¿Puede entrar en su puesto?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto · valor del fabricante: Microsoft",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Supuesto: inquilino con autenticación de paso a través (PTA). El dominio bloquea tras 10 fallos (dato del Consorcio); el bloqueo inteligente trae 10.",
-        "q": "Según lo que pide el fabricante cuando se usa PTA, ¿qué umbral encaja en la nube?",
+        "scenario": "Supuesto con PHS: de noche prueban contraseñas en el correo de una persona y Entra ID bloquea su cuenta. A las 08:00 llega a su puesto de la sede.",
+        "q": "¿Puede iniciar sesión en ese puesto, que está en el dominio?",
         "options": [
-          "Dejarlo en 10, igual que en el dominio",
-          "Subirlo a 20, el doble que en el dominio",
-          "Bajarlo a 5",
-          "Quitarlo, porque ya bloquea el dominio"
+          "No, porque el bloqueo de la nube se copia al dominio",
+          "No, hasta que cambie su contraseña en la nube",
+          "Sí: el puesto pregunta al dominio, y allí no hubo fallos",
+          "Sí, pero solo si antes se para la sincronización"
         ],
         "answer": 2,
         "trap": 0,
-        "why": "El de la nube, por debajo; el del dominio, dos o tres veces mayor: 10 es el doble de 5",
-        "trapWhy": "Es el valor de fábrica, y no queda por debajo del dominio",
+        "why": "Con PHS, los fallos de la nube no llegan al dominio, que tiene su propio bloqueo",
+        "trapWhy": "Se copian las cuentas del dominio a la nube; ese bloqueo se queda en la nube",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}Bajarlo a cinco. Con los agentes, el de la nube tiene que quedar por debajo del dominio. Y el del dominio, al menos dos o tres veces mayor.",
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Sí. Su puesto pregunta al dominio, y allí no ha fallado nadie. Los intentos se quedaron en la nube.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<firm> {trap-2}Diez y diez es dejarlo como venía de fábrica, y no cumple esa regla. {rule-b}O sea, la nube tiene que saltar antes que el dominio.",
-      "pauseAfterMs": 1700
-    },
-    {
-      "id": "s06-01",
-      "scene": "s06-saml",
-      "text": "<clear> {app}Ya estás dentro. Ahora quieres entrar en la aplicación web de otra empresa, sin volver a escribir la contraseña.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-02",
-      "scene": "s06-saml",
-      "text": "<steady> {parties}Para eso está SAML. Hay un proveedor de identidad, que te conoce, y un proveedor de servicio, la aplicación, que se fía de él.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s06-03",
-      "scene": "s06-saml",
-      "text": "<warm> {letter}Funciona como una carta de recomendación. La escribe tu jefa, la cierra con su sello, y la llevas tú en la mano.",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}El bloqueo de la nube no baja a casa. {rule-b}Si alguien te dice que está bloqueado, pregúntale dónde, en el correo o en el puesto.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Con PHS, los fallos de la nube no llegan al dominio",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-agentes",
+      "text": "<clear> {pta}La segunda opción es preguntar cada vez, la autenticación de paso a través. Escribes la contraseña en la página de la nube, y ella consulta a tu dominio.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-04",
-      "scene": "s06-saml",
-      "text": "<engaging> {assertion}Esa carta es la aserción. Va dirigida a una empresa concreta, y trae fecha de caducidad. {audience}Si llega a otra, o tarde, no vale.",
+      "id": "s07-02",
+      "scene": "s07-agentes",
+      "text": "<steady> {agents}Lo hacen unos agentes, programas pequeños en servidores de casa. Ellos abren la conexión hacia fuera, y no tienes que abrir nada hacia dentro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-agentes",
+      "text": "<engaging> {live}¿Qué ganas? Que contesta tu directorio en ese momento. Una cuenta recién deshabilitada ya no pasa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-agentes",
+      "text": "<thoughtful> {depends}¿Y qué pierdes? Si el ayuntamiento no coge el teléfono, no entra ningún vecino. Aquí, sin agentes que contesten, nadie inicia sesión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-agentes",
+      "text": "<firm> {three}Por eso se piden tres como mínimo. Y sus servidores se protegen igual que un controlador de dominio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-agentes",
+      "text": "<warm> {fed}Y la tercera es mandarte a por el papel. La nube te lleva a la página de tu organización, escribes allí la contraseña y vuelves con su respuesta. {trust}Es la federación, y la nube se fía de ese otro sistema.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Identidad",
-        "text": "Aserción SAML: solo para su audiencia y con caducidad",
-        "at": "audience",
+        "text": "PHS: la nube; PTA: el dominio; federación: otro sistema",
+        "at": "trust",
         "holdSec": 5
       }
     },
     {
-      "id": "s06-05",
-      "scene": "s06-saml",
-      "text": "<calm> {browser}Y viaja por tu navegador, dentro de un formulario o como una simple referencia. Metida en la dirección web, nunca, porque no cabe.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-06",
-      "scene": "s06-saml",
-      "text": "<thoughtful> {metadata}La empresa reconoce el sello porque tiene archivada una muestra. Son los metadatos, que llevan la clave pública de quien firma.",
+      "id": "s07-07",
+      "scene": "s07-agentes",
+      "text": "<calm> {adfs}El fabricante tiene un sistema para hacerlo, pero aconseja ir dejándolo.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Salimos del Consorcio, a otra organización. Su proveedor de identidad estrena clave de firma. Pero la aplicación se queda con los metadatos de antes. ¿Qué hace con las aserciones nuevas?",
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}En tu nueva empresa usan el paso a través. Un día, la página de la nube te manda a otra dirección. Tiene el logotipo de la empresa y te pide la contraseña. ¿Qué haces?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
         "objective": "Identidad",
-        "scenario": "En otra organización, el IdP de una aplicación SAML cambia su clave de firma. El SP conserva los metadatos antiguos.",
-        "q": "¿Qué pasa con las aserciones que el IdP firma con la clave nueva?",
+        "scenario": "Otra organización, con PTA: un día, la página de la nube te manda a otra dirección, con el logotipo de tu empresa, y te pide la contraseña.",
+        "q": "¿Qué haces?",
         "options": [
-          "El SP las acepta, porque el emisor es el de siempre",
-          "El SP no puede verificar la firma y no debe fiarse de ellas",
-          "El SP las acepta si la audiencia es la suya",
-          "El SP descarga la clave nueva del navegador de la persona"
+          "Escribirla: la contraseña la comprueba tu empresa",
+          "Escribirla: será la página de uno de los agentes",
+          "No escribirla y avisar: con PTA no sales de la nube",
+          "Escribirla y cambiarla después, por si acaso"
         ],
-        "answer": 1,
+        "answer": 2,
         "trap": 0,
-        "why": "Sin los metadatos nuevos no puede verificar la firma, y una firma no válida no se acepta",
-        "trapWhy": "El emisor es un nombre dentro de la aserción; quién la firmó lo prueba la firma",
+        "why": "Con PTA la contraseña se escribe en la página de la nube; ese salto no encaja",
+        "trapWhy": "La comprueba tu dominio, sí, pero tú no sales de la página de la nube",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}No puede comprobar la firma, y entonces no debe fiarse. Hasta que tenga los metadatos nuevos, no acepta ninguna.",
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}No la escribes y avisas. Con el paso a través, la contraseña se pone en la página de la nube. De ahí no se sale.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}El emisor es solo un nombre escrito dentro de la carta. Lo que prueba quién la escribió es el sello. {rule-c}Sello nuevo, muestra nueva.",
-      "pauseAfterMs": 1700,
-      "exam": {
-        "objective": "Identidad",
-        "text": "Nueva clave de firma del IdP: metadatos nuevos en el SP",
-        "at": "rule-c",
-        "holdSec": 4
-      }
-    },
-    {
-      "id": "s08-01",
-      "scene": "s08-oauth",
-      "text": "<clear> {other}SAML te deja entrar. OAuth resuelve otra cosa. Que una aplicación haga algo en tu nombre sin saber tu contraseña.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s08-02",
-      "scene": "s08-oauth",
-      "text": "<warm> {valet}Es la llave del aparcacoches. Mueve tu coche, pero no abre el maletero. {token}En OAuth, esa llave es el token de acceso, con su alcance y su duración.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s08-03",
-      "scene": "s08-oauth",
-      "text": "<steady> {code}El flujo recomendado es el del código de autorización. Tú te identificas ante el servidor de autorización, y la aplicación recibe un código, que luego canjea por el token.",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Es verdad que la comprueba tu empresa, pero lo hacen los agentes por detrás. {rule-c}Ese salto solo es normal con la federación. Y aun así, mira la dirección antes de escribir.",
+      "pauseAfterMs": 1300
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-bloqueo",
+      "text": "<clear> {outside}Volvamos a la noche de los intentos, ahora con los agentes. Cada clave que prueban en la nube acaba en tu dominio.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-04",
-      "scene": "s08-oauth",
-      "text": "<engaging> {weak}El punto débil es ese código, porque pasa por el navegador. Quien lo intercepte podría canjearlo.",
+      "id": "s09-02",
+      "scene": "s09-bloqueo",
+      "text": "<steady> {ten}El dominio del Consorcio bloquea la cuenta a los diez fallos, durante quince minutos. Y la nube, si no tocas nada, también salta a los diez.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-05",
-      "scene": "s08-oauth",
-      "text": "<calm> {pkce}Para cerrarlo hay una extensión. La aplicación se inventa un secreto de un solo uso, el verificador.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-06",
-      "scene": "s08-oauth",
-      "text": "<steady> {challenge}Y al pedir el código solo manda un resumen de él, hecho con un hash.",
+      "id": "s09-03",
+      "scene": "s09-bloqueo",
+      "text": "<thoughtful> {hit}Cuando la nube corta, el dominio ya ha contado diez. Esa persona se queda sin correo y sin puesto.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-07",
-      "scene": "s08-oauth",
-      "text": "<firm> {redeem}Al canjear el código, la aplicación enseña el secreto entero. El servidor le calcula el resumen, y lo compara con el que guardó.",
-      "pauseAfterMs": 400,
+      "id": "s09-04",
+      "scene": "s09-bloqueo",
+      "text": "<engaging> {lower}La nube tiene que cortar antes. El fabricante pide que el dominio aguante, como poco, el doble o el triple de fallos que la nube. {five}Con diez en casa, en la nube pones cinco.",
+      "pauseAfterMs": 300,
       "exam": {
         "objective": "Identidad",
-        "text": "PKCE: sin el verificador, el código no se canjea",
-        "at": "redeem",
+        "text": "Con PTA, el umbral de Entra ID, menor que el del dominio",
+        "at": "five",
         "holdSec": 5
       }
     },
     {
-      "id": "s09-01",
-      "scene": "s09-p4",
-      "text": "<curious> {q4}Un polizón en el móvil, también fuera del Consorcio. Una aplicación móvil usa este flujo con su extensión. Un programa malicioso se queda con el código. ¿Por qué no le sirve?",
+      "id": "s09-05",
+      "scene": "s09-bloqueo",
+      "text": "<confident> {first}Así, al quinto fallo la nube deja de preguntar, y el dominio no llega a bloquear.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-bloqueo",
+      "text": "<calm> {time}Falta decidir cuánto dura ese corte. De fábrica, el primero es de un minuto. Si la nube abre antes de que el dominio olvide los fallos, los nuevos se suman.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Seguimos con los agentes, y la nube ya corta al quinto fallo. Te falta poner cuánto dura el corte. ¿Qué eliges, si el dominio bloquea quince minutos?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "En otra organización, una app móvil usa el código de autorización con PKCE y S256. Un programa malicioso del móvil captura el código.",
-        "q": "¿Qué le impide canjearlo en el punto de token?",
+        "scenario": "Supuesto con PTA. Dominio del Consorcio: 10 fallos, bloqueo de 15 min y contador a 0 tras 15 min sin fallos. En Entra ID, el umbral ya está en 5.",
+        "q": "Según lo que pide Microsoft con PTA, ¿qué duración de bloqueo encaja en Entra ID?",
         "options": [
-          "Que el código caduca a los diez minutos",
-          "Que no tiene el verificador, que nunca pasó por el navegador",
-          "Que su valor de state no coincide",
-          "Que el código va cifrado con la clave del cliente"
+          "1 minuto, la del primer bloqueo por defecto",
+          "10 minutos, para molestar menos que el dominio",
+          "15 minutos, la misma que en el dominio",
+          "20 minutos, más que en el dominio"
         ],
-        "answer": 1,
+        "answer": 3,
         "trap": 2,
-        "why": "Por el navegador solo pasó el desafío; para canjear hace falta el verificador",
-        "trapWhy": "state protege al cliente de peticiones falsas; el punto de token no lo pide",
+        "why": "Con PTA, el bloqueo de Entra ID tiene que durar más que el del dominio",
+        "trapWhy": "Igual no basta: la regla pide que el de Entra ID dure más que el de AD DS",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
       }
     },
     {
-      "id": "s09-02",
-      "scene": "s09-p4",
-      "text": "<confident> {ok-4}No tiene el verificador. Por el navegador solo pasó su resumen, y con eso no le basta para canjear.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s09-03",
-      "scene": "s09-p4",
-      "text": "<firm> {trap-4}El valor de estado protege a la aplicación de peticiones falsas, y al canjear ni se envía. {rule-d}El código solo, sin su secreto, no vale nada.",
-      "pauseAfterMs": 1700
-    },
-    {
-      "id": "s10-01",
-      "scene": "s10-oidc",
-      "text": "<clear> {who}Y aquí se confunde mucha gente. El token de acceso va al servidor que guarda los datos. Dice qué puede hacer la aplicación, no quién eres.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s10-02",
-      "scene": "s10-oidc",
-      "text": "<steady> {oidc}Eso lo añade OpenID Connect, una capa de identidad encima de OAuth. {idtoken}La aplicación lo pide con una palabra en el alcance, y recibe además un token de identidad.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "Identidad",
-        "text": "OAuth autoriza; OpenID Connect dice quién eres",
-        "at": "idtoken",
-        "holdSec": 5
-      }
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Veinte minutos. A los quince sin fallos, el dominio pone su contador a cero. Cuando la nube abra, se empieza de nuevo.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s10-03",
-      "scene": "s10-oidc",
-      "text": "<engaging> {claims}Ese token va firmado. Dice quién lo emite, para qué aplicación es y cuándo caduca. {sub}Y lleva el sujeto, un identificador de la persona que el emisor nunca reasigna.",
-      "pauseAfterMs": 400
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Poner quince en los dos parece lo más ordenado, pero el fabricante pide más, no lo mismo. {rule-d}Con los agentes, la nube corta antes y tarda más en abrir. Con la copia del hash, esto no hace falta.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Con PTA, el bloqueo de Entra ID, más largo que el de AD",
+        "at": "rule-d",
+        "holdSec": 4
+      }
     },
     {
       "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}Un buzón con dueño nuevo. En otra organización, el correo de quien se va pasa a alguien que se llama igual. ¿Qué dato del token identifica la cuenta?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
-        "objective": "Identidad",
-        "scenario": "En otra organización, el correo de quien se va puede pasar a una persona nueva con el mismo nombre. Una app entra con OpenID Connect.",
-        "q": "¿Qué claim del ID Token debe usar como clave de cada cuenta?",
-        "options": [
-          "email, porque es lo que la persona conoce",
-          "sub junto con iss, porque el emisor nunca reasigna sub",
-          "aud, porque identifica a quien recibe el token",
-          "nonce, porque es único en cada inicio de sesión"
-        ],
-        "answer": 1,
-        "trap": 0,
-        "why": "sub es único dentro de su emisor y no se reasigna nunca",
-        "trapWhy": "Si el correo pasa a otra persona, esta heredaría la cuenta de la anterior",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}Ya puedes contestar a la Gerencia. Sí, cada persona puede entrar con su contraseña de siempre. {rule-1}Pero el directorio de la nube es otro, y el de casa se queda.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}El sujeto, junto con el emisor. Es único dentro de ese emisor, y no pasa nunca a otra persona.",
-      "pauseAfterMs": 400
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-2}La contraseña la comprueba la nube con su copia, tu dominio con los agentes, o un sistema de confianza.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}Con el correo, la persona nueva heredaría la cuenta de la anterior, con todo lo suyo. {rule-e}Un nombre se repite. El sujeto, no.",
-      "pauseAfterMs": 1700
-    },
-    {
-      "id": "s12-01",
-      "scene": "s12-scim",
-      "text": "<clear> {exists}Y ahora, lo menos vistoso. Para entrar en una aplicación, tu cuenta tiene que existir allí. Y tiene que desaparecer cuando te vas.",
+      "scene": "s11-cierre",
+      "text": "<steady> {rule-3}Con la copia, los fallos de fuera se quedan fuera. Con los agentes llegan a casa, y hay que ajustar los dos bloqueos.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s12-02",
-      "scene": "s12-scim",
-      "text": "<steady> {scim}De eso se encarga un estándar de aprovisionamiento. Con él, el directorio da de alta, cambia y da de baja cada cuenta en cada aplicación, con peticiones web normales.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-scim",
-      "text": "<calm> {active}La cuenta se puede desactivar sin borrarla, y borrarla después, cuando toque.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-04",
-      "scene": "s12-scim",
-      "text": "<thoughtful> {leave}Lo que de verdad importa es la baja. Si no llega a cada aplicación, quien se fue sigue teniendo cuenta allí. {nobody}Y una cuenta olvidada es una puerta abierta.",
-      "pauseAfterMs": 400,
-      "exam": {
-        "objective": "Identidad",
-        "text": "SCIM: la baja del directorio llega a cada aplicación",
-        "at": "leave",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s13-01",
-      "scene": "s13-cierre",
-      "text": "<cheerful> {recap}Antes de cerrar sesión, un último vistazo. {rule-1}El directorio de la nube no es el de casa.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s13-02",
-      "scene": "s13-cierre",
-      "text": "<calm> {rule-2}La contraseña la comprueba la nube, el dominio con sus agentes o un sistema federado. {rule-3}SAML entrega una carta sellada, para su destinatario y con fecha.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s13-03",
-      "scene": "s13-cierre",
-      "text": "<clear> {rule-4}OAuth autoriza, y OpenID Connect dice quién eres. Y un código robado, sin su secreto, no sirve. {rule-5}Cada baja tiene que llegar a todas las aplicaciones.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s13-04",
-      "scene": "s13-cierre",
-      "text": "<engaging> {phrase}En identidad, casi todo se reduce a quién responde de ti y quién se fía de su palabra. {next}Lo comprobarás {endcard}en las preguntas de la lección.",
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}Si alguien no puede entrar en el correo, averigua primero quién comprueba su contraseña. {next}En el segundo vídeo salimos a las aplicaciones de otras empresas. {endcard}En la lección tienes el cuestionario.",
       "pauseAfterMs": 250
     }
   ]

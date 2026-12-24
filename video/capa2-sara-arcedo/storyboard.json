@@ -1,0 +1,205 @@
+{
+  "title": "Capa 2 entre centros y Red SARA: un servidor que se muda y un dato que está en otra administración",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 552,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Un servidor que se muda"
+    },
+    {
+      "n": 2,
+      "title": "El precio de compartir red"
+    },
+    {
+      "n": 3,
+      "title": "La red de las administraciones"
+    },
+    {
+      "n": 4,
+      "title": "Conectado, ¿y ahora?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Dos encargos",
+      "targetSec": 27,
+      "wordBudget": 73,
+      "goal": "Sello «Redes y ENS · caso de ejemplo · datos ficticios», sin fecha. Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». Un ayuntamiento con dos edificios, «centro de datos viejo» y «centro de datos nuevo», un servidor en una caja de mudanza y, aparte, un formulario con un dato en blanco que apunta a «otra administración» (`two`). Título «Capa 2 entre centros y Red SARA» (`title`, antes de los 12 s) y la promesa en tres chips: «cuándo compartir la red local · qué riesgo trae · cómo se entra en la Red SARA» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
+      "requiredCues": [
+        "two",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-mudanza",
+      "chapter": 1,
+      "title": "La dirección escrita dentro",
+      "targetSec": 69,
+      "wordBudget": 186,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». Los dos centros, cada uno con su red de un color, y un encaminador entre ellos: «VPN de capa 3 · une redes distintas» (`l3`). El servidor pasa al centro nuevo, cambia de dirección y en el DNS se cambia un renglón; los puestos lo encuentran por su nombre (`move`). Un programa antiguo, abierto, con la dirección del servidor escrita en su interior y el rótulo «no se puede cambiar» (`fixed`). Los dos centros pasan a tener el mismo color, «VPN de capa 2 · la misma red local» (`l2`), con la nota «razonamiento de diseño, no texto de la norma», y entra la tarjeta. El servidor está ya en el centro nuevo con su dirección de siempre (`same`). En el viejo queda un encaminador rotulado «puerta de enlace · la única de esa red» (`gw`). Sin direcciones en pantalla",
+      "requiredCues": [
+        "l3",
+        "move",
+        "fixed",
+        "l2",
+        "same",
+        "gw"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "En el mismo edificio",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: dos mesas de un mismo pasillo, a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y se dibuja el recorrido: centro nuevo, línea entre centros, puerta de enlace, línea entre centros, centro nuevo. En `trap-1`, la trampa: «mismo edificio, redes distintas». La regla (`rule-a`), «la red se extiende, la puerta de enlace no se mueve», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-precio",
+      "chapter": 2,
+      "title": "La misma megafonía",
+      "targetSec": 85,
+      "wordBudget": 230,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». Rótulo pequeño: «el Consorcio no tiene VPLS ni EVPN». La red del operador, dibujada como un conmutador que llega a los dos centros, «VPLS · RFC 4761 y 4762» (`vpls`). Una trama pasa, y en una tabla se apunta su «MAC de origen» y el centro del que viene (`learn`); otra, para un equipo que no está en la tabla, sale hacia todos los demás centros (`flood`). La imagen, rotulada «imagen · no es el Consorcio»: dos edificios con la misma megafonía; un aviso dado en uno suena en el otro (`speaker`), «un solo dominio de difusión». En un armario, un cable mal puesto forma un bucle, y el ruido sale por los altavoces de los dos edificios (`storm`), «razonamiento de diseño». Los equipos del operador se pasan una lista, «EVPN · RFC 7432 · MAC por BGP, en el plano de control» (`evpn`), y entra la tarjeta. Un centro unido a dos equipos del operador, los dos encendidos: «EVPN · modo All-Active» (`dual`). La megafonía sigue ahí, y sobre ella una fecha marcada en un calendario: «sustituir el programa · volver a separar los dos centros» (`plan`)",
+      "requiredCues": [
+        "vpls",
+        "learn",
+        "flood",
+        "speaker",
+        "storm",
+        "evpn",
+        "dual",
+        "plan"
+      ]
+    },
+    {
+      "id": "s05-sara",
+      "chapter": 3,
+      "title": "El dato está en otra casa",
+      "targetSec": 51,
+      "wordBudget": 138,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». El formulario de s01 con el dato en blanco, y el dato, en «un ministerio» (`second`). La línea entre los dos centros del ayuntamiento no llega hasta allí (`own`). Aparecen varias administraciones, sin nombre, unidas a una red: «Red SARA · Sistemas de Aplicaciones y Redes para las Administraciones» (`sara`), con una salida hacia «instituciones de la UE» (`europe`). Un documento oficial: «Real Decreto 4/2010 · Esquema Nacional de Interoperabilidad · art. 13 · vigente · uso preferente» (`art13`), y entra la tarjeta. Al lado, un informe con «art. 43 de la Ley 11/2007» y el sello «ley derogada el 2-4-2021» (`old`). El Real Decreto nunca se abrevia «RD». En una esquina, sin voz: «según el Portal de Administración Electrónica: red mallada y sin puntos únicos de fallo»",
+      "requiredCues": [
+        "second",
+        "own",
+        "sara",
+        "europe",
+        "art13",
+        "old"
+      ]
+    },
+    {
+      "id": "s06-pedir",
+      "chapter": 3,
+      "title": "A quién se le pide",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». Un teléfono que duda entre dos números, «operador» y «comunidad autónoma» (`who`). La comunidad autónoma con el rótulo «PAS · Proveedor de Acceso a la Red SARA · NTI de requisitos de conexión, §II.3», y otros PAS en gris: «ministerios · ciudades autónomas · órganos constitucionales» (`pas`). La solicitud vuela a la comunidad, y una copia, al «Centro de Soporte de la Red SARA · §II.4» (`request`), y entra la tarjeta. Una lista de preguntas para la comunidad: «¿qué línea? · ¿qué equipo? · ¿quién atiende las averías?», con la nota «las condiciones las pone cada PAS · §II.4» (`ask`). Aparte, el sello «Consorcio Provincial de Arcedo · supuesto» con una línea de puntos hacia su comunidad y el rótulo «si se tratara como entidad local · no está fijado que esté conectado» (`cons`)",
+      "requiredCues": [
+        "who",
+        "pas",
+        "request",
+        "ask",
+        "cons"
+      ]
+    },
+    {
+      "id": "s07-p2",
+      "chapter": 3,
+      "title": "Las mismas direcciones",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: dos portales idénticos, uno frente al otro, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se abre un documento, «Plan de direccionamiento · art. 14 del Real Decreto 4/2010 · NTI §III.3». En `trap-2`, la trampa: «privadas: no van por Internet, pero sí por una red compartida». La regla (`rule-b`), «revisa tus direcciones antes de pedir el alta», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s08-area",
+      "chapter": 4,
+      "title": "La zona entre dos barreras",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». El área de conexión de la comunidad autónoma, entre dos barreras: «subsistema de seguridad externo» y «subsistema de seguridad interno», «NTI §III.1» (`area`). De la externa salen túneles con candado hacia las demás sedes de la Red SARA, por encima de «la red del operador» (`tunnels`). El tramo del ayuntamiento a su comunidad va sin candado, con el rótulo «según lo que disponga el proveedor · §II.4.2». Un aviso en la pantalla del ayuntamiento: «conexión activa» (`connected`), y una lista con «www.redsara.es · portal de la red» sin abrir todavía",
+      "requiredCues": [
+        "area",
+        "tunnels",
+        "connected"
+      ]
+    },
+    {
+      "id": "s09-p3",
+      "chapter": 4,
+      "title": "El portal que no se abre",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un salón de noche con un portátil encendido, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y el mismo portal se abre en un puesto del ayuntamiento, «accesible desde la Red SARA». En `trap-3`, la trampa: «desde Internet no se ve, funcione o no la conexión». La regla (`rule-c`), «prueba desde dentro», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s10-catalogo",
+      "chapter": 4,
+      "title": "El catálogo",
+      "targetSec": 29,
+      "wordBudget": 78,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». Por la mañana, un puesto del ayuntamiento abre «www.redsara.es · accesible desde la Red SARA» (`portal`). Una lista de servicios con nombres tapados, «catálogo de servicios · NTI §IV.1», sin inventar ninguno (`catalog`). El dedo se para en uno, «servicio de consulta · ejemplo · lo presta un ministerio», con dos casillas, «datos técnicos» y «contacto de soporte · §IV.3» (`find`)",
+      "requiredCues": [
+        "portal",
+        "catalog",
+        "find"
+      ]
+    },
+    {
+      "id": "s11-p4",
+      "chapter": 4,
+      "title": "Falta algo",
+      "targetSec": 36,
+      "wordBudget": 97,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: una puerta al final de un camino iluminado, cerrada, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y dos administraciones firman un papel, «acuerdo previo · NTI §IV.3», con una copia al «Centro de Soporte». Nota: «servicios de negocio y comunes de administración electrónica»; los básicos de la red no entran aquí. Y otra: «si pasa por una plataforma de intermediación, también sus condiciones · §IV.3.1 c)». En `trap-4`, la trampa: «conectado: puedes pedirlo». La regla (`rule-d`), «camino no es permiso», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 4,
+      "title": "Dos encargos menos",
+      "targetSec": 47,
+      "wordBudget": 127,
+      "goal": "Rótulo fijo «ayuntamiento de ejemplo · no es el Consorcio». La caja de mudanza vacía y el formulario con el dato ya puesto (`recap`). Cuatro fichas: «misma red local: solo si la dirección no puede cambiar» (`rule-1`), «difusiones y bucles, compartidos · la puerta de enlace, donde estaba» (`rule-2`), «Red SARA: se pide a la comunidad autónoma, con las direcciones revisadas» (`rule-3`) y «cada servicio, con su acuerdo» (`rule-4`). La frase final, «¿qué quieres unir? · dos centros tuyos · dos administraciones» (`phrase`). Indicación hacia la lección op2m5 (`next`) y tarjeta final con su cuestionario (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "alert": "alarm",
+    "laps": "lock",
+    "relay": "mail",
+    "roast": "glitch",
+    "recap": "ding"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<serious> {alert}Salta un aviso. Hay un programa malicioso en uno de los puestos. {unplug}Lo desconectan enseguida de la red. ¿Asunto cerrado?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Depende de lo que se hayan llevado antes. {promise}En un dominio importa qué se puede robar, qué se nota y cómo se evita. Vamos por partes, empezando por ese puesto.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-hash",
+      "text": "<clear> {inside}En un puesto no solo hay documentos. Para no pedirte la contraseña a cada momento, el equipo puede guardar pruebas de que la sabes.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-hash",
+      "text": "<steady> {hash}Una de esas pruebas es el hash, un resumen que se calcula a partir de la contraseña. {pth}Y con NTLM, un protocolo antiguo que el dominio conserva, ese resumen basta para entrar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-hash",
+      "text": "<thoughtful> {normal}O sea, que quien se lo lleva no necesita averiguar la contraseña. Y al otro equipo le parece una entrada como cualquier otra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-hash",
+      "text": "<engaging> {image}Piensa ahora en la cuenta de administrador que trae cada equipo, la local. Si todos se instalaron con la misma copia, {same}es fácil que compartan también esa contraseña.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Cuarenta puestos comparten la contraseña del administrador local. Reinstalan el infectado y le ponen otra. Los demás siguen como estaban. ¿Qué riesgo queda?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: 40 puestos comparten la contraseña del administrador local y admiten NTLM. Reinstalan el infectado y solo a él le ponen otra.",
+        "q": "Si se habían llevado el hash de esa cuenta, ¿qué riesgo queda?",
+        "options": [
+          "Ninguno: el puesto infectado ya está limpio",
+          "Ninguno: con un hash no se puede entrar en otro equipo",
+          "Que lo robado sirva en los otros 39 puestos",
+          "Que se bloqueen las cuentas de las 40 personas"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Los otros 39 conservan la contraseña, y su hash sigue valiendo",
+        "trapWhy": "Limpiar un equipo no cambia la contraseña que comparten los demás",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Que lo robado sirva en los otros treinta y nueve. Siguen con la misma contraseña, así que el resumen es el mismo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}El infectado ya está limpio, pero el robo afecta a todos los que comparten esa contraseña. {laps}Lo evita una herramienta del sistema, que pone una distinta en cada equipo y la cambia sola.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Windows LAPS: administrador local distinto en cada equipo",
+        "at": "laps",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-ntlm",
+      "text": "<clear> {challenge}Vamos con ese protocolo. En NTLM, el servidor manda un reto y tu equipo contesta con un cálculo que solo sale bien si sabes la contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-ntlm",
+      "text": "<warm> {bank}Es como cuando te llaman de tu banco y te hacen las preguntas de seguridad. Tú demuestras quién eres. Quien llama no ha demostrado nada.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "NTLM: el cliente no puede verificar al servidor",
+        "at": "bank",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-ntlm",
+      "text": "<serious> {relay}Ahí está el peligro. Alguien se pone en medio, recoge tu respuesta y se la pasa a otro servidor, como si fuera suya.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-ntlm",
+      "text": "<engaging> {mutual}Kerberos, el otro protocolo del dominio, lo mejora. Con él, el puesto puede pedir al servidor que también se identifique.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-ntlm",
+      "text": "<steady> {cbt}Y cuando la conexión con un controlador va cifrada, se puede exigir algo más, el enlace de canal. Une tu respuesta a la conexión en la que la diste.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}Un intruso recoge la respuesta de una compañera. La pasa a un controlador, por una conexión cifrada que ha abierto el propio intruso. El controlador exige el enlace de canal. ¿Qué ocurre?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: un intruso retransmite a un controlador la autenticación NTLM de una compañera, por una sesión TLS que abre él. Se exige el enlace de canal.",
+        "q": "¿Qué hace el controlador?",
+        "options": [
+          "La rechaza: está atada a otra conexión",
+          "La acepta: la respuesta es correcta y va cifrada",
+          "La acepta, pero solo para leer el directorio",
+          "La rechaza: el enlace de canal prohíbe usar NTLM"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "El enlace de canal ata la autenticación a su sesión TLS, y esta es otra",
+        "trapWhy": "TLS cifra la sesión del intruso, pero no prueba que la respuesta naciera en ella",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}La rechaza. Esa respuesta va unida a la conexión de tu compañera, y ha llegado por la del intruso.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Que la conexión vaya cifrada no basta, porque el intruso también puede abrir una así. {rule-b}El cifrado evita que otros lean, y el enlace de canal, que alguien aproveche tu respuesta.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Enlace de canal: ata la autenticación a su sesión TLS",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-apagar",
+      "text": "<curious> {switch}¿Y por qué no apagar NTLM y ya está? {states}El fabricante va por ese camino. Sus sistemas más nuevos ya no traen la versión uno. Las demás funcionan, pero ya no las desarrolla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-apagar",
+      "text": "<thoughtful> {who}Lo malo es que casi nadie sabe quién lo sigue usando. Puede ser una impresora vieja, o la copia de seguridad de cada noche.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-apagar",
+      "text": "<calm> {audit}Por eso se empieza por auditarlo. Se apunta quién entra así, sin cortar a nadie. {off}Arreglas esos casos y luego lo apagas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-servicios",
+      "text": "<clear> {svc}Otro objetivo son las cuentas con las que funcionan los programas. Como no las usa ninguna persona, a veces llevan años con la misma contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-servicios",
+      "text": "<steady> {sealed}Con Kerberos, para usar un servicio recibes un ticket, una especie de pase. Va cerrado con la clave de la cuenta de ese servicio, y esa clave sale de la contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-servicios",
+      "text": "<serious> {roast}El ataque se llama kerberoasting. Con una cuenta cualquiera del dominio, alguien pide esos tickets y se los lleva. {offline}Después intenta abrirlos en su propio equipo. Si la contraseña es floja, lo consigue.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-servicios",
+      "text": "<engaging> {aes}El cifrado RC4 se lo pone más fácil, y por eso se recomienda que esos tickets vayan con AES.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Kerberoasting: tickets de servicio con AES, no con RC4",
+        "at": "aes",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-servicios",
+      "text": "<calm> {gmsa}Y donde se pueda, usa cuentas de servicio administradas. La contraseña la pone y la cambia el sistema, y no la tiene que inventar nadie.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Sospechas de un robo así contra la cuenta de una aplicación. Miras el controlador y no hay ni un fallo de contraseña. ¿Puedes descartarlo?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Consorcio: una cuenta se bloquea a los 10 fallos. Supuesto: se sospecha de kerberoasting contra una cuenta de servicio, y no consta ningún fallo.",
+        "q": "¿Permite eso descartar el ataque?",
+        "options": [
+          "Sí: probando contraseñas, la cuenta se habría bloqueado",
+          "No: las contraseñas se prueban fuera, sin llamar al controlador",
+          "Sí: sin fallos, nadie ha podido pedir su ticket",
+          "No: los fallos se anotan solo en el puesto de quien ataca"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Se ataca el ticket ya robado, y el controlador no ve esos intentos",
+        "trapWhy": "El bloqueo cuenta los intentos que llegan al controlador, y estos no llegan",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}No. Las contraseñas se prueban con el ticket robado, en otro equipo, y el controlador no se entera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}El bloqueo a los diez fallos solo cuenta los que le llegan a él. {rule-c}A veces te avisa otra cosa, una misma cuenta que pide muchos tickets en muy poco rato.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Kerberoasting: no hay fallos; vigila ráfagas de tickets",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-admin",
+      "text": "<clear> {twoacc}Quedan las cuentas más valiosas, las que administran el dominio. En el Consorcio, quien administra tiene una aparte, distinta de la de diario.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-admin",
+      "text": "<serious> {mistake}Pero imagina que, antes de desconectar el puesto, alguien entró en él con esa cuenta, para ver qué pasaba. Pudo dejar allí justo lo que buscaban.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-admin",
+      "text": "<steady> {station}Lo que se propone es administrar solo desde un equipo reservado para eso. Está muy cerrado, y desde él no se navega libremente por Internet.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-admin",
+      "text": "<engaging> {protected}Y meter esas cuentas en el grupo de usuarios protegidos. Con ellas no se puede usar NTLM, y el equipo no guarda su contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-admin",
+      "text": "<thoughtful> {deleg}Las cuentas de ese grupo tampoco se delegan. Delegar es dejar que un servicio actúe en tu nombre. Con una cuenta así, quien controlase ese servicio podría llegar a administrar el dominio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-admin",
+      "text": "<calm> {four}Y su primer ticket, el que sirve para pedir los demás, dura cuatro horas y no se renueva más allá. {nosvc}Eso sí, las cuentas de los programas no se meten en ese grupo.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Protected Users: sin NTLM, sin delegar y TGT de 4 horas",
+        "at": "four",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Una técnica entra a las ocho con su cuenta de administración, que ya está en ese grupo. A las doce y diez, la consola le pide iniciar sesión otra vez. ¿Qué le dices?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: una cuenta adm-* de Protected Users inicia sesión a las 08:00. A las 12:10, la consola le pide que inicie sesión otra vez.",
+        "q": "¿Qué explicación encaja?",
+        "options": [
+          "Es una avería: el TGT dura diez horas",
+          "El controlador ha dejado de responder",
+          "Su cuenta se ha bloqueado por fallos de contraseña",
+          "Es lo previsto: su TGT ha llegado al límite de cuatro horas"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "De 08:00 a 12:00 van las 4 horas, y su TGT no se renueva más allá",
+        "trapWhy": "Las 10 horas son el valor por defecto; Protected Users lo deja en 4",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Que es lo previsto. A las doce se cumplieron las cuatro horas, y tiene que identificarse de nuevo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}No es una avería. El ticket de las demás cuentas dura diez horas con los ajustes de fábrica, y el suyo, cuatro. {gain}Molesta un poco, pero si se lo roban, también caduca antes.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-krbtgt",
+      "text": "<serious> {dc}¿Y si desde aquel puesto hubieran llegado a un controlador? Allí está la clave que cierra el primer ticket de todo el mundo. {forged}Quien la tenga puede fabricarse uno a su gusto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-krbtgt",
+      "text": "<steady> {twice}La guía de recuperación del fabricante manda cambiarla dos veces, porque el dominio recuerda las dos últimas. {wait}Entre un cambio y otro se esperan diez horas, lo que puede durar un ticket ya entregado.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Identidad",
+        "text": "krbtgt: dos cambios, con 10 horas de espera",
+        "at": "wait",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-cierre",
+      "text": "<warm> {recap}Volvamos al puesto del principio. Desconectarlo estuvo bien, y ahora sabes qué preguntar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-1}Qué cuentas han entrado en él, para cambiarles la contraseña. {rule-2}Qué comparte con otros equipos. {rule-3}Y si alguien que administra ha iniciado sesión allí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<engaging> {phrase}Limpiar el equipo es la mitad del trabajo. La otra mitad son las cuentas. {next}Y si quieres repasar, {endcard}tienes las preguntas de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

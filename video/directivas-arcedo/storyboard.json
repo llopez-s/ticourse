@@ -1,0 +1,187 @@
+{
+  "title": "Grupos, directivas y contraseñas: la carpeta, la pantalla y la cuenta que se bloquea",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 488,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Quién abre la carpeta"
+    },
+    {
+      "n": 2,
+      "title": "Qué directiva gana"
+    },
+    {
+      "n": 3,
+      "title": "Cuándo llega el cambio"
+    },
+    {
+      "n": 4,
+      "title": "Contraseñas y bloqueo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La carpeta dice que no",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una persona en su primer día abre la carpeta de nóminas y sale «acceso denegado» (`denied`). Al lado, una lista de permisos con un hueco para escribir su nombre (`quick`). Título «Grupos, directivas y contraseñas del dominio» (`title`, antes de los 12 s) y la promesa en tres chips: «cómo se reparten los permisos · qué directiva gana · qué clave se pide» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "denied",
+        "quick",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-grupos",
+      "chapter": 1,
+      "title": "La excursión al museo",
+      "targetSec": 84,
+      "wordBudget": 227,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». La lista de permisos de una carpeta se alarga con nombres sueltos, algunos en gris, «ya no trabaja aquí» (`mess`). Dos tipos de grupo: «seguridad · da permisos» y «distribución · solo listas de correo» (`types`). La imagen, rotulada «imagen · no es el Consorcio»: la taquilla de un museo apunta «un colegio», no nombres (`museum`), y es el colegio quien lleva la lista de alumnos (`pass`). La cadena del Consorcio, dibujada con trazos, sin símbolos de flecha: «GG-Nominas · global · las personas del área» (`global`), «DL-NOM-Lectura · local de dominio · un permiso sobre un recurso» (`local`) y «carpeta de nóminas · lectura a DL-NOM-Lectura» (`chain`), y entra la tarjeta. Otro global de ejemplo, sin nombre, puede entrar en el mismo local. La persona nueva entra en GG-Nominas, vuelve a iniciar sesión y la lista de la carpeta no cambia (`join`). Otra persona sale del área y del grupo (`leave`). Rótulo «AGDLP · práctica habitual y convención del Consorcio · no es término de Microsoft» (`habit`)",
+      "requiredCues": [
+        "mess",
+        "types",
+        "museum",
+        "pass",
+        "global",
+        "local",
+        "chain",
+        "join",
+        "leave",
+        "habit"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Sigue leyendo",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: una carpeta entreabierta a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y aparece una segunda vía hasta la carpeta, con el nombre de la persona apuntado a mano. En `trap-1`, la trampa: sin el local de dominio, la carpeta se cierra para toda el área. La regla (`rule-a`), «si sobra un acceso, busca el otro camino», y entra la tarjeta. Es un ejemplo, no un hecho del Consorcio",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-directivas",
+      "chapter": 2,
+      "title": "La pantalla que se bloquea",
+      "targetSec": 79,
+      "wordBudget": 213,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Rótulo fijo «ejemplo: qué GPO tiene vinculadas el Consorcio no está fijado». Una pantalla de puesto que se bloquea sola tras un rato sin uso (`screen`). Un paquete «GPO (Group Policy Object) · se vincula a un sitio, a un dominio o a una OU» (`gpo`). Cuatro capas que se apilan: «1 · local · 2 · sitio · 3 · dominio» (`order`) y «4 · OU, de la padre a la hija» (`ou`). Con dos relojes, «dominio: 10 min» y «OU de ejemplo: 20 min», con la nota «mismo ajuste de equipo», queda el de 20 (`near`), y entra la tarjeta. Al lado, dos ajustes que no chocan se aplican los dos (`add`), y una lista numerada, «orden de vínculo: 1, 2…», dentro de una misma OU, sin decir cuál gana (`linkorder`). El vínculo del dominio recibe el sello «Exigido (Enforced) · propiedad del vínculo» y la OU de ejemplo vuelve a 10 min (`enforced`). Un cajón con el cartel «bloquear la herencia · propiedad del contenedor», que la directiva exigida atraviesa (`block`)",
+      "requiredCues": [
+        "screen",
+        "gpo",
+        "order",
+        "ou",
+        "near",
+        "add",
+        "linkorder",
+        "enforced",
+        "block"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Dos en el mismo sitio",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: una pantalla a medio bloquear, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (15 minutos). En `trap-2`, la trampa (5 minutos por ir la última). La regla en una línea, «en un mismo contenedor, precede el orden de vínculo más bajo» (`rule-b`), y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-cuando",
+      "chapter": 3,
+      "title": "Aquí sigue igual",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Un teléfono que suena y el bocadillo «la pantalla sigue igual» (`call`). Dos momentos: «equipo · al arrancar» y «usuario · al iniciar sesión» (`boot`). Una línea de tiempo con el puesto encendido: «cada 90 min + 0 a 30 min al azar» y, aparte, «controladores: cada 5 min» (`refresh`), y entra la tarjeta. Una ventana de órdenes con «gpupdate» escrito como texto, «pide la actualización ya» (`force`). Una lista de comprobación: «¿dónde está vinculada? · ¿está el equipo en esa OU? · ¿la filtra un grupo o un filtro WMI?» (`scope`)",
+      "requiredCues": [
+        "call",
+        "boot",
+        "refresh",
+        "force",
+        "scope"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "La hora tope",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un reloj de pared a media luz, sin números. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se dibuja la suma «90 + 30 = 120 min · 09:00 a 11:00». En `trap-3`, la trampa: 10:30 olvida el desfase. La nota final, «avisa con ese margen» (`margin`). Es un ejemplo",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "margin"
+      ]
+    },
+    {
+      "id": "s08-claves",
+      "chapter": 4,
+      "title": "La cuenta que se bloquea sola",
+      "targetSec": 63,
+      "wordBudget": 170,
+      "goal": "Una tabla de dos columnas: «valor por defecto · Default Domain Policy · valor del fabricante: Microsoft, documentación archivada» y «directiva del Consorcio · decisión propia». Fila «longitud mínima · 7 · 12» (`defaults`). Fila «umbral de bloqueo · 0 = no se bloquea nunca · 10 intentos», con un golpe de color en el 0 (`zero`), y entra la tarjeta. Filas «duración del bloqueo · no definido · 15 min», «restablecer el contador · no definido · 15 min» e «historial · 24 · 24» (`consorcio`). El contador baja a 0 tras 15 min sin fallos, con la nota «umbral 10 y contador 15 min · recomendación de las líneas base de Windows, no valor por defecto» (`baseline`). Un programa con una nota pegada, «contraseña mal escrita», que llama una y otra vez; el contador sube a 10 y salta el bloqueo (`old`). Una lupa sobre el equipo de origen (`source`). Las cuentas adm-* con «PSO · mínimo 15» (`pso`) y la PSO tachada sobre OU=Administracion y enganchada a «cuentas» y a «grupo global de seguridad» (`notou`)",
+      "requiredCues": [
+        "defaults",
+        "zero",
+        "consorcio",
+        "baseline",
+        "old",
+        "source",
+        "pso",
+        "notou"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "El décimo fallo",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: un contador vacío y un reloj de pared a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se dibuja la línea «08:00 · 9 fallos», el hueco «20 min sin fallos» y «08:20 · 1 fallo». En `trap-4`, la trampa. La regla (`rule-c`), «contador del Consorcio: a 0 tras 15 min sin fallos», y entra la tarjeta. Es un ejemplo con la directiva del Consorcio",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 4,
+      "title": "Lo que queda puesto",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "La carpeta de nóminas de s01, ahora abierta (`recap`). Cuatro fichas: «personas al global, permiso al local» (`rule-1`), «gana lo más cercano, salvo lo exigido · en la misma OU, el orden 1» (`rule-2`), «hasta 120 min en llegar» (`rule-3`) y «umbral por defecto 0 · 12 / 10 / 15 min y PSO de 15: del Consorcio» (`rule-4`). La frase final, «cambia un sitio, no veinte» (`phrase`). Indicación hacia el cuestionario de op5m2 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

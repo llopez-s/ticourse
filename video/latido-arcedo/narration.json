@@ -1,0 +1,437 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "alarm": "alarm",
+    "beat": "ping2",
+    "printer": "error",
+    "silent": "glitch",
+    "witness": "ding",
+    "window": "typing"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {alarm}Estás de guardia en un hospital. El programa del laboratorio se ha parado un minuto, {back}y ha vuelto sin que nadie lo toque.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Lo ha levantado otro servidor. {promise}Te cuento cómo se vigilan dos equipos, qué pasa si dejan de oírse y cómo se comprueba que el relevo funciona.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-pareja",
+      "text": "<clear> {pair}Ese programa tiene dos servidores, el A y el B. El A atiende, y el B espera por si hay que sustituirlo. Es una pareja activo-pasivo.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Activo-pasivo: uno atiende y el otro espera",
+        "at": "pair",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-pareja",
+      "text": "<steady> {address}El laboratorio no se conecta a uno ni al otro. Se conecta a una dirección común, y la lleva el que esté atendiendo. {data}Los análisis se guardan aparte, en un almacenamiento común.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-pareja",
+      "text": "<engaging> {beat}¿Y cómo sabe el B que le toca? El A le manda una señal cada poco, para decirle que sigue ahí. Es el latido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-pareja",
+      "text": "<serious> {miss}Esta noche ha dejado de llegar. El B ha esperado unos segundos, ha dado al A por caído y se ha quedado con la dirección. {failover}Ese relevo automático se llama conmutación por error.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-pareja",
+      "text": "<thoughtful> {gap}No es instantáneo. Primero el B tiene que dar al A por caído, y luego arrancar el programa. Ese es el minuto que ha notado el laboratorio.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-mirar",
+      "text": "<clear> {first}¿Qué miras primero? Quién está atendiendo, y que sea solo uno. {work}Después, que el programa funcione de verdad. Pides que registren un análisis de prueba.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-mirar",
+      "text": "<serious> {printer}Y ahí falla algo. Las etiquetas de urgencias no se imprimen. Esa impresora se instaló hace un mes en el A, y nadie se acordó del B.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-mirar",
+      "text": "<firm> {same}Un relevo solo sirve si los dos están iguales. Lo que cambias en uno hay que llevarlo al otro, a mano o con una copia automática.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-mirar",
+      "text": "<steady> {cause}Instalas la impresora en el B, y el laboratorio ya trabaja. Ahora sí, miras el A sin prisas. Tiene una avería, y se reinicia solo cada poco.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-mirar",
+      "text": "<thoughtful> {failback}Falta decidir cuándo recupera su puesto. Esa vuelta al equipo original puede ser automática, o puede ordenarla una persona.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Supón que la pones en automático. El A arranca, recupera el servicio y, a los veinte minutos, se reinicia otra vez. ¿Qué cambias hasta que lo reparen?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Balanceo",
+        "scenario": "Ejemplo: A recupera el servicio en cuanto arranca. Está averiado y se reinicia cada 20 min: el servicio pasa a B, vuelve a A y vuelta a empezar.",
+        "q": "¿Qué ajuste evita ese ir y venir hasta que reparen A?",
+        "options": [
+          "Que B espere menos antes de dar a A por caído",
+          "Que A y B se manden el latido más a menudo",
+          "Que la vuelta a A la tenga que ordenar una persona",
+          "Que A arranque más deprisa después de cada reinicio"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Así el servicio se queda en B hasta que alguien ordene volver a A",
+        "trapWhy": "B relevaría antes, pero A seguiría recuperando el servicio al arrancar",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Que la vuelta la ordene una persona. El servicio se queda en el B, y da igual cuántas veces arranque el A.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Si el B espera menos, cada corte dura menos, pero siguen siendo los mismos. {rule-a}Volver también corta el servicio. Hazlo con el A reparado y a una hora tranquila.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "La vuelta al equipo original también es un corte",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-dos",
+      "text": "<clear> {idle}Por la mañana, en la reunión, alguien pregunta por qué hay un servidor caro sin hacer nada. ¿Y si trabajan los dos a la vez?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-dos",
+      "text": "<steady> {aa}Se puede, y se llama activo-activo. Se reparten las peticiones, y aprovechas los dos. {simple}A cambio, es menos sencillo que tener uno esperando.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-dos",
+      "text": "<engaging> {room}Y la reserva sigue haciendo falta. Ahora cada uno tiene que guardar hueco para el trabajo del otro, por si se queda solo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-dos",
+      "text": "<thoughtful> {write}Además, el programa tiene que estar preparado. Si los dos escriben en los mismos datos sin ponerse de acuerdo, pueden estropearlos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}En otro programa del hospital ya trabajan tres servidores iguales a la vez. Cada uno va al setenta por ciento de lo que puede. Se cae uno, y los otros dos se reparten su trabajo. ¿Aguantan?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Balanceo",
+        "scenario": "Ejemplo: tres servidores iguales trabajan a la vez, cada uno al 70 % de su capacidad. Se cae uno y los otros dos se reparten su trabajo a medias.",
+        "q": "¿Aguantan los dos que quedan?",
+        "options": [
+          "Sí: a cada uno le quedaba un 30 % libre",
+          "No: a cada uno le llegaría el 105 % de lo que puede",
+          "No: en activo-activo, si cae uno, se paran todos",
+          "Sí: cada uno sigue solo con la parte que ya tenía"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "70 entre dos son 35, y 70 + 35 = 105: no les cabe",
+        "trapWhy": "Tenían un 30 % libre, pero a cada uno le llega un 35 %",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}No aguantan. A cada uno le llega la mitad de setenta, treinta y cinco. Con los setenta que ya tenía, son ciento cinco.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Hueco tenían, pero de un treinta. {rule-b}Antes de poner a trabajar a todos, quita uno de la cuenta y mira si los demás pueden con el total.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Activo-activo: haz la cuenta con un equipo menos",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-dividido",
+      "text": "<clear> {move}Al final siguen con uno activo y otro en espera. El A vuelve reparado. Y un día, ordenando cables, alguien suelta el del latido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-dividido",
+      "text": "<thoughtful> {silent}Los dos están encendidos y sanos. Pero el B ha dejado de oír al A, y no puede saber si ha caído o si solo falla el cable.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-dividido",
+      "text": "<warm> {radio}Es como dos personas que se turnan en un mostrador y se hablan por radio. Si la radio se calla, ¿se ha ido tu compañera, o solo faltan pilas?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-dividido",
+      "text": "<serious> {split}El B decide que ha caído y se queda con la dirección. Pero el A no la ha soltado, y ahora atienden los dos. {name}Es el cerebro dividido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-dividido",
+      "text": "<engaging> {symptom}¿Qué se nota? Que va a ratos. Hay conexiones que se cortan sin motivo. Y si miras los dos servidores, cada uno dice que es el activo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-dividido",
+      "text": "<firm> {dont}No esperes a que se pase solo, porque los dos están escribiendo en los mismos datos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-07",
+      "scene": "s07-dividido",
+      "text": "<confident> {one}Primero, que quede solo uno. Eliges cuál, paras el programa en el otro y te aseguras de que no vuelve a arrancar.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Cerebro dividido: primero, que quede solo uno",
+        "at": "one",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-08",
+      "scene": "s07-dividido",
+      "text": "<steady> {repair}Luego reparas el latido y revisas qué se ha escrito.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-quorum",
+      "text": "<clear> {vote}Para que no se repita, el B no puede decidir solo cuando deja de oír al A. Una forma de evitarlo es contar votos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-quorum",
+      "text": "<steady> {quorum}Cada servidor tiene uno. Solo puede atender quien junte más de la mitad. Eso es el quórum.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-quorum",
+      "text": "<thoughtful> {tie}Con dos votos no alcanza. Si dejan de verse, cada uno tiene el suyo, y uno de dos no es más de la mitad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-quorum",
+      "text": "<engaging> {witness}Por eso se añade un tercer voto, el testigo. Puede ser una carpeta compartida en otro equipo, un disco o algo en la nube. Vota, pero no atiende a nadie.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Quórum: más de la mitad. Con dos, añade un testigo",
+        "at": "witness",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-quorum",
+      "text": "<confident> {count}Si se cae el A, el B junta su voto y el del testigo. Dos de tres, y sigue.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-quorum",
+      "text": "<firm> {cut}Y si solo se corta el latido, el testigo da su voto a uno de los dos. El otro, aunque esté sano, no puede atender.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-07",
+      "scene": "s08-quorum",
+      "text": "<calm> {consorcio}En Arcedo hay otra pareja activo-pasivo con latido, los balanceadores, que mandan cada visita a un servidor. {vendor}Cómo evitan atender los dos a la vez depende de su fabricante. {paths}Y en cualquier pareja conviene que el latido tenga dos caminos distintos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p3",
+      "text": "<intrigued> {q3}En el hospital ponen el testigo en el armario del A, porque había sitio. Una noche, ese armario se queda sin luz. El B está en otra sala, esperando, y no le pasa nada. ¿Qué hace?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Balanceo",
+        "scenario": "Ejemplo: tres votos, los de A, B y un testigo. A y el testigo están en el mismo armario, que se queda sin luz de golpe. B, en otra sala, espera sano.",
+        "q": "Con quórum de mayoría sobre esos tres votos, ¿qué hace B?",
+        "options": [
+          "Toma el relevo, porque A ha caído y él está sano",
+          "Toma el relevo con su voto y el del testigo",
+          "Atiende hasta que vuelva la luz y se pueda votar",
+          "No atiende, porque un voto de tres no es mayoría"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Han caído dos votos a la vez, y a B solo le queda el suyo",
+        "trapWhy": "Estar sano no basta: con un voto de tres no tiene permiso para atender",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p3",
+      "text": "<confident> {ok-3}No atiende. Han caído dos votos a la vez, y con uno de tres no tiene mayoría.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p3",
+      "text": "<firm> {trap-3}Está sano, sí. Pero desde su sala no distingue un apagón de un cable cortado. {rule-c}El testigo va donde no pueda caer junto con ninguno de los dos.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "El testigo, donde no caiga con ninguno de los dos",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-probar",
+      "text": "<clear> {untested}Volvamos a la primera noche. El relevo funcionó, y aun así urgencias se quedó sin etiquetas. Nadie lo había probado antes.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-probar",
+      "text": "<steady> {window}Un relevo se prueba a propósito. Eliges una hora tranquila, avisas al laboratorio y dejas escrito cómo volver atrás. {time}Haces un análisis entero, apuntas cuánto tarda y lo repites al volver al A.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-probar",
+      "text": "<calm> {ens}Si la disponibilidad es de nivel alto, el Esquema Nacional de Seguridad pide probar periódicamente el plan de continuidad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-p4",
+      "text": "<curious> {q4}Una tarde, alguien borra por error los análisis de ayer. El A y el B funcionan, y el relevo se probó hace una semana. ¿Cómo los recuperas?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Balanceo",
+        "scenario": "Ejemplo: A y B usan un almacenamiento común. Alguien borra por error los análisis de ayer. Los dos servidores funcionan, y el relevo está probado.",
+        "q": "¿Cómo se recuperan esos análisis?",
+        "options": [
+          "Con una copia de seguridad anterior al borrado",
+          "Pasando el servicio a B, que estaba en espera",
+          "Pasando el servicio a B y devolviéndolo después a A",
+          "Con el testigo, que guarda el estado anterior"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "El borrado ya está en los datos comunes; solo la copia los tiene como estaban",
+        "trapWhy": "B sustituye a A si se cae, pero trabaja con los mismos datos, ya borrados",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-p4",
+      "text": "<confident> {ok-4}Con una copia de seguridad hecha antes del borrado. Es la única que los tiene como estaban.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-p4",
+      "text": "<firm> {trap-4}El B te cubre si falla el A, pero usa los mismos datos, y ahí ya no están. {rule-d}Tener dos servidores no te libra de hacer copias, ni de probarlas.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Un relevo no sustituye a la copia de seguridad",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-cierre",
+      "text": "<cheerful> {recap}Otra noche vuelve a caerse el A. Esta vez el B atiende, las etiquetas salen y la avería puede esperar a mañana.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-1}Si el latido se calla, algo falla, pero no sabes qué. {rule-2}Nunca deben atender los dos a la vez. {rule-3}Por eso manda quien junta más de la mitad de los votos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<warm> {rule-4}Y el relevo se prueba antes de necesitarlo, la ida y la vuelta. {phrase}Con tener dos equipos no basta, y las copias siguen haciendo falta. {next}Las cuentas de la disponibilidad van en otro vídeo, {endcard}y las preguntas, en la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

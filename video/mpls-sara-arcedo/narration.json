@@ -13,89 +13,87 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
-    "clash": "glitch",
-    "rd": "ding",
+    "dead": "error",
+    "store": "lock",
+    "found": "alarm",
     "swap": "whoosh",
-    "wall": "error",
-    "gate": "lock"
+    "works": "ding"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {sites}El Consorcio de Arcedo une sus sedes por la red de un operador. {others}Por ella viajan otros clientes, quizá con sus mismas direcciones.",
+      "text": "<curious> {dead}Supón que el Consorcio de Arcedo estrena una cuarta oficina. La línea del operador está encendida, pero desde la sede no se llega.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Hoy abrimos la caja del operador. {promise}Qué papel tiene cada equipo, cómo no se mezclan los clientes y qué es la Red SARA.",
+      "text": "<confident> {title}¿Llamas al operador, o el fallo es tuyo? {promise}Para saberlo hay que ver hasta dónde llega lo tuyo y cómo se separan los clientes. Y después, cómo viaja un paquete por dentro.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-papeles",
-      "text": "<clear> {roles}Dentro de esa red hay tres papeles. {ce}En cada sede, el encaminador del Consorcio es el CE, el borde del cliente.",
-      "pauseAfterMs": 250
+      "text": "<clear> {own}Empieza por lo que puedes tocar. El encaminador de la oficina es del cliente, o sea, del Consorcio. {ce}La norma lo llama CE, el borde del cliente.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
       "scene": "s02-papeles",
-      "text": "<steady> {pe}Se conecta a un encaminador del operador, el PE, que es el borde del proveedor. {p}Y por el interior van los P, que no tocan a ningún cliente.",
+      "text": "<steady> {pe}Al otro extremo de la línea está el PE, el borde del operador. {p}Y por dentro de su red hay más encaminadores, los P, que no se conectan con ningún cliente.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
       "scene": "s02-papeles",
-      "text": "<warm> {train}Es como mandar mercancía por tren. Tú solo tratas con la terminal de tu ciudad. Y en las estaciones del camino nadie sabe de quién es cada contenedor.",
+      "text": "<engaging> {peer}Tu encaminador y el PE se cuentan las redes que conocen. El tuyo le dice cuál hay en la oficina. El PE le dice cuáles hay en las otras sedes.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-papeles",
-      "text": "<engaging> {peer}Así que el CE habla de rutas con su PE, no con los encaminadores de las otras sedes.",
-      "pauseAfterMs": 250
+      "text": "<warm> {few}Con los encaminadores de las otras sedes, el tuyo no habla de rutas. Por eso, abrir una oficina no obliga a montar un túnel con cada una de las otras.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
       "scene": "s02-papeles",
-      "text": "<thoughtful> {nooverlay}En esta VPN no hay túneles entre sedes que mantener. La propia norma dice que no es una red superpuesta.",
+      "text": "<thoughtful> {how}Tu encaminador y el PE se pueden contar las redes con un protocolo, como BGP. Si algo cambia, avisa él solo. {static}La otra opción es escribir las rutas a mano en cada extremo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
       "scene": "s02-papeles",
-      "text": "<firm> {pblind}Y los P no guardan nada de ninguna VPN. Solo reenvían.",
+      "text": "<firm> {check}Así que entra primero en tu encaminador. Si la línea está caída, revisa el cable y avisa al operador. Si está activa, mira si le cuentas al PE la red de la oficina. Eso sí es cosa tuya.",
       "pauseAfterMs": 400,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "CE del cliente, PE y P del operador. El P no sabe de VPN",
-        "at": "pblind",
+        "text": "El CE es del cliente. El PE y los P, del operador",
+        "at": "check",
         "holdSec": 5
       }
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Empezamos por los papeles. En una oficina, entre su encaminador y el PE, hay un conmutador de capa dos que solo une los dos equipos. ¿Qué papel tiene ese conmutador?",
+      "text": "<intrigued> {q1}Un caso de otra empresa. El operador tiene escritas a mano las rutas hacia una delegación. Allí estrenan una red más, y desde la central no se llega a ella. ¿Qué falta?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
         "objective": "Infraestructuras",
-        "scenario": "Supuesto: en una oficina del Consorcio, entre su encaminador y el PE del operador, hay un conmutador de capa 2 que solo une los dos equipos.",
-        "q": "Según la RFC 4364, ¿qué papel tiene ese conmutador?",
+        "scenario": "En otra empresa, el PE lleva escritas a mano las rutas hacia una delegación. Allí estrenan otra red. Todo lo demás funciona, pero a esa red no se llega.",
+        "q": "¿Qué falta para llegar a la red nueva desde la central?",
         "options": [
-          "Es el CE, porque está en la oficina del cliente",
-          "Es un PE, porque une la oficina con el operador",
-          "Ninguno: el CE sigue siendo el encaminador de la oficina",
-          "Es un P, porque solo reenvía y no guarda rutas"
+          "Nada: el PE la aprenderá en cuanto vea pasar tráfico",
+          "Que el operador añada esa red a las rutas de su PE",
+          "Un túnel desde la central hasta la delegación",
+          "Una dirección pública para la red nueva"
         ],
-        "answer": 2,
+        "answer": 1,
         "trap": 0,
-        "why": "La RFC 4364 dice que un conmutador de capa 2 entre el CE y el PE no es un CE",
-        "trapWhy": "Estar en la oficina no basta: el CE es el encaminador que habla con el PE",
+        "why": "Con rutas estáticas, el PE solo conoce las redes que alguien le ha escrito",
+        "trapWhy": "Aprender mirando el tráfico es de los conmutadores, y aprenden direcciones MAC",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -104,17 +102,17 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Ninguno de los tres. El CE sigue siendo el encaminador de la oficina, que es quien habla de rutas con el PE.",
+      "text": "<confident> {ok-1}Que el operador añada esa red en su PE. Allí las rutas se escriben a mano, y esta no la ha escrito nadie.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Estar en la oficina no basta. {rule-a}La norma lo dice claro, un conmutador de capa dos en medio no es un CE.",
+      "text": "<firm> {trap-1}El PE no la descubre viendo pasar el tráfico. Así aprende un conmutador, que es otra cosa. {rule-a}Con rutas a mano, cada red nueva hay que pedirla.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "Un conmutador de capa 2 entre CE y PE no es un CE",
+        "text": "Rutas estáticas en el PE: cada red nueva se pide",
         "at": "rule-a",
         "holdSec": 4
       }
@@ -122,71 +120,59 @@
     {
       "id": "s04-01",
       "scene": "s04-vrf",
-      "text": "<clear> {client2}Ahora, imagina que otro cliente usa justo las mismas direcciones privadas. Puede pasar, el estándar lo permite.",
-      "pauseAfterMs": 250
+      "text": "<clear> {call}Volvemos a la oficina nueva. Tu lado está bien, así que llamas al operador. {table}Te atiende una técnica, y abre la tabla de rutas del Consorcio.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
       "scene": "s04-vrf",
-      "text": "<steady> {vrf}Para no mezclarlos, cada PE tiene una tabla aparte por cliente, una VRF.",
-      "pauseAfterMs": 250
+      "text": "<thoughtful> {many}¿Por qué tenéis una tabla propia? Porque en ese PE hay más clientes. {same}Y dos de ellos pueden usar las mismas direcciones privadas, sin saberlo.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
       "scene": "s04-vrf",
-      "text": "<warm> {bound}El circuito del Consorcio está atado a la suya, y lo que entra por él solo se busca ahí. {platform}En la terminal del tren, es un andén para cada cliente.",
+      "text": "<warm> {store}Piensa en un guardamuebles. Cada cliente alquila su trastero, y dentro numera las cajas como quiere. Habrá muchas cajas con el número uno, pero cada una está detrás de su puerta.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
       "scene": "s04-vrf",
-      "text": "<thoughtful> {clash}El lío llega cuando los PE se cuentan sus rutas por BGP. Dos rutas a la misma red, de dos clientes, chocarían.",
-      "pauseAfterMs": 250
+      "text": "<steady> {vrf}En el PE, el trastero es la VRF, una tabla de rutas aparte para cada cliente. {bound}Y cada línea que llega al PE está atada a una de esas tablas.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
       "scene": "s04-vrf",
-      "text": "<confident> {rd}Así que delante de cada ruta se pone un número de ocho bytes, el RD, o distinguidor de ruta. {unique}Con él, la misma red ya son dos rutas.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s04-06",
-      "scene": "s04-vrf",
-      "text": "<engaging> {rt}Pero el RD no dice a qué VRF va la ruta. Eso lo decide otra marca, el Route Target.",
-      "pauseAfterMs": 300,
+      "text": "<engaging> {lookup}Si un paquete entra por la línea de tu oficina, el PE busca el destino en vuestra tabla. Las de los demás, ni las abre. Así tenéis una red privada dentro de la del operador, una VPN.",
+      "pauseAfterMs": 400,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "El RD hace única la ruta. El Route Target elige la VRF",
-        "at": "rt",
+        "text": "El circuito de acceso decide la VRF del paquete",
+        "at": "lookup",
         "holdSec": 5
       }
     },
     {
-      "id": "s04-07",
-      "scene": "s04-vrf",
-      "text": "<steady> {export}Cada VRF pone sus marcas en lo que anuncia, los Route Targets de exportación. {import}Y solo recoge las rutas que traigan alguna de sus marcas de importación.",
-      "pauseAfterMs": 400
-    },
-    {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Pongámoslo a prueba. Al PE llega, por el circuito del Consorcio, un paquete hacia la sede, y el otro cliente tiene esas mismas direcciones. ¿Dónde busca el PE ese destino?",
+      "text": "<curious> {q2}Todo depende de atar bien la línea. Supón que el operador se equivoca, y ata la de la oficina nueva a la tabla de otro cliente. ¿Qué pasa?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Infraestructuras",
-        "scenario": "PE1 da servicio al Consorcio y a otro cliente con las mismas direcciones privadas. Por el circuito de acceso del Consorcio entra un paquete hacia la sede.",
-        "q": "¿En qué tabla busca PE1 el destino de ese paquete?",
+        "scenario": "Supuesto: al dar de alta la oficina nueva del Consorcio, el operador asocia su circuito de acceso a la VRF de otro cliente.",
+        "q": "¿Qué pasa con la oficina nueva?",
         "options": [
-          "En la tabla por defecto del PE, la de la red del operador",
-          "En la VRF del Consorcio, porque ese circuito está asociado a ella",
-          "En la VRF que indica el RD que trae el paquete",
-          "En todas sus VRF, hasta dar con una ruta al destino"
+          "Nada: el PE reconoce al Consorcio por sus direcciones",
+          "Que une la red del Consorcio con la de ese cliente",
+          "Que queda en la red de ese cliente, no en la del Consorcio",
+          "Nada: los P la devuelven a la VRF que le toca"
         ],
-        "answer": 1,
-        "trap": 2,
-        "why": "Cada circuito de acceso está asociado a una VRF, y lo que entra por él se busca en ella",
-        "trapWhy": "El paquete llega del CE sin RD: ese número solo va en las rutas que se pasan los PE",
+        "answer": 2,
+        "trap": 0,
+        "why": "La VRF la decide el circuito, y este está asociado a la de otro cliente",
+        "trapWhy": "Dos clientes pueden usar las mismas direcciones: el PE no se guía por ellas",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -195,77 +181,83 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}En la VRF del Consorcio. El circuito por el que entra ya dice de quién es.",
+      "text": "<confident> {ok-2}Que la oficina queda en la red de ese otro cliente, y fuera de la del Consorcio.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Cuidado con el RD, que el paquete no lo lleva. Solo viaja en las rutas entre PE. {rule-b}Lo que entra por un circuito, se busca en su VRF.",
-      "pauseAfterMs": 1700,
-      "exam": {
-        "objective": "Infraestructuras",
-        "text": "El circuito de acceso decide la VRF del paquete",
-        "at": "rule-b",
-        "holdSec": 4
-      }
+      "text": "<firm> {trap-2}El PE no reconoce a nadie por sus direcciones. Se fía de la línea por la que entra el paquete. {rule-b}Por eso, en un alta, comprueba que llegas a lo tuyo, y también que no llegas a nada ajeno.",
+      "pauseAfterMs": 1400
     },
     {
       "id": "s06-01",
-      "scene": "s06-etiquetas",
-      "text": "<clear> {trip}Sigamos al paquete por dentro. El PE de entrada ya lo ha buscado en la VRF del Consorcio. {two}Ahora le pone dos etiquetas, una encima de otra.",
-      "pauseAfterMs": 250
+      "scene": "s06-marcas",
+      "text": "<clear> {tied}En nuestro caso, la línea está bien atada, y el PE de la oficina conoce la red nueva. {missing}Pero en el PE de la sede, vuestra tabla no la tiene.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
-      "scene": "s06-etiquetas",
-      "text": "<steady> {inner}La de dentro la eligió el PE de salida cuando anunció la ruta. Le dice a qué VRF va el paquete, y no cambia en todo el viaje.",
+      "scene": "s06-marcas",
+      "text": "<steady> {bgp}Los PE se pasan las rutas unos a otros por BGP. {clash}Y ahí viajan juntas las de muchos clientes, con direcciones que se pueden repetir.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
-      "scene": "s06-etiquetas",
-      "text": "<engaging> {outer}La de fuera lleva el paquete por la red del operador hasta el PE de salida. {swap}Y esa sí cambia, en cada salto.",
+      "scene": "s06-marcas",
+      "text": "<warm> {inventory}Es como si el guardamuebles hiciera un inventario de todos los trasteros. Saldría varias veces la caja uno. Para no confundirlas, delante se escribe otro número, distinto en cada trastero.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
-      "scene": "s06-etiquetas",
-      "text": "<warm> {wagon}Vuelve a la terminal. Tu contenedor lleva fuera una hoja de ruta, que cambian en cada estación. Y dentro, el andén al que va.",
+      "scene": "s06-marcas",
+      "text": "<engaging> {rd}En las rutas, ese número de delante es el RD, el distinguidor de ruta. {only}Evita que se confundan dos rutas iguales, y nada más. No decide en qué tabla entran.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-05",
-      "scene": "s06-etiquetas",
-      "text": "<thoughtful> {ponly}Por eso al P le basta con mirar la de fuera.",
-      "pauseAfterMs": 250
+      "scene": "s06-marcas",
+      "text": "<thoughtful> {rt}Eso lo decide una marca que viaja con la ruta, el route target. {list}Cada tabla marca las rutas que anuncia, y tiene una lista con las marcas que acepta. Si la marca no está en la lista, la ruta no entra.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "El RD hace única la ruta. El Route Target, dónde entra",
+        "at": "rt",
+        "holdSec": 5
+      }
     },
     {
       "id": "s06-06",
-      "scene": "s06-etiquetas",
-      "text": "<confident> {php}Hay además un atajo. El último P del camino quita la etiqueta de fuera y le entrega el paquete al PE de salida.",
+      "scene": "s06-marcas",
+      "text": "<serious> {found}Y ahí está el fallo. Las rutas de la oficina nueva salen con una marca que la tabla de la sede no acepta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-07",
+      "scene": "s06-marcas",
+      "text": "<calm> {fix}La técnica corrige la marca de salida. Ahora la sede ya tiene la ruta hacia la oficina.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Ahora, una de etiquetas, en otra red. Por el camino hay dos P. El primero cambia la de fuera, y el segundo aplica ese atajo. ¿Qué le llega al PE de salida?",
+      "text": "<intrigued> {q3}Pero falta la mitad. La tabla de la oficina todavía no acepta las rutas de la sede. Haces un ping a la sede, un mensaje de prueba que espera respuesta. ¿Dónde se pierde?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Infraestructuras",
-        "scenario": "En otra red, PE-A envía a PE-B con la exterior 210 y la interior 35. P1 cambia la 210 por la 480. P2, el último antes de PE-B, aplica penultimate hop popping.",
-        "q": "¿Qué etiquetas le llegan a PE-B?",
+        "scenario": "Supuesto: la VRF de la sede ya tiene la ruta de la oficina, pero la de la oficina no tiene la de la sede. El CE de la oficina se lo manda todo a su PE.",
+        "q": "Haces un ping desde la oficina a la sede. ¿Dónde se pierde?",
         "options": [
-          "La 480 encima de la 35, como las dejó P1",
-          "La 210 encima de la 35, como las puso PE-A",
-          "Ninguna, solo el paquete IP del cliente",
-          "Solo la 35, la etiqueta de la VPN"
+          "En el PE de la oficina, que no tiene la ruta en esa VRF",
+          "En el PE de la sede, que no sabe cómo volver",
+          "En un P, que no conoce las redes del cliente",
+          "En el CE de la sede, que no acepta un origen nuevo"
         ],
-        "answer": 3,
-        "trap": 0,
-        "why": "P2 quita la exterior y deja la interior, que dice a PE-B en qué VRF buscar",
-        "trapWhy": "Así llegaría sin el atajo. Con él, la exterior se queda en P2",
+        "answer": 0,
+        "trap": 1,
+        "why": "El primer PE busca la sede en la VRF de la oficina y no la encuentra",
+        "trapWhy": "La vuelta sí la sabe: la VRF de la sede ya tiene la ruta de la oficina",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -274,89 +266,83 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Solo la de dentro, la de la VPN. El segundo P quita la de fuera, y la de dentro llega intacta.",
+      "text": "<confident> {ok-3}En el PE de la oficina, nada más salir. Busca la sede en esa tabla, no la encuentra, y ahí se acaba el viaje.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Quedarte con las dos que dejó el primer P engaña, porque así llegarían sin el atajo. {rule-c}La de fuera es del camino, y la de dentro, del destino.",
+      "text": "<firm> {trap-3}El PE de la sede sí sabría devolver la respuesta, porque esa ruta ya la tiene. {rule-c}Para que un ping conteste hacen falta las dos rutas, la de ida y la de vuelta.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "Etiqueta interior: la VRF. Exterior: el camino al PE",
+        "text": "Para que haya respuesta: ruta de ida y ruta de vuelta",
         "at": "rule-c",
         "holdSec": 4
       }
     },
     {
       "id": "s08-01",
-      "scene": "s08-capa2",
-      "text": "<clear> {ip}Hasta aquí, el operador une redes IP, y entre ellas encamina.",
-      "pauseAfterMs": 250
+      "scene": "s08-etiquetas",
+      "text": "<cheerful> {works}La técnica completa la lista de la oficina, y el ping contesta. {trip}Vamos a seguir un paquete por dentro. La red del operador es MPLS, o sea, lleva los paquetes mirando unas etiquetas.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s08-02",
-      "scene": "s08-capa2",
-      "text": "<curious> {samelan}Pero a veces se quiere que dos centros compartan la misma red local, como si colgaran del mismo conmutador. {vm}Por ejemplo, para mover una máquina virtual sin cambiarle la dirección.",
+      "scene": "s08-etiquetas",
+      "text": "<warm> {truck}Imagina un mueble que va en camión a otro guardamuebles. Lleva dos notas. La de fuera dice adónde sigue el camión, y la cambian en cada parada. La de dentro dice en qué trastero se deja.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
-      "scene": "s08-capa2",
-      "text": "<steady> {vpls}Para eso están las VPN de capa dos. La clásica es VPLS. El operador hace de conmutador gigante, y aprende las MAC mirando el tráfico.",
+      "scene": "s08-etiquetas",
+      "text": "<steady> {two}El paquete también lleva dos etiquetas, y se las pone el PE al entrar. {outer}La de fuera sirve para llegar hasta el PE de la sede. {swap}Los P la leen, la cambian por otra y pasan el paquete al siguiente.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
-      "scene": "s08-capa2",
-      "text": "<thoughtful> {split}Une sus PE en malla completa, con una regla para no formar bucles. Lo que llega por un enlace de la malla no vuelve a salir por otro enlace de la malla. Es el split horizon.",
+      "scene": "s08-etiquetas",
+      "text": "<engaging> {inner}La de dentro dice en qué tabla hay que buscar, y no cambia por el camino. La eligió el propio PE de la sede cuando anunció la ruta.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-05",
-      "scene": "s08-capa2",
-      "text": "<engaging> {evpn}La más moderna es EVPN, que aprende las MAC por BGP, en el plano de control. {active}Y deja que una sede se una a dos PE que reenvían a la vez.",
+      "scene": "s08-etiquetas",
+      "text": "<thoughtful> {pblind}Los P no miran esa etiqueta. Por eso no saben nada de la oficina nueva, ni falta que les hace.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "EVPN aprende las MAC por BGP. VPLS, mirando el tráfico",
-        "at": "evpn",
+        "text": "Etiqueta exterior: hasta el PE. Interior: la VRF",
+        "at": "pblind",
         "holdSec": 5
       }
     },
     {
       "id": "s08-06",
-      "scene": "s08-capa2",
-      "text": "<warm> {wall}Ahora, el precio. Imagina una planta diáfana, donde una pregunta en voz alta la oye todo el mundo. Extender la capa dos es tirar la pared entre dos edificios así.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s08-07",
-      "scene": "s08-capa2",
-      "text": "<concerned> {flood}Las difusiones de uno llegan al otro, y los efectos de un bucle, también. {need}Así que antes, mira si de verdad hace falta.",
+      "scene": "s08-etiquetas",
+      "text": "<clear> {php}Y hay un atajo. El último P puede quitar la de fuera, porque al PE de la sede le basta con la de dentro.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<curious> {q4}Esta pasa en otra empresa. Dos sedes comparten la misma red local con el VPLS de su operador. En una, un cable mal puesto forma un bucle, y las difusiones se disparan. ¿Qué nota la otra sede?",
+      "text": "<curious> {q4}La oficina ya trabaja, y sale otra duda. Una aplicación interna va sin cifrar, y no quieres que la pueda leer ni el operador. ¿Qué lo consigue?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Infraestructuras",
-        "scenario": "En otra red, dos sedes comparten la misma LAN con un servicio VPLS del operador. En una, un cable mal puesto forma un bucle y la difusión se dispara.",
-        "q": "¿Qué le pasa a la otra sede?",
+        "scenario": "Supuesto: una aplicación interna viaja sin cifrar por la VPN MPLS. Se quiere que ni siquiera el operador pueda leer su contenido.",
+        "q": "¿Qué lo consigue?",
         "options": [
-          "Le llega también esa difusión: las dos son un solo dominio",
-          "Nada, porque split horizon impide que la difusión cruce entre PE",
-          "Nada, porque el operador encamina por IP entre las sedes",
-          "Solo le llega si las dos sedes cuelgan del mismo PE"
+          "Nada más: la VRF ya impide que la lea nadie",
+          "Un RD que no use ningún otro cliente",
+          "Que el último P quite la etiqueta exterior",
+          "Cifrarla antes de entregarla, por ejemplo con IPsec"
         ],
-        "answer": 0,
-        "trap": 1,
-        "why": "VPLS crea un único dominio de difusión entre los sitios que une",
-        "trapWhy": "Split horizon evita bucles en la malla, no que la difusión llegue a las otras sedes",
+        "answer": 3,
+        "trap": 0,
+        "why": "La VPN de la RFC 4364 no cifra por sí misma: el cifrado se añade aparte",
+        "trapWhy": "La VRF separa a unos clientes de otros, pero no oculta nada al operador",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
@@ -365,128 +351,43 @@
     {
       "id": "s09-02",
       "scene": "s09-p4",
-      "text": "<confident> {ok-4}Le llega también. Con VPLS, las dos sedes son un solo dominio de difusión. Lo que se inunda en una, se inunda en la otra.",
+      "text": "<confident> {ok-4}Cifrarla antes de entregársela al operador. Por ejemplo, con IPsec entre las sedes.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}El split horizon tienta, pero solo evita bucles dentro de la malla. No frena lo que entra desde una sede. {rule-d}Con capa dos, la avería de una sede viaja.",
+      "text": "<firm> {trap-4}La tabla aparte te separa de los demás clientes. Pero los paquetes los lleva el operador, y si van en claro, puede leerlos. {rule-d}Esta VPN separa, pero no cifra por sí sola.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "Capa 2 entre sedes: un solo dominio de difusión",
+        "text": "La VPN MPLS separa a los clientes, pero no cifra",
         "at": "rule-d",
         "holdSec": 4
       }
     },
     {
       "id": "s10-01",
-      "scene": "s10-sara",
-      "text": "<clear> {between}Hasta ahora, cómo une el Consorcio sus sedes. Pero las administraciones también hablan entre ellas, y con las instituciones europeas.",
-      "pauseAfterMs": 250
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}La cuarta oficina ya funciona. {rule-1}Tu encaminador lo revisas tú. La línea y lo que hay detrás, el operador.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s10-02",
-      "scene": "s10-sara",
-      "text": "<confident> {art13}Está en el artículo trece del Real Decreto cuatro de dos mil diez. Usarán preferentemente la red de comunicaciones de las administraciones. {sara}Y esa red la presta la Red SARA.",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}Cada línea va atada a la tabla de su cliente. El RD distingue las rutas, y el route target decide en qué tabla entran.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-03",
-      "scene": "s10-sara",
-      "text": "<steady> {nti}Cómo se entra lo fija una norma técnica de dos mil once. {pas}Los ministerios y las comunidades autónomas, entre otros, son proveedores de acceso.",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-3}Por el camino, la etiqueta de fuera lleva hasta el PE, y la de dentro señala la tabla. {rule-4}Y si algo es confidencial, lo cifras tú.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-04",
-      "scene": "s10-sara",
-      "text": "<warm> {gate}Cada proveedor tiene su portería, el área de conexión. Es el único punto por donde habla con las demás administraciones, entre una barrera de seguridad exterior y otra interior.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-05",
-      "scene": "s10-sara",
-      "text": "<thoughtful> {local}Una entidad local no tiene portería propia. Entra por la de su comunidad autónoma, y a ella le pide la conexión.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "Infraestructuras",
-        "text": "Entidad local: a la Red SARA por su comunidad autónoma",
-        "at": "local",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s10-06",
-      "scene": "s10-sara",
-      "text": "<engaging> {cons}Si el Consorcio se tratara como entidad local, llegaría así, por su comunidad, y no por su operador. {tworeds}O sea, la red MPLS une sus sedes, y la Red SARA, administraciones distintas.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}La quinta sale de esa norma técnica. Dentro del área de conexión, la barrera exterior habla con las demás sedes a través de la red del operador. ¿Cómo viaja ese tráfico?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo",
-        "objective": "Infraestructuras",
-        "scenario": "Según la NTI de requisitos de conexión, el área de conexión de cada Proveedor de Acceso es su punto único con las demás administraciones.",
-        "q": "¿Cómo va el tráfico de esa área que pasa por la red del operador?",
-        "options": [
-          "En claro, porque esa red solo la usan administraciones",
-          "Cifrado en túneles, que levanta el subsistema de seguridad externo",
-          "Cifrado solo cuando sale hacia las instituciones europeas",
-          "En claro, y cada aplicación decide si cifra lo suyo"
-        ],
-        "answer": 1,
-        "trap": 0,
-        "why": "El subsistema externo levanta una VPN con las demás sedes: todo va cifrado en túneles",
-        "trapWhy": "Que la red sea solo de administraciones no la cifra: la NTI pide túneles igual",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
-    },
-    {
-      "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}Cifrado en túneles. La barrera exterior levanta una VPN con las demás sedes, y todo lo que pasa por el operador va dentro.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}Parece lógico que, si la red es solo de administraciones, no haga falta cifrar. {rule-e}Pero que la red sea solo de administraciones no la hace cifrada.",
-      "pauseAfterMs": 2300
-    },
-    {
-      "id": "s12-01",
-      "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Vamos atando cabos. {rule-1}El CE es del cliente, el PE y el P, del operador, y el P no sabe de VPN.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-02",
-      "scene": "s12-cierre",
-      "text": "<clear> {rule-2}La VRF separa a los clientes, el RD hace únicas sus rutas y el Route Target decide adónde van.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-cierre",
-      "text": "<calm> {rule-3}La etiqueta de dentro dice la VRF, y la de fuera, el camino.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-04",
-      "scene": "s12-cierre",
-      "text": "<steady> {rule-4}Extender la capa dos junta también las difusiones. {rule-5}Y a la Red SARA, una entidad local entra por su comunidad autónoma.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-05",
-      "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Muchas trampas de este tema se deshacen separando rutas de paquetes. {next}Te quedan {endcard}las preguntas de la lección.",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Si dos sedes no se ven, puede que falte una sola ruta, la de ida o la de vuelta. {next}En el segundo vídeo, la misma red local en dos centros, y la red de las administraciones. {endcard}El cuestionario de la lección cubre las dos partes.",
       "pauseAfterMs": 250
     }
   ]

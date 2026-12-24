@@ -13,505 +13,412 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
+    "call": "alarm",
     "poll": "ping2",
     "wrap": "glitch",
-    "drop": "error",
-    "down": "alarm",
-    "tls": "lock",
-    "export": "mail"
+    "gap": "error",
+    "ask": "mail",
+    "priv": "lock"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {cpd}Hay un servidor en el CPD del Consorcio de Arcedo que no atiende a nadie. {listen}Se pasa el día escuchando a la red.",
+      "text": "<curious> {call}Son las nueve y cuarto, y llaman de una oficina de Arcedo. Todo va lentísimo, y nadie sabe decir desde cuándo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Le llegan tres cosas, y cada una contesta una pregunta distinta. {promise}Cuánto tráfico pasa por cada equipo, qué le ha ocurrido y quién habla con quién.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s01-03",
-      "scene": "s01-hook",
-      "text": "<engaging> {doubts}Y de paso, quién más puede preguntar, que no es poca cosa.",
+      "text": "<confident> {title}Puedes adivinar, o puedes preguntar a los propios equipos. {promise}Vamos a ver cómo se lee un contador, cómo avisa un equipo cuando algo falla y quién puede preguntarle.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
-      "scene": "s02-contadores",
-      "text": "<clear> {poll}Primero, el tráfico. Cada cinco minutos, el servidor pregunta a los equipos de red cómo están. {roles}Él hace de gestor, y en cada equipo le contesta un agente.",
+      "scene": "s02-gestor",
+      "text": "<clear> {poll}En el CPD hay un servidor que se dedica a eso. Cada cinco minutos pregunta a los equipos de red y apunta lo que le contestan.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
-      "scene": "s02-contadores",
-      "text": "<steady> {snmp}Esa conversación es SNMP. {catalog}Lo que se puede preguntar está en un catálogo, con un número para cada dato.",
+      "scene": "s02-gestor",
+      "text": "<steady> {roles}El que pregunta es el gestor. Dentro de cada equipo hay un pequeño programa que responde, el agente. {snmp}Y el protocolo con el que se entienden se llama SNMP.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
-      "scene": "s02-contadores",
-      "text": "<warm> {odo}El total de kilómetros de un coche no te dice a qué velocidad vas, sino cuánto llevas.",
+      "scene": "s02-gestor",
+      "text": "<engaging> {catalog}¿Qué se le puede preguntar? Lo que esté en su catálogo. Allí cada dato lleva un número, para que los dos hablen de lo mismo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
-      "scene": "s02-contadores",
-      "text": "<engaging> {twice}Para saber la velocidad, lo miras dos veces y divides lo recorrido entre el tiempo.",
+      "scene": "s02-gestor",
+      "text": "<warm> {items}Por ejemplo, si una conexión está levantada, cuánto tráfico ha contado o cuánto tiempo lleva el equipo en marcha.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
-      "scene": "s02-contadores",
-      "text": "<clear> {rate}Con el tráfico, igual. En una interfaz de la sede, dos lecturas separadas cinco minutos dan unos cincuenta megabits por segundo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-06",
-      "scene": "s02-contadores",
-      "text": "<thoughtful> {wrap}Y ojo, que un contador corto, al llegar al final, vuelve a empezar.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s02-07",
-      "scene": "s02-contadores",
-      "text": "<confident> {fast}El de treinta y dos bits, a un gigabit, da la vuelta en treinta y cuatro segundos. Y el servidor mira cada cinco minutos.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s02-08",
-      "scene": "s02-contadores",
-      "text": "<firm> {hc}Por eso, en los enlaces rápidos se lee el de sesenta y cuatro.",
+      "scene": "s02-gestor",
+      "text": "<thoughtful> {office}Así que, antes de mandar a nadie a la oficina, preguntas a su encaminador desde tu mesa. La línea está levantada. Falta saber si va llena.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
-      "scene": "s03-p1",
-      "text": "<intrigued> {q1}A ver qué lees tú. El servidor mira una sola vez el contador de sesenta y cuatro bits de una interfaz, y le sale un número enorme. ¿Qué le falta para saber el tráfico?",
+      "scene": "s03-contador",
+      "text": "<clear> {number}Le pides el contador de lo que entra por la línea, y sale una cifra de doce dígitos. ¿Es mucho o es poco? Con un solo número no se sabe.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-contador",
+      "text": "<warm> {odo}Pasa lo mismo con los kilómetros de un coche. El total te dice cuánto ha andado en su vida, no a qué velocidad va ahora.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-contador",
+      "text": "<steady> {twice}Para saber la velocidad, lo miras dos veces, restas y divides entre el tiempo. {sum}En la oficina, en cinco minutos han entrado tres mil millones de octetos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-contador",
+      "text": "<engaging> {bits}Un octeto son ocho bits, y la velocidad de una línea se da en bits. Si olvidas multiplicar por ocho, verás casi vacía una línea que no lo está.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-contador",
+      "text": "<confident> {rate}Con la cuenta bien hecha, salen ochenta megabits por segundo. Y la línea de la oficina es de cien.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Un contador no es velocidad: dos lecturas y el tiempo",
+        "at": "rate",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Ochenta de media en una línea de cien, y en la oficina siguen quejándose. ¿Qué puedes decir de esa línea?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "MON1 lee una sola vez ifHCInOctets de una interfaz de DIST1 y obtiene 918 273 645 512.",
-        "q": "¿Qué le falta para saber el tráfico de esa interfaz?",
+        "scenario": "Ejemplo: en una línea de 100 Mbit/s, dos lecturas separadas 5 minutos dan 80 Mbit/s de media. En la oficina siguen notando lentitud.",
+        "q": "¿Qué puedes decir de esa línea en esos 5 minutos?",
         "options": [
-          "Nada, ese número ya es el tráfico actual en octetos por segundo",
-          "Dividirlo por los 300 segundos que separan dos sondeos",
-          "Otra lectura más tarde, y dividir la diferencia por el tiempo",
-          "Pasarlo de centésimas de segundo a segundos, como sysUpTime"
+          "Que pudo estar llena a ratos: la media no lo enseña",
+          "Que siempre le quedaron, por lo menos, 20 Mbit/s libres",
+          "Que estuvo llena los cinco minutos",
+          "Que no es la causa: el fallo está en un servidor"
         ],
-        "answer": 2,
+        "answer": 0,
         "trap": 1,
-        "why": "Un contador acumula: se restan dos lecturas y se divide por el tiempo",
-        "trapWhy": "Ese número viene de mucho antes del último sondeo, no de cinco minutos",
+        "why": "4 minutos a 100 y uno a 0 también dan 80 Mbit/s de media",
+        "trapWhy": "20 Mbit/s libres es la media; en un momento concreto pudo no quedar nada",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
       }
     },
     {
-      "id": "s03-02",
-      "scene": "s03-p1",
-      "text": "<confident> {ok-1}Otra lectura. Con una sola no hay velocidad, solo lo que lleva contado.",
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Que pudo estar llena a ratos. Cuatro minutos a tope y uno sin tráfico también dan ochenta de media.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s03-03",
-      "scene": "s03-p1",
-      "text": "<firm> {trap-1}Dividirlo entre cinco minutos no sirve, porque ese número lleva sumando desde mucho antes. {rule-a}Dos lecturas, la resta y el tiempo.",
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Es fácil pensar que siempre quedaron veinte libres, pero eso también es una media. {rule-a}Si buscas picos, haz lecturas más seguidas durante un rato.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
-        "text": "Un contador no es velocidad: dos lecturas y el tiempo",
+        "text": "Una media de 5 minutos no enseña los picos",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
-      "id": "s04-01",
-      "scene": "s04-avisos",
-      "text": "<concerned> {drop}Pero si un enlace se cae justo después de una pregunta, no quieres esperar cinco minutos.",
+      "id": "s05-01",
+      "scene": "s05-vuelta",
+      "text": "<clear> {dense}Pides una lectura cada medio minuto, y ahí está. La línea se llena, afloja y se vuelve a llenar. {cause}Miras qué hay programado a esa hora. A las nueve, todos los puestos se descargan la misma actualización.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-02",
-      "scene": "s04-avisos",
-      "text": "<clear> {notify}Por eso el agente también avisa. {ports}Las preguntas le llegan al puerto ciento sesenta y uno, y sus avisos van al ciento sesenta y dos del servidor.",
+      "id": "s05-02",
+      "scene": "s05-vuelta",
+      "text": "<cheerful> {fix}Se reparte a lo largo de la mañana, y la oficina vuelve a trabajar con normalidad.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-03",
-      "scene": "s04-avisos",
-      "text": "<warm> {school}Son como las notas que manda un colegio. Unas son solo para que te enteres. Otras hay que devolverlas firmadas.",
+      "id": "s05-03",
+      "scene": "s05-vuelta",
+      "text": "<thoughtful> {wrap}Queda otra trampa. Las cifras de un contador son limitadas. Al llegar al final vuelve a empezar desde cero, como en un coche muy viejo.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-04",
-      "scene": "s04-avisos",
-      "text": "<steady> {note-a}Las primeras son los trap. El agente manda el aviso y se olvida. Si se pierde, no lo sabrá.",
+      "id": "s05-04",
+      "scene": "s05-vuelta",
+      "text": "<steady> {fast}Los hay de dos tamaños. El pequeño es de treinta y dos bits. Con una línea de cien megabits llena, da la vuelta en menos de seis minutos. Con una de un gigabit, en treinta y cuatro segundos.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-05",
-      "scene": "s04-avisos",
-      "text": "<engaging> {note-b}Las otras son los inform. El servidor contesta que le ha llegado. {retry}Así, si el aviso se pierde, el agente insiste.",
-      "pauseAfterMs": 300
+      "id": "s05-05",
+      "scene": "s05-vuelta",
+      "text": "<firm> {hc}Si preguntas cada cinco minutos, en esa última habrá dado varias vueltas sin que te enteres. Por eso, en las líneas rápidas se lee el grande, el de sesenta y cuatro bits.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Líneas rápidas: el contador de 64 bits, ifHCInOctets",
+        "at": "hc",
+        "holdSec": 5
+      }
     },
     {
-      "id": "s04-06",
-      "scene": "s04-avisos",
-      "text": "<thoughtful> {noguar}Ni con eso está garantizado, y lo dice la propia norma. {cons}El Consorcio usa inform, la nota que vuelve firmada.",
+      "id": "s05-06",
+      "scene": "s05-vuelta",
+      "text": "<engaging> {uptime}Y junto al contador, pide siempre otro dato, cuánto tiempo lleva el equipo en marcha. Ahora verás por qué.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<intrigued> {q2}Vamos a estropear algo. Imagina que un conmutador manda un inform y al servidor le llega bien. Lo que se pierde es la respuesta. ¿Qué hace el conmutador?",
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}En otro equipo, el contador de sesenta y cuatro bits iba por novecientos mil millones. Cinco minutos después marca dos mil millones, y el equipo dice que lleva tres minutos en marcha. ¿Qué ha pasado?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "Supuesto: DIST1 manda un inform a MON1. MON1 lo recibe y contesta, pero su Response se pierde por el camino.",
-        "q": "¿Qué hace DIST1 con ese aviso?",
+        "scenario": "Ejemplo: un contador de 64 bits marca 900 000 millones de octetos. A los 5 minutos, 2000 millones, y sysUpTime indica 3 minutos.",
+        "q": "¿Qué ha pasado entre las dos lecturas?",
         "options": [
-          "Lo da por entregado, porque MON1 ya lo tiene",
-          "Lo cambia por un trap, que no necesita respuesta",
-          "Lo guarda hasta que MON1 le pregunte en el siguiente sondeo",
-          "Lo manda otra vez, porque no le consta que haya llegado"
+          "El contador llegó a su máximo y dio la vuelta",
+          "La gestión del equipo se reinició",
+          "El tráfico de esa línea bajó de golpe",
+          "Salieron más octetos de los que entraron"
         ],
-        "answer": 3,
+        "answer": 1,
         "trap": 0,
-        "why": "Para DIST1, perder la respuesta y perder el aviso se ven igual: nadie contesta",
-        "trapWhy": "MON1 lo tiene, pero DIST1 solo puede saberlo por la respuesta",
+        "why": "sysUpTime marca 3 minutos, y entre las dos lecturas han pasado 5",
+        "trapWhy": "900 000 millones queda lejísimos del máximo de un contador de 64 bits",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}Lo manda otra vez. Desde su lado, aviso perdido o respuesta perdida, todo es silencio.",
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Que la gestión del equipo se reinició entre las dos lecturas. Lleva tres minutos en marcha, y la primera lectura es de hace cinco.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<firm> {trap-2}El servidor ya lo tiene, sí, pero el conmutador no puede verlo. {rule-b}La nota no ha vuelto firmada, así que va otra.",
-      "pauseAfterMs": 2300,
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}No es que haya dado la vuelta, porque estaba lejísimos de su máximo. {rule-b}Descarta ese tramo, cuenta desde la lectura nueva y averigua por qué se reinició.",
+      "pauseAfterMs": 1700
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-avisos",
+      "text": "<clear> {gap}Hasta aquí, siempre preguntamos nosotros. Pero si un enlace se cae justo después de una pregunta, tardarás casi cinco minutos en saberlo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-avisos",
+      "text": "<steady> {notify}Por eso, el agente también avisa por su cuenta. {ports}Las preguntas le llegan por el puerto ciento sesenta y uno. Y sus avisos van al ciento sesenta y dos del servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-avisos",
+      "text": "<warm> {school}Hay dos clases de aviso, como las notas que un colegio manda a casa. Unas son informativas. Otras hay que devolverlas firmadas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-avisos",
+      "text": "<thoughtful> {note-a}La informativa es el trap. El equipo lo manda y se olvida. Si se pierde por el camino, no se entera nadie.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-avisos",
+      "text": "<engaging> {note-b}La que se firma es el inform. El servidor contesta que lo ha recibido. Si la respuesta no llega, el equipo vuelve a mandar el aviso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-avisos",
+      "text": "<calm> {limits}Tampoco es infalible, porque los reintentos se acaban. {cons}Por eso el Consorcio usa inform y, además, sigue preguntando cada cinco minutos.",
+      "pauseAfterMs": 400,
       "exam": {
         "objective": "Servicios de red",
         "text": "Trap: sin confirmar. Inform: con respuesta, o se repite",
-        "at": "rule-b",
+        "at": "cons",
         "holdSec": 5
       }
     },
     {
-      "id": "s06-01",
-      "scene": "s06-seguridad",
-      "text": "<curious> {whoasks}Nos queda la puerta. El agente contesta, pero ¿a quién? {write}Porque por SNMP no solo se mira. También se cambia la configuración.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-02",
-      "scene": "s06-seguridad",
-      "text": "<clear> {community}Las versiones antiguas se fían de una palabra compartida. {name}La llaman comunidad.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-03",
-      "scene": "s06-seguridad",
-      "text": "<warm> {garage}Es como el código de un garaje de vecinos. Quien te vea teclearlo una vez, ya entra.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-04",
-      "scene": "s06-seguridad",
-      "text": "<firm> {plain}Pues esa palabra viaja en claro en cada mensaje. {rw}Con la de lectura, un intruso mira. Con la de escritura, toca.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-05",
-      "scene": "s06-seguridad",
-      "text": "<steady> {v3}La versión tres pone usuarios con claves propias, y tres niveles. {levels}El más bajo ni comprueba ni cifra.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-06",
-      "scene": "s06-seguridad",
-      "text": "<thoughtful> {auth}El de en medio comprueba quién escribe y que nadie ha tocado el mensaje, pero se puede leer. {priv}El más alto, además, lo cifra.",
-      "pauseAfterMs": 1500,
-      "exam": {
-        "objective": "Servicios de red",
-        "text": "SNMPv3: «auth» comprueba quién y «priv» cifra",
-        "at": "priv",
-        "holdSec": 4
-      }
-    },
-    {
-      "id": "s06-07",
-      "scene": "s06-seguridad",
-      "text": "<calm> {algos}Los algoritmos del primer diseño ya son antiguos. {newer}Para comprobar llegó [SHA-256|sha doscientos cincuenta y seis]. Y para cifrar, AES de ciento veintiocho bits.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Una mejora a medias, en otra red. Los conmutadores ya usan la versión tres cifrada, pero aún atienden a una antigua, con su comunidad. ¿Cómo queda la red?",
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}En la pantalla del servidor aparecen dos inform iguales. Son del mismo conmutador y del mismo enlace caído. Los dos apuntan el mismo tiempo en marcha. ¿Qué es lo más probable?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo",
         "objective": "Servicios de red",
-        "scenario": "En otra red, los conmutadores usan SNMPv3 con authPriv, pero siguen atendiendo también a SNMPv2c con la comunidad de siempre.",
-        "q": "¿Cómo queda el acceso por SNMP?",
+        "scenario": "Ejemplo: MON1 recibe dos informs de DIST1. Los dos dicen que ha caído el mismo enlace, y los dos llevan el mismo sysUpTime.",
+        "q": "¿Qué es lo más probable?",
         "options": [
-          "Protegido: la versión 3 cifra también los mensajes de la 2c",
-          "Protegido, si la comunidad es larga y difícil de adivinar",
-          "Abierto por la 2c, que no comprueba usuarios ni cifra nada",
-          "Cortado: un equipo no puede atender a dos versiones a la vez"
+          "Que el enlace se haya caído dos veces seguidas",
+          "Que el segundo avise de que el enlace ha vuelto",
+          "Que MON1 haya preguntado dos veces por ese enlace",
+          "Que sea una sola caída y DIST1 repitiera el aviso"
         ],
-        "answer": 2,
+        "answer": 3,
         "trap": 0,
-        "why": "Quien tenga la comunidad sigue entrando por la 2c, como si no hubiera versión 3",
-        "trapWhy": "authPriv protege los mensajes de la versión 3, no los de las demás",
+        "why": "A DIST1 no le llegó la respuesta de MON1, y volvió a mandar el mismo aviso",
+        "trapWhy": "Dos caídas distintas llevarían cada una su propio sysUpTime",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Abierta por la puerta vieja. A quien sepa el código del garaje le da igual la cerradura nueva.",
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Que sea una sola caída. Al conmutador no le llegó la respuesta del servidor, y mandó otra vez el mismo aviso.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}La versión tres cifra lo suyo, no lo que entra por la antigua. {rule-c}Por eso el Consorcio tiene apagadas las viejas.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "Servicios de red",
-        "text": "SNMPv3 no tapa la 2c: las versiones viejas se apagan",
-        "at": "rule-c",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s08-01",
-      "scene": "s08-syslog",
-      "text": "<clear> {events}Volvamos a lo que le llega al servidor. Lo segundo es qué ha ocurrido. Aquí él no pregunta nunca. {all}Cada equipo cuenta lo suyo en cuanto pasa, y no solo las averías.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s08-02",
-      "scene": "s08-syslog",
-      "text": "<warm> {logbook}Como el diario de a bordo de un barco, donde cada anotación lleva su hora y su gravedad. {send}Solo que aquí cada línea sale enseguida hacia el servidor.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s08-03",
-      "scene": "s08-syslog",
-      "text": "<steady> {syslog}Ese diario se llama syslog. {scale}La gravedad, que aquí llaman severidad, va del cero al siete.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-04",
-      "scene": "s08-syslog",
-      "text": "<firm> {order}Y el orden engaña. El cero es lo peor, una emergencia, y el siete, la depuración.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s08-05",
-      "scene": "s08-syslog",
-      "text": "<engaging> {down}La línea de una interfaz que pierde el enlace llega aquí como un tres, un error. {login}Un inicio de sesión correcto, como un seis, solo informativo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s08-06",
-      "scene": "s08-syslog",
-      "text": "<steady> {pri}La severidad viaja en un número, junto con la facilidad, que dice qué clase de programa manda el mensaje.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-07",
-      "scene": "s08-syslog",
-      "text": "<clear> {eight}Lo divides entre ocho. Sale la facilidad, y lo que sobra es la severidad.",
-      "pauseAfterMs": 1500,
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Si se hubiera caído dos veces, el tiempo en marcha sería distinto en cada aviso. {rule-c}Antes de contar averías, comprueba que no sea el mismo aviso repetido.",
+      "pauseAfterMs": 1700,
       "exam": {
         "objective": "Servicios de red",
-        "text": "Syslog: facilidad × 8 + severidad, en un solo número",
-        "at": "eight",
+        "text": "Mismo suceso y mismo sysUpTime: el aviso está repetido",
+        "at": "rule-c",
         "holdSec": 4
       }
     },
     {
-      "id": "s08-08",
-      "scene": "s08-syslog",
-      "text": "<thoughtful> {udp}Y el camino importa. Por la vía clásica, que no confirma nada, un mensaje se puede perder sin que nadie se entere.",
+      "id": "s09-01",
+      "scene": "s09-permisos",
+      "text": "<clear> {ask}Esa misma mañana te escribe la empresa de la línea. Quiere leer esos contadores con su programa, y te pide la comunidad. ¿Se la das?",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-09",
-      "scene": "s08-syslog",
-      "text": "<confident> {tls}Por eso el Consorcio, donde puede, los manda por TLS, con entrega fiable y cifrados. {tlsport}Y por su propio puerto, el seis mil quinientos catorce.",
+      "id": "s09-02",
+      "scene": "s09-permisos",
+      "text": "<steady> {community}En las versiones antiguas, la comunidad hace de contraseña. Es una palabra, y la comparten todos los que preguntan.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-permisos",
+      "text": "<warm> {garage}Como el código de la puerta de un garaje. Quien te vea teclearlo una vez ya puede entrar. {plain}Y aquí se ve, porque viaja sin cifrar en cada mensaje.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-permisos",
+      "text": "<firm> {write}Además, por SNMP no solo se lee. Quien tenga la comunidad de escritura puede cambiar la configuración del equipo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-permisos",
+      "text": "<engaging> {v3}Por eso el Consorcio tiene apagadas esas versiones y usa la tres. En ella, quien pregunta tiene su propio usuario y sus claves.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-permisos",
+      "text": "<thoughtful> {levels}La tres se puede usar sin comprobar nada, comprobando quién pregunta, o comprobándolo y además cifrando. {priv}El Consorcio usa esta última, {algos}y con algoritmos actuales.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "SNMPv3: «auth» comprueba quién y «priv» cifra",
+        "at": "priv",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-07",
+      "scene": "s09-permisos",
+      "text": "<confident> {view}Y falta decidir qué ve cada uno. El usuario del servidor solo puede leer, y solo una parte del catálogo. {answer}¿Y a la empresa? No hay comunidad que darle, así que le mandas la gráfica.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s09-01",
-      "scene": "s09-p4",
-      "text": "<curious> {q4}Te toca poner el filtro. Supón que el Consorcio quiere enterarse de los errores y de todo lo que sea más grave. ¿Qué severidades deja pasar?",
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}En otra red acaban de pasar los conmutadores a la versión tres, con cifrado. Un programa viejo, que solo sabe usar la comunidad, los sigue leyendo sin problemas. ¿Qué te dice eso?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
         "objective": "Servicios de red",
-        "scenario": "Supuesto: el Consorcio quiere que MON1 le avise de los mensajes syslog de severidad Error y de todos los más graves.",
-        "q": "¿Qué severidades tiene que dejar pasar el filtro?",
+        "scenario": "Otra red: los conmutadores ya usan SNMPv3 con cifrado. Un programa antiguo, que solo sabe usar la comunidad, sigue leyendo sus datos al día.",
+        "q": "¿Qué te dice eso?",
         "options": [
-          "Las de 0 a 3",
-          "Las de 3 a 7",
-          "Solo la 3, Error",
-          "Las de 16 a 23"
+          "Que SNMPv3 acepta la comunidad y la cifra",
+          "Que el programa ha pasado solo a la versión 3",
+          "Que los conmutadores siguen atendiendo a la versión antigua",
+          "Que la comunidad ya no viaja en claro por esa red"
         ],
-        "answer": 0,
-        "trap": 1,
-        "why": "0 Emergency, 1 Alert, 2 Critical y 3 Error: cuanto más bajo, más grave",
-        "trapWhy": "De 3 a 7 va de Error a Debug, hacia lo menos grave",
+        "answer": 2,
+        "trap": 0,
+        "why": "Si la comunidad aún sirve, es que SNMPv1 o SNMPv2c siguen activas",
+        "trapWhy": "La versión 3 usa usuarios con claves y solo protege sus propios mensajes",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
       }
     },
     {
-      "id": "s09-02",
-      "scene": "s09-p4",
-      "text": "<confident> {ok-4}Del cero al tres. Lo más grave lleva el número más bajo.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s09-03",
-      "scene": "s09-p4",
-      "text": "<firm> {trap-4}Del tres al siete sería lo lógico si más número fuera más grave, pero ahí entra hasta la depuración. {rule-d}Aquí, cuanto más bajo, peor.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "Servicios de red",
-        "text": "Syslog: de 0 Emergency a 7 Debug; más bajo, más grave",
-        "at": "rule-d",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s10-01",
-      "scene": "s10-flujos",
-      "text": "<clear> {who}Tercero, las conversaciones. El contador dice cuánto pasa por una interfaz, pero no de quién a quién.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s10-02",
-      "scene": "s10-flujos",
-      "text": "<warm> {bill}Para eso hay algo parecido a la factura detallada del móvil. Cada llamada, a qué número, cuándo y cuánto duró, {nosay}pero no lo que dijiste.",
-      "pauseAfterMs": 300
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Que la versión antigua sigue encendida. Han puesto una cerradura nueva y han dejado abierta la otra puerta.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s10-03",
-      "scene": "s10-flujos",
-      "text": "<steady> {flow}Un flujo es eso. El propio conmutador agrupa los paquetes por direcciones, puertos y protocolo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-04",
-      "scene": "s10-flujos",
-      "text": "<engaging> {export}Cuando la conversación acaba o caduca, manda el resumen al servidor, normalmente sin el contenido.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-05",
-      "scene": "s10-flujos",
-      "text": "<steady> {sctp}¿Y en qué viaja ese resumen? La norma obliga a admitir el transporte de la pantalla. UDP y TCP son opcionales.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-06",
-      "scene": "s10-flujos",
-      "text": "<clear> {record}Ya en el servidor, se ve, por ejemplo, un puesto de la sede hablando con el proxy. Unos cuarenta y ocho megas, en menos de seis minutos.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-07",
-      "scene": "s10-flujos",
-      "text": "<thoughtful> {sample}En enlaces muy rápidos, el equipo puede mirar solo uno de cada muchos paquetes y estimar el total. {small}Ahorra trabajo, pero tiene su precio.",
-      "pauseAfterMs": 400
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}La versión tres no protege a quien entra por la antigua, solo sus propios mensajes. {rule-d}Al cambiar de versión, apaga la vieja y comprueba que ya no contesta.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Pasar a SNMPv3 incluye apagar las versiones 1 y 2c",
+        "at": "rule-d",
+        "holdSec": 4
+      }
     },
     {
       "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}Cambio de escenario. En otra red, con enlaces mucho más rápidos, el encaminador mira solo uno de cada mil paquetes para sus flujos. ¿Qué se pierde?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
-        "objective": "Servicios de red",
-        "scenario": "En otra red, un encaminador exporta flujos mirando solo uno de cada mil paquetes.",
-        "q": "¿Qué se pierde con ese muestreo?",
-        "options": [
-          "Los totales del enlace, que ya no se pueden estimar",
-          "Las conversaciones cortas, de pocos paquetes",
-          "Los paquetes que no mira, que el encaminador no reenvía",
-          "Las direcciones y los puertos de cada conversación"
-        ],
-        "answer": 1,
-        "trap": 2,
-        "why": "Se extrapola el total, pero un flujo de pocos paquetes puede no caer en la muestra",
-        "trapWhy": "El muestreo decide qué paquetes se cuentan; el tráfico pasa entero",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
-    },
-    {
-      "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}Las conversaciones cortas. Si ningún paquete suyo cae en la muestra, en los flujos no existen.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}Perder paquetes, no. Mirar no es tocar, y el tráfico pasa entero. {rule-e}El total se estima, y las pequeñas se escapan.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "Servicios de red",
-        "text": "Muestreo 1 de N: se escapan los flujos pequeños",
-        "at": "rule-e",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s12-01",
-      "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Un servidor, tres preguntas. {rule-1}El contador dice cuánto, y se lee dos veces.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-02",
-      "scene": "s12-cierre",
-      "text": "<steady> {rule-2}SNMP también avisa, y si el aviso importa, que vuelva firmado. {rule-3}Para preguntar, la versión tres cifrada, y las viejas apagadas.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-cierre",
-      "text": "<clear> {rule-4}Syslog dice qué pasó, y el cero es lo peor. {rule-5}Y el flujo dice quién habló con quién, aunque con muestreo se escapan los pequeños.",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}Vuelven a llamar de la oficina, esta vez para dar las gracias. {rule-1}La línea se llenaba a ratos, y la media no lo dejaba ver.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s12-04",
-      "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Cuando la red va rara, pregunta a los tres antes de fiarte de uno. {next}Lo que te queda por vigilar está en {endcard}las preguntas de la lección.",
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-2}Un contador se lee dos veces. Y si baja de golpe, mira cuánto tiempo lleva el equipo en marcha.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<steady> {rule-3}Los avisos importantes, con respuesta. {rule-4}Y para preguntar, la versión tres cifrada, con permiso solo para leer.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}El contador te dijo cuánto tráfico había, pero no de quién era. Esta vez lo aclaró la hora. {next}En otro vídeo toca reconstruir una madrugada entera. {endcard}Y si quieres medirte tú, está el cuestionario de la lección.",
       "pauseAfterMs": 250
     }
   ]

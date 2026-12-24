@@ -1,0 +1,188 @@
+{
+  "title": "Del dato al informe: qué recoger, cómo juntarlo y cómo contar lo que no se vio",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "notice": "Simulación educativa con datos ficticios · Alertópolis — material independiente, no afiliado a SANS/GIAC",
+  "targetTotalSec": 538,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Antes de apagar"
+    },
+    {
+      "n": 2,
+      "title": "Juntar las fuentes"
+    },
+    {
+      "n": 3,
+      "title": "Qué buscar en los demás"
+    },
+    {
+      "n": 4,
+      "title": "Mirar hacia atrás"
+    },
+    {
+      "n": 5,
+      "title": "El informe"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Una llamada con prisa",
+      "targetSec": 24,
+      "wordBudget": 65,
+      "goal": "Rótulo «Meridian Dynamics · aeroespacial · tú, su analista de inteligencia», sin fecha ni hora, y el sello «supuesto». Un teléfono que suena y una persona de espaldas junto a un ordenador con el dedo en el botón de apagado, sin nombre de equipo (`call`). Título «Del dato al informe» con «qué recoger, cómo juntarlo y cómo contar lo que no se vio» debajo, antes de los 12 s (`title`). Promesa en tres chips, «qué recoger antes · cómo juntar las fuentes · cómo escribir lo que no se vio» (`promise`). No se dice que esto pasara en «ENG-WS-041»",
+      "requiredCues": [
+        "call",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-volatil",
+      "chapter": 1,
+      "title": "Antes de pulsar el botón",
+      "targetSec": 76,
+      "wordBudget": 205,
+      "goal": "Mensaje interceptado con la ficha de G01–G03, una cabeza de zorro en facetas rosa y «EMBER FOX · célula de acceso inicial · spearphishing» (`reply-i`). El ordenador del supuesto, rotulado «ejemplo ilustrativo», con dos capas: arriba, «memoria · conexiones activas · procesos en ejecución»; abajo, «disco · programa · tarea programada». La de arriba se ilumina, «lo que pasa ahora» (`live`). Se simula el apagado: la capa de arriba se funde a negro, «se pierde al apagar» (`off`), y recibe su nombre, «información volátil · volatile data» (`volatile`). Se rebobina, el equipo vuelve a estar encendido, y la recogida va de arriba abajo, con la fuente pequeña «NIST SP 800-86» (`first`). Otro supuesto, el equipo ya apagado (`late`), y la pregunta para pensar. La capa del disco sigue ahí, «programa · tarea programada que lo pone en marcha» (`disk`), y fuera del equipo se encienden «flujos · proxy · DNS», con «sin la foto de lo que pasaba» en el hueco de la memoria (`left`). Una hoja con el rótulo «plan de respuesta · la contención puede ir antes» (`plan`). Una etiqueta que se rellena, «qué · quién · hora · reloj», sin horas concretas (`note`)",
+      "requiredCues": [
+        "reply-i",
+        "live",
+        "off",
+        "volatile",
+        "first",
+        "late",
+        "disk",
+        "left",
+        "plan",
+        "note"
+      ]
+    },
+    {
+      "id": "s03-siem",
+      "chapter": 2,
+      "title": "Todo en un mismo sitio",
+      "targetSec": 64,
+      "wordBudget": 173,
+      "goal": "Cuatro fuentes en una mesa: «EDR · lo de dentro del equipo», «flujos · quién habló con quién», «proxy · qué web se pidió» y «DNS · qué nombre se buscó» (`sources`). Todas entran en el SIEM (`siem`). Dos líneas recortadas de la lección, rotuladas «ejemplo ilustrativo · otro caso», con el mismo equipo escrito de dos formas, «remotehost 10.1.20.15» en el proxy (Squid) e «id.orig_h 10.1.20.15» en el sensor de red (Zeek) (`fields`). Tres pasos, «filtrar · agregar · normalizar», y las dos líneas quedan con el mismo campo (`common`), y entra la tarjeta. Una sola búsqueda devuelve filas de las cuatro fuentes, sin valores del caso (`ask`). Una quinta fuente con el cable suelto, «lo que nadie le envía no está» (`missing`). Nota pequeña, «con agente o sin agente»",
+      "requiredCues": [
+        "sources",
+        "siem",
+        "fields",
+        "common",
+        "ask",
+        "missing"
+      ]
+    },
+    {
+      "id": "s04-relojes",
+      "chapter": 2,
+      "title": "Dos horas que no cuadran",
+      "targetSec": 78,
+      "wordBudget": 211,
+      "goal": "Dos hechos, «A» y «B», en una línea de tiempo, sin datos del caso, con la fuente pequeña «ejemplo de NIST SP 800-92» (`clocks`). Primero A parece ir 45 s antes que B; con los relojes corregidos, A va 2 min después (`flip`). Vuelta a Meridian: una tira «correo · 02-03 · 09:41 UTC» (`mail`) y otra «EDR · ENG-WS-041 · 02-03 · 09:44 · sin zona» (`edr`). Un hueco entre las dos con «¿minutos?» (`minutes`) y la pregunta para pensar. La segunda tira se suelta del eje y queda flotando, sin sitio fijo, con el rótulo «si fuera hora local · puede variar una hora o más» (`answer`). Dentro de la tira del EDR, un orden que sí vale, «acceso directo · ejecutable · tarea · beacon», con la tira del correo fuera, sin sitio asignado (`within`). Dos preguntas, «¿qué zona? · ¿reloj en hora?», y las dos tiras pasan a «UTC» sin mostrar la distancia (`utc`). **Nunca** se escribe ni se dice un número de minutos entre el correo y la cadena, ni siquiera tachado (canon §7, V13). El título no da la respuesta",
+      "requiredCues": [
+        "clocks",
+        "flip",
+        "mail",
+        "edr",
+        "minutes",
+        "answer",
+        "within",
+        "utc"
+      ]
+    },
+    {
+      "id": "s05-indicadores",
+      "chapter": 3,
+      "title": "Tres clases de pista",
+      "targetSec": 77,
+      "wordBudget": 208,
+      "goal": "La tira «CISO · responsable de seguridad», sin nombre ni cara, con «¿llegó a más equipos?» (`others`): pregunta, no decide. Cabecera «indicador · información que describe objetivamente una intrusión», con la fuente pequeña «Hutchins, Cloppert y Amin · Lockheed Martin», y al lado «el grupo es muy hábil», tachado, «opinión» (`indicator`), y entra la tarjeta. Tres columnas: «atomic · IP del C2 · 185.220.x.x · dirección de correo · CVE» (`atomic`); «computed · hash del ejecutable · SHA-256», sin valor (`computed`); «behavioral» con tres cajas enlazadas, «ejecutable nuevo en C:\\ProgramData · tarea programada · conecta al 443 cada minuto» (`behavioral`). Una ficha, «expresión regular», que amaga con ir a behavioral, se para y acaba en computed (`regex`). La IP se abre en muchos buzones, «hosting compartido · miles de dominios de terceros», y se elige la columna behavioral (`which`). Sin nombre de fichero ni de tarea",
+      "requiredCues": [
+        "others",
+        "indicator",
+        "atomic",
+        "computed",
+        "behavioral",
+        "regex",
+        "which"
+      ]
+    },
+    {
+      "id": "s06-ciclo",
+      "chapter": 3,
+      "title": "De un equipo a todos",
+      "targetSec": 22,
+      "wordBudget": 59,
+      "goal": "Un anillo de tres pasos que recorre la pista del comportamiento: «revealed · al reconstruir la intrusión» (`revealed`), «matured · convertida en consulta del EDR» (`matured`) y «utilized · lanzada contra el resto de equipos» (`utilized`). Aparece otro equipo, rotulado «ejemplo», y el anillo vuelve a empezar (`again`), y entra la tarjeta. Aviso pequeño, «no es el ciclo de envejecimiento de la sección 3». No se dice que en Meridian apareciera otro equipo",
+      "requiredCues": [
+        "revealed",
+        "matured",
+        "utilized",
+        "again"
+      ]
+    },
+    {
+      "id": "s07-retencion",
+      "chapter": 4,
+      "title": "Hasta dónde llega la búsqueda",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "La misma pantalla que publicó V8: un calendario de febrero a julio, «02-07-2026 · meses después» (nunca «hoy»), y un aviso «ISAC aeroespacial · cdn-sync-status.example · registrado el 27-02» (`july`). Las retenciones del marco de recogida de Meridian, «EDR · 90 días» y «proxy / netflow · 30 días» (`keep`), y entra la tarjeta. Dos barras hacia atrás, «EDR · desde el 03-04» y «proxy y netflow · desde el 02-06» (`reach`). El tramo entre las dos, «del 03-04 al 01-06: de las tres, solo el EDR», con un equipo sin agente en gris, «ejemplo», y aparte una fila sin barra, «DNS · plazo sin confirmar» (`onlyedr`). Sin resultados de la búsqueda",
+      "requiredCues": [
+        "july",
+        "keep",
+        "reach",
+        "onlyedr"
+      ]
+    },
+    {
+      "id": "s08-hueco",
+      "chapter": 4,
+      "title": "Cero resultados",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Mensaje interceptado con la ficha de G01–G03, una cabeza de zorro en facetas rosa y «EMBER FOX · célula de acceso inicial · spearphishing» (`reply-ii`), y una consola sin marca con «0 resultados», rotulada «supuesto». En el calendario, el tramo del 27-02 al 02-04 se rellena de rayado, «sin telemetría en el EDR, el proxy ni los flujos», con la nota pequeña «lo guardado con el caso del 02-03 va aparte» (`gap`). Un chat genérico, sin nombres, con «los mensajes se borran al mes» y enero vacío (`chat`). Una carpeta de caso en la que se copian unas líneas antes de que la barra de los días las alcance, «lo guardado con el caso» (`copy`). Sin decir si el dominio llegó a contactarse",
+      "requiredCues": [
+        "reply-ii",
+        "gap",
+        "chat",
+        "copy"
+      ]
+    },
+    {
+      "id": "s09-parrafo",
+      "chapter": 5,
+      "title": "El párrafo incómodo",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Un informe sin membrete, rotulado «supuesto: la búsqueda no encuentra nada». Un borrador, «Nadie de Meridian contactó con el dominio», que se tacha (`draft`). La versión nueva se teclea, «Sin contactos con el dominio. EDR, desde el 03-04-2026; proxy, desde el 02-06-2026. De antes solo se conserva lo guardado con el caso: correo del 02-03-2026, enviado desde ese dominio», con la nota pequeña «en los flujos no sale el dominio: ahí se busca por sus IP» (`rewrite`). Tres marcas sobre la frase, «qué se buscó · en qué fuente · desde cuándo», y una línea más, «equipos sin EDR: …», por rellenar (`three`). Debajo, dos líneas con su origen, «dentro del equipo · EDR» y «llamadas hacia fuera · SOC» (`cite`), y entra la tarjeta. Mensaje interceptado con la ficha de G01–G03, una cabeza de zorro en facetas rosa y «EMBER FOX · célula de acceso inicial · spearphishing» (`reply-iii`), y la tira del CISO con dos salidas posibles, «guardar más días» y «asumir el límite», las dos con interrogación: no se dice qué decide",
+      "requiredCues": [
+        "draft",
+        "rewrite",
+        "three",
+        "cite",
+        "reply-iii"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 5,
+      "title": "El ordenador sigue encendido",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Vuelve el supuesto del principio: el ordenador encendido y la etiqueta rellena, «memoria · conexiones · procesos» (`back`). Tres fichas que se ordenan, «SIEM · relojes · indicadores» (`recap`), y el párrafo de los límites, ya en su sitio (`limit`). «Tu turno: las preguntas de la lección · s1m6 · 12 preguntas» (`next`). Tarjeta final Alertópolis, «Del dato al informe», «GIAC GCTI · Requirements» y el descargo de no afiliación (`endcard`)",
+      "requiredCues": [
+        "back",
+        "recap",
+        "limit",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,90 @@
 ### G11 · s1m6 · Principal · «Las fuentes de datos del analista: qué ve cada una y qué se le escapa»
 
+> **Reescrito y partido en dos el 2026-12-24.** Este apartado manda sobre todo lo que viene debajo. `fuentes-analista` se
+> queda con lo que ve cada fuente, siguiendo un beacon; lo volátil, el SIEM, los relojes, los indicadores, la retención y el
+> informe pasan a `evidencia-analista` (ficha G12). Guion **sin congelar**. La versión vigente es
+> `video/fuentes-analista/narration.json` + `storyboard.json`. Las citas `:N` sin archivo son de `src/data/s1-m6.ts`.
+
+- **Perfil** `principal-yt` · 10 escenas, 5 capítulos, 6 tarjetas («Requirements»), 2 preguntas para pensar, 3 mensajes de
+  EMBER FOX · estimación 8:46 (526 s, 1.187 palabras).
+- **Hilo:** el CISO pregunta «¿Eso cómo lo sabemos?». Quedan tres huecos (si ha llamado alguien más, qué pidió el programa y
+  qué programa fue) y se sigue el beacon por flujos, proxy, DNS y equipo hasta poder contestar con la fuente delante.
+- **Imagen:** el extracto del banco, como antes. G12 usa otra, un chat que borra mensajes.
+- **Conceptos (5):** el flujo y su ritmo; la IP compartida; el proxy; el DNS; el equipo (EDR, Sysmon y el 4688).
+
+**Qué explica y de dónde sale**
+
+| Escena | Dato | Fuente |
+|---|---|---|
+| s02 | Lo que se sabe del EDR y del SOC; cada fuente registra una parte | `:19`, `:25` |
+| s03 | Campos del flujo, «normalmente» sin contenido, punto de observación, NetFlow v9 e IPFIX | `:83`, `:108`, `:114`, `:122`; dosier F11, F12, F23 |
+| s04 | Filas hacia el 443, regularidad, hosting compartido con miles de dominios | `:128` |
+| s05 | Dos conexiones, línea de Squid («otro caso»), hora Unix en UTC, `CONNECT` sin ruta | `:150`, `:154`, `:158`, `:164`; dosier F18, F24 |
+| s06 | Qué equipo resolvió qué, no qué proceso | `:169` |
+| s07 | EDR y cadena de `ENG-WS-041`, como caso de un equipo | `:281`, `:287` |
+| s08 | Sysmon no analiza; eventos 22, 11 y 3; el 4688 sin línea de órdenes | `:291`, `:294-302`, `:306` |
+| s09 | «¿Algún equipo habló con X?», red; «¿qué proceso?», equipo | `:80-90`, `:102` |
+
+**Tarjetas y su ítem más cercano.** Comprobadas con los quizzes y checks de `s1-m1.ts` a `s1-m6.ts`, `gcti-bank/s1.ts`,
+`placement-gcti-s1.ts` y las tarjetas de estudio `fc101`–`fc140`.
+
+| Tarjeta | Lo más cercano | Por qué no es la respuesta |
+|---|---|---|
+| Cada fuente registra una parte: elígela por la pregunta | `s1m6q3`, `q7`, `q8` | No señala ninguna fuente |
+| Observation Point: donde se observan los paquetes | check de IPFIX (`:137-145`) | El check pregunta quién crea y envía los registros, y la clave es Exporter. La tarjeta solo descarta una opción |
+| IP compartida: hablar con ella no prueba hablar con el C2 | `gb-s1-003` | Ese ítem va del volumen y del contenido. Ninguno de s1 usa la IP compartida |
+| access.log de Squid: la hora, en segundos Unix y en UTC | `s1m6q7`, `s1m6q10` | El primero pide elegir el log del proxy; el segundo, comprobar relojes. Ninguno pregunta el formato de la hora |
+| Buscar un nombre en el DNS no prueba que hubo conexión | `s1m6q8`, `gb-s1-035` | Preguntan qué proceso consultó y qué fuente sirve. La idea sale en la explicación de `q8`, no en su respuesta |
+| Sysmon 11, FileCreate: fichero creado o sobrescrito | check de Sysmon 3, `gb-s1-009` | El evento 11 es ahí una opción falsa. `fc139` recoge el 1, el 3 y el 22, no el 11 |
+
+La voz sí enseña reglas que contestan ítems, igual que el guion anterior (proxy sin descifrar, Sysmon 22 y 3, 4688, salida
+sin proxy de `gb-s1-004`). La regla se aplica a las tarjetas y a las preguntas.
+
+**Preguntas para pensar**
+
+1. «Otro equipo habla con esa IP. ¿Con el atacante?» Es la del guion anterior; ahora la respuesta sigue hasta el paso
+   siguiente (mirar el ritmo y buscar el nombre) y se resuelve en el DNS.
+2. «Buscó el nombre y no hay conexión. ¿Infectado?» Nueva. Todavía no se sabe: pudo ser el programa del atacante o alguien
+   del SOC consultando el dominio. Ningún ítem de s1 la plantea.
+
+**Mensajes.** El de los flujos se conserva con otro texto: «En los flujos sale hasta la página que abrió cada equipo. Y listo.» Hay dos nuevos: «¿No sale en el proxy? Pues ahí no ha salido nadie. Caso
+cerrado.» (s05) y «Con un EDR ya lo ves todo. Relájate, que no se te escapa nada.» (s08).
+
+**Deducciones y ejemplos propios** (no están escritos en la lección)
+
+- Un programa que busca actualizaciones también llama con regularidad; una persona navegando, no.
+- La impresora como equipo sin agente, y la tienda alojada en la misma IP.
+- «Un error de principiante es abrir la herramienta que mejor conoces»: consejo, no dato.
+- Con el nombre que deja el proxy o el DNS se separa el dominio del C2 de sus vecinos de IP.
+- Alguien del SOC que consulta el dominio y deja rastro en el DNS.
+
+**Para el registro (canon §7, sin tocar).** La pregunta del CISO se mantiene. Los tres huecos son el encargo del vídeo. El
+segundo ordenador (s04) y el equipo que buscó el nombre (s06) son supuestos sin nombre. No se dice por dónde salió el beacon
+ni si el proxy de Meridian descifra. No se dan resultados. Las notas de canon de G11 que citan «el correo trampa», el equipo
+que se apaga y el 2 de julio pasan a G12. Siguen fuera `winhlp.exe`, el hash, los 90 s y los dosieres de los jefes.
+La cadena de `ENG-WS-041`, que el 2026-12-01 iba solo en pantalla, ahora también se cuenta en voz (s07), como caso de un equipo
+y sin nombrar PowerShell.
+
+**Revisión del 2026-12-24, aplicada.** El proxy va en condicional («si pasó por ahí», «si no lo descifra»), porque el curso no aclara
+por dónde salió el beacon. «Mira lo que apuntó el equipo» sustituye a «entra en el equipo». El cierre deja las doce preguntas
+para después de G12. Queda como nota, sin voz ni pantalla: con un proxy configurado, el nombre puede resolverlo el proxy, y en
+el DNS saldría él y no el equipo.
+
+**Erratas de la lección, para el registro (sin tocar `src/`).** Las cuatro (L1 a L4), con el texto propuesto, están en G12. Las que
+afectan a este vídeo son L3 (`:348`) y L4 (`:287`). Al congelar hay que rehacer las citas del canon §5 (puntos 73–78) y §7 a escenas
+del guion anterior.
+
+**Para `estado.md` y el inventario (sin tocar).** G11 pasa a 8:46 (526 s, 1.187 palabras), 6 tarjetas, 3 mensajes y 2 preguntas. `tags[1]` es
+ahora «qué ve cada fuente de datos», así que hay que regenerar `video-inventory.ts`.
+
+**Preguntas abiertas para Lidia**
+
+1. Cómo dices «IPFIX» (el léxico lleva «i pe fix»), «Sysmon», «beacon», «observation point», «which host» y «which process».
+2. Dónde va cada vídeo en la lección. Propuesta: este, tras el callout de VELVET CICADA (`:21-26`), y G12, antes de «Lo esencial».
+3. Zeek y la captura de paquetes siguen sin voz. ¿Lo dejamos así?
+
+**Historia: ficha de la versión anterior (2026-12-01)**
+
 > Borrador del 2026-12-01, con las revisiones de exactitud y de naturalidad del mismo día ya aplicadas (ver «Revisiones aplicadas»);
 > pendiente de que Lidia diga qué cambia. **No está congelado** (`video.json` sin `"frozen"`). Rama `video-guiones-op3m6-s1m6`, al día con
 > `origin/main`. La versión vigente de escenas y guion es `video/fuentes-analista/storyboard.json` + `narration.json`. Las citas

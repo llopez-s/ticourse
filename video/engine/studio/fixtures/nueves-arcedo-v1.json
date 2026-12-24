@@ -1,0 +1,8138 @@
+{
+ "manifest": {
+  "track": "opo"
+ },
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "title": "Siempre no es una cifra",
+   "chapter": 1,
+   "takes": [
+    {
+     "id": "s01-01",
+     "display": "La sede electrónica del Consorcio de Arcedo tiene que estar siempre en marcha. Pero con un «siempre» no se diseña nada.",
+     "spoken": "La sede electrónica del Consorcio de Arcedo tiene que estar siempre en marcha. Pero con un «siempre» no se diseña nada.",
+     "directions": [
+      "curious"
+     ],
+     "tokens": [
+      {
+       "text": "La",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "sede",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "electrónica",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "del",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "Consorcio",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "de",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Arcedo",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "tiene",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "que",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "estar",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "siempre",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "en",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "marcha.",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "Pero",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "con",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "un",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "«siempre»",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "no",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "se",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "diseña",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "nada.",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      }
+     ],
+     "cues": [
+      {
+       "id": "sede",
+       "displayIndex": 0
+      },
+      {
+       "id": "always",
+       "displayIndex": 13
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 727,
+     "breath": []
+    },
+    {
+     "id": "s01-02",
+     "display": "Hace falta una cifra, y de eso va la alta disponibilidad. Aquí sacas cuánto se puede parar, cómo se calcula una cadena de equipos y qué pasa si dos dejan de oírse.",
+     "spoken": "Hace falta una cifra, y de eso va la alta disponibilidad. Aquí sacas cuánto se puede parar, cómo se calcula una cadena de equipos y qué pasa si dos dejan de oírse.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "Hace",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "falta",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "una",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "cifra,",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "y",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "de",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "eso",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "va",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "la",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "alta",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "disponibilidad.",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "Aquí",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "sacas",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "cuánto",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "se",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "puede",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "parar,",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "cómo",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "se",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "calcula",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "una",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "cadena",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "de",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "equipos",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "y",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "qué",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "pasa",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "si",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "dos",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "dejan",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "de",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "oírse.",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      }
+     ],
+     "cues": [
+      {
+       "id": "title",
+       "displayIndex": 0
+      },
+      {
+       "id": "promise",
+       "displayIndex": 11
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 2354897547,
+     "breath": []
+    }
+   ],
+   "art": {
+    "model": "portal",
+    "label": "ARCEDO  ·  CASO FICTICIO",
+    "heading": "La sede electrónica",
+    "beats": [
+     {
+      "at": "sede",
+      "big": "«Siempre en marcha»",
+      "detail": "sede.arcedo.example",
+      "motion": "connect"
+     },
+     {
+      "at": "always",
+      "big": "¿Cuánto es «siempre»?",
+      "detail": "Hace falta una cifra.",
+      "style": "question"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02-nueves",
+   "title": "La hucha de minutos",
+   "chapter": 1,
+   "takes": [
+    {
+     "id": "s02-01",
+     "display": "La disponibilidad es la parte del tiempo en que el servicio funciona, en un mes o en un año. Se da en porcentaje.",
+     "spoken": "La disponibilidad es la parte del tiempo en que el servicio funciona, en un mes o en un año. Se da en porcentaje.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "La",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "disponibilidad",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "es",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "la",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "parte",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "del",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "en",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "que",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "el",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "servicio",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "funciona,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "en",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "un",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "mes",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "o",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "en",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "un",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "año.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "Se",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "da",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "en",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "porcentaje.",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      }
+     ],
+     "cues": [
+      {
+       "id": "percent",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 3287509266,
+     "breath": []
+    },
+    {
+     "id": "s02-02",
+     "display": "Como los porcentajes altos se parecen tanto, se cuentan sus nueves. Noventa y nueve coma nueve son tres nueves.",
+     "spoken": "Como los porcentajes altos se parecen tanto, se cuentan sus nueves. Noventa y nueve coma nueve son tres nueves.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "Como",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "los",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "porcentajes",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "altos",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "se",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "parecen",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "tanto,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "se",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "cuentan",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "sus",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "Noventa",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "coma",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "son",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "tres",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      }
+     ],
+     "cues": [
+      {
+       "id": "nines",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 4265536543,
+     "breath": []
+    },
+    {
+     "id": "s02-03",
+     "display": "Lo útil es pasarlo a tiempo parado. Piensa en una hucha de minutos que puedes gastar en averías. Con tres nueves, al año te caben casi nueve horas.",
+     "spoken": "Lo útil es pasarlo a tiempo parado. Piensa en una hucha de minutos que puedes gastar en averías. Con tres nueves, al año te caben casi nueve horas.",
+     "directions": [
+      "thoughtful"
+     ],
+     "tokens": [
+      {
+       "text": "Lo",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "útil",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "es",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "pasarlo",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "a",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "parado.",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "Piensa",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "en",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "una",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "hucha",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "de",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "minutos",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "que",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "puedes",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "gastar",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "en",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "averías.",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "Con",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "tres",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "nueves,",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "al",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "año",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "te",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "caben",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "casi",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "horas.",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      }
+     ],
+     "cues": [
+      {
+       "id": "jar",
+       "displayIndex": 0
+      },
+      {
+       "id": "year",
+       "displayIndex": 18
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 3090678037,
+     "breath": []
+    },
+    {
+     "id": "s02-04",
+     "display": "Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. Así que, cuando des una cifra, di siempre la base: por año o por mes, y de cuántos días.",
+     "spoken": "Ojo con la base. Al mes, con los mismos tres nueves, solo caben unos cuarenta y tres minutos. Así que, cuando des una cifra, di siempre la base: por año o por mes, y de cuántos días.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Ojo",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "con",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "la",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "base.",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "Al",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "mes,",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "con",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "los",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "mismos",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "tres",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "nueves,",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "solo",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "caben",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "unos",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "cuarenta",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "y",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "tres",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "minutos.",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "Así",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "que,",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "cuando",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "des",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "una",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "cifra,",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "di",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "siempre",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "la",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "base:",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "por",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "año",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "o",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "por",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "mes,",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "y",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "de",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "cuántos",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "días.",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      }
+     ],
+     "cues": [
+      {
+       "id": "month",
+       "displayIndex": 0
+      },
+      {
+       "id": "base",
+       "displayIndex": 18
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2172352478,
+     "breath": []
+    },
+    {
+     "id": "s02-05",
+     "display": "Y un apunte. El Esquema Nacional de Seguridad no fija nueves. Las cifras las decide cada organización.",
+     "spoken": "Y un apunte. El Esquema Nacional de Seguridad no fija nueves. Las cifras las decide cada organización.",
+     "directions": [
+      "calm"
+     ],
+     "tokens": [
+      {
+       "text": "Y",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "un",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "apunte.",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "El",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "Esquema",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "Nacional",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "de",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "Seguridad",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "no",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "fija",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "Las",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "cifras",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "las",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "decide",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "cada",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "organización.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      }
+     ],
+     "cues": [
+      {
+       "id": "ens",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 1560666712,
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s03-p1",
+   "title": "Un nueve más",
+   "chapter": 1,
+   "takes": [
+    {
+     "id": "s03-01",
+     "display": "Empezamos con una cuenta de cabeza. Un contrato prometía tres nueves al año, y el nuevo promete cuatro, con la misma base de tiempo. ¿Cuánto tiempo parado le queda al año, comparado con antes?",
+     "spoken": "Empezamos con una cuenta de cabeza. Un contrato prometía tres nueves al año, y el nuevo promete cuatro, con la misma base de tiempo. ¿Cuánto tiempo parado le queda al año, comparado con antes?",
+     "directions": [
+      "intrigued"
+     ],
+     "tokens": [
+      {
+       "text": "Empezamos",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "con",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "una",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "cuenta",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "de",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "cabeza.",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Un",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "contrato",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "prometía",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "tres",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "nueves",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "al",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "año,",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "y",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "el",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "nuevo",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "promete",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "cuatro,",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "con",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "la",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "misma",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "base",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "de",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "tiempo.",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "¿Cuánto",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "parado",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "le",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "queda",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "al",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "año,",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "comparado",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "con",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "antes?",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      }
+     ],
+     "cues": [
+      {
+       "id": "q1",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 3373594278,
+     "question": {
+      "objective": "Balanceo",
+      "tag": "pregunta tipo test · ejemplo",
+      "scenario": "Un contrato de servicio pasa de prometer un 99,9 % de disponibilidad anual a un 99,99 %, contando el mismo año de 365 días.",
+      "q": "¿Cuánta parada anual admite ahora, comparada con la de antes?",
+      "options": [
+       "La mitad que antes",
+       "La décima parte que antes",
+       "Casi la misma: la cifra solo sube un 0,09 %",
+       "Una hora menos que antes"
+      ],
+      "answer": 1,
+      "trap": 0,
+      "why": "La parada es 1 − A: pasa de 0,001 a 0,0001 del año, diez veces menos",
+      "trapWhy": "Un nueve más no reparte a medias: cada uno divide la parada entre diez",
+      "countdownMs": 5000,
+      "revealAt": "ok-1",
+      "trapAt": "trap-1"
+     },
+     "breath": []
+    },
+    {
+     "id": "s03-02",
+     "display": "La décima parte. Antes podía parar una milésima del año, y ahora, una diezmilésima.",
+     "spoken": "La décima parte. Antes podía parar una milésima del año, y ahora, una diezmilésima.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "La",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "décima",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "parte.",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "Antes",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "podía",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "parar",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "una",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "milésima",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "del",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "año,",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "y",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "ahora,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "una",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "diezmilésima.",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      }
+     ],
+     "cues": [
+      {
+       "id": "ok-1",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 563237370,
+     "breath": []
+    },
+    {
+     "id": "s03-03",
+     "display": "La mitad saldría si cada nueve partiera el tiempo parado en dos, y no es así. Cada nueve más lo divide entre diez. Pasar de tres a cuatro es pasar de casi nueve horas al año a menos de una.",
+     "spoken": "La mitad saldría si cada nueve partiera el tiempo parado en dos, y no es así. Cada nueve más lo divide entre diez. Pasar de tres a cuatro es pasar de casi nueve horas al año a menos de una.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "La",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "mitad",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "saldría",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "si",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "cada",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "partiera",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "el",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "parado",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "en",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "dos,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "no",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "es",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "así.",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "Cada",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "más",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "lo",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "divide",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "entre",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "diez.",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "Pasar",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "de",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "tres",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "a",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "cuatro",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "es",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "pasar",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "de",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "casi",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "horas",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "al",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "año",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "a",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "menos",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      },
+      {
+       "text": "de",
+       "spokenStart": 38,
+       "spokenEnd": 39
+      },
+      {
+       "text": "una.",
+       "spokenStart": 39,
+       "spokenEnd": 40
+      }
+     ],
+     "cues": [
+      {
+       "id": "trap-1",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-a",
+       "displayIndex": 23
+      }
+     ],
+     "pauseMs": 1700,
+     "seed": 868909038,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Parada = (1 − A) × tiempo. Cada nueve más, entre diez",
+      "at": "rule-a",
+      "holdSec": 5
+     },
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s04-mtbf",
+   "title": "El ascensor",
+   "chapter": 2,
+   "takes": [
+    {
+     "id": "s04-01",
+     "display": "¿Y de dónde sale la disponibilidad de un equipo? De dos medias.",
+     "spoken": "¿Y de dónde sale la disponibilidad de un equipo? De dos medias.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "¿Y",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "de",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "dónde",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "sale",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "la",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "disponibilidad",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "de",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "un",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "equipo?",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "De",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "dos",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "medias.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      }
+     ],
+     "cues": [
+      {
+       "id": "where",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 857,
+     "breath": []
+    },
+    {
+     "id": "s04-02",
+     "display": "Pasa como con el ascensor de tu edificio. Se avería cada tanto, y después hay que esperar a que vuelva a funcionar.",
+     "spoken": "Pasa como con el ascensor de tu edificio. Se avería cada tanto, y después hay que esperar a que vuelva a funcionar.",
+     "directions": [
+      "warm"
+     ],
+     "tokens": [
+      {
+       "text": "Pasa",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "como",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "con",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "el",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "ascensor",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "de",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "tu",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "edificio.",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "Se",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "avería",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "cada",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "tanto,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "después",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "hay",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "que",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "esperar",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "a",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "que",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "vuelva",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "a",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "funcionar.",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      }
+     ],
+     "cues": [
+      {
+       "id": "lift",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 870,
+     "breath": [],
+     "captionBreaks": [
+      "Pasa como con el ascensor de tu edificio.",
+      "Se avería cada tanto, y después\nhay que esperar a que vuelva a funcionar."
+     ]
+    },
+    {
+     "id": "s04-03",
+     "display": "Lo que aguanta entre una avería y la siguiente es el tiempo medio entre fallos, el MTBF. Y lo que tarda en volver a dar servicio es el tiempo medio de recuperación, el MTTR.",
+     "spoken": "Lo que aguanta entre una avería y la siguiente es el tiempo medio entre fallos, el eme te be efe. Y lo que tarda en volver a dar servicio es el tiempo medio de recuperación, el eme te te erre.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Lo",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "que",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "aguanta",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "entre",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "una",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "avería",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "y",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "la",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "siguiente",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "es",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "el",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "medio",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "entre",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "fallos,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "el",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "MTBF.",
+       "spokenStart": 16,
+       "spokenEnd": 20
+      },
+      {
+       "text": "Y",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "lo",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "que",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "tarda",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "en",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "volver",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "a",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "dar",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "servicio",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "es",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "el",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "medio",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "de",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "recuperación,",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "el",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "MTTR.",
+       "spokenStart": 36,
+       "spokenEnd": 40
+      }
+     ],
+     "cues": [
+      {
+       "id": "mtbf",
+       "displayIndex": 0
+      },
+      {
+       "id": "mttr",
+       "displayIndex": 17
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 883,
+     "breath": [
+      [
+       1.525,
+       1.796,
+       10
+      ],
+      [
+       6.06,
+       6.26,
+       9
+      ],
+      [
+       8.29,
+       8.52,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "s04-04",
+     "display": "Con las dos, la disponibilidad es el tiempo bueno dividido entre el ciclo entero, el bueno más el malo.",
+     "spoken": "Con las dos, la disponibilidad es el tiempo bueno dividido entre el ciclo entero, el bueno más el malo.",
+     "directions": [
+      "thoughtful"
+     ],
+     "tokens": [
+      {
+       "text": "Con",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "las",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "dos,",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "la",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "disponibilidad",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "es",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "el",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "bueno",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "dividido",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "entre",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "el",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "ciclo",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "entero,",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "el",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "bueno",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "más",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "el",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "malo.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      }
+     ],
+     "cues": [
+      {
+       "id": "formula",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 896,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Disponibilidad = MTBF / (MTBF + MTTR)",
+      "at": "formula",
+      "holdSec": 4
+     },
+     "breath": [
+      [
+       0.72,
+       0.966,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "s04-05",
+     "display": "Un ejemplo. Un equipo falla cada ciento cincuenta días y tarda una hora en volver. Pues se queda en un noventa y nueve coma noventa y siete.",
+     "spoken": "Un ejemplo. Un equipo falla cada ciento cincuenta días y tarda una hora en volver. Pues se queda en un noventa y nueve coma noventa y siete.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "Un",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "ejemplo.",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "Un",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "equipo",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "falla",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "cada",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "ciento",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "cincuenta",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "días",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "y",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "tarda",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "una",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "hora",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "en",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "volver.",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "Pues",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "se",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "queda",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "en",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "un",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "noventa",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "y",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "coma",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "noventa",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "y",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "siete.",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      }
+     ],
+     "cues": [
+      {
+       "id": "example",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 909,
+     "breath": [],
+     "captionBreaks": [
+      "Un ejemplo.",
+      "Un equipo falla cada ciento cincuenta días\ny tarda una hora en volver.",
+      "Pues se queda en un\nnoventa y nueve coma noventa y siete."
+     ]
+    },
+    {
+     "id": "s04-06",
+     "display": "Para subirla hay dos palancas. Que falle menos, o que vuelva antes.",
+     "spoken": "Para subirla hay dos palancas. Que falle menos, o que vuelva antes.",
+     "directions": [
+      "calm"
+     ],
+     "tokens": [
+      {
+       "text": "Para",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "subirla",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "hay",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "dos",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "palancas.",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "Que",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "falle",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "menos,",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "o",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "que",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "vuelva",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "antes.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      }
+     ],
+     "cues": [
+      {
+       "id": "levers",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 922,
+     "breath": []
+    }
+   ],
+   "art": {
+    "model": "lift",
+    "label": "EL CICLO DE SERVICIO",
+    "heading": "Dos tiempos",
+    "beats": [
+     {
+      "at": "where",
+      "big": "¿De dónde sale la disponibilidad?",
+      "detail": "Un ejemplo cotidiano",
+      "label": "DISPONIBILIDAD"
+     },
+     {
+      "at": "lift",
+      "big": "Un ciclo de servicio",
+      "detail": "El ascensor funciona.",
+      "motion": "up"
+     },
+     {
+      "at": "lift",
+      "word": "avería",
+      "big": "Fuera de servicio",
+      "detail": "El ascensor se para.",
+      "motion": "fault",
+      "style": "warning"
+     },
+     {
+      "at": "lift",
+      "word": "vuelva",
+      "big": "Vuelve a funcionar",
+      "detail": "Termina la espera.",
+      "motion": "recover"
+     },
+     {
+      "at": "mtbf",
+      "style": "times",
+      "big": "MTBF",
+      "detail": "Tiempo medio entre fallos",
+      "comparison": [
+       "MTBF",
+       ""
+      ],
+      "label": "DOS TIEMPOS"
+     },
+     {
+      "at": "mttr",
+      "style": "times",
+      "big": "MTTR",
+      "detail": "Tiempo medio de recuperación",
+      "comparison": [
+       "MTBF",
+       "MTTR"
+      ],
+      "label": "DOS TIEMPOS"
+     },
+     {
+      "at": "formula",
+      "style": "formula",
+      "big": "Disponibilidad",
+      "top": "MTBF",
+      "bottom": "MTBF + MTTR",
+      "detail": "Tiempo en servicio / ciclo completo",
+      "comparison": [
+       "MTBF",
+       "MTTR"
+      ],
+      "sync": {
+       "top": "tiempo",
+       "line": "dividido",
+       "bottom": "ciclo"
+      },
+      "label": "LA FÓRMULA"
+     },
+     {
+      "at": "example",
+      "style": "formula",
+      "big": "150 días en servicio",
+      "top": "3 600 h",
+      "bottom": "3 600 h + 1 h",
+      "result": "99,97 %",
+      "detail": "1 hora de recuperación",
+      "resultAt": "Pues",
+      "conversion": "150 × 24 = 3 600 h",
+      "sync": {
+       "conversion": "ciento",
+       "top": "días",
+       "detail": "una",
+       "line": "tarda",
+       "bottom": "hora"
+      },
+      "label": "EJEMPLO  ·  DE DÍAS A HORAS"
+     },
+     {
+      "at": "levers",
+      "style": "levers",
+      "big": "Fallar menos",
+      "detail": "Volver antes",
+      "model": "switches",
+      "motion": "lever",
+      "label": "CÓMO MEJORARLA",
+      "sync": {
+       "step1": "falle",
+       "step2": "vuelva"
+      },
+      "actionCues": {
+       "1": "falle",
+       "15": "vuelva"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05-p2",
+   "title": "Dos propuestas",
+   "chapter": 2,
+   "takes": [
+    {
+     "id": "s05-01",
+     "display": "Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo hace volver en una hora. ¿Cuál deja más disponibilidad?",
+     "spoken": "Toca elegir entre dos propuestas. Un servidor falla cada dos mil horas, de media, y tarda dos en volver. Una propuesta dobla lo que aguanta. La otra, con un repuesto a mano, lo hace volver en una hora. ¿Cuál deja más disponibilidad?",
+     "directions": [
+      "curious"
+     ],
+     "tokens": [
+      {
+       "text": "Toca",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "elegir",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "entre",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "dos",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "propuestas.",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "Un",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "servidor",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "falla",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "cada",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "dos",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "mil",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "horas,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "de",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "media,",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "y",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "tarda",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "dos",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "en",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "volver.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "Una",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "propuesta",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "dobla",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "lo",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "que",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "aguanta.",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "La",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "otra,",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "con",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "un",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "repuesto",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "a",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "mano,",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "lo",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "hace",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "volver",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "en",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "una",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "hora.",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      },
+      {
+       "text": "¿Cuál",
+       "spokenStart": 38,
+       "spokenEnd": 39
+      },
+      {
+       "text": "deja",
+       "spokenStart": 39,
+       "spokenEnd": 40
+      },
+      {
+       "text": "más",
+       "spokenStart": 40,
+       "spokenEnd": 41
+      },
+      {
+       "text": "disponibilidad?",
+       "spokenStart": 41,
+       "spokenEnd": 42
+      }
+     ],
+     "cues": [
+      {
+       "id": "q2",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 935,
+     "question": {
+      "objective": "Balanceo",
+      "tag": "pregunta tipo test · ejemplo",
+      "scenario": "Un servidor tiene un MTBF de 2000 h y un MTTR de 2 h, entendido como tiempo hasta recuperar el servicio. Hay dos propuestas.",
+      "q": "A: llevar el MTBF a 4000 h. B: bajar el MTTR a 1 h. ¿Cuál deja más disponibilidad?",
+      "options": [
+       "La A, porque dobla el tiempo entre fallos",
+       "La B, porque recuperar antes pesa más",
+       "Las dos dejan la misma, un 99,95 %",
+       "Ninguna: las dos siguen en un 99,9 %"
+      ],
+      "answer": 2,
+      "trap": 0,
+      "why": "4000 / 4002 y 2000 / 2001 son la misma fracción: un 99,95 % en las dos",
+      "trapWhy": "Doblar el MTBF sí mejora, pero lo mismo que partir el MTTR por la mitad",
+      "countdownMs": 5000,
+      "revealAt": "ok-2",
+      "trapAt": "trap-2"
+     },
+     "breath": [
+      [
+       5.39,
+       5.635,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "s05-02",
+     "display": "Las dos dejan lo mismo, un noventa y nueve coma noventa y cinco. Doblar lo que aguanta o partir por la mitad lo que tarda da la misma proporción.",
+     "spoken": "Las dos dejan lo mismo, un noventa y nueve coma noventa y cinco. Doblar lo que aguanta o partir por la mitad lo que tarda da la misma proporción.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "Las",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "dos",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "dejan",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "lo",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "mismo,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "un",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "noventa",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "y",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "coma",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "noventa",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "y",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "cinco.",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "Doblar",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "lo",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "que",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "aguanta",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "o",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "partir",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "por",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "la",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "mitad",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "lo",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "que",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "tarda",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "da",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "la",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "misma",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "proporción.",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      }
+     ],
+     "cues": [
+      {
+       "id": "ok-2",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 948,
+     "breath": [
+      [
+       1.615,
+       1.852,
+       11
+      ]
+     ]
+    },
+    {
+     "id": "s05-03",
+     "display": "Doblar el tiempo entre fallos sí mejora, pero rinde justo lo mismo que volver en la mitad. Y de las dos palancas, la de recuperar suele ser la barata. Por eso casi toda la alta disponibilidad consiste en recuperar antes.",
+     "spoken": "Doblar el tiempo entre fallos sí mejora, pero rinde justo lo mismo que volver en la mitad. Y de las dos palancas, la de recuperar suele ser la barata. Por eso casi toda la alta disponibilidad consiste en recuperar antes.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "Doblar",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "el",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "entre",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "fallos",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "sí",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "mejora,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "pero",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "rinde",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "justo",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "lo",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "mismo",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "que",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "volver",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "en",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "la",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "mitad.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "Y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "de",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "las",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "dos",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "palancas,",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "la",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "de",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "recuperar",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "suele",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "ser",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "la",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "barata.",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "Por",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "eso",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "casi",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "toda",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "la",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "alta",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "disponibilidad",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "consiste",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "en",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      },
+      {
+       "text": "recuperar",
+       "spokenStart": 38,
+       "spokenEnd": 39
+      },
+      {
+       "text": "antes.",
+       "spokenStart": 39,
+       "spokenEnd": 40
+      }
+     ],
+     "cues": [
+      {
+       "id": "trap-2",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-b",
+       "displayIndex": 17
+      }
+     ],
+     "pauseMs": 1700,
+     "seed": 961,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Casi toda la alta disponibilidad es recuperar antes",
+      "at": "rule-b",
+      "holdSec": 4
+     },
+     "breath": [
+      [
+       2.18,
+       2.51,
+       10
+      ],
+      [
+       6.84,
+       7.138,
+       7
+      ],
+      [
+       9.69,
+       9.96,
+       6
+      ]
+     ]
+    }
+   ],
+   "art": {
+    "model": "switches",
+    "label": "PREGUNTA TIPO TEST  ·  EJEMPLO",
+    "heading": "Dos propuestas",
+    "beats": [
+     {
+      "at": "rule-b",
+      "big": "La clave está en la recuperación",
+      "detail": "Un repuesto acorta la espera.",
+      "style": "closing",
+      "motion": "lever",
+      "firstPose": 15,
+      "actionCues": {
+       "15": "recuperar"
+      }
+     }
+    ],
+    "after": {
+     "equalPercent": true,
+     "top": "4 000 / 4 002",
+     "bottom": "2 000 / 2 001",
+     "result": "99,95 %",
+     "note": "La misma proporción en los dos casos"
+    },
+    "prompt": "Un servidor falla cada 2 000 h y tarda 2 h en volver.",
+    "proposals": [
+     "Subir el MTBF a 4 000 h",
+     "Bajar el MTTR a 1 h"
+    ],
+    "ask": "¿Qué da más disponibilidad?"
+   }
+  },
+  {
+   "id": "s06-serie",
+   "title": "La guirnalda y el salón",
+   "chapter": 3,
+   "takes": [
+    {
+     "id": "s06-01",
+     "display": "Un servicio casi nunca depende de una sola pieza. Si las necesita todas a la vez, las piezas están en serie.",
+     "spoken": "Un servicio casi nunca depende de una sola pieza. Si las necesita todas a la vez, las piezas están en serie.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "Un",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "servicio",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "casi",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "nunca",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "depende",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "de",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "una",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "sola",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "pieza.",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "Si",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "las",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "necesita",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "todas",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "a",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "la",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "vez,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "las",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "piezas",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "están",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "en",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "serie.",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      }
+     ],
+     "cues": [
+      {
+       "id": "chain",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 3760336484,
+     "breath": []
+    },
+    {
+     "id": "s06-02",
+     "display": "Es como una guirnalda de bombillas de las antiguas. Se funde una, y se apaga entera.",
+     "spoken": "Es como una guirnalda de bombillas de las antiguas. Se funde una, y se apaga entera.",
+     "directions": [
+      "warm"
+     ],
+     "tokens": [
+      {
+       "text": "Es",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "como",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "una",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "guirnalda",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "de",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "bombillas",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "de",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "las",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "antiguas.",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "Se",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "funde",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "una,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "se",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "apaga",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "entera.",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      }
+     ],
+     "cues": [
+      {
+       "id": "garland",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 1719226644,
+     "breath": []
+    },
+    {
+     "id": "s06-03",
+     "display": "En serie se multiplican las disponibilidades. Como todas son menores que uno, el total queda por debajo de la pieza más débil.",
+     "spoken": "En serie se multiplican las disponibilidades. Como todas son menores que uno, el total queda por debajo de la pieza más débil.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "En",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "serie",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "se",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "multiplican",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "las",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "disponibilidades.",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Como",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "todas",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "son",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "menores",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "que",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "uno,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "el",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "total",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "queda",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "por",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "debajo",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "de",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "la",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "pieza",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "más",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "débil.",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      }
+     ],
+     "cues": [
+      {
+       "id": "product",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 896510486,
+     "breath": []
+    },
+    {
+     "id": "s06-04",
+     "display": "Ahora, un salón con dos lámparas. Mientras quede una encendida, hay luz. Eso es estar en paralelo, y ahí lo que se multiplica es lo que falla, la indisponibilidad.",
+     "spoken": "Ahora, un salón con dos lámparas. Mientras quede una encendida, hay luz. Eso es estar en paralelo, y ahí lo que se multiplica es lo que falla, la indisponibilidad.",
+     "directions": [
+      "thoughtful"
+     ],
+     "tokens": [
+      {
+       "text": "Ahora,",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "un",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "salón",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "con",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "dos",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "lámparas.",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Mientras",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "quede",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "una",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "encendida,",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "hay",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "luz.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "Eso",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "es",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "estar",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "en",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "paralelo,",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "ahí",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "lo",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "que",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "se",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "multiplica",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "es",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "lo",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "que",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "falla,",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "la",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "indisponibilidad.",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      }
+     ],
+     "cues": [
+      {
+       "id": "lamps",
+       "displayIndex": 0
+      },
+      {
+       "id": "parallel",
+       "displayIndex": 12
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 3095408234,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Serie: se multiplica A. Paralelo: se multiplica 1 − A",
+      "at": "parallel",
+      "holdSec": 5
+     },
+     "breath": []
+    },
+    {
+     "id": "s06-05",
+     "display": "Dos piezas de tres nueves en paralelo dan seis nueves. O sea, en paralelo, los nueves se suman.",
+     "spoken": "Dos piezas de tres nueves en paralelo dan seis nueves. O sea, en paralelo, los nueves se suman.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Dos",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "piezas",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "de",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "tres",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "nueves",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "en",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "paralelo",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "dan",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "seis",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "O",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "sea,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "en",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "paralelo,",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "los",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "nueves",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "se",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "suman.",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      }
+     ],
+     "cues": [
+      {
+       "id": "sixnines",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 4109401396,
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s07-p3",
+   "title": "Una cadena a medio doblar",
+   "chapter": 3,
+   "takes": [
+    {
+     "id": "s07-01",
+     "display": "Te pongo una cadena a medio doblar. Un servicio necesita un encaminador y un servidor, los dos de tres nueves. Se dobla el servidor, con dos que fallan por separado, y el encaminador sigue solo. ¿Qué disponibilidad queda?",
+     "spoken": "Te pongo una cadena a medio doblar. Un servicio necesita un encaminador y un servidor, los dos de tres nueves. Se dobla el servidor, con dos que fallan por separado, y el encaminador sigue solo. ¿Qué disponibilidad queda?",
+     "directions": [
+      "intrigued"
+     ],
+     "tokens": [
+      {
+       "text": "Te",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "pongo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "una",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "cadena",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "a",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "medio",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "doblar.",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "Un",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "servicio",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "necesita",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "un",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "encaminador",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "un",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "servidor,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "los",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "dos",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "de",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "tres",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "Se",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "dobla",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "el",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "servidor,",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "con",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "dos",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "que",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "fallan",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "por",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "separado,",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "y",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "el",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "encaminador",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "sigue",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "solo.",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "¿Qué",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "disponibilidad",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "queda?",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      }
+     ],
+     "cues": [
+      {
+       "id": "q3",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 1898882025,
+     "question": {
+      "objective": "Balanceo",
+      "tag": "pregunta tipo test · ejemplo",
+      "scenario": "Un servicio necesita un encaminador y un servidor, cada uno al 99,9 %. Se doblan los servidores, independientes; el encaminador sigue solo.",
+      "q": "¿Qué disponibilidad tiene ahora el servicio?",
+      "options": [
+       "99,9999 %",
+       "99,8999 %",
+       "99,8001 %",
+       "99,95 %"
+      ],
+      "answer": 1,
+      "trap": 0,
+      "why": "0,999 × (1 − 0,001 × 0,001) = 0,998999: el encaminador solo pone el techo",
+      "trapWhy": "Seis nueves es solo la pareja de servidores: el encaminador sigue en serie",
+      "countdownMs": 5000,
+      "revealAt": "ok-3",
+      "trapAt": "trap-3"
+     },
+     "breath": []
+    },
+    {
+     "id": "s07-02",
+     "display": "Algo menos de tres nueves. La pareja de servidores sube a seis, pero se multiplica por el encaminador, que sigue con sus tres.",
+     "spoken": "Algo menos de tres nueves. La pareja de servidores sube a seis, pero se multiplica por el encaminador, que sigue con sus tres.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "Algo",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "menos",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "de",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "tres",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "nueves.",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "La",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "pareja",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "de",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "servidores",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "sube",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "a",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "seis,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "pero",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "se",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "multiplica",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "por",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "el",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "encaminador,",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "que",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "sigue",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "con",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "sus",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "tres.",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      }
+     ],
+     "cues": [
+      {
+       "id": "ok-3",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 2144550675,
+     "breath": []
+    },
+    {
+     "id": "s07-03",
+     "display": "Los seis nueves son solo los de la pareja, sin contar el encaminador. La pieza que se queda sin doblar pone el techo, y de ahí no pasas.",
+     "spoken": "Los seis nueves son solo los de la pareja, sin contar el encaminador. La pieza que se queda sin doblar pone el techo, y de ahí no pasas.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "Los",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "seis",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "nueves",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "son",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "solo",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "los",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "de",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "la",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "pareja,",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "sin",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "contar",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "el",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "encaminador.",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "La",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "pieza",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "que",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "se",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "queda",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "sin",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "doblar",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "pone",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "el",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "techo,",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "y",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "de",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "ahí",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "no",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "pasas.",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      }
+     ],
+     "cues": [
+      {
+       "id": "trap-3",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-c",
+       "displayIndex": 13
+      }
+     ],
+     "pauseMs": 1700,
+     "seed": 48045177,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "La pieza sin doblar pone el techo de la cadena",
+      "at": "rule-c",
+      "holdSec": 4
+     },
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s08-comparten",
+   "title": "La misma regleta",
+   "chapter": 4,
+   "takes": [
+    {
+     "id": "s08-01",
+     "display": "Vamos al Consorcio. Delante de su sede electrónica hay una pareja de balanceadores, y detrás, una pareja de servidores.",
+     "spoken": "Vamos al Consorcio. Delante de su sede electrónica hay una pareja de balanceadores, y detrás, una pareja de servidores.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "Vamos",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "al",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "Consorcio.",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "Delante",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "de",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "su",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "sede",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "electrónica",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "hay",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "una",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "pareja",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "de",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "balanceadores,",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "y",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "detrás,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "una",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "pareja",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "de",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "servidores.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      }
+     ],
+     "cues": [
+      {
+       "id": "pair",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 3404526792,
+     "breath": []
+    },
+    {
+     "id": "s08-02",
+     "display": "Pero todo entra por un solo operador, con una sola dirección pública. Y el CPD está en el propio edificio de la sede central.",
+     "spoken": "Pero todo entra por un solo operador, con una sola dirección pública. Y el ce pe de está en el propio edificio de la sede central.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "Pero",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "todo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "entra",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "por",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "un",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "solo",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "operador,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "con",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "una",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "sola",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "dirección",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "pública.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "Y",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "el",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "CPD",
+       "spokenStart": 14,
+       "spokenEnd": 17
+      },
+      {
+       "text": "está",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "en",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "el",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "propio",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "edificio",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "de",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "la",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "sede",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "central.",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      }
+     ],
+     "cues": [
+      {
+       "id": "line",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 1277211449,
+     "breath": []
+    },
+    {
+     "id": "s08-03",
+     "display": "Con cifras de ejemplo, la cuenta sale clara. Casi todo el tiempo parado lo ponen la línea y el encaminador, que no están doblados.",
+     "spoken": "Con cifras de ejemplo, la cuenta sale clara. Casi todo el tiempo parado lo ponen la línea y el encaminador, que no están doblados.",
+     "directions": [
+      "thoughtful"
+     ],
+     "tokens": [
+      {
+       "text": "Con",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "cifras",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "de",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "ejemplo,",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "la",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "cuenta",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "sale",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "clara.",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "Casi",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "todo",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "el",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "parado",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "lo",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "ponen",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "la",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "línea",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "el",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "encaminador,",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "que",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "no",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "están",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "doblados.",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      }
+     ],
+     "cues": [
+      {
+       "id": "calc",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 124115916,
+     "breath": []
+    },
+    {
+     "id": "s08-04",
+     "display": "Y aun así es optimista. Vuelve a las lámparas. Si las dos van a la misma regleta y la regleta falla, te quedas a oscuras.",
+     "spoken": "Y aun así es optimista. Vuelve a las lámparas. Si las dos van a la misma regleta y la regleta falla, te quedas a oscuras.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Y",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "aun",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "así",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "es",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "optimista.",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "Vuelve",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "a",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "las",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "lámparas.",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "Si",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "las",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "dos",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "van",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "a",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "la",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "misma",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "regleta",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "la",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "regleta",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "falla,",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "te",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "quedas",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "a",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "oscuras.",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      }
+     ],
+     "cues": [
+      {
+       "id": "lamps2",
+       "displayIndex": 0
+      },
+      {
+       "id": "strip",
+       "displayIndex": 9
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2031089669,
+     "breath": []
+    },
+    {
+     "id": "s08-05",
+     "display": "El cálculo en paralelo supone que las piezas fallan por causas distintas. Si comparten sala, línea o edificio, un corte de luz o una avería de la línea las tumba juntas.",
+     "spoken": "El cálculo en paralelo supone que las piezas fallan por causas distintas. Si comparten sala, línea o edificio, un corte de luz o una avería de la línea las tumba juntas.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "El",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "cálculo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "en",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "paralelo",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "supone",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "que",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "las",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "piezas",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "fallan",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "por",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "causas",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "distintas.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "Si",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "comparten",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "sala,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "línea",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "o",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "edificio,",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "un",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "corte",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "de",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "luz",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "o",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "una",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "avería",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "de",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "la",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "línea",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "las",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "tumba",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "juntas.",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      }
+     ],
+     "cues": [
+      {
+       "id": "shared",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 4261006204,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Paralelo solo si fallan por causas distintas",
+      "at": "shared",
+      "holdSec": 4
+     },
+     "breath": []
+    },
+    {
+     "id": "s08-06",
+     "display": "Si una pieza, ella sola, puede tumbar el servicio, es un punto único de fallo.",
+     "spoken": "Si una pieza, ella sola, puede tumbar el servicio, es un punto único de fallo.",
+     "directions": [
+      "calm"
+     ],
+     "tokens": [
+      {
+       "text": "Si",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "una",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "pieza,",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "ella",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "sola,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "puede",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "tumbar",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "el",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "servicio,",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "es",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "un",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "punto",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "único",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "de",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "fallo.",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      }
+     ],
+     "cues": [
+      {
+       "id": "spof",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 2854153033,
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s09-p4",
+   "title": "Un caso de enchufes",
+   "chapter": 4,
+   "takes": [
+    {
+     "id": "s09-01",
+     "display": "Ahora, un caso de enchufes. Una empresa va a montar dos servidores redundantes y duda dónde ponerlos. ¿Con qué colocación se acerca más a la realidad su cálculo en paralelo?",
+     "spoken": "Ahora, un caso de enchufes. Una empresa va a montar dos servidores redundantes y duda dónde ponerlos. ¿Con qué colocación se acerca más a la realidad su cálculo en paralelo?",
+     "directions": [
+      "curious"
+     ],
+     "tokens": [
+      {
+       "text": "Ahora,",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "un",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "caso",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "de",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "enchufes.",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "Una",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "empresa",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "va",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "a",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "montar",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "dos",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "servidores",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "redundantes",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "y",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "duda",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "dónde",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "ponerlos.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "¿Con",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "qué",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "colocación",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "se",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "acerca",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "más",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "a",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "la",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "realidad",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "su",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "cálculo",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "en",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "paralelo?",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      }
+     ],
+     "cues": [
+      {
+       "id": "q4",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 165296941,
+     "question": {
+      "objective": "Balanceo",
+      "tag": "pregunta tipo test · ejemplo · otra organización",
+      "scenario": "Otra organización va a montar dos servidores redundantes y calcula su disponibilidad como si estuvieran en paralelo.",
+      "q": "¿Con qué colocación se acerca más ese cálculo a la realidad?",
+      "options": [
+       "En el mismo armario, cada uno con su propia fuente",
+       "En el mismo armario, los dos a la misma regleta",
+       "En dos edificios, cada uno con su luz y su línea",
+       "En dos salas del mismo edificio, con la misma línea"
+      ],
+      "answer": 2,
+      "trap": 0,
+      "why": "Solo ahí no comparten sala, luz ni línea: pueden fallar por causas distintas",
+      "trapWhy": "Fuente propia, pero la misma sala: un corte de luz los apaga a la vez",
+      "countdownMs": 5000,
+      "revealAt": "ok-4",
+      "trapAt": "trap-4"
+     },
+     "breath": []
+    },
+    {
+     "id": "s09-02",
+     "display": "En dos edificios, cada uno con su luz y su línea, porque es donde menos cosas comparten.",
+     "spoken": "En dos edificios, cada uno con su luz y su línea, porque es donde menos cosas comparten.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "En",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "dos",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "edificios,",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "cada",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "uno",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "con",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "su",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "luz",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "y",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "su",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "línea,",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "porque",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "es",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "donde",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "menos",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "cosas",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "comparten.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      }
+     ],
+     "cues": [
+      {
+       "id": "ok-4",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 2580855246,
+     "breath": []
+    },
+    {
+     "id": "s09-03",
+     "display": "Con fuente propia, si se rompe una, el otro sigue, pero los dos están en la misma sala. En el Consorcio, compartir edificio se quitaría con un CPD de respaldo en otro, y hoy no lo tiene.",
+     "spoken": "Con fuente propia, si se rompe una, el otro sigue, pero los dos están en la misma sala. En el Consorcio, compartir edificio se quitaría con un ce pe de de respaldo en otro, y hoy no lo tiene.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "Con",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "fuente",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "propia,",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "si",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "se",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "rompe",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "una,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "el",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "otro",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "sigue,",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "pero",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "los",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "dos",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "están",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "en",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "la",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "misma",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "sala.",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "En",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "el",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "Consorcio,",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "compartir",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "edificio",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "se",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "quitaría",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "con",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "un",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "CPD",
+       "spokenStart": 27,
+       "spokenEnd": 30
+      },
+      {
+       "text": "de",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "respaldo",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "en",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "otro,",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "y",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "hoy",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "no",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "lo",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      },
+      {
+       "text": "tiene.",
+       "spokenStart": 38,
+       "spokenEnd": 39
+      }
+     ],
+     "cues": [
+      {
+       "id": "trap-4",
+       "displayIndex": 0
+      },
+      {
+       "id": "backup",
+       "displayIndex": 18
+      }
+     ],
+     "pauseMs": 1200,
+     "seed": 194927224,
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s10-latido",
+   "title": "El cable del latido",
+   "chapter": 5,
+   "takes": [
+    {
+     "id": "s10-01",
+     "display": "Volvemos a la pareja de balanceadores. Uno atiende la dirección por la que entra el servicio, y el otro espera para relevarlo. Eso es activo-pasivo.",
+     "spoken": "Volvemos a la pareja de balanceadores. Uno atiende la dirección por la que entra el servicio, y el otro espera para relevarlo. Eso es activo-pasivo.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "Volvemos",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "a",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "la",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "pareja",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "de",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "balanceadores.",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Uno",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "atiende",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "la",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "dirección",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "por",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "la",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "que",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "entra",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "el",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "servicio,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "y",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "el",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "otro",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "espera",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "para",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "relevarlo.",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "Eso",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "es",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "activo-pasivo.",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      }
+     ],
+     "cues": [
+      {
+       "id": "active",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 2942456295,
+     "breath": []
+    },
+    {
+     "id": "s10-02",
+     "display": "Para saber si el otro sigue vivo, se mandan una señal cada poco, el latido, por un cable directo.",
+     "spoken": "Para saber si el otro sigue vivo, se mandan una señal cada poco, el latido, por un cable directo.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "Para",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "saber",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "si",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "el",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "otro",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "sigue",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "vivo,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "se",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "mandan",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "una",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "señal",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "cada",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "poco,",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "el",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "latido,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "por",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "un",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "cable",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "directo.",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      }
+     ],
+     "cues": [
+      {
+       "id": "heartbeat",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 4018840116,
+     "breath": []
+    },
+    {
+     "id": "s10-03",
+     "display": "Es como dos personas que se turnan en un mostrador y se avisan por radio. Una atiende, y la otra oye cada poco un «sigo aquí».",
+     "spoken": "Es como dos personas que se turnan en un mostrador y se avisan por radio. Una atiende, y la otra oye cada poco un «sigo aquí».",
+     "directions": [
+      "warm"
+     ],
+     "tokens": [
+      {
+       "text": "Es",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "como",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "dos",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "personas",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "que",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "se",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "turnan",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "en",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "un",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "mostrador",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "y",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "se",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "avisan",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "por",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "radio.",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "Una",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "atiende,",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "la",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "otra",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "oye",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "cada",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "poco",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "un",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "«sigo",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "aquí».",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      }
+     ],
+     "cues": [
+      {
+       "id": "radio",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 3696560030,
+     "breath": []
+    },
+    {
+     "id": "s10-04",
+     "display": "Ahora imagina que se suelta ese cable con los dos encendidos. La radio se queda muda, y el pasivo no sabe si su compañero se ha ido o si solo falla la radio.",
+     "spoken": "Ahora imagina que se suelta ese cable con los dos encendidos. La radio se queda muda, y el pasivo no sabe si su compañero se ha ido o si solo falla la radio.",
+     "directions": [
+      "thoughtful"
+     ],
+     "tokens": [
+      {
+       "text": "Ahora",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "imagina",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "que",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "se",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "suelta",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "ese",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "cable",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "con",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "los",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "dos",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "encendidos.",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "La",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "radio",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "se",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "queda",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "muda,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "y",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "el",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "pasivo",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "no",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "sabe",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "si",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "su",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "compañero",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "se",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "ha",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "ido",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "o",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "si",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "solo",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "falla",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "la",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "radio.",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      }
+     ],
+     "cues": [
+      {
+       "id": "cut",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2366581222,
+     "breath": []
+    },
+    {
+     "id": "s10-05",
+     "display": "Si decide que se ha ido, se queda con la dirección del servicio. Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
+     "spoken": "Si decide que se ha ido, se queda con la dirección del servicio. Y ahora dos equipos responden por la misma. Eso es el cerebro dividido, y es peor que una caída limpia.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Si",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "decide",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "que",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "se",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "ha",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "ido,",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "se",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "queda",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "con",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "la",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "dirección",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "del",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "servicio.",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "Y",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "ahora",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "dos",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "equipos",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "responden",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "por",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "la",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "misma.",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "Eso",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "es",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "el",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "cerebro",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "dividido,",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "y",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "es",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "peor",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "que",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "una",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "caída",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "limpia.",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      }
+     ],
+     "cues": [
+      {
+       "id": "take",
+       "displayIndex": 0
+      },
+      {
+       "id": "split",
+       "displayIndex": 13
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 3341985482,
+     "breath": []
+    },
+    {
+     "id": "s10-06",
+     "display": "La defensa clásica es contar votos. Cada equipo del grupo, cada nodo, tiene uno, y el grupo solo sigue con más de la mitad. Eso es el quórum, y tras un corte solo un trozo puede tenerlo.",
+     "spoken": "La defensa clásica es contar votos. Cada equipo del grupo, cada nodo, tiene uno, y el grupo solo sigue con más de la mitad. Eso es el quórum, y tras un corte solo un trozo puede tenerlo.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "La",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "defensa",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "clásica",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "es",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "contar",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "votos.",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "Cada",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "equipo",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "del",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "grupo,",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "cada",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "nodo,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "tiene",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "uno,",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "y",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "el",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "grupo",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "solo",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "sigue",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "con",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "más",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "de",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "la",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "mitad.",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "Eso",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "es",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "el",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "quórum,",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "y",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "tras",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "un",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "corte",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "solo",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "un",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "trozo",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "puede",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "tenerlo.",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      }
+     ],
+     "cues": [
+      {
+       "id": "quorum",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2534342984,
+     "breath": []
+    },
+    {
+     "id": "s10-07",
+     "display": "Con dos no hay desempate, así que se añade un tercer voto que no da servicio, el testigo. Si cae uno, el otro reúne dos votos de tres y sigue.",
+     "spoken": "Con dos no hay desempate, así que se añade un tercer voto que no da servicio, el testigo. Si cae uno, el otro reúne dos votos de tres y sigue.",
+     "directions": [
+      "calm"
+     ],
+     "tokens": [
+      {
+       "text": "Con",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "dos",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "no",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "hay",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "desempate,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "así",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "que",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "se",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "añade",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "un",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "tercer",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "voto",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "que",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "no",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "da",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "servicio,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "el",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "testigo.",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "Si",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "cae",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "uno,",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "el",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "otro",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "reúne",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "dos",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "votos",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "de",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "tres",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "y",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "sigue.",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      }
+     ],
+     "cues": [
+      {
+       "id": "witness",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2022598197,
+     "breath": []
+    },
+    {
+     "id": "s10-08",
+     "display": "En la pareja del Consorcio, cómo se evita depende de su fabricante. La idea es un tercer voto, y no fiar el latido a un solo cable.",
+     "spoken": "En la pareja del Consorcio, cómo se evita depende de su fabricante. La idea es un tercer voto, y no fiar el latido a un solo cable.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "En",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "la",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "pareja",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "del",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "Consorcio,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "cómo",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "se",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "evita",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "depende",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "de",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "su",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "fabricante.",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "La",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "idea",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "es",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "un",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "tercer",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "voto,",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "y",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "no",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "fiar",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "el",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "latido",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "a",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "un",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "solo",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "cable.",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      }
+     ],
+     "cues": [
+      {
+       "id": "vendor",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 741778464,
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s11-p5",
+   "title": "Un recuento de votos",
+   "chapter": 5,
+   "takes": [
+    {
+     "id": "s11-01",
+     "display": "Y un recuento de votos para terminar. Un grupo de cinco nodos, con un voto cada uno y sin testigo. Un corte de red lo parte en dos trozos, uno de tres nodos y otro de dos. ¿Qué pasa?",
+     "spoken": "Y un recuento de votos para terminar. Un grupo de cinco nodos, con un voto cada uno y sin testigo. Un corte de red lo parte en dos trozos, uno de tres nodos y otro de dos. ¿Qué pasa?",
+     "directions": [
+      "intrigued"
+     ],
+     "tokens": [
+      {
+       "text": "Y",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "un",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "recuento",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "de",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "votos",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "para",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "terminar.",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "Un",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "grupo",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "de",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "cinco",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "nodos,",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "con",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "un",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "voto",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "cada",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "uno",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "sin",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "testigo.",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "Un",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "corte",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "de",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "red",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "lo",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "parte",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "en",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "dos",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "trozos,",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "uno",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "de",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      },
+      {
+       "text": "tres",
+       "spokenStart": 31,
+       "spokenEnd": 32
+      },
+      {
+       "text": "nodos",
+       "spokenStart": 32,
+       "spokenEnd": 33
+      },
+      {
+       "text": "y",
+       "spokenStart": 33,
+       "spokenEnd": 34
+      },
+      {
+       "text": "otro",
+       "spokenStart": 34,
+       "spokenEnd": 35
+      },
+      {
+       "text": "de",
+       "spokenStart": 35,
+       "spokenEnd": 36
+      },
+      {
+       "text": "dos.",
+       "spokenStart": 36,
+       "spokenEnd": 37
+      },
+      {
+       "text": "¿Qué",
+       "spokenStart": 37,
+       "spokenEnd": 38
+      },
+      {
+       "text": "pasa?",
+       "spokenStart": 38,
+       "spokenEnd": 39
+      }
+     ],
+     "cues": [
+      {
+       "id": "q5",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 2753827477,
+     "question": {
+      "objective": "Balanceo",
+      "tag": "pregunta tipo test · ejemplo · otra organización",
+      "scenario": "Un clúster de cinco nodos, un voto por nodo y sin testigo, queda partido por un corte de red en dos trozos: uno de tres nodos y otro de dos.",
+      "q": "Con quórum de mayoría, como lo describe Microsoft, ¿qué pasa?",
+      "options": [
+       "Siguen los dos trozos, cada uno con sus nodos",
+       "Sigue solo el trozo de tres nodos",
+       "Sigue el trozo donde estaba el nodo activo",
+       "Se paran los dos hasta que vuelva la red"
+      ],
+      "answer": 1,
+      "trap": 3,
+      "why": "Tres de cinco votos es más de la mitad; dos de cinco, no",
+      "trapWhy": "Pararlo todo pasaría sin mayoría; el trozo de tres la tiene y sigue",
+      "countdownMs": 5000,
+      "revealAt": "ok-5",
+      "trapAt": "trap-5"
+     },
+     "breath": []
+    },
+    {
+     "id": "s11-02",
+     "display": "Sigue solo el de tres, porque tres de cinco es más de la mitad, y dos, no.",
+     "spoken": "Sigue solo el de tres, porque tres de cinco es más de la mitad, y dos, no.",
+     "directions": [
+      "confident"
+     ],
+     "tokens": [
+      {
+       "text": "Sigue",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "solo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "el",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "de",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "tres,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "porque",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "tres",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "de",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "cinco",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "es",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "más",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "de",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "la",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "mitad,",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "y",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "dos,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "no.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      }
+     ],
+     "cues": [
+      {
+       "id": "ok-5",
+       "displayIndex": 0
+      }
+     ],
+     "pauseMs": 400,
+     "seed": 1026840292,
+     "breath": []
+    },
+    {
+     "id": "s11-03",
+     "display": "Pararlo todo es lo que pasaría si ningún trozo tuviera mayoría, y el de tres la tiene. Y como solo uno puede tenerla, nunca hay dos dando servicio a la vez.",
+     "spoken": "Pararlo todo es lo que pasaría si ningún trozo tuviera mayoría, y el de tres la tiene. Y como solo uno puede tenerla, nunca hay dos dando servicio a la vez.",
+     "directions": [
+      "firm"
+     ],
+     "tokens": [
+      {
+       "text": "Pararlo",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "todo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "es",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "lo",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "que",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "pasaría",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "si",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "ningún",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "trozo",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "tuviera",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "mayoría,",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "y",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "el",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "de",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "tres",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "la",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "tiene.",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "Y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "como",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "solo",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "uno",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "puede",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "tenerla,",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "nunca",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "hay",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      },
+      {
+       "text": "dos",
+       "spokenStart": 25,
+       "spokenEnd": 26
+      },
+      {
+       "text": "dando",
+       "spokenStart": 26,
+       "spokenEnd": 27
+      },
+      {
+       "text": "servicio",
+       "spokenStart": 27,
+       "spokenEnd": 28
+      },
+      {
+       "text": "a",
+       "spokenStart": 28,
+       "spokenEnd": 29
+      },
+      {
+       "text": "la",
+       "spokenStart": 29,
+       "spokenEnd": 30
+      },
+      {
+       "text": "vez.",
+       "spokenStart": 30,
+       "spokenEnd": 31
+      }
+     ],
+     "cues": [
+      {
+       "id": "trap-5",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-e",
+       "displayIndex": 17
+      }
+     ],
+     "pauseMs": 1700,
+     "seed": 1516486146,
+     "exam": {
+      "objective": "Balanceo",
+      "text": "Quórum: más de la mitad. Con dos nodos, un testigo",
+      "at": "rule-e",
+      "holdSec": 4
+     },
+     "breath": []
+    }
+   ]
+  },
+  {
+   "id": "s12-cierre",
+   "title": "Lo que se guarda",
+   "chapter": 5,
+   "takes": [
+    {
+     "id": "s12-01",
+     "display": "Esto es lo que merece la pena guardar. Cada nueve más divide entre diez el tiempo parado, y la base de tiempo se dice siempre.",
+     "spoken": "Esto es lo que merece la pena guardar. Cada nueve más divide entre diez el tiempo parado, y la base de tiempo se dice siempre.",
+     "directions": [
+      "cheerful"
+     ],
+     "tokens": [
+      {
+       "text": "Esto",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "es",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "lo",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "que",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "merece",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "la",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "pena",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "guardar.",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "Cada",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "nueve",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "más",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "divide",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "entre",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "diez",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "el",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "parado,",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "y",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "la",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "base",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "de",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "tiempo",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "se",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "dice",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      },
+      {
+       "text": "siempre.",
+       "spokenStart": 24,
+       "spokenEnd": 25
+      }
+     ],
+     "cues": [
+      {
+       "id": "recap",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-1",
+       "displayIndex": 8
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 2450869527,
+     "breath": []
+    },
+    {
+     "id": "s12-02",
+     "display": "Se gana fallando menos o volviendo antes, y lo barato suele ser volver antes. En serie, la pieza sin doblar pone el techo.",
+     "spoken": "Se gana fallando menos o volviendo antes, y lo barato suele ser volver antes. En serie, la pieza sin doblar pone el techo.",
+     "directions": [
+      "clear"
+     ],
+     "tokens": [
+      {
+       "text": "Se",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "gana",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "fallando",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "menos",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "o",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "volviendo",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "antes,",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "y",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "lo",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "barato",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "suele",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "ser",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "volver",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "antes.",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "En",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "serie,",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "la",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "pieza",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "sin",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "doblar",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "pone",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "el",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "techo.",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      }
+     ],
+     "cues": [
+      {
+       "id": "rule-2",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-3",
+       "displayIndex": 14
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 2359955731,
+     "breath": []
+    },
+    {
+     "id": "s12-03",
+     "display": "El paralelo solo vale si las piezas no comparten lo que las tumba. Y con dos nodos, un tercer voto evita el cerebro dividido.",
+     "spoken": "El paralelo solo vale si las piezas no comparten lo que las tumba. Y con dos nodos, un tercer voto evita el cerebro dividido.",
+     "directions": [
+      "steady"
+     ],
+     "tokens": [
+      {
+       "text": "El",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "paralelo",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "solo",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "vale",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "si",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "las",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "piezas",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "no",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "comparten",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "lo",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "que",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "las",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "tumba.",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "Y",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "con",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "dos",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "nodos,",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "un",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "tercer",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "voto",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "evita",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "el",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      },
+      {
+       "text": "cerebro",
+       "spokenStart": 22,
+       "spokenEnd": 23
+      },
+      {
+       "text": "dividido.",
+       "spokenStart": 23,
+       "spokenEnd": 24
+      }
+     ],
+     "cues": [
+      {
+       "id": "rule-4",
+       "displayIndex": 0
+      },
+      {
+       "id": "rule-5",
+       "displayIndex": 13
+      }
+     ],
+     "pauseMs": 300,
+     "seed": 1508782782,
+     "breath": []
+    },
+    {
+     "id": "s12-04",
+     "display": "Antes de presumir de nueves, busca qué comparten tus parejas. Con esto en la cabeza, te toca el cuestionario de la lección.",
+     "spoken": "Antes de presumir de nueves, busca qué comparten tus parejas. Con esto en la cabeza, te toca el cuestionario de la lección.",
+     "directions": [
+      "engaging"
+     ],
+     "tokens": [
+      {
+       "text": "Antes",
+       "spokenStart": 0,
+       "spokenEnd": 1
+      },
+      {
+       "text": "de",
+       "spokenStart": 1,
+       "spokenEnd": 2
+      },
+      {
+       "text": "presumir",
+       "spokenStart": 2,
+       "spokenEnd": 3
+      },
+      {
+       "text": "de",
+       "spokenStart": 3,
+       "spokenEnd": 4
+      },
+      {
+       "text": "nueves,",
+       "spokenStart": 4,
+       "spokenEnd": 5
+      },
+      {
+       "text": "busca",
+       "spokenStart": 5,
+       "spokenEnd": 6
+      },
+      {
+       "text": "qué",
+       "spokenStart": 6,
+       "spokenEnd": 7
+      },
+      {
+       "text": "comparten",
+       "spokenStart": 7,
+       "spokenEnd": 8
+      },
+      {
+       "text": "tus",
+       "spokenStart": 8,
+       "spokenEnd": 9
+      },
+      {
+       "text": "parejas.",
+       "spokenStart": 9,
+       "spokenEnd": 10
+      },
+      {
+       "text": "Con",
+       "spokenStart": 10,
+       "spokenEnd": 11
+      },
+      {
+       "text": "esto",
+       "spokenStart": 11,
+       "spokenEnd": 12
+      },
+      {
+       "text": "en",
+       "spokenStart": 12,
+       "spokenEnd": 13
+      },
+      {
+       "text": "la",
+       "spokenStart": 13,
+       "spokenEnd": 14
+      },
+      {
+       "text": "cabeza,",
+       "spokenStart": 14,
+       "spokenEnd": 15
+      },
+      {
+       "text": "te",
+       "spokenStart": 15,
+       "spokenEnd": 16
+      },
+      {
+       "text": "toca",
+       "spokenStart": 16,
+       "spokenEnd": 17
+      },
+      {
+       "text": "el",
+       "spokenStart": 17,
+       "spokenEnd": 18
+      },
+      {
+       "text": "cuestionario",
+       "spokenStart": 18,
+       "spokenEnd": 19
+      },
+      {
+       "text": "de",
+       "spokenStart": 19,
+       "spokenEnd": 20
+      },
+      {
+       "text": "la",
+       "spokenStart": 20,
+       "spokenEnd": 21
+      },
+      {
+       "text": "lección.",
+       "spokenStart": 21,
+       "spokenEnd": 22
+      }
+     ],
+     "cues": [
+      {
+       "id": "phrase",
+       "displayIndex": 0
+      },
+      {
+       "id": "next",
+       "displayIndex": 10
+      },
+      {
+       "id": "endcard",
+       "displayIndex": 15
+      }
+     ],
+     "pauseMs": 250,
+     "seed": 2861477266,
+     "breath": []
+    }
+   ]
+  }
+ ]
+}

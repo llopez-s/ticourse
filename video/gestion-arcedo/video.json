@@ -7,24 +7,26 @@
   "track": "opo",
   "lesson": "op3m6",
   "music": "Go On Going - Stayloose.mp3",
-  "credits": ["Ilustraciones generadas con IA."],
-  "youtubeTitle": "SNMP, syslog y flujos: cómo se vigila una red",
+  "credits": [
+    "Ilustraciones generadas con IA."
+  ],
+  "youtubeTitle": "SNMP: contadores, avisos y quién puede preguntar a los equipos",
   "tags": [
     "SNMP",
+    "SNMP y contadores de red",
     "gestión de red",
     "monitorización de red",
-    "contadores SNMP",
+    "gestor y agente",
+    "MIB",
     "ifHCInOctets",
-    "Counter64",
-    "syslog",
-    "severidad syslog",
-    "RFC 5424",
-    "NetFlow",
-    "IPFIX",
-    "flujos de red",
-    "muestreo de flujos",
+    "sysUpTime",
+    "Counter32 y Counter64",
     "trap e inform",
     "comunidad SNMP",
-    "SNMPv3"
+    "SNMPv3",
+    "authPriv",
+    "VACM",
+    "ancho de banda",
+    "oposiciones TIC"
   ]
 }

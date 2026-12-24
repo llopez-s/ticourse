@@ -1,0 +1,207 @@
+{
+  "title": "Un puesto infectado y las defensas del dominio",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 496,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Lo que guarda un puesto"
+    },
+    {
+      "n": 2,
+      "title": "Quién hay al otro lado"
+    },
+    {
+      "n": 3,
+      "title": "Las cuentas de los programas"
+    },
+    {
+      "n": 4,
+      "title": "Las cuentas que administran"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Un puesto infectado",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso supuesto · datos ficticios», sin fecha. En un puesto salta el aviso «programa malicioso detectado» (`alert`) y se desconecta de la red (`unplug`). Título «Defensas del dominio» (`title`, antes de los 12 s) y la promesa en tres chips: «qué se roba · qué se nota · cómo se evita» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "alert",
+        "unplug",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-hash",
+      "chapter": 1,
+      "title": "No hace falta la contraseña",
+      "targetSec": 45,
+      "wordBudget": 122,
+      "goal": "El puesto por dentro, con tres fichas: «documentos», «sesiones abiertas» y «hash de la contraseña» (`inside`). Una contraseña tapada entra en un cálculo y sale una fila de puntos, «hash · un resumen», sin ningún valor legible (`hash`). La silueta sin rostro presenta el resumen y otro equipo lo acepta, rótulo «pass-the-hash · con NTLM» (`pth`). El registro del otro equipo muestra una línea corriente, «inicio de sesión correcto» (`normal`). Una imagen de instalación que se copia en 40 puestos, «supuesto», todos con la cuenta «administrador local» (`image`) y el mismo candado (`same`). No se muestra ninguna orden ni herramienta de ataque",
+      "requiredCues": [
+        "inside",
+        "hash",
+        "pth",
+        "normal",
+        "image",
+        "same"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Los otros treinta y nueve",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: una sala con filas de puestos a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y se encienden 39 puestos con el mismo candado. En `trap-1`, la trampa: solo el puesto reinstalado cambia de candado. La defensa (`laps`): un candado distinto en cada equipo, «Windows LAPS · rota la contraseña del administrador local · copia en Active Directory · propuesta, no hecho del Consorcio», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "laps"
+      ]
+    },
+    {
+      "id": "s04-ntlm",
+      "chapter": 2,
+      "title": "La llamada del banco",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». El servidor lanza un reto y el puesto devuelve un cálculo, «NTLM · desafío y respuesta» (`challenge`). La imagen, rotulada «imagen · no es el Consorcio»: un teléfono, «le llamo de su banco», y las preguntas de seguridad van en un solo sentido (`bank`), y entra la tarjeta. La silueta, en medio de dos equipos, recoge una respuesta y la pasa a otro servidor, «retransmisión» (`relay`). Una conexión con Kerberos, «el otro protocolo del dominio», en la que el servidor también contesta, «KRB_AP_REP 15 · autenticación mutua, si el cliente la pide» (`mutual`). Una conexión «LDAPS 636 · DC1 y DC2» con la respuesta cosida a esa conexión, «enlace de canal (channel binding)», y la nota «exigirlo o no depende de una directiva» (`cbt`)",
+      "requiredCues": [
+        "challenge",
+        "bank",
+        "relay",
+        "mutual",
+        "cbt"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "La respuesta prestada",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: dos cables que se cruzan a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta: la respuesta lleva cosida una conexión y llega por otra. En `trap-2`, la trampa: un candado cerrado alrededor de la conexión de la silueta. La regla (`rule-b`), «cifrar protege lo que viaja; el enlace de canal, de quién es la conexión», y entra la tarjeta. Es un supuesto: que el Consorcio exija el enlace de canal no está fijado",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-apagar",
+      "chapter": 2,
+      "title": "¿Y si lo apagamos?",
+      "targetSec": 34,
+      "wordBudget": 92,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Un interruptor con el rótulo «NTLM» (`switch`). Tres estados: «NTLMv1 · retirado en Windows 11 24H2 y Windows Server 2025», «NTLMv2 y LANMAN · en desuso, aún funcionan» y «NTLM de red deshabilitado por defecto · anunciado, sin fecha» (`states`). Tres siluetas de equipos, «ejemplos»: impresora antigua, programa viejo, copia nocturna (`who`). Una lista que se va llenando, «auditoría de NTLM · apunta, no corta» (`audit`) y, al final, el interruptor bajado (`off`)",
+      "requiredCues": [
+        "switch",
+        "states",
+        "who",
+        "audit",
+        "off"
+      ]
+    },
+    {
+      "id": "s07-servicios",
+      "chapter": 3,
+      "title": "Un ticket para llevar",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Una fila de cuentas «svc-(aplicación)» en «OU=Cuentas de servicio», con la nota «contraseña de hace años · ejemplo» (`svc`). Un ticket, «el pase para usar un servicio», con el candado «clave de la cuenta del servicio» (`sealed`). Una cuenta cualquiera del dominio pide tickets y la silueta se los lleva fuera del edificio; rótulo «kerberoasting» (`roast`). Ya fuera, el candado resiste o cede según la contraseña, sin mostrar cómo (`offline`). Dos candados, «RC4 · desaconsejado (RFC 8429)» y «AES · mitigación que documenta Microsoft» (`aes`), y entra la tarjeta. Una cuenta con un engranaje, «cuenta de servicio administrada (gMSA) · la contraseña la gestiona Windows · propuesta» (`gmsa`)",
+      "requiredCues": [
+        "svc",
+        "sealed",
+        "roast",
+        "offline",
+        "aes",
+        "gmsa"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "Ni un solo fallo",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: una pantalla de registro a media luz, vacía. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se ve el ticket fuera del edificio, lejos del contador de fallos. En `trap-3`, la trampa: el contador «10 fallos · directiva del Consorcio» sigue a cero. La regla (`rule-c`), con una cuenta que pide una ráfaga de tickets de servicio, «a veces se nota así», y «sin fallos no quiere decir sin ataque», y entra la tarjeta. Es un supuesto sobre la directiva del Consorcio",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s09-admin",
+      "chapter": 4,
+      "title": "No entres ahí con esa cuenta",
+      "targetSec": 68,
+      "wordBudget": 184,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Rótulo fijo «propuesta, no hecho del Consorcio», salvo en la primera ficha. Dos cuentas de una misma persona, «nombre.apellido» y «adm-(nombre)», «hecho del Consorcio» (`twoacc`). El puesto infectado de s01, aún conectado, y alguien que inicia sesión en él con «adm-(nombre)» (`mistake`). Un equipo aparte, «estación de trabajo privilegiada» (`station`). El grupo «Protected Users»: «sin NTLM» y «sin contraseña guardada en el equipo» (`protected`). Un servicio que intenta actuar en nombre de la cuenta y no puede, «no se delega», y la nota «la delegación sin restricciones es la alternativa insegura» (`deleg`). Un reloj, «TGT: 4 horas, sin renovar más allá» (`four`), y entra la tarjeta. Al final, las «svc-(aplicación)» se quedan fuera del grupo, con «no meter cuentas de servicio ni de equipo» (`nosvc`)",
+      "requiredCues": [
+        "twoacc",
+        "mistake",
+        "station",
+        "protected",
+        "deleg",
+        "four",
+        "nosvc"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "A las doce y diez",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: una consola de administración a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se dibuja la línea «08:00 + 4 h = 12:00» y la marca «12:10». En `trap-4`, la trampa: «10 h · valor por defecto de las demás cuentas». La consecuencia, un ticket robado que caduca antes (`gain`). Es un supuesto con los valores por defecto de Windows",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "gain"
+      ]
+    },
+    {
+      "id": "s11-krbtgt",
+      "chapter": 4,
+      "title": "Si llegan al controlador",
+      "targetSec": 28,
+      "wordBudget": 76,
+      "goal": "Esquina fija: «valor del fabricante: Microsoft». Una línea que va del puesto de s01 a un controlador, «supuesto», y en él un candado grande, «clave de la cuenta krbtgt · cifra todos los TGT» (`dc`). La silueta con un ticket hecho por ella, y el rótulo «ticket dorado · nombre de uso común» (`forged`). Dos cambios de clave, «1» y «2», «guía de recuperación del bosque (no habla del ticket dorado)» (`twice`), separados por «10 horas · vida máxima por defecto de los tickets» (`wait`), y entra la tarjeta",
+      "requiredCues": [
+        "dc",
+        "forged",
+        "twice",
+        "wait"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 4,
+      "title": "De vuelta al puesto",
+      "targetSec": 29,
+      "wordBudget": 78,
+      "goal": "El puesto de s01, desconectado, con una lista al lado (`recap`). Tres preguntas que se marcan: «¿qué cuentas han entrado aquí? · cambiar sus contraseñas» (`rule-1`), «¿qué comparte con otros equipos? · administrador local» (`rule-2`) y «¿entró alguien que administra?» (`rule-3`). La frase final, «limpiar el equipo es la mitad» (`phrase`). Indicación hacia el cuestionario de op5m3 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

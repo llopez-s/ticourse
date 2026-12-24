@@ -13,89 +13,87 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
-    "desk": "mail",
-    "mp": "lock",
-    "column": "ping2",
+    "list": "mail",
+    "seven": "error",
+    "jump": "lock",
     "bracket": "typing",
-    "swap": "whoosh"
+    "fixed": "whoosh"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {desk}En el Consorcio de Arcedo, la Unidad de Seguridad tiene delante setenta y tres medidas. {nominas}¿Cuáles le tocan a las nóminas?",
+      "text": "<curious> {list}Te pasan la lista de medidas de seguridad de las nóminas. Quien la rellenó copió la columna del medio de una tabla, de arriba abajo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Son las medidas del anexo dos. {promise}Vas a ver cómo se lee la tabla, cuánta madurez se pide y tres apellidos que se confunden.",
+      "text": "<confident> {title}Así se acaba antes, pero siete filas, como poco, piden de más. {promise}Vamos a ver dónde está cada medida, qué columna le toca y qué te pide la celda.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-bloques",
-      "text": "<clear> {annex}La tabla está en el anexo dos del Esquema Nacional de Seguridad, y cada medida lleva su código.",
-      "pauseAfterMs": 250
+      "text": "<clear> {annex}Esa lista sale del anexo dos del Esquema Nacional de Seguridad. Es una tabla con setenta y tres medidas, y nadie se la aprende fila a fila.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
       "scene": "s02-bloques",
-      "text": "<warm> {house}Piensa en cómo se cuida una casa. Normas de convivencia, rutinas para que todo funcione, y cerraduras para cosas concretas.",
+      "text": "<steady> {org}Se reparte en tres bloques. El organizativo es el más corto. Son las reglas de partida, como la política de seguridad.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
       "scene": "s02-bloques",
-      "text": "<steady> {org}Las normas son el marco organizativo, el bloque más corto, con cuatro medidas, como la política de seguridad.",
-      "pauseAfterMs": 250
+      "text": "<engaging> {op}El operacional es el trabajo de cada día con el sistema. Dar accesos, gestionar incidentes, controlar lo que hace la empresa contratada.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-bloques",
-      "text": "<engaging> {op}Las rutinas son el marco operacional, cómo funciona el sistema. Cómo se planifica, quién entra en él, cómo se explota y cómo se vigila.",
+      "text": "<thoughtful> {mp}Y las medidas de protección se fijan en cosas concretas. Una sala, un portátil, una copia de seguridad.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
       "scene": "s02-bloques",
-      "text": "<thoughtful> {mp}Y las cerraduras son las medidas de protección, cada una para algo concreto, como las instalaciones, las personas o la información.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-06",
-      "scene": "s02-bloques",
-      "text": "<firm> {code}El código empieza por el bloque y, casi siempre, sigue con el grupo y el número. {count}Cuatro organizativas, treinta y tres operacionales y treinta y seis de protección. Setenta y tres.",
-      "pauseAfterMs": 400,
+      "text": "<calm> {count}Son cuatro organizativas, treinta y tres operacionales y treinta y seis de protección.",
+      "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
         "text": "73 medidas: organizativo 4, operacional 33, protección 36",
         "at": "count",
-        "holdSec": 4
+        "holdSec": 5
       }
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-bloques",
+      "text": "<warm> {code}Cada medida lleva un código que te dice dónde está. Empieza por el bloque y acaba en un número. En medio, casi siempre, va el grupo, como el de control de acceso. Para encontrarla, piensa primero qué protege.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Primera prueba. Una auditora de las nóminas revisa quién puede entrar en la sala del CPD, y quién en la aplicación. ¿En qué bloque va cada cosa?",
+      "text": "<intrigued> {q1}Alguien quiere revisar cómo se controla la entrada a la sala del CPD. Busca en el operacional, en control de acceso, y no encuentra nada de salas. ¿Dónde tiene que mirar?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Una auditora revisa dos cosas del sistema de nóminas: quién puede entrar en la sala del CPD y quién puede entrar en la aplicación.",
-        "q": "¿En qué bloques del anexo II están las medidas de cada una?",
+        "scenario": "Ejemplo: alguien busca en op.acc, Control de acceso, la medida que controla la entrada a la sala del CPD. Allí no hay nada de salas.",
+        "q": "¿En qué grupo del anexo II está?",
         "options": [
-          "Las dos en el marco operacional, en control de acceso",
-          "Las dos en medidas de protección, en instalaciones",
-          "La sala en medidas de protección y la aplicación en el operacional",
-          "La sala en el operacional y la aplicación en medidas de protección"
+          "En el operacional, en el grupo de explotación",
+          "En medidas de protección, en el grupo del personal",
+          "En medidas de protección, en el de las instalaciones",
+          "En el operacional, en el grupo de continuidad"
         ],
         "answer": 2,
-        "trap": 0,
-        "why": "La sala es una instalación (mp.if). Entrar en la aplicación es control de acceso (op.acc)",
-        "trapWhy": "Las dos suenan a acceso, pero el de los locales va con las instalaciones, en mp",
+        "trap": 1,
+        "why": "mp.if.1, «Áreas separadas y con control de acceso», va con las instalaciones",
+        "trapWhy": "El grupo del personal trata del puesto, los deberes, la concienciación y la formación",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -104,77 +102,89 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}La sala va en medidas de protección, porque es una instalación. Y entrar en la aplicación es control de acceso, del marco operacional.",
+      "text": "<confident> {ok-1}Con las instalaciones, en el bloque de protección. Lo que se protege ahí es una sala.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Las dos hablan de entrar, y por eso se juntan en el operacional. {rule-a}Pero la sala es una cerradura, y entrar en el sistema, una rutina.",
+      "text": "<firm> {trap-1}En el grupo del personal hay otra cosa, como los deberes, la concienciación o la formación. {rule-a}Entrar en la aplicación es del operacional. Entrar en la sala, de protección.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "La sala, en protección. Entrar al sistema, en operacional",
+        "text": "Entrar en la sala, mp. Entrar en la aplicación, op",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
       "id": "s04-01",
-      "scene": "s04-seleccion",
-      "text": "<clear> {pick}¿Y cuáles le tocan a las nóminas? {levels}Su categoría es media, pero la trazabilidad y la disponibilidad están en bajo.",
-      "pauseAfterMs": 250
+      "scene": "s04-columna",
+      "text": "<clear> {levels}Volvemos a las nóminas. La seguridad de un sistema se valora en cinco aspectos, las dimensiones, y cada una tiene su nivel. El más alto decide la categoría. Aquí es media.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
-      "scene": "s04-seleccion",
-      "text": "<steady> {column}Mira la tercera columna de la tabla, que dice por qué se exige cada medida.",
-      "pauseAfterMs": 250
+      "scene": "s04-columna",
+      "text": "<warm> {remind}Pero dos dimensiones están en bajo. Una es la trazabilidad, poder saber quién hizo qué. La otra, la disponibilidad, que el sistema esté cuando hace falta.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
-      "scene": "s04-seleccion",
-      "text": "<engaging> {bycat}Si pone categoría, miras la columna de la categoría. {pl1}El análisis de riesgos va así, y en media suma un refuerzo.",
+      "scene": "s04-columna",
+      "text": "<engaging> {column}Ahora mira la tercera columna de la tabla. Dice por qué se exige cada medida. {split}Cuarenta y cinco van por la categoría, y las otras veintiocho, por alguna dimensión.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
-      "scene": "s04-seleccion",
-      "text": "<thoughtful> {bydim}Si pone letras de dimensiones, manda el nivel de esa dimensión, diga lo que diga la categoría. {info4}Los sellos de tiempo van por trazabilidad, y a nóminas no le tocan.",
+      "scene": "s04-columna",
+      "text": "<steady> {bycat}Si pone categoría, lees la columna de la categoría. Así va la medida sobre contratos con empresas de fuera. Las nóminas las lleva una, y en categoría media esa medida se exige.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
-      "scene": "s04-seleccion",
-      "text": "<warm> {doctor}Es como la mochila de una excursión. Unas cosas van según lo larga que sea la ruta, y otras, solo si dan lluvia.",
+      "scene": "s04-columna",
+      "text": "<thoughtful> {bydim}Si pone la letra de una dimensión, lees el nivel de esa dimensión. Las copias de seguridad van por disponibilidad, y aquí está en bajo. Esa es su columna.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-06",
-      "scene": "s04-seleccion",
-      "text": "<calm> {rule}O sea, cada medida va por una sola vía, y la tercera columna te dice cuál.",
-      "pauseAfterMs": 400
+      "scene": "s04-columna",
+      "text": "<calm> {mixed}Hay filas con varias letras. Si tienen niveles distintos, la tabla no dice cuál manda. Esa duda llévasela a la Unidad de Seguridad, que es quien firma la lista.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-columna",
+      "text": "<firm> {seven}Ya sabemos qué le pasaba a la nuestra. En siete filas mandaba la trazabilidad o la disponibilidad, y las leyeron en medio. Entre ellas, las copias y el registro de actividad.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "La tercera columna dice qué mirar: categoría o dimensión",
+        "at": "seven",
+        "holdSec": 5
+      }
     },
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Te dejo dos filas gemelas. Las nóminas las gestiona una empresa contratada, y el sistema está en el CPD. Las celdas son iguales, y solo cambia la tercera columna. ¿Qué le exige el anexo?",
+      "text": "<curious> {q2}Te llaman por otra aplicación. Solo saben decirte que es de categoría media, y quieren la lista completa para mañana. ¿Qué les pides?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Nóminas: categoría MEDIA, D en BAJO. op.ext.1 Contratación va por Categoría; mp.if.6 Inundaciones, por D. Las dos: n.a. / aplica / aplica.",
-        "q": "¿Cuáles de esas dos medidas le exige el anexo II?",
+        "scenario": "Ejemplo: de una aplicación solo se sabe que es de categoría MEDIA. Piden la lista completa de medidas que le exige el anexo II.",
+        "q": "¿Qué dato falta para poder leer toda la tabla?",
         "options": [
-          "Las dos medidas",
-          "Solo op.ext.1, contratación",
-          "Solo mp.if.6, inundaciones",
-          "Ninguna de las dos"
+          "Ninguno: con la categoría se leen todas las filas",
+          "El nivel de cada dimensión",
+          "El informe de su última auditoría",
+          "El nivel de madurez de cada medida"
         ],
         "answer": 1,
         "trap": 0,
-        "why": "op.ext.1 va por categoría, y en MEDIA aplica. mp.if.6 mira D, y con D BAJO es n.a.",
-        "trapWhy": "La categoría MEDIA no arrastra a una medida que se exige por disponibilidad",
+        "why": "28 filas miran una o varias dimensiones, y sin su nivel no hay columna que leer",
+        "trapWhy": "Con la categoría se leen 45 filas; no dice qué dimensiones están en MEDIO",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -183,95 +193,77 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}Solo la de contratación. Va por categoría, y en media aplica, aunque la disponibilidad esté en bajo.",
+      "text": "<confident> {ok-2}El nivel de cada dimensión. Sin eso, en veintiocho filas no sabes qué columna leer.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}Con categoría media, dirías que las dos. Pero las inundaciones van por disponibilidad, y esa está en bajo. {rule-b}Cuando manda una dimensión, la categoría no arrastra.",
-      "pauseAfterMs": 1700,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Por dimensión, manda su nivel, no la categoría",
-        "at": "rule-b",
-        "holdSec": 4
-      }
+      "text": "<firm> {trap-2}Con la categoría sola resuelves las demás. Media significa que alguna dimensión está en medio y ninguna en alto. Pero no te dice cuál.",
+      "pauseAfterMs": 1200
     },
     {
       "id": "s06-01",
       "scene": "s06-celda",
-      "text": "<clear> {cell}Ya sabes qué columna mirar. Ahora toca entender la celda.",
-      "pauseAfterMs": 250
+      "text": "<clear> {base}Ya sabes en qué columna estás. Falta leer la celda, donde se cruzan tu fila y tu columna. Si pone aplica, cumples la medida con sus requisitos de base.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
       "scene": "s06-celda",
-      "text": "<steady> {applies}Si pone «aplica», la medida va tal cual, sin refuerzos. {copies}Así están las copias de seguridad en nóminas, porque van por disponibilidad, y la tiene en bajo.",
+      "text": "<steady> {plus}Si lleva también un más, hay un refuerzo, algo que se suma a lo de base. En las copias, el primer refuerzo es comprobar que se pueden recuperar.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
       "scene": "s06-celda",
-      "text": "<firm> {nextcell}En la celda de al lado sí hay refuerzo, pero para quien tenga la disponibilidad en medio. Aquí la categoría media no cuenta. {log}Con el registro de la actividad pasa igual, pero por trazabilidad.",
+      "text": "<warm> {nominas}A las nóminas les exigen hacer copias, pero no esas pruebas. Hacerlas sería buena idea. La tabla, en bajo, no obliga.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
       "scene": "s06-celda",
-      "text": "<thoughtful> {na}Otras celdas dicen que no aplica. {impact}Mira la continuidad. El análisis de impacto se pide ya con la disponibilidad en medio. {plan}El plan, sus pruebas y los medios alternativos esperan hasta el alto.",
-      "pauseAfterMs": 350,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Análisis de impacto, desde D MEDIO. Plan, solo D ALTO",
-        "at": "plan",
-        "holdSec": 4
-      }
+      "text": "<thoughtful> {na}Otras celdas dicen que no aplica, o sea, que no se exige. El análisis de impacto calcula qué daño haría una parada. Se pide con la disponibilidad en medio o en alto.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s06-05",
       "scene": "s06-celda",
-      "text": "<engaging> {enrol}Y a veces hay que elegir. Es como la matrícula de un curso. De las optativas coges una, y la obligatoria va siempre.",
-      "pauseAfterMs": 300
+      "text": "<engaging> {jump}El plan de continuidad, sus pruebas y los medios de repuesto solo se piden en alto.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Análisis de impacto, desde D MEDIO. Plan, solo D ALTO",
+        "at": "jump",
+        "holdSec": 5
+      }
     },
     {
       "id": "s06-06",
       "scene": "s06-celda",
-      "text": "<steady> {bracket}Las optativas son los refuerzos que van entre corchetes. {web}En sus servicios web, la sede electrónica, que es de categoría media, elige uno de dos.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-07",
-      "scene": "s06-celda",
-      "text": "<confident> {outside}Y la obligatoria es lo que va fuera del corchete, con un más delante. Eso se suma siempre.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-08",
-      "scene": "s06-celda",
-      "text": "<calm> {notinc}Ojo con los números. Un refuerzo más alto no siempre incluye a los de antes. O sea, pones lo que dice la celda.",
+      "text": "<firm> {write}Cuando descartes una medida, apunta el motivo. Aquí es el nivel de la disponibilidad. Y tiene que coincidir con lo que se valoró.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<curious> {q3}Ahí tienes una celda entera. Pongamos un sistema de categoría alta, que no es el de nóminas. Para separar su red ya tiene el refuerzo tres. ¿Qué le falta?",
+      "text": "<intrigued> {q3}Supón que una avería deja a la plantilla varias semanas sin cobrar. El responsable del servicio ve que el daño es mayor de lo que creía. Sube la disponibilidad de bajo a medio, y la categoría sigue siendo media. ¿Qué haces con la lista?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "ENS y normativa",
-        "scenario": "Supuesto: un sistema de categoría ALTA cumple la base de mp.com.4 y ya tiene R3. Su celda lleva R2 o R3 entre corchetes y, fuera, + R4.",
-        "q": "¿Qué refuerzos le faltan para cumplir esa celda?",
+        "scenario": "Supuesto: en nóminas (categoría MEDIA), el responsable del servicio sube la disponibilidad de BAJO a MEDIO. La categoría no cambia.",
+        "q": "¿Qué hay que hacer con la lista de medidas?",
         "options": [
-          "Ninguno, con R3 le basta",
-          "R2 y R4",
-          "R1, R2 y R4",
-          "Solo R4"
+          "Nada, porque la categoría es la misma",
+          "Subir un nivel todas las filas de la tabla",
+          "Añadir ya el plan de continuidad",
+          "Releer las filas que miran la disponibilidad"
         ],
         "answer": 3,
-        "trap": 1,
-        "why": "Del corchete se elige uno, y R3 ya lo es. R4 va fuera, con un más, y se suma",
-        "trapWhy": "R2 y R3 son alternativas: la celda pide uno de los dos, no la pareja",
+        "trap": 0,
+        "why": "Esas filas cambian de columna: copias con R1 y análisis de impacto, por ejemplo",
+        "trapWhy": "La categoría solo gobierna sus 45 filas; las de D se leen con el nivel de D",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -280,83 +272,83 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Solo el cuatro. El tres ya es su elección dentro del corchete, y el cuatro va fuera, así que se suma.",
+      "text": "<confident> {ok-3}Releer las filas de la disponibilidad. Las copias ganan su refuerzo, y el análisis de impacto pasa a exigirse. El plan de continuidad, todavía no.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}Pedirle también el dos es matricularlo en las dos optativas. {rule-c}Dentro del corchete se elige, y lo de fuera va siempre.",
+      "text": "<firm> {trap-3}Con la misma categoría, parece que nada se mueve. {rule-b}Pero si cambia el nivel de una dimensión, sus filas se leen en otra columna.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Corchete, eliges uno. Lo de fuera, con +, se suma",
-        "at": "rule-c",
+        "text": "Si cambia un nivel, se releen sus filas",
+        "at": "rule-b",
         "holdSec": 4
       }
     },
     {
       "id": "s08-01",
-      "scene": "s08-madurez",
-      "text": "<clear> {mature}Pues ya tienes la lista de medidas. Pero el anexo también mira cómo de asentadas están.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-02",
-      "scene": "s08-madurez",
-      "text": "<warm> {omelette}Piensa en tu primera tortilla. Salió como salió. {byeye}Luego repites y te queda bien, pero a ojo.",
+      "scene": "s08-corchete",
+      "text": "<curious> {web}Queda la celda más rara, la de los corchetes. La vemos con la sede electrónica, que también es de categoría media.",
       "pauseAfterMs": 300
     },
     {
+      "id": "s08-02",
+      "scene": "s08-corchete",
+      "text": "<clear> {bracket}Para sus servicios web, el corchete trae dos refuerzos separados por una o. Significa que eliges uno.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Corchete: eliges uno. Con + y fuera: se suma siempre",
+        "at": "bracket",
+        "holdSec": 5
+      }
+    },
+    {
       "id": "s08-03",
-      "scene": "s08-madurez",
-      "text": "<engaging> {recipe}Un día fijas la receta y la sigues siempre. {measure}Y más adelante, mides. Cuánto tarda, cuánto pesa y cuántas salen buenas.",
+      "scene": "s08-corchete",
+      "text": "<engaging> {boxes}Los dos son auditorías de la aplicación. Con el uno, la prueban desde fuera, como lo haría un atacante. Con el dos, la revisan por dentro, con el código delante.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
-      "scene": "s08-madurez",
-      "text": "<thoughtful> {scale}Eso es el nivel de madurez, que va del cero al cinco. {names}A ojo estarías en un dos. Con receta, en un tres. Y midiendo, en un cuatro.",
+      "scene": "s08-corchete",
+      "text": "<steady> {high}En la columna de alta ya no hay corchete. Pide el dos y el tres, y no se elige.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-05",
-      "scene": "s08-madurez",
-      "text": "<firm> {minimum}A un sistema de categoría básica se le pide, como mínimo, un dos. Al de media, un tres. Y al de alta, un cuatro.",
-      "pauseAfterMs": 350,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Madurez mínima: BÁSICA L2, MEDIA L3, ALTA L4",
-        "at": "minimum",
-        "holdSec": 4
-      }
+      "scene": "s08-corchete",
+      "text": "<thoughtful> {outside}Y a veces se mezclan. De lo que va dentro del corchete eliges uno, y lo que va fuera, con un más, se suma siempre.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s08-06",
-      "scene": "s08-madurez",
-      "text": "<calm> {five}El cinco existe, pero no se lo exigen a nadie. {bycategory}O sea, que el mínimo de madurez lo marca la categoría del sistema.",
+      "scene": "s08-corchete",
+      "text": "<firm> {numbers}No te guíes por el número. Un refuerzo más alto no siempre incluye a los anteriores. Haces los que pone tu celda.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<intrigued> {q4}Volvemos a las nóminas, con un supuesto. La concienciación está en un dos, la gestión de incidentes, en un tres, y el inventario, en un cuatro. ¿Alguna se queda corta?",
+      "text": "<curious> {q4}Supón que la sede va camino de la categoría alta. Hoy elige entre el refuerzo uno y el dos. En alta le pedirán el dos y el tres. ¿Con cuál cumple hoy y adelanta trabajo?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "ENS y normativa",
-        "scenario": "Supuesto: en nóminas, de categoría MEDIA, la concienciación está en L2; la gestión de incidentes, en L3, y el inventario de activos, en L4.",
-        "q": "¿Qué medidas no llegan a la madurez mínima que pide el anexo II?",
+        "scenario": "Supuesto: la sede (MEDIA) pasará a ALTA. En mp.s.2, la celda de MEDIA deja elegir entre R1 y R2; la de ALTA pide R2 y R3.",
+        "q": "¿Qué elección cumple hoy y le seguirá sirviendo en ALTA?",
         "options": [
-          "Solo la concienciación",
-          "La concienciación y la gestión de incidentes",
-          "Las tres medidas",
-          "Ninguna de las tres"
+          "R2, porque también está en la celda de ALTA",
+          "R1, porque al subir quedará incluido en R2",
+          "R3, porque es el refuerzo más alto",
+          "Ninguna: al subir de categoría se empieza de cero"
         ],
         "answer": 0,
-        "trap": 3,
-        "why": "A un sistema de categoría MEDIA se le pide al menos L3, Proceso definido",
-        "trapWhy": "L2 es el mínimo de la categoría BÁSICA, y nóminas es MEDIA",
+        "trap": 1,
+        "why": "R2 cumple la celda de MEDIA y la de ALTA; después solo faltará R3",
+        "trapWhy": "La celda de ALTA no pide R1, y un refuerzo no siempre incluye al anterior",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
@@ -365,122 +357,37 @@
     {
       "id": "s09-02",
       "scene": "s09-p4",
-      "text": "<confident> {ok-4}Solo la concienciación. La categoría es media, así que el mínimo es un tres. La gestión de incidentes llega justa, y el inventario va sobrado.",
+      "text": "<confident> {ok-4}Con el dos. Cumple hoy, y en alta solo tendrá que añadir el tres.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}Darlas todas por buenas sería medir las nóminas como si fueran de categoría básica. {rule-d}Ahí sí vale un dos. Aquí hace falta la receta.",
-      "pauseAfterMs": 1700
+      "text": "<firm> {trap-4}El uno también cumple hoy. Pero en alta no lo piden, y tendría que montar el dos desde el principio. {rule-c}Antes de elegir, echa un vistazo a la columna siguiente.",
+      "pauseAfterMs": 1200
     },
     {
       "id": "s10-01",
-      "scene": "s10-apellidos",
-      "text": "<clear> {apart}A veces, lo que pones no es lo que dice la tabla. Y para eso hay tres apellidos que se parecen mucho.",
-      "pauseAfterMs": 250
+      "scene": "s10-cierre",
+      "text": "<cheerful> {fixed}Ya puedes devolver la lista de las nóminas, con siete filas corregidas y las dudas apuntadas para la Unidad.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s10-02",
-      "scene": "s10-apellidos",
-      "text": "<steady> {swap}El primero, cuando una medida de la tabla se cambia por otra que proteja igual o mejor. Eso es una medida compensatoria.",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-1}Para encontrar una medida, piensa qué protege. {rule-2}Para leerla, empieza por la tercera columna. {rule-3}Y en la celda, lo del más se suma, y del corchete eliges uno.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-03",
-      "scene": "s10-apellidos",
-      "text": "<engaging> {sign}Hay que justificarlo por escrito, y la aprueba formalmente el responsable de la seguridad. En el Consorcio, la Unidad de Seguridad.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Compensatoria: sustituye y protege igual o mejor",
-        "at": "sign",
-        "holdSec": 4
-      }
+      "scene": "s10-cierre",
+      "text": "<steady> {sign}Cuando esté bien, la firma la Unidad de Seguridad. Esa lista firmada se llama Declaración de Aplicabilidad.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s10-04",
-      "scene": "s10-apellidos",
-      "text": "<warm> {plus}El segundo, cuando se pone más de lo que pide la tabla, porque los riesgos lo aconsejan. Son las medidas adicionales.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-05",
-      "scene": "s10-apellidos",
-      "text": "<thoughtful> {classified}Y el tercero, complementarias. Suena a lo mismo, pero el real decreto solo lo usa para sistemas con información clasificada.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-06",
-      "scene": "s10-apellidos",
-      "text": "<firm> {mnemo}O sea, compensar es cambiar, añadir es sumar, y lo complementario se queda en lo clasificado.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}La última es de vocabulario. Supón que la Unidad de Seguridad, tras su análisis de riesgos, aplica en nóminas un refuerzo que la tabla no le exige. ¿Cómo lo llama el Esquema?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo · supuesto",
-        "objective": "ENS y normativa",
-        "scenario": "Supuesto: tras su análisis de riesgos, la Unidad de Seguridad aplica en nóminas un refuerzo que el anexo II no le exige para su nivel.",
-        "q": "¿Cómo llama el ENS a esa medida?",
-        "options": [
-          "Una medida compensatoria",
-          "Una medida adicional",
-          "Una medida complementaria",
-          "Una medida de perfil específico"
-        ],
-        "answer": 1,
-        "trap": 2,
-        "why": "Se suma a lo exigido sin sustituir nada: artículo 28.2 y anexo II, apartado 2.6.e",
-        "trapWhy": "Suena a añadir, pero el ENS solo la usa para información clasificada (art. 2.2)",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
-    },
-    {
-      "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}Una medida adicional, porque suma por encima del mínimo y no sustituye nada.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}La complementaria tienta, porque complementar suena a añadir. {label}Pero ese nombre solo sale con la información clasificada.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Complementarias: solo con información clasificada",
-        "at": "label",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s12-01",
-      "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Así que, de las medidas, cinco cosas. {rule-1}Tres bloques, organizativo, operacional y de protección, y el código te dice cuál.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-02",
-      "scene": "s12-cierre",
-      "text": "<clear> {rule-2}La tercera columna decide si manda la categoría o una dimensión. {rule-3}En la celda, del corchete eliges uno, y lo de fuera se suma.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-cierre",
-      "text": "<steady> {rule-4}De madurez, como mínimo, un dos en básica, un tres en media y un cuatro en alta. {rule-5}Y compensar es cambiar, y añadir, sumar.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-04",
-      "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Antes de mirar el nivel, mira la tercera columna. {next}El resto está en la lección, {endcard}con sus preguntas.",
+      "scene": "s10-cierre",
+      "text": "<engaging> {next}¿Y si luego una medida no se puede poner? De eso va otro vídeo. {endcard}Antes, practica con las preguntas de la lección.",
       "pauseAfterMs": 250
     }
   ]
