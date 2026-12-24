@@ -13,31 +13,35 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
+    "mail": "mail",
     "private": "whoosh",
-    "lockers": "lock",
-    "approved": "typing",
-    "decides": "ding",
-    "inspector": "error"
+    "board": "typing",
+    "again": "ping2",
+    "strict": "ding"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {consorcio}Tras la sede electrónica del Consorcio de Arcedo hay servidores, personas y contratos. {norma}Y en la mesa, una norma de cuarenta y un artículos.",
+      "text": "<curious> {mail}El Consorcio de Arcedo prepara un contrato y consulta a varias empresas. Una pregunta si, siendo privada, le obliga el Esquema Nacional de Seguridad.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Es el Esquema Nacional de Seguridad. {promise}Antes de tocar un servidor, conviene saber a quién obliga, cómo está construido y quién responde de qué.",
+      "text": "<confident> {title}Se pregunta mucho, y un sí a secas se queda corto. {promise}Vamos a ver a quién alcanza la norma, qué hay que pedir en el contrato y cómo está construida.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
-      "scene": "s02-ambito",
-      "text": "<clear> {law}Primero, de dónde sale. Lo establece una ley, la cuarenta de dos mil quince. El artículo exacto lo tienes en pantalla.",
+      "scene": "s02-alcance",
+      "text": "<clear> {contract}El contrato será para vigilar la red del Consorcio, también de madrugada. Tú preparas el pliego, el documento que dice qué se exige a quien se presente.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-alcance",
+      "text": "<steady> {law}El Esquema son las reglas para proteger la información y los servicios. Lo establece una ley, y un real decreto de dos mil veintidós lo regula.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
@@ -47,61 +51,49 @@
       }
     },
     {
-      "id": "s02-02",
-      "scene": "s02-ambito",
-      "text": "<steady> {decree}Y lo regula un real decreto, el trescientos once de dos mil veintidós, que derogó al de dos mil diez.",
+      "id": "s02-03",
+      "scene": "s02-alcance",
+      "text": "<engaging> {public}Obliga a todo el sector público, así que al Consorcio le toca de lleno. {classified}También a los sistemas con información clasificada, que no es lo de este contrato.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s02-03",
-      "scene": "s02-ambito",
-      "text": "<engaging> {public}¿A quién obliga? Para empezar, a todo el sector público. {classified}También a los sistemas que tratan información clasificada.",
-      "pauseAfterMs": 250
-    },
-    {
       "id": "s02-04",
-      "scene": "s02-ambito",
-      "text": "<thoughtful> {private}Y aquí viene lo que se olvida. Obliga también a la empresa privada que presta servicios al sector público por un contrato.",
+      "scene": "s02-alcance",
+      "text": "<thoughtful> {private}Y alcanza a las empresas privadas que, por contrato, prestan servicios o dan soluciones al sector público. A la empresa le contestas que sí.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
-      "scene": "s02-ambito",
-      "text": "<warm> {surgery}Imagina un quirófano. La empresa de limpieza que entra cumple las normas de higiene, igual que el hospital, pero con su propio protocolo.",
+      "scene": "s02-alcance",
+      "text": "<warm> {why}Tiene su lógica. Quien vigila tu red sabe por dónde pasa todo. Si alguien se cuela en esa empresa, se queda a un paso de ti.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
-      "scene": "s02-ambito",
-      "text": "<confident> {ownpolicy}Pues eso pide la norma. La empresa aplica el Esquema con su propia política de seguridad, y los pliegos del contrato se lo exigen.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-07",
-      "scene": "s02-ambito",
-      "text": "<calm> {data}Y si el sistema trata datos personales, se suma la protección de datos. Si el análisis de riesgos de esos datos pide medidas más exigentes, prevalecen esas.",
+      "scene": "s02-alcance",
+      "text": "<calm> {inside}Falta saber a qué parte de la empresa le afecta. Porque el Consorcio no será su único cliente.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Sigamos ese contrato un paso más. La empresa que mantiene la infraestructura de las oficinas pasa una parte del trabajo a otra. ¿A esa otra le llega la exigencia?",
+      "text": "<intrigued> {q1}La empresa tiene dos sistemas separados. Con uno vigilará la red del Consorcio. Con el otro lleva las alarmas de una cadena de gimnasios. ¿A cuál alcanza el Esquema?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Supón que la empresa que mantiene por contrato la infraestructura de las oficinas comarcales subcontrata una parte a otra empresa.",
-        "q": "¿Le alcanza a la subcontrata la exigencia de conformidad con el ENS?",
+        "scenario": "Ejemplo: una empresa vigilará la red del Consorcio con un sistema. Con otro, separado del primero, lleva las alarmas de una cadena de gimnasios.",
+        "q": "Por este contrato, ¿a qué sistemas de la empresa se aplica el ENS?",
         "options": [
-          "No, solo obliga a quien firmó el contrato con el Consorcio",
-          "Sí, en la medida necesaria según el análisis de riesgos",
-          "Sí, siempre y a toda la cadena, sin excepción",
-          "Solo si la subcontrata es también del sector público"
+          "A los dos, porque la empresa ya trabaja para el sector público",
+          "Solo al que sostiene el servicio que presta al Consorcio",
+          "A ninguno: basta con que cumpla el Consorcio",
+          "A ninguno, si no trata información clasificada"
         ],
         "answer": 1,
-        "trap": 2,
-        "why": "La exigencia se extiende a la cadena de suministro en la medida necesaria (art. 2.3)",
-        "trapWhy": "Llega a la cadena, pero el límite lo pone el análisis de riesgos",
+        "trap": 0,
+        "why": "Se aplica a los sistemas que sostienen el servicio contratado (art. 2.3)",
+        "trapWhy": "El de los gimnasios no sostiene ningún servicio al sector público",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -110,95 +102,89 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Sí le llega, en la medida que sea necesario. La norma extiende la exigencia a la cadena de suministro, según lo que diga el análisis de riesgos.",
+      "text": "<confident> {ok-1}Al que vigila la red del Consorcio. La norma sigue al servicio contratado, y mira qué sistemas lo sostienen.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}Decir siempre y a todos estira la cadena sin límite. {rule-a}Pero la norma pone la medida en el análisis de riesgos.",
+      "text": "<firm> {trap-1}Decir que a los dos es pasarse. El de los gimnasios no interviene en este contrato. {rule-a}Si mañana los juntan en uno solo, la respuesta cambia.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Art. 2.3: privados con contrato, y su cadena según riesgos",
+        "text": "Art. 2.3: el ENS sigue al servicio contratado",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
       "id": "s04-01",
-      "scene": "s04-mapa",
-      "text": "<clear> {map}Vamos con cómo está construido. Son cuarenta y un artículos repartidos en siete capítulos, y cuatro anexos al final.",
-      "pauseAfterMs": 250
+      "scene": "s04-pliego",
+      "text": "<clear> {clause}Vamos con lo que hay que escribir en el pliego. Lo primero, que los sistemas del servicio cumplan el Esquema. Y que la empresa pueda demostrarlo.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
-      "scene": "s04-mapa",
-      "text": "<steady> {annexes}Los anexos van en este orden, y los tienes en pantalla. Si dudas entre el uno y el dos, piensa que primero se categoriza y después se eligen medidas.",
+      "scene": "s04-pliego",
+      "text": "<thoughtful> {iso}A lo mejor te enseña un certificado de otra norma de seguridad. Es buena señal, pero no basta. Lo que lo demuestra es una declaración o una certificación de conformidad con el Esquema.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
-      "scene": "s04-mapa",
-      "text": "<warm> {lockers}Para lo demás, imagina un vestuario con taquillas numeradas. Cada artículo es una taquilla.",
+      "scene": "s04-pliego",
+      "text": "<steady> {own}Lo segundo, la política de seguridad. Es el documento en el que cada organización fija cómo gestiona su seguridad. La empresa necesita la suya.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
-      "scene": "s04-mapa",
-      "text": "<engaging> {principles}Los principios básicos son siete, de la a a la ge, en las taquillas del seis al once. ¿Siete en seis? Sí, porque en la diez van dos.",
-      "pauseAfterMs": 250
+      "scene": "s04-pliego",
+      "text": "<engaging> {copy}Hay quien coge la del Consorcio y le cambia el nombre. Pero esa habla de otra gente y de otros servicios. El día que pase algo, nadie sabrá qué le toca.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
-      "scene": "s04-mapa",
-      "text": "<thoughtful> {twoinone}Son la vigilancia continua y la reevaluación periódica. O sea, vigilar siempre y volver a revisar cada cierto tiempo, en el mismo artículo.",
+      "scene": "s04-pliego",
+      "text": "<confident> {board}Tampoco la aprueba cualquiera. Lo hace quien más manda en la empresa, el órgano con las máximas competencias ejecutivas.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "7 principios (art. 5) en 6 artículos: el 10 junta dos",
-        "at": "twoinone",
+        "text": "La empresa: política propia, aprobada por su máximo órgano",
+        "at": "board",
         "holdSec": 5
       }
     },
     {
       "id": "s04-06",
-      "scene": "s04-mapa",
-      "text": "<confident> {requirements}Después vienen los requisitos mínimos. Son quince, de la a a la eñe, y van todos en una misma lista.",
-      "pauseAfterMs": 250
+      "scene": "s04-pliego",
+      "text": "<warm> {chain}Y falta un detalle que se escapa mucho. Esa empresa contrata a otras, y esas, a otras más. Es su cadena de suministro.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-07",
-      "scene": "s04-mapa",
-      "text": "<steady> {lockers2}Cada uno tiene su taquilla, en orden. La a va en la trece, y cada letra, en la siguiente.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s04-08",
-      "scene": "s04-mapa",
-      "text": "<calm> {measures}¿Y cómo se cumplen? Con las medidas del anexo dos, según la categoría y los niveles del sistema. {soa}Las elegidas quedan escritas en la Declaración de Aplicabilidad.",
+      "scene": "s04-pliego",
+      "text": "<calm> {risk}¿Hasta dónde llega la exigencia? Para saberlo está el análisis de riesgos, que estudia qué puede salir mal y cuánto daño haría.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<curious> {q2}Un reto de cuentas, sin chuleta. La Unidad de Seguridad prepara una ficha del requisito de incidentes, que es la letra eme. ¿Qué artículo tiene que citar?",
+      "text": "<curious> {q2}La empresa subcontrata la guardia de noche, que ve los registros de la red, y la limpieza de su oficina. El análisis solo encuentra riesgo en la guardia. ¿A quién se le exige cumplir?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "ENS y normativa",
-        "scenario": "La Unidad de Seguridad de la Información prepara una ficha del requisito mínimo «incidentes de seguridad», la letra m) del artículo 12.6.",
-        "q": "¿Qué artículo del Real Decreto 311/2022 desarrolla ese requisito?",
+        "scenario": "Supuesto: la empresa subcontrata la guardia de noche, que ve los registros de la red, y la limpieza. El análisis de riesgos solo señala la guardia.",
+        "q": "¿A qué subcontratas se extiende la exigencia de conformidad con el ENS?",
         "options": [
-          "El artículo 24",
-          "El artículo 33",
-          "El artículo 25",
-          "El artículo 26"
+          "A las dos, porque forman la misma cadena de suministro",
+          "A ninguna: solo obliga a quien firma con el Consorcio",
+          "A la guardia de noche, que es la que señala el análisis",
+          "A la limpieza, porque entra en la oficina"
         ],
         "answer": 2,
-        "trap": 1,
-        "why": "La a) va en el 13 y hay una letra por artículo: la m), decimotercera, cae en el 25",
-        "trapWhy": "El 33 trata la respuesta a incidentes, pero fuera del bloque del 13 al 27",
+        "trap": 0,
+        "why": "Llega a la cadena en la medida necesaria, según el análisis de riesgos (art. 2.3)",
+        "trapWhy": "La cadena no entra entera: el límite lo pone el análisis de riesgos",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -207,77 +193,95 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}El veinticinco. La a está en la taquilla trece, y la eme es la letra trece. Trece más doce, veinticinco.",
+      "text": "<confident> {ok-2}A la guardia. Ve los registros de la red del Consorcio, y ahí es donde el análisis ha encontrado el riesgo.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}El treinta y tres trata de cómo se responde a un incidente, y no es uno de los requisitos. {rule-b}Los requisitos mínimos van seguidos, del trece al veintisiete.",
+      "text": "<firm> {trap-2}Meter también a la limpieza parece más prudente. Pero la norma habla de lo que sea necesario, y eso sale del análisis. {rule-b}Tenlo hecho antes de cerrar el pliego.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "15 requisitos (art. 12.6): arts. 13 a 27, en orden",
+        "text": "Cadena de suministro: según el análisis de riesgos",
         "at": "rule-b",
         "holdSec": 4
       }
     },
     {
       "id": "s06-01",
-      "scene": "s06-politica",
-      "text": "<clear> {policy}Pasamos a la política de seguridad. Es el documento en el que cada organización dice cómo gestiona su seguridad.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s06-02",
-      "scene": "s06-politica",
-      "text": "<warm> {statutes}Se parece a los estatutos de una comunidad de vecinos. Dicen para qué existe, qué leyes le tocan, quién tiene cada cargo y cómo se forma la junta.",
+      "scene": "s06-pisos",
+      "text": "<clear> {again}A la empresa le parece razonable, y vuelve a escribir. Se ha bajado el real decreto, con cuarenta y un artículos y cuatro anexos, y no sabe por dónde cogerlo.",
       "pauseAfterMs": 300
     },
     {
+      "id": "s06-02",
+      "scene": "s06-pisos",
+      "text": "<warm> {kitchen}Piensa en la cocina de un colegio. La idea es que nadie enferme. Para eso hay que conservar bien la comida.",
+      "pauseAfterMs": 150
+    },
+    {
       "id": "s06-03",
-      "scene": "s06-politica",
-      "text": "<steady> {contents}Pues la política lleva eso mismo. La misión, el marco legal, los roles de seguridad y la composición del comité.",
+      "scene": "s06-pisos",
+      "text": "<cheerful> Y para conseguirlo, una nevera y una hoja donde apuntar la temperatura. O sea, la idea, lo que hace falta y lo que pones en marcha.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
-      "scene": "s06-politica",
-      "text": "<calm> {extra}Y además, cómo se ordena la documentación y qué riesgos trae el tratamiento de datos personales.",
-      "pauseAfterMs": 300
+      "scene": "s06-pisos",
+      "text": "<steady> {principles}El decreto está montado igual, en tres pisos. Arriba están los principios básicos, siete ideas que guían todo lo demás.",
+      "pauseAfterMs": 150
     },
     {
       "id": "s06-05",
-      "scene": "s06-politica",
-      "text": "<engaging> {approved}Y no vale un borrador en una carpeta. Tiene que aprobarla formalmente el órgano competente.",
+      "scene": "s06-pisos",
+      "text": "<curious> Una es tener varias líneas de defensa, y de distinta clase, por si falla alguna.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-06",
-      "scene": "s06-politica",
-      "text": "<thoughtful> {small}Toda organización del ámbito tiene que tener una política. Y la norma se acuerda también de las más pequeñas.",
+      "scene": "s06-pisos",
+      "text": "<engaging> {requirements}En el piso de en medio, los requisitos mínimos. Son quince, y dicen qué hay que tener resuelto. Por ejemplo, que la actividad pueda continuar si se estropea algo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-07",
+      "scene": "s06-pisos",
+      "text": "<confident> {measures}Y abajo, las medidas, que es lo que se pone en marcha. Para poder continuar, una de ellas son las copias de seguridad.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "7 principios, 15 requisitos mínimos y 73 medidas",
+        "at": "measures",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-08",
+      "scene": "s06-pisos",
+      "text": "<thoughtful> {choose}No todas te tocan. Depende de los activos, o sea, de lo que tengas que proteger. Y también de los riesgos y de la categoría del sistema, que mide lo grave que sería un fallo.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<intrigued> {q3}Cambiamos de organización. Un ayuntamiento pequeño no tiene medios para escribir su propia política de seguridad. ¿Qué le ofrece la norma?",
+      "text": "<intrigued> {q3}La empresa os cuenta cómo lo haría. Protegería el sistema con un cortafuegos, un antivirus y contraseñas. Son tres barreras, y no ha previsto nada más. ¿Qué les falta a esas líneas de defensa?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Un ayuntamiento pequeño, que no es el Consorcio, no tiene medios para redactar su propia política de seguridad.",
-        "q": "¿Qué prevé para él el Real Decreto 311/2022?",
+        "scenario": "Ejemplo: la empresa protegería el sistema del servicio con tres barreras, un cortafuegos, un antivirus y contraseñas. No ha previsto nada más.",
+        "q": "Según el principio del ENS, ¿qué les falta a esas líneas de defensa?",
         "options": [
-          "Que, con sistemas de categoría BÁSICA, no necesita política",
-          "Que adopte la política de la empresa que le mantiene los equipos",
-          "Que el CCN le redacte y le apruebe la suya",
-          "Que se apoye en una política común comarcal o provincial"
+          "Nada: con tres capas ya hay varias líneas de defensa",
+          "Una cuarta capa, porque el mínimo son cuatro",
+          "Que las tres sean del mismo fabricante",
+          "Medidas físicas y organizativas: las tres son lógicas"
         ],
         "answer": 3,
         "trap": 0,
-        "why": "Los municipios pueden apoyarse en una política común comarcal o provincial (art. 12.5)",
-        "trapWhy": "Ninguna categoría libra de tener política: org.1 se aplica también en BÁSICA",
+        "why": "Las líneas de defensa son medidas organizativas, físicas y lógicas (art. 9)",
+        "trapWhy": "Son varias, pero todas de la misma clase",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -286,89 +290,71 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Que se apoye en una política común, hecha por la entidad de su comarca o de su provincia.",
+      "text": "<confident> {ok-3}Medidas de otra clase. Las tres que propone son lógicas, o sea, programas y configuración. Tiene que haber también físicas y organizativas.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}La categoría decide qué medidas tocan, no si hace falta política. {rule-c}Ninguna categoría libra de tenerla.",
+      "text": "<firm> {trap-3}Decir que con tres ya vale es mirar solo el número. Si alguien entra en la sala y se lleva el equipo, ninguna lo para. {rule-c}Una buena cerradura y una lista de quién puede entrar también cuentan.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Municipios: política común comarcal o provincial (12.5)",
+        "text": "Líneas de defensa: organizativas, físicas y lógicas",
         "at": "rule-c",
         "holdSec": 4
       }
     },
     {
       "id": "s08-01",
-      "scene": "s08-roles",
-      "text": "<clear> {four}Y ahora, quién responde de qué. El Esquema pide distinguir cuatro responsables.",
-      "pauseAfterMs": 250
+      "scene": "s08-datos",
+      "text": "<clear> {names}Tercer correo de la empresa. En los registros de la red van a ver nombres de cuentas, y esos nombres son de personas. ¿Cambia algo?",
+      "pauseAfterMs": 300
     },
     {
       "id": "s08-02",
-      "scene": "s08-roles",
-      "text": "<warm> {works}Piensa en una obra. Quien la encarga dice qué necesita. La dirección de obra decide cómo se hace y lo vigila. Y la constructora lo levanta y lo mantiene.",
+      "scene": "s08-datos",
+      "text": "<steady> {both}Cambia. Además del Esquema, se aplica la protección de datos. Son dos normas a la vez, y cumplir una no te libra de la otra.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
-      "scene": "s08-roles",
-      "text": "<steady> {whatinfo}Aquí los que encargan son dos. El responsable de la información fija los requisitos de la información, y el del servicio, los del servicio.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-04",
-      "scene": "s08-roles",
-      "text": "<engaging> {how}La dirección de obra es el responsable de la seguridad. Decide cómo se cumplen esos requisitos, vigila que se implanten e informa de cómo va.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-05",
-      "scene": "s08-roles",
-      "text": "<calm> {build}Y la constructora es el responsable del sistema. Implanta la seguridad y supervisa la operación del día a día, y puede delegar en administradores u operadores.",
+      "scene": "s08-datos",
+      "text": "<thoughtful> {two}Cada una hace sus preguntas. El Esquema mira sobre todo qué daño sufre la organización. La protección de datos, qué daño sufre cada persona. Y pueden salir cosas distintas.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-06",
-      "scene": "s08-roles",
-      "text": "<confident> {category}Cuando toca categorizar un sistema, valoran los dos que encargan. {decides}Y la categoría la determina el de seguridad, que además firma la Declaración de Aplicabilidad.",
-      "pauseAfterMs": 300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Valoran información y servicio. La categoría, seguridad",
-        "at": "decides",
-        "holdSec": 5
-      }
+      "id": "s08-04",
+      "scene": "s08-datos",
+      "text": "<engaging> {strict}La protección de datos tiene su propio análisis de riesgos. Imagina que pide tapar esos nombres en los informes que salen fuera, y el Esquema no lo pedía. Pues se tapan.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s08-07",
-      "scene": "s08-roles",
-      "text": "<thoughtful> {arcedo}En Arcedo, quién es quién lo tienes en pantalla. Fíjate sobre todo en una cosa. La seguridad la lleva una unidad aparte, no Informática.",
+      "id": "s08-05",
+      "scene": "s08-datos",
+      "text": "<warm> {below}Hasta aquí es fácil, porque una norma pide más y se le hace caso. La duda llega cuando pide menos.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<curious> {q4}Esta toca a una empresa de fuera. El Consorcio le adjudica el nuevo contrato de vigilancia de su red, sin causa para una excepción. ¿Qué tiene que nombrar la empresa?",
+      "text": "<curious> {q4}Para entrar desde fuera en el sistema, el Esquema exige doble factor. El análisis de protección de datos concluye que basta con la contraseña. ¿Qué pone la empresa?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "ENS y normativa",
-        "scenario": "El Consorcio adjudica a una empresa el nuevo contrato de vigilancia de su red. No hay ninguna causa justificada y documentada para una excepción.",
-        "q": "Para la seguridad, ¿qué tiene que designar esa empresa?",
+        "scenario": "Supuesto: para entrar desde fuera, el ENS exige doble factor en ese sistema. El análisis de riesgos de los datos personales concluye que basta la contraseña.",
+        "q": "¿Qué medida tiene que aplicar la empresa?",
         "options": [
-          "Un punto o persona de contacto para la seguridad",
-          "Un responsable de la información para los datos que vigila",
-          "Alguien que firme por el Consorcio la Declaración de Aplicabilidad",
-          "Nada, porque un servicio externalizado queda fuera del ENS"
+          "Doble factor, porque lo sigue exigiendo el ENS",
+          "La contraseña: con datos personales, prevalece su análisis",
+          "La que elija la empresa, porque las dos normas valen",
+          "Ninguna, hasta que lo decida la autoridad de control"
         ],
         "answer": 0,
         "trap": 1,
-        "why": "Con un servicio externalizado, quien lo presta designa un POC de seguridad (art. 13.5)",
-        "trapWhy": "La información ya tiene su responsable en el Consorcio, la Gerencia",
+        "why": "Las medidas del análisis de datos prevalecen si son más exigentes que el ENS (art. 3)",
+        "trapWhy": "Ese análisis puede pedir más que el ENS, pero no rebajarlo",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
@@ -377,116 +363,43 @@
     {
       "id": "s09-02",
       "scene": "s09-p4",
-      "text": "<confident> {ok-4}Un punto o persona de contacto para la seguridad. Es lo que pide la norma cuando un servicio se saca fuera de casa.",
+      "text": "<confident> {ok-4}El doble factor. El análisis de protección de datos se impone cuando pide más, y aquí pide menos.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<firm> {trap-4}El responsable de la información es quien fija lo que necesitan los datos. {rule-d}Y ese papel se queda en casa, en la Gerencia del Consorcio.",
-      "pauseAfterMs": 2000
-    },
-    {
-      "id": "s10-01",
-      "scene": "s10-separacion",
-      "text": "<clear> {split}Y ahora, la regla que más se pregunta.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s10-02",
-      "scene": "s10-separacion",
-      "text": "<steady> {rule}El responsable de la seguridad tiene que ser otro que el del sistema. Y ninguno puede mandar sobre el otro. O sea, sin dependencia jerárquica, en ningún sentido.",
-      "pauseAfterMs": 300,
+      "text": "<firm> {trap-4}Quien elige la contraseña recuerda que ese análisis prevalece, y olvida cuándo. {rule-d}Puede subir lo que pide el Esquema, pero no bajarlo.",
+      "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Art. 13.3: seguridad y sistema, distintos y sin jerarquía",
-        "at": "rule",
-        "holdSec": 5
+        "text": "Protección de datos: puede subir el ENS, no rebajarlo",
+        "at": "rule-d",
+        "holdSec": 4
       }
     },
     {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}La empresa ya sabe a qué atenerse. {rule-1}El Esquema le alcanza, aunque sea privada, en los sistemas que sostienen el servicio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}Necesita su propia política y demostrar que cumple. Y sus subcontratas entran hasta donde diga el análisis de riesgos.",
+      "pauseAfterMs": 300
+    },
+    {
       "id": "s10-03",
-      "scene": "s10-separacion",
-      "text": "<warm> {inspector}Vuelve a la obra. Si la constructora manda sobre la dirección de obra, ¿quién se atreve a señalarle un fallo?",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-3}Para orientarse, tres pisos, principios, requisitos y medidas. {rule-4}Y si hay datos personales y piden algo más, se hace ese algo más.",
       "pauseAfterMs": 300
     },
     {
       "id": "s10-04",
-      "scene": "s10-separacion",
-      "text": "<engaging> {gerencia}Por eso en Arcedo la Unidad de Seguridad no cuelga de Informática, sino de la Gerencia. Así, cuando revisa un fallo, no juzga a su propio jefe.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-05",
-      "scene": "s10-separacion",
-      "text": "<thoughtful> {exit}O sea, que la seguridad va separada de la explotación. Y la regla tiene una sola salida, que no sale gratis.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}Toca un caso con pocos medios. Una mancomunidad pequeña tiene un solo técnico, que es el responsable de sus sistemas. Quiere que lo sea también de la seguridad. ¿Puede?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo",
-        "objective": "ENS y normativa",
-        "scenario": "Una mancomunidad pequeña, que no es el Consorcio, tiene un solo técnico, responsable de sus sistemas. Quiere nombrarlo también responsable de la seguridad.",
-        "q": "¿Lo permite el artículo 13.3 del Real Decreto 311/2022?",
-        "options": [
-          "No, en ningún caso pueden ser la misma persona",
-          "Sí, si justifica la falta de recursos y aplica medidas compensatorias",
-          "Sí, si lo aprueba su comité de seguridad",
-          "Sí, si sus sistemas son de categoría BÁSICA"
-        ],
-        "answer": 1,
-        "trap": 0,
-        "why": "La única excepción es la ausencia justificada de recursos, con medidas compensatorias",
-        "trapWhy": "La regla es estricta, pero el propio artículo prevé esa excepción",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
-    },
-    {
-      "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}Puede, pero con dos condiciones. Que la falta de recursos esté justificada, y que aplique medidas compensatorias.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}El no rotundo olvida que la propia regla trae una salida. {rule-e}Tiene esa excepción, y solo esa.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "ENS y normativa",
-        "text": "Excepción: falta justificada de recursos y compensatorias",
-        "at": "rule-e",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s12-01",
-      "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Cinco ideas antes de irte. {rule-1}Obliga al sector público y a quien le presta servicios por contrato, con su propia política.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-02",
-      "scene": "s12-cierre",
-      "text": "<clear> {rule-2}Siete principios en seis artículos, y quince requisitos del trece al veintisiete. {rule-3}La política, con su comité dentro, la aprueba el órgano competente.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-cierre",
-      "text": "<steady> {rule-4}Valoran información y servicio, y la categoría la determina el de seguridad. {rule-5}Y el de seguridad y el del sistema, separados y sin jerarquía.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s12-04",
-      "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Y si un caso te lía, vuelve a la obra. ¿Quién encarga, quién dirige y quién construye? {next}Con esto ya puedes ir {endcard}a las preguntas de la lección.",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Déjalo escrito antes de firmar el contrato. Pedirlo después cuesta mucho más. {next}En el segundo vídeo, una decisión que nadie quiere firmar. {endcard}Mientras, tienes el cuestionario de la lección.",
       "pauseAfterMs": 250
     }
   ]

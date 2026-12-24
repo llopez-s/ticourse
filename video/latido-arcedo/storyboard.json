@@ -1,0 +1,215 @@
+{
+  "title": "Dos equipos y un relevo: latido, cerebro dividido y quórum",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 561,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "El relevo de la noche"
+    },
+    {
+      "n": 2,
+      "title": "Uno espera o trabajan los dos"
+    },
+    {
+      "n": 3,
+      "title": "Cuando dejan de oírse"
+    },
+    {
+      "n": 4,
+      "title": "Probar el relevo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "Ha vuelto solo",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Sello «caso de ejemplo · datos ficticios», sin fecha. Un teléfono de guardia que se enciende de noche; en la pantalla, «laboratorio: programa parado» (`alarm`). Un minuto después, el aviso cambia a «en marcha» (`back`). Título «Dos equipos y un relevo» (`title`, antes de los 12 s), y la promesa en tres chips: «cómo se vigilan · si dejan de oírse · probar el relevo» (`promise`). Plaquita «REDES Y ENS · Balanceo»",
+      "requiredCues": [
+        "alarm",
+        "back",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-pareja",
+      "chapter": 1,
+      "title": "Uno atiende y otro espera",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Dos servidores, «A · activo» y «B · pasivo» (`pair`), y entra la tarjeta. Delante, una «dirección del servicio» que lleva el que atiende; los puestos del laboratorio apuntan a ella, no a A ni a B (`address`). Debajo de los dos servidores, un almacenamiento común, «los análisis» (`data`). Una señal que va de A a B a intervalos, «latido (heartbeat)» (`beat`). La señal deja de llegar, B espera unos segundos y toma la dirección (`miss`), con el rótulo «conmutación por error (failover)» (`failover`). Un minuto de hueco en la línea de tiempo: «darlo por caído + arrancar el programa · cifra del ejemplo» (`gap`).",
+      "requiredCues": [
+        "pair",
+        "address",
+        "data",
+        "beat",
+        "miss",
+        "failover",
+        "gap"
+      ]
+    },
+    {
+      "id": "s03-mirar",
+      "chapter": 1,
+      "title": "Las etiquetas de urgencias",
+      "targetSec": 52,
+      "wordBudget": 140,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Lista de guardia: «1 · ¿quién atiende? · ¿es solo uno?» (`first`) y «2 · ¿funciona de punta a punta?» (`work`). La prueba llega hasta el final y falla la impresora de etiquetas de urgencias (`printer`): instalada en A, ausente en B. Las dos configuraciones, una al lado de la otra, se igualan (`same`). Con el servicio en marcha, una lupa sobre A, «averiado · se reinicia solo» (`cause`). Una flecha dibujada de B a A, «vuelta (failback) · automática o a mano» (`failback`)",
+      "requiredCues": [
+        "first",
+        "work",
+        "printer",
+        "same",
+        "cause",
+        "failback"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 1,
+      "title": "Va y vuelve",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: un interruptor de pared a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y el servicio se queda quieto en B. En `trap-1`, la trampa: el relevo es más rápido, pero el servicio sigue yendo y viniendo. La regla (`rule-a`), «la vuelta, con A reparado y a una hora tranquila», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s05-dos",
+      "chapter": 2,
+      "title": "Un servidor sin hacer nada",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Una reunión de día: B con el cartel «en espera» y una pregunta, «¿y si trabajan los dos?» (`idle`). A y B se reparten las peticiones, «activo-activo» (`aa`), con el contraste «activo-pasivo: más simple y previsible · Microsoft» (`simple`). Cada servidor deja una franja libre, «hueco para el trabajo del otro» (`room`). Dos manos que escriben a la vez en la misma ficha y pueden estropearla, «el programa tiene que admitirlo» (`write`)",
+      "requiredCues": [
+        "idle",
+        "aa",
+        "simple",
+        "room",
+        "write"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "Tres al setenta",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: tres barras vacías a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y el 70 % del servidor caído se parte en dos trozos de 35, que se apilan sobre los otros dos: «70 + 35 = 105 %», por encima del tope. En `trap-2`, la trampa: en cada uno solo cabía un 30 %. La regla (`rule-b`), «los que quedan llevan el trabajo de todos», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-dividido",
+      "chapter": 3,
+      "title": "La radio se calla",
+      "targetSec": 77,
+      "wordBudget": 208,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Vuelve la pareja activo-pasivo, con A reparado; una mano que ordena cables suelta el del latido (`move`). A y B siguen encendidos y sanos; B se queda con una duda, «¿ha caído o falla el cable?» (`silent`). La imagen, rotulada «imagen · no es el Consorcio»: dos personas que se turnan en un mostrador con una radio que se queda muda (`radio`). B toma la dirección y A no la suelta (`split`): «cerebro dividido (split-brain)» (`name`). Lo que se nota: conexiones que se cortan a ratos y dos paneles que dicen «activo» (`symptom`). Una acción tachada, «esperar» (`dont`). Tres pasos en orden, con la nota «orden de trabajo del ejemplo · no es una norma»: «1 · elegir cuál se queda y parar el otro» (`one`), y entra la tarjeta; después, «2 · reparar el latido · 3 · revisar los datos» (`repair`). Sin horas ni duración, y sin los balanceadores del Consorcio",
+      "requiredCues": [
+        "move",
+        "silent",
+        "radio",
+        "split",
+        "name",
+        "symptom",
+        "dont",
+        "one",
+        "repair"
+      ]
+    },
+    {
+      "id": "s08-quorum",
+      "chapter": 3,
+      "title": "Quien junte más de la mitad",
+      "targetSec": 75,
+      "wordBudget": 203,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». B, a oscuras, ya no decide solo; aparece una urna (`vote`). Un voto por servidor y la regla «más de la mitad · quórum · según Microsoft» (`quorum`). Con dos votos y el latido cortado, cada lado se queda en «1 de 2 · no es mayoría», con la nota pequeña «mayoría simple · Windows, sin testigo, anula el voto de uno de los dos» (`tie`). Entra un tercer voto, «testigo (witness) · carpeta compartida, disco o nube · vota, no atiende · según Microsoft» (`witness`), y la tarjeta. A cae y B suma «2 de 3 · sigue» (`count`). Con el latido cortado y los dos vivos, el voto del testigo va a un solo lado, sin decir a cuál, y el otro, encendido, se queda sin la dirección, «sano, pero sin mayoría: no atiende» (`cut`). Cambia el rótulo a «Consorcio Provincial de Arcedo»: ADC1 y ADC2, «activo-pasivo · latido por un cable directo», sin testigo, sin VRRP y sin MAC compartida (`consorcio`), y «evitar el doble activo depende del fabricante» (`vendor`). Vuelve el rótulo del ejemplo. Dos cables de latido por recorridos distintos, «práctica de diseño» (`paths`)",
+      "requiredCues": [
+        "vote",
+        "quorum",
+        "tie",
+        "witness",
+        "count",
+        "cut",
+        "consorcio",
+        "vendor",
+        "paths"
+      ]
+    },
+    {
+      "id": "s09-p3",
+      "chapter": 3,
+      "title": "El armario de siempre",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un armario cerrado a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se ven tres votos, dos apagados a la vez: «1 de 3». En `trap-3`, la trampa: B, sano, no puede saber si los demás han caído. La regla (`rule-c`), «el testigo, donde no caiga con ninguno de los dos · Microsoft: separar red, corriente, armario y sala», y entra la tarjeta. Es un ejemplo, con la nota «los dos votos caen a la vez: no da tiempo a recalcular la mayoría»",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s10-probar",
+      "chapter": 4,
+      "title": "Un relevo a propósito",
+      "targetSec": 31,
+      "wordBudget": 84,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». Vuelve la impresora de urgencias de la primera noche, con la nota «el relevo funcionó · el servicio, a medias» (`untested`). Una hoja de prueba que se va rellenando: «hora tranquila · laboratorio avisado · cómo se vuelve atrás» (`window`). Cronómetro en marcha durante el relevo, «análisis entero · ¿cuánto ha tardado? · ida y vuelta» (`time`). En pequeño, «ENS · op.cont.3 · pruebas periódicas del plan de continuidad · disponibilidad de nivel ALTO» (`ens`)",
+      "requiredCues": [
+        "untested",
+        "window",
+        "time",
+        "ens"
+      ]
+    },
+    {
+      "id": "s11-p4",
+      "chapter": 4,
+      "title": "Los análisis de ayer",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: un archivador a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y una copia con fecha anterior al borrado devuelve los análisis al almacenamiento común. En `trap-4`, la trampa: A y B miran el mismo hueco vacío. La regla (`rule-d`), «dos servidores y, además, copias», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 4,
+      "title": "Otra noche",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Rótulo fijo «ejemplo · laboratorio de un hospital · no es el Consorcio». El mismo teléfono de guardia de s01, de noche: «A caído · B atiende» y una etiqueta que sale de la impresora (`recap`). Cuatro fichas: «si el latido se calla, algo falla» (`rule-1`), «que atienda solo uno» (`rule-2`), «más de la mitad de los votos» (`rule-3`) y «probado de ida y de vuelta» (`rule-4`). La frase final, «dos equipos no bastan: relevo probado y copias de seguridad» (`phrase`). Indicación hacia el otro vídeo de op4m1 y su cuestionario (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

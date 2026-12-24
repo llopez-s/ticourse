@@ -11,46 +11,62 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
-    "err": "error",
+    "ok-4": "check",
+    "trap-4": "block",
+    "calls": "ping2",
+    "broken": "error",
     "six": "ding",
     "inout": "glitch",
-    "shutter": "lock"
+    "shutter": "lock",
+    "ready": "whoosh"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {adc}En el Consorcio de Arcedo, un balanceador reparte la sede electrónica entre dos servidores. {doubt}Antes, tiene que saber cuáles pueden atender.",
-      "pauseAfterMs": 250
+      "text": "<curious> {calls}La web de citas de un ayuntamiento da error a unos vecinos, y a otros no. {green}Y en el panel, todo sale en verde.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Lo sabe con comprobaciones de salud. {promise}Te enseño qué preguntan, cuánto tardan en notar un fallo y cómo se retira un servidor sin echar a nadie.",
+      "text": "<confident> {title}Ese verde sale de las comprobaciones de salud. {promise}Vamos a ver qué preguntan, cuánto tardan en notar un fallo y cómo se retira un servidor sin echar a nadie.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
       "scene": "s02-niveles",
-      "text": "<clear> {ask}Cada pocos segundos, el balanceador pregunta a cada servidor si está bien. {out}Y si no lo está, lo saca del reparto.",
-      "pauseAfterMs": 250
+      "text": "<clear> {two}Detrás de esa web hay dos servidores, el A y el B. Delante, un balanceador reparte las visitas. Cada pocos segundos les pregunta cómo están, y al que falla deja de mandarle gente.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
       "scene": "s02-niveles",
-      "text": "<warm> {shop}Fíjate en una tienda de barrio. {l3}Ver luz dentro dice que hay corriente, no que te vayan a abrir. Eso es un ping, la capa tres.",
+      "text": "<steady> {direct}Lo primero es probar cada servidor por separado, sin pasar por el balanceador. {broken}El A da la cita. El B contesta con un error a todo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
       "scene": "s02-niveles",
-      "text": "<steady> {l4}Que te abran la puerta ya dice más. Es la capa cuatro, una conexión al puerto del servicio, y prueba que hay un programa escuchando.",
-      "pauseAfterMs": 250
+      "text": "<thoughtful> {why}¿Y por qué sale en verde? Depende de lo que le pregunten. {shop}Imagina una tienda. Si ves luz dentro, hay corriente, pero no sabes si te van a atender.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
       "scene": "s02-niveles",
-      "text": "<engaging> {l7}Y que te despachen lo que pides es la capa siete. El balanceador hace una petición web y mira el código que le devuelven.",
+      "text": "<engaging> {l3}Eso es un ping, en la capa tres. Contesta el equipo, aunque la web esté parada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-niveles",
+      "text": "<clear> {l4}Si empujas la puerta y se abre, ya sabes algo más. Es la capa cuatro, una conexión al puerto del servicio. Hay un programa escuchando.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-niveles",
+      "text": "<warm> {l7}Y si pides algo y te lo dan, la tienda funciona. Es la capa siete. El balanceador pide una página y mira la respuesta.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -60,179 +76,233 @@
       }
     },
     {
-      "id": "s02-05",
+      "id": "s02-07",
       "scene": "s02-niveles",
-      "text": "<thoughtful> {lie}Pero cada una ve solo lo que pregunta. {err}Un servidor puede aceptar la conexión y dar error a todo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-06",
-      "scene": "s02-niveles",
-      "text": "<firm> {sede}Por eso, en la sede, el balanceador pide una página de salud y exige exactamente el código doscientos.",
+      "text": "<firm> {found}En este ayuntamiento, el balanceador solo probaba el puerto, y el B lo tenía abierto. {change}De momento, saca el B a mano, para que nadie más se lleve el error. Y luego cambia la pregunta.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
-      "scene": "s03-p1",
-      "text": "<intrigued> {q1}Fíjate en esta comprobación. Da por buena cualquier respuesta de éxito o de redirección. Un servidor redirige todas las peticiones, también la suya, a una página de error. ¿Qué hace el balanceador?",
+      "scene": "s03-pagina",
+      "text": "<clear> {page}Lo mejor es que la aplicación tenga una página pensada para esto. Cuando se la piden, mira si puede atender, y contesta sí o no.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-pagina",
+      "text": "<steady> {own}¿Qué mira? Lo que ese servidor necesita para trabajar. Que la aplicación esté cargada, que llegue a la base de datos y que le quede sitio para más trámites.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-pagina",
+      "text": "<engaging> {cheap}Conviene que sea ligera, porque se pide cada pocos segundos, y que no exija contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-pagina",
+      "text": "<calm> {code}La respuesta lleva un código. Doscientos es que todo ha ido bien. Si empieza por cinco, ha fallado el servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-pagina",
+      "text": "<confident> {sede}En la sede electrónica del Consorcio, el balanceador pide su página de salud y exige un doscientos exacto.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Una buena página de salud da 200 solo si puede atender",
+        "at": "sede",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-06",
+      "scene": "s03-pagina",
+      "text": "<thoughtful> {shared}Estas páginas tienen una pega. Si los dos servidores comparten la base de datos y se cae, suspenden los dos a la vez.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-07",
+      "scene": "s03-pagina",
+      "text": "<serious> {none}Y ahí cada fabricante hace lo suyo. Uno responde que el servicio no está disponible. Otro sigue repartiendo entre todos, como si nada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}El ayuntamiento ya tiene su página, pero la hicieron deprisa. Imagina que el B vuelve y pierde la base de datos. Contesta con un doscientos y un texto que dice vuelva más tarde. ¿Qué cambias en el balanceador para que lo saque?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo",
         "objective": "Balanceo",
-        "scenario": "En otra red, la comprobación da por buena cualquier respuesta 2xx o 3xx. Un servidor redirige todas las peticiones, también esa, a una página de error.",
-        "q": "¿Qué hace el balanceador con ese servidor?",
+        "scenario": "Ejemplo: la comprobación pide una página y exige 200. Sin base de datos, el servidor B devuelve 200 con el texto «Vuelva más tarde».",
+        "q": "Sin tocar la aplicación, ¿qué cambio en la comprobación hace que lo saque?",
         "options": [
-          "Lo saca, porque una página de error no es una respuesta buena",
-          "Lo pasa a mantenimiento hasta que alguien lo revise",
-          "Lo deja en el reparto, porque una redirección cuenta como buena",
-          "Lo deja solo para los clientes que ya tenían sesión"
+          "Preguntar cada segundo, para notar antes el fallo",
+          "Exigir también un texto que solo salga si todo va bien",
+          "Abrir además una conexión al puerto del servicio",
+          "Pedir más aciertos seguidos antes de devolverlo"
         ],
-        "answer": 2,
+        "answer": 1,
         "trap": 0,
-        "why": "La redirección es un 3xx y esa comprobación lo acepta, sin mirar adónde lleva",
-        "trapWhy": "El balanceador no llega a ver la página de error: solo mira el código",
+        "why": "El código es 200 en los dos casos: lo que cambia es el texto de la página",
+        "trapWhy": "Preguntar más a menudo trae la misma respuesta, un 200 que se da por bueno",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
       }
     },
     {
-      "id": "s03-02",
-      "scene": "s03-p1",
-      "text": "<confident> {ok-1}Lo deja en el reparto. La respuesta es una redirección, y esa comprobación la da por buena sin mirar adónde lleva.",
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Que exija también un texto, uno que solo salga cuando todo va bien. El código es el mismo, y el texto no.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s03-03",
-      "scene": "s03-p1",
-      "text": "<firm> {trap-1}Sacarlo exigiría ver la página de error, y el balanceador no la ve. {rule-a}Mira el código, no la página.",
-      "pauseAfterMs": 700
-    },
-    {
-      "id": "s04-01",
-      "scene": "s04-umbrales",
-      "text": "<clear> {knobs}Ahora, el reloj. Los mandos que más pesan son dos. {fall}Cuántos fallos seguidos sacan a un servidor, {rise}y cuántos aciertos lo vuelven a meter.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s04-02",
-      "scene": "s04-umbrales",
-      "text": "<warm> {call}Como con el timbre de la tienda. Si no abren una vez, no das por hecho que ha cerrado. Tres seguidas, ya sí.",
-      "pauseAfterMs": 300
-    },
-    {
       "id": "s04-03",
-      "scene": "s04-umbrales",
-      "text": "<steady> {sede2}En la sede, el balanceador pregunta cada dos segundos. Saca a un servidor tras tres fallos, y lo devuelve tras dos aciertos.",
-      "pauseAfterMs": 250
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Preguntar cada segundo no sirve, porque recibirías el mismo doscientos más veces. {rule-a}Y pide que corrijan la página, para que dé un código de error.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Si el código no distingue el fallo, exige un texto",
+        "at": "rule-a",
+        "holdSec": 4
+      }
     },
     {
-      "id": "s04-04",
-      "scene": "s04-umbrales",
-      "text": "<thoughtful> {vendor}Los copiaron de los valores por defecto de un fabricante. {norm}Ninguna norma los fija.",
+      "id": "s05-01",
+      "scene": "s05-umbrales",
+      "text": "<clear> {once}Queda decidir cuántos fallos aguantas. Una respuesta se puede perder, y al primer fallo echarías a un servidor que está bien.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-05",
-      "scene": "s04-umbrales",
-      "text": "<engaging> {count}En el peor caso, cae justo tras una comprobación buena. Falla a los dos, a los cuatro y a los seis segundos. {six}Seis segundos, y fuera.",
-      "pauseAfterMs": 250
+      "id": "s05-02",
+      "scene": "s05-umbrales",
+      "text": "<steady> {knobs}Por eso hay dos umbrales. {fall}Uno dice cuántos fallos seguidos lo sacan. {rise}El otro, cuántos aciertos seguidos lo devuelven.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s04-06",
-      "scene": "s04-umbrales",
-      "text": "<calm> {four}Para volver, dos aciertos, o sea, como mucho cuatro segundos.",
+      "id": "s05-03",
+      "scene": "s05-umbrales",
+      "text": "<engaging> {sede2}En la sede del Consorcio se pregunta cada dos segundos. Tres fallos lo sacan, y dos aciertos lo devuelven.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-umbrales",
+      "text": "<confident> {count}Haz la cuenta. Un servidor cae justo después de contestar bien. Falla a los dos segundos, a los cuatro y a los seis. {six}Al tercer fallo, fuera.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-umbrales",
+      "text": "<serious> {meanwhile}Mientras tanto le sigue llegando gente, y se lleva el error. {hang}Y si el servidor se queda callado, puede tardar más.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-06",
+      "scene": "s05-umbrales",
+      "text": "<calm> {vendor}Esos números no salen de ninguna norma. Cada fabricante trae los suyos. {other}Con otros, treinta segundos y dos fallos, tardarías un minuto.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
         "text": "Salir: fallos × intervalo. Volver: aciertos × intervalo",
-        "at": "four",
+        "at": "other",
         "holdSec": 5
       }
     },
     {
-      "id": "s04-07",
-      "scene": "s04-umbrales",
-      "text": "<firm> {flap}¿Por qué no sacarlo al primer fallo? Porque un servidor saturado contesta a ratos.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s04-08",
-      "scene": "s04-umbrales",
-      "text": "<engaging> {inout}Entra y sale sin parar, y cada vez que entra le cae toda su carga. A ese vaivén lo llaman flapping.",
+      "id": "s05-07",
+      "scene": "s05-umbrales",
+      "text": "<thoughtful> {flap}Y vigila al servidor saturado. Sale, descansa, vuelve, le cae encima su parte y se satura otra vez. {inout}Ese ir y venir se frena pidiéndole más aciertos seguidos antes de volver.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, con cronómetro, en un balanceador que no es el de la sede. Pregunta cada dos segundos. Un fallo saca a un servidor, y un acierto lo devuelve. Uno saturado entra y sale sin parar. ¿Qué cambio lo frena?",
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}En el ayuntamiento se pregunta cada diez segundos, y hacen falta tres fallos seguidos. Supón que los dos servidores están en marcha y reinician el A sin avisar. Durante quince segundos rechaza todas las conexiones. ¿Qué hace el balanceador?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo",
         "objective": "Balanceo",
-        "scenario": "En otra red, el balanceador comprueba cada 2 s: 1 fallo saca a un servidor y 1 acierto lo devuelve. Uno saturado entra y sale sin parar.",
-        "q": "¿Qué cambio frena ese vaivén?",
+        "scenario": "Ejemplo: se comprueba cada 10 s y hacen falta 3 fallos seguidos para salir. Reinician A y, durante 15 s, rechaza todas las conexiones.",
+        "q": "Contando solo esas comprobaciones, ¿qué hace el balanceador con A?",
         "options": [
-          "Comprobar cada segundo, para notar antes los fallos",
-          "Pedir 3 fallos para salir y 2 aciertos para volver",
-          "Esperar menos la respuesta de cada comprobación",
-          "Avisar al administrador cada vez que salga"
+          "Lo saca en cuanto A empieza a rechazar conexiones",
+          "Lo saca a los 10 s, con la primera comprobación fallida",
+          "No lo saca: en 15 s caben, como mucho, dos fallos",
+          "No lo saca: un reinicio no cuenta como fallo"
         ],
-        "answer": 1,
+        "answer": 2,
         "trap": 0,
-        "why": "Un fallo suelto ya no lo saca, y solo vuelve cuando aguanta varias comprobaciones",
-        "trapWhy": "Con un solo fallo, comprobar más a menudo da más ocasiones de echarlo",
+        "why": "Con una comprobación cada 10 s, en 15 s caben una o dos, y hacen falta tres",
+        "trapWhy": "Un rechazo a un vecino no es una comprobación, y solo esas suman fallos",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}Subir los umbrales. Con tres fallos, uno suelto ya no lo saca, y con dos aciertos, solo vuelve cuando aguanta.",
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}No lo saca. En quince segundos caben dos comprobaciones como mucho, y hacen falta tres fallos.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<firm> {trap-2}Preguntar más a menudo empeora el vaivén. Con un solo fallo, más preguntas son más ocasiones de echarlo. {rule-b}Los umbrales son el freno.",
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Los vecinos lo notan desde el primer segundo, pero sus errores no entran en esa cuenta. {rule-b}Si vas a parar un servidor, no esperes a que el balanceador se entere. Sácalo tú antes.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Balanceo",
-        "text": "Los umbrales de bajada y de subida frenan el flapping",
+        "text": "Un corte breve puede no llegar al umbral de bajada",
         "at": "rule-b",
         "holdSec": 4
       }
     },
     {
-      "id": "s06-01",
-      "scene": "s06-drenaje",
-      "text": "<clear> {admin}Hasta aquí, el servidor sale porque falla. Pero a veces lo sacas tú, para actualizarlo.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s06-02",
-      "scene": "s06-drenaje",
-      "text": "<steady> {memory}En la sede eso pesa, porque cada servidor guarda las sesiones en su memoria. {cookie}Y una cookie del balanceador ata a cada persona al suyo.",
+      "id": "s07-01",
+      "scene": "s07-drenaje",
+      "text": "<clear> {fixed}El B ya ha vuelto, con una versión que corrige el fallo. {full}Falta ponérsela al A, que está lleno de gente pidiendo cita.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-03",
-      "scene": "s06-drenaje",
-      "text": "<warm> {shutter}Vuelve la tienda, a la hora de cerrar. Ya no entra nadie, pero los de dentro terminan de comprar.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s06-04",
-      "scene": "s06-drenaje",
-      "text": "<clear> {drain}Eso es el drenaje. El servidor no recibe gente nueva, atiende a los suyos y se le sigue comprobando.",
+      "id": "s07-02",
+      "scene": "s07-drenaje",
+      "text": "<steady> {memory}En esta web, cada trámite a medias vive en la memoria de su servidor. Eso es la sesión.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-05",
-      "scene": "s06-drenaje",
-      "text": "<engaging> {maint}Cuando sus usuarios terminan, lo pasas a mantenimiento. Ahí no le llega nada, ni gente ni comprobaciones, y ya puedes trabajar en él.",
+      "id": "s07-03",
+      "scene": "s07-drenaje",
+      "text": "<calm> {cookie}Y el balanceador deja en cada navegador una nota, la cookie. Con ella lleva a cada vecino siempre al mismo servidor. {stays}Esa nota puede seguir ahí aunque el trámite ya haya caducado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-drenaje",
+      "text": "<serious> {cut}Si apagas el A de golpe, los trámites abiertos se pierden. El B no sabe por dónde iban.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-drenaje",
+      "text": "<warm> {shutter}Vuelve a la tienda, a la hora de cerrar. Con la persiana a medias ya no entra nadie, y los de dentro acaban su compra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-drenaje",
+      "text": "<engaging> {drain}Eso es el drenaje. El A deja de recibir gente nueva, sigue atendiendo a los suyos y el balanceador lo sigue comprobando.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-07",
+      "scene": "s07-drenaje",
+      "text": "<confident> {maint}Cuando se vacía, lo pasas a mantenimiento. No le llega nada, ni visitas ni comprobaciones, y ya puedes trabajar.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Balanceo",
@@ -242,64 +312,131 @@
       }
     },
     {
-      "id": "s06-06",
-      "scene": "s06-drenaje",
-      "text": "<calm> {order}O sea, que en la sede, primero drenaje y después mantenimiento.",
+      "id": "s07-08",
+      "scene": "s07-drenaje",
+      "text": "<thoughtful> {limit}¿Y si alguien no termina nunca? Pon un límite antes de empezar. {registro}El registro electrónico del Consorcio espera treinta minutos como máximo, y luego corta aunque quede alguien.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Para despedirnos, una de pesos, en otro servicio, no en la sede. Al retirar un servidor le ponen el peso a cero, o sea, nada del reparto. Sus usuarios tienen la sesión en su memoria y una cookie que los ata a él. ¿Qué les pasa?",
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}En este balanceador, la cookie sigue valiendo durante el drenaje. El A lleva diez minutos así y, de pronto, en su lista aparece una sesión recién abierta. ¿De quién puede ser?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo",
         "objective": "Balanceo",
-        "scenario": "En otra red, con HAProxy 3.4, retiran un servidor poniéndole peso 0. Sus usuarios tienen la sesión en su memoria y una cookie que los ata a él.",
-        "q": "¿Qué les pasa a esos usuarios?",
+        "scenario": "Ejemplo, con drenaje como el de HAProxy 3.4 y persistencia por cookie: A lleva 10 min en drenaje y aparece en él una sesión recién abierta.",
+        "q": "¿De quién puede ser esa sesión?",
         "options": [
-          "Pierden la sesión, porque con peso 0 ya no recibe tráfico",
-          "Siguen en ese servidor; solo deja de recibir gente nueva",
-          "Siguen en ese servidor, pero el balanceador deja de comprobarlo",
-          "Pasan al otro servidor, como cuando se pone en mantenimiento"
+          "De un vecino que entra por primera vez y le ha tocado A",
+          "De un vecino de B, que pasa gente a A cuando se llena",
+          "De alguien que sigue en A con el trámite que ya tenía",
+          "De alguien que vuelve y aún guarda la cookie de A"
         ],
-        "answer": 1,
+        "answer": 3,
         "trap": 0,
-        "why": "Con peso 0 sale del reparto, pero sigue atendiendo a los que trae la cookie",
-        "trapWhy": "El peso solo decide adónde va la gente nueva, no a quién ata la cookie",
+        "why": "En drenaje, quien trae la cookie de A sigue entrando en A, aunque empiece de cero",
+        "trapWhy": "Sin cookie decide el reparto, y A está fuera del reparto: le toca B",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Siguen en ese servidor. Sin peso no le llega gente nueva, pero la cookie le sigue trayendo a los suyos.",
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}De alguien que vuelve. Su sesión había caducado, pero el navegador aún guarda la cookie. El balanceador lo lleva al A, y allí empieza otra vez.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}Con peso cero sí recibe tráfico, el de los suyos. El peso solo reparte a los que llegan sin cookie. {same}Es otra forma de drenar.",
-      "pauseAfterMs": 700
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Quien entra por primera vez no trae cookie, y a ese ya solo le toca el B. {note}La lista puede crecer un poco mientras drenas, y no es una avería.",
+      "pauseAfterMs": 1200
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Antes de irte, repasamos. {rule-1}Cada comprobación ve solo lo que pregunta.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}Salir cuesta fallos por intervalo, y los umbrales frenan el vaivén. {rule-3}Y para retirar un servidor, primero drenaje.",
+      "id": "s09-01",
+      "scene": "s09-vuelta",
+      "text": "<clear> {blind}El A ya está en mantenimiento, con la versión nueva. En ese estado, el balanceador no lo mira. Si lo has dejado roto, el panel no te avisa.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Si un panel dice que todo va bien, piensa qué le han preguntado. {next}Y ahora, ponte a prueba {endcard}con las preguntas de la lección.",
+      "id": "s09-02",
+      "scene": "s09-vuelta",
+      "text": "<steady> {selftest}Así que lo pruebas tú, sin pasar por el balanceador. Pides su página de salud, {whole}y sacas una cita de principio a fin, como haría un vecino.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-vuelta",
+      "text": "<confident> {ready}Si todo va bien, lo marcas como listo. Vuelven las comprobaciones y vuelve la gente. Según el producto, enseguida o tras varios aciertos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-vuelta",
+      "text": "<firm> {one}Y siempre de uno en uno. Hasta que el primero no esté atendiendo, el segundo no se toca.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Otro día, con prisas, alguien se salta ese paso. Con el A en mantenimiento, pone en drenaje el B, que funciona perfectamente. Llega una vecina nueva, sin cookie. ¿Qué le pasa?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Balanceo",
+        "scenario": "Ejemplo, con un balanceador como HAProxy 3.4 y sin reservas: A está en mantenimiento y B, sano, en drenaje. Llega una vecina nueva, sin cookie.",
+        "q": "¿Qué le pasa a esa vecina?",
+        "options": [
+          "La atiende B, porque es el único que funciona",
+          "Recibe un error 503: no hay servidor para gente nueva",
+          "La atiende A, que vuelve solo al faltar servidores",
+          "Entra en B, pero pierde la sesión al cambiar de página"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "En drenaje no entra gente nueva, y en mantenimiento no entra nadie",
+        "trapWhy": "B funciona, pero en drenaje solo admite a quien ya trae su cookie",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Recibe un error, el quinientos tres, servicio no disponible. El A no admite a nadie, y el B no admite a gente nueva.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Que el B funcione no la ayuda, porque lo han sacado del reparto a mano. {rule-c}Estar sano y estar en el reparto son dos cosas distintas.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Balanceo",
+        "text": "Un servidor sano puede estar fuera del reparto",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}La web de citas ya funciona para todos, y ahora el verde es de fiar. {rule-1}El balanceador ya pregunta lo que hace falta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-2}Un servidor no sale hasta que se juntan los fallos seguidos. {rule-3}Para retirarlo tú, primero drenaje y después mantenimiento. {rule-4}Y antes de devolverlo, lo pruebas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}Un panel en verde vale lo que valga la pregunta que hay detrás. {next}En la lección tienes más fabricantes, con sus números, {endcard}y el cuestionario.",
       "pauseAfterMs": 250
     }
   ]

@@ -11,278 +11,437 @@
     "trap-2": "block",
     "ok-3": "check",
     "trap-3": "block",
-    "doubt": "error",
-    "soa": "typing",
-    "permit": "lock",
-    "yearly": "ding",
-    "ines": "mail"
+    "ok-4": "check",
+    "trap-4": "block",
+    "unaware": "error",
+    "steps": "typing",
+    "router": "alarm",
+    "ines": "mail",
+    "fix": "ding"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {folder}Imagina una carpeta con la política de seguridad firmada, la declaración de aplicabilidad y la auditoría. {doubt}Pero nadie sabe quién valoró los sistemas.",
+      "text": "<curious> {stick}En una oficina comarcal de Arcedo, un puesto tiene conectado un lápiz de memoria personal. {paper}Una norma de hace tres años lo prohíbe.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Eso es papel, no gobierno de la seguridad. {promise}Veremos quién firma qué, cómo baja la política hasta el puesto y cómo se mide para mejorar.",
+      "text": "<confident> {title}Está escrita, pero nadie la cumple. {promise}¿Quién tiene que aprobarla? ¿Cómo llega hasta ese puesto? ¿Y cómo se sabe si funciona?",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
-      "scene": "s02-firmas",
-      "text": "<clear> {owners}Empecemos por las firmas. En el Consorcio de Arcedo, cada decisión tiene un dueño, y nadie se controla a sí mismo.",
-      "pauseAfterMs": 250
+      "scene": "s02-dueno",
+      "text": "<clear> {visit}La Unidad de Seguridad pregunta a quien lo usa. En el lápiz lleva a la sede documentos escaneados, porque no caben en un correo.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
-      "scene": "s02-firmas",
-      "text": "<steady> {value}La Gerencia responde de la información, y la Secretaría General, de la sede y el registro. Por eso son ellas quienes los valoran.",
+      "scene": "s02-dueno",
+      "text": "<thoughtful> {unaware}¿Y la norma? Ni le suena. Lo fácil sería reñirle y mandar un recordatorio. Pero antes conviene leer ese papel.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
-      "scene": "s02-firmas",
-      "text": "<engaging> {unit}Con esa valoración, la Unidad de Seguridad decide la categoría y las medidas. {soa}Y esa lista de medidas la firma ella. Es la declaración de aplicabilidad.",
+      "scene": "s02-dueno",
+      "text": "<steady> {draft}Lo redactó Informática y lo guardó en una carpeta. Nadie lo aprobó ni lo repartió. Nunca pasó de borrador.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
-      "scene": "s02-firmas",
-      "text": "<thoughtful> {policy}La política es otra historia. Esa no la aprueba la Unidad, sino el órgano competente del Consorcio, y de manera formal.",
+      "scene": "s02-dueno",
+      "text": "<engaging> {policy}¿Quién tenía que aprobarlo? Arriba del todo está la política de seguridad. Dice qué quiere conseguir la organización y quién responde de cada cosa. La aprueba el órgano competente.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-05",
-      "scene": "s02-firmas",
-      "text": "<warm> {committee}La política también nombra al Comité de Seguridad de la Información, que preside la Gerencia. Y tiene que decir quién se sienta en él.",
-      "pauseAfterMs": 250
+      "scene": "s02-dueno",
+      "text": "<calm> {rules}La normativa va un escalón por debajo y es más concreta. Dice qué se puede hacer, qué no y qué pasa si alguien se lo salta.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s02-06",
-      "scene": "s02-firmas",
-      "text": "<firm> {audit}Y la auditoría comprueba que la política define esos papeles.",
-      "pauseAfterMs": 400
+      "scene": "s02-dueno",
+      "text": "<firm> {sign}Y la normativa la aprueba la dirección, o el órgano superior que corresponda. Informática puede redactarla, pero no darle validez por su cuenta.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Política: órgano competente. Normativa: la dirección",
+        "at": "sign",
+        "holdSec": 5
+      }
     },
     {
       "id": "s03-01",
-      "scene": "s03-p1",
-      "text": "<intrigued> {q1}Empezamos con la auditoría. Supón que la de la sede electrónica ya ha visto que la política define los papeles. ¿Qué más tiene que comprobar sobre la organización?",
+      "scene": "s03-procedimiento",
+      "text": "<warm> {approved}Supón que la dirección ya la ha aprobado. Al día siguiente, los documentos siguen sin caber en un correo. ¿Qué hace esa persona?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-procedimiento",
+      "text": "<thoughtful> {gap}Si prohíbes algo y no das otra salida, la gente se busca un apaño. Y el lápiz vuelve a salir del cajón.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-procedimiento",
+      "text": "<clear> {proc}Falta el procedimiento. Es el papel que explica cómo se hace una tarea, paso a paso, y quién hace cada paso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-procedimiento",
+      "text": "<steady> {steps}Aquí diría que los documentos van a una carpeta de la red. Si aun así hace falta un lápiz, Informática lo entrega cifrado, ilegible para quien lo encuentre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-procedimiento",
+      "text": "<calm> {report}También dice a quién avisar si se pierde, o si ves algo raro en tu equipo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-06",
+      "scene": "s03-procedimiento",
+      "text": "<confident> {chain}Política, normativa y procedimientos. Cada uno concreta el anterior. El Esquema Nacional de Seguridad pide los tres en cualquier sistema al que se aplique.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}Al pasar la normativa a limpio, se ha colado una frase que es del procedimiento. Lee las cuatro. ¿Cuál hay que cambiar de papel?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Supuesto: la auditoría de la sede electrónica revisa cómo se organiza la seguridad y ya ha comprobado que la política define los roles.",
-        "q": "Según el anexo III, ¿qué más tiene que constatar sobre la organización?",
+        "scenario": "Ejemplo: en el borrador de la normativa sobre lápices de memoria se ha colado una frase que es del procedimiento.",
+        "q": "¿Qué frase hay que pasar al procedimiento?",
         "options": [
-          "Que la política lleva la firma de la Unidad de Seguridad",
-          "Que hay procedimientos para resolver conflictos entre responsables",
-          "Que la Unidad de Seguridad depende de la jefatura de Informática",
-          "Que el CCN ha validado la política antes de su aprobación"
+          "«Los lápices de memoria personales no se conectan a ningún puesto»",
+          "«Saltarse esta norma puede acabar en medidas disciplinarias»",
+          "«Al devolverlo, Informática borra el lápiz y lo anota en la lista»",
+          "«Cada persona responde del lápiz del Consorcio que se le asigne»"
         ],
-        "answer": 1,
-        "trap": 0,
-        "why": "El anexo III, 1.1, pide constatar que hay procedimientos para resolver conflictos",
-        "trapWhy": "La Unidad firma la declaración; la política la aprueba el órgano competente",
+        "answer": 2,
+        "trap": 1,
+        "why": "Cuenta los pasos de una tarea y quién los hace: es un procedimiento (org.3)",
+        "trapWhy": "La normativa (org.2) recoge derechos, deberes y medidas disciplinarias",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
       }
     },
     {
-      "id": "s03-02",
-      "scene": "s03-p1",
-      "text": "<confident> {ok-1}Que hay procedimientos para resolver los choques entre responsables.",
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}La que dice que Informática borra el lápiz y lo anota. Cuenta qué se hace, en qué orden y quién lo hace. Las otras tres dicen qué está prohibido, de qué respondes y qué te puede pasar.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s03-03",
-      "scene": "s03-p1",
-      "text": "<firm> {trap-1}Lo de la firma de la Unidad engaña, porque ella sí firma algo, la declaración. {rule-a}La política se aprueba más arriba.",
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}La de las medidas disciplinarias suena a otro documento, pero tiene que estar en la normativa. {rule-a}Separar los pasos es práctico. Si cambian, corriges el procedimiento y no tocas la norma.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "La política la aprueba formalmente el órgano competente",
+        "text": "Normativa: qué se puede. Procedimiento: cómo y quién",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
-      "id": "s04-01",
-      "scene": "s04-cadena",
-      "text": "<clear> {chain}La política no baja sola hasta cada mesa. El anexo dos la acompaña de tres documentos más, y los cuatro se exigen en cualquier categoría.",
+      "id": "s05-01",
+      "scene": "s05-autorizacion",
+      "text": "<serious> {router}En la misma oficina aparece otra sorpresa, un aparato de wifi comprado en una tienda. La señal no llegaba a la sala del fondo, y alguien lo enchufó.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s04-02",
-      "scene": "s04-cadena",
-      "text": "<warm> {pool}Piensa en una piscina municipal. El cartel de la entrada dice qué se quiere, un baño seguro, y quién responde. Eso es la política.",
-      "pauseAfterMs": 250
+      "id": "s05-02",
+      "scene": "s05-autorizacion",
+      "text": "<warm> {unknown}Fue con buena intención. Pero ahora hay una entrada a la red que Informática no conoce, y nadie la vigila ni la actualiza.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s04-03",
-      "scene": "s04-cadena",
-      "text": "<engaging> {rules}Luego, las normas. Prohibido correr, y si corres, fuera del agua. Lo permitido, lo prohibido y sus consecuencias. Es la normativa.",
-      "pauseAfterMs": 250
+      "id": "s05-03",
+      "scene": "s05-autorizacion",
+      "text": "<clear> {permit}Para esto está la cuarta pieza, el proceso de autorización. Antes de que algo nuevo entre en el sistema, hay que pedir permiso de manera formal.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s04-04",
-      "scene": "s04-cadena",
-      "text": "<steady> {steps}El encargado tiene su hoja. Cada mañana mide el cloro, paso a paso. Cómo se hace y quién lo hace, eso son los procedimientos.",
-      "pauseAfterMs": 250
+      "id": "s05-04",
+      "scene": "s05-autorizacion",
+      "text": "<engaging> {what}Vale para un equipo, una aplicación, una conexión con otra entidad o un servicio contratado fuera. Y también para usar lápices de memoria y móviles.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s04-05",
-      "scene": "s04-cadena",
-      "text": "<thoughtful> {permit}Y para meter una colchoneta, pides permiso antes. Es el proceso de autorización. {consorcio}En el Consorcio, eso pasa con una aplicación nueva o con un enlace a otro sistema.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s04-06",
-      "scene": "s04-cadena",
-      "text": "<calm> {sum}O sea, que cada documento se apoya en el anterior y es más concreto que él.",
+      "id": "s05-05",
+      "scene": "s05-autorizacion",
+      "text": "<steady> {written}Un «tú enchúfalo» por el pasillo no cuenta. Tiene que saberse a quién se pide y quién decide, y la respuesta queda por escrito.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-01",
-      "scene": "s05-p2",
-      "text": "<curious> {q2}Ahora, un papel con el membrete del Consorcio. Dice que, para recuperar un fichero borrado, el usuario lo pide a Informática. Un técnico lo restaura de la copia y lo anota. ¿Qué documento es?",
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}Una mañana llegan cuatro peticiones a Informática. Tres tienen que pasar antes por el proceso de autorización. ¿Cuál no lo necesita?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "Un documento del Consorcio dice: «Para recuperar un fichero borrado, el usuario lo pide a Informática; un técnico lo restaura de la copia y anota el resultado».",
-        "q": "¿Qué documento del marco organizativo es?",
+        "scenario": "Ejemplo: llegan cuatro peticiones a Informática. Tres tienen que pasar por el proceso de autorización (org.4) antes de seguir.",
+        "q": "¿Cuál se puede atender sin ese trámite?",
         "options": [
-          "Política de seguridad (org.1)",
-          "Normativa de seguridad (org.2)",
-          "Procedimiento de seguridad (org.3)",
-          "Proceso de autorización (org.4)"
+          "Usar un programa gratuito que alguien ha visto en Internet",
+          "Conectar una impresora nueva en la sala de reuniones",
+          "Restablecer la contraseña de una persona que la ha olvidado",
+          "Sacar expedientes en un disco externo para llevarlos a la sede"
         ],
         "answer": 2,
-        "trap": 1,
-        "why": "Dice cómo se hace una tarea y quién hace cada paso",
-        "trapWhy": "También obliga, pero la normativa fija lo permitido, lo prohibido y sus consecuencias",
+        "trap": 0,
+        "why": "No entra nada nuevo: es una tarea habitual, con su procedimiento (org.3)",
+        "trapWhy": "Aunque no cueste nada, es una aplicación nueva que entra en el sistema",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
       }
     },
     {
-      "id": "s05-02",
-      "scene": "s05-p2",
-      "text": "<confident> {ok-2}Es un procedimiento. Dice qué se hace, en qué orden y quién, como la hoja del encargado de la piscina.",
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}La de la contraseña. Es una tarea de todos los días y no mete nada nuevo en el sistema. Basta con seguir su procedimiento.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s05-03",
-      "scene": "s05-p2",
-      "text": "<firm> {trap-2}Si has dicho normativa, normal, también obliga. Pero la normativa marca lo que se puede, lo que no y qué pasa si no se cumple. {rule-b}Aquí no hay prohibiciones, hay pasos.",
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}El programa gratuito despista, porque no hay factura ni contrato que lo frene. {rule-b}Pero es una aplicación nueva, y por ella van a pasar documentos del Consorcio.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
-        "text": "Normativa: qué se puede. Procedimiento: cómo y quién",
+        "text": "Lo nuevo entra con autorización formal y previa",
         "at": "rule-b",
         "holdSec": 4
       }
     },
     {
-      "id": "s06-01",
-      "scene": "s06-riesgos",
-      "text": "<clear> {cycle}Falta lo que impide que todo esto se quede en papel. Gestionar los riesgos es algo continuo, no un trámite de una vez.",
+      "id": "s07-01",
+      "scene": "s07-riesgos",
+      "text": "<clear> {many}Ahora toca llevar todo esto a los demás puestos, y son cientos. ¿Por dónde empiezas?",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-02",
-      "scene": "s06-riesgos",
-      "text": "<steady> {method}Cada organización analiza sus riesgos con una metodología reconocida internacionalmente. {all}Y el anexo dos pide ese análisis en todas las categorías.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s06-03",
-      "scene": "s06-riesgos",
-      "text": "<engaging> {formal}Lo que cambia con la categoría es el rigor. En media, el análisis tiene que ser semiformal, y en alta, formal.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s06-04",
-      "scene": "s06-riesgos",
-      "text": "<warm> {yearly}Como la revisión del coche, no se pasa una vez y ya. Y en los sistemas que se auditan, la auditoría comprueba que se revisa y aprueba cada año.",
+      "id": "s07-02",
+      "scene": "s07-riesgos",
+      "text": "<thoughtful> {analysis}Eso te lo dice el análisis de riesgos. Miras qué puede salir mal, si es probable y cuánto daño haría.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s06-05",
-      "scene": "s06-riesgos",
-      "text": "<thoughtful> {metrics}Y para saber si mejoras, mides. Un sistema de métricas recoge hasta dónde está implantada cada medida.",
-      "pauseAfterMs": 250
+      "id": "s07-03",
+      "scene": "s07-riesgos",
+      "text": "<engaging> {compare}Perder un lápiz con los carteles de un curso da rabia y poco más. Otro con solicitudes de ayudas, con datos de salud, se pierde igual de fácil. Pero el daño es enorme.",
+      "pauseAfterMs": 300
     },
     {
-      "id": "s06-06",
-      "scene": "s06-riesgos",
-      "text": "<firm> {ines}Con esos datos, la Unidad cuenta cómo está la seguridad, al menos una vez al año. Lo envía con una herramienta, INES. {loop}O sea, analizar, medir y mejorar.",
+      "id": "s07-04",
+      "scene": "s07-riesgos",
+      "text": "<steady> {where}Así que empiezas por las oficinas que mueven esas solicitudes. Las medidas de seguridad van en proporción al riesgo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-riesgos",
+      "text": "<calm> {method}Cada organización hace su propio análisis, con un método reconocido internacionalmente. {levels}Y el rigor sube con la categoría del sistema, que es básica, media o alta, según el daño que haría un fallo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-06",
+      "scene": "s07-riesgos",
+      "text": "<serious> {yearly}Tampoco vale hacerlo una vez y olvidarse. En la media y la alta, la auditoría comprueba que se revisa y se aprueba cada año. La básica no necesita auditoría, le basta una autoevaluación.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-01",
-      "scene": "s07-p3",
-      "text": "<intrigued> {q3}Cerramos con dos sistemas del Consorcio. La sede electrónica es de categoría media, y la web informativa, básica. ¿Qué análisis de riesgos le toca a cada uno?",
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Le llega el turno a la web informativa, que es de categoría básica. Alguien propone saltarse el análisis de riesgos, porque allí solo hay noticias. ¿Qué le respondes?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo",
         "objective": "ENS y normativa",
-        "scenario": "En el Consorcio, la sede electrónica es de categoría MEDIA y la web informativa, de categoría BÁSICA.",
-        "q": "¿Qué pide el anexo II del análisis de riesgos de cada uno?",
+        "scenario": "Ejemplo: la web informativa del Consorcio es de categoría BÁSICA. Alguien propone no hacer su análisis de riesgos, porque solo publica noticias.",
+        "q": "Según el anexo II, ¿qué hay que responderle?",
         "options": [
-          "Los dos lo necesitan, y el de la sede, además, semiformal",
-          "Solo la sede: en BÁSICA no se exige análisis de riesgos",
-          "Los dos lo necesitan, y en los dos tiene que ser formal",
-          "Ninguno: basta con la auditoría o la autoevaluación"
+          "Que hay que hacerlo: se pide en todas las categorías",
+          "Que vale: en BÁSICA basta con la autoevaluación",
+          "Que hay que hacerlo, y tan formal como en ALTA",
+          "Que solo hará falta si la web quiere certificarse"
         ],
         "answer": 0,
         "trap": 1,
-        "why": "op.pl.1 se aplica en todas las categorías; en MEDIA suma el refuerzo R1, semiformal",
-        "trapWhy": "Ser BÁSICA no quita el análisis: op.pl.1 se aplica en las tres categorías",
+        "why": "op.pl.1 se aplica en BÁSICA, MEDIA y ALTA; lo que cambia es el rigor",
+        "trapWhy": "La autoevaluación evita la auditoría de una BÁSICA, no el análisis de riesgos",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
       }
     },
     {
-      "id": "s07-02",
-      "scene": "s07-p3",
-      "text": "<confident> {ok-3}Los dos lo necesitan, y el de la sede, además, semiformal.",
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Que hay que hacerlo. El análisis se pide en las tres categorías. En la básica basta con uno más sencillo.",
       "pauseAfterMs": 400
     },
     {
-      "id": "s07-03",
-      "scene": "s07-p3",
-      "text": "<firm> {trap-3}Que la web se libre por ser básica es lo que más pica. Pero el análisis se pide en las tres. {rule-c}Con la categoría sube el rigor, no la obligación.",
-      "pauseAfterMs": 2300,
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}La autoevaluación le ahorra la auditoría, no el análisis. {rule-c}Y riesgos hay. Si alguien cambia el horario de una oficina, más de un vecino se encontrará la puerta cerrada.",
+      "pauseAfterMs": 1700,
       "exam": {
         "objective": "ENS y normativa",
         "text": "Análisis de riesgos, siempre; el rigor, según la categoría",
         "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-metricas",
+      "text": "<warm> {signed}Pasan unas semanas, y la dirección pregunta si la norma funciona. Alguien enseña una lista. Toda la plantilla ha firmado que la ha leído.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-metricas",
+      "text": "<thoughtful> {proof}Esa lista demuestra que la han recibido, no que la cumplan. Para saberlo, hay que ir a los puestos y contar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-metricas",
+      "text": "<clear> {sample}Eliges unos cuantos al azar y apuntas en cuántos hay un lápiz personal. A los tres meses lo repites, contando de la misma manera.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-metricas",
+      "text": "<engaging> {metrics}Eso es una métrica. El Esquema pide un sistema de métricas, para saber hasta dónde se ha implantado cada medida.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-metricas",
+      "text": "<steady> {ines}Esos datos sirven para algo más. Al menos una vez al año, la Unidad de Seguridad comunica cómo está la seguridad del Consorcio. Lo hace con una herramienta, INES.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Informe por INES: lo envía seguridad, al menos cada año",
+        "at": "ines",
         "holdSec": 5
       }
     },
     {
-      "id": "s08-01",
-      "scene": "s08-cierre",
-      "text": "<cheerful> {recap}Tres ideas para el camino. {rule-1}La política la aprueba el órgano competente, y la declaración, el responsable de la seguridad.",
-      "pauseAfterMs": 250
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}La primera vez revisan cuarenta puestos, y en doce hay un lápiz personal. La segunda, revisan ciento veinte, y lo encuentran en dieciocho. ¿La cosa va mejor o peor?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: puestos elegidos al azar. En la primera revisión, 12 de 40 tienen un lápiz personal; tres meses después, 18 de 120.",
+        "q": "¿Qué indican esos datos sobre el cumplimiento de la norma?",
+        "options": [
+          "Empeora: hay seis puestos más con un lápiz personal",
+          "Mejora: baja del 30 % al 15 % de los puestos revisados",
+          "Sigue igual: en las dos revisiones aparecen lápices",
+          "Nada: los datos solo valen si los recoge una auditoría"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "12 de 40 es un 30 %, y 18 de 120, un 15 %: la mitad",
+        "trapWhy": "Son seis más, pero se han revisado 120 puestos en vez de 40",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
     },
     {
-      "id": "s08-02",
-      "scene": "s08-cierre",
-      "text": "<clear> {rule-2}De la política al procedimiento, cada papel es más concreto. {rule-3}Y el análisis de riesgos se mantiene vivo, y lo implantado se mide.",
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Mejor. Doce de cuarenta es un treinta por ciento. Dieciocho de ciento veinte, un quince. Se ha quedado en la mitad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Hay seis casos más, sí, pero han mirado el triple de puestos. {rule-d}Con una métrica, di siempre cuántos has encontrado y cuántos has mirado.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Para comparar revisiones, porcentajes y no totales",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-mejora",
+      "text": "<clear> {rest}Queda ese quince por ciento. De los dieciocho puestos, catorce están en la misma oficina. Así que alguien se acerca a preguntar por qué.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s08-03",
-      "scene": "s08-cierre",
-      "text": "<engaging> {phrase}Una carpeta llena no es gobierno. {next}Las preguntas de la lección {endcard}te dirán si lo tienes.",
+      "id": "s11-02",
+      "scene": "s11-mejora",
+      "text": "<serious> {cause}Allí, los lápices tardan una semana en llegar, y la copia a la carpeta de la red se corta. No es que pasen de la norma, es que no pueden cumplirla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-mejora",
+      "text": "<engaging> {fix}Se arregla la carpeta, se entregan antes los lápices y se vuelve a medir. Analizar, aplicar, medir y corregir, sin parar. Es la mejora continua.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-mejora",
+      "text": "<calm> {iso}Con esto en marcha, alguien propone certificarse en la ISO veintisiete mil uno. Es un estándar internacional para gestionar la seguridad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-05",
+      "scene": "s11-mejora",
+      "text": "<firm> {both}Se puede hacer, y es voluntario. El Esquema, en cambio, es obligatorio para el sector público. El certificado de la ISO no te libra de cumplirlo.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "ISO 27001: voluntaria y certificable. ENS: obligatorio",
+        "at": "both",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-cierre",
+      "text": "<cheerful> {recap}Unos meses después, en aquel puesto ya no hay ningún lápiz personal. Los documentos llegan a la sede por la red.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-1}Ahora la norma la ha aprobado quien tenía que hacerlo. {rule-2}Un procedimiento explica cómo cumplirla, y lo nuevo pide permiso antes de entrar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<steady> {rule-3}El riesgo dice por dónde empezar. {rule-4}Y las métricas, si está funcionando.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-cierre",
+      "text": "<engaging> {phrase}Si una norma no se cumple, no la repitas más alto. Averigua qué lo impide. {next}En la lección tienes las guías para redactar cada documento, {endcard}y el cuestionario.",
       "pauseAfterMs": 250
     }
   ]

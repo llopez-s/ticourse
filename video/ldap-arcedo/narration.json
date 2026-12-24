@@ -13,90 +13,81 @@
     "trap-3": "block",
     "ok-4": "check",
     "trap-4": "block",
-    "ok-5": "check",
-    "trap-5": "block",
-    "ask": "ping2",
+    "none": "error",
+    "sub": "ding",
     "star": "typing",
-    "sniff": "alarm",
-    "starttls": "lock",
-    "found": "ding",
-    "anon": "error"
+    "flood": "glitch",
+    "recap": "ping2"
   },
   "segments": [
     {
       "id": "s01-01",
       "scene": "s01-hook",
-      "text": "<curious> {app}La aplicación de nóminas del Consorcio de Arcedo no guarda las contraseñas de quien entra. {ask}Y aun así, sabe a quién dejar pasar.",
+      "text": "<curious> {search}Buscas a Ana en un buscador interno del Consorcio de Arcedo. {none}Trabaja en la sede, su cuenta funciona y, aun así, no sale nadie.",
       "pauseAfterMs": 300
     },
     {
       "id": "s01-02",
       "scene": "s01-hook",
-      "text": "<confident> {title}Porque se lo pregunta al directorio, en su idioma, LDAP. {promise}Aquí verás cómo se nombra y se busca a alguien. Y después, cómo se protege la conversación y cómo se comprueba una contraseña.",
+      "text": "<confident> {title}El buscador le pregunta al directorio, y lo hace en LDAP. {promise}Vamos a ver cómo se nombra a alguien, dónde se busca y cómo se escribe la pregunta.",
       "pauseAfterMs": 400
     },
     {
       "id": "s02-01",
-      "scene": "s02-arbol",
-      "text": "<clear> {tree}El directorio es un árbol. Arriba, el dominio del Consorcio, y debajo, cajones para personas, equipos y cuentas de servicio. {entry}Cada persona es una entrada.",
+      "scene": "s02-nombre",
+      "text": "<clear> {ldap}El directorio guarda las cuentas, los grupos y los equipos de la casa. LDAP es el idioma con el que una aplicación le pregunta por ellos.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-02",
-      "scene": "s02-arbol",
-      "text": "<warm> {seat}Tu sitio en un teatro se dice así. Butaca doce, fila ocho, platea. De lo concreto a lo general.",
+      "scene": "s02-nombre",
+      "text": "<steady> {entry}Cada cosa guardada es una entrada, como una ficha con sus datos. En la de Ana están su nombre completo y su apellido. A cada dato se le llama atributo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-03",
-      "scene": "s02-arbol",
-      "text": "<engaging> {dn}A Ana Ruiz se la nombra igual. Ella, en Sede, en Personal, en el dominio. Ese camino entero es su nombre distinguido.",
+      "scene": "s02-nombre",
+      "text": "<warm> {tree}Las fichas van en cajones, las unidades organizativas, y unas están dentro de otras. La de Ana está en Sede, y Sede, en Personal. Por fuera está el dominio, que lo reúne todo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s02-04",
-      "scene": "s02-arbol",
-      "text": "<steady> {rdn}El primer trozo, solo ella, es su nombre distinguido relativo. Como la butaca doce, no se repite en su fila.",
-      "pauseAfterMs": 300
+      "scene": "s02-nombre",
+      "text": "<engaging> {dn}Lee ese camino desde la ficha hacia fuera. Ana Ruiz, Sede, Personal y el dominio. Eso es su nombre distinguido, y señala su ficha y ninguna otra.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "DN: el camino completo, de la entrada a la raíz",
+        "at": "dn",
+        "holdSec": 5
+      }
     },
     {
       "id": "s02-05",
-      "scene": "s02-arbol",
-      "text": "<thoughtful> {base}Para buscar, la aplicación dice desde qué cajón empieza. Eso es la base. {scope}Y hasta dónde baja, el cajón mismo y nada más, lo de justo debajo o todo. Eso es el ámbito.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-06",
-      "scene": "s02-arbol",
-      "text": "<firm> {personal}Conviene empezar en Personal y bajar hasta el fondo. Así salen las personas, y ningún equipo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s02-07",
-      "scene": "s02-arbol",
-      "text": "<curious> {dse}Y con la base vacía, sin bajar nada, el directorio habla de sí mismo. Cuenta qué ramas sirve y algunas formas de entrar que admite.",
+      "scene": "s02-nombre",
+      "text": "<thoughtful> {rdn}El primer trozo, Ana Ruiz a secas, es el nombre relativo. {order}Al principio cuesta leerlo, porque las carpetas de tu ordenador se escriben al revés, empezando por fuera.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-01",
       "scene": "s03-p1",
-      "text": "<intrigued> {q1}Supón que Marta Gil se va de su oficina comarcal a la sede, y su entrada pasa a otro cajón. ¿Qué le pasa a su nombre?",
+      "text": "<intrigued> {q1}Entra a trabajar otra Ana Ruiz, esta en una oficina. Su ficha va al cajón de Oficinas, y la que ya estaba sigue en el de Sede. ¿Pueden llamarse igual las dos entradas?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Supuesto: Marta Gil pasa de su oficina comarcal a la sede. Su entrada se mueve de OU=Oficinas a OU=Sede, las dos bajo OU=Personal.",
-        "q": "¿Qué pasa con su DN y con su RDN?",
+        "scenario": "Supuesto: ya existe CN=Ana Ruiz en OU=Sede. Llega otra persona que se llama igual, y su entrada se va a crear en OU=Oficinas.",
+        "q": "¿Puede llamarse también CN=Ana Ruiz la entrada nueva?",
         "options": [
-          "Cambian los dos",
-          "Cambia el DN, y el RDN sigue siendo CN=Marta Gil",
-          "No cambia ninguno, el DN se fija en el alta",
-          "Cambia el RDN, y el DN sigue igual"
+          "No: un RDN no se puede repetir en todo el directorio",
+          "Sí: el RDN se repite, pero los dos DN son distintos",
+          "Sí: las dos entradas compartirán el mismo DN",
+          "No: el nombre común solo admite un valor por dominio"
         ],
         "answer": 1,
-        "trap": 2,
-        "why": "El DN es el RDN más el DN del padre. Si cambia el padre, cambia el DN",
-        "trapWhy": "El DN identifica la entrada sin ambigüedad, pero lleva dentro el camino",
+        "trap": 0,
+        "why": "El RDN es único entre hermanas, y estas dos no tienen el mismo padre",
+        "trapWhy": "Esa regla vale para las entradas de una misma OU, no para todo el árbol",
         "countdownMs": 5000,
         "revealAt": "ok-1",
         "trapAt": "trap-1"
@@ -105,83 +96,89 @@
     {
       "id": "s03-02",
       "scene": "s03-p1",
-      "text": "<confident> {ok-1}Cambia el nombre distinguido, porque cambia el camino. El relativo, el suyo, sigue igual.",
+      "text": "<confident> {ok-1}Sí, pueden. El nombre relativo es el mismo, pero cada una está en un cajón distinto, así que el camino completo no coincide.",
       "pauseAfterMs": 400
     },
     {
       "id": "s03-03",
       "scene": "s03-p1",
-      "text": "<firm> {trap-1}El nombre distinguido no se fija en el alta. {rule-a}Es un camino, y si la entrada cambia de cajón, cambia con ella.",
+      "text": "<firm> {trap-1}El nombre relativo no es único en todo el directorio, solo dentro de su cajón. {rule-a}Si un día la nueva se traslada a la sede, habrá que cambiarle antes el nombre a una de las dos fichas.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
-        "text": "Mover la entrada a otra OU cambia el DN, no el RDN",
+        "text": "RDN: no se repite entre hermanas. DN: no se repite nunca",
         "at": "rule-a",
         "holdSec": 4
       }
     },
     {
       "id": "s04-01",
-      "scene": "s04-escape",
-      "text": "<clear> {filter}A la búsqueda le falta decir a quién. Esa condición es el filtro, y una aplicación lo monta con lo que alguien teclea.",
+      "scene": "s04-donde",
+      "text": "<clear> {result}Volvemos al buscador. Lo primero es leer lo que contestó el directorio. Y no dio ningún error. Hizo la búsqueda y no encontró a nadie.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-02",
-      "scene": "s04-escape",
-      "text": "<serious> {star}Pues imagina que teclea solo un asterisco. Para el filtro, eso es cualquiera que tenga nombre. {flood}Se pedía una persona, y encajan todas.",
-      "pauseAfterMs": 350
+      "scene": "s04-donde",
+      "text": "<steady> {three}Entonces hay que revisar la pregunta. Toda búsqueda lleva tres cosas. Desde dónde sale, hasta dónde baja y qué condición pide, que es el filtro.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s04-03",
-      "scene": "s04-escape",
-      "text": "<warm> {dictate}Es como dictar un mensaje al móvil. Dices «punto», y el móvil no sabe si quieres la palabra o el signo.",
+      "scene": "s04-donde",
+      "text": "<engaging> {base}El punto de salida es la base. Aquí es el cajón Personal, y está bien elegida, porque Ana está ahí dentro.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-04",
-      "scene": "s04-escape",
-      "text": "<engaging> {escape}Al directorio hay que aclarárselo. Esto es texto, no una orden. {escaped}Eso es escapar, y el asterisco se queda en un carácter más.",
+      "scene": "s04-donde",
+      "text": "<thoughtful> {scope}Hasta dónde baja es el ámbito, y hay tres. Mirar solo la base, solo el escalón de debajo, o la base y todo lo que cuelga de ella.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-05",
-      "scene": "s04-escape",
-      "text": "<curious> {comma}Con los nombres distinguidos pasa igual. Si un cajón se llama «Cultura, Deportes», esa coma parece partir el nombre en dos.",
+      "scene": "s04-donde",
+      "text": "<curious> {one}El buscador usaba el segundo, un solo escalón. ¿Y qué hay justo debajo de Personal? Dos cajones, Sede y Oficinas. Personas, ninguna.",
       "pauseAfterMs": 300
     },
     {
       "id": "s04-06",
-      "scene": "s04-escape",
-      "text": "<steady> {lists}Eso sí, cada sitio tiene sus signos. En el nombre distinguido está la coma, y se marca con una barra delante.",
-      "pauseAfterMs": 300
+      "scene": "s04-donde",
+      "text": "<confident> {sub}Ana está un escalón más abajo, dentro de Sede. Pones el ámbito que baja hasta el fondo, repites la búsqueda y ahí la tienes.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Base: desde dónde. Ámbito: hasta dónde baja",
+        "at": "sub",
+        "holdSec": 5
+      }
     },
     {
       "id": "s04-07",
-      "scene": "s04-escape",
-      "text": "<thoughtful> {forms}En el filtro están el asterisco y los paréntesis, y ahí la barra no basta. Detrás, en vez del signo, va su código.",
+      "scene": "s04-donde",
+      "text": "<warm> {whole}¿Y no sería más fácil salir desde el dominio y olvidarse? Saldría Ana, sí. Pero también recorrerías equipos, grupos y cuentas de servicio, y tú buscas personas.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-01",
       "scene": "s05-p2",
-      "text": "<intrigued> {q2}Cambia de organización y ponte a buscar un grupo. Su nombre lleva una coma y unos paréntesis, y lo buscas con un filtro. ¿Qué tienes que escapar?",
+      "text": "<intrigued> {q2}Otra herramienta hace la lista de servidores. Sale del cajón Servidores y baja hasta el fondo. Ahora quieren que salgan también los puestos, que están en el cajón de al lado. ¿Qué cambias?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "En otra organización hay un grupo llamado «Guardias (verano), sede». Una aplicación lo busca por su nombre común, con un filtro (cn=…).",
-        "q": "¿Qué es obligatorio escapar en ese valor?",
+        "scenario": "Supuesto: un inventario busca equipos desde OU=Servidores con wholeSubtree. Debe listar también los de OU=Puestos. Las dos OU cuelgan de OU=Equipos.",
+        "q": "¿Qué cambio consigue las dos listas en una sola búsqueda?",
         "options": [
-          "Solo la coma",
-          "Nada, porque el filtro ya va entre paréntesis",
-          "La coma y los dos paréntesis",
-          "Solo los dos paréntesis"
+          "Dejar la base y pedir también los puestos en el filtro",
+          "Subir la base a OU=Equipos y poner singleLevel",
+          "Subir la base a OU=Equipos y dejar el ámbito",
+          "Pasar la base a OU=Puestos y dejar el ámbito"
         ],
-        "answer": 3,
-        "trap": 2,
-        "why": "En un filtro se escapan el asterisco, los paréntesis, la barra invertida y el nulo",
-        "trapWhy": "La coma se escapa en un DN. En el valor de un filtro es un carácter más",
+        "answer": 2,
+        "trap": 0,
+        "why": "OU=Equipos contiene las dos, y wholeSubtree llega hasta el fondo de ambas",
+        "trapWhy": "Desde OU=Servidores no se llega a OU=Puestos, pida lo que pida el filtro",
         "countdownMs": 5000,
         "revealAt": "ok-2",
         "trapAt": "trap-2"
@@ -190,89 +187,83 @@
     {
       "id": "s05-02",
       "scene": "s05-p2",
-      "text": "<confident> {ok-2}Los paréntesis, y nada más. Con ellos se construye el filtro, así que los del nombre lo liarían.",
+      "text": "<confident> {ok-2}La base. La subes al cajón Equipos, que contiene los dos. El ámbito ya bajaba hasta el fondo, y se queda como está.",
       "pauseAfterMs": 400
     },
     {
       "id": "s05-03",
       "scene": "s05-p2",
-      "text": "<firm> {trap-2}La coma separa en un nombre distinguido, pero en un filtro no separa nada. {rule-b}Antes de escapar, mira dónde va a caer el texto.",
+      "text": "<firm> {trap-2}Pedir los puestos en la condición no arregla nada, porque el ámbito solo baja. {rule-b}Desde Servidores no se llega al cajón de al lado, pidas lo que pidas.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
-        "text": "En un DN, barra y signo. En un filtro, barra y código",
+        "text": "El ámbito solo baja: si falta una rama, sube la base",
         "at": "rule-b",
-        "holdSec": 5
+        "holdSec": 4
       }
     },
     {
       "id": "s06-01",
-      "scene": "s06-canal",
-      "text": "<clear> {bind}Pasamos a la conversación. Antes de preguntar, la aplicación se presenta con nombre y contraseña. Eso es el bind.",
+      "scene": "s06-filtro",
+      "text": "<clear> {cond}Queda la tercera pieza, el filtro. Hace falta afinarlo, porque con dos Ana Ruiz como las de antes, buscar por el nombre te trae a las dos.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-02",
-      "scene": "s06-canal",
-      "text": "<steady> {version}Ahí dice también qué versión habla, y no hay regateo. Si el directorio no la admite, contesta con un error de protocolo.",
+      "scene": "s06-filtro",
+      "text": "<steady> {equal}Lo más sencillo es comparar un atributo con un valor. Por ejemplo, que el apellido sea Ruiz. Y cada condición va entre paréntesis.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-03",
-      "scene": "s06-canal",
-      "text": "<serious> {plain}En el bind simple, la contraseña va tal cual. {sniff}Si nadie protege el camino, quien escuche el cable se la lleva.",
+      "scene": "s06-filtro",
+      "text": "<engaging> {and}También puedes juntar varias. Un signo pide que se cumplan todas. Por ejemplo, que sea una persona y que se apellide Ruiz.",
       "pauseAfterMs": 300
     },
     {
       "id": "s06-04",
-      "scene": "s06-canal",
-      "text": "<warm> {cafe}En una cafetería, alguien dice en voz alta «a partir de ahora, en clave». Esa frase la oye la mesa de al lado. Lo demás, ya no.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-05",
-      "scene": "s06-canal",
-      "text": "<engaging> {starttls}Eso hace StartTLS. Entras por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que pides es el cifrado. Antes de cualquier contraseña.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s06-06",
-      "scene": "s06-canal",
-      "text": "<steady> {ldaps}La otra puerta es el seiscientos treinta y seis, cifrado desde el principio. {iana}Ninguna norma de LDAP lo define. Lo recoge el registro de puertos.",
+      "scene": "s06-filtro",
+      "text": "<warm> {or}Otro, la barra vertical, se conforma con una. Ruiz o Gil, por ejemplo. Lo que choca es que el signo no va en medio, va delante de todo.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Identidad",
-        "text": "StartTLS cifra la sesión del 389. El 636, desde el inicio",
-        "at": "ldaps",
+        "text": "Filtro: & las exige todas; la barra vertical, una",
+        "at": "or",
         "holdSec": 5
       }
     },
     {
-      "id": "s06-07",
-      "scene": "s06-canal",
-      "text": "<thoughtful> {sign}Y firmar no es cifrar. La firma avisa si alguien toca el mensaje, pero deja leerlo. {simple}Así que un bind simple, solo dentro del cifrado.",
+      "id": "s06-05",
+      "scene": "s06-filtro",
+      "text": "<thoughtful> {not}¿Y si quieres a todos menos a los Ruiz? No hay un signo de distinto. Escribes la condición normal y la niegas entera.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-filtro",
+      "text": "<confident> {unique}Y para quedarte con una sola persona, pregunta por algo que no se repita. Aquí sirve el usuario con arroba, el que parece un correo, porque no hay dos iguales.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-01",
       "scene": "s07-p3",
-      "text": "<curious> {q3}Ponte en el lugar de quien escucha. Una aplicación entra por el trescientos ochenta y nueve, pide el cifrado, se lo dan y se presenta. Tú lo grabas todo. ¿Qué puedes leer?",
+      "text": "<curious> {q3}Otro buscador compara lo que escribes con el nombre completo y con el apellido. Pones Gil, sin más, y no sale Marta Gil. ¿Qué cambias en el filtro?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "Una aplicación abre sesión en el 389, pide StartTLS, se lo aceptan y después hace el bind. Alguien graba la sesión desde el primer paquete.",
-        "q": "¿Qué mensajes LDAP de esa sesión puede leer?",
+        "scenario": "Supuesto: otro buscador monta (&(cn=Gil)(sn=Gil)) cuando escribes Gil. La entrada tiene cn «Marta Gil» y sn «Gil», y no devuelve nada.",
+        "q": "¿Qué cambio en el filtro hace que salga?",
         "options": [
-          "Ninguno, todo va cifrado desde la conexión",
-          "Solo la petición de StartTLS y su respuesta",
-          "El bind con la contraseña y la búsqueda",
-          "Todos, porque el 389 es el puerto sin cifrar"
+          "Que baste con una condición, el nombre completo o el apellido",
+          "Poner un asterisco en el apellido: (&(cn=Gil)(sn=Gil*))",
+          "Comprobar antes el apellido: (&(sn=Gil)(cn=Gil))",
+          "Quitar el apellido y dejar solo (cn=Gil)"
         ],
-        "answer": 1,
-        "trap": 3,
-        "why": "TLS empieza tras la operación StartTLS. Solo esa petición y su respuesta van en claro",
-        "trapWhy": "El 389 empieza en claro, pero con StartTLS la misma sesión pasa a TLS",
+        "answer": 0,
+        "trap": 1,
+        "why": "Si basta una de las dos, la cumple el apellido, que sí es Gil",
+        "trapWhy": "El & sigue exigiendo cn=Gil, y su nombre completo es Marta Gil",
         "countdownMs": 5000,
         "revealAt": "ok-3",
         "trapAt": "trap-3"
@@ -281,77 +272,77 @@
     {
       "id": "s07-02",
       "scene": "s07-p3",
-      "text": "<confident> {ok-3}Solo la petición de cifrado y su respuesta, la frase en voz alta. Lo demás ya va en clave.",
+      "text": "<confident> {ok-3}El signo que une las dos condiciones. Con la barra vertical basta el apellido, y ese sí es Gil. Tal como estaba, tenían que cumplirse las dos.",
       "pauseAfterMs": 400
     },
     {
       "id": "s07-03",
       "scene": "s07-p3",
-      "text": "<firm> {trap-3}El trescientos ochenta y nueve empieza en claro, pero esa conversación se cifra en cuanto el directorio dice que sí. {rule-c}Lo que cuenta es que el cifrado llegue antes que la contraseña.",
-      "pauseAfterMs": 1700,
-      "exam": {
-        "objective": "Identidad",
-        "text": "Primero StartTLS, después el bind",
-        "at": "rule-c",
-        "holdSec": 4
-      }
+      "text": "<firm> {trap-3}Con un asterisco en el apellido seguiría sin salir, porque falla el nombre completo. {rule-c}Cuando un filtro no devuelva nada, prueba sus condiciones de una en una.",
+      "pauseAfterMs": 1200
     },
     {
       "id": "s08-01",
-      "scene": "s08-binds",
-      "text": "<thoughtful> {who}¿Cómo comprueba la aplicación una contraseña que no guarda? En dos pasos.",
+      "scene": "s08-escape",
+      "text": "<clear> {star}El buscador del principio ya va bien. Hasta que alguien escribe un asterisco, le da a buscar y {flood}le sale la lista entera.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-02",
-      "scene": "s08-binds",
-      "text": "<clear> {svc}Primero se presenta con su propia cuenta, de consulta, y busca a la persona por su usuario. {found}Así obtiene su nombre distinguido.",
+      "scene": "s08-escape",
+      "text": "<serious> {presence}La aplicación metió ese signo en el filtro tal cual. Y ahí, un asterisco solo significa cualquiera que tenga ese dato. O sea, todo el mundo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-03",
-      "scene": "s08-binds",
-      "text": "<engaging> {second}Después se presenta otra vez, con ese nombre y la contraseña tecleada. {yes}Si el directorio acepta, entra. Si no, se queda fuera.",
+      "scene": "s08-escape",
+      "text": "<warm> {dictate}Es como dictar un mensaje al móvil. Dices «punto», y el móvil no sabe si quieres la palabra o el signo.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
-      "scene": "s08-binds",
-      "text": "<curious> {empty}Pero ojo con la contraseña en blanco. Con un usuario bueno y sin contraseña, un directorio que lo permita contesta que sí.",
+      "scene": "s08-escape",
+      "text": "<engaging> {escape}Al directorio hay que aclarárselo. Eso es escapar, marcar un signo para que valga como texto. Y le toca hacerlo a la aplicación, no a quien escribe.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-05",
-      "scene": "s08-binds",
-      "text": "<serious> {anon}Y ese sí no autentica a nadie. La sesión queda anónima. Es el bind no autenticado.",
-      "pauseAfterMs": 300
+      "scene": "s08-escape",
+      "text": "<steady> {filter}En un filtro, el asterisco y los paréntesis se cambian por una barra invertida y un código. {comma}En un nombre distinguido el peligro es la coma, y basta con ponerle delante la barra invertida.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Filtro: \\ y un código. DN: \\ y el propio signo",
+        "at": "comma",
+        "holdSec": 5
+      }
     },
     {
       "id": "s08-06",
-      "scene": "s08-binds",
-      "text": "<firm> {fooled}Si la aplicación solo mira el sí, cree que ha entrado esa persona.",
+      "scene": "s08-escape",
+      "text": "<thoughtful> {count}Y además conviene contar. Cuando alguien inicia sesión, la aplicación busca su ficha y espera una sola. Si pide dos como máximo y llegan las dos, no deja entrar a nadie.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-01",
       "scene": "s09-p4",
-      "text": "<intrigued> {q4}Te dejo una puerta mal cerrada, fuera del Consorcio. Alguien pone el usuario de una compañera, deja la contraseña vacía y entra como ella. ¿Qué cambio en la aplicación lo evita?",
+      "text": "<intrigued> {q4}Otra aplicación espera también a una persona, y por eso pide un resultado como máximo. Luego mira cuántas fichas llegan. Un día, el filtro encaja con dos personas. ¿Qué hace la aplicación?",
       "pauseAfterMs": 250,
       "question": {
-        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "tag": "pregunta tipo test · ejemplo · supuesto",
         "objective": "Identidad",
-        "scenario": "En otra organización, el servidor acepta un bind con DN y contraseña vacía. Alguien deja la contraseña en blanco y entra como una compañera.",
-        "q": "¿Qué cambio en la aplicación lo evita?",
+        "scenario": "Supuesto: un inicio de sesión pide sizeLimit 1 y solo cuenta las entradas que llegan. Si es una, sigue. Hoy el filtro encaja con dos personas.",
+        "q": "¿Qué hace la aplicación?",
         "options": [
-          "Conectar por el 636 y comprobar el certificado",
-          "Comprobar que la búsqueda devuelve una sola entrada",
-          "Rechazar la contraseña vacía antes del segundo bind",
-          "Hacer el segundo bind con la cuenta de consulta"
+          "Se detiene, porque le llegan dos entradas",
+          "Se detiene, porque no le llega ninguna entrada",
+          "Repite la búsqueda con un límite mayor",
+          "Sigue adelante, porque solo le llega una entrada"
         ],
-        "answer": 2,
+        "answer": 3,
         "trap": 0,
-        "why": "Con DN y contraseña vacía el bind no autentica. El cliente debería impedirlo",
-        "trapWhy": "TLS protege el camino, pero no comprueba qué contraseña llega",
+        "why": "El servidor corta en una, y contando no se ve que había otra",
+        "trapWhy": "Con el límite en 1 no llegan dos; el aviso va en el código final, que no mira",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
@@ -360,128 +351,43 @@
     {
       "id": "s09-02",
       "scene": "s09-p4",
-      "text": "<confident> {ok-4}Rechazar la contraseña vacía antes del segundo paso. Y el directorio, por su parte, debería negarse a ese bind.",
+      "text": "<confident> {ok-4}Sigue como si nada, porque solo ve una. El directorio había encontrado más, pero le pidieron que parase en la primera.",
       "pauseAfterMs": 400
     },
     {
       "id": "s09-03",
       "scene": "s09-p4",
-      "text": "<calm> {trap-4}El seiscientos treinta y seis cifra el camino, pero no mira qué contraseña llega. {rule-d}Vacía y cifrada, sigue vacía.",
-      "pauseAfterMs": 2300,
-      "exam": {
-        "objective": "Identidad",
-        "text": "DN y contraseña vacía: bind no autenticado, sesión anónima",
-        "at": "rule-d",
-        "holdSec": 5
-      }
-    },
-    {
-      "id": "s10-01",
-      "scene": "s10-sesion",
-      "text": "<clear> {nobody}A esa sesión anónima también se llega a propósito. No das nombre ni contraseña, y listo. Es el bind anónimo.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-02",
-      "scene": "s10-sesion",
-      "text": "<thoughtful> {compare}El de la contraseña vacía sí daba un nombre, pero no lo probaba. {same}Para el directorio, los dos son un desconocido.",
-      "pauseAfterMs": 350
-    },
-    {
-      "id": "s10-03",
-      "scene": "s10-sesion",
-      "text": "<curious> {one}Y otra cosa. En cada momento, una sesión tiene una sola identidad.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-04",
-      "scene": "s10-sesion",
-      "text": "<warm> {profile}Es como la tele de casa, con un perfil para cada uno. Alguien pone el suyo, y el tuyo ya no cuenta. {back}Si lo quieres, lo eliges otra vez.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-05",
-      "scene": "s10-sesion",
-      "text": "<engaging> {replace}Con el bind pasa lo mismo. Cada bind nuevo sustituye al anterior, no se añade a él.",
-      "pauseAfterMs": 300
-    },
-    {
-      "id": "s10-06",
-      "scene": "s10-sesion",
-      "text": "<steady> {unbind}Y despedirse no te devuelve a la identidad de antes. Cierra la sesión entera.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-01",
-      "scene": "s11-p5",
-      "text": "<intrigued> {q5}En otra organización, una aplicación se despide raro. Entró con su cuenta de consulta y, al acabar, en vez de cerrar, manda un bind sin nombre ni contraseña. ¿De quién es ahora la sesión?",
-      "pauseAfterMs": 250,
-      "question": {
-        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
-        "objective": "Identidad",
-        "scenario": "En otra organización, una aplicación entra con su cuenta de consulta. Al acabar manda, en la misma sesión, un bind sin nombre ni contraseña, y se lo aceptan.",
-        "q": "¿Con qué identidad queda la sesión?",
-        "options": [
-          "Anónima, porque ese bind sustituye al anterior",
-          "La cuenta de consulta, porque un bind vacío no cambia nada",
-          "Ninguna, porque un bind vacío cierra la sesión",
-          "La cuenta de consulta y la anónima, con permisos sumados"
-        ],
-        "answer": 0,
-        "trap": 1,
-        "why": "Un bind nuevo sustituye la identidad. Sin nombre ni contraseña, es anónimo",
-        "trapWhy": "Vacío también es un bind, y la sesión no guarda la identidad de antes",
-        "countdownMs": 5000,
-        "revealAt": "ok-5",
-        "trapAt": "trap-5"
-      }
-    },
-    {
-      "id": "s11-02",
-      "scene": "s11-p5",
-      "text": "<confident> {ok-5}Anónima. Ese bind no traía nombre ni contraseña, y ha sustituido al anterior.",
-      "pauseAfterMs": 400
-    },
-    {
-      "id": "s11-03",
-      "scene": "s11-p5",
-      "text": "<firm> {trap-5}Un bind vacío también cambia la sesión, y la cuenta de consulta ya no está ahí. {rule-e}Para volver a ella, la aplicación tendría que presentarse otra vez.",
+      "text": "<firm> {trap-4}Dos no le van a llegar nunca. {code}El directorio sí avisa de que se ha pasado del límite, pero esta aplicación no lo mira. {rule-d}Para enterarte de que hay más de una, tienes que pedir dos.",
       "pauseAfterMs": 1700,
       "exam": {
         "objective": "Identidad",
-        "text": "Un bind no se suma al anterior, lo sustituye",
-        "at": "rule-e",
+        "text": "Si esperas una entrada, pide hasta dos y cuéntalas",
+        "at": "rule-d",
         "holdSec": 4
       }
     },
     {
-      "id": "s12-01",
-      "scene": "s12-cierre",
-      "text": "<cheerful> {recap}Y cerramos la conversación. {rule-1}A cada persona se la nombra por su camino, como a una butaca.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-02",
-      "scene": "s12-cierre",
-      "text": "<steady> {rule-2}Lo que alguien teclea se busca como texto, con sus signos escapados.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-03",
-      "scene": "s12-cierre",
-      "text": "<clear> {rule-3}Primero el cifrado y luego la contraseña. {rule-4}Un sí a una contraseña vacía no autentica a nadie.",
-      "pauseAfterMs": 250
-    },
-    {
-      "id": "s12-04",
-      "scene": "s12-cierre",
-      "text": "<warm> {rule-5}Y cada sesión tiene una sola identidad, igual que la tele, un solo perfil a la vez.",
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}Ana ya sale, y a su ficha no le pasaba nada. {rule-1}A cada entrada se la nombra por su camino, desde ella hacia fuera.",
       "pauseAfterMs": 300
     },
     {
-      "id": "s12-05",
-      "scene": "s12-cierre",
-      "text": "<engaging> {phrase}Cada vez que alguien entra, la aplicación se presenta dos veces ante el directorio. Que no lo oiga la mesa de al lado. {next}Y la conversación sigue {endcard}en las preguntas de la lección.",
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}La base dice desde dónde buscas, y el ámbito, hasta dónde bajas. {rule-3}El filtro elige entre lo que hay ahí debajo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-4}Lo que escribe la gente se pasa como texto. Y si esperas a una persona, mira cuántas llegan.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Si una búsqueda vuelve vacía, revisa la pregunta antes de culpar al directorio. {next}En el segundo vídeo veremos qué hace una aplicación con tu contraseña. {endcard}Lo de hoy puedes repasarlo con el cuestionario de la lección.",
       "pauseAfterMs": 250
     }
   ]

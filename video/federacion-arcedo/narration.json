@@ -1,0 +1,419 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "monday": "alarm",
+    "carry": "mail",
+    "bad": "error",
+    "code": "whoosh",
+    "redeem": "lock",
+    "scim": "ding"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<intrigued> {friday}Una persona deja el Consorcio un viernes. {monday}El lunes abre desde casa la plataforma de cursos, escribe su contraseña y entra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}¿Cómo puede ser, si su cuenta del directorio ya está deshabilitada? {supposed}El caso es inventado, porque el Consorcio no tiene hoy esa plataforma ni cuentas en la nube.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-03",
+      "scene": "s01-hook",
+      "text": "<engaging> {promise}Nos sirve para ver cómo se entra en aplicaciones de otros, qué permisos les das y cómo se enteran de una baja.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-saml",
+      "text": "<clear> {own}La plataforma es de otra empresa, y llevaba su propia lista de cuentas y contraseñas. Nadie la avisó de la salida.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-saml",
+      "text": "<thoughtful> {many}Con diez aplicaciones, son diez contraseñas por persona, y diez sitios donde acordarse de dar de baja a quien se va.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-saml",
+      "text": "<engaging> {parties}Hay otra manera. La plataforma no guarda contraseñas y se fía de quien ya te conoce. Tu organización hace de proveedor de identidad, y la plataforma, de proveedor de servicio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-saml",
+      "text": "<warm> {referral}Piensa en el volante del médico de cabecera. Dice quién eres, a qué especialista vas, y lleva fecha y firma. {carry}Lo llevas tú, y el especialista se fía aunque no te haya visto nunca.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-saml",
+      "text": "<steady> {flow}En la web es parecido. Pulsas entrar, y la plataforma te manda a la página de tu organización. Te identificas allí y vuelves con el volante, que viaja en tu navegador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-saml",
+      "text": "<clear> {assertion}Ese volante se llama aserción, y el estándar es SAML. {checks}La plataforma comprueba la firma, que vaya dirigida a ella y que no haya caducado. Si algo no cuadra, no entras.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Aserción SAML: firmada, para su audiencia y con caducidad",
+        "at": "checks",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-saml",
+      "text": "<confident> {password}La contraseña ya no se la das a la plataforma. Y si quieres un segundo factor, lo pides en un solo sitio, el proveedor de identidad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<curious> {q1}Ahora la plataforma solo deja entrar con SAML. Otra persona se va, y el viernes deshabilitan su cuenta en el proveedor de identidad. El lunes lo intenta, sin ninguna sesión abierta. ¿Qué pasa?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: una plataforma solo admite SAML. El viernes se deshabilita la cuenta de una persona en el IdP. El lunes lo intenta, sin sesiones abiertas.",
+        "q": "¿Qué pasa con su acceso y con su cuenta en la plataforma?",
+        "options": [
+          "Entra, porque su cuenta sigue creada en la plataforma",
+          "No entra, pero su cuenta sigue creada en la plataforma",
+          "No entra, porque SAML ha borrado su cuenta de allí",
+          "Entra con la aserción que recibió el viernes"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Sin identificarse en el IdP no hay aserción nueva, y SAML no borra cuentas",
+        "trapWhy": "Tener cuenta no basta: sin una aserción válida, la plataforma no deja pasar",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}No entra, porque sin identificarse no hay una aserción nueva. Pero su cuenta sigue en la plataforma, con todo lo que tenía.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Tener cuenta allí no basta. Hace falta que alguien responda por ti, y ya no responde nadie. {rule-a}Y al revés, cortar la entrada no borra la cuenta. De eso nos ocupamos al final.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "SAML resuelve la entrada; no borra cuentas",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-oauth",
+      "text": "<clear> {calendar}Segunda situación. La plataforma quiere apuntar tus cursos en tu calendario, que está en otro servicio. Aquí no se trata de entrar, sino de que haga algo por ti.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-oauth",
+      "text": "<firm> {bad}Lo peor sería darle la contraseña del calendario. Tendría la llave de todo, y para quitársela habría que cambiarla. {sign}Si una aplicación te pide la contraseña de otro servicio, no se la des.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-oauth",
+      "text": "<engaging> {oauth}Para esto está OAuth. El servicio del calendario te pregunta a ti, en su propia página, si dejas que la plataforma apunte cursos. {token}Si aceptas, le da un token de acceso, un pase que no lleva tu contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-oauth",
+      "text": "<steady> {scope}Ese token sirve para algo concreto, en este caso el calendario. Y conviene que dure poco, una hora como mucho.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Token de acceso: alcance concreto y vida corta",
+        "at": "scope",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-oauth",
+      "text": "<thoughtful> {bearer}Tiene que ser así, porque normalmente quien tiene el token lo puede usar. Nadie le pregunta de dónde lo ha sacado.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-codigo",
+      "text": "<clear> {code}Falta ver cómo le llega ese token a la aplicación. Por el navegador no pasa, para no dejarlo a la vista. Pasa un código de un solo uso, y la aplicación lo cambia después por el token.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-codigo",
+      "text": "<thoughtful> {weak}En un móvil, eso deja un hueco. Otra aplicación, una maliciosa, podría quedarse con el código y cambiarlo ella.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-codigo",
+      "text": "<warm> {secret}Por eso, antes de empezar, la aplicación buena se inventa un secreto y se lo guarda. {summary}Al pedir permiso envía solo un resumen, calculado a partir de él. Del resumen no se saca el secreto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-codigo",
+      "text": "<steady> {redeem}Al cambiar el código, tiene que enseñar el secreto entero. El servidor calcula el resumen y mira si es el mismo que recibió al principio. {nomatch}Si no lo es, no hay token.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Identidad",
+        "text": "PKCE: sin el verificador, el código no se canjea",
+        "at": "redeem",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<intrigued> {q2}La aplicación móvil de otra empresa usa ese secreto. Un programa malicioso captura el código y corre a cambiarlo antes que ella. ¿Qué consigue?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "objective": "Identidad",
+        "scenario": "Otra organización: su app móvil usa el código de autorización con PKCE (S256). Un programa malicioso captura el código y lo envía antes que la app.",
+        "q": "¿Qué consigue en el punto de token?",
+        "options": [
+          "El token de acceso, porque ha llegado primero",
+          "Nada: le falta el verificador, que solo tiene la app",
+          "Nada: el código va cifrado con la clave de la app",
+          "Un token de acceso que solo dura diez minutos"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Para canjear hace falta el verificador; por el navegador solo pasó su resumen",
+        "trapWhy": "Llegar antes no basta: sin el verificador, el servidor no entrega el token",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}Nada. Tiene el código, pero no el secreto, que sigue guardado en la aplicación.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Llegar primero le valdría si bastara con el código. {rule-b}Así que, si vas a contratar una aplicación móvil, pregunta si lleva esta protección. En pantalla tienes el nombre exacto.",
+      "pauseAfterMs": 1300
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-oidc",
+      "text": "<clear> {button}Tercera situación. Otra aplicación te ofrece un botón para entrar con la cuenta de tu organización. Necesita saber quién eres.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-oidc",
+      "text": "<steady> {notid}El token de acceso no le sirve para eso. Es para el servicio que guarda los datos, y habla de lo que se puede hacer, no de ti.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-oidc",
+      "text": "<engaging> {layer}Por eso se añadió una capa encima de OAuth, que se llama OpenID Connect. La aplicación recibe además un token de identidad. {idtoken}Va firmado y dice quién lo emite, para qué aplicación es y hasta cuándo vale.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "OAuth autoriza; OpenID Connect dice quién eres",
+        "at": "layer",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-oidc",
+      "text": "<thoughtful> {sub}Dentro lleva un identificador de la persona, el sujeto. Puede ser una ristra de letras y números que no te diga nada. {never}Pero quien lo emite no se lo da nunca a otra persona.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-oidc",
+      "text": "<calm> {email}También puede traer el correo, que se lee mejor. El problema empieza cuando la aplicación lo usa para algo más.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<curious> {q3}En otra organización entra alguien nuevo, y le dan un correo que había quedado libre. Abre la aplicación por primera vez y ve los documentos de quien se fue. ¿Qué hace mal la aplicación?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra organización, no el Consorcio",
+        "objective": "Identidad",
+        "scenario": "Otra organización: una persona nueva recibe el correo que dejó libre otra. Entra en una app con OpenID Connect y ve los documentos de la anterior.",
+        "q": "¿Qué hace mal la app?",
+        "options": [
+          "No comprueba la firma del ID Token",
+          "Reconoce a cada persona por email, y no por iss y sub",
+          "Pide el scope openid, que da acceso a los documentos",
+          "Acepta un ID Token que lleva su client_id en aud"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "El correo ha cambiado de dueño; sub es único en su emisor y no se reasigna",
+        "trapWhy": "La firma puede ser buena: el token es de la persona nueva y no miente",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Busca a la persona por su correo, y ese correo ha cambiado de dueño. Tenía que guiarse por el emisor y el sujeto.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Con la firma bien comprobada pasaría lo mismo, porque el token es auténtico. {rule-c}Si una aplicación confunde a dos personas, pregunta con qué dato las distingue.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Clave de cada cuenta: iss y sub, no el correo",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-scim",
+      "text": "<clear> {back}Volvamos a la plataforma de cursos. Quien se va ya no entra, pero su cuenta sigue allí. Son datos de alguien que ya no está, y un nombre de más cuando revisas quién tiene acceso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-scim",
+      "text": "<thoughtful> {manual}Muchas veces esto se hace a mano. Alguien manda un correo y alguien quita la cuenta, si se acuerda. Con dos aplicaciones se lleva bien. Con veinte, alguna se escapa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-scim",
+      "text": "<engaging> {scim}Para no depender de la memoria, el directorio puede avisar a la aplicación de cada novedad. Es el aprovisionamiento, y tiene su estándar. {cycle}Llega alguien y se crea su cuenta, cambia de área y se actualiza, se va y se da de baja.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "SCIM: altas, cambios y bajas en cada app conectada",
+        "at": "cycle",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-scim",
+      "text": "<steady> {disable}La baja se puede hacer en dos pasos. Primero se desactiva la cuenta, por si hay que revisar algo. Y cuando ya no haga falta, se borra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-scim",
+      "text": "<firm> {notall}Pero la aplicación tiene que admitirlo, alguien tiene que conectarla, y cada una lleva su ritmo. {urgent}Si la salida es delicada, no des la baja por hecha. Entra y comprueba que la cuenta está desactivada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<intrigued> {q4}Se va una tercera persona, y su baja llega sola a la plataforma. Pero también usaba una web de encuestas, donde se apuntó ella misma, con otra contraseña. ¿Qué falta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: una baja llega por SCIM a la plataforma de cursos. La persona se registró aparte, con otra contraseña, en una web de encuestas no conectada.",
+        "q": "¿Qué queda por hacer?",
+        "options": [
+          "Nada: al desactivarla en el directorio, cae en todas",
+          "Dar de baja aparte su cuenta en la web de encuestas",
+          "Borrarla del directorio, y así se borra en la de encuestas",
+          "Cambiar la clave de firma del proveedor de identidad"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "La baja solo llega a las aplicaciones conectadas, y esta tiene su propia cuenta",
+        "trapWhy": "La web de encuestas no pregunta al directorio, así que no se entera",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Dar de baja esa cuenta aparte. La web de encuestas tiene su propia contraseña, y con el directorio no habla.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Desactivarla en el directorio solo corta lo que depende de él. {rule-d}Por eso hace falta una lista de aplicaciones, con quién las usa y cómo se da una baja en cada una.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Una app sin conectar no se entera de la baja",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}Ya sabes por qué aquella persona entraba el lunes. La plataforma tenía su propia contraseña, y nadie la avisó.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-1}Con SAML, tu organización responde por ti con una aserción firmada. {rule-2}Con OAuth das un permiso concreto, y te guardas la contraseña.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<steady> {rule-3}OpenID Connect añade quién eres, y a cada persona se la reconoce por su sujeto. {rule-4}Y el aprovisionamiento lleva la baja a las aplicaciones conectadas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}Antes de contratar una aplicación nueva, que te expliquen cómo se entra y también cómo se sale. {next}Tienes más casos {endcard}en el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "failed": "error",
+    "three": "typing",
+    "missing": "glitch",
+    "up": "ping2",
+    "tls": "lock",
+    "export": "mail"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {failed}La copia de seguridad de anoche se quedó a medias. Esta mañana funciona todo, y de madrugada no había nadie mirando.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Aun así, se puede saber qué pasó. {promise}Vamos a leer lo que apuntó cada equipo, a poner las horas en orden y a averiguar quién hablaba con quién.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-syslog",
+      "text": "<clear> {collector}Los equipos de red apuntan lo que les pasa, línea a línea, y lo mandan a un servidor del CPD. {syslog}Ese sistema se llama syslog.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-syslog",
+      "text": "<warm> {logbook}Es como el cuaderno de un vigilante de noche. Quién entra, qué puerta se abre y a qué hora.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-syslog",
+      "text": "<steady> {three}De esa madrugada hay tres líneas de un conmutador. Alguien inicia sesión para administrarlo. Dos minutos después, guarda un cambio. Y a los siete segundos se cae un enlace.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-syslog",
+      "text": "<thoughtful> {severity}Cada línea lleva su gravedad, del cero al siete, y va al revés de lo que esperas. {order}El cero es lo peor, una emergencia. El siete son detalles para depurar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-syslog",
+      "text": "<engaging> {levels}Aquí, el enlace caído es un tres, un error. El cambio guardado, un cinco. Y el inicio de sesión, un seis, solo informativo.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Syslog: de 0 Emergency a 7 Debug; más bajo, más grave",
+        "at": "levels",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-syslog",
+      "text": "<calm> {pri}En el mensaje, ese tres va dentro de otro número, el ciento ochenta y siete. {eight}Divídelo entre ocho. Salen veintitrés, la facilidad, que es la clase de programa que escribe. Y sobran tres, la gravedad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Supón que alguien, harto de tanto mensaje, hubiera dejado el servidor guardando solo del cero al tres. De aquellas tres líneas, ¿qué verías por la mañana?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Servicios de red",
+        "scenario": "Supuesto: MON1 guarda solo las severidades de 0 a 3. De noche llegan un inicio de sesión (6), un cambio guardado (5) y un enlace caído (3).",
+        "q": "¿Qué verías por la mañana?",
+        "options": [
+          "El enlace caído, sin nada que lo explique",
+          "El inicio de sesión y el cambio, pero no la caída",
+          "Las tres líneas, porque son del mismo equipo",
+          "Ninguna, porque no hubo ninguna emergencia"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Solo el 3 entra en el filtro; el 5 y el 6 son menos graves y se pierden",
+        "trapWhy": "Sería así si más número fuera más grave, y es al revés",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Solo el enlace caído. Verías el golpe, pero no que alguien había tocado el conmutador siete segundos antes.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Si pensabas que se salvaban las otras dos, has leído la escala al revés. {rule-a}Que la alarma suene solo con lo grave, pero guarda también lo normal.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Alarma, con lo grave; archivo, también con lo normal",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-hora",
+      "text": "<clear> {server}Vamos con el servidor que hacía la copia. También apuntó su error, pero la hora no casa. {gap}En el conmutador eran casi las tres menos cuarto. En el servidor, casi las dos menos cuarto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-hora",
+      "text": "<steady> {zone}Antes de sospechar de un reloj, lee la marca entera. El formato actual trae la fecha, la hora y cuánto se aparta de la hora universal.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-hora",
+      "text": "<engaging> {plus}En invierno, la hora peninsular va una hora por delante. Un equipo puede apuntar la local y otro, la universal, y los dos tienen razón.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-hora",
+      "text": "<thoughtful> {bsd}Con el formato antiguo no lo sabrías. No trae ni el año ni la zona, y tendrías que suponerlos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-hora",
+      "text": "<firm> {sync}Y mira si el reloj iba en hora. El propio mensaje puede decir si está sincronizado. Si no lo está, comprueba cuánto se desvía antes de ordenar nada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {pair}Ahora ordena tú las dos averías. El conmutador apunta las dos y cuarenta y tres, y doce segundos, hora local.",
+      "pauseAfterMs": 250
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<intrigued> {q2}El servidor apunta la una y cuarenta y tres, y cincuenta y siete segundos, hora universal. ¿Cuándo falló la copia?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Servicios de red",
+        "scenario": "Ejemplo, con los dos relojes en hora. DIST1: enlace caído a las 02:43:12+01:00. Servidor de copias: error a las 01:43:57+00:00.",
+        "q": "¿Cuándo falló la copia?",
+        "options": [
+          "Casi una hora antes de caer el enlace",
+          "Una hora después de caer el enlace",
+          "45 segundos después de caer el enlace",
+          "No se puede saber: están en zonas distintas"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "02:43:12+01:00 son las 01:43:12 en UTC: 45 segundos antes del error",
+        "trapWhy": "Eso sale de comparar las cifras sin mirar el desplazamiento",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Cuarenta y cinco segundos después de caer el enlace. Pasas las dos horas a la misma zona, y ya puedes restar.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Mirando solo las cifras, la copia falla una hora antes, y te pondrías a revisar un servidor sano. {rule-b}Primero la zona, luego el orden.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Pasa las horas a la misma zona antes de ordenarlas",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-falta",
+      "text": "<clear> {missing}Ya sabes cuándo se cayó el enlace. Pero en la lista falta algo, porque ninguna línea dice que volviera. ¿Volvió?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-falta",
+      "text": "<thoughtful> {udp}No te fíes del silencio. En este caso, el conmutador manda sus líneas por UDP, que no confirma nada. Una se puede perder sin que nadie lo sepa, sobre todo con la red cargada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-falta",
+      "text": "<steady> {poll}Así que miras en otro sitio. Cada cinco minutos, el servidor pregunta en qué estado está cada enlace. {up}A las tres menos cuarto seguía caído. A las tres menos diez ya estaba levantado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-falta",
+      "text": "<confident> {tls}Para perder menos líneas, los registros se pueden mandar por TLS, con una conexión fiable y cifrada. {tlsport}El Consorcio lo hace donde el equipo lo admite, por el puerto seis mil quinientos catorce.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Syslog: UDP 514 no confirma; con TLS, TCP 6514",
+        "at": "tlsport",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-falta",
+      "text": "<calm> {law}¿Y cuánto tiempo se guardan? El Esquema Nacional de Seguridad pide registrar la actividad, pero no da un plazo. Lo decide el Consorcio, y tiene que dejarlo por escrito.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-flujos",
+      "text": "<clear> {who}Queda una duda. ¿Cuánto llegó a copiarse? El programa de copias solo dice que falló. Y el contador del enlace no te sirve, porque suma el tráfico de todos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-flujos",
+      "text": "<warm> {bill}Necesitas algo como la factura detallada del móvil. A qué número llamaste, a qué hora y cuánto duró. {nosay}Lo que dijiste no sale.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-flujos",
+      "text": "<steady> {flow}En la red, eso es un flujo. Junta los paquetes que comparten origen, destino, puertos y protocolo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-flujos",
+      "text": "<engaging> {export}Lo prepara el propio conmutador. Cuando la conversación termina o caduca, manda el resumen al servidor. {ipfix}El formato estándar se llama IPFIX.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-05",
+      "scene": "s07-flujos",
+      "text": "<cheerful> {record}Y ahí está nuestra copia. Empezó a la una y media, se paró a las dos y cuarenta y tres, y habían pasado unos cuarenta gigas.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Flujo: quién, con quién, cuándo y cuánto",
+        "at": "record",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}Junto al flujo de los cuarenta gigas hay otro, con el origen y el destino cambiados. Marca seiscientos megas. ¿Qué son?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Servicios de red",
+        "scenario": "Ejemplo: la copia va del servidor A al B. De ella hay un registro de flujo de A hacia B, con 40 GB, y otro de B hacia A, con 600 MB.",
+        "q": "¿Qué recoge el registro de flujo de 600 MB?",
+        "options": [
+          "Lo que quedaba por copiar cuando se cortó",
+          "Lo que B le fue contestando a A",
+          "Una segunda copia, hecha al volver el enlace",
+          "El total de la copia, ya comprimido"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Cada sentido es un flujo aparte, y en este el origen es B",
+        "trapWhy": "Un flujo cuenta lo que pasó por la red; lo pendiente no llegó a salir",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Las respuestas del otro servidor. Cada sentido de la conversación es un flujo aparte.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Lo que faltaba por copiar no llegó a salir a la red, así que no está en ningún flujo. {rule-c}Antes de decir que alguien ha descargado algo, mira quién es el origen.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "En un flujo, mira el origen: cada sentido va aparte",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-muestreo",
+      "text": "<clear> {sample}Los flujos también tienen su límite. En enlaces muy rápidos, el equipo puede mirar solo uno de cada muchos paquetes y estimar el total.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-muestreo",
+      "text": "<warm> {survey}Es lo que hace una encuesta. No pregunta a todo el mundo, y aun así acierta bastante con el conjunto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-muestreo",
+      "text": "<steady> {big}Una copia de cuarenta gigas son millones de paquetes, así que se verá. Pero antes de leer una tabla de flujos, pregunta si hay muestreo y de cuánto.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}En otra red se mira uno de cada mil paquetes. Quieres saber si un puesto llegó a conectar con un servidor sospechoso, una conexión de cinco paquetes. En los flujos no aparece. ¿Qué concluyes?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Otra red, con muestreo de 1 de cada 1000 paquetes. Buscas en los flujos una conexión de 5 paquetes con un servidor sospechoso, y no aparece.",
+        "q": "¿Qué puedes concluir?",
+        "options": [
+          "Que esa conexión no llegó a existir",
+          "Que el encaminador cortó esa conexión",
+          "Que el servidor sospechoso estaba apagado",
+          "Nada seguro: pudo no caer en la muestra"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "Con tan pocos paquetes, lo normal es que ninguno caiga en la muestra",
+        "trapWhy": "Solo probaría eso una tabla hecha con todos los paquetes",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}Nada seguro. Con cinco paquetes, y mirando uno de cada mil, lo normal es que no salga.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}Que no aparezca no demuestra que no ocurriera. {rule-d}Busca en otra fuente, como los registros del propio puesto o los del cortafuegos.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Con muestreo, no verlo no prueba que no pasara",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<clear> {recap}Ya puedes contar la noche entera. {rule-1}Alguien entra en el conmutador, guarda un cambio y se cae el enlace. {rule-2}La copia se corta con cuarenta gigas hechos, y el enlace vuelve antes de las tres.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<warm> {person}Llamas a quien hizo el cambio, y lo confirma. Estaba previsto, pero tocó el enlace de al lado. Se dio cuenta y lo corrigió en unos minutos. La línea de ese arreglo también se perdió por el camino.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<steady> {rule-3}Vuelves a lanzar la copia. Y desde hoy, los cambios de noche se apuntan en el mismo calendario que las copias.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {phrase}Los registros cuentan qué pasó. Los contadores, en qué estado estaba todo. Y los flujos, quién hablaba con quién. {next}Con eso ya tienes por dónde empezar {endcard}el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

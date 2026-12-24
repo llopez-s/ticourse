@@ -1,0 +1,394 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "denied": "error",
+    "join": "ding",
+    "screen": "ping2",
+    "call": "alarm",
+    "zero": "glitch"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {denied}Alguien empieza hoy en nóminas, abre la carpeta y le sale acceso denegado. {quick}Lo rápido sería apuntar su nombre en los permisos y listo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Funcionaría, y sería el principio de un lío. {promise}Veamos cómo se reparten los permisos, qué directiva gana si dos chocan y qué contraseñas pide el dominio.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-grupos",
+      "text": "<clear> {mess}Si apuntas a cada persona en la carpeta, en dos años tendrás una lista de nombres que nadie sabe explicar. Y alguno ya ni trabajará allí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-grupos",
+      "text": "<steady> {types}Para eso están los grupos. Los de seguridad sirven para dar permisos. Los de distribución son listas de correo, y en una carpeta no pintan nada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-grupos",
+      "text": "<warm> {museum}Imagínate un colegio que va a un museo. En la taquilla no apuntan a cada alumno, apuntan al colegio. {pass}Y quién va a la excursión lo decide el colegio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-grupos",
+      "text": "<engaging> {global}Para esto, el Consorcio usa dos grupos. Uno global, que reúne a las personas del área, nóminas en este caso. {local}Y otro local de dominio, que representa un permiso concreto, leer esa carpeta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-grupos",
+      "text": "<thoughtful> {chain}El global se mete dentro del local, y la carpeta solo conoce al local. Si mañana tiene que leerla otra área, metes su global en ese mismo local.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Cuentas en globales; el permiso, al local de dominio",
+        "at": "chain",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-grupos",
+      "text": "<confident> {join}Así que, para la persona nueva, basta con meterla en el global de nóminas. Cierra la sesión, vuelve a entrar y ya lee. La carpeta ni se toca.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-grupos",
+      "text": "<calm> {leave}Y cuando alguien cambia de área, se le saca del global. Lo notará al volver a iniciar sesión. {habit}Si te preguntan quién lee las nóminas, abres los grupos y lo ves.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Una persona deja nóminas y la sacan del grupo global. Cierra la sesión, vuelve a entrar y sigue leyendo la carpeta. ¿Qué compruebas?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Ejemplo: sacan a una persona de GG-Nominas. Cierra la sesión, vuelve a entrar y sigue leyendo la carpeta de nóminas.",
+        "q": "¿Qué hay que comprobar?",
+        "options": [
+          "Si se ha borrado también el grupo DL-NOM-Lectura",
+          "Si su cuenta sigue en la misma OU que el resto del área",
+          "Si tiene permiso directo o le llega por otro grupo",
+          "Si GG-Nominas es un grupo de distribución"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Le queda otro camino: un permiso a su cuenta o la pertenencia a otro grupo",
+        "trapWhy": "Borrar el local quitaría la lectura a toda el área, no solo a ella",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Si le queda otro camino. Quizá alguien le dio permiso directo un día con prisas, o está en otro grupo que también lee.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Borrar el grupo local dejaría sin carpeta a toda el área. {rule-a}Cuando sobra un acceso, busca por dónde llega. Con todo en grupos, se encuentra antes.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Un permiso directo sobrevive al cambio de grupo",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-directivas",
+      "text": "<clear> {screen}Con la carpeta arreglada, vamos a los ajustes. Por ejemplo, que la pantalla se bloquee sola si te levantas. Nadie va a configurar eso equipo por equipo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-directivas",
+      "text": "<steady> {gpo}Se hace con una directiva de grupo. Es un paquete de ajustes, y se vincula a un sitio, al dominio o a una unidad organizativa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-directivas",
+      "text": "<engaging> {order}Se aplican por orden. Primero la del propio equipo, luego las del sitio y después las del dominio. {ou}Al final, las de las unidades, de la de fuera a la de dentro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-directivas",
+      "text": "<warm> {near}Supón que el dominio bloquea la pantalla a los diez minutos. En una unidad se quejan, y alguien pone veinte. Allí serán veinte, porque esa llega después.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Local, sitio, dominio, OU: gana lo más cercano",
+        "at": "near",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-directivas",
+      "text": "<thoughtful> {add}Y eso solo pasa con lo que choca. Si una habla de la pantalla y otra del cortafuegos, se aplican las dos. {linkorder}Cuando hay varias en la misma unidad, van numeradas. Es el orden de vínculo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-directivas",
+      "text": "<firm> {enforced}¿Y si no quieres excepciones? Marcas como Exigido el vínculo del dominio, y en esa unidad vuelven los diez minutos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-directivas",
+      "text": "<calm> {block}Una unidad también puede pedir que no le llegue lo de arriba. Se llama bloquear la herencia. Pero lo exigido le llega igual.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}Hay dos directivas en la unidad de los puestos. La de orden de vínculo uno bloquea la pantalla a los quince minutos, y la de orden dos, a los cinco. ¿Cuándo se bloquea?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: OU=Puestos tiene dos GPO no exigidas con el mismo ajuste de equipo. La de orden de vínculo 1 bloquea la pantalla a los 15 min; la de orden 2, a los 5.",
+        "q": "¿Cuándo se bloquea la pantalla de un puesto de esa OU?",
+        "options": [
+          "A los 15 min: tiene precedencia el orden de vínculo 1",
+          "A los 5 min: la de orden 2 es la última de la lista",
+          "A los 5 min: entre dos valores gana el más estricto",
+          "Nunca: dos valores distintos se anulan entre sí"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "En un mismo contenedor tiene precedencia el orden de vínculo más bajo",
+        "trapWhy": "Lo más cercano decide entre contenedores; dentro de uno, el orden de vínculo",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}A los quince. Las dos están en la misma unidad, y ahí manda el orden de vínculo más bajo. La número uno va por delante de la dos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Que la otra sea la segunda no la hace ganar. {rule-b}Y tampoco gana la más estricta. Si querías cinco minutos, súbela al uno.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Mismo contenedor: gana el orden de vínculo más bajo",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-cuando",
+      "text": "<clear> {call}Corriges el orden, vuelves a tu mesa y suena el teléfono. Te dicen que la pantalla sigue igual. {boot}Puede ser normal. Los ajustes del equipo se aplican al arrancar, y los del usuario, al iniciar sesión.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-cuando",
+      "text": "<steady> {refresh}Con el puesto ya encendido, se buscan cambios cada noventa minutos, más un rato al azar de hasta treinta.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Puestos: cada 90 min, más de 0 a 30 al azar",
+        "at": "refresh",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-cuando",
+      "text": "<engaging> {force}Si no puedes esperar, en el propio equipo hay una orden que lo pide en el momento.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-cuando",
+      "text": "<thoughtful> {scope}Y si ni así llega, no la rehagas todavía. Mira si el equipo está en la unidad donde la vinculaste, y si algún filtro lo deja fuera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}Son las nueve, y el cambio ya está en los dos controladores. Los puestos siguen encendidos y nadie fuerza nada. ¿A qué hora, como tarde, habrán ido todos a buscarlo?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Ejemplo: a las 09:00 un cambio de GPO ya está en los dos controladores. Los puestos siguen encendidos y nadie fuerza la actualización.",
+        "q": "Con los tiempos por defecto, ¿a qué hora, como muy tarde, habrá buscado cambios el último puesto?",
+        "options": [
+          "A las 09:05",
+          "A las 10:30",
+          "A las 11:00",
+          "A las 12:00"
+        ],
+        "answer": 2,
+        "trap": 1,
+        "why": "El caso peor son 90 minutos más 30 de desfase: dos horas",
+        "trapWhy": "Son solo los 90 minutos: falta el desfase al azar, de hasta 30",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}A las once. En el peor caso son noventa minutos y otros treinta, dos horas justas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Si te salían las diez y media, te has dejado el rato al azar, que puede llegar a media hora. {margin}Cuando avises de un cambio, cuenta con ese margen.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-claves",
+      "text": "<clear> {defaults}Quedan las contraseñas. De fábrica, el dominio pide siete caracteres y no bloquea nada. {zero}Alguien podría pasarse la noche probando claves, y la cuenta seguiría abierta.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Por defecto, umbral 0: la cuenta no se bloquea nunca",
+        "at": "zero",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-claves",
+      "text": "<steady> {consorcio}El Consorcio lo endureció. Pide doce caracteres y, tras diez fallos, bloquea la cuenta un cuarto de hora. {baseline}Si pasan quince minutos sin fallos, el contador vuelve a cero.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-claves",
+      "text": "<thoughtful> {old}Eso tiene una pega. Imagina un programa con la contraseña mal guardada, que reintenta solo. Llega a diez y bloquea la cuenta, sin que nadie ataque.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-claves",
+      "text": "<firm> {source}Así que, si una cuenta se bloquea una y otra vez, desbloquearla no arregla nada. Averigua desde qué equipo llegan los fallos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-claves",
+      "text": "<engaging> {pso}A las cuentas de administración se les pide más, quince caracteres. Para eso llevan una regla aparte, la directiva de contraseña específica.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-claves",
+      "text": "<calm> {notou}Esta no se vincula a una unidad organizativa, como las de antes. Se asigna a las cuentas, o a un grupo global de seguridad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<curious> {q4}Alguien vuelve de vacaciones y a las ocho falla nueve veces seguidas. Se va a por un café, y a las ocho y veinte falla otra vez. ¿Se le bloquea la cuenta?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Consorcio: 10 fallos, contador a 0 tras 15 min sin fallos. Ejemplo: 9 fallos seguidos a las 08:00 y otro a las 08:20, sin ningún intento entre medias.",
+        "q": "¿Qué pasa con la cuenta a las 08:20?",
+        "options": [
+          "Se bloquea, porque es el décimo fallo de la mañana",
+          "No se bloquea: el contador ya había vuelto a cero",
+          "Se bloquea, y solo puede abrirla un administrador",
+          "No se bloquea, porque en el dominio el umbral es 0"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Pasaron 20 minutos sin fallos, más de los 15 del contador: este es el primero",
+        "trapWhy": "Serían diez si el contador no se hubiera puesto a cero a los 15 minutos",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}No. Han pasado veinte minutos, y a los quince el contador volvió a cero. Este fallo es el primero.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}Son diez en toda la mañana, pero con un descanso de más de quince minutos. {rule-c}Mira siempre dos cosas, cuántos fallos van y cuánto hace del último.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Consorcio: 10 fallos; contador a 0 tras 15 min sin fallos",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}La carpeta ya se abre. {rule-1}Las personas van al global, y el permiso, al local.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}Entre directivas gana la más cercana, salvo que haya una exigida. Y en la misma unidad, la de orden uno. {rule-3}Los puestos pueden tardar dos horas en enterarse.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-4}De fábrica no hay bloqueo. Los diez fallos, los quince minutos y los doce caracteres los puso el Consorcio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Si para cambiar algo tienes que tocar veinte sitios, falta un grupo o una directiva. {next}¿Sabrías arreglar tú esa carpeta? {endcard}Compruébalo con el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

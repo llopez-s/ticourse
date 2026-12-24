@@ -1,0 +1,407 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "sheet": "whoosh",
+    "outage": "alarm",
+    "servicedesk": "ding",
+    "rule": "lock",
+    "approved": "typing",
+    "night": "error"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {sheet}Una hoja da vueltas por el Consorcio de Arcedo. Pregunta cuántas horas puede estar parado el registro electrónico. Falta el número, y falta la firma.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Nadie quiere firmarla, y cada cual tiene su excusa. {promise}Habrá que averiguar a quién le toca, quién no puede mandar sobre quién y dónde debería estar escrito.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-mesas",
+      "text": "<clear> {outage}Todo empezó con una avería, y una mañana entera sin registro. Cuánto gastar para que no se repita depende de las horas que se puedan aguantar. El Esquema Nacional de Seguridad reparte estas decisiones entre cuatro responsables.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-mesas",
+      "text": "<steady> {systemdesk}Primera mesa, la jefatura de Informática, responsable del sistema. Pone en marcha la seguridad y supervisa el día a día.",
+      "pauseAfterMs": 150
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-mesas",
+      "text": "<thoughtful> Dice que puede repararlo, pero que no sabe cuánto puede esperar la gente. Y tiene razón.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-mesas",
+      "text": "<engaging> {securitydesk}Segunda mesa, la Unidad de Seguridad, responsable de la seguridad. Decide cómo se cumple lo que hace falta. Pero alguien tiene que decirle antes qué hace falta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-mesas",
+      "text": "<warm> {infodesk}Tercera, la Gerencia, responsable de la información. Dice qué cuidado piden los datos. Que no los lea cualquiera, por ejemplo.",
+      "pauseAfterMs": 150
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-mesas",
+      "text": "<firm> Pero la hoja no va de los datos. Va del servicio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-07",
+      "scene": "s02-mesas",
+      "text": "<confident> {servicedesk}Y cuarta mesa, la Secretaría General, responsable del servicio. Dice qué necesita el registro para atender bien. Aquí se queda la hoja. Esta firma es suya.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Información y servicio dicen qué; seguridad decide cómo",
+        "at": "servicedesk",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-08",
+      "scene": "s02-mesas",
+      "text": "<calm> {order}Ese es el orden. Primero, qué hace falta. Después, cómo se consigue. Y luego, hacerlo y mantenerlo. Van en manos distintas para que nadie se revise a sí mismo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}La Secretaría se anima y escribe dos frases. Cuatro horas parado, como mucho. Y para lograrlo, un técnico de guardia por las noches. ¿Se ha pasado en algo?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: la Secretaría General, responsable del servicio, pide «4 horas parado como mucho y, para lograrlo, un técnico de guardia por las noches».",
+        "q": "¿Qué parte no le toca decidir?",
+        "options": [
+          "La guardia: cómo se cumple lo decide la Unidad de Seguridad",
+          "Las 4 horas: ese límite lo fija la jefatura de Informática",
+          "Ninguna: quien responde del servicio decide las dos cosas",
+          "Las dos: todo eso lo decide el Comité de Seguridad"
+        ],
+        "answer": 0,
+        "trap": 2,
+        "why": "El servicio fija el requisito; cómo satisfacerlo lo decide seguridad (art. 13)",
+        "trapWhy": "Responde de lo que necesita el servicio, no de la solución",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}En la segunda. Las cuatro horas son cosa suya. Cómo se consiguen lo decide la Unidad de Seguridad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Responder del servicio no le da las dos decisiones. {rule-a}A lo mejor la guardia es buena idea. Que la proponga, y Seguridad la comparará con otras.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Art. 13: fijar el requisito no es elegir la solución",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-separacion",
+      "text": "<clear> {done}Ya está firmado, cuatro horas. La Unidad de Seguridad elige las medidas, e Informática las pone en marcha. Pero un mes después, una sigue sin hacer.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-separacion",
+      "text": "<thoughtful> {report}Lo descubre la Unidad, y tiene que contarlo. Imagina que su jefe fuera el mismo que la dejó sin hacer. Puede que ese informe no lo leyera nadie más.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-separacion",
+      "text": "<steady> {rule}Por eso la norma los separa. El responsable de la seguridad y el del sistema tienen que ser distintos, y ninguno puede ser el jefe del otro.",
+      "pauseAfterMs": 200,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Art. 13.3: seguridad y sistema, distintos y sin jerarquía",
+        "at": "rule",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-separacion",
+      "text": "<clear> {term}En la norma lo leerás como dependencia jerárquica. Entre esos dos no puede haberla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-separacion",
+      "text": "<engaging> {chart}En el Consorcio, la Unidad de Seguridad depende de la Gerencia. Lo cómodo habría sido ponerla dentro de Informática, donde están los técnicos. Pero su jefe habría sido el del sistema.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-separacion",
+      "text": "<warm> {talk}Separados no quiere decir de espaldas. Tienen que hablar mucho, porque cada uno sabe cosas que el otro necesita.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-separacion",
+      "text": "<calm> {exception}¿Y donde no hay gente para separarlos? La norma admite una excepción, si faltan recursos y se justifica. Pero entonces hay que compensarlo con otras medidas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}Una mancomunidad tiene un solo técnico, para el sistema y para la seguridad. Está justificado que no hay medios para otra persona. Toca compensarlo. ¿Qué medida sirve?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "ENS y normativa",
+        "scenario": "Una mancomunidad, que no es el Consorcio, justifica que no tiene recursos para separar funciones. Su único técnico es responsable del sistema y de la seguridad.",
+        "q": "¿Cuál de estas medidas compensa que las dos funciones las tenga él?",
+        "options": [
+          "Que él mismo revise su trabajo con más frecuencia",
+          "Que firme un compromiso de hacerlo bien",
+          "Que alguien ajeno a su trabajo lo revise cada cierto tiempo",
+          "Que instale un cortafuegos más potente"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Quien opera el sistema no debería auditarse a sí mismo: lo revisa otra persona",
+        "trapWhy": "Sigue siendo la misma persona la que hace las cosas y la que las juzga",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Que alguien ajeno a su trabajo lo revise cada cierto tiempo. Así, quien hace las cosas no es el único que dice si están bien.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Que se revise él mismo más a menudo es mejor que nada, pero no separa nada. {rule-b}Lo que falta es otra mirada, y eso es lo que hay que compensar.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Excepción: justificar la falta de recursos y compensarla",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-politica",
+      "text": "<clear> {lost}La hoja ya tiene firma. Pero ¿por qué ha dado tantas vueltas? Porque nadie abrió el documento donde pone quién responde de qué.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-politica",
+      "text": "<steady> {policy}Es la política de seguridad. Ahí fija cada organización cómo gestiona su seguridad, y no es un folleto con buenas intenciones.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-politica",
+      "text": "<engaging> {roles}Tiene que decir quiénes son esos responsables que has visto y qué hace cada uno. {committee}Y también cómo se forma el comité de seguridad, el grupo que coordina todo esto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-politica",
+      "text": "<warm> {purpose}Antes de eso va lo básico. Para qué existe la organización, y qué leyes tiene que cumplir. Sin eso, no sabes qué estás protegiendo ni qué te pueden exigir.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-politica",
+      "text": "<thoughtful> {notin}El detalle va en otros papeles. Si metes en la política el modelo de un aparato, habrá que volver a aprobarla el día que lo cambies.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-politica",
+      "text": "<calm> {approved}Y aprobarla es cosa seria. Lo hace formalmente el órgano competente. Mientras tanto, por bien escrita que esté, es un borrador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-07",
+      "scene": "s06-politica",
+      "text": "<cheerful> {common}Un municipio, además, puede no hacerla solo. Le vale una política común, preparada por la entidad comarcal o provincial que lleve su seguridad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}El borrador de política de otra entidad ocupa cuarenta páginas, y hay que recortar. De estas cuatro partes, tres pueden ir en otro documento. ¿Cuál se tiene que quedar?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "ENS y normativa",
+        "scenario": "Ejemplo: el borrador de política de seguridad de otra entidad pública ocupa 40 páginas. De estas cuatro partes, tres pueden ir en otro documento.",
+        "q": "¿Cuál se tiene que quedar en la política?",
+        "options": [
+          "La lista de medidas elegidas para cada sistema",
+          "Las leyes y normas que regulan su actividad",
+          "Los pasos para dar de alta a una persona",
+          "La marca y el modelo del cortafuegos"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "El marco regulatorio es contenido mínimo de la política (art. 12.1)",
+        "trapWhy": "Esa lista tiene documento propio, la Declaración de Aplicabilidad (art. 28)",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Las leyes y normas que regulan su actividad. Es parte de lo mínimo que tiene que llevar cualquier política.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}La lista de medidas también es obligatoria, y de ahí la confusión. Pero tiene su propio documento, la Declaración de Aplicabilidad. {rule-c}Esa la firma el responsable de la seguridad.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Política: quién y qué leyes. El detalle va aparte",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-fuera",
+      "text": "<clear> {company}Queda una quinta mesa, y está fuera del edificio. El registro funciona sobre una plataforma que mantiene una empresa contratada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-fuera",
+      "text": "<thoughtful> {night}Un domingo, la plataforma se para, y no sabes si es una avería o algo peor. ¿A quién llamas? Si solo tienes el teléfono de atención al cliente, te contesta una grabación. Y las cuatro horas ya están corriendo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-fuera",
+      "text": "<steady> {poc}La norma lo tiene previsto. La empresa debe designar un punto o persona de contacto para la seguridad. Solo se libra con una causa justificada y documentada.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Servicio externalizado: la empresa designa un POC",
+        "at": "poc",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-fuera",
+      "text": "<engaging> {brief}Y a esa persona hay que contarle lo de las cuatro horas. {pace}Si no lo sabe, la empresa irá a su ritmo, y encima pensará que va bien.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<curious> {q4}Al año siguiente toca revisar la hoja, y la Secretaría cree ver una salida. Si la plataforma la mantiene la empresa, que decida ella las horas. ¿Puede pasarle la decisión?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "ENS y normativa",
+        "scenario": "Supuesto: una empresa mantiene la plataforma del registro y ya tiene POC. La Secretaría General quiere que sea la empresa quien fije el límite de horas.",
+        "q": "¿Puede pasarle esa decisión a la empresa?",
+        "options": [
+          "Sí, porque la empresa conoce mejor la plataforma",
+          "Sí, porque la empresa ya ha designado un POC",
+          "No: le toca a la jefatura de Informática, que lleva el sistema",
+          "No: la Secretaría General sigue siendo responsable del servicio"
+        ],
+        "answer": 3,
+        "trap": 1,
+        "why": "La responsabilidad última sigue en la entidad pública (art. 13.5)",
+        "trapWhy": "El POC es el contacto para la seguridad, no el responsable del servicio",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}No. El Consorcio solo ha contratado el mantenimiento de la plataforma. El registro sigue siendo un servicio suyo, y la Secretaría responde de él.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}Que la empresa tenga su contacto no cambia eso. Está para tratar la seguridad con ella, no para decidir cuánto puede esperar la gente. {rule-d}La empresa cumple el límite, pero no lo pone.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "ENS y normativa",
+        "text": "Contratar el mantenimiento no cambia al responsable",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}La hoja ha dejado de dar vueltas. {rule-1}La Secretaría pone el límite, la Unidad de Seguridad decide cómo se cumple, e Informática lo lleva a cabo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}El de la seguridad y el del sistema son distintos, y ninguno es jefe del otro. {rule-3}Si faltan recursos, se justifica y se compensa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-4}Lo que hace cada uno está en la política, aprobada como toca. Y la empresa de fuera pone su contacto.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Si un papel lleva semanas sin firma, mira primero si alguien sabe de quién es la decisión. {endcard}En el cuestionario de la lección tienes más repartos como este.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

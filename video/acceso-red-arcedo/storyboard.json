@@ -1,0 +1,198 @@
+{
+  "title": "La toma no está rota: quién entra en la red y quién tuvo cada dirección",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 511,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Una toma que pregunta"
+    },
+    {
+      "n": 2,
+      "title": "En qué red te ponen"
+    },
+    {
+      "n": 3,
+      "title": "Lo que la toma no resuelve"
+    },
+    {
+      "n": 4,
+      "title": "Quién tenía esa dirección"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La toma está rota",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · supuesto de ejemplo · datos ficticios», sin fecha. Una sala de reuniones y un teléfono (`room`). Una persona de fuera enchufa su portátil a la pared, y en la pantalla sale «sin red» (`plug`). Título «Quién entra en la red» (`title`, antes de los 12 s), con la toma y una luz verde: «funciona». La promesa en tres chips: «quién decide si entras · en qué red te pone · qué equipo tuvo cada dirección» (`promise`). Plaquita «REDES Y ENS · Servicios de red»",
+      "requiredCues": [
+        "room",
+        "plug",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-toma",
+      "chapter": 1,
+      "title": "El telefonillo",
+      "targetSec": 58,
+      "wordBudget": 157,
+      "goal": "Rótulo fijo: «supuesto · esta toma usa 802.1X». El cable que va de la pared al conmutador de la planta, y la toma con un candado, «sin autorizar» (`closed`). Por el cable solo cruzan unas tramas pequeñas, «EAPOL · EAP sobre LAN» (`talk`), y una petición de dirección, «DHCPDISCOVER», rebota (`nodhcp`). Alguien escribe una dirección a mano en el portátil y la toma sigue igual (`manual`). La imagen, rotulada «imagen · no es el Consorcio»: el telefonillo de un portal; desde la calle solo pasa la voz (`intercom`). Rótulo «IEEE 802.1X (edición 2020) · control de acceso a la red basado en puerto», y entra la tarjeta (`std`). El portátil de la visita, «sin credenciales del Consorcio», con la toma cerrada (`visitor`)",
+      "requiredCues": [
+        "closed",
+        "talk",
+        "nodhcp",
+        "manual",
+        "intercom",
+        "std",
+        "visitor"
+      ]
+    },
+    {
+      "id": "s03-papeles",
+      "chapter": 1,
+      "title": "Quién pregunta y quién decide",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "Rótulo fijo: «supuesto · esta toma usa 802.1X». En la misma toma, un portátil del Consorcio, que en unos segundos tiene red (`own`). Tres rótulos que entran uno a uno: «autenticador (authenticator) · el conmutador de acceso» (`ask`), «suplicante (supplicant; peer en EAP) · el portátil» (`supp`) y «servidor de autenticación · servidor RADIUS del CPD · 10.20.72.60» (`server`). La imagen del telefonillo, rotulada «imagen · no es el Consorcio», con alguien arriba que decide (`upstairs`). El esquema con sus dos tramos, «EAPOL» entre portátil y conmutador y «RADIUS» entre conmutador y servidor, sin ninguna línea del portátil al servidor (`legs`). Junto al servidor, «UDP 1812 · autenticación» (`p1812`) y «UDP 1813 · contabilidad» (`p1813`), y entra la tarjeta",
+      "requiredCues": [
+        "own",
+        "ask",
+        "supp",
+        "server",
+        "upstairs",
+        "legs",
+        "p1812",
+        "p1813"
+      ]
+    },
+    {
+      "id": "s04-p1",
+      "chapter": 1,
+      "title": "Falta una regla",
+      "targetSec": 35,
+      "wordBudget": 95,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: un cortafuegos entre una planta y un armario de servidores, a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y la consulta sale del conmutador, cruza el cortafuegos y llega. En `trap-1`, la trampa: el mensaje del puesto se queda en el conmutador. La regla (`rule-a`), «origen: el conmutador», y entra la tarjeta",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s05-vlan",
+      "chapter": 2,
+      "title": "A qué piso subes",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Rótulo fijo: «supuesto · esta toma usa 802.1X». Vuelve el portátil del Consorcio. El servidor envía «Access-Accept» y la toma se abre (`yes`). La imagen del portal, rotulada «imagen · no es el Consorcio»: desde arriba abren y dicen un piso (`floor`). Los mismos conmutadores con dos redes de colores distintos, y el rótulo «VLAN 10 · Usuarios» (`vlan`). La respuesta se despliega en tres renglones, «Tunnel-Type = VLAN (13)», «Tunnel-Medium-Type = 802» y «Tunnel-Private-Group-ID = 10», con «RFC 3580 §3.31», y entra la tarjeta (`attrs`). Tres pasos numerados: «1 · identificación · 2 · VLAN · 3 · dirección, por DHCP» (`order`). Un equipo sin dirección, y la lupa sobre el paso 1 antes que sobre el 3 (`where`)",
+      "requiredCues": [
+        "yes",
+        "floor",
+        "vlan",
+        "attrs",
+        "order",
+        "where"
+      ]
+    },
+    {
+      "id": "s06-p2",
+      "chapter": 2,
+      "title": "En la red equivocada",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: una planta con dos redes de colores, a media luz, sin números. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se ve la respuesta del servidor con un «50» que pasa a «10». En `trap-2`, la trampa: la toma ya decía «10» y la respuesta la cambia. La regla (`rule-b`), «la VLAN viene en la respuesta», y entra la tarjeta. Nota en pequeño: «comportamiento de fabricante; la RFC 3580 §3.31 no fija qué VLAN gana»",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s07-impresora",
+      "chapter": 3,
+      "title": "La impresora que no contesta",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "Rótulo fijo «ejemplo · qué excepciones usa el Consorcio no está fijado». Una impresora vieja en una toma con 802.1X, sin red (`printer`). El conmutador pregunta y no vuelve nada, «sin cliente 802.1X» (`silent`). Dos fichas, rotuladas «función de algunos productos, no el comportamiento básico»: «autenticación por dirección MAC» (`mac`) y «VLAN de invitados» (`guest`). Una lista de excepciones con columnas «qué equipo · por qué · qué red» (`list`)",
+      "requiredCues": [
+        "printer",
+        "silent",
+        "mac",
+        "guest",
+        "list"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 3,
+      "title": "Un año en el armario",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un armario entreabierto con un portátil dentro, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y la toma se abre. En `trap-3`, la trampa: una lista de actualizaciones pendientes que nadie ha mirado. Rótulo «NAC (Network Access Control) · muchos productos añaden la comprobación del estado del equipo», y entra la tarjeta (`nac`). Es un ejemplo",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "nac"
+      ]
+    },
+    {
+      "id": "s09-direcciones",
+      "chapter": 4,
+      "title": "Una dirección no es un equipo",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Rótulo fijo «incidente de ejemplo». Un viernes, un correo del equipo de seguridad: «martes · 10.20.10.176 · intento de conexión sospechoso» (`friday`). La misma dirección pasa de un equipo a otro, con el rótulo «VLAN 10 · concesión de 8 horas» (`lease`). Una tabla vacía, «equipo · desde · hasta» (`history`). Rótulo «IPAM (IP Address Management)» y tres piezas que se juntan, «espacio de direcciones · ámbitos DHCP · zonas DNS» (`ipam`), y entra la tarjeta. Un mapa de bloques con uno ocupado, «10.20.8.0/22 · en uso», y otro que intenta ponerse encima y se aparta (`plan`). Sello «categoría de producto · sin norma IETF ni IEEE» y la condición «si guarda el historial de concesiones; si no, los registros del DHCP» (`only-if`)",
+      "requiredCues": [
+        "friday",
+        "lease",
+        "history",
+        "ipam",
+        "plan",
+        "only-if"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "El reloj del cortafuegos",
+      "targetSec": 50,
+      "wordBudget": 135,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: un reloj de pared a media luz, sin números. Cuenta atrás de 5 s. En `ok-4` se marca la correcta: la línea vertical «16:10» se corre 40 minutos hacia atrás, hasta «15:30», y cae dentro de la barra del equipo A. En `trap-4`, la trampa: la línea sin corregir, en la barra del equipo B. La regla (`rule-d`), «primero, los dos registros en la misma hora», y entra la tarjeta. Otro equipo, el que tiene hoy la dirección, sin nada que ver (`today`). Es un supuesto: los relojes del Consorcio están sincronizados",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d",
+        "today"
+      ]
+    },
+    {
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "De vuelta a la sala",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Rótulo fijo: «supuesto · esta toma usa 802.1X y es para equipos del Consorcio». La sala de reuniones de s01, con la toma y su candado (`recap`). Cuatro fichas: «el conmutador pregunta, el RADIUS decide» (`rule-1`), «la respuesta puede traer la VLAN» (`rule-2`), «802.1X, por sí solo, mira quién eres, no cómo está el equipo» (`rule-3`) y «dirección + hora = equipo» (`rule-4`). La toma con la nota «no está rota» (`phrase`). Indicación hacia el cuestionario de op3m5 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,16 @@
 export interface VideoResource { id:string; track:string; lessonId:string; title:string; status:"integrated"|"finished"|"recorded"|"scripted"; role:string; youtube?:string; src?:string; poster?:string; transcript?:string; captions?:string; durationSeconds?:number; verifiedAgainst?:string; evidence?:string; chapters:{title:string;start:number}[] }
 export const VIDEO_INVENTORY: VideoResource[] = [
   {
+    "id": "acceso-red-arcedo",
+    "track": "opo",
+    "lessonId": "op3m5",
+    "title": "acceso a la red con 802.1X",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/acceso-red-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "ach-matriz",
     "track": "gcti",
     "lessonId": "s4m3",
@@ -331,6 +341,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "bind-arcedo",
+    "track": "opo",
+    "lessonId": "op5m1",
+    "title": "conexión segura con LDAP",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/bind-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "cambios-halden",
     "track": "secplus",
     "lessonId": "sp1m5",
@@ -367,6 +387,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/campus-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "capa2-sara-arcedo",
+    "track": "opo",
+    "lessonId": "op2m5",
+    "title": "VPN de capa 2 y Red SARA",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/capa2-sara-arcedo/video.json",
     "chapters": []
   },
   {
@@ -575,6 +605,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "compensar-arcedo",
+    "track": "opo",
+    "lessonId": "op6m3",
+    "title": "madurez y medidas compensatorias",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/compensar-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "concienciacion-halden",
     "track": "secplus",
     "lessonId": "sp5m8",
@@ -602,6 +642,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 183
       }
     ]
+  },
+  {
+    "id": "confianza-cero-arcedo",
+    "track": "opo",
+    "lessonId": "op2m3",
+    "title": "confianza cero y administración remota",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/confianza-cero-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "conformidad-arcedo",
@@ -810,6 +860,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "defensas-arcedo",
+    "track": "opo",
+    "lessonId": "op5m3",
+    "title": "defensas del dominio",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/defensas-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "dhcp-arcedo",
     "track": "opo",
     "lessonId": "op3m3",
@@ -864,6 +924,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
         "start": 417
       }
     ]
+  },
+  {
+    "id": "directivas-arcedo",
+    "track": "opo",
+    "lessonId": "op5m2",
+    "title": "grupos y directivas de grupo",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/directivas-arcedo/video.json",
+    "chapters": []
   },
   {
     "id": "dns-ad-arcedo",
@@ -967,7 +1037,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "dominio-arcedo",
     "track": "opo",
     "lessonId": "op5m2",
-    "title": "AD DS",
+    "title": "controladores de dominio y roles FSMO",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/dominio-arcedo/video.json",
@@ -977,10 +1047,20 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "ens-arcedo",
     "track": "opo",
     "lessonId": "op6m1",
-    "title": "Esquema Nacional de Seguridad",
+    "title": "Esquema Nacional de Seguridad: a quién obliga",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/ens-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "evidencia-analista",
+    "track": "gcti",
+    "lessonId": "s1m6",
+    "title": "del dato al informe",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/evidencia-analista/video.json",
     "chapters": []
   },
   {
@@ -1059,6 +1139,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "federacion-arcedo",
+    "track": "opo",
+    "lessonId": "op5m4",
+    "title": "SAML y OAuth: entrar en aplicaciones de otros",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/federacion-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "feedback-madurez",
     "track": "gcti",
     "lessonId": "s5m5",
@@ -1127,7 +1217,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "firma-arcedo",
     "track": "opo",
     "lessonId": "op6m7",
-    "title": "firma electrónica avanzada",
+    "title": "firma e identificación electrónicas",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/firma-arcedo/video.json",
@@ -1230,7 +1320,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "fuentes-analista",
     "track": "gcti",
     "lessonId": "s1m6",
-    "title": "indicadores atomic computed behavioral",
+    "title": "qué ve cada fuente de datos",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/fuentes-analista/video.json",
@@ -1240,7 +1330,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "gestion-arcedo",
     "track": "opo",
     "lessonId": "op3m6",
-    "title": "gestión de red",
+    "title": "SNMP y contadores de red",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/gestion-arcedo/video.json",
@@ -1250,7 +1340,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "gobierno-arcedo",
     "track": "opo",
     "lessonId": "op6m6",
-    "title": "Esquema Nacional de Seguridad",
+    "title": "gobierno de la seguridad",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/gobierno-arcedo/video.json",
@@ -1612,7 +1702,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "kerberos-arcedo",
     "track": "opo",
     "lessonId": "op5m3",
-    "title": "TGT",
+    "title": "Kerberos paso a paso",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/kerberos-arcedo/video.json",
@@ -1655,10 +1745,20 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "latido-arcedo",
+    "track": "opo",
+    "lessonId": "op4m1",
+    "title": "latido y cerebro dividido en un clúster",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/latido-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "ldap-arcedo",
     "track": "opo",
     "lessonId": "op5m1",
-    "title": "LDAPv3",
+    "title": "búsquedas en el directorio LDAP",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/ldap-arcedo/video.json",
@@ -1762,7 +1862,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "medidas-arcedo",
     "track": "opo",
     "lessonId": "op6m3",
-    "title": "Esquema Nacional de Seguridad",
+    "title": "la tabla de medidas del ENS",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/medidas-arcedo/video.json",
@@ -1811,7 +1911,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "mpls-sara-arcedo",
     "track": "opo",
     "lessonId": "op2m5",
-    "title": "MPLS",
+    "title": "VPN MPLS por dentro",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/mpls-sara-arcedo/video.json",
@@ -1886,7 +1986,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "nube-arcedo",
     "track": "opo",
     "lessonId": "op5m4",
-    "title": "federación",
+    "title": "identidad híbrida: la contraseña en la nube",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/nube-arcedo/video.json",
@@ -1925,7 +2025,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "nueves-arcedo",
     "track": "opo",
     "lessonId": "op4m1",
-    "title": "disponibilidad",
+    "title": "las cuentas de la disponibilidad",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/nueves-arcedo/video.json",
@@ -2151,7 +2251,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "proxy-arcedo",
     "track": "opo",
     "lessonId": "op3m5",
-    "title": "proxy directo",
+    "title": "proxy y archivo PAC",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/proxy-arcedo/video.json",
@@ -2186,6 +2286,16 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     ]
   },
   {
+    "id": "registros-arcedo",
+    "track": "opo",
+    "lessonId": "op3m6",
+    "title": "registros syslog y flujos de red",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/registros-arcedo/video.json",
+    "chapters": []
+  },
+  {
     "id": "reglas-aeropuerto",
     "track": "gcti",
     "lessonId": "s5m3",
@@ -2217,10 +2327,20 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "remoto-arcedo",
     "track": "opo",
     "lessonId": "op2m3",
-    "title": "VPN",
+    "title": "VPN para teletrabajar",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/remoto-arcedo/video.json",
+    "chapters": []
+  },
+  {
+    "id": "responsables-arcedo",
+    "track": "opo",
+    "lessonId": "op6m1",
+    "title": "responsables y política de seguridad del ENS",
+    "status": "scripted",
+    "role": "complementary",
+    "evidence": "video/responsables-arcedo/video.json",
     "chapters": []
   },
   {
@@ -2276,7 +2396,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "salud-arcedo",
     "track": "opo",
     "lessonId": "op4m4",
-    "title": "health checks",
+    "title": "comprobaciones de salud del balanceador",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/salud-arcedo/video.json",
@@ -2314,7 +2434,7 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "sdwan-arcedo",
     "track": "opo",
     "lessonId": "op2m4",
-    "title": "WAN definida por software",
+    "title": "SD-WAN y elección de camino",
     "status": "scripted",
     "role": "complementary",
     "evidence": "video/sdwan-arcedo/video.json",

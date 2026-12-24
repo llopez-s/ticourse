@@ -1,0 +1,185 @@
+{
+  "title": "LDAP: qué hace una aplicación con tu contraseña",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 491,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Dos presentaciones"
+    },
+    {
+      "n": 2,
+      "title": "Que nadie la lea"
+    },
+    {
+      "n": 3,
+      "title": "La casilla en blanco"
+    },
+    {
+      "n": 4,
+      "title": "Una identidad cada vez"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La demostración",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una pantalla de inicio de sesión rotulada «reserva de salas · aplicación de ejemplo», con usuario y contraseña, y un visto verde (`demo`). Título «LDAP: entrar con la cuenta de siempre» (`title`, antes de los 12 s) y la promesa en tres chips: «qué hace con tu contraseña · quién puede leerla · qué pasa si la dejas en blanco» (`promise`). Plaquita «REDES Y ENS · Identidad»",
+      "requiredCues": [
+        "demo",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-dos",
+      "chapter": 1,
+      "title": "Primero busca, luego comprueba",
+      "targetSec": 58,
+      "wordBudget": 157,
+      "goal": "Rótulo fijo «aplicación de ejemplo · directorio de pruebas del proveedor, con una copia del árbol del Consorcio · no es NOM-APP, ni DC1, ni DC2». La aplicación, con un hueco vacío, «contraseñas: no las guarda», y una línea hasta el directorio con el rótulo «LDAP» (`store`). Una tarjeta de presentación con dos casillas, «nombre · contraseña», rotulada «bind» (`bind`). En la casilla del nombre hace falta «CN=Ana Ruiz,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example · DN, según la RFC 4513 §5.1.3», y en la pantalla solo hay «ana.ruiz» (`gap`); nota, «Ana Ruiz · persona de ejercicio». La secuencia, numerada: «1 · bind · cuenta de consulta» (`svc`), «2 · búsqueda · llega una entrada, con su DN» (`found`) y «3 · bind · el DN de Ana y la contraseña tecleada» (`second`), y entra la tarjeta. Dos salidas: «success (0) · entra» e «invalidCredentials (49) · no entra» (`yes`)",
+      "requiredCues": [
+        "store",
+        "bind",
+        "gap",
+        "svc",
+        "found",
+        "second",
+        "yes"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "El atajo",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: un camino con un tramo punteado, a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta: el DN montado a mano cae en OU=Sede, y la ficha de Marta Gil, persona de ejercicio, está en OU=Oficinas. En `trap-1`, la trampa: contraseña buena, camino equivocado. La regla en una línea, «el DN se busca, no se adivina» (`rule-a`). Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-canal",
+      "chapter": 2,
+      "title": "La primera prueba",
+      "targetSec": 71,
+      "wordBudget": 192,
+      "goal": "Rótulo fijo «aplicación de ejemplo · directorio de pruebas del proveedor, con una copia del árbol del Consorcio · no es NOM-APP, ni DC1, ni DC2». Una herramienta de captura escucha el cable entre la aplicación y el directorio (`capture`), y en la lista aparece una línea con la contraseña legible, tapada a medias, «cuenta de pruebas» (`plain`). Rótulo «bind simple · contraseña en claro (RFC 4511 §6)», y debajo, dos líneas marcadas, «la de la persona» y «la de la cuenta de consulta» (`simple`). El cable, con «TCP 389», y una primera petición legible, «StartTLS»; detrás se cierra un candado y lo demás se vuelve opaco (`starttls`), y entra la tarjeta. La imagen, rotulada «imagen · no es el Consorcio»: una cafetería y alguien que dice «a partir de ahora, en clave» (`cafe`). Una segunda puerta, «TCP 636 · LDAPS · cifrado desde el principio» (`ldaps`), con la nota «registro de IANA y documentación de Microsoft · en ninguna RFC de LDAPv3» (`iana`). Un certificado con una lupa y, al lado, un servidor impostor con el mismo cartel que el bueno (`cert`)",
+      "requiredCues": [
+        "capture",
+        "plain",
+        "simple",
+        "starttls",
+        "cafe",
+        "ldaps",
+        "iana",
+        "cert"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Si está disponible",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: un candado abierto a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta: la aplicación corta y enseña un aviso, «no se puede cifrar». En `trap-2`, la trampa: la aplicación sigue, el visto es verde y la contraseña vuelve a leerse en el cable. La regla (`rule-b`), un ajuste que pasa de «cifrar si se puede» a «cifrar siempre», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-vacia",
+      "chapter": 3,
+      "title": "La segunda prueba",
+      "targetSec": 71,
+      "wordBudget": 192,
+      "goal": "Rótulo fijo «aplicación de ejemplo · directorio de pruebas del proveedor, con una copia del árbol del Consorcio · no es NOM-APP, ni DC1, ni DC2». En la pantalla de entrada, el usuario «ana.ruiz» y la casilla de la contraseña vacía (`blank`). La aplicación saluda, «Hola, Ana» (`welcome`). Lo que llegó al directorio: «nombre: CN=Ana Ruiz,… · contraseña: (vacía)» (`sent`). Rótulo «bind no autenticado (RFC 4513 §5.1.2)» y la respuesta, «success (0)», con la nota «un servidor que lo admite» (`unauth`). La sesión queda con una silueta gris, «estado: anónimo», y el nombre de Ana pasa a una línea del registro, «solo para las trazas» (`anon`), y entra la tarjeta. Al lado, dos tarjetas con la misma silueta, «no autenticado · con nombre, sin contraseña» y «anónimo · ni nombre ni contraseña · todo servidor sabe hacerlo, y se puede cerrar» (`same`). La aplicación mira solo el visto verde (`fooled`). Dos arreglos: «la aplicación: no enviar una contraseña vacía» (`client`) y «el servidor: rechazar por defecto el bind con nombre y sin contraseña, unwillingToPerform (53)» (`server`), con la tarjeta del anónimo apartada",
+      "requiredCues": [
+        "blank",
+        "welcome",
+        "sent",
+        "unauth",
+        "anon",
+        "same",
+        "fooled",
+        "client",
+        "server"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "Un solo intento",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: una pantalla de entrada a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta, con dos columnas, «antes: entraba» y «ahora: error». En `trap-3`, la trampa: con un usuario inventado la búsqueda no trae ninguna ficha, «antes: error» y «ahora: error». La regla (`rule-c`), «contraseña vacía: ya no entra · quien debe pararla, la aplicación», y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s08-sesion",
+      "chapter": 4,
+      "title": "La tercera prueba",
+      "targetSec": 60,
+      "wordBudget": 162,
+      "goal": "Rótulo fijo «aplicación de ejemplo · directorio de pruebas del proveedor, con una copia del árbol del Consorcio · no es NOM-APP, ni DC1, ni DC2». Dos personas en fila ante la pantalla. La primera entra (`first`) y la segunda recibe «usuario no encontrado» (`nobody`). La conversación con el directorio, dibujada como un hilo rotulado «sesión · una sola identidad» (`one`). La imagen, rotulada «imagen · no es el Consorcio»: una tele con perfiles, y solo uno encendido (`tv`). En el hilo, «cuenta de consulta» se apaga y se enciende «Ana Ruiz» (`replace`), con la nota «en este directorio de pruebas, las personas no pueden buscar a otras», y entra la tarjeta. Dos salidas: «otro bind con la cuenta de consulta» y «dos sesiones» (`again`). Al final, «Unbind · cierra la sesión», con el hilo cortado (`unbind`)",
+      "requiredCues": [
+        "first",
+        "nobody",
+        "one",
+        "tv",
+        "replace",
+        "again",
+        "unbind"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Ana no entra",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: un registro con líneas borrosas a media luz, sin texto legible. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se ven los tres pasos, «1 · bien», «2 · bien» y «3 · rechazado». En `trap-4`, la trampa: si fallara el paso 1, no habría paso 2. La regla (`rule-d`), «paso 1: afecta a todo el mundo · paso 3: a esa persona», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 4,
+      "title": "El visto bueno",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "La pantalla de s01, ahora con tres pruebas marcadas en una lista, «captura · casilla en blanco · dos personas seguidas» (`recap`). Cuatro fichas: «consulta, búsqueda y bind de la persona» (`rule-1`), «cifrar primero, y si no se puede, cortar» (`rule-2`), «contraseña vacía: sesión anónima» (`rule-3`) y «cada bind sustituye al anterior» (`rule-4`). La frase final, «una demostración enseña lo que funciona» (`phrase`). Indicación hacia el cuestionario de op5m1 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}

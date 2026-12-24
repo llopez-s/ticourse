@@ -1,70 +1,65 @@
 {
-  "title": "Alta disponibilidad: una hucha de minutos, dos lámparas y una radio",
+  "title": "Alta disponibilidad: el contrato de los tres nueves",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 533,
+  "targetTotalSec": 551,
   "chapters": [
     {
       "n": 1,
-      "title": "Cuánto se puede parar"
+      "title": "Qué promete el contrato"
     },
     {
       "n": 2,
-      "title": "Fallar menos o volver antes"
+      "title": "De dónde salen las horas"
     },
     {
       "n": 3,
-      "title": "Cadenas y parejas"
+      "title": "La cadena de la sede"
     },
     {
       "n": 4,
-      "title": "Lo que comparten"
-    },
-    {
-      "n": 5,
-      "title": "Cuando la pareja deja de oírse"
+      "title": "Dos piezas en vez de una"
     }
   ],
   "scenes": [
     {
       "id": "s01-hook",
       "chapter": 1,
-      "title": "Siempre no es una cifra",
-      "targetSec": 21,
-      "wordBudget": 57,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una pantalla de navegador con «sede.arcedo.example» y, encima, un cartel con la palabra «siempre» entre comillas (`sede`). La palabra se tambalea y se deshace en un signo de interrogación (`always`). Título «Alta disponibilidad: nueves, serie, paralelo y quórum» (`title`, antes de los 12 s). Promesa en tres chips, lo mismo que dice la voz: «cuánto se puede parar · cómo se calcula una cadena · qué pasa si dos dejan de oírse» (`promise`). Plaquita «REDES Y ENS · Balanceo»",
+      "title": "Que esté siempre",
+      "targetSec": 25,
+      "wordBudget": 68,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una nota de la Gerencia: «queremos que la sede electrónica esté siempre en marcha» (`ask`). Al lado cae un contrato con el sello «propuesta · supuesto» y una sola cifra grande, «99,9 %» (`offer`). Título «¿Bastan tres nueves?» (`title`, antes de los 12 s) y la promesa en tres chips: «cuántas horas puede fallar · de qué piezas depende la sede · en qué gastar» (`promise`). Plaquita «REDES Y ENS · Balanceo»",
       "requiredCues": [
-        "sede",
-        "always",
+        "ask",
+        "offer",
         "title",
         "promise"
       ]
     },
     {
-      "id": "s02-nueves",
+      "id": "s02-hucha",
       "chapter": 1,
       "title": "La hucha de minutos",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "Una barra de tiempo, «un año», casi entera en verde con una franja roja al final, rotulada «disponibilidad = % del tiempo en servicio, en un mes o en un año» (`percent`). Debajo, «99,9 % · tres nueves» y «99,999 % · cinco nueves», con los nueves resaltados (`nines`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: una hucha de cristal con monedas que son minutos (`jar`). La franja roja se convierte en la cifra «parada = (1 − A) × tiempo total» y «99,9 % al año = 525,6 min = 8 h 45 min 36 s» (`year`). La barra cambia a «un mes» y la hucha se vacía casi entera: «99,9 % al mes = 43,2 min = 43 min 12 s» (`month`). Rótulo de base, que se queda en una esquina el resto del capítulo: «año de 365 días = 525 600 min · mes de 30 días = 43 200 min · con 365,25 días, un 0,07 % más: no se mezclan» (`base`). Último rótulo: «ENS · no fija porcentajes de disponibilidad ni nueves · las cifras las decide cada organización» (`ens`). Nada de la tabla de cuatro nueves todavía: la cifra de cuatro nueves sale en s03",
+      "targetSec": 63,
+      "wordBudget": 170,
+      "goal": "Rótulo fijo desde aquí «contrato supuesto, de ejemplo». Una barra de tiempo casi entera en verde, «disponibilidad = % del tiempo en servicio», con «99,9 % · tres nueves» (`percent`). La barra se acerca al final, donde queda una franja roja muy fina, «0,1 %» (`rest`). La cuenta, «8760 h × 0,001 = 8,76 h = 8 h 45 min 36 s», con la base al lado, «año de 365 días» (`year`). La imagen, rotulada «imagen · no es el Consorcio»: una hucha grande de cristal llena de minutos, «un año» (`jar`). A su lado, doce huchas pequeñas en fila, «mes de 30 días · 43 200 min × 0,001 = 43,2 min»; una se vacía al cambiar de mes y no llena la siguiente (`month`). El contrato, con una línea subrayada, «99,9 % · cómputo anual» (`base`), y entra la tarjeta",
       "requiredCues": [
         "percent",
-        "nines",
-        "jar",
+        "rest",
         "year",
+        "jar",
         "month",
-        "base",
-        "ens"
+        "base"
       ]
     },
     {
       "id": "s03-p1",
       "chapter": 1,
-      "title": "Un nueve más",
-      "targetSec": 40,
-      "wordBudget": 108,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo «pregunta tipo test · ejemplo» en el `tag`: el panel de la pregunta tapa la escena, así que el fondo se queda quieto (la hucha a media luz). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (la décima parte) y en `trap-1` la trampa (la mitad). Al apagarse el panel, dos huchas lado a lado: «99,9 % · 525,6 min al año» y «99,99 % · 52,56 min al año (52 min 33,6 s)», con una flecha de texto «entre diez» (`rule-a`). Debajo, en pequeño: «la tabla de AWS redondea a «52 min»». Entra la tarjeta",
+      "title": "Cuatro horas sin línea",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: las huchas a media luz, sin cifras. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y se dibuja un bloque «4 h = 240 min» que no cabe en la hucha «43,2 min». En `trap-1`, la trampa: el mismo bloque cabe en la hucha del año, «525,6 min». La regla (`rule-a`), «mismo porcentaje, distinta base: el mensual aprieta más en un corte largo». Es un supuesto",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -73,29 +68,46 @@
       ]
     },
     {
-      "id": "s04-mtbf",
-      "chapter": 2,
-      "title": "El ascensor",
-      "targetSec": 48,
-      "wordBudget": 130,
-      "goal": "Pregunta en pantalla «¿de dónde sale la disponibilidad de un equipo?» (`where`). La imagen rotulada «imagen · no es el Consorcio»: el ascensor de un portal, que funciona, se para con un cartel de «averiado» y vuelve (`lift`). Debajo, una línea de tiempo que alterna tramos verdes largos y rojos cortos. Los verdes se rotulan «MTBF · tiempo medio entre fallos · Mean Time Between Failure» (`mtbf`) y los rojos «MTTR · tiempo medio de recuperación · Mean Time to Recover, según AWS · otras fuentes dicen reparación o restauración: se define cada vez» (`mttr`). Entra la fórmula «disponibilidad = MTBF / (MTBF + MTTR)», con el rótulo «fórmula que da AWS Well-Architected · documentación de un fabricante, no una norma» (`formula`); la tarjeta entra al acabar esa frase. Ejemplo: «MTBF = 150 días = 3600 h · MTTR = 1 h · 3600 / 3601 = 0,99972… · 99,97 %» (`example`). Dos palancas como dos interruptores: «que falle menos · MTBF mayor» y «que vuelva antes · MTTR menor» (`levers`)",
+      "id": "s04-letra",
+      "chapter": 1,
+      "title": "La letra pequeña",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Contrato supuesto. Una lupa sobre el pie del papel: «no computan las paradas de mantenimiento avisadas» (`print`). Un calendario de doce meses con un bloque «2 h» en cada uno, «ejemplo · 24 h al año», y al lado el informe del operador con «0 h» en esa fila (`works`). Una persona ante la pantalla de la sede, sin servicio, con un escrito en la mano, y el rótulo «AWS Well-Architected desaconseja descontar el mantenimiento programado · documentación de un fabricante, no una norma» (`stopped`), y entra la tarjeta. Dos barras: «99,9 % · 8 h 45 min 36 s» y «99,99 % · 52 min 33,6 s», con la flecha «÷ 10» (`four`). Rótulo «ENS: no fija porcentajes de disponibilidad ni nueves» (`ens`)",
       "requiredCues": [
-        "where",
-        "lift",
+        "print",
+        "works",
+        "stopped",
+        "four",
+        "ens"
+      ]
+    },
+    {
+      "id": "s05-averias",
+      "chapter": 2,
+      "title": "Nueve horas esperando",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Rótulo fijo «cifras supuestas, no datos del Consorcio». El encaminador detrás de la línea, con una ficha: «1 avería al año · 9 h en volver» (`router`). Una línea de tiempo con un tramo verde muy largo y uno rojo corto (`two`). El verde se rotula «MTBF · tiempo medio entre fallos · Mean Time Between Failure» (`mtbf`). El rojo, «MTTR · tiempo medio de recuperación · Mean Time to Recover, según AWS · otras fuentes leen reparación o restauración» (`mttr`). La fórmula, «MTBF / (MTBF + MTTR) = 8760 / 8769 = 0,99897 · 99,90 %», con «fórmula de AWS Well-Architected, no de una norma» (`formula`), y entra la tarjeta. El tramo rojo se abre en trozos: «esperar otro equipo», «buscar la configuración» y «cambiarlo» (`why`). Un armario con un encaminador igual, ya configurado, y una hoja con los pasos; el tramo rojo encoge a «1 h» (`spare`). Las dos cuentas juntas, «9 h al año» y «1 h al año», con el mismo «1 avería» (`gain`). Dos palancas, «que falle menos» y «que vuelva antes», con la segunda encendida (`levers`)",
+      "requiredCues": [
+        "router",
+        "two",
         "mtbf",
         "mttr",
         "formula",
-        "example",
+        "why",
+        "spare",
+        "gain",
         "levers"
       ]
     },
     {
-      "id": "s05-p2",
+      "id": "s06-p2",
       "chapter": 2,
-      "title": "Dos propuestas",
-      "targetSec": 46,
-      "wordBudget": 124,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo «pregunta tipo test · ejemplo»: fondo quieto con las dos palancas a media luz. Cuenta atrás de 5 s. En `ok-2` se marca la correcta (las dos lo mismo) y en `trap-2` la trampa (la A). Al apagarse el panel, las tres cuentas, comprobadas: «hoy · 2000 / 2002 = 0,999001 · 99,90 %», «A · 4000 / 4002 = 0,999500 · 99,95 %» y «B · 2000 / 2001 = 0,999500 · 99,95 %», con A y B unidas por un «=» (`ok-2`). Sobre la palanca «que vuelva antes» aparecen un repuesto en un armario y un procedimiento escrito, rotulados «repuesto · procedimiento · conmutación automática: acortan el MTTR» (`rule-b`). Entra la tarjeta",
+      "title": "Dos ofertas",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: dos cajas iguales, A y B, a media luz. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se dibujan dos filas de bloques: «B · 5 × 1 h = 5 h al año» y «A · 1 × 10 h = 10 h al año». En `trap-2`, la trampa: el bloque largo de A. La regla (`rule-b`), «averías × lo que dura cada una», y entra la tarjeta. Es un supuesto",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -104,28 +116,27 @@
       ]
     },
     {
-      "id": "s06-serie",
+      "id": "s07-cadena",
       "chapter": 3,
-      "title": "La guirnalda y el salón",
-      "targetSec": 42,
-      "wordBudget": 113,
-      "goal": "Tres cajas encadenadas, «pieza 1 · pieza 2 · pieza 3», con el rótulo «en serie · hacen falta todas» (`chain`). A la derecha, la imagen rotulada «imagen · no es el Consorcio»: una guirnalda de bombillas antigua; se funde una y se apaga entera (`garland`). La cuenta de la lección: «99,99 % × 99,99 % × 99,99 % = 0,9999³ = 0,99970003 · 99,97 %», con el rótulo «siempre por debajo de la pieza más débil · AWS las llama dependencias duras» (`product`). Cambia la imagen: un salón con dos lámparas; se apaga una y sigue habiendo luz (`lamps`). Dos cajas en paralelo, rotuladas «en paralelo · basta con una viva · A = 1 − (1 − A₁) × (1 − A₂)» (`parallel`); la tarjeta entra al acabar esa frase. La cuenta: «1 − 0,001 × 0,001 = 0,999999 · 99,9999 %» y el atajo «3 nueves + 3 nueves = 6 nueves · atajo de AWS, si todas las piezas son de nueves» (`sixnines`)",
+      "title": "El camino de la vecina",
+      "targetSec": 49,
+      "wordBudget": 132,
+      "goal": "El camino de una petición, de izquierda a derecha: «línea del operador», «encaminador», «balanceadores ADC1 · ADC2» y «servidores SEDE1 · SEDE2» (`visit`). Los cuatro tramos se unen como una cadena; se apaga uno y se apaga el final, «en serie · hacen falta todos» (`series`). Rótulo fijo «disponibilidades SUPUESTAS para el ejercicio, no datos del Consorcio». Dos barras rojas de «8,76 h», línea y encaminador, que se ponen una detrás de otra, «≈ 17 h 31 min al año» (`sum`). La cuenta, «0,999 × 0,999 = 0,998001 · 99,80 %» (`times`), y entra la tarjeta. El resultado queda por debajo de las dos piezas, con el rótulo «siempre por debajo de la más débil» (`below`)",
       "requiredCues": [
-        "chain",
-        "garland",
-        "product",
-        "lamps",
-        "parallel",
-        "sixnines"
+        "visit",
+        "series",
+        "sum",
+        "times",
+        "below"
       ]
     },
     {
-      "id": "s07-p3",
+      "id": "s08-p3",
       "chapter": 3,
-      "title": "Una cadena a medio doblar",
-      "targetSec": 40,
-      "wordBudget": 108,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo «pregunta tipo test · ejemplo»: fondo quieto, un encaminador y dos servidores en paralelo a media luz, rotulados «99,9 % cada uno · supuestas para el ejercicio · fallos independientes». Cuenta atrás de 5 s. En `ok-3` se marca la correcta (99,8999 %) y en `trap-3` la trampa (99,9999 %). Al apagarse el panel, la cuenta: «pareja: 1 − 0,001 × 0,001 = 0,999999 · × encaminador 0,999 = 0,998999 · 99,8999 %», y una línea horizontal sobre el encaminador rotulada «techo · 99,9 %», que la cadena nunca cruza (`rule-c`). Debajo, en pequeño: «sin doblar nada: 0,999 × 0,999 = 99,8001 %». Entra la tarjeta",
+      "title": "Catorce horas",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: la cadena a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se dibuja una barra de 14 h partida en «línea · 4 h» y «lo que hay detrás · 10 h». En `trap-3`, la trampa: el contrato, con un recuadro que rodea solo el tramo de la línea, «4 h de 8,76 · cumplido». La regla (`rule-c`), «el contrato cubre la línea, no la sede», y entra la tarjeta. Es un supuesto",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -134,84 +145,51 @@
       ]
     },
     {
-      "id": "s08-comparten",
+      "id": "s09-pareja",
       "chapter": 4,
       "title": "La misma regleta",
-      "targetSec": 53,
-      "wordBudget": 143,
-      "goal": "El esquema de la publicación del Consorcio: «www.arcedo.example · sede.arcedo.example», una sola dirección pública «203.0.113.10», el encaminador, que reenvía el 443 a la VIP «10.20.72.70», la pareja «ADC1 · 10.20.72.71» y «ADC2 · 10.20.72.72», y detrás «SEDE1 · SEDE2» (y, en gris, «WEB1 · WEB2») (`pair`). Se resaltan en ámbar «un solo operador · una sola dirección pública» y un recuadro que lo engloba todo: «CPD · en el edificio de la sede central · sin CPD de respaldo» (`line`). La cuenta del ejemplo resuelto de la lección, con el rótulo «disponibilidades SUPUESTAS para el ejercicio, no datos del Consorcio»: «línea 99,9 % × encaminador 99,9 % × pareja de ADC 0,999999 × pareja de servidores (99 % cada uno) 0,9999 = 99,79 % · ≈ 1104 min al año (18 h 24 min)», y una barra que reparte esos minutos: «línea y encaminador · ≈ 1051 min» frente a «el resto · ≈ 53 min» (`calc`). Vuelven las dos lámparas de s06, «imagen · no es el Consorcio», enchufadas a la misma regleta (`lamps2`); la regleta salta y se apagan las dos (`strip`). Rótulo «el cálculo en paralelo supone fallos independientes», y sobre el esquema se ilumina lo que comparten las dos parejas: «sala · línea · edificio · suministro» (`shared`); la tarjeta entra al acabar esa frase. La regleta de la imagen también lleva el rótulo «corte de luz o avería de la línea». Último rótulo: «punto único de fallo (SPOF) · práctica habitual, no una definición de una norma» sobre la línea y el encaminador (`spof`). La pareja de ADC se dibuja como «activo-pasivo · protocolo de alta disponibilidad del fabricante»: nada de VRRP ni de MAC virtual",
+      "targetSec": 72,
+      "wordBudget": 194,
+      "goal": "La cadena de s07, con ADC1 y ADC2 uno encima del otro, y SEDE1 y SEDE2 igual, «en paralelo · basta con uno» (`pair`). Rótulo fijo «disponibilidades SUPUESTAS para el ejercicio, no datos del Consorcio». La cuenta, «1 − 0,001 × 0,001 = 0,999999 · 99,9999 % · 31,5 s al año · se multiplican las indisponibilidades» (`both`). Una barra con toda la parada, «≈ 18 h 24 min al año», partida en «línea y encaminador · ≈ 17 h 31 min» y «las dos parejas · ≈ 53 min», con «servidores al 99 % · 1 − 0,01 × 0,01 = 0,9999 · ≈ 52,6 min · supuesto» (`bars`). La línea y el encaminador se encienden en rojo, «punto único de fallo (SPOF) · término de uso habitual, no de una norma»; un tercer balanceador aparece en gris y la barra no se mueve (`spof`). La imagen, rotulada «imagen · no es el Consorcio»: un salón con dos lámparas; se apaga una y sigue habiendo luz (`lamps`); salta la regleta de la que cuelgan las dos y se queda a oscuras (`strip`). En el esquema, un recuadro alrededor de ADC1 y ADC2, «misma sala · mismo suministro · mismo edificio», y la cifra «99,9999 %» tachada, «solo si fallan por causas distintas» (`shared`), y entra la tarjeta",
       "requiredCues": [
         "pair",
-        "line",
-        "calc",
-        "lamps2",
+        "both",
+        "bars",
+        "spof",
+        "lamps",
         "strip",
-        "shared",
-        "spof"
+        "shared"
       ]
     },
     {
-      "id": "s09-p4",
+      "id": "s10-p4",
       "chapter": 4,
-      "title": "Un caso de enchufes",
+      "title": "Dos líneas a la vez",
       "targetSec": 40,
       "wordBudget": 108,
-      "goal": "Pregunta tipo test 4 (`q4`), rótulo «pregunta tipo test · ejemplo · otra organización»: fondo quieto con un armario, una sala y dos edificios en silueta, a media luz y sin rótulos. Cuenta atrás de 5 s. En `ok-4` se marca la correcta (dos edificios) y en `trap-4` la trampa (mismo armario, fuente propia). Al apagarse el panel, el armario de la trampa con dos fuentes y un solo cuadro eléctrico de sala que se apaga (`trap-4`). Vuelve un instante el esquema del Consorcio con un segundo edificio en línea discontinua, rotulado «CPD de respaldo en otro edificio · solo un supuesto · hoy no existe» (`backup`). Sin tarjeta en esta escena",
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: un edificio en silueta y dos líneas que llegan a él, a media luz, sin enseñar por dónde entran. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se ve la entrada al edificio, por donde pasan juntos los dos cables, cortados en el mismo punto. En `trap-4`, la trampa: un tercer cable por la misma entrada, también cortado. La regla (`rule-d`), dos preguntas en una hoja de compra: «¿por dónde entra?» y «¿de dónde toma la luz?». Es otra organización, no el Consorcio",
       "requiredCues": [
         "q4",
         "ok-4",
         "trap-4",
-        "backup"
+        "rule-d"
       ]
     },
     {
-      "id": "s10-latido",
-      "chapter": 5,
-      "title": "El cable del latido",
-      "targetSec": 82,
-      "wordBudget": 221,
-      "goal": "La pareja de s08 de cerca: ADC1 con la VIP «10.20.72.70 · dirección por la que entra el servicio» y ADC2 en espera, rotulados «activo · pasivo» y «activo-pasivo: uno atiende, otro espera para relevarlo» (`active`). Entre los dos, un cable con un pulso que va y viene, «latido · enlace directo entre ADC1 y ADC2» (`heartbeat`). La imagen rotulada «imagen · no es el Consorcio»: un mostrador con dos personas que se turnan; la que espera lleva una radio que dice cada poco «sigo aquí» (`radio`). Rótulo «imagina · ejemplo de la lección»: el cable se suelta, los dos siguen encendidos; a la vez, la radio del mostrador se queda muda, y ADC2 lleva un interrogante, «¿muerto o cable cortado?» (`cut`). ADC2 toma la VIP y las dos cajas dicen a la vez «10.20.72.70» (`take`); las conexiones se reparten entre los dos y algunas se cortan, rótulo «cerebro dividido (split-brain)» (`split`). Cambia a un esquema genérico, «grupo (clúster) · cada equipo es un nodo · un voto por nodo»: «quórum · el clúster solo sigue con más de la mitad de los votos · tras una partición, solo un trozo puede tener mayoría · según Microsoft» (`quorum`). Dos nodos y una urna aparte, «tercer voto · testigo (witness) · vota, no da servicio · Microsoft recomienda configurarlo siempre»; cae un nodo y el otro suma «2 de 3» (`witness`). En pequeño, los tres tipos que documenta Microsoft: «en la nube · de disco · de recurso compartido de archivos». Vuelve la pareja del Consorcio con el rótulo «cómo lo evita cada producto: cosa de su fabricante · idea: un tercer voto que desempate · práctica de diseño: no fiar el latido a un solo cable» (`vendor`). No se dibuja un testigo en la pareja del Consorcio ni se dan cifras del protocolo del fabricante",
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "La respuesta a la Gerencia",
+      "targetSec": 66,
+      "wordBudget": 178,
+      "goal": "La hoja de respuesta, con el título «¿bastan tres nueves?» y la respuesta escrita, «no basta» (`answer`). Primera línea, «contrato: 8 h 45 min al año · solo la línea · mantenimiento aparte» (`line`). Segunda, «sede: ≈ 18 h 24 min al año» (`sede`), y desde aquí el rótulo fijo «solo averías · sin cortes avisados · cifras supuestas». Tercera, «1.º · encaminador de repuesto y pasos escritos», con el sello «propuesta» (`spend`), y la barra baja a «≈ 10 h 39 min» (`after`). Cuarta, «2.º · segunda línea por otro camino · propuesta», y la barra baja a «≈ 1 h 54 min · si fallan por causas distintas y la sede responde por las dos · hoy, una sola dirección pública» (`second`). Al pie, «un solo CPD, en el edificio de la sede central · hoy, sin CPD de respaldo · la cuenta no incluye un corte de todo el edificio», y una casilla vacía, «decide la Gerencia: ¿cuántas horas al año?» (`never`). Rótulo «lección: Alta disponibilidad: conceptos y cálculo» y la mención de otro vídeo, «cómo se relevan dos equipos» (`next`). Tarjeta final (`endcard`)",
       "requiredCues": [
-        "active",
-        "heartbeat",
-        "radio",
-        "cut",
-        "take",
-        "split",
-        "quorum",
-        "witness",
-        "vendor"
-      ]
-    },
-    {
-      "id": "s11-p5",
-      "chapter": 5,
-      "title": "Un recuento de votos",
-      "targetSec": 40,
-      "wordBudget": 108,
-      "goal": "Pregunta tipo test 5 (`q5`), rótulo «pregunta tipo test · ejemplo · otra organización»: fondo quieto con cinco nodos en fila, a media luz. Cuenta atrás de 5 s. En `ok-5` se marca la correcta (solo el trozo de tres) y en `trap-5` la trampa (se paran los dos). Al apagarse el panel, los cinco nodos se separan en un grupo de tres, «3 de 5 · más de la mitad · sigue», y otro de dos, «2 de 5 · se para» (`rule-e`). Entra la tarjeta",
-      "requiredCues": [
-        "q5",
-        "ok-5",
-        "trap-5",
-        "rule-e"
-      ]
-    },
-    {
-      "id": "s12-cierre",
-      "chapter": 5,
-      "title": "Lo que se guarda",
-      "targetSec": 35,
-      "wordBudget": 95,
-      "goal": "Resumen con las imágenes del vídeo en miniatura (`recap`): la hucha, «cada nueve más, entre diez · di siempre la base de tiempo» (`rule-1`); el ascensor, «fallar menos o volver antes · volver antes suele ser lo barato» (`rule-2`); la guirnalda, «en serie, la pieza sin doblar pone el techo» (`rule-3`); las lámparas en la regleta, «paralelo solo con fallos independientes» (`rule-4`); la radio y la urna, «con dos nodos, un tercer voto» (`rule-5`). Frase final destacada: «Antes de presumir de nueves, busca qué comparten tus parejas» (`phrase`). Remite al cuestionario de la lección op4m1 (`next`) y cierra con la tarjeta final (`endcard`)",
-      "requiredCues": [
-        "recap",
-        "rule-1",
-        "rule-2",
-        "rule-3",
-        "rule-4",
-        "rule-5",
-        "phrase",
+        "answer",
+        "line",
+        "sede",
+        "spend",
+        "after",
+        "second",
+        "never",
         "next",
         "endcard"
       ]

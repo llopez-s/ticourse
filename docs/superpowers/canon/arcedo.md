@@ -572,6 +572,9 @@ Active Directory y Entra ID es comportamiento del fabricante y va rotulado «val
 
 ## 8. Datos que añaden los guiones de vídeo (borradores sin congelar, 2026-11-28, 2026-11-29, 2026-12-01 y 2026-12-02)
 
+El 2026-12-24 se reescribieron todos los guiones aún sin grabar, y casi todos se partieron en dos. Sus
+entradas dicen la fecha y la ficha; los párrafos de aquí abajo valen para las demás.
+
 Lo que cada guion pone en pantalla o en una pregunta y ninguna lección fija. Comprobado contra los JSON de cada
 carpeta; la fuente es una escena de `storyboard.json` (`s04-arp`) o un segmento de `narration.json` (`s04-01`).
 Los cinco vídeos de `op1` se apuntaron el 2026-11-25; los 22 de los bloques op2, op3, op4 y op6 (`video/*-arcedo`
@@ -675,39 +678,56 @@ acceso `198.51.100.31`, el puesto `10.20.8.77` y WEB1 `10.20.72.81`, todo de la 
 
 ### `video/remoto-arcedo` (op2m3)
 
-Ningún dato nuevo del Consorcio. Repite la línea del lunes del registro (01:58, VPN de administración, `adm-reg`,
-`198.51.100.77`, contraseña robada el jueves) con el rótulo «el lunes del registro · supuesto de ejemplo» (`s01-hook`) y
-«Consorcio: no consta ningún bastión · gestión por la VLAN 99, dentro de banda» (`s11-escritorio`), los dos ya en §7b y
-§7e. La pasarela de VPN de `s02-alcance` no lleva nombre ni dirección, y el vídeo no dice dónde termina ninguna VPN del
-Consorcio ni con qué método EAP (punto 55). Las preguntas 1 a 4 son genéricas, sin el Consorcio: dos capturas de una VPN de
-cliente (`narration.json` `s03-01`), una VPN que hay que reconocer por su captura (`s06-01`), el túnel dividido prohibido
-(`s08-01`) y la revocación de un acceso (`s10-01`). La 5 es de otra red (treinta servidores administrados por escritorio
-remoto, `s12-01`). Fuente: R08; `video/remoto-arcedo/storyboard.json`.
+Reescrito el 2026-12-24 (R08). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Llamadas del primer día (hotel, estación, web lenta, aplicación nueva) | Ejemplo, sin nombres. La del hotel se parece al portátil C del piloto (§7e) |
+| La VPN del personal termina en el encaminador central y va contra el RADIUS, con túnel completo, `10.20.64.0/24` y filtros | Hecho de §7e. Antes el vídeo no decía dónde terminaba ninguna VPN |
+| Corte de la línea de Internet de la sede | Supuesto |
+| Hoteles que bloquean UDP y dejan salir TCP | Otra red, no el Consorcio |
+
+### `video/confianza-cero-arcedo` (op2m3)
+
+Reescrito el 2026-12-24 (R39). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| La empresa que mantiene el registro electrónico pide entrar en un servidor desde fuera; tiene cuatro técnicos y una cuenta | Ejemplo. El contrato sí consta; la petición, el número y la cuenta, no |
+| Líneas del lunes (01:58:41, 02:03:10, 04:52:19 y 14,2 GB) | Ya en el registro y en `op6s2`, con el rótulo «supuesto de ejemplo» |
+| Confianza cero y equipo de salto | Supuesto; no constan en el Consorcio |
 
 ### `video/sdwan-arcedo` (op2m4)
 
-El gancho enseña como hecho de hoy lo que ya está en §7e (tres oficinas con «MPLS · operador · principal» e «Internet ·
-otro proveedor · solo respaldo», `198.51.100.31` a `.33` y el túnel hacia `203.0.113.10`; `narration.json` `s01-01`).
+Reescrito el 2026-12-24 (R09). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Edges en las oficinas y en la sede, con túneles por el MPLS y por Internet, gestionados por el Consorcio o su proveedor | Pregunta 1 («¿Quién gestiona esa red de túneles?») y escenas s02–s04; la lección trae el mismo supuesto (`src/data/opo/op2-m4.ts:161`) | Supuesto o ejemplo rotulado («supuesto · el Consorcio no tiene SD-WAN»; tag «… · supuesto») | R09; `video/sdwan-arcedo/narration.json` `s03-01`; `storyboard.json` `s02-capas`, `s03-p1` |
-| Controlador sin lugar fijo y un Edge nuevo que llega a una oficina del Consorcio con ZTP | Pregunta 3 y s06; la oficina no se dice | Supuesto o ejemplo rotulado (tag «… · supuesto») | R09; `video/sdwan-arcedo/narration.json` `s07-01`; `storyboard.json` `s06-control`, `s07-p3` |
-| Oficina con SD-WAN que manda el correo en la nube por el túnel de Internet hasta la central y sale allí | Pregunta 2 | Otra red, no el Consorcio | R09; `video/sdwan-arcedo/narration.json` `s05-01` |
+| Dato | Estado en el vídeo | Fuente |
+|---|---|---|
+| Una oficina atiende a una vecina por videollamada, y la llamada pasa por la sede | Ejemplo rotulado | `video/sdwan-arcedo/narration.json` `s01-01`, `s02-01` |
+| Límite del 1 % para el vídeo y MPLS al 3 % e Internet al 0 %; en la pregunta 2, 1 % y 30 ms | Supuesto, valores de ejemplo | `video/sdwan-arcedo/narration.json` `s06-04`, `s07-01` |
+| Una obra corta la línea del operador en el supuesto con SD-WAN | Ejemplo; no es la avería de `op2s2` | `video/sdwan-arcedo/narration.json` `s08-01` |
+| Dos líneas de 100 Mbit/s con 70 y 60; correo en la nube que sale por la central | Otra red | `video/sdwan-arcedo/narration.json` `s09-01`, `s11-01` |
 
 ### `video/mpls-sara-arcedo` (op2m5)
 
-Repite el recorrido de `op1m5` (CE-oficina · PE1 · P · PE2 · CE-sede, `[304][72]`, 304 → 511; §6). Lo nuevo:
+Reescrito el 2026-12-24 (R10). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| «Otro cliente del operador» con `10.20.8.0/24`, la misma red que una oficina del Consorcio | Ya en la lección como ejemplo (`src/data/opo/op2-m5.ts:56`, check `:73`); el vídeo lo dibuja en el gancho y en s04 | Supuesto o ejemplo rotulado («otro cliente del operador · ejemplo») | R10; `video/mpls-sara-arcedo/storyboard.json` `s01-hook`, `s04-vrf`; `narration.json` `s01-01`, `s04-01` |
-| «RD del Consorcio», «RD del otro cliente» y Route Targets como colores, sin valores; cuatro VRF de un cliente con el mismo RT (malla completa) | Dibujo del RD y del RT | Supuesto o ejemplo rotulado («ejemplo · el canon no fija los Route Targets del Consorcio») | R10; `video/mpls-sara-arcedo/storyboard.json` `s04-vrf` |
-| Un conmutador de capa 2 entre el encaminador de una oficina y su PE | Pregunta 1 | Supuesto o ejemplo rotulado (tag «… · supuesto») | R10; `video/mpls-sara-arcedo/narration.json` `s03-01` |
-| PE1 con la VRF del Consorcio y la de otro cliente con las mismas direcciones | Pregunta 2 | Supuesto o ejemplo rotulado | R10; `video/mpls-sara-arcedo/narration.json` `s05-01` |
-| PE-A, P1, P2, PE-B; etiquetas 210 y 35, cambio 210 → 480, *penultimate hop popping* en P2 | Pregunta 3 | Otra red, no el Consorcio | R10; `video/mpls-sara-arcedo/narration.json` `s07-01` |
-| Dos centros de datos con la misma red local y una máquina virtual que pasa de uno a otro; dos sedes con VPLS y un bucle | Dibujo de VPLS/EVPN y pregunta 4 | Otra red, no el Consorcio («el Consorcio no tiene VPLS ni EVPN») | R10; `video/mpls-sara-arcedo/storyboard.json` `s08-capa2`; `narration.json` `s09-01` |
-| El Consorcio, con una línea de puntos hacia el Proveedor de Acceso (PAS) de su comunidad autónoma | Lo que prevé la NTI si se tratara como entidad local (`src/data/opo/op2-m5.ts:292`); la voz va en condicional | Supuesto rotulado («lo que prevé la norma · el canon no dice que el Consorcio esté conectado ni lo trata como entidad local») | R10; `video/mpls-sara-arcedo/storyboard.json` `s10-sara`; `narration.json` `s10-06` |
+| Dato | Estado |
+|---|---|
+| Cuarta oficina del Consorcio, sin nombre ni direcciones | Supuesto; el registro fija tres |
+| Route Targets mal puestos en su alta, y circuito atado a otra VRF | Supuesto, sin valores |
+| Una empresa con una delegación y rutas estáticas en el PE | Otra red |
+| Una aplicación interna que viaja sin cifrar | Supuesto |
+
+### `video/capa2-sara-arcedo` (op2m5)
+
+Reescrito el 2026-12-24 (R38). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Ayuntamiento con dos centros de datos, un servidor que se muda y un programa con su dirección fija | Ejemplo, otra red |
+| Consulta de un dato a un ministerio; no se nombra ningún servicio real | Ejemplo, otra red |
+| El Consorcio pediría la conexión a su comunidad autónoma si se tratara como entidad local | Supuesto en condicional (§9, punto 95) |
 
 ### `video/dns-arcedo` (op3m1)
 
@@ -756,54 +776,75 @@ del gancho, sin cifras.
 
 ### `video/proxy-arcedo` (op3m5)
 
-El proxy `10.20.72.50:8080`, el RADIUS `10.20.72.60`, `proxy.pac`, el servidor interno del Servicio, la falta de WPAD,
-el `Access-Accept` hacia la VLAN 10 y que el PAC solo da una salida para Internet, el proxy (`narration.json` `s08-06`), ya
-están en §7c. El vídeo no dice si ese proxy pide credenciales (punto 144).
+Reescrito el 2026-12-24 (R15). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Un portátil traído de casa, sin cliente 802.1X, se enchufa en una toma de una planta de la sede y no obtiene ni dirección | Gancho; supone que esa toma tiene 802.1X (§7c solo dice «en los puestos de la VLAN 10») | Supuesto o ejemplo rotulado («supuesto de ejemplo») | R15; `video/proxy-arcedo/storyboard.json` `s01-hook`; `narration.json` `s01-01` |
-| La sede electrónica se publica detrás de un equipo del Consorcio que recibe cada petición y elige servidor; el vídeo lo llama *gateway* (RFC 9110) o proxy inverso | Pregunta 2; es la pareja de ADC de §7d, que `op3m5` solo da como «Ejemplo» (`src/data/opo/op3-m5.ts:29`; §9, punto 87) | Hecho del Consorcio en el vídeo (tag «pregunta tipo test · ejemplo», sin rótulo de supuesto) | R15; `video/proxy-arcedo/narration.json` `s05-01`, `s05-02` |
-| `http://biblioteca.example/horarios` | Ejemplo de la petición al servidor (la ruta) y al proxy (la URL entera); nombre nuevo en la campaña | Ejemplo genérico, sin el Consorcio («web sin cifrar (HTTP) · ejemplo») | R15; `video/proxy-arcedo/storyboard.json` `s06-habla` |
-| Un navegador abre una web sin cifrar por el proxy: recibe un 407, repite con su credencial y le llega un 401 | Pregunta 3 | Otra red, no el Consorcio | R15; `video/proxy-arcedo/narration.json` `s07-01` |
-| Dos proxies, p1 y p2, en el 8080, y una lista que no debe mandar a nadie sin proxy | Pregunta 4 | Otra red, no el Consorcio | R15; `video/proxy-arcedo/narration.json` `s09-01` |
-| Red con WPAD por DNS y el nombre `wpad` desviado a un servidor ajeno | Pregunta 5 | Otra red, no el Consorcio | R15; `video/proxy-arcedo/narration.json` `s11-01` |
+| Dato | Estado |
+|---|---|
+| Puesto recién cambiado con la dirección del PAC mal escrita; el de al lado navega | Avería de ejemplo |
+| Una vecina recibe un 504 al abrir la sede | Ejemplo; que la publican los balanceadores es hecho (§7d) |
+| Informe sobre `proveedor.example`; propuesta de marcar la detección automática | Ejemplos |
+| `.empresa.example`, `pagos.empresa.example` y el proxy p1 en el 8080 | Otra red, no el Consorcio |
+
+### `video/acceso-red-arcedo` (op3m5)
+
+Reescrito el 2026-12-24 (R41). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Una visita enchufa su portátil en una sala de reuniones y no tiene red; la toma usa 802.1X | Supuesto rotulado: el registro solo fija 802.1X «en los puestos de la VLAN 10» |
+| «Esa red es para equipos de la casa» (cierre) | Supuesto, con rótulo fijo en s11 |
+| Impresora antigua sin cliente 802.1X | Ejemplo; no dice qué excepción usa el Consorcio |
+| `10.20.10.176`, un martes; 16:10 en el cortafuegos, con 40 minutos de adelanto; equipos A (07:40–15:40) y B (15:52–23:52) | Supuesto: los equipos del Consorcio toman la hora de NTP1 y NTP2. Dirección nueva dentro del ámbito de la VLAN 10. No se usa `10.20.10.157` porque en `opl5a` es el puesto de Ana Ruiz |
+| VLAN 50, cortafuegos entre plantas y RADIUS, portátil sin actualizar | Otra red, no el Consorcio |
 
 ### `video/gestion-arcedo` (op3m6)
 
-**Guion sin congelar** (borrador del 2026-12-01, ampliado el 2026-12-02, ficha `R33`, con las revisiones de exactitud y de
-naturalidad de las dos versiones aplicadas; `video/gestion-arcedo/video.json` sin `"frozen"`). Ningún hecho nuevo del Consorcio: MON1
-`10.20.72.65` en el CPD, el sondeo cada 5 minutos, la VLAN 99 Gestión con DIST1 `10.20.99.2` y DIST2 `10.20.99.3`, SNMPv3
-authPriv con HMAC-SHA-256 y AES-128 y usuario de solo lectura, v1 y v2c desactivados (en la voz, `s07-03`), informs a MON1 en
-UDP 162 (en la voz, `s04-06`), syslog por TLS en el 6514 donde se
-admite y UDP 514 en el resto, e IPFIX de DIST1 y DIST2 a MON1 en el 4739 ya están en §7c («Gestión y monitorización de
-red»). Las dos lecturas de `ifHCInOctets.10`, el mensaje `<187>1 … LINKDOWN` de DIST1 y el registro IPFIX del puesto
-`10.20.10.143` con el proxy `10.20.72.50:8080` son los de la lección (`src/data/opo/op3-m6.ts:47-63`, `:164`, `:231-245`) y
-van solo en pantalla; la pregunta 1 (una sola lectura de `ifHCInOctets` de «una interfaz de DIST1», tag «pregunta tipo test ·
-ejemplo», `video/gestion-arcedo/narration.json:98`, `:100`, `s03-01`) usa la primera de esas lecturas. El vídeo no da sentido
-al flujo del registro IPFIX («un puesto de la sede hablando con el proxy», `narration.json:441`, `s10-06`; punto 134; `10.20.10.143` es una dirección de ejercicio, punto 29) ni
-velocidad a la interfaz (punto 137). Las cinco imágenes (el total de kilómetros de un coche, las notas del colegio, el garaje
-de vecinos, el diario de a bordo y la factura detallada del móvil) van rotuladas «imagen · no es el Consorcio» y no se listan. `canon-check`: 8 identificadores, los 8 ya
-usados, ninguno nuevo.
+Reescrito el 2026-12-24 (R33). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| DIST1 manda un inform a MON1, MON1 lo recibe y contesta, y su Response se pierde | Pregunta 2; el caso lo pone el vídeo | Supuesto o ejemplo rotulado (tag «… · supuesto», escenario «Supuesto:») | R33; `video/gestion-arcedo/narration.json:177`, `:179` (`s05-01`) |
-| Conmutadores con SNMPv3 authPriv que siguen atendiendo a SNMPv2c con la comunidad de siempre | Pregunta 3; en el Consorcio, v1 y v2c están desactivados (§7c) | Otra red, no el Consorcio (tag «… · otra red, no el Consorcio») | R33; `video/gestion-arcedo/narration.json:268`, `:270` (`s07-01`) |
-| El Consorcio quiere que MON1 le avise de los mensajes syslog de severidad Error y de todos los más graves | Pregunta 4; la lección no fija ningún filtro ni ninguna alerta de MON1 | Supuesto o ejemplo rotulado (tag «… · supuesto», escenario «Supuesto:») | R33; `video/gestion-arcedo/narration.json:371`, `:373` (`s09-01`) |
-| Un encaminador que exporta flujos mirando solo uno de cada mil paquetes | Pregunta 5; la lección no dice que DIST1 ni DIST2 muestreen | Otra red, no el Consorcio (tag «… · otra red, no el Consorcio») | R33; `video/gestion-arcedo/narration.json:456`, `:458` (`s11-01`) |
+| Dato | Estado |
+|---|---|
+| Una oficina sin nombre, con línea de 100 Mbit/s, dos lecturas (412 000 y 415 000 millones) y una actualización a las nueve | Ejemplo. El registro no fija la velocidad de las oficinas. Que MON1 lea el enlace de una oficina ya está en la pregunta q8 (`src/data/opo/op3-m6.ts:435`) |
+| Otro equipo que se reinicia entre dos lecturas | Ejemplo, sin nombre |
+| Dos informs iguales de DIST1 | Ejemplo |
+| La empresa de la línea pide la comunidad. No la hay, porque v1 y v2c están desactivados | Ejemplo, sin nombre |
+| Conmutadores con v3 que aún atienden a una versión antigua | Otra red, no el Consorcio |
+
+### `video/registros-arcedo` (op3m6)
+
+Reescrito el 2026-12-24 (R40). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Toda la noche de la tabla, la copia de 40 GB y los servidores A y B | Ejemplo. No es la copia diaria del registro electrónico, que es a las 22:00 |
+| DIST1 manda sus registros por UDP 514 | Ejemplo, igual que en el check `src/data/opo/op3-m6.ts:206`. El registro no dice qué equipos admiten TLS |
+| MON1 guarda solo de 0 a 3 | Supuesto; no hay ningún filtro fijado |
+| Red con muestreo de 1 de cada 1000 | Otra red, no el Consorcio |
+| `02:45` y `02:50` | Horas nuevas según `canon-check`, solo de este ejemplo |
 
 ### `video/nueves-arcedo` (op4m1)
 
-Ningún hecho nuevo del Consorcio: la publicación de §7d (VIP, ADC1 y ADC2 en activo-pasivo con el protocolo de su
-fabricante, un solo operador, una sola dirección pública, CPD en el edificio de la sede central, sin CPD de respaldo).
-Las disponibilidades del ejemplo resuelto son las de la lección, rotuladas «SUPUESTAS para el ejercicio» (punto 42).
+Reescrito el 2026-12-24 (R16); las cuentas de la disponibilidad. Ningún hecho nuevo del Consorcio. Las disponibilidades son
+las del ejemplo resuelto de la lección, rotuladas como supuestas (punto 42).
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Contrato que pasa de 99,9 % a 99,99 % anual; servidor con MTBF 2000 h y MTTR 2 h; servicio con encaminador y servidor al 99,9 % y servidor doblado | Preguntas 1, 2 y 3, sin dueño | Supuesto o ejemplo rotulado («pregunta tipo test · ejemplo») | R16; `video/nueves-arcedo/narration.json` `s03-01`, `s05-01`, `s07-01` |
-| Dos servidores redundantes y cuatro colocaciones; clúster de cinco nodos partido en tres y dos | Preguntas 4 y 5 | Otra organización, no el Consorcio (tag «… · otra organización») | R16; `video/nueves-arcedo/narration.json` `s09-01`, `s11-01` |
-| Corte del cable del latido entre ADC1 y ADC2 con los dos encendidos | El callout «imagina» de la lección (`src/data/opo/op4-m1.ts:227`); no se cuentan los 248 s de `op4s2` (punto 88) | Supuesto o ejemplo rotulado («imagina · ejemplo de la lección») | R16; `video/nueves-arcedo/storyboard.json` `s10-latido` |
+| Dato | Estado en el vídeo |
+|---|---|
+| La Gerencia pide que la sede electrónica esté siempre en marcha | Caso de ejemplo |
+| Contrato de línea al 99,9 % anual que no cuenta el mantenimiento avisado; otra oferta, mensual | Supuesto; el contrato real del operador no está fijado |
+| Encaminador con una avería al año y 9 h en volver, o 1 h con repuesto; dos horas de trabajos al mes | Supuesto |
+| Un año con 14 h de parada de la sede y 4 h de la línea; dos encaminadores en oferta | Supuesto |
+| Encaminador de repuesto y segunda línea por otro camino | Propuesta; el Consorcio no los tiene |
+| Dos líneas caídas a la vez 3 h | Otra organización |
+
+### `video/latido-arcedo` (op4m1)
+
+Nuevo el 2026-12-24 (R44); la segunda mitad de la lección. El caso es de un hospital de ejemplo. Del Consorcio solo se
+recuerda que la pareja de balanceadores es activo-pasivo y que evitar que atiendan los dos depende de su fabricante.
+
+| Dato | Estado en el vídeo |
+|---|---|
+| Hospital, laboratorio, servidores A y B con almacenamiento común, impresora de etiquetas de urgencias | Ejemplo, sin nombres; no es el Consorcio |
+| Un minuto de corte, reinicios cada 20 min, impresora instalada hace un mes, relevo probado hace una semana | Cifras del ejemplo |
+| Tres servidores al 70 % | Ejemplo |
 
 ### `video/capa4-arcedo` (op4m2)
 
@@ -826,10 +867,12 @@ lección (punto 48). Las tres preguntas son de otra red.
 
 ### `video/salud-arcedo` (op4m4)
 
-Ningún dato nuevo del Consorcio: la comprobación `GET /salud`, los 2 s / 3 / 2 copiados de HAProxy 3.4 y la secuencia
-drenaje → mantenimiento de la sede son los de §7d y `src/data/opo/op4-m4.ts:220`; los nombres de estado van rotulados
-«nombres de estado de HAProxy 3.4 · valor del fabricante». Las tres preguntas son de otra red. Fuente: R19;
-`video/salud-arcedo/narration.json` `s03-01`, `s05-01`, `s07-01`.
+Reescrito el 2026-12-24 (R19). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Un ayuntamiento sin nombre, con una web de citas, servidores A y B, sesión en memoria, *cookie* del balanceador y comprobación cada 10 s con 3 fallos | Ejemplo rotulado |
+| Los 30 minutos de drenaje del grupo `registro` | Hecho de `op4s1`, con el rótulo «en la sede no hay un límite fijado» |
 
 ### `video/tls-arcedo` (op4m5)
 
@@ -839,13 +882,25 @@ detrás del ADC. Las preguntas 1 y 3 son de otra red. Fuente: R20; `video/tls-ar
 
 ### `video/ens-arcedo` (op6m1)
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| La empresa que mantiene por contrato la infraestructura de las oficinas comarcales subcontrata una parte | Pregunta 1 | Supuesto o ejemplo rotulado («Supón que…») | R21; `video/ens-arcedo/narration.json` `s03-01` |
-| La Unidad de Seguridad de la Información prepara una ficha del requisito mínimo «incidentes de seguridad» | Pregunta 2, sin consecuencias | La ficha lo da como hecho del Consorcio; en el JSON, tag «pregunta tipo test · ejemplo» | R21; `video/ens-arcedo/narration.json` `s05-01` |
-| El Consorcio adjudica el **nuevo** contrato de vigilancia de su red a una empresa sin causa para la excepción del 13.5 | Pregunta 4; sigue a la pregunta de `src/data/opo/op6-m6.ts:54` (punto 69) | La ficha lo da como hecho del Consorcio; en el JSON, tag «pregunta tipo test · ejemplo» | R21; `video/ens-arcedo/narration.json` `s09-01` |
-| Un ayuntamiento pequeño sin política y una mancomunidad con un solo técnico | Preguntas 3 y 5 | Otra administración, no el Consorcio (lo dice el escenario) | R21; `video/ens-arcedo/narration.json` `s07-01`, `s11-01` |
-| Informe «auditoría · fallos de configuración en el CPD» junto a la Unidad en el organigrama | Sale de una frase condicional de la lección (`src/data/opo/op6-m1.ts:148`); ninguna auditoría del canon tiene ese hallazgo (punto 70) | Hecho del Consorcio en el vídeo (sin rótulo propio) | R21; `video/ens-arcedo/storyboard.json` `s10-separacion` |
+Reescrito el 2026-12-24 (R21). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Consulta previa a varias empresas para el nuevo contrato de vigilancia de la red (`src/data/opo/op6-m6.ts:54`) | Ejemplo rotulado. |
+| La empresa tiene otro sistema para una cadena de gimnasios y subcontrata guardia nocturna y limpieza | Ejemplo y supuesto |
+| En los registros de la red salen nombres de cuentas de personas | Ejemplo |
+
+### `video/responsables-arcedo` (op6m1)
+
+Reescrito el 2026-12-24 (R42). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Una mañana entera sin registro electrónico y una hoja con el límite de horas sin firmar | Supuesto, sin fecha: una avería. Un rótulo la separa del ataque de `op6s2` (05:10 a 14:30) |
+| La Secretaría General fija 4 horas como máximo | Supuesto; ninguna pieza fija ese límite (buscado en este registro, `op4s1`, `op4-m1` y `op6s2`) |
+| Una medida sin hacer un mes después, un domingo con la plataforma caída y la revisión del año siguiente | Supuesto |
+| La empresa que mantiene la plataforma ya tiene POC | Supuesto; sigue sin constar en las lecciones (punto 68) |
+| Una mancomunidad con un solo técnico y otra entidad con un borrador de 40 páginas | Otras entidades, no el Consorcio |
 
 ### `video/categoria-arcedo` (op6m2)
 
@@ -858,16 +913,25 @@ detrás del ADC. Las preguntas 1 y 3 son de otra red. Fuente: R20; `video/tls-ar
 
 ### `video/medidas-arcedo` (op6m3)
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| La Unidad de Seguridad prepara la Declaración de Aplicabilidad de nóminas (carpeta «Declaración de Aplicabilidad · borrador») | Gancho; ninguna lección dice que exista ese borrador (punto 74) | Escena del caso, sin rótulo de supuesto | R23; `video/medidas-arcedo/storyboard.json` `s01-hook` |
-| Una auditora revisa quién entra en la sala del CPD y quién en la aplicación de nóminas | Pregunta 1; sin fijar cuándo (punto 74) | Supuesto o ejemplo rotulado («pregunta tipo test · ejemplo») | R23; `video/medidas-arcedo/narration.json` `s03-01` |
-| A nóminas le tocan `op.pl.1` con R1 y `op.ext.1`, y no `mp.info.4` ni `mp.if.6` | s04 y pregunta 2: conclusiones de la tabla con los niveles de la lección; `mp.if.6` rotulado «lo que la fila pide a este sistema» (punto 73) | Deducción del vídeo a partir de §7b | R23; `video/medidas-arcedo/narration.json` `s04-03`, `s04-04`, `s05-01` |
-| A nóminas le tocan `mp.info.6` y `op.exp.8` sin refuerzos (D y T en BAJO) | s06: conclusiones de la tabla con los niveles de la lección | Deducción del vídeo a partir de §7b | R23; `video/medidas-arcedo/narration.json` `s06-02`, `s06-03` |
-| A la sede electrónica (MEDIA) le toca en `mp.s.2` un refuerzo a elegir, R1 o R2 | s06: conclusión de la tabla; el vídeo no dice cuál ha elegido | Deducción del vídeo a partir de §7b | R23; `video/medidas-arcedo/narration.json` `s06-06` |
-| Un sistema de categoría ALTA con R3 de `mp.com.4` ya puesto | Pregunta 3; sin nombre, y la voz dice que no es el de nóminas (punto 147) | Supuesto o ejemplo rotulado (tag «… · supuesto»; «Supuesto:») | R23; `video/medidas-arcedo/narration.json` `s07-01` |
-| Madurez en nóminas: concienciación en L2, gestión de incidentes en L3 e inventario de activos en L4 | Pregunta 4; ninguna pieza fija la madurez de nóminas | Supuesto o ejemplo rotulado (tag «… · supuesto»; «Supuesto:») | R23; `video/medidas-arcedo/narration.json` `s09-01`; `storyboard.json` `s09-p4` |
-| La Unidad aplica en nóminas un refuerzo que el anexo II no le exige | Pregunta 5 | Supuesto o ejemplo rotulado (tag «… · supuesto»; «Supuesto:») | R23; `video/medidas-arcedo/narration.json` `s11-01` |
+Reescrito el 2026-12-24 (R23). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Un borrador de la lista de nóminas copiado de la columna MEDIA | Caso de ejemplo |
+| Siete filas de nóminas que piden menos que la columna MEDIO | Deducción de la tabla con los niveles de §7b |
+| Una avería deja a la plantilla varias semanas sin cobrar y D sube a MEDIO (un día de retraso es BAJO en `categoria-arcedo`); la sede va camino de ALTA | Supuestos; en el registro no cambian |
+
+### `video/compensar-arcedo` (op6m3)
+
+Reescrito el 2026-12-24 (R43). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| La Declaración de Aplicabilidad de nóminas, firmada | Supuesto rotulado; el punto 74 sigue abierto |
+| Un ordenador antiguo de nóminas que no admite antivirus, después aislado y aprobado | Supuesto |
+| Los accesos de nóminas los retira una persona de memoria | Supuesto |
+| La Unidad quiere probar las copias de nóminas | Supuesto |
+| Un sistema sin nombre pasa de MEDIA a ALTA con la concienciación en L3 | Supuesto; no es del Consorcio |
 
 ### `video/conformidad-arcedo` (op6m4)
 
@@ -894,106 +958,123 @@ comarcal, la AEPD y el DPD distinto de la Unidad son de la lección (`src/data/o
 
 ### `video/gobierno-arcedo` (op6m6)
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Carpeta con la política firmada, la declaración de aplicabilidad y el informe de auditoría, y una ficha de sistema con «valorado por» vacío | Gancho; es la imagen del jefe de op6 (`src/data/opo/sections.ts:125`–`130`) | Supuesto o ejemplo rotulado («ejemplo») | R26; `video/gobierno-arcedo/storyboard.json` `s01-hook` |
-| La auditoría de la sede electrónica revisa la organización y ya ha comprobado que la política define los roles | Pregunta 1; encaja con la primera auditoría de la sede (`op6s1`), sin resultado nuevo, pero ver punto 64 | Supuesto o ejemplo rotulado («pregunta tipo test · ejemplo») | R26; `video/gobierno-arcedo/narration.json` `s03-01` |
-| Procedimiento del Consorcio para recuperar un fichero borrado (lo pide el usuario a Informática, un técnico lo restaura de la copia y anota el resultado) | Pregunta 2 («un papel con el membrete del Consorcio»); encaja con el procedimiento de copias del CPD (`src/data/opo/op6-m6.ts:97`), sin periodicidad | Supuesto o ejemplo rotulado | R26; `video/gobierno-arcedo/narration.json` `s05-01` |
+Reescrito el 2026-12-24 (R26). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Un lápiz de memoria personal en un puesto de una oficina comarcal; con él se llevan a la sede documentos escaneados | Supuesto, rótulo fijo |
+| Una normativa de soportes redactada por Informática hace tres años, sin aprobar ni repartir, que luego aprueba la dirección | Supuesto. No es la normativa de correo, portátiles y red de `src/data/opo/op6-m6.ts:96` |
+| Un aparato de wifi doméstico enchufado en esa oficina | Supuesto |
+| Lápices cifrados que entrega Informática y carpeta de red para los documentos | Supuesto |
+| Revisiones de 40 y 120 puestos, con 12 y 18 casos, y 14 de ellos en una misma oficina | Supuesto |
+| Alguien propone certificarse en la ISO/IEC 27001 | Supuesto; no consta que el Consorcio lo esté |
+| Alguien propone no hacer el análisis de riesgos de la web informativa | Ejemplo; la categoría BÁSICA sí es del registro |
 
 ### `video/firma-arcedo` (op6m7)
 
-La escena s04 enseña las dos vías del art. 42 para los justificantes y no dice cuál usa el Consorcio (punto 77).
+Reescrito el 2026-12-24 (R27). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Al registro electrónico llegan escritos «de vecinos y empresas» | Gancho; glosa de «alguien presenta un escrito» (`src/data/opo/op6-m7.ts:24`) | Hecho del Consorcio en el vídeo | R27; `video/firma-arcedo/narration.json` `s01-01` |
-| Propuesta de que en la sede los interesados solo puedan identificarse con una clave concertada propia, comunicada hace más de dos meses | Pregunta 3 | Supuesto o ejemplo rotulado (tag «… · supuesto»; «Supuesto:») | R27; `video/firma-arcedo/narration.json` `s07-01` |
-| Jefa de unidad que presta tarjeta y PIN; venta de una bici entre particulares | Preguntas 1 y 2 | Fuera del Consorcio (tag «… · fuera del Consorcio») | R27; `video/firma-arcedo/narration.json` `s03-01`, `s05-01` |
+| Dato | Estado en el vídeo | Fuente (`video/firma-arcedo/narration.json`) |
+|---|---|---|
+| Rosa, vecina que pide una ayuda, y su padre; solicitud corregida sin volver a firmar | Ejemplo rotulado | `s01-01`, `s03-01`, `s08-01` |
+| Un compañero quiere devolver la solicitud | Ejemplo rotulado | `s04-01`, `s05-01` |
+| Copia en papel con 7.200 € frente a 1.200 € en la sede | Ejemplo rotulado | `s07-01` |
+| Clave concertada como única vía en la sede | Supuesto rotulado | `s09-01` |
 
 ### `video/ldap-arcedo` (op5m1)
 
-Ningún hecho nuevo del Consorcio: NOM-APP `10.20.72.14` y que «no guarda las contraseñas» de quien entra
-(`src/data/opo/op5-m1.ts:27`), DC1, DC2, el árbol de OU, el DN de Ana Ruiz y la CA interna son de §7f. La secuencia de
-s08 (StartTLS, bind de `svc-nominas` como «cuenta de consulta», búsqueda por UPN con `sizeLimit` 2) es la de la lección
-(`src/data/opo/op5-m1.ts:351`), rotulada «ejemplo de cómo debe hacerse (lección op5m1) · no es la configuración actual»
-(`video/ldap-arcedo/storyboard.json:150`); el riesgo del bind en claro de s06 va rotulado «ejemplo de riesgo, no la
-configuración actual de NOM-APP» (`storyboard.json:116`). No contradice el Domain Admins ni el `nomina.conf` de `op5s2`.
-Los binds anónimo y no autenticado y el cambio de identidad de s10 van con «un servidor LDAP, según la norma · no es DC1 ni
-DC2» (`storyboard.json:182`; punto 149).
+Reescrito el 2026-12-24 (R28). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Marta Gil se traslada de su oficina comarcal a la sede: `CN=Marta Gil,OU=Oficinas,OU=Personal,DC=ad,DC=arcedo,DC=example` pasa a `CN=Marta Gil,OU=Sede,OU=Personal,…` | Pregunta 1. Marta Gil es persona de ejercicio de §7f («de una oficina comarcal», `src/data/opo/supuestos/op5s2.ts:86`) y sigue en su oficina en `op5s2`; el DN la cuelga directamente de `OU=Oficinas`, sin OU por oficina (punto 124) | Supuesto rotulado (tag «… · ejemplo · supuesto», escenario «Supuesto:», voz «Supón que…», rótulo «supuesto · traslado inventado (en op5s2 Marta Gil sigue en su oficina)») | R28; `video/ldap-arcedo/narration.json:83`, `:86`, `:88` (`s03-01`); `storyboard.json:69` (`s03-p1`) |
-| Un buscador de personas en el que alguien teclea un asterisco, `(cn=*)`, y un cajón «Cultura, Deportes» (`OU=Cultura\, Deportes`) | Escena de los escapes; no toca el filtro de NOM-APP (punto 101) | Otra organización, no el Consorcio (rótulo de toda la escena) | R28; `video/ldap-arcedo/storyboard.json:83` (`s04-escape`) |
-| Un grupo «Guardias (verano), sede», buscado con un filtro `(cn=…)` | Pregunta 2 | Otra organización, no el Consorcio (tag y escenario) | R28; `video/ldap-arcedo/narration.json:168`, `:171`, `:173` (`s05-01`) |
-| Una aplicación que pide StartTLS en el 389 y alguien que graba la sesión desde el primer paquete | Pregunta 3, sin dueño (la ficha no la apunta) | Supuesto o ejemplo rotulado («pregunta tipo test · ejemplo») | `video/ldap-arcedo/narration.json:259`, `:262`, `:264` (`s07-01`); `storyboard.json:136` (`s07-p3`) |
-| Un servidor que acepta el bind con DN y contraseña vacía; alguien entra como una compañera | Pregunta 4 | Otra organización, no el Consorcio (tag y escenario) | R28; `video/ldap-arcedo/narration.json:338`, `:341`, `:343` (`s09-01`) |
-| Una aplicación entra con su cuenta de consulta y, al acabar, manda en la misma sesión un bind sin nombre ni contraseña, que le aceptan | Pregunta 5 | Otra organización, no el Consorcio (tag y escenario) | R28; `video/ldap-arcedo/narration.json:417`, `:420`, `:422` (`s11-01`) |
+| Dato | Estado |
+|---|---|
+| Un buscador interno que compara solo el nombre completo, y otro, el de la pregunta 3, que compara nombre completo y apellido | Ejemplo y supuesto |
+| Un inventario de equipos | Ejemplo; `OU=Equipos`, con `OU=Puestos` y `OU=Servidores`, sí es del Consorcio |
+| Una segunda persona llamada Ana Ruiz | Supuesto. Con la convención `nombre.apellido` compartiría usuario y UPN con la primera; el registro no fija qué se hace |
 
-### `video/dominio-arcedo` (op5m2)
+### `video/bind-arcedo` (op5m1)
 
-Ningún hecho nuevo del Consorcio. Son de la lección o de §7f: la cuenta de Ana Ruiz creada antes de su primer día
-(gancho, `src/data/opo/op5-m2.ts:30`; `video/dominio-arcedo/storyboard.json:36`), el bosque de un solo dominio, el
-`sAMAccountName`/UPN, los cinco FSMO en DC1 y los dos catálogo global (`narration.json:185`, `s05-07`), la cadena
-`GG-Nominas` → `DL-NOM-Lectura` y la tabla de s11 (12 / 10 / 15 min / 15 min / 24 del Consorcio frente a 7 / 0 / sin
-definir / 24 por defecto, `storyboard.json:194`). AGDLP va rotulada «práctica habitual y convención del Consorcio · no es
-término de Microsoft» y no se dice en voz (punto 126).
+Reescrito el 2026-12-24 (R36). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Una compañera deja el Consorcio, borran su cuenta y al año le crean otra con el mismo nombre de inicio de sesión, UPN y OU | Pregunta 1; persona sin nombre. La respuesta («ni grupos ni permisos») es deducción de la lección (punto 125) | Supuesto o ejemplo rotulado (tag «… · ejemplo», escenario «Ejemplo:») | R29; `video/dominio-arcedo/narration.json:100`, `:103`, `:105` (`s04-01`); `storyboard.json:82` (`s04-p1`) |
-| Una mañana DC1 se avería y queda apagado; DC2 funciona y nadie mueve los roles FSMO | Pregunta 2. DC1 no se ha averiado en ninguna pieza; mover roles solo como supuesto (§7f) | Supuesto rotulado (tag «… · supuesto», escenario «Supuesto:») | R29; `video/dominio-arcedo/narration.json:191`, `:194`, `:196` (`s06-01`); `storyboard.json:116` (`s06-p2`) |
-| Carpeta nueva con los recibos de nóminas de años anteriores, de solo lectura para el área de nóminas; un local de dominio nuevo, sin nombre | Pregunta 3; el vídeo no inventa el nombre del grupo nuevo | Supuesto o ejemplo rotulado (tag «… · ejemplo», escenario «Ejemplo:») | R29; `video/dominio-arcedo/narration.json:264`, `:267`, `:269` (`s08-01`); `storyboard.json:147` (`s08-p3`) |
-| Dos GPO vinculadas a `OU=Puestos`, ninguna exigida, con el mismo ajuste de equipo y órdenes de vínculo 1 y 2 | Pregunta 4. Qué GPO hay vinculadas no está fijado (punto 121) | Supuesto rotulado | R29; `video/dominio-arcedo/narration.json:349`, `:352`, `:354` (`s10-01`); `storyboard.json:180` (`s10-p4`) |
-| La PSO de 15 asignada a un grupo que reúne las cuentas `adm-*` | Pregunta 5. A qué se asigna la PSO no está fijado (punto 121) | Supuesto rotulado | R29; `video/dominio-arcedo/narration.json:428`, `:431`, `:433` (`s12-01`); `storyboard.json:210` (`s12-p5`) |
+| Dato | Estado |
+|---|---|
+| Una aplicación de reserva de salas y un directorio de pruebas del proveedor | Ejemplo rotulado; el directorio lleva una copia del árbol del Consorcio, y no es un hecho del registro |
+| Un programa que monta el DN con `OU=Sede` | Supuesto; Marta Gil, persona de ejercicio de una oficina, solo en pantalla |
+| Ana Ruiz no puede entrar y su bind se rechaza | Ejemplo; persona de ejercicio |
+
+### `video/dominio-arcedo` y `video/directivas-arcedo` (op5m2)
+
+Reescritos el 2026-12-24: el guion único se partió en dos (R29 y R34). Ningún hecho nuevo del Consorcio. Son de la lección
+o de §7f: el dominio único y sus OU, los dos controladores del CPD, los cinco FSMO en DC1, el catálogo global en los dos,
+la cadena `GG-Nominas` → `DL-NOM-Lectura` y la directiva de contraseñas. Los segmentos se citan por su id.
+
+| Dato | Estado en el vídeo | Fuente |
+|---|---|---|
+| Un alta (Ana Ruiz), un traslado y una oficina sin conexión en la lista de avisos | Ejemplo rotulado | `dominio-arcedo`, `s01-01` |
+| Una administrativa sin nombre pasa de una oficina a la sede | Ejemplo; no es Marta Gil (punto 127) | `dominio-arcedo`, `s03-01` |
+| Una oficina pierde a la vez la línea y el respaldo; se propone ponerle un controlador con DNS | Ejemplo y supuesto; las oficinas no tienen controlador | `dominio-arcedo`, `s06-01`, `s07-01` |
+| DC1 se avería una mañana y nadie mueve los roles | Supuesto | `dominio-arcedo`, `s09-01` |
+| Alguien empieza en nóminas sin acceso; otra persona sale del área y aún lee la carpeta | Ejemplo, sin nombres | `directivas-arcedo`, `s01-01`, `s03-01` |
+| Bloqueo de pantalla a 10 min en el dominio y 20 en una OU sin nombre; dos GPO de 15 y 5 min en `OU=Puestos` | Ejemplo y supuesto (punto 121) | `directivas-arcedo`, `s04-04`, `s05-01` |
+| Nueve fallos a las 08:00 y uno a las 08:20 | Ejemplo con la directiva del Consorcio | `directivas-arcedo`, `s09-01` |
 
 ### `video/kerberos-arcedo` (op5m3)
 
-Ningún hecho nuevo del Consorcio salvo el de la tercera fila. Son de la lección o de §7f: Ana Ruiz a las 08:15 en un
-puesto de la VLAN 10, sin dirección (`src/data/opo/op5-m3.ts:29`; `video/kerberos-arcedo/narration.json:28`, `s01-01`;
-`storyboard.json:36`; punto 128), el servidor de archivos rotulado «supuesto», sin nombre ni SPN, DC1 y DC2, «quien
-administra ya usa una cuenta aparte» (`narration.json:416`, `s11-01`; la convención `adm-<nombre>`) y el árbol con la PSO de 15.
-`adm-reg` ya no sale en s11 (la «Datos de Arcedo en pantalla» de R30 aún la cita).
+Reescrito el 2026-12-24 (R30). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Alguien captura el `KRB_AP_REQ` de Ana y lo reenvía igual un minuto después, con la holgura por defecto (5 min) | Pregunta 1 | Supuesto rotulado (tag «… · supuesto», escenario «Supuesto:»; rótulo «directiva Kerberos por defecto (valor del fabricante: Microsoft)») | R30; `video/kerberos-arcedo/narration.json:112`, `:115`, `:117` (`s04-01`); `storyboard.json:84` (`s04-p1`) |
-| Un cortafuegos que solo deja pasar el 88 por UDP; un puesto de una oficina recibe el `KRB_ERROR` 52 | Pregunta 2. La voz y el escenario lo ponen «entre una oficina comarcal y el CPD»; la pantalla lo dibuja como el cortafuegos de la sede de `op2s2` (§7e), «entre el encaminador central y el CPD», con una regla supuesta (punto 129) | Supuesto rotulado («regla supuesta: 88/UDP sí, 88/TCP no») | R30; `video/kerberos-arcedo/narration.json:197`, `:200`, `:202` (`s06-01`); `storyboard.json:115` (`s06-p2`) |
-| DC1 y DC2 rotulados «LDAPS 636 · StartTLS 389 · certificado de la CA interna del Consorcio» | s09. §7f solo fija que aceptan LDAPS en 636; que acepten StartTLS en el 389 no lo dice ninguna lección (punto 130) | Hecho del Consorcio en el vídeo (sin rótulo de supuesto) | `video/kerberos-arcedo/storyboard.json:159` (`s09-ntlm`); la voz solo dice «aceptan conexiones cifradas con TLS», `narration.json:355` (`s09-06`), `:367` (`s10-01`) |
-| La cuenta de una aplicación interna, con su SPN, que un análisis da por expuesta al kerberoasting | Pregunta 3; no dice qué aplicación ni qué cuenta (no es `svc-nominas`) | Supuesto rotulado | R30; `video/kerberos-arcedo/narration.json:270`, `:273`, `:275` (`s08-01`) |
-| Alguien propone exigir el enlace de canal en DC1 y DC2 | Pregunta 4; no es la decisión de la Unidad en `op5s2` (`src/data/opo/supuestos/op5s2.ts:334`). El `goal` de `s10-p4` aún dice «pregunta tipo test · ejemplo»; manda el `tag` | La parte de LDAPS, hecho del Consorcio (§7f); la propuesta, supuesto rotulado (tag «… · ejemplo · supuesto») | R30; `video/kerberos-arcedo/narration.json:367`, `:370`, `:372` (`s10-01`); `storyboard.json:177` (`s10-p4`) |
-| Todos los equipos de `OU=Puestos` comparten la contraseña del administrador local de la imagen de instalación | Pregunta 5 | Supuesto rotulado | R30; `video/kerberos-arcedo/narration.json:464`, `:467`, `:469` (`s12-01`); `storyboard.json:210` (`s12-p5`) |
-| Windows LAPS con copia en AD en `OU=Puestos`, Protected Users para las `adm-*`, gMSA/dMSA para las `svc-*`, estación privilegiada, doble cambio de `krbtgt` | Las defensas de la lección (`src/data/opo/op5-m3.ts:238`–`243`, §7f) | Propuesta («Lo que sigue es una propuesta»; rótulo «propuesta, no hecho del canon») | R30; `video/kerberos-arcedo/narration.json:428` (`s11-03`); `storyboard.json:191` (`s11-defensas`) |
+| Dato | Estado |
+|---|---|
+| Ana entra a las 08:15 en un puesto de la VLAN 10 y abre una carpeta | Persona de ejercicio, de la lección (`src/data/opo/op5-m3.ts:29`); servidor de archivos «supuesto» |
+| Una aplicación interna sin nombre, que solo admite Kerberos, cambia anoche de cuenta de servicio y deja de admitir a la gente | Supuesto; no es NOM-APP ni `svc-nominas` |
+| DC1 y DC2 dejan de responder a las 11:00 | Supuesto |
+| Toda la red va diez minutos adelantada | Supuesto |
+| Cortafuegos que solo abre 88/UDP | Supuesto de otra red. Las filas del cortafuegos del Consorcio y del `KRB_AP_REQ` reenviado ya no valen |
+
+### `video/defensas-arcedo` (op5m3)
+
+Reescrito el 2026-12-24 (R35). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Un puesto con un programa malicioso, ya desconectado | Supuesto, sin fecha, oficina ni nombre; no es el incidente de `op6s2` |
+| 40 puestos con la misma contraseña de administrador local | Supuesto |
+| El controlador exige el enlace de canal | Supuesto; no es la decisión de la Unidad en `op5s2` |
+| Una cuenta `adm-*` en Protected Users entra a las 08:00 y a las 12:10 le piden identificarse | Supuesto |
+| LAPS, estación privilegiada, Protected Users y cuentas administradas | Propuesta, rotulada |
 
 ### `video/nube-arcedo` (op5m4)
 
-Ningún hecho nuevo del Consorcio. Son de §7f: el dominio con DC1 y DC2, el árbol de OU, el umbral de 10 intentos del
-dominio y que hoy no hay inquilino ni correo en la nube (voz «Ojo, es un supuesto», `video/nube-arcedo/narration.json:34`, `s01-02`, y rótulo fijo).
-Las directivas de grupo se dicen de «un directorio así», no del Consorcio, con el rótulo «qué GPO tiene el Consorcio no
-está fijado» (`narration.json:52`, `s02-02`; `storyboard.json:50`; punto 121). El vídeo no nombra `SYNC1`, las 345
-cuentas, las cuentas de emergencia ni la categoría del servicio de `op5s1`.
+Reescrito el 2026-12-24 (R31). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| La Gerencia pide llevar el correo (y la ofimática, en pantalla) a la nube «sin que cambie nada para nadie» | Gancho; el encargo de `op5s1` (`src/data/opo/supuestos/op5s1.ts:96`) y la historia del jefe (`src/data/opo/sections.ts:128`) | Supuesto (voz y rótulo fijo «SUPUESTO · hoy el Consorcio no tiene inquilino…») | R31; `video/nube-arcedo/narration.json:28`, `:34` (`s01-01`, `s01-02`); `storyboard.json:36` (`s01-hook`) |
-| Portátiles nuevos unidos al inquilino del supuesto y no al dominio | Pregunta 1 | Supuesto (tag «… · supuesto · valor del fabricante: Microsoft», escenario «Supuesto:») | R31; `video/nube-arcedo/narration.json:94`, `:97`, `:99` (`s03-01`); `storyboard.json:69` (`s03-p1`) |
-| Inquilino con autenticación de paso a través (PTA) y bloqueo inteligente en su valor por defecto (10) frente a los 10 del dominio; respuesta «bajarlo a 5» | Pregunta 2. No es el diseño de `op5s1` (PHS, punto 123) y coincide con la lección, el dosier y §7f desde la corrección del punto 122 | Supuesto (tag y escenario); el 10 del dominio, dato del Consorcio | R31; `video/nube-arcedo/narration.json:197`, `:200`, `:202` (`s05-01`), `:222` (`s05-02`); `storyboard.json:103` (`s05-p2`) |
-| Una aplicación web «de otra empresa» en la que se entra con SAML desde la nube del supuesto | s06, ejemplo sin nombre | Supuesto (rótulo «aplicación de otra empresa · supuesto») | R31; `video/nube-arcedo/narration.json:234` (`s06-01`); `storyboard.json:117` (`s06-saml`) |
-| IdP de una aplicación SAML que cambia de clave; app móvil con PKCE y un programa malicioso; aplicación con OpenID Connect cuyo correo se reasigna | Preguntas 3, 4 y 5 | Otra organización, no el Consorcio (tag y escenario) | R31; `video/nube-arcedo/narration.json:276`, `:281` (`s07-01`), `:367`, `:372` (`s09-01`), `:428`, `:433` (`s11-01`) |
+| Dato | Estado |
+|---|---|
+| La Gerencia pide el correo en la nube con la contraseña de siempre | Supuesto |
+| Cuatro portátiles unidos al inquilino, y una GPO que no les llega | Supuesto |
+| Alguien prueba claves de noche contra el correo de una persona sin nombre, con PHS y luego con PTA | Supuesto. 10 fallos y 15 min sí son del dominio del Consorcio |
+| Umbral 5 y duración 20 min en Entra ID | Respuesta de ejercicio con PTA. `op5s1` diseña PHS (punto 123): no es una decisión del Consorcio |
+
+### `video/federacion-arcedo` (op5m4)
+
+Reescrito el 2026-12-24 (R37). Ningún hecho nuevo del Consorcio. Lo que no se marca como hecho es ejemplo o supuesto.
+
+| Dato | Estado |
+|---|---|
+| Una persona deja el Consorcio y el lunes entra en una plataforma de cursos; después salen otras dos | Supuesto, personas sin nombre |
+| Plataforma de cursos con SAML y SCIM, que quiere apuntar cursos en un calendario | Supuesto, sin marca ni nombre |
+| Web de encuestas donde alguien se registró con otra contraseña | Supuesto |
+| App móvil con PKCE; correo que pasa a una persona nueva | Otra organización |
 
 ### `video/mfa-arcedo` (op5m5)
 
-Ningún hecho nuevo del Consorcio: el teletrabajo con «contraseña del dominio + segundo factor en otro dispositivo», sin
-decir de qué tipo (§7e; `video/mfa-arcedo/narration.json:24`, `s01-01`; `storyboard.json:28`), `GG-Nominas` en `DL-NOM-Lectura`
-rotulado «parecido a RBAC» (`narration.json:145`, `s04-05`) y el rótulo fijo «supuesto · el Consorcio no tiene hoy
-inquilino…» del capítulo 3 (`narration.json:206`, `s06-01`; `storyboard.json:106`). La página falsa del gancho es imagen rotulada «no es el
-Consorcio» y no se lista.
+Ampliado el 2026-12-24 (R32). Ningún hecho nuevo del Consorcio: el teletrabajo con contraseña del dominio y segundo factor
+en otro dispositivo, sin decir de qué tipo (§7e), `GG-Nominas` rotulado «parecido a RBAC», las longitudes 12 y 15 y el
+rótulo fijo «supuesto · el Consorcio no tiene hoy inquilino…». Los segmentos se citan por su id.
 
-| Dato | Qué es | Estado en el vídeo | Fuente |
-|---|---|---|---|
-| Un servicio que quiere AAL2 con dos autenticadores de un solo factor | Pregunta 1, sin dueño (la ficha no la apunta) | Supuesto o ejemplo rotulado («pregunta tipo test · ejemplo») | `video/mfa-arcedo/narration.json:78`, `:81`, `:83` (`s03-01`) |
-| Roles «Prepara» y «Aprueba» de la aplicación de nóminas, excluyentes por separación estática que no se toca; rol nuevo «Revisión» con el permiso de aprobar asignado directamente, sin herencia | Pregunta 2. La lección ya plantea la separación en nóminas como supuesto (`src/data/opo/op5-m5.ts:250`); los nombres de rol son nuevos y ninguno es del canon (punto 131) | Supuesto rotulado (tag «… · supuesto», escenario «Supuesto:», voz «Un supuesto en nóminas») | R32; `video/mfa-arcedo/narration.json:163`, `:166`, `:168` (`s05-01`); `storyboard.json:92` (`s05-p2`) |
-| Directiva activa de Entra ID que exige MFA resistente al *phishing* al «grupo de administración»; un técnico entra en el grupo con la sesión abierta | Pregunta 3. En `op5s1` la directiva va a los «roles de administración» (punto 123) | Supuesto, valor del fabricante: Microsoft (tag y escenario «Supuesto en Entra ID:») | R32; `video/mfa-arcedo/narration.json:242`, `:245`, `:247` (`s07-01`); `storyboard.json:124` (`s07-p3`) |
+| Dato | Estado en el vídeo | Fuente |
+|---|---|---|
+| La página falsa del correo y el uso inmediato de la contraseña y el código | Ejemplo, «no ha pasado en el Consorcio» | `s01-01`, `s04-01` |
+| Un móvil con el reloj cuatro minutos atrasado | Ejemplo, sin dueño | `s06-01` |
+| Roles «Prepara», «Aprueba» y «Revisión» en nóminas | Supuesto (punto 131) | `s09-01` |
+| Directiva de Entra ID sobre el grupo de administración y un técnico con la sesión abierta | Supuesto, valor del fabricante: Microsoft (punto 123) | `s11-01` |
 
 Todos estos datos son provisionales hasta que se congele cada guion. Al congelarlo, los que queden como hecho del
 Consorcio pasan a las tablas de §2 a §6, con su cita, y se borran de aquí.
@@ -1144,13 +1225,13 @@ Abiertos a 2026-11-27. Donde hay un arreglo propuesto, va como propuesta: ningun
    - **Dos más (R17, 2026-11-28).** Qué dirección de origen ven WEB1 y WEB2: las piezas solo lo dicen de SEDE1 y SEDE2 (`src/data/opo/op4-m3.ts:107`), aunque el ADC también termina TLS para `www` y manda HTTP al 80; por eso `video/capa4-arcedo` nombra la sede y no la web en su nota de s06. Y el peso de WEB1 y WEB2, que nadie fija (el de SEDE1 y SEDE2 es 1).
 45. **Una empresa contratada más.** `op4s2` añade una empresa de mantenimiento del CPD, por contrato y sin nombre, cuyos trabajos no pasan por el registro de cambios (`src/data/opo/supuestos/op4s2.ts:237`, `src/data/opo/supuestos/op4s2.ts:373`). No está entre las de §7b (punto 22) y sigue sin saberse si alguna es la misma.
 46. **El ADC no usa VRRP.** La pareja anuncia la VIP con la MAC propia de cada ADC (`src/data/opo/supuestos/op4s2.ts:125`), no con una MAC virtual `00-00-5E-00-01-{VRID}` como VRRP (§6, punto 26). Es coherente con «el protocolo de alta disponibilidad de su fabricante», pero un guion no debe dibujar la pareja como un grupo VRRP.
-   - `video/nueves-arcedo` y `video/salud-arcedo` la dibujan sin MAC virtual ni grupo VRRP, y `nueves` sin testigo propio (R16, R19).
+   - `video/salud-arcedo` la dibuja sin MAC virtual ni grupo VRRP (R19). `video/latido-arcedo` solo la nombra y no le atribuye testigo ni votos (R44).
 47. **Cronología y personas.** `op4s2` fija una semana de lunes a jueves con horas al segundo, sin fecha (punto 20), y personas sin nombre, «el técnico de guardia» y «la guardia» (`src/data/opo/supuestos/op4s2.ts:99`, `src/data/opo/supuestos/op4s2.ts:234`); `op4s1`, un martes de parcheo con «el técnico de guardia» (`src/data/opo/supuestos/op4s1.ts:245`). Nadie tiene nombre, como pide §7. La guardia es compatible con `op6s2`, donde a las 05:10 no había nadie de guardia (`src/data/opo/supuestos/op6s2.ts:64`): en op4 la guardia aparece de mañana (martes de 07:00 a 08:22, jueves a las 07:40, 08:18 y 09:30), y ninguna pieza dice que cubra la madrugada.
 48. **Direcciones de documentación en el bloque op4.** §3 y el punto 13 decían que ninguna lección usa direcciones concretas de `192.0.2.0/24` ni de `198.51.100.0/24`. Ahora las usan, como datos de ejercicio y sin dueño en el Consorcio: `192.0.2.43` (ciudadano de ejemplo, `src/data/opo/op4-m3.ts:61`, `src/data/opo/op4-m5.ts:181`), `198.51.100.200` (dirección inventada por un cliente en `X-Forwarded-For`, `src/data/opo/op4-m3.ts:112`) y, en `op4s2`, `192.0.2.41`, `.77`, `.130`, `.200`, `198.51.100.120` (un ayuntamiento) y `198.51.100.140` (el portátil de pruebas en una línea móvil) (`src/data/opo/supuestos/op4s2.ts:92`–`97`, `src/data/opo/supuestos/op4s2.ts:174`). Ninguna choca con `198.51.100.53`, `.54` ni `.77` (§7b, §7c).
 
 Añadidos el 2026-11-28 con las fichas de los cinco vídeos de op4 (R16–R20) y la pasada de coherencia. Abiertos.
 
-88. **El corte del latido: «imagina» en la lección, hecho en el supuesto.** `op4m1` plantea el corte del cable del latido como «imagina» (`src/data/opo/op4-m1.ts:227`) y `op4s2` lo convierte en hecho (248 s con dos activos, panel P3, causa sin confirmar; §7d). `video/nueves-arcedo` se queda con el «imagina», sin cifras ni horas (`video/nueves-arcedo/storyboard.json` `s10-latido`), mientras que `video/capa7-arcedo` usa el «sesión no encontrada» de la prueba del jueves de ese mismo `op4s2`. No chocan, porque `nueves` no dice que no haya pasado; si se quiere enlazar, bastaría un rótulo en s10 («pasó una madrugada: ver el supuesto 2 del bloque») (R16, pasada de coherencia).
+88. **El corte del latido: «imagina» en la lección, hecho en el supuesto.** `op4m1` plantea el corte del cable del latido como «imagina» (`src/data/opo/op4-m1.ts:227`) y `op4s2` lo convierte en hecho (248 s con dos activos, panel P3, causa sin confirmar; §7d). Desde el 2026-12-24 `video/nueves-arcedo` ya no habla del latido, y `video/latido-arcedo` cuenta el corte en un hospital de ejemplo, no en el Consorcio (R16, R44). `video/capa7-arcedo` usa el «sesión no encontrada» de la prueba del jueves de ese mismo `op4s2`. No chocan.
 89. **La sede y la sesión compartida.** La lección dice que la sede, «como el Consorcio hoy», sigue con la *cookie* mientras la aplicación guarde la sesión en memoria (`src/data/opo/op4-m3.ts:214`, `:235`); `video/capa7-arcedo` rotula «la sede del Consorcio hoy no la tiene». Ninguna pieza dice si hay plan de tenerla. El mismo vídeo dibuja un ayuntamiento tras un NAT cayendo en SEDE1 solo como ilustración de la persistencia por IP de origen, que el Consorcio no usa (la lección dice «en SEDE1 o en SEDE2», `src/data/opo/op4-m3.ts:182`): no es un hecho (R18).
 
 ### Bloque op2 (infraestructuras de comunicaciones)
@@ -1256,3 +1337,50 @@ Añadidos el 2026-12-02 con la ampliación de `video/ldap-arcedo` (R28). Abierto
 
 149. **Qué hacen DC1 y DC2 con un bind anónimo o no autenticado.** No lo dice ninguna fuente (ni el dosier de Microsoft ni §7f); la lección solo da lo que pide la RFC 4513 a cualquier servidor (`src/data/opo/op5-m1.ts:178`, `:179`). `video/ldap-arcedo` lo cuenta con un servidor genérico (`video/ldap-arcedo/storyboard.json:182`, `s10-sesion`) y pone las preguntas 4 y 5 en otra organización (R28).
 150. **Corregido en el PR 165 (2026-12-02). Errata: falta el carácter nulo entre los escapes del DN.** La lección (`src/data/opo/op5-m1.ts:90`) y la tarjeta `fco505` (`src/data/opo/op5-cards.ts:13`) dan la lista de lo que hay que escapar en un DN sin el carácter nulo, que la RFC 4514 §2.4 incluye (`docs/superpowers/sources/2026-11-29-op5-fuentes.md:179`); la tarjeta sí lo pone en la del filtro. `video/ldap-arcedo` lo enseña en pantalla (`video/ldap-arcedo/storyboard.json:83`, `s04-escape`). Propuesta: añadir «y el carácter nulo» en los dos sitios (R28).
+
+Añadidos el 2026-12-24 al reescribir `video/dominio-arcedo`, `video/directivas-arcedo` y `video/mfa-arcedo` (R29, R34, R32). Abiertos.
+
+151. **Citas de los puntos 123 a 133 a estos vídeos.** Las líneas y los segmentos de `dominio-arcedo` y `mfa-arcedo` que citan son de los guiones del 2026-11-29. Del punto 125 ya no existe la pregunta del socio que vuelve (queda explicado en `s04-07`), y el escenario de DC1 dice ahora que a DC2 le quedan RID. Del 132, `directivas-arcedo` cambia el «bono» del museo por un colegio de excursión.
+152. **Posible errata: la contraseña antigua que bloquea la cuenta.** Microsoft documenta (cc780271, Windows Server 2003 con SP1, «Password history check (N-2)») que un intento con una de las dos últimas contraseñas del historial no aumenta `badPwdCount`, ni con NTLM ni con Kerberos. `op5s2` monta todo su caso sobre una contraseña recién cambiada que bloquea a `svc-nominas`, y la citan `src/data/opo/op5-m2.ts:121` y `src/data/opo/op5-m5.ts:101`. Falta comprobarlo en documentación de versiones actuales y para el bind LDAP. `directivas-arcedo` lo evita con una contraseña «mal guardada» (R34).
+
+Añadidos el 2026-12-24 al reescribir el resto de guiones pendientes (R08 a R43). Abiertos, salvo que se diga otra cosa. Nada de esto se
+ha tocado en `src/`.
+
+153. **Citas de los puntos anteriores a guiones que ya no existen.** Las escenas, los segmentos y las líneas de `remoto`, `sdwan`,
+     `mpls-sara`, `proxy`, `gestion`, `salud`, `ens`, `medidas`, `gobierno`, `firma`, `ldap`, `kerberos` y `nube` (`-arcedo`) que citan
+     los puntos 1 a 150 son de los guiones anteriores al 2026-12-24. Cambia esto:
+     - **41:** `salud-arcedo` cita los 30 minutos solo para el grupo `registro`; en la sede dice que no hay un límite fijado.
+     - **64:** `gobierno-arcedo` ya no menciona el comité ni la auditoría de la sede. `responsables-arcedo` enseña una política de ejemplo.
+     - **67 y 68:** pasan a `responsables-arcedo`. **70:** se cierra, el informe ya no sale. **69:** sigue abierto.
+     - **73, 147 y 148:** `mp.if.6` y `mp.com.4` ya no entran en ninguna pregunta de `medidas-arcedo`. **74:** sigue abierto.
+     - **85:** sigue abierto; la voz habla de «la dirección de ese archivo» sin darla. **86:** pasa a `acceso-red-arcedo`.
+     - **122 y 123:** el caso de PTA está ahora en `nube-arcedo`, como supuesto; `op5s1` sigue diseñando PHS.
+     - **124:** afecta al DN de la segunda Ana Ruiz en `ldap-arcedo`, ya no al de Marta Gil.
+     - **129:** no se aplica; el cortafuegos de `kerberos-arcedo` es de otra red. **130:** resuelto en el vídeo, `defensas-arcedo`
+       rotula solo LDAPS 636.
+     - **132:** ya no están la llave maestra de `kerberos-arcedo` ni la del aparcacoches de `nube-arcedo`.
+     - **144:** no afecta; `proxy-arcedo` no dice si el proxy pide credenciales.
+154. **Posible errata: «sin Kerberos» en Entra ID.** `src/data/opo/op5-m4.ts:20`, `:70`, `:417` y `src/data/opo/op5-cards.ts:95`.
+     Microsoft documenta Microsoft Entra Kerberos, con Entra ID como centro de distribución de claves
+     (`learn.microsoft.com/en-us/entra/identity/authentication/kerberos`, abierta el 2026-12-24). Conviene releer `:54`, `:85` y `:440` (R31).
+155. **Posible errata: quién elige el camino en SD-WAN.** `src/data/opo/op1-cards.ts:156` dice que el controlador; la lección `op2m4`
+     (`:77`, `:100`) dice que el Edge, y que el controlador gestiona la superposición (R09).
+156. **Hueco de `op2m5`, y de él depende una pregunta: usar un servicio de la Red SARA pide un acuerdo previo.** NTI §IV.3.1 y §II.4.3.
+     La pregunta 4 de `capa2-sara-arcedo` lo usa. Texto propuesto en R38.
+157. **Hueco de `op2m5`, y de él depende una pregunta: la VPN MPLS no cifra.** RFC 4364 §1.6 y §13.1. La pregunta 4 de
+     `mpls-sara-arcedo` lo usa. Texto propuesto en R10.
+158. **Hueco de `op2m3`: op.acc.6 R8 y R9.** `src/data/opo/op2-m3.ts:157` dice que las fuentes solo dan el nombre de R8, y `:409` ya
+     explica qué exige. Texto propuesto en R08.
+159. **`op2m3` y la VPN del personal.** `src/data/opo/op2-m3.ts:65` y `:120` tratan como decisiones del supuesto lo que §7e recoge como
+     diseño del Consorcio (R08). Aparte, `fco222` (`src/data/opo/op2-cards.ts:31`) da un saludo «cada 120 s» que la q4 matiza.
+160. **Huecos de `op6m1`: arts. 13.5 y 11.3.** Falta que la responsabilidad última sigue en la entidad pública y que la política detalla
+     cómo se coordinan los responsables. Texto propuesto en R42.
+161. **`op4s1` y el drenaje.** `src/data/opo/supuestos/op4s1.ts:230` dice que en `drain` no entran sesiones nuevas; la lección `op4m4`
+     admite las que traen persistencia. Propuesto: «no recibe usuarios nuevos». Y en `:243`, HAProxy 3.4 no espera dos aciertos al
+     salir de `maint` si no se le configura; bastaría con decir que el ADC del Consorcio lo está (R19).
+162. **Mejoras menores de lecciones.** `src/data/opo/op3-m6.ts:99`: los reintentos de un inform son limitados (R33).
+     `src/data/opo/op5-m3.ts:103`: los Windows actuales prueban antes por TCP, así que el error 52 se ve poco; y la lección no define el
+     pass-the-hash, que `defensas-arcedo` sí explica (R30, R35).
+163. **Sin fijar, y ningún guion lo afirma:** qué usuario recibe una segunda persona con el mismo nombre y apellido (R28); si DIST1 manda
+     sus registros por UDP 514 o por TLS (R40); si hay una herramienta que guarde el historial de direcciones (R41); el límite de horas
+     sin registro electrónico (R42).

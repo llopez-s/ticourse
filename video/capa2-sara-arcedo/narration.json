@@ -1,0 +1,424 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "fixed": "glitch",
+    "storm": "alarm",
+    "request": "mail",
+    "tunnels": "lock",
+    "connected": "ding"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {two}Un ayuntamiento abre su segundo centro de datos. Tiene que mudar allí un servidor, y además necesita consultar datos de otra administración.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Son dos encargos, y cada uno pide unir redes de una forma distinta. {promise}Vas a ver cuándo compartir la red local entre dos centros y qué riesgo trae. Y después, cómo se entra en la Red SARA.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-mudanza",
+      "text": "<clear> {l3}Empezamos por el servidor. Lo más sencillo es que cada centro tenga su propia red, y que el operador lleve los paquetes de una a otra. Eso es una VPN de capa tres.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-mudanza",
+      "text": "<steady> {move}Al mudarse, el servidor recibe una dirección del centro nuevo. Se cambia en el DNS, y quien lo busca por su nombre lo encuentra allí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-mudanza",
+      "text": "<serious> {fixed}Aquí hay una pega. Un programa antiguo lleva la dirección del servidor escrita dentro, y ya nadie puede cambiarla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-mudanza",
+      "text": "<thoughtful> {l2}El servidor tiene que conservar su dirección, aunque el resto de su red se quede donde está. Para eso, los dos centros han de compartir la misma red local. Es lo que da una VPN de capa dos.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Capa 3 une redes distintas. Capa 2 extiende la misma",
+        "at": "l2",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-mudanza",
+      "text": "<warm> {same}Con ella, el servidor se muda y sigue en su red de siempre, como si no se hubiera movido del edificio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-mudanza",
+      "text": "<engaging> {gw}Lo que no se muda es la puerta de enlace, el encaminador por el que esa red sale hacia las demás. Solo hay una, y sigue en el centro viejo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}El servidor ya está en el centro nuevo. En ese mismo edificio hay un puesto, pero de otra red. ¿Por dónde va lo que el servidor le envía?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "Dos centros comparten una red local. Un servidor de esa red está en el nuevo, y su única puerta de enlace, en el viejo. En el nuevo hay un puesto de otra red.",
+        "q": "¿Por dónde va lo que el servidor envía a ese puesto?",
+        "options": [
+          "Directo, porque los dos están en el mismo edificio",
+          "Por Internet, porque son redes distintas",
+          "Al centro viejo, y de allí vuelve al nuevo",
+          "A ningún sitio: al mudarse perdió la puerta de enlace"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Para salir de su red pasa por la puerta de enlace, y la única está en el centro viejo",
+        "trapWhy": "Comparten edificio, pero no red: entre redes distintas hay que pasar por ella",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}Va al centro viejo y vuelve. Para llegar a otra red tiene que pasar por la puerta de enlace, y está allí.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}Compartir edificio no basta. Y si se corta la línea entre los centros, los dos equipos dejan de verse. {rule-a}Al extender una red, mira dónde se queda su puerta de enlace.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "La red se extiende. Su puerta de enlace no se mueve",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-precio",
+      "text": "<clear> {vpls}¿Cómo consigue el operador que dos centros parezcan una sola red local? Una forma es VPLS. Toda su red se comporta como un conmutador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-precio",
+      "text": "<steady> {learn}Aprende igual que él. Cuando un equipo envía algo, apunta de qué centro viene y su dirección MAC, la de su tarjeta de red. {flood}Y si no sabe dónde está el destino, lo envía a todos los demás centros.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-precio",
+      "text": "<warm> {speaker}Además, hay mensajes que van para todos, las difusiones. Es como poner la misma megafonía en los dos edificios. Lo que se avisa en uno suena en el otro.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-precio",
+      "text": "<serious> {storm}Y las averías también. Si alguien conecta mal un cable y forma un bucle, los avisos dan vueltas sin parar. El ruido llega a los dos centros.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-precio",
+      "text": "<engaging> {evpn}La otra forma es EVPN. Los equipos del operador se cuentan por BGP qué direcciones MAC tiene cada uno en su lado. Así las conocen antes de que llegue tráfico del otro centro.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "VPLS aprende las MAC del tráfico. EVPN, por BGP",
+        "at": "evpn",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-precio",
+      "text": "<thoughtful> {dual}Con EVPN, un centro puede conectarse a dos equipos del operador, y trabajan los dos a la vez. Eso da margen si uno se avería.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-07",
+      "scene": "s04-precio",
+      "text": "<firm> {plan}Pero la megafonía sigue siendo común. Si compartes red solo por aquel programa antiguo, busca con qué sustituirlo. Y pon fecha para volver a separar los dos centros.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-sara",
+      "text": "<clear> {second}Segundo encargo. Para un trámite hace falta un dato que ya tiene un ministerio. La idea es consultarlo, en vez de pedirle otro papel a quien hace el trámite.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-sara",
+      "text": "<thoughtful> {own}La red entre los dos centros no sirve para esto, porque solo une lo que es del ayuntamiento.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-sara",
+      "text": "<engaging> {sara}Para hablar unas administraciones con otras está la Red SARA. Conecta las redes de las administraciones españolas, {europe}y también llega a las instituciones europeas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-sara",
+      "text": "<steady> {art13}¿Dónde está escrito? En el artículo trece del Esquema Nacional de Interoperabilidad, el Real Decreto cuatro de dos mil diez. Dice que se use de forma preferente.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Red SARA: artículo 13 del Real Decreto 4/2010",
+        "at": "art13",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-sara",
+      "text": "<calm> {old}Si copias de un informe viejo, puede que cite la Ley once de dos mil siete. Cámbialo, porque esa ley está derogada.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-pedir",
+      "text": "<clear> {who}La conexión, ¿a quién se le pide? Parece cosa del operador, y seguramente ponga la línea. Pero no es quien te da acceso.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-pedir",
+      "text": "<steady> {pas}Un ayuntamiento entra a través de su comunidad autónoma, que es proveedora de acceso, igual que los ministerios. {request}A ella se dirige la solicitud, y se comunica también al soporte de la propia Red SARA.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Entidad local: la conexión se pide a su comunidad",
+        "at": "request",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-pedir",
+      "text": "<thoughtful> {ask}Cómo llega el ayuntamiento hasta allí depende de lo que tenga montado la comunidad. Así que pregunta qué línea pide, qué equipo hay que poner y a quién se llama si falla.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-pedir",
+      "text": "<warm> {cons}¿Y el Consorcio de Arcedo, el de los otros vídeos? Si se tratara como entidad local, haría lo mismo. Se lo pediría a su comunidad.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p2",
+      "text": "<curious> {q2}Antes de conectarse, alguien repasa las direcciones. El ayuntamiento y otro organismo usan por dentro las mismas. Van a tener que hablarse, y nadie traduce direcciones por el camino. ¿Se pueden quedar como están?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "Dos organismos usan por dentro las mismas direcciones privadas. Van a hablar entre sí por la Red SARA, y en el camino no se traducen direcciones.",
+        "q": "¿Pueden seguir los dos con esas direcciones?",
+        "options": [
+          "No: hay que seguir el plan común, que evita repetirlas",
+          "Sí: al ser privadas, no salen de cada organismo",
+          "Sí: el operador las distingue por la línea de cada uno",
+          "No: los dos tienen que pasar a direcciones públicas"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Van a compartir red: una dirección repetida no dice a cuál de los dos vas",
+        "trapWhy": "Que sean privadas las deja fuera de Internet, no de una red que comparten los dos",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p2",
+      "text": "<confident> {ok-2}No. Hay un plan de direcciones común para la Administración, y sirve justo para que no se repitan.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p2",
+      "text": "<firm> {trap-2}Que sean privadas quiere decir que no van por Internet. Pero aquí los dos comparten red, y una dirección repetida no dice a cuál de los dos vas. {rule-b}Revisa las tuyas antes de pedir la conexión.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "El plan de direccionamiento evita direcciones repetidas",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-area",
+      "text": "<clear> {area}La comunidad tiene su propia entrada a la Red SARA, el área de conexión. Es una zona protegida entre dos barreras. Una da a la Red SARA, y la otra, a la red de la comunidad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-area",
+      "text": "<steady> {tunnels}De esa entrada a las demás de la Red SARA, todo va en túneles cifrados. Y eso aunque la línea sea de un operador.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-area",
+      "text": "<cheerful> {connected}Un tiempo después, la comunidad avisa. La conexión del ayuntamiento está activa. Falta comprobarlo, y sirve el portal de la Red SARA, una web con su catálogo de servicios.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p3",
+      "text": "<intrigued> {q3}Esa noche, un técnico intenta abrir desde su casa el portal de la Red SARA. No está en la VPN del ayuntamiento, y la página no carga. ¿Qué puede concluir?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "La comunidad avisa de que la conexión a la Red SARA está activa. Desde su casa, por Internet y sin VPN, un técnico no consigue abrir www.redsara.es.",
+        "q": "¿Qué puede concluir sobre la conexión del ayuntamiento?",
+        "options": [
+          "Que está caída, y hay que avisar a la comunidad",
+          "Que falta firmar el acuerdo para ver el portal",
+          "Que el ayuntamiento tiene direcciones repetidas",
+          "Nada: ese portal solo se abre desde la Red SARA"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "El portal es accesible desde la Red SARA, no desde Internet: la prueba no sirve",
+        "trapWhy": "Desde casa no se abriría ni con la conexión del ayuntamiento en perfecto estado",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p3",
+      "text": "<confident> {ok-3}Nada, porque ese portal solo se abre desde dentro de la Red SARA. Y su casa está fuera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p3",
+      "text": "<firm> {trap-3}Dar la conexión por caída sería precipitado. Desde allí tampoco se abriría funcionando todo. {rule-c}Hay que repetir la prueba desde un puesto del ayuntamiento.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "www.redsara.es solo se abre desde la Red SARA",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-catalogo",
+      "text": "<warm> {portal}Por la mañana, desde un puesto del ayuntamiento, el portal se abre a la primera. La conexión funciona.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-catalogo",
+      "text": "<steady> {catalog}Allí está el catálogo, con los servicios que unas administraciones prestan a otras. Cualquier organismo conectado puede pedir el que necesite.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-catalogo",
+      "text": "<engaging> {find}Y aparece la consulta que hacía falta, la del ministerio. Es buen momento para apuntar los datos técnicos y a quién se llama si deja de responder.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-p4",
+      "text": "<intrigued> {q4}Hay conexión, y la consulta está en el catálogo. Parece que solo queda usarla. ¿O falta algo antes?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Infraestructuras",
+        "scenario": "Un ayuntamiento ya conectado a la Red SARA quiere usar en sus trámites una consulta de datos que presta un ministerio y que está en el catálogo.",
+        "q": "Según la NTI de requisitos de conexión, ¿qué hace falta antes de usarlo?",
+        "options": [
+          "Una línea directa con el ministerio que lo presta",
+          "Un acuerdo previo con el ministerio que lo presta",
+          "Nada: estar conectado ya permite usar el catálogo",
+          "Que el ayuntamiento pase a ser Proveedor de Acceso"
+        ],
+        "answer": 1,
+        "trap": 2,
+        "why": "La NTI pide acuerdo previo con quien lo presta, y comunicarlo al Centro de Soporte",
+        "trapWhy": "Estar conectado permite solicitar el servicio, no usarlo sin acuerdo",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-p4",
+      "text": "<confident> {ok-4}La norma de conexión pide un acuerdo previo con el ministerio que presta el servicio. Y hay que comunicarlo al soporte de la red.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-p4",
+      "text": "<firm> {trap-4}Estar conectado te permite pedirlo, no usarlo sin más. {rule-d}Tienes el camino, y te falta el permiso. Ese acuerdo se puede ir hablando mientras se tramita la conexión.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Infraestructuras",
+        "text": "Conectarse no basta: hace falta un acuerdo previo",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s12-01",
+      "scene": "s12-cierre",
+      "text": "<cheerful> {recap}Encargos resueltos. {rule-1}El servidor se mudó con su dirección, porque un programa no dejaba otra salida.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-02",
+      "scene": "s12-cierre",
+      "text": "<clear> {rule-2}Mientras los dos centros compartan red, compartirán también las difusiones y los bucles. Y la puerta de enlace sigue en el viejo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-03",
+      "scene": "s12-cierre",
+      "text": "<steady> {rule-3}La conexión a la Red SARA se pidió a la comunidad autónoma, con las direcciones ya revisadas. {rule-4}Y la consulta se acordó con el ministerio.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s12-04",
+      "scene": "s12-cierre",
+      "text": "<engaging> {phrase}Antes de pedir nada, ten claro qué quieres unir, dos centros tuyos o dos administraciones. Cambia la red, y cambia a quién se la pides. {next}En la lección están las normas con su número, {endcard}y el cuestionario para comprobar lo que recuerdas.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

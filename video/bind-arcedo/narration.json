@@ -1,0 +1,388 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "plain": "alarm",
+    "starttls": "lock",
+    "welcome": "glitch",
+    "nobody": "error",
+    "recap": "ding"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {demo}Un proveedor trae a Arcedo una aplicación para reservar salas. Se entra con la cuenta de siempre, y en la demostración todo sale bien.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}Antes de aceptarla, vamos a probarla con un directorio de pruebas. {promise}Qué hace con tu contraseña, quién puede leerla y qué pasa si la dejas en blanco.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-dos",
+      "text": "<clear> {store}La aplicación no guarda tu contraseña, y hace bien. Le pregunta al directorio si es correcta, en LDAP, el idioma con el que se le consulta.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-dos",
+      "text": "<steady> {bind}Para hablar con él, primero hay que presentarse, con un nombre y una contraseña. A esa presentación se le llama bind.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-dos",
+      "text": "<thoughtful> {gap}Pero ahí no va el usuario que tú tecleas. Va tu nombre distinguido. El directorio guarda las fichas en cajones, y ese nombre es el camino hasta la tuya. Nadie se lo sabe de memoria.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-dos",
+      "text": "<engaging> {svc}Por eso la aplicación tiene una cuenta propia, la de consulta. Se presenta con ella, te busca por tu usuario y {found}recibe tu nombre distinguido.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-dos",
+      "text": "<warm> {second}Después se presenta otra vez, ahora con ese nombre y con la contraseña que has escrito. {yes}Si el directorio la da por buena, entras. Si no, te quedas en la puerta.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Bind de consulta, búsqueda y bind de la persona",
+        "at": "second",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-p1",
+      "text": "<intrigued> {q1}Otro programa se salta la búsqueda. Coge tu nombre, le pega detrás el camino del cajón de la sede y se presenta con eso. ¿A quién deja fuera, aunque su contraseña sea buena?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: sin buscar antes, una aplicación monta el DN con «CN=», el nombre tecleado y «,OU=Sede,OU=Personal,DC=ad,DC=arcedo,DC=example».",
+        "q": "¿Qué personas no pueden entrar aunque escriban bien su contraseña?",
+        "options": [
+          "Ninguna: si la contraseña es buena, el bind sale bien",
+          "Las que tienen su cuenta en OU=Oficinas",
+          "Las que tienen su cuenta en OU=Sede",
+          "Las que tienen un espacio dentro del nombre"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Su DN lleva OU=Oficinas, y el que monta la aplicación señala otro sitio",
+        "trapWhy": "La contraseña se comprueba con ese DN, y ese DN no es el suyo",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-p1",
+      "text": "<confident> {ok-1}A la gente de las oficinas. Sus fichas están en otro cajón, así que ese camino no lleva hasta ellas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-p1",
+      "text": "<firm> {trap-1}La contraseña puede ser perfecta, pero va con un nombre que no es el suyo. {rule-a}Por eso se busca primero. Si mañana cambian a alguien de cajón, la búsqueda lo sigue encontrando.",
+      "pauseAfterMs": 1200
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-canal",
+      "text": "<clear> {capture}Primera prueba. Entras con una cuenta de pruebas mientras una herramienta graba el tráfico. Luego buscas la contraseña en la grabación. {plain}Y ahí está, tal cual.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-canal",
+      "text": "<serious> {simple}Presentarse así, con nombre y contraseña, se llama bind simple. Y la contraseña viaja sin protección propia. No es solo la tuya. La de la cuenta de consulta va igual.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-canal",
+      "text": "<engaging> {starttls}Hay dos arreglos. El primero es StartTLS. Se entra por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que se pide es cifrar. Las contraseñas, después.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Primero el cifrado, después cualquier bind",
+        "at": "starttls",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-04",
+      "scene": "s04-canal",
+      "text": "<warm> {cafe}Es como decir en una cafetería que a partir de ahora habláis en clave. Esa frase la oye la mesa de al lado. Lo que viene después, ya no lo entiende.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-05",
+      "scene": "s04-canal",
+      "text": "<steady> {ldaps}El segundo es entrar por el seiscientos treinta y seis, cifrado desde el principio. {iana}Las normas de LDAP no lo describen, pero está en la lista oficial de puertos.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s04-06",
+      "scene": "s04-canal",
+      "text": "<thoughtful> {cert}En los dos casos hay que comprobar el certificado del servidor. Si la aplicación acepta cualquiera, puede acabar cifrando tu contraseña para un impostor.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-p2",
+      "text": "<curious> {q2}El proveedor lo cambia, y la aplicación ya pide cifrar. En los ajustes pone cifrar si está disponible. Un día, el directorio contesta que no puede. ¿Qué debería hacer la aplicación?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: la aplicación pide StartTLS en el 389 y el servidor responde protocolError, porque no admite TLS. Aún no ha enviado ningún bind.",
+        "q": "¿Qué debe hacer una aplicación que usa bind simple?",
+        "options": [
+          "Cortar y avisar, sin enviar ninguna contraseña",
+          "Seguir sin cifrar, porque el 389 admite el bind simple",
+          "Enviar el bind y volver a pedir StartTLS después",
+          "Seguir sin cifrar, pero solo con la cuenta de consulta"
+        ],
+        "answer": 0,
+        "trap": 1,
+        "why": "Sin TLS, el bind simple llevaría la contraseña en claro",
+        "trapWhy": "Que el puerto lo admita no evita que se pueda leer la contraseña",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-p2",
+      "text": "<confident> {ok-2}Cortar y avisar, sin mandar ninguna contraseña. Es peor regalarla que quedarse un rato sin reservar salas.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-p2",
+      "text": "<firm> {trap-2}Si siguiera sin cifrar, todo parecería ir bien, y nadie se enteraría. {rule-b}Así que la opción de cifrar solo si se puede no te vale. Pide que sea obligatorio.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Si StartTLS falla, no se envía el bind simple",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-vacia",
+      "text": "<clear> {blank}Segunda prueba. Escribes el usuario de una compañera, dejas la contraseña en blanco y le das a entrar. {welcome}La aplicación te saluda con su nombre.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-vacia",
+      "text": "<curious> {sent}¿Cómo puede ser? El directorio recibió un nombre distinguido y una contraseña vacía. {unauth}Eso tiene nombre propio, bind no autenticado, y este servidor contesta que sí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-vacia",
+      "text": "<thoughtful> {anon}Pero ese sí no quiere decir que seas ella. El directorio apunta el nombre en su registro y te trata como a un desconocido. La sesión, o sea, la conversación abierta, es anónima.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "DN y contraseña vacía: la sesión queda anónima",
+        "at": "anon",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s06-04",
+      "scene": "s06-vacia",
+      "text": "<steady> {same}Lo mismo que si no hubieras dado ni nombre ni contraseña, que es el bind anónimo de toda la vida. La norma pide que todo servidor sepa hacerlo, aunque se puede cerrar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-05",
+      "scene": "s06-vacia",
+      "text": "<serious> {fooled}El problema está en la aplicación. Solo miró que la respuesta fuera un sí, y dio por comprobada a una persona que nadie había comprobado.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s06-06",
+      "scene": "s06-vacia",
+      "text": "<firm> {client}Se arregla por los dos lados. La aplicación tiene que parar una contraseña vacía antes de enviarla. {server}Y el servidor, por defecto, debería rechazar un nombre que llega sin contraseña.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-p3",
+      "text": "<intrigued> {q3}El proveedor asegura que lo de la casilla en blanco está arreglado. Te deja hacer un intento, solo uno. ¿Con cuál lo compruebas?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Identidad",
+        "scenario": "Supuesto: la aplicación dejaba entrar con la contraseña en blanco. El proveedor dice que ya no, y solo puedes hacer un intento.",
+        "q": "¿Qué intento comprueba el arreglo?",
+        "options": [
+          "Usuario real y contraseña equivocada: debe dar error",
+          "Usuario real y su contraseña buena: debe entrar",
+          "Usuario inventado y contraseña vacía: debe dar error",
+          "Usuario real y contraseña vacía: debe dar error"
+        ],
+        "answer": 3,
+        "trap": 2,
+        "why": "Es justo lo que fallaba: antes entraba y ahora tiene que dar error",
+        "trapWhy": "Sin ficha no hay segundo bind: ese intento ya daba error antes",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-p3",
+      "text": "<confident> {ok-3}Con un usuario que exista y la contraseña vacía. Eso es lo que antes colaba, y ahora tiene que dar error.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-p3",
+      "text": "<firm> {trap-3}Con un usuario inventado también da error, pero ya lo daba antes. Si no hay ficha, no hay segundo bind. {rule-c}Que ya no se entra con la casilla en blanco solo se ve con un usuario que exista.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "La aplicación rechaza la contraseña vacía antes del bind",
+        "at": "rule-c",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-sesion",
+      "text": "<clear> {first}Tercera prueba, dos personas seguidas. La primera entra sin problemas. {nobody}A la segunda, la aplicación le dice que no existe.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-sesion",
+      "text": "<engaging> {one}La explicación está otra vez en la sesión. En cada momento, esa conversación con el directorio tiene una sola identidad.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-sesion",
+      "text": "<warm> {tv}Como la tele de casa, con un perfil para cada uno. Alguien pone el suyo, y el tuyo deja de contar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-04",
+      "scene": "s08-sesion",
+      "text": "<steady> {replace}Con el bind pasa igual. El de la primera persona sustituyó al de la cuenta de consulta. Y en este directorio, una persona no tiene permiso para buscar a otras.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Un bind nuevo sustituye al anterior, no se suma",
+        "at": "replace",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s08-05",
+      "scene": "s08-sesion",
+      "text": "<thoughtful> {again}Así que, antes de cada búsqueda, la aplicación tiene que volver a presentarse con su cuenta. O usar dos sesiones, una para buscar y otra para comprobar contraseñas.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s08-06",
+      "scene": "s08-sesion",
+      "text": "<calm> {unbind}Y cuando termina, se despide con otra operación, unbind. Suena a deshacer el último bind, pero lo que hace es cerrar la sesión entera.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-p4",
+      "text": "<curious> {q4}Repites las pruebas con más gente, y hay una persona, Ana, que no puede entrar. En el registro, la cuenta de consulta se presenta bien, la búsqueda trae una ficha y el segundo bind se rechaza. ¿Dónde miras primero?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo",
+        "objective": "Identidad",
+        "scenario": "Ejemplo de registro: 1) bind de la cuenta de consulta, success; 2) búsqueda, una entrada, Ana Ruiz; 3) bind con el DN de Ana, invalidCredentials.",
+        "q": "¿Dónde hay que mirar primero?",
+        "options": [
+          "En la contraseña de la cuenta de consulta",
+          "En la base de la búsqueda, que no llega hasta Ana",
+          "En las credenciales de Ana, que no se aceptan",
+          "En el filtro, que encaja con varias personas"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Los pasos 1 y 2 han ido bien; lo rechazado es el bind de Ana",
+        "trapWhy": "Esa cuenta entró en el paso 1, y con ella se encontró a Ana en el 2",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-p4",
+      "text": "<confident> {ok-4}En las credenciales de Ana. Todo lo anterior ha ido bien, y lo único que el directorio rechaza es su bind.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-p4",
+      "text": "<firm> {trap-4}La cuenta de consulta funciona, porque con ella se encontró a Ana. {rule-d}Además, si fallara esa cuenta, no entraría nadie, y aquí solo falla Ana.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Identidad",
+        "text": "Si falla el bind de consulta, no entra nadie",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-cierre",
+      "text": "<cheerful> {recap}Con los tres fallos corregidos, la aplicación se acepta. {rule-1}Se presenta con su cuenta, busca a la persona y se presenta otra vez con la contraseña tecleada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-cierre",
+      "text": "<clear> {rule-2}Cifra antes de enviar ninguna contraseña y, si no puede, corta. {rule-3}Una contraseña vacía no demuestra quién eres, aunque el directorio conteste que sí.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-cierre",
+      "text": "<steady> {rule-4}Y cada bind sustituye al anterior, así que para volver a buscar hay que presentarse de nuevo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s10-04",
+      "scene": "s10-cierre",
+      "text": "<engaging> {phrase}Una demostración enseña lo que funciona. Antes de aceptar una aplicación, prueba también lo que no te enseñan. {next}Y para repasar todo esto, {endcard}tienes el cuestionario de la lección.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

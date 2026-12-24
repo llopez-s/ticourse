@@ -1,61 +1,99 @@
 {
-  "title": "SD-WAN: encima, debajo y quién manda",
+  "title": "SD-WAN: la videollamada que se corta, dos líneas y quién decide el camino",
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "targetTotalSec": 296,
+  "targetTotalSec": 549,
   "chapters": [
     {
       "n": 1,
-      "title": "Encima y debajo"
+      "title": "Una línea sufre y la otra espera"
     },
     {
       "n": 2,
-      "title": "Cada aplicación, su camino"
+      "title": "Qué se mide"
     },
     {
       "n": 3,
-      "title": "Quién manda"
+      "title": "Quién decide el camino"
+    },
+    {
+      "n": 4,
+      "title": "Cuando algo se cae"
+    },
+    {
+      "n": 5,
+      "title": "Qué preguntar antes de comprar"
     }
   ],
   "scenes": [
     {
       "id": "s01-hook",
       "chapter": 1,
-      "title": "La línea parada",
-      "targetSec": 22,
-      "wordBudget": 59,
-      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Lo que hay HOY (sin rótulo de supuesto): las tres oficinas comarcales, cada una con su encaminador y dos líneas hacia la sede (`lines`): una gruesa y encendida, «MPLS · operador · principal», y otra fina, «Internet · otro proveedor · solo respaldo», con su dirección pública en pequeño (198.51.100.31, 198.51.100.32, 198.51.100.33) y un túnel discontinuo hacia la sede (203.0.113.10). La línea de Internet se queda gris, con un pequeño rótulo «parada · pagada» (`idle`). En la sede, sin equipo nuevo. Título «SD-WAN» (`title`, antes de los 12 s), y desde aquí, en una esquina y hasta el final del vídeo salvo en la pregunta 2, el rótulo «supuesto · el Consorcio no tiene SD-WAN». Promesa en tres chips: «qué va encima y qué debajo · por dónde va cada aplicación · quién manda», las mismas tres cosas que dice la voz (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
+      "title": "La imagen congelada",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Un puesto de atención de una oficina comarcal con una videollamada, rotulada «ejemplo · la videollamada no es un hecho del Consorcio». La cara de la vecina se congela a cuadros (`freeze`). Detrás, dos líneas salen de la oficina: «MPLS · operador · en uso» y, gris y quieta, «Internet · otro proveedor · solo respaldo» (`idle`). Título «SD-WAN» (`title`, antes de los 12 s) y la promesa en tres chips: «qué se mide · quién elige el camino · qué preguntar antes de comprar» (`promise`). Plaquita «REDES Y ENS · Infraestructuras»",
       "requiredCues": [
-        "lines",
+        "freeze",
         "idle",
         "title",
         "promise"
       ]
     },
     {
-      "id": "s02-capas",
+      "id": "s02-todo-o-nada",
       "chapter": 1,
-      "title": "Dos pisos",
-      "targetSec": 48,
-      "wordBudget": 130,
-      "goal": "Rótulo de esquina «supuesto · el Consorcio no tiene SD-WAN». Una oficina y la sede, sin direcciones. Abajo, las dos líneas de verdad, rotuladas «red subyacente (underlay) · MEF 70.2: UCS» con sus dos tipos: «MPLS · UCS Private» e «Internet · UCS Public» (`underlay`). En la oficina y en la sede aparece una caja nueva, «SD-WAN Edge · físico o virtual» (`edge`), y entre los dos Edges se dibujan dos túneles, uno por cada línea, rotulados «TVC · túnel entre dos Edges» (`tunnels`). Por encima, un plano translúcido que une los Edges: «red superpuesta (overlay) · la WAN que ve la organización · capa 3» (`overlay`). La imagen, rotulada «imagen · no es el Consorcio»: una empresa de mensajería; sus mensajeros toman el tren o el autobús, que son de otras compañías, y el reparto lo deciden ellos (`couriers`). El revisor, en el tren y en el autobús, solo ve a un mensajero con una saca cerrada y precintada, rotulada «si el túnel va cifrado» (`bag`).",
+      "title": "Todo o nada",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Lo que hay hoy, sin rótulo de supuesto: la oficina, la sede central y dos caminos entre ellas, «MPLS · principal · une las sedes» e «Internet · túnel IPsec de respaldo». La llamada, rotulada «ejemplo», va de la oficina a la sede por el MPLS y de allí a Internet, con la nota «hoy las oficinas no tienen salida directa a Internet» (`detour`). El MPLS pierde algunos puntos por el camino, pero su testigo sigue en verde, «en marcha» (`lossy`). Un interruptor de dos posiciones, «MPLS» y «respaldo», que solo se mueve si el testigo se apaga (`rule`). Las dos líneas se encienden a la vez con el rótulo «supuesto · el Consorcio no tiene SD-WAN», que se queda fijo en la esquina hasta s08 (`both`)",
       "requiredCues": [
-        "underlay",
-        "edge",
-        "tunnels",
-        "overlay",
-        "couriers",
-        "bag"
+        "detour",
+        "lossy",
+        "rule",
+        "both"
       ]
     },
     {
-      "id": "s03-p1",
+      "id": "s03-capas",
       "chapter": 1,
-      "title": "De quién es la red de encima",
+      "title": "La red de encima",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Esquina fija: «supuesto · el Consorcio no tiene SD-WAN». En la oficina y en la sede, el encaminador se cambia por una caja, «SD-WAN Edge · equipo de borde · físico o virtual» (`edge`). Entre las dos cajas se tienden dos túneles, uno por cada línea, «TVC · túnel entre dos Edges» (`tunnels`). La imagen, rotulada «imagen · no es el Consorcio»: una empresa de mensajería manda a su gente en un tren y en un autobús de otras compañías (`couriers`) y decide en su propio tablero qué envío va en cada uno (`board`). Vuelta a la red, en dos pisos: abajo «subyacente (underlay) · MPLS e Internet · los operadores»; encima «superpuesta (overlay) · los túneles · la organización o su proveedor de SD-WAN» (`names`), y entra la tarjeta. Para acabar, el operador señala su línea y la organización, el tablero (`who`)",
+      "requiredCues": [
+        "edge",
+        "tunnels",
+        "couriers",
+        "board",
+        "names",
+        "who"
+      ]
+    },
+    {
+      "id": "s04-medir",
+      "chapter": 2,
+      "title": "Tres medidas",
+      "targetSec": 46,
+      "wordBudget": 124,
+      "goal": "Esquina fija: «supuesto · el Consorcio no tiene SD-WAN». Los dos equipos de borde, cada uno en una punta, miden los dos caminos (`probe`). Tres medidores, uno a uno: «retardo medio» (`delay`), «variación del retardo (jitter)», con puntos que llegan a tirones (`jitter`), y «pérdida de paquetes», con huecos en la fila (`loss`). Rótulo «MEF 70.2 · las tres, en un sentido (one-way)» y dos carriles separados, «oficina a sede» y «sede a oficina»: solo el segundo se pone en rojo (`oneway`), y entra la tarjeta. Al lado, un cartel de contrato «100 Mbit/s · ejemplo» que no cambia mientras los medidores se mueven (`contract`)",
+      "requiredCues": [
+        "probe",
+        "delay",
+        "jitter",
+        "loss",
+        "oneway",
+        "contract"
+      ]
+    },
+    {
+      "id": "s05-p1",
+      "chapter": 2,
+      "title": "La media engaña",
       "targetSec": 38,
       "wordBudget": 103,
-      "goal": "Pregunta tipo test 1 (`q1`), rótulo del motor «pregunta tipo test · ejemplo · supuesto»: el panel tapa la escena, así que el fondo se queda quieto (los Edges de las oficinas y de la sede con sus túneles a media luz, sin texto). Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta (la organización, o el proveedor que le presta la SD-WAN) y vuelven un instante los mensajeros decidiendo su reparto; en `trap-1` la trampa (el operador del MPLS), con la glosa «el operador solo lleva paquetes entre dos Edges». La regla en una línea, «el operador pone la red de debajo; la de encima es tuya» (`rule-a`), y entra la tarjeta",
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: una fila de puntos separados de forma irregular, a media luz, sin cifras. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y se ven los puntos de 10 y de 70 ms, muy separados. En `trap-1`, la trampa: «(10 + 70) / 2 = 40 ms». La regla en una línea, «la media esconde el vaivén» (`rule-a`). Es un ejemplo",
       "requiredCues": [
         "q1",
         "ok-1",
@@ -64,30 +102,29 @@
       ]
     },
     {
-      "id": "s04-camino",
-      "chapter": 2,
-      "title": "El tren y el autobús",
-      "targetSec": 52,
-      "wordBudget": 140,
-      "goal": "Rótulo de esquina «supuesto · el Consorcio no tiene SD-WAN». El Edge de la oficina por dentro: el tráfico entra mezclado y sale en carriles de colores, «flujos de aplicación (Application Flows)»: voz, copias de seguridad, correo (`classify`). Al lado, una ficha «política (Policy)» con sus criterios obligatorios en MEF 70.2: «ENCRYPTION · INTERNET-BREAKOUT · PUBLIC-PRIVATE», con INTERNET-BREAKOUT glosado «salida directa a Internet en la propia oficina, sin pasar por la central · RFC 10090: Direct Internet Breakout» y, en gris, «recomendados: BACKUP, PERFORMANCE, BANDWIDTH…» (`policy`). Sobre cada línea, tres medidores que se mueven: «retardo medio · variación del retardo (jitter) · pérdida de paquetes» (`measure`), y debajo, «MEF 70.2 · las tres en un sentido (one-way)» (`oneway`). La imagen de los mensajeros, rotulada «imagen · no es el Consorcio»: el sobre urgente va en el transporte puntual y la caja grande en el más vacío (`train`); el panel del andén pasa a «retraso» y el sobre urgente cambia al autobús mientras el tren sigue en marcha, rotulado «se reacciona a la degradación, no solo a la caída · RFC 10090: Performance-Based Forwarding» (`switch`). Un dial de umbral sin números, con un signo de interrogación (`threshold`), y el rótulo «umbral: lo fija la política de cada organización, con los valores del fabricante · ni MEF 70.2 ni la RFC 10090 lo fijan» (`owner`)",
+      "id": "s06-politica",
+      "chapter": 3,
+      "title": "Quién elige el camino",
+      "targetSec": 72,
+      "wordBudget": 194,
+      "goal": "Esquina fija: «supuesto · el Consorcio no tiene SD-WAN». El equipo de borde de la oficina separa el tráfico en carriles: «videollamada», «copias de seguridad», «expedientes», rotulados «flujos de aplicación (Application Flows)» (`classify`). Al lado, una hoja «política (Policy)» con una línea por aplicación: por dónde puede ir, si va cifrada y qué calidad pide (`policy`). La hoja lleva dos firmas posibles, «la organización» o «su proveedor de SD-WAN» (`write`). Arriba, sin lugar fijo, «controlador · gestiona la superposición · RFC 10090», con un canal a cada equipo de borde rotulado con un candado, «canal seguro»; por él baja una copia de la hoja, y la flecha que elige línea sale del equipo de la oficina, con el rótulo «puede repartir las reglas · el camino lo elige cada Edge» (`controller`). La cuenta del caso, rotulada «valores de ejemplo»: «límite del vídeo: 1 % de pérdida · MPLS ahora: 3 % · Internet ahora: 0 %» (`limit`); el vídeo cambia de línea y las copias se quedan (`switch`). Un dial de límite con la nota «MEF 70.2 y RFC 10090 no fijan los umbrales» (`owner`), y entra la tarjeta",
       "requiredCues": [
         "classify",
         "policy",
-        "measure",
-        "oneway",
-        "train",
+        "write",
+        "controller",
+        "limit",
         "switch",
-        "threshold",
         "owner"
       ]
     },
     {
-      "id": "s05-p2",
-      "chapter": 2,
-      "title": "El camino no es la salida",
-      "targetSec": 34,
-      "wordBudget": 92,
-      "goal": "Pregunta tipo test 2 (`q2`), rótulo del motor «pregunta tipo test · ejemplo · otra red, no el Consorcio»; durante esta escena se quita el rótulo de supuesto del Consorcio. Fondo quieto: una oficina genérica, sin el nombre del Consorcio, con su Edge y dos líneas a media luz, «MPLS» e «Internet», que llegan a una sede central con su propia salida a Internet; una nube rotulada «correo en la nube». Cuenta atrás de 5 s. En `ok-2` se marca la correcta (no: sale a Internet en la central) y una flecha va de la oficina a la central por el túnel de Internet y sale allí hacia la nube; en `trap-2` la trampa (sí, porque usa la línea de Internet de la oficina), con la glosa «la línea es el camino, no la salida». La regla en una línea, «salida directa: salir por tu propia puerta» (`rule-b`), y entra la tarjeta. Nada de esto se aplica al Consorcio: hoy sus oficinas no tienen salida directa a Internet",
+      "id": "s07-p2",
+      "chapter": 3,
+      "title": "¿Se cambia o se queda?",
+      "targetSec": 40,
+      "wordBudget": 108,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: dos líneas a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta, con las dos comprobaciones: «0,6 % no pasa de 1 %» y «12 ms no pasa de 30 ms». En `trap-2`, la trampa: Internet va mejor, pero la regla no pide el mejor camino. La regla en una línea, «con esta política, se cambia al pasar el límite» (`rule-b`). Es un supuesto con valores de ejemplo",
       "requiredCues": [
         "q2",
         "ok-2",
@@ -96,29 +133,28 @@
       ]
     },
     {
-      "id": "s06-control",
-      "chapter": 3,
-      "title": "El jefe de reparto",
-      "targetSec": 40,
-      "wordBudget": 108,
-      "goal": "Rótulo de esquina «supuesto · el Consorcio no tiene SD-WAN». Los Edges de antes, con una pregunta sobre ellos, «¿quién gestiona la red de encima?» (`who`). Arriba aparece una caja sin lugar fijo (no se dibuja en la sede ni en el CPD): «controlador · sistema lógico que gestiona la superposición · RFC 10090 · lógicamente centralizado, puede estar repartido · puede incluir un Route Reflector de BGP» (`controller`). De ella baja una línea a cada Edge con un candado: «canal controlador–Edge: seguro (RFC 10090)», y en pequeño «un solo dominio administrativo» (`channel`). La imagen de los mensajeros, rotulada «imagen · no es el Consorcio»: el jefe de reparto da instrucciones por un teléfono con candado (`boss`); llega un mensajero nuevo, llama y recibe su hoja de ruta, sin que nadie vaya a enseñarle (`ztp`). Vuelta a la red: una caja nueva llega a una oficina, alguien la enchufa a sus dos líneas y la configuración baja por el canal con candado (`plug`); rótulo «aprovisionamiento sin intervención · ZTP (Zero Touch Provisioning) · RFC 10090», y «cómo se identifica y cómo confía en el controlador: lo pone cada fabricante» (`ztp2`). Al final de la escena, solo en pantalla, la tabla «quién define qué», que entra fila a fila: «Edge · MEF 70.2» · «controlador y ZTP · RFC 10090» · «orquestador · MEF 70.2 solo lo nombra; sin definición en las fuentes leídas» · «SASE · Mplify 117.1 (MEF es hoy Mplify) dice que amplía el concepto SASE de Gartner» · «SSE · término de analistas y fabricantes; sin definición en las fuentes»",
+      "id": "s08-caidas",
+      "chapter": 4,
+      "title": "Dos averías distintas",
+      "targetSec": 59,
+      "wordBudget": 159,
+      "goal": "Esquina fija: «supuesto · el Consorcio no tiene SD-WAN». Una pala corta el MPLS, rotulada «ejemplo» (`cut`). El tráfico pasa al túnel que queda en pie (`remain`), que se estrecha; las copias esperan en una cola y la videollamada pasa, rotulado «ejemplo de política: primero, la videollamada» (`priority`). Segunda avería: las líneas siguen en verde y se apaga el controlador (`brain`). Los equipos de borde aparecen con un signo de interrogación, «¿siguen con lo último que recibieron? ¿cuánto tiempo?», y el rótulo «las fuentes de la lección no lo detallan» (`unknown`). El controlador se dibuja como una sola pieza que por dentro son varias máquinas, «lógicamente centralizado · puede estar repartido · RFC 10090» (`spread`), y entra la tarjeta",
       "requiredCues": [
-        "who",
-        "controller",
-        "channel",
-        "boss",
-        "ztp",
-        "plug",
-        "ztp2"
+        "cut",
+        "remain",
+        "priority",
+        "brain",
+        "unknown",
+        "spread"
       ]
     },
     {
-      "id": "s07-p3",
-      "chapter": 3,
-      "title": "Un Edge recién llegado",
-      "targetSec": 36,
-      "wordBudget": 97,
-      "goal": "Pregunta tipo test 3 (`q3`), rótulo del motor «pregunta tipo test · ejemplo · supuesto». Fondo quieto: la caja del Edge nuevo, recién enchufada en una oficina sin dirección, a media luz, y arriba el controlador sin lugar fijo. Cuenta atrás de 5 s. En `ok-3` se marca la correcta (cómo se identifica el Edge y cómo confía en el controlador); en `trap-3` la trampa (que el canal con el controlador sea seguro), con la glosa «eso lo exige la RFC 10090» y el candado de la línea encendido. Vuelve el teléfono con candado del jefe de reparto (`rule-c`) y entra la tarjeta",
+      "id": "s09-p3",
+      "chapter": 4,
+      "title": "La línea que queda",
+      "targetSec": 42,
+      "wordBudget": 113,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: dos tuberías a media luz, sin cifras. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se dibuja la cuenta, «70 + 60 = 130 · 130 − 100 = 30 Mbit/s sin sitio». En `trap-3`, la trampa: con las dos en marcha había 200. La regla (`rule-c`), «haz la cuenta con una línea menos», y entra la tarjeta. Es otra red, no el Consorcio",
       "requiredCues": [
         "q3",
         "ok-3",
@@ -127,12 +163,43 @@
       ]
     },
     {
-      "id": "s08-cierre",
-      "chapter": 3,
-      "title": "Para el repaso",
-      "targetSec": 26,
-      "wordBudget": 70,
-      "goal": "Tres ideas, cada una con su icono (los dos pisos · los carriles de colores · el teléfono con candado) (`recap`, `rule-1`, `rule-2`, `rule-3`), y la frase final: «Las líneas son de otros; la red de encima es tuya» (`phrase`). Tarjeta final Alertópolis con una sola tarea: «Tu turno: las preguntas de la lección» (`next`, `endcard`). Sin tarjeta de examen",
+      "id": "s10-comprar",
+      "chapter": 5,
+      "title": "La visita del proveedor",
+      "targetSec": 61,
+      "wordBudget": 165,
+      "goal": "Esquina fija: «supuesto · el Consorcio no tiene SD-WAN». Una mesa con un folleto sin marca y una libreta (`visit`). Una caja llega a una oficina, alguien la enchufa y la configuración baja por el canal con candado, «aprovisionamiento sin intervención · ZTP · RFC 10090» (`plug`). En la libreta, primera pregunta: «¿cómo comprobáis que este equipo es el nuestro?», con la nota «el cómo depende de cada fabricante» (`trust`). Segunda: «¿qué va cifrado? ¿también por el MPLS?», con la nota «cifrada homogénea: todo en IPsec, también sobre MPLS · RFC 10090» (`encrypt`). Tercera: «¿por dónde sale cada oficina a Internet?» (`exit`). La imagen, rotulada «imagen · no es el Consorcio»: una puerta nueva a la calle en una oficina, «salida directa · Direct Internet Breakout» (`door`), con un vigilante aún sin asignar, «decisión de seguridad · hoy no existe en las oficinas» (`guard`)",
+      "requiredCues": [
+        "visit",
+        "plug",
+        "trust",
+        "encrypt",
+        "exit",
+        "door",
+        "guard"
+      ]
+    },
+    {
+      "id": "s11-p4",
+      "chapter": 5,
+      "title": "Lo que enseña el folleto",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: una oficina y una central genéricas a media luz, sin texto y sin el nombre del Consorcio. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y se dibuja el recorrido: de la oficina a la central por el túnel de Internet, y de la central a la nube. En `trap-4`, la trampa: la línea de Internet hace de camino hasta la central. La regla (`rule-d`), «mira dónde sale, no por qué línea va», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s12-cierre",
+      "chapter": 5,
+      "title": "La llamada, otra vez",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "La videollamada de s01, ahora fluida, con el rótulo «supuesto · con SD-WAN» (`recap`). Tres fichas: «retardo, variación y pérdida · en un sentido» (`rule-1`), «la política fija los límites · el Edge elige · el controlador gestiona» (`rule-2`) y «si cae una línea, ¿qué cabe? · si cae el controlador, ¿qué hacen las oficinas?» (`rule-3`). La libreta con las preguntas al proveedor (`phrase`). Indicación hacia el cuestionario de op2m4 (`next`) y tarjeta final (`endcard`)",
       "requiredCues": [
         "recap",
         "rule-1",

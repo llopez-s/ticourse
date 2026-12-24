@@ -1,0 +1,418 @@
+{
+  "voice": "recording/lidia",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lexicon": "lexicon.json",
+  "examTiming": "sentence-end",
+  "sfx": {
+    "ok-1": "check",
+    "trap-1": "block",
+    "ok-2": "check",
+    "trap-2": "block",
+    "ok-3": "check",
+    "trap-3": "block",
+    "ok-4": "check",
+    "trap-4": "block",
+    "closed": "lock",
+    "ask": "ping2",
+    "yes": "ding",
+    "printer": "error",
+    "friday": "mail"
+  },
+  "segments": [
+    {
+      "id": "s01-01",
+      "scene": "s01-hook",
+      "text": "<curious> {room}Llaman de una sala de reuniones de Arcedo. {plug}Una visita ha enchufado su portátil a la pared, y dicen que la toma está rota.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s01-02",
+      "scene": "s01-hook",
+      "text": "<confident> {title}La toma funciona. {promise}Hoy toca saber quién decide si entras y en qué red te pone. Y después, cómo se averigua qué equipo tuvo una dirección.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s02-01",
+      "scene": "s02-toma",
+      "text": "<clear> {closed}El cable de la pared acaba en un conmutador, el equipo que une los aparatos de la planta. Y el conmutador tiene esa toma cerrada.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-02",
+      "scene": "s02-toma",
+      "text": "<steady> {talk}Cerrada quiere decir que solo deja pasar una conversación, la de identificarse. {nodhcp}Si el portátil pide una dirección, esa petición no pasa.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-03",
+      "scene": "s02-toma",
+      "text": "<engaging> {manual}Hay quien prueba a ponérsela a mano. Tampoco sirve, porque lo que abre la toma es demostrar quién eres.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-04",
+      "scene": "s02-toma",
+      "text": "<warm> {intercom}Es como el telefonillo de un portal. Desde la calle solo pasa tu voz, y la puerta espera a que abran desde arriba.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s02-05",
+      "scene": "s02-toma",
+      "text": "<confident> {std}Esto se llama control de acceso basado en puerto, y el puerto es la boca del conmutador donde acaba el cable. El estándar es el ochocientos dos punto uno equis.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "802.1X: hasta autenticarse, solo pasa EAPOL",
+        "at": "std",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s02-06",
+      "scene": "s02-toma",
+      "text": "<thoughtful> {visitor}El portátil de la visita no tiene ninguna credencial del Consorcio. No hay avería, la toma hace su trabajo.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s03-01",
+      "scene": "s03-papeles",
+      "text": "<clear> {own}Para salir de dudas, enchufas ahí un portátil de la casa. En unos segundos tiene red. ¿Qué ha pasado en ese rato?",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-02",
+      "scene": "s03-papeles",
+      "text": "<steady> {ask}Intervienen tres. El conmutador pide la identificación, y se llama autenticador. {supp}El portátil enseña sus credenciales, y es el suplicante.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-03",
+      "scene": "s03-papeles",
+      "text": "<thoughtful> {server}Pero el conmutador no sabe si esas credenciales son buenas. Se lo consulta al servidor de autenticación, un servidor RADIUS que está en el CPD.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-04",
+      "scene": "s03-papeles",
+      "text": "<warm> {upstairs}Vuelve al portal. El telefonillo solo lleva tu voz. Quien decide si abre está arriba.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-05",
+      "scene": "s03-papeles",
+      "text": "<firm> {legs}Fíjate en los dos tramos. El portátil habla con el conmutador, y es el conmutador quien habla con el servidor.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s03-06",
+      "scene": "s03-papeles",
+      "text": "<engaging> {p1812}Le pregunta por UDP, al puerto [1812|mil ochocientos doce], que aquí es un número y no una boca. {p1813}Y al [1813|mil ochocientos trece] le manda la contabilidad, por ejemplo, cuándo empieza y acaba cada sesión.",
+      "pauseAfterMs": 400,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "RADIUS: UDP 1812 autenticación, 1813 contabilidad",
+        "at": "p1813",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s04-01",
+      "scene": "s04-p1",
+      "text": "<intrigued> {q1}En otra red, un cortafuegos separa las plantas del servidor RADIUS, y nadie consigue identificarse. Falta una regla que deje pasar esas consultas. ¿Qué origen le pones?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Otra red: un cortafuegos separa los conmutadores de acceso del servidor RADIUS. Hay que dejar pasar la autenticación 802.1X de los puestos.",
+        "q": "¿Qué origen pones en la regla que llega al servidor?",
+        "options": [
+          "Las direcciones de los puestos que se identifican",
+          "Las direcciones de los conmutadores de acceso",
+          "La dirección del servidor DHCP",
+          "Cualquiera, porque el puesto aún no tiene dirección"
+        ],
+        "answer": 1,
+        "trap": 0,
+        "why": "Quien envía la consulta RADIUS al servidor es el conmutador",
+        "trapWhy": "El puesto solo habla con su conmutador, y puede que aún no tenga dirección",
+        "countdownMs": 5000,
+        "revealAt": "ok-1",
+        "trapAt": "trap-1"
+      }
+    },
+    {
+      "id": "s04-02",
+      "scene": "s04-p1",
+      "text": "<confident> {ok-1}Los conmutadores. La consulta que cruza el cortafuegos la envían ellos.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s04-03",
+      "scene": "s04-p1",
+      "text": "<firm> {trap-1}Con la dirección de los puestos, la regla no serviría de nada. {rule-a}Mientras se identifica, un puesto solo habla con su conmutador. Y quizá ni tenga dirección todavía.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "La consulta al RADIUS sale del conmutador, no del puesto",
+        "at": "rule-a",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s05-01",
+      "scene": "s05-vlan",
+      "text": "<clear> {yes}Volvemos a la sala de reuniones, con el portátil de la casa. El servidor ha dicho que sí, y la toma se abre. {floor}Es como si desde arriba, además de abrirte, te dijeran a qué piso subir.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-02",
+      "scene": "s05-vlan",
+      "text": "<steady> {vlan}Aquí el piso es una VLAN, una red separada de las demás, aunque comparta los mismos conmutadores. Los puestos del Consorcio van a la diez.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-03",
+      "scene": "s05-vlan",
+      "text": "<engaging> {attrs}En su respuesta, el servidor puede poner el número de la VLAN. Con él van otros dos datos, que dicen que es una VLAN y en qué clase de red. El conmutador lo aplica.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Access-Accept: tipo VLAN (13), medio 802 y el número",
+        "at": "attrs",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s05-04",
+      "scene": "s05-vlan",
+      "text": "<thoughtful> {order}Solo entonces el portátil consigue su dirección. Primero se identifica, después se le asigna la red y al final pide la dirección.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s05-05",
+      "scene": "s05-vlan",
+      "text": "<confident> {where}Ese orden te ahorra tiempo. Si un equipo de la casa no tiene ni dirección, mira primero si se ha identificado. El DHCP va después.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-01",
+      "scene": "s06-p2",
+      "text": "<curious> {q2}En otra red, un puesto se identifica bien, pero acaba en la VLAN cincuenta. Debería estar en la diez, y la toma está configurada en la diez. ¿Dónde lo corriges?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Otra red: la toma está configurada en la VLAN 10. El Access-Accept de un puesto autenticado indica la 50, y acaba en la 50. Debería estar en la 10.",
+        "q": "¿Qué hay que corregir?",
+        "options": [
+          "La VLAN configurada en esa toma del conmutador",
+          "El ámbito DHCP de la VLAN 10",
+          "La VLAN que el servidor RADIUS indica para ese puesto",
+          "La dirección del puesto, que hay que fijar a mano"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "Este conmutador aplica la VLAN que le indica el servidor, y le ha dicho la 50",
+        "trapWhy": "La toma ya está en la 10: la respuesta del servidor la ha cambiado a la 50",
+        "countdownMs": 5000,
+        "revealAt": "ok-2",
+        "trapAt": "trap-2"
+      }
+    },
+    {
+      "id": "s06-02",
+      "scene": "s06-p2",
+      "text": "<confident> {ok-2}En el servidor RADIUS. Está respondiendo con la cincuenta para ese puesto, y el conmutador le hace caso.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s06-03",
+      "scene": "s06-p2",
+      "text": "<firm> {trap-2}Tocar la configuración de la toma no arregla nada, porque ya decía la diez. {rule-b}Si el conmutador acepta la VLAN del servidor, manda esa y no la de la toma.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "La VLAN puede venir del RADIUS, no de la toma",
+        "at": "rule-b",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s07-01",
+      "scene": "s07-impresora",
+      "text": "<clear> {printer}Esa tarde llega otro aviso de Arcedo. Han puesto una impresora antigua en una toma como la de la sala, y tampoco tiene red.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-02",
+      "scene": "s07-impresora",
+      "text": "<thoughtful> {silent}El conmutador pregunta y no le contesta nadie. A la impresora le falta el programa para identificarse.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-03",
+      "scene": "s07-impresora",
+      "text": "<steady> {mac}Algunos productos permiten una excepción, reconocerla por su dirección MAC, la de su tarjeta de red. {guest}Otros mandan a una red de invitados a quien no se identifica.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s07-04",
+      "scene": "s07-impresora",
+      "text": "<firm> {list}El comportamiento básico no incluye ninguna de las dos. Y cada excepción es una puerta menos vigilada. Apunta a qué equipo se la has dado y por qué, y déjale solo la red que necesita.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-01",
+      "scene": "s08-p3",
+      "text": "<intrigued> {q3}En otra red sacan del armario un portátil de la casa. Lleva un año sin actualizarse, pero su credencial aún vale. Solo hay ochocientos dos punto uno equis, sin más controles. ¿Qué pasa al enchufarlo?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
+        "objective": "Servicios de red",
+        "scenario": "Otra red, con 802.1X y sin más controles. Enchufan un portátil de la casa que lleva un año sin actualizar. Su credencial sigue siendo válida.",
+        "q": "¿Qué pasa con ese portátil?",
+        "options": [
+          "No entra hasta que instale las actualizaciones",
+          "Entra, pero solo puede descargar actualizaciones",
+          "No entra: tras un año, el conmutador ya no lo conoce",
+          "Entra, como cualquier otro portátil de la casa"
+        ],
+        "answer": 3,
+        "trap": 0,
+        "why": "El servidor comprueba las credenciales, y las de ese portátil son válidas",
+        "trapWhy": "Mirar el estado del equipo es un añadido de muchos productos NAC",
+        "countdownMs": 5000,
+        "revealAt": "ok-3",
+        "trapAt": "trap-3"
+      }
+    },
+    {
+      "id": "s08-02",
+      "scene": "s08-p3",
+      "text": "<confident> {ok-3}Entra como cualquier otro. El servidor comprueba la credencial, y es buena.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s08-03",
+      "scene": "s08-p3",
+      "text": "<firm> {trap-3}Dejarlo fuera hasta que se actualice sería lo prudente, pero aquí nadie ha mirado cómo está. {nac}Muchos productos de control de acceso añaden esa revisión. Si la necesitas, pídela aparte.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "802.1X, por sí solo, no mira si el equipo está al día",
+        "at": "nac",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s09-01",
+      "scene": "s09-direcciones",
+      "text": "<clear> {friday}El viernes llega algo más serio. El cortafuegos apuntó el martes un intento de conexión sospechoso, desde una dirección de los puestos. Hay que encontrar el equipo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-02",
+      "scene": "s09-direcciones",
+      "text": "<thoughtful> {lease}Pero una dirección no es un equipo. En esa red se prestan por ocho horas, y la que hoy tiene uno pudo tenerla otro el martes.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-03",
+      "scene": "s09-direcciones",
+      "text": "<steady> {history}Hace falta un historial, con qué equipo tuvo cada dirección, desde cuándo y hasta cuándo.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-04",
+      "scene": "s09-direcciones",
+      "text": "<engaging> {ipam}Lo pueden guardar las herramientas de gestión de direcciones. Reúnen las redes que hay, lo que reparte el DHCP y los nombres del DNS.",
+      "pauseAfterMs": 300,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "IPAM: direcciones, DHCP y DNS, en un mismo sitio",
+        "at": "ipam",
+        "holdSec": 5
+      }
+    },
+    {
+      "id": "s09-05",
+      "scene": "s09-direcciones",
+      "text": "<warm> {plan}También sirven para planificar. Si abre una oficina, ves qué bloques quedan libres y no le das uno que pise al de otra.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s09-06",
+      "scene": "s09-direcciones",
+      "text": "<firm> {only-if}No siguen ninguna norma, son un tipo de producto. Antes de comprar una, pregunta si guarda ese historial. Si no, tendrás que buscarlo en los registros del DHCP.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-01",
+      "scene": "s10-p4",
+      "text": "<curious> {q4}Supón que ya tienes ese historial, y en hora. El equipo A tuvo la dirección hasta las cuatro menos veinte. El B, desde las cuatro menos ocho. El cortafuegos apuntó las cuatro y diez, pero su reloj va cuarenta minutos adelantado. ¿Qué equipo buscas?",
+      "pauseAfterMs": 250,
+      "question": {
+        "tag": "pregunta tipo test · ejemplo · supuesto",
+        "objective": "Servicios de red",
+        "scenario": "Supuesto: el cortafuegos apunta las 16:10, pero su reloj va 40 min adelantado. El historial va en hora: equipo A, 07:40-15:40; equipo B, 15:52-23:52.",
+        "q": "¿Qué equipo tenía la dirección en el momento del intento?",
+        "options": [
+          "El B: a las 16:10 la dirección ya era suya",
+          "El B: el intento fue en realidad a las 16:50",
+          "El A: el intento fue en realidad a las 15:30",
+          "El que conteste hoy en esa dirección"
+        ],
+        "answer": 2,
+        "trap": 0,
+        "why": "16:10 menos 40 minutos son las 15:30, dentro de la concesión de A",
+        "trapWhy": "Las 16:10 son del reloj adelantado; en hora buena eran las 15:30",
+        "countdownMs": 5000,
+        "revealAt": "ok-4",
+        "trapAt": "trap-4"
+      }
+    },
+    {
+      "id": "s10-02",
+      "scene": "s10-p4",
+      "text": "<confident> {ok-4}El A. El intento fue en realidad a las tres y media, y entonces la dirección aún era suya.",
+      "pauseAfterMs": 400
+    },
+    {
+      "id": "s10-03",
+      "scene": "s10-p4",
+      "text": "<firm> {trap-4}A las cuatro y diez ya la tenía el B, pero esa hora es la del reloj que va mal. {rule-d}Pon los dos registros en la misma hora antes de señalar a nadie. {today}Y olvídate de quién la tiene hoy.",
+      "pauseAfterMs": 1700,
+      "exam": {
+        "objective": "Servicios de red",
+        "text": "Dirección y hora, con los dos registros en la misma hora",
+        "at": "rule-d",
+        "holdSec": 4
+      }
+    },
+    {
+      "id": "s11-01",
+      "scene": "s11-cierre",
+      "text": "<cheerful> {recap}A la sala de reuniones no hay que mandar a nadie a cambiar el cable. Esa red es para equipos de la casa. {rule-1}El conmutador pregunta, y el servidor decide.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-02",
+      "scene": "s11-cierre",
+      "text": "<clear> {rule-2}Si dice que sí, puede decir también en qué VLAN. {rule-3}Comprueba quién eres, pero por sí solo no mira cómo está tu equipo. {rule-4}Y para saber qué equipo fue, necesitas la dirección y la hora buena.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-03",
+      "scene": "s11-cierre",
+      "text": "<thoughtful> {phrase}Antes de dar una toma por rota, prueba con un equipo que sí debería entrar.",
+      "pauseAfterMs": 300
+    },
+    {
+      "id": "s11-04",
+      "scene": "s11-cierre",
+      "text": "<engaging> {next}Con esto terminas los dos vídeos de esta lección. {endcard}Ve a por el cuestionario, que mezcla la toma y el proxy.",
+      "pauseAfterMs": 250
+    }
+  ]
+}

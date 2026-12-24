@@ -15,24 +15,32 @@ from layout import scene_score
 ACTIONS = json.loads((HERE / "library.json").read_text("utf-8"))["actions"]
 
 
+def read_request(slug):
+    # The rewritten script has no version 1 design; this is the request of the one that had it.
+    frozen = HERE / "fixtures" / (slug + "-v1.json")
+    if frozen.exists():
+        return json.loads(frozen.read_text("utf-8"))
+    return json.loads(
+        subprocess.check_output(
+            [
+                "node",
+                str(HERE.parent / "scripts/blender.mjs"),
+                "--video",
+                slug,
+                "validar",
+                "--episodio",
+            ],
+            cwd=HERE.parents[2],
+        )
+    )
+
+
 class TrackTests(unittest.TestCase):
     def test_existing_scripts_with_test_timings_and_real_font_metrics(self):
         with tempfile.TemporaryDirectory() as name:
             art = Artwork(SimpleNamespace(engine=HERE.parent, cache=Cache(name, reuse=fonts())))
             for slug in ["nueves-arcedo", "examen-indice", "capas-halden"]:
-                request = json.loads(
-                    subprocess.check_output(
-                        [
-                            "node",
-                            str(HERE.parent / "scripts/blender.mjs"),
-                            "--video",
-                            slug,
-                            "validar",
-                            "--episodio",
-                        ],
-                        cwd=HERE.parents[2],
-                    )
-                )
+                request = read_request(slug)
                 scenes = request["scenes"]
                 track = request["manifest"]["track"]
                 timing = {}

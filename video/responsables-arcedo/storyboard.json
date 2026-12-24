@@ -1,0 +1,179 @@
+{
+  "title": "Responsables y política de seguridad: la hoja que nadie quiere firmar",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 499,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Cuatro mesas"
+    },
+    {
+      "n": 2,
+      "title": "Quién no manda sobre quién"
+    },
+    {
+      "n": 3,
+      "title": "Dónde está escrito"
+    },
+    {
+      "n": 4,
+      "title": "Cuando lo lleva otra empresa"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La hoja sin firmar",
+      "targetSec": 24,
+      "wordBudget": 65,
+      "goal": "Sello «Consorcio Provincial de Arcedo · supuesto · datos ficticios», sin fecha. Una hoja pasa de mesa en mesa: «¿Cuántas horas puede estar parado el registro electrónico?», con el número y la firma en blanco (`sheet`). Título «Responsables y política de seguridad en el ENS» (`title`, antes de los 12 s) y la promesa en tres chips: «a quién le toca · quién no manda sobre quién · dónde está escrito» (`promise`). Plaquita «REDES Y ENS · ENS y normativa»",
+      "requiredCues": [
+        "sheet",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-mesas",
+      "chapter": 1,
+      "title": "Cuatro mesas",
+      "targetSec": 78,
+      "wordBudget": 211,
+      "goal": "Rótulo fijo «supuesto · los cargos sí son los del Consorcio» y, en el aviso, «una avería, no el ataque de aquel lunes». Un aviso, «registro electrónico parado», y un presupuesto con interrogante (`outage`). La hoja llega a cuatro mesas y cada una enseña su cartel al llegar. «Jefatura del Servicio de Informática y Comunicaciones · responsable del sistema · implanta y supervisa la operación diaria» (`systemdesk`). «Unidad de Seguridad de la Información · responsable de la seguridad · decide cómo se satisfacen los requisitos» (`securitydesk`). «Gerencia · responsable de la información · requisitos de la información tratada» (`infodesk`). «Secretaría General · responsable del servicio, para la sede y el registro · requisitos del servicio», y la hoja se queda aquí (`servicedesk`), y entra la tarjeta. Las mesas se ordenan en fila: «qué hace falta · cómo se consigue · hacerlo y mantenerlo · arts. 11 y 13», y debajo una nota pequeña, sin voz, «al categorizar: información y servicio valoran · seguridad determina la categoría · art. 41» (`order`)",
+      "requiredCues": [
+        "outage",
+        "systemdesk",
+        "securitydesk",
+        "infodesk",
+        "servicedesk",
+        "order"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Dos frases",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: la hoja con dos renglones escritos y un bolígrafo encima, a media luz, sin texto legible. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta, el primer renglón recibe un visto y el segundo pasa a la mesa de la Unidad de Seguridad. En `trap-1`, la trampa. La regla (`rule-a`): la guardia queda como «propuesta», al lado de otras dos opciones sin nombre, y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-separacion",
+      "chapter": 2,
+      "title": "El informe incómodo",
+      "targetSec": 72,
+      "wordBudget": 194,
+      "goal": "Rótulo fijo «supuesto». La hoja firmada, «4 horas», y una lista de tareas con una sin marcar (`done`). La Unidad escribe un informe y, encima de ella, el organigrama falso, rotulado «así no», con Informática de jefa: el informe acaba en un cajón (`report`). Dos cajas separadas, «responsable de la seguridad» y «responsable del sistema», con un candado entre las dos y «distintos y sin dependencia jerárquica · art. 13.3» (`rule`), y entra la tarjeta. Se subrayan las palabras «dependencia jerárquica» (`term`). El organigrama del Consorcio: la Unidad de Seguridad depende de la Gerencia, y el Servicio de Informática y Comunicaciones va en otra rama, sin decir de quién depende (`chart`). Una línea de puntos une las dos cajas, «se hablan · no se mandan» (`talk`). Una oficina con una sola silla y el rótulo «ausencia justificada de recursos + medidas compensatorias» (`exception`)",
+      "requiredCues": [
+        "done",
+        "report",
+        "rule",
+        "term",
+        "chart",
+        "talk",
+        "exception"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Un solo técnico",
+      "targetSec": 41,
+      "wordBudget": 111,
+      "goal": "Pregunta tipo test 2 (`q2`). Fondo quieto: una mesa con dos gorras y una sola silla, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y se acerca una segunda persona con una lista, rotulada «ejemplo de medida». En `trap-2`, la trampa. La regla (`rule-b`): dos casillas, «justificar» y «compensar», las dos marcadas, y entra la tarjeta. Es otra administración, con el rótulo «no es el Consorcio»",
+      "requiredCues": [
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-politica",
+      "chapter": 3,
+      "title": "El documento que nadie miró",
+      "targetSec": 73,
+      "wordBudget": 197,
+      "goal": "La hoja firmada y, al lado, un documento cerrado y con polvo (`lost`). La escena pasa a un modelo abierto, con el rótulo «qué debe llevar una política · ejemplo · no es la política del Consorcio», que se queda hasta el final: «política de seguridad · art. 12» (`policy`). Primera página: los cuatro responsables y sus funciones, sin nombres ni cargos (`roles`). Segunda página: «comité de seguridad · estructura y composición · art. 12.1» (`committee`). Tercera página, con dos títulos: «misión y objetivos» y «marco regulatorio», y en pequeño «directrices de la documentación · riesgos de los datos personales» (`purpose`). Una etiqueta con un modelo de aparato intenta entrar en el documento y se queda fuera, en una carpeta aparte (`notin`). El sello «aprobada formalmente por el órgano competente · art. 12.2» (`approved`). Tres ayuntamientos pequeños bajo un mismo documento, «política común · art. 12.5 · no es el Consorcio» (`common`)",
+      "requiredCues": [
+        "lost",
+        "policy",
+        "roles",
+        "committee",
+        "purpose",
+        "notin",
+        "approved",
+        "common"
+      ]
+    },
+    {
+      "id": "s07-p3",
+      "chapter": 3,
+      "title": "Cuarenta páginas",
+      "targetSec": 39,
+      "wordBudget": 105,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: un taco de folios y unas tijeras, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y esa parte vuelve al documento. En `trap-3`, la trampa: la lista de medidas sale hacia su propia carpeta, «Declaración de Aplicabilidad · art. 28». La regla (`rule-c`), «firma: responsable de la seguridad», y entra la tarjeta. Es otra entidad, con el rótulo «no es el Consorcio»",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s08-fuera",
+      "chapter": 4,
+      "title": "La quinta mesa",
+      "targetSec": 48,
+      "wordBudget": 130,
+      "goal": "Una mesa vacía al otro lado de la calle: «empresa contratada · mantiene la plataforma del registro electrónico», sin nombre (`company`). Con el rótulo «supuesto», un domingo, la plataforma parada con «¿avería o algo peor?», un teléfono que suena y un contestador (`night`). Una tarjeta de visita con una silueta, «POC · punto o persona de contacto para la seguridad · art. 13.5» (`poc`), y entra la tarjeta. Nota pequeña: «salvo causa justificada y documentada». La hoja de las 4 horas llega a esa mesa (`brief`). Dos relojes: uno marca «4 h» y el otro «cuando podamos» (`pace`)",
+      "requiredCues": [
+        "company",
+        "night",
+        "poc",
+        "brief",
+        "pace"
+      ]
+    },
+    {
+      "id": "s09-p4",
+      "chapter": 4,
+      "title": "Que firme otro",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: la hoja a medio cruzar la calle, a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y la hoja vuelve a la mesa de la Secretaría General. En `trap-4`, la trampa. La regla (`rule-d`): «límite · Secretaría General» y «cumplirlo · empresa», cada cosa en su mesa, y entra la tarjeta. Es un supuesto",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s10-cierre",
+      "chapter": 4,
+      "title": "La hoja, firmada",
+      "targetSec": 44,
+      "wordBudget": 119,
+      "goal": "La hoja de s01 con «4 horas · supuesto» y la firma de la Secretaría General (`recap`). Cuatro fichas: «qué, servicio · cómo, seguridad · hacerlo, sistema» (`rule-1`), «seguridad y sistema, distintos y sin jerarquía» (`rule-2`), «si faltan recursos, justificar y compensar» (`rule-3`) y «todo, en la política · y la empresa, con su POC» (`rule-4`). Una bandeja con un papel que lleva semanas sin firma y la pregunta «¿de quién es la decisión?» (`phrase`). Tarjeta final con el cuestionario de op6m1 (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "rule-3",
+        "rule-4",
+        "phrase",
+        "endcard"
+      ]
+    }
+  ]
+}

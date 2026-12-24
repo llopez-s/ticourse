@@ -1,0 +1,197 @@
+{
+  "title": "Syslog, hora y flujos: la noche en que se cortó la copia",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "targetTotalSec": 497,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Lo que apuntan los equipos"
+    },
+    {
+      "n": 2,
+      "title": "Las horas, en orden"
+    },
+    {
+      "n": 3,
+      "title": "La línea que falta"
+    },
+    {
+      "n": 4,
+      "title": "Quién hablaba con quién"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "chapter": 1,
+      "title": "La copia a medias",
+      "targetSec": 23,
+      "wordBudget": 62,
+      "goal": "Sello «Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios», sin fecha. Una pantalla por la mañana con el aviso «copia de seguridad: incompleta» y, al lado, todos los equipos en verde (`failed`). Título «Syslog, hora y flujos» (`title`, antes de los 12 s) y la promesa en tres chips: «qué apuntó cada equipo · las horas, en orden · quién hablaba con quién» (`promise`). Plaquita «REDES Y ENS · Servicios de red»",
+      "requiredCues": [
+        "failed",
+        "title",
+        "promise"
+      ]
+    },
+    {
+      "id": "s02-syslog",
+      "chapter": 1,
+      "title": "El cuaderno del vigilante",
+      "targetSec": 67,
+      "wordBudget": 181,
+      "goal": "Caso de ejemplo desde aquí. Varios equipos mandan líneas a «MON1 · 10.20.72.65 · colector», cada una cuando pasa algo (`collector`), con el rótulo «syslog · RFC 5424» (`syslog`). La imagen, rotulada «imagen · no es el Consorcio»: el cuaderno de un vigilante de noche, con hora en cada línea (`logbook`). Las tres líneas de DIST1 se escriben una a una: «02:41:08 · inicio de sesión de administración», «02:43:05 · cambio de configuración guardado» y «02:43:12 · interfaz sin enlace» (`three`). La escala de arriba abajo, «0 Emergency · 1 Alert · 2 Critical · 3 Error · 4 Warning · 5 Notice · 6 Informational · 7 Debug» (`severity`), con una flecha «más grave» hacia el 0 (`order`). Cada línea se une a su nivel, 6, 5 y 3, con la nota «la severidad la pone el equipo» (`levels`), y entra la tarjeta. El principio de la tercera línea, agrandado, «<187>», con «PRI = facilidad × 8 + severidad» y, pequeño, «facilidad: la clase de programa · 16 a 23 = local0 a local7» (`pri`). La división, «187 ÷ 8 = 23, y sobran 3 · 23 = local7 · 3 = Error» (`eight`)",
+      "requiredCues": [
+        "collector",
+        "syslog",
+        "logbook",
+        "three",
+        "severity",
+        "order",
+        "levels",
+        "pri",
+        "eight"
+      ]
+    },
+    {
+      "id": "s03-p1",
+      "chapter": 1,
+      "title": "Guardar solo lo grave",
+      "targetSec": 37,
+      "wordBudget": 100,
+      "goal": "Pregunta tipo test 1 (`q1`). Fondo quieto: el cuaderno del vigilante cerrado, a media luz, sin texto. Cuenta atrás de 5 s con «pausa si quieres». En `ok-1` se marca la correcta y se ven las tres líneas de s02 con las dos primeras borradas. En `trap-1`, la trampa: la escala leída al revés. La regla (`rule-a`), «alarma: lo grave · archivo: también lo normal», y entra la tarjeta. Es un supuesto: la lección no fija ningún filtro de MON1",
+      "requiredCues": [
+        "q1",
+        "ok-1",
+        "trap-1",
+        "rule-a"
+      ]
+    },
+    {
+      "id": "s04-hora",
+      "chapter": 2,
+      "title": "Una hora de diferencia",
+      "targetSec": 56,
+      "wordBudget": 151,
+      "goal": "Caso de ejemplo. Una cuarta línea, de otro equipo: «servidor de copias · error: destino inalcanzable» (`server`). Dos relojes con las horas a simple vista, «DIST1 · 02:43:12» y «servidor de copias · 01:43:57», sin su zona, con un signo de interrogación (`gap`). La marca de tiempo de la RFC 5424 desplegada en tres piezas, «fecha · hora · desplazamiento respecto a UTC», sin dar todavía el del servidor (`zone`). Un mapa sencillo con «UTC» y «hora peninsular en invierno: +01:00» (`plus`). Una línea en formato antiguo con dos huecos, «¿año? · ¿zona?», y el rótulo «formato BSD · RFC 3164, obsoleta» (`bsd`). Una línea con el dato «timeQuality · isSynced» y un reloj con un interrogante (`sync`)",
+      "requiredCues": [
+        "server",
+        "gap",
+        "zone",
+        "plus",
+        "bsd",
+        "sync"
+      ]
+    },
+    {
+      "id": "s05-p2",
+      "chapter": 2,
+      "title": "Qué fue antes",
+      "targetSec": 43,
+      "wordBudget": 116,
+      "goal": "Dos relojes de pared a media luz, sin manecillas; sobre el primero, «DIST1 · 02:43:12+01:00» (`pair`). Pregunta tipo test 2 (`q2`), con los relojes quietos de fondo. Cuenta atrás de 5 s. En `ok-2` se marca la correcta y las dos marcas pasan a UTC: «01:43:12» y «01:43:57», separadas 45 s. En `trap-2`, la trampa: las cifras comparadas sin la zona. La regla (`rule-b`), «primero la misma zona; después, el orden», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "pair",
+        "q2",
+        "ok-2",
+        "trap-2",
+        "rule-b"
+      ]
+    },
+    {
+      "id": "s06-falta",
+      "chapter": 3,
+      "title": "La línea que falta",
+      "targetSec": 62,
+      "wordBudget": 167,
+      "goal": "Caso de ejemplo. La lista de la noche con un hueco al final: «¿enlace recuperado?» (`missing`). Una línea cualquiera que sale de DIST1 y se cae por el camino, «en este ejemplo, UDP 514 · sin confirmación · RFC 5426» (`udp`). Las lecturas de SNMP de esa interfaz, una cada 5 min (`poll`): «02:45 · caída» y «02:50 · levantada» (`up`). Un camino cerrado con candado, «syslog sobre TLS · RFC 5425 · fiable y cifrado», con la nota «no garantiza que el colector lo conserve todo» (`tls`), y su puerto, «TCP 6514», con el sello «Consorcio: TLS donde se admite; UDP 514 en el resto, solo en la red de gestión» (`tlsport`), y entra la tarjeta. Un archivador con el rótulo «op.exp.8 · Registro de la actividad · dimensión: trazabilidad · sin plazo fijado en el ENS» y, pequeño, «dejar por escrito cuánto se guardan: op.exp.8 R3, desde nivel MEDIO» (`law`)",
+      "requiredCues": [
+        "missing",
+        "udp",
+        "poll",
+        "up",
+        "tls",
+        "tlsport",
+        "law"
+      ]
+    },
+    {
+      "id": "s07-flujos",
+      "chapter": 4,
+      "title": "La factura detallada",
+      "targetSec": 50,
+      "wordBudget": 135,
+      "goal": "Caso de ejemplo. El programa de copias con un solo dato, «error»; el contador del enlace, «octetos: todos juntos», y la pregunta «¿cuánto era de la copia?» (`who`). La imagen, rotulada «imagen · no es el Consorcio»: la factura detallada de un móvil, con «número · hora · duración» (`bill`), y una columna vacía y tachada, «lo que se dijo» (`nosay`). Rótulo «flujo · RFC 7011 · clave habitual: direcciones de origen y destino, puertos y protocolo», con paquetes que se agrupan (`flow`). Un sobre sale de «DIST1 · exportador» hacia «MON1 · colector» (`export`), con «IPFIX · puerto 4739» y, pequeño, «NetFlow v9 · RFC 3954, informativa, su antecesor»; aparte y en pequeño, «la norma obliga a admitir SCTP (PR-SCTP); UDP y TCP son opcionales» (`ipfix`). La línea de la copia, «origen: servidor A · destino: servidor B · 01:30:02 a 02:43:11 · 40 GB, sumados todos sus registros» (`record`), y entra la tarjeta",
+      "requiredCues": [
+        "who",
+        "bill",
+        "nosay",
+        "flow",
+        "export",
+        "ipfix",
+        "record"
+      ]
+    },
+    {
+      "id": "s08-p3",
+      "chapter": 4,
+      "title": "El otro registro",
+      "targetSec": 35,
+      "wordBudget": 95,
+      "goal": "Pregunta tipo test 3 (`q3`). Fondo quieto: la factura detallada a media luz, sin texto. Cuenta atrás de 5 s. En `ok-3` se marca la correcta y se ven los dos sentidos, «A hacia B · 40 GB» y «B hacia A · 600 MB», cada uno en un flujo aparte. En `trap-3`, la trampa: la parte sin copiar, que nunca salió a la red. La regla (`rule-c`), «mira siempre quién es el origen», y entra la tarjeta. Es un ejemplo",
+      "requiredCues": [
+        "q3",
+        "ok-3",
+        "trap-3",
+        "rule-c"
+      ]
+    },
+    {
+      "id": "s09-muestreo",
+      "chapter": 4,
+      "title": "Una encuesta de paquetes",
+      "targetSec": 31,
+      "wordBudget": 84,
+      "goal": "Explicación general, sin equipos del Consorcio. Un enlace muy rápido y un equipo que ilumina uno de cada N paquetes, «muestreo · total ≈ muestra × N» (`sample`). La imagen, rotulada «imagen · no es el Consorcio»: una encuesta en la calle, con unas pocas personas preguntadas entre muchas (`survey`). Una conversación enorme, «40 GB · millones de paquetes», con muchos puntos iluminados, y la nota «¿hay muestreo? ¿de cuánto?» (`big`). Sin dibujar una conversación pequeña que se escape: es el caso de la pregunta 4",
+      "requiredCues": [
+        "sample",
+        "survey",
+        "big"
+      ]
+    },
+    {
+      "id": "s10-p4",
+      "chapter": 4,
+      "title": "No sale nada",
+      "targetSec": 38,
+      "wordBudget": 103,
+      "goal": "Pregunta tipo test 4 (`q4`). Fondo quieto: una tabla de flujos vacía a media luz, sin texto. Cuenta atrás de 5 s. En `ok-4` se marca la correcta y una conversación de cinco paquetes cruza entre miles sin que se ilumine ninguno. En `trap-4`, la trampa: la tabla vacía tomada como prueba. La regla (`rule-d`), «sin rastro en la muestra: busca en otra fuente», y entra la tarjeta. Es otra red, no el Consorcio",
+      "requiredCues": [
+        "q4",
+        "ok-4",
+        "trap-4",
+        "rule-d"
+      ]
+    },
+    {
+      "id": "s11-cierre",
+      "chapter": 4,
+      "title": "La noche, contada",
+      "targetSec": 55,
+      "wordBudget": 149,
+      "goal": "La línea de tiempo completa del caso de ejemplo (`recap`): «02:41:08 entra · 02:43:05 guarda un cambio · 02:43:12 cae el enlace» (`rule-1`) y «02:43:57 falla la copia · 40 GB hechos · entre 02:45 y 02:50 vuelve el enlace» (`rule-2`), todo en hora local. Una llamada a quien hizo el cambio y dos interfaces contiguas, la que tocaba y la que se cambió; pequeño, «la línea de la corrección tampoco llegó a MON1» (`person`). La copia se lanza otra vez, y en un calendario coinciden «cambios» y «copias» (`rule-3`). Tres fichas: «registros: qué pasó · contadores: en qué estado · flujos: quién con quién» (`phrase`). Indicación hacia el cuestionario de op3m6 (`next`) y tarjeta final (`endcard`)",
+      "requiredCues": [
+        "recap",
+        "rule-1",
+        "rule-2",
+        "person",
+        "rule-3",
+        "phrase",
+        "next",
+        "endcard"
+      ]
+    }
+  ]
+}
