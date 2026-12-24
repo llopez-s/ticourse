@@ -1,10 +1,10 @@
 WEBVTT
 
-00:00:00.400 --> 00:00:04.867
+00:00:00.400 --> 00:00:04.533
 Una vecina abre desde casa
 la web del Consorcio de Arcedo.
 
-00:00:04.867 --> 00:00:07.733
+00:00:04.533 --> 00:00:07.733
 En un instante,
 el nombre ya es una dirección.
 
@@ -69,20 +69,17 @@ la de autoritativa.
 00:01:08.967 --> 00:01:11.467
 Solo puede ponerla quien tiene la zona.
 
-00:01:12.667 --> 00:01:14.533
-¿Te atreves con esta?
+00:01:12.667 --> 00:01:17.133
+¿Te atreves con esta? Al resolutor
+le llega la dirección del proveedor,
 
-00:01:14.533 --> 00:01:17.467
-Al resolutor le llega
-la dirección del proveedor,
-
-00:01:17.467 --> 00:01:20.733
+00:01:17.133 --> 00:01:20.333
 con la marca de autoritativa puesta.
 
-00:01:20.733 --> 00:01:23.233
+00:01:20.333 --> 00:01:23.433
 Y se la pasa al equipo de la vecina.
 
-00:01:23.233 --> 00:01:25.467
+00:01:23.433 --> 00:01:25.467
 ¿Le llega con la marca o sin ella?
 
 00:01:30.733 --> 00:01:32.133
@@ -153,133 +150,130 @@ de vida del propio registro.
 00:02:38.500 --> 00:02:40.967
 En el Consorcio, quince minutos.
 
-00:02:42.167 --> 00:02:44.400
+00:02:42.167 --> 00:02:45.067
 Ahora, a la libreta.
 
-00:02:44.400 --> 00:02:49.533
+00:02:45.067 --> 00:02:50.200
 Desde fuera, alguien pide la dirección
 IPv6 de la web del Consorcio.
 
-00:02:49.533 --> 00:02:53.500
-El nombre existe,
-pero el Consorcio no tiene IPv6.
+00:02:50.200 --> 00:02:55.900
+El nombre existe, pero el Consorcio no
+tiene IPv6. ¿Qué contesta el proveedor?
 
-00:02:53.500 --> 00:02:55.100
-¿Qué contesta el proveedor?
-
-00:03:00.367 --> 00:03:05.100
+00:03:01.167 --> 00:03:05.900
 Una respuesta sin error y vacía,
 con el registro que abre la zona.
 
-00:03:05.100 --> 00:03:08.067
+00:03:05.900 --> 00:03:08.867
 El nombre existe, solo le falta ese dato.
 
-00:03:08.467 --> 00:03:14.433
+00:03:09.267 --> 00:03:15.233
 El código de nombre inexistente es para
 cuando no hay nombre, y aquí lo hay.
 
-00:03:14.433 --> 00:03:17.933
+00:03:15.233 --> 00:03:18.733
 Y las dos negativas se apuntan
 el mismo cuarto de hora.
 
-00:03:20.433 --> 00:03:23.933
+00:03:21.233 --> 00:03:24.733
 La zona del Consorcio está
 en dos servidores del proveedor,
 
-00:03:23.933 --> 00:03:25.967
+00:03:24.733 --> 00:03:26.767
 para no depender de uno.
 
-00:03:26.267 --> 00:03:28.767
+00:03:27.067 --> 00:03:29.567
 En el primario es donde se edita.
 
-00:03:28.767 --> 00:03:32.867
+00:03:29.567 --> 00:03:33.667
 El secundario tiene una copia,
 que pide por transferencia de zona.
 
-00:03:33.167 --> 00:03:36.967
+00:03:33.967 --> 00:03:37.767
 Piensa en un manual con el número
 de edición en la portada.
 
-00:03:36.967 --> 00:03:42.700
+00:03:37.767 --> 00:03:43.500
 Cada cierto tiempo, el secundario mira
 ese número, y solo si ha subido, copia.
 
-00:03:43.000 --> 00:03:46.833
+00:03:43.800 --> 00:03:47.833
 Para no esperar, el primario
 avisa de que hay cambios.
 
-00:03:46.833 --> 00:03:51.067
+00:03:47.833 --> 00:03:51.867
 Pero el aviso solo hace que mire
 antes, porque manda el número.
 
-00:03:51.367 --> 00:03:55.300
+00:03:52.167 --> 00:03:56.100
 La copia puede ser entera
 o solo de lo que ha cambiado.
 
-00:03:55.300 --> 00:04:00.167
+00:03:56.100 --> 00:04:00.967
 La entera viaja siempre por TCP,
 en el puerto cincuenta y tres.
 
-00:04:00.467 --> 00:04:03.900
+00:04:01.267 --> 00:04:04.700
 Las consultas van por UDP,
 al mismo puerto.
 
-00:04:03.900 --> 00:04:08.467
+00:04:04.700 --> 00:04:09.267
 Y si una respuesta no cabe,
 llega recortada y se repite por TCP.
 
-00:04:08.467 --> 00:04:11.467
+00:04:09.267 --> 00:04:12.267
 O sea, el DNS no es solo UDP.
 
-00:04:12.667 --> 00:04:14.900
+00:04:13.467 --> 00:04:15.267
 La última va de copias.
 
-00:04:14.900 --> 00:04:18.933
+00:04:15.267 --> 00:04:19.367
 Supón que el secundario pide solo
 los cambios desde su versión.
 
-00:04:18.933 --> 00:04:23.267
+00:04:19.367 --> 00:04:24.067
 Pero el primario ya no guarda
 lo que cambió desde entonces. ¿Qué hace?
 
-00:04:28.533 --> 00:04:33.267
+00:04:29.333 --> 00:04:34.067
 Le manda la zona completa, como si
 le hubiera pedido la copia entera.
 
-00:04:33.667 --> 00:04:37.467
+00:04:34.467 --> 00:04:38.267
 Un rechazo sería para quien
 no tiene permiso para copiar,
 
-00:04:37.467 --> 00:04:39.533
+00:04:38.267 --> 00:04:40.333
 y el secundario lo tiene.
 
-00:04:39.533 --> 00:04:43.933
+00:04:40.333 --> 00:04:44.733
 O sea, si no puede dar solo
 los cambios, va el manual entero.
 
-00:04:47.033 --> 00:04:49.133
+00:04:47.833 --> 00:04:49.933
 Para cerrar el expediente.
 
-00:04:49.133 --> 00:04:54.033
+00:04:49.933 --> 00:04:54.833
 La gestora te da la respuesta hecha,
 y ella va de ventanilla en ventanilla.
 
-00:04:54.300 --> 00:04:58.967
+00:04:55.100 --> 00:04:59.767
 Lo que apunta en la libreta caduca,
 también lo que no existe.
 
-00:04:58.967 --> 00:05:03.100
+00:04:59.767 --> 00:05:03.900
 Y el secundario copia solo si
 sube el número de la portada.
 
-00:05:03.400 --> 00:05:05.833
+00:05:04.200 --> 00:05:06.633
 Si un nombre no da lo que esperas,
 
-00:05:05.833 --> 00:05:09.800
+00:05:06.633 --> 00:05:10.600
 piensa quién te contesta y desde
 cuándo lo tiene apuntado.
 
-00:05:09.800 --> 00:05:12.833
+00:05:10.600 --> 00:05:13.633
 Y para rematar,
 las preguntas de la lección.
 

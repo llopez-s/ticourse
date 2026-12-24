@@ -269,7 +269,7 @@ el aviso de NOTIFY no basta, manda la comparación del SERIAL.`,
     {
       t: 'video',
       title: 'DNS: resolución recursiva e iterativa, caché y transferencias de zona',
-      youtube: 'z9dHxTbusYU',
+      youtube: 'RRg4Kg3EB_o',
       poster: 'videos/dns-arcedo-poster.png',
       transcript: 'videos/dns-arcedo-transcript.txt',
     },

@@ -57,7 +57,7 @@ Para no esperar, el primario avisa de que hay cambios. Pero el aviso solo hace q
 La copia puede ser entera o solo de lo que ha cambiado. La entera viaja siempre por TCP, en el puerto cincuenta y tres.
 Las consultas van por UDP, al mismo puerto. Y si una respuesta no cabe, llega recortada y se repite por TCP. O sea, el DNS no es solo UDP.
 
-00:04:12  Cambios que ya no están
+00:04:13  Cambios que ya no están
 
 La última va de copias. Supón que el secundario pide solo los cambios desde su versión. Pero el primario ya no guarda lo que cambió desde entonces. ¿Qué hace?
 
@@ -69,7 +69,7 @@ La última va de copias. Supón que el secundario pide solo los cambios desde su
 Le manda la zona completa, como si le hubiera pedido la copia entera.
 Un rechazo sería para quien no tiene permiso para copiar, y el secundario lo tiene. O sea, si no puede dar solo los cambios, va el manual entero.
 
-00:04:46  Para el expediente
+00:04:47  Para el expediente
 
 Para cerrar el expediente. La gestora te da la respuesta hecha, y ella va de ventanilla en ventanilla.
 Lo que apunta en la libreta caduca, también lo que no existe. Y el secundario copia solo si sube el número de la portada.

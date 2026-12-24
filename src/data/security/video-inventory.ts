@@ -892,11 +892,11 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "title": "DNS: resolución recursiva e iterativa, caché y transferencias de zona",
     "status": "integrated",
     "role": "principal",
-    "youtube": "z9dHxTbusYU",
+    "youtube": "RRg4Kg3EB_o",
     "poster": "videos/dns-arcedo-poster.png",
     "transcript": "videos/dns-arcedo-transcript.txt",
     "captions": "videos/dns-arcedo-captions.vtt",
-    "durationSeconds": 314,
+    "durationSeconds": 315,
     "verifiedAgainst": "videos/dns-arcedo-captions.vtt",
     "evidence": "src/data/security/produced-videos.json",
     "chapters": [
@@ -926,11 +926,11 @@ export const VIDEO_INVENTORY: VideoResource[] = [
       },
       {
         "title": "Cambios que ya no están",
-        "start": 252
+        "start": 253
       },
       {
         "title": "Para el expediente",
-        "start": 286
+        "start": 287
       }
     ]
   },
