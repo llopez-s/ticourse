@@ -22,10 +22,18 @@ export function isReviewDue(m: Mistake, now: number, today: string) {
 // Choose due recall before immediate practice. Within each group, revisit
 // recurring errors first, then the least recently attempted questions.
 export function reviewQueue<T extends { m: Mistake }>(rows: T[], now: number, today: string) {
-  return [...rows].sort(({m:a}, {m:b}) =>
+  if (rows.length < 32) return [...rows].sort(({m:a}, {m:b}) =>
     Number(isReviewDue(b, now, today)) - Number(isReviewDue(a, now, today)) ||
     Number(b.misses >= 2) - Number(a.misses >= 2) ||
     a.attempted - b.attempted);
+  const groups: T[][] = [[], [], [], []];
+  for (const row of rows) {
+    // The two Boolean priorities form four disjoint buckets, in sort order.
+    const group = Number(!isReviewDue(row.m, now, today)) * 2 + Number(!(row.m.misses >= 2));
+    groups[group].push(row);
+  }
+  for (const group of groups) group.sort(({ m: a }, { m: b }) => a.attempted - b.attempted);
+  return groups[0].concat(groups[1], groups[2], groups[3]);
 }
 
 export function signature(q: Question) {

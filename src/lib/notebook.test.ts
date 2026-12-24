@@ -209,3 +209,32 @@ it('keeps exam confirmation times out of storage and preserves omissions and err
   expect(rows.find(m=>m.id===other.id)).toMatchObject({ misses: 0, blanks: 1, chosen: -1 });
   expect([...values.values()][0]).not.toContain('confirmed');
 });
+
+it('keeps short and large review queues equivalent, including stable ties and original row references', () => {
+  const day = 86400000;
+  const now = 2 * day;
+  const today = '2026-01-03';
+  const miss = updateMistake(undefined, q, 0, 0, '2026-01-01')!;
+  for (const size of [0, 3, 31, 32, 100, 400]) {
+    const rows = Array.from({ length: size }, (_, i) => ({
+      index: i,
+      m: {
+        ...miss,
+        misses: i % 4,
+        attempted: [0, day, day + 1][i % 3],
+        schedule: { ...miss.schedule, reps: i % 3, due: i % 5 === 0 ? '2026-01-04' : today },
+      },
+    }));
+    const history = rows.slice();
+    Object.freeze(rows);
+    const expected = [...rows].sort(({ m: a }, { m: b }) =>
+      Number(isReviewDue(b, now, today)) - Number(isReviewDue(a, now, today)) ||
+      Number(b.misses >= 2) - Number(a.misses >= 2) ||
+      a.attempted - b.attempted);
+    const actual = reviewQueue(rows, now, today);
+    expect(actual).toEqual(expected);
+    expect(actual.every((row, i) => row === expected[i])).toBe(true);
+    expect(rows).toEqual(history);
+    expect(actual).not.toBe(rows);
+  }
+});
