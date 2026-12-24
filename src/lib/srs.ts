@@ -98,3 +98,35 @@ export function countQueue(
   }
   return { due, fresh };
 }
+
+/**
+ * The dashboard and its top bar read the same badge counts. Both inputs are
+ * immutable references from the profile store and static course catalog.
+ * Share their count across renders, but invalidate on a new date, daily quota,
+ * card state or track. Weak keys do not retain obsolete profiles or catalogs.
+ */
+const badgeCounts = new WeakMap<Record<string, CardState>, WeakMap<string[], {
+  today: string;
+  newRemaining: number;
+  counts: Readonly<{ due: number; fresh: number }>;
+}>>();
+
+export function countQueueForBadge(
+  srs: Record<string, CardState>,
+  allIds: string[],
+  today: string,
+  newRemaining: number,
+): Readonly<{ due: number; fresh: number }> {
+  let byTrack = badgeCounts.get(srs);
+  if (!byTrack) {
+    byTrack = new WeakMap();
+    badgeCounts.set(srs, byTrack);
+  }
+  const cached = byTrack.get(allIds);
+  if (cached?.today === today && Object.is(cached.newRemaining, newRemaining)) {
+    return cached.counts;
+  }
+  const counts = Object.freeze(countQueue(srs, allIds, today, newRemaining));
+  byTrack.set(allIds, { today, newRemaining, counts });
+  return counts;
+}

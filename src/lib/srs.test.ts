@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQueue, countQueue, review, reviewHint } from './srs';
+import { buildQueue, countQueue, countQueueForBadge, review, reviewHint } from './srs';
 
 describe('repaso de tarjetas', () => {
   const today = '2026-12-31';
@@ -36,5 +36,23 @@ describe('repaso de tarjetas', () => {
     expect(countQueue(srs, ids, today, -1)).toEqual({ due: 2, fresh: 0 });
     expect(countQueue(srs, ids, '2027-01-01', 10)).toEqual({ due: 3, fresh: 2 });
     expect(countQueue(srs, [], today, 10)).toEqual({ due: 0, fresh: 0 });
+  });
+  it('shares immutable badge counts without keeping stale profile, track, date or quota values', () => {
+    const ids = ['a', 'b', 'c'];
+    const secondTrack = ['a', 'd'];
+    const srs = { a: review(undefined, 4, today) };
+    const first = countQueueForBadge(srs, ids, today, 1);
+    expect(first).toEqual(countQueue(srs, ids, today, 1));
+    expect(countQueueForBadge(srs, ids, today, 1)).toBe(first);
+    expect(Object.isFrozen(first)).toBe(true);
+    const other = countQueueForBadge(srs, secondTrack, today, 1);
+    expect(other).toEqual(countQueue(srs, secondTrack, today, 1));
+    expect(countQueueForBadge(srs, ids, today, 1)).toBe(first);
+    expect(countQueueForBadge(srs, ids, '2027-01-01', 1)).toEqual({ due: 1, fresh: 1 });
+    expect(countQueueForBadge(srs, ids, today, 0)).toEqual({ due: 0, fresh: 0 });
+    const updated = { ...srs, b: review(undefined, 0, today) };
+    expect(countQueueForBadge(updated, ids, today, 1)).toEqual({ due: 1, fresh: 1 });
+    const reset = {};
+    expect(countQueueForBadge(reset, ids, today, 10)).toEqual({ due: 0, fresh: 3 });
   });
 });
