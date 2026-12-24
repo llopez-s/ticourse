@@ -9,6 +9,8 @@ export function md(text: string): ReactNode[] {
 }
 
 function parseCode(text: string, keyBase: number): ReactNode[] {
+  // A missing delimiter means a single split part at index 0. Keep its key base.
+  if (!text.includes('`')) return parseBold(text, keyBase * 100);
   const out: ReactNode[] = [];
   const parts = text.split(/`([^`]+)`/g);
   parts.forEach((part, i) => {
@@ -29,6 +31,7 @@ function parseCode(text: string, keyBase: number): ReactNode[] {
 }
 
 function parseBold(text: string, keyBase: number): ReactNode[] {
+  if (!text.includes('**')) return parseItalic(text, keyBase * 100);
   const out: ReactNode[] = [];
   const parts = text.split(/\*\*([^*]+)\*\*/g);
   parts.forEach((part, i) => {
@@ -46,6 +49,7 @@ function parseBold(text: string, keyBase: number): ReactNode[] {
 }
 
 function parseItalic(text: string, keyBase: number): ReactNode[] {
+  if (!text.includes('*')) return text ? [text] : [];
   const out: ReactNode[] = [];
   const parts = text.split(/\*([^*]+)\*/g);
   parts.forEach((part, i) => {
