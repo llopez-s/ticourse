@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'dominio-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP5M2 — Active Directory: bosque, dominio y OU; controladores, réplica y sitios;
@@ -325,6 +328,21 @@ export const OP5_M2: Module = {
       kind: 'exam',
       title: 'Lo que más se confunde',
       md: '**Todo esto es valor del fabricante: Microsoft**, no norma. **FSMO:** cinco roles; literal, **uno de esquema por bosque** y **un RID por dominio**; el **emulador de PDC** procesa el bloqueo y es la referencia horaria (DC1 en el Consorcio, con los cinco roles). **Infraestructura:** no en un catálogo global, salvo que todos los DC lo sean. **RID:** bloques de **500**. **Catálogo global:** réplica parcial de solo lectura de los demás dominios; puertos **3268/3269** (cuál lleva SSL lo dice IANA, no la tabla de Microsoft). **`sAMAccountName`:** **20** caracteres como mucho; **UPN** único en el bosque. **Grupos:** el local de dominio da permisos **solo en su dominio**; los de distribución no dan permisos; AGDLP es práctica habitual, no término de Microsoft. **GPO:** local, sitio, dominio, OU; gana lo más cercano; **Exigido gana al bloqueo de herencia**; equipo gana a usuario; clientes cada **90 + 0-30 min**, DC cada **5**. **Bloqueo por defecto: 0, sin bloqueo**; 10 y 15 son recomendación de las líneas base; 12/24/10/15/15 y la PSO de 15 son del Consorcio. **Directivas específicas:** a usuarios y grupos globales, nunca a OU. **Niveles funcionales:** 2025, 2016 y 2012 R2.',
+    },
+    {
+      t: 'video',
+      title: 'Active Directory por dentro: OU, SID, controladores y roles FSMO',
+      youtube: '8gpdCmWsv-4',
+      poster: 'videos/dominio-arcedo-poster.png',
+      transcript: 'videos/dominio-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op5m2?video=dominio-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [

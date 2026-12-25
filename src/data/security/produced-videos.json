@@ -873,6 +873,81 @@
     }
   },
   {
+    "id": "dominio-arcedo",
+    "track": "opo",
+    "lessonId": "op5m2",
+    "title": "Active Directory por dentro: OU, SID, controladores y roles FSMO",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "8gpdCmWsv-4",
+    "poster": "videos/dominio-arcedo-poster.png",
+    "transcript": "videos/dominio-arcedo-transcript.txt",
+    "captions": "videos/dominio-arcedo-captions.vtt",
+    "durationSeconds": 500,
+    "verifiedAgainst": "videos/dominio-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Tres avisos",
+        "start": 0
+      },
+      {
+        "title": "Los cajones del archivador",
+        "start": 23
+      },
+      {
+        "title": "El traslado",
+        "start": 94
+      },
+      {
+        "title": "Dos nombres y un número",
+        "start": 137
+      },
+      {
+        "title": "Dos números casi iguales",
+        "start": 205
+      },
+      {
+        "title": "El camino hasta el CPD",
+        "start": 242
+      },
+      {
+        "title": "Que no vuelva a pasar",
+        "start": 308
+      },
+      {
+        "title": "Los talonarios",
+        "start": 348
+      },
+      {
+        "title": "Una mañana sin DC1",
+        "start": 419
+      },
+      {
+        "title": "La lista, resuelta",
+        "start": 464
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-25",
+      "project": "video/dominio-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "f4a2db631e5aa31c251b753b5bde849f49f3c6dd845edcc5c434521303ad9b4d",
+      "audioSourceHash": "13ca70c50be7760782cba163d7356b8ff3ae5814909397f29c40ebba41fa2484",
+      "renderedFiles": [
+        "dominio-arcedo.mp4"
+      ],
+      "renderedHash": "f434d17addbbbb83a554f64f645fc4adccb081e9d2eb36ee2d1531be4e25e3ea",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/dominio-arcedo-poster.png": "09bed56b18f8e3cd92443b58950eae5d4f74fb95722a1927373ef07ebc8ee834",
+        "videos/dominio-arcedo-transcript.txt": "7da6238a7bfaf7323b2696ee94a01c5704c2cf63074451bf021bbf037b18319b",
+        "videos/dominio-arcedo-captions.vtt": "ba0c6a67e97fdd454eca13d26713645714e9b4031d4a77631738ced16c40e8e5"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "examen-halden",
     "track": "secplus",
     "lessonId": "sp6m1",

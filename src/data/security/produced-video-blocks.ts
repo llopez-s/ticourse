@@ -192,6 +192,16 @@ const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
     }
   },
   {
+    "lessonId": "op5m2",
+    "block": {
+      "t": "video",
+      "title": "Active Directory por dentro: OU, SID, controladores y roles FSMO",
+      "youtube": "8gpdCmWsv-4",
+      "poster": "videos/dominio-arcedo-poster.png",
+      "transcript": "videos/dominio-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "sp6m1",
     "block": {
       "t": "video",

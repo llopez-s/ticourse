@@ -1,0 +1,476 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.300
+Acabas de llegar al Servicio
+de Informática de Arcedo.
+
+00:00:04.300 --> 00:00:09.567
+En la lista de avisos te esperan un alta,
+un traslado y una oficina sin conexión.
+
+00:00:09.867 --> 00:00:12.300
+Los tres pasan por el directorio,
+
+00:00:12.300 --> 00:00:16.433
+donde están apuntadas las cuentas
+y los equipos de la casa.
+
+00:00:16.433 --> 00:00:18.567
+Vamos a ver cómo se ordena,
+
+00:00:18.567 --> 00:00:22.900
+qué identifica a una cuenta
+y qué falla si no llegas hasta él.
+
+00:00:24.100 --> 00:00:26.000
+Empezamos por el alta.
+
+00:00:26.000 --> 00:00:30.067
+Hay que crear la cuenta de Ana,
+y lo primero es saber dónde va.
+
+00:00:30.333 --> 00:00:32.433
+El Consorcio tiene un dominio,
+
+00:00:32.433 --> 00:00:36.467
+un conjunto de cuentas y equipos
+que se gestionan juntos.
+
+00:00:36.467 --> 00:00:40.233
+Ahí se comprueba quién es cada
+persona y en qué grupos está.
+
+00:00:40.500 --> 00:00:44.633
+Por encima está el bosque,
+que puede reunir varios dominios.
+
+00:00:44.633 --> 00:00:47.200
+Todos comparten el esquema, o sea,
+
+00:00:47.200 --> 00:00:50.800
+la lista de qué datos puede
+llevar cada cuenta y cada equipo.
+
+00:00:51.067 --> 00:00:54.467
+Y dentro del dominio van
+las unidades organizativas.
+
+00:00:54.467 --> 00:00:57.033
+Son como los cajones de un archivador.
+
+00:00:57.033 --> 00:01:00.667
+Hay uno para la gente de la sede,
+otro para las oficinas,
+
+00:01:00.667 --> 00:01:04.267
+y otros para puestos, servidores
+y cuentas de administración.
+
+00:01:04.567 --> 00:01:06.400
+¿Para qué tanto cajón?
+
+00:01:06.400 --> 00:01:11.533
+Primero, para dar a cada uno sus ajustes,
+que se reparten con directivas.
+
+00:01:11.533 --> 00:01:16.267
+Un servidor del CPD no necesita los mismos
+que un puesto de atención al público.
+
+00:01:16.567 --> 00:01:21.800
+Y segundo, para delegar. Una técnica
+puede gestionar los equipos de los puestos
+
+00:01:21.800 --> 00:01:23.567
+sin mandar en todo el dominio.
+
+00:01:23.833 --> 00:01:25.833
+Fíjate en lo que no hace.
+
+00:01:25.833 --> 00:01:30.567
+Los permisos de una carpeta se dan
+a cuentas o a grupos de seguridad.
+
+00:01:30.567 --> 00:01:33.400
+Estar en un cajón no abre ninguna carpeta.
+
+00:01:34.600 --> 00:01:37.133
+Segundo aviso, el traslado.
+
+00:01:37.133 --> 00:01:40.233
+Una administrativa pasa
+de una oficina a la sede.
+
+00:01:40.233 --> 00:01:45.333
+Mueven su cuenta de cajón y no tocan
+nada más. ¿Qué puede cambiar para ella?
+
+00:01:50.600 --> 00:01:54.733
+Las directivas que le llegan
+y quién puede gestionar su cuenta.
+
+00:01:54.733 --> 00:01:57.067
+Las dos cosas las decide el cajón.
+
+00:01:57.467 --> 00:02:01.767
+Las carpetas siguen igual,
+porque sus grupos son los de antes.
+
+00:02:01.767 --> 00:02:04.867
+Así que un traslado bien
+hecho tiene dos partes,
+
+00:02:04.867 --> 00:02:07.367
+moverla de cajón y revisar sus grupos.
+
+00:02:07.667 --> 00:02:12.833
+Si te saltas la segunda,
+puede que le falten accesos en la sede.
+
+00:02:12.833 --> 00:02:15.500
+O que conserve otros que ya no le tocan.
+
+00:02:18.000 --> 00:02:20.100
+Volvamos a la cuenta de Ana.
+
+00:02:20.100 --> 00:02:25.100
+Para entrar tiene un nombre corto,
+su nombre, un punto y su apellido.
+
+00:02:25.367 --> 00:02:28.700
+Ese nombre admite veinte
+caracteres como mucho.
+
+00:02:28.700 --> 00:02:34.167
+Con un apellido compuesto te puedes pasar,
+y conviene decidir antes cómo se acorta.
+
+00:02:34.467 --> 00:02:38.700
+Tiene otro con arroba,
+que aquí coincide con el correo.
+
+00:02:38.700 --> 00:02:41.367
+Ese no se puede repetir en todo el bosque.
+
+00:02:41.667 --> 00:02:45.467
+Pero lo que identifica a la cuenta
+no es ninguno de los dos.
+
+00:02:45.467 --> 00:02:49.733
+Es un número, el identificador
+de seguridad, el SID.
+
+00:02:50.033 --> 00:02:51.767
+Tiene dos partes.
+
+00:02:51.767 --> 00:02:55.267
+La primera es la del dominio,
+igual para todos.
+
+00:02:55.267 --> 00:02:58.833
+El último tramo es distinto
+en cada cuenta y en cada grupo.
+
+00:02:59.133 --> 00:03:01.633
+Como el número de socio de un club.
+
+00:03:01.633 --> 00:03:06.900
+Puede haber dos socios que se llamen
+igual, pero cada número es de uno solo.
+
+00:03:06.900 --> 00:03:11.067
+Y si alguien se da de baja,
+su número no vuelve a salir.
+
+00:03:11.367 --> 00:03:15.067
+Por eso hay que pensárselo
+antes de borrar una cuenta.
+
+00:03:15.067 --> 00:03:21.033
+Si esa persona vuelve y le creas otra
+con el mismo nombre, parece la de siempre.
+
+00:03:21.033 --> 00:03:24.167
+Pero no tiene ni
+sus grupos ni sus permisos.
+
+00:03:25.867 --> 00:03:29.333
+Ahora estás revisando quién
+ha entrado en una carpeta.
+
+00:03:29.333 --> 00:03:32.767
+En el registro salen dos
+identificadores de cuentas,
+
+00:03:32.767 --> 00:03:36.767
+iguales menos en el último tramo.
+¿Qué puedes asegurar?
+
+00:03:42.033 --> 00:03:45.267
+Que son dos cuentas
+distintas del mismo dominio.
+
+00:03:45.267 --> 00:03:49.367
+La primera parte coincide,
+y la que señala a cada una, no.
+
+00:03:49.767 --> 00:03:54.933
+Si pensabas en una sola cuenta,
+vista desde dos servidores, no puede ser.
+
+00:03:54.933 --> 00:03:57.133
+Su número es el mismo en todos.
+
+00:03:57.133 --> 00:04:00.367
+Lee primero el dominio
+y, al final, quién es.
+
+00:04:02.867 --> 00:04:06.200
+Tercer aviso, la oficina sin conexión.
+
+00:04:06.200 --> 00:04:08.967
+Se han caído la línea y su respaldo.
+
+00:04:08.967 --> 00:04:12.600
+Llaman con un móvil, porque
+ningún puesto llega al dominio.
+
+00:04:12.867 --> 00:04:14.367
+Los controladores son los
+
+00:04:14.367 --> 00:04:18.467
+servidores que guardan el directorio
+y comprueban las contraseñas.
+
+00:04:18.467 --> 00:04:22.667
+El Consorcio tiene dos,
+los dos en el CPD de la sede.
+
+00:04:22.667 --> 00:04:24.633
+En las oficinas no hay ninguno.
+
+00:04:24.933 --> 00:04:28.800
+O sea, que cada comprobación
+cruza esa conexión.
+
+00:04:28.800 --> 00:04:34.367
+Si se corta, el directorio puede estar
+perfecto, y la oficina no lo alcanza.
+
+00:04:34.367 --> 00:04:39.200
+Comprueba primero si desde allí se llega
+al CPD, antes de tocar un controlador.
+
+00:04:39.500 --> 00:04:42.167
+Dentro del CPD hay más margen.
+
+00:04:42.167 --> 00:04:45.300
+Puedes hacer un cambio
+en cualquiera de los dos,
+
+00:04:45.300 --> 00:04:49.033
+y se copia al otro,
+normalmente en menos de un minuto.
+
+00:04:49.333 --> 00:04:53.133
+¿Y si dos técnicos corrigen
+a la vez el teléfono de Ana,
+
+00:04:53.133 --> 00:04:55.567
+cada uno en un controlador?
+
+00:04:55.567 --> 00:04:57.800
+Se queda el último que se escribió.
+
+00:04:58.100 --> 00:05:01.167
+Y una palabra que sale enseguida, sitio.
+
+00:05:01.167 --> 00:05:05.467
+Así llama el directorio a un grupo
+de redes bien comunicadas entre sí.
+
+00:05:05.467 --> 00:05:07.267
+El Consorcio tiene uno solo.
+
+00:05:08.467 --> 00:05:13.367
+Tras el susto, llegan las propuestas.
+Quieren que los puestos de esa oficina
+
+00:05:13.367 --> 00:05:18.067
+puedan validarse en un controlador aunque
+se quede aislada. ¿Cuál lo consigue?
+
+00:05:23.333 --> 00:05:28.867
+Poner allí un controlador que también dé
+DNS, para que los puestos lo encuentren.
+
+00:05:28.867 --> 00:05:32.667
+La comprobación se hace en la oficina,
+sin cruzar la línea.
+
+00:05:33.067 --> 00:05:35.667
+Crear solo el sitio se queda corto.
+
+00:05:35.667 --> 00:05:38.467
+El directorio sabe qué redes hay allí,
+
+00:05:38.467 --> 00:05:42.367
+pero en la oficina sigue sin haber
+quien compruebe una contraseña.
+
+00:05:42.367 --> 00:05:47.100
+Y el controlador no sale gratis, porque
+también hay que protegerlo y mantenerlo.
+
+00:05:48.967 --> 00:05:53.333
+Hemos dicho que los cambios se pueden
+hacer en cualquier controlador.
+
+00:05:53.333 --> 00:05:55.967
+Pues hay tareas que solo puede hacer uno.
+
+00:05:56.233 --> 00:05:59.533
+Piensa en una oficina donde
+cualquiera rellena impresos.
+
+00:05:59.533 --> 00:06:03.067
+Pero cambiar el modelo,
+o repartir los talonarios numerados,
+
+00:06:03.067 --> 00:06:05.100
+lo hace una sola persona.
+
+00:06:05.400 --> 00:06:10.467
+En el directorio, esas tareas son cinco,
+los roles de maestro único.
+
+00:06:10.467 --> 00:06:12.233
+Uno cambia el esquema,
+
+00:06:12.233 --> 00:06:16.233
+que aquí sería el modelo del impreso,
+común a todo el bosque.
+
+00:06:16.233 --> 00:06:18.200
+Otro añade o quita dominios.
+
+00:06:18.500 --> 00:06:21.833
+El tercero reparte números
+para las cuentas nuevas.
+
+00:06:21.833 --> 00:06:25.100
+A cada controlador le da
+un talonario de quinientos.
+
+00:06:25.100 --> 00:06:28.167
+El cuarto cuida las referencias
+a otros dominios,
+
+00:06:28.167 --> 00:06:30.367
+y el Consorcio solo tiene un dominio.
+
+00:06:30.667 --> 00:06:34.567
+Y el que más se nota
+es el emulador de PDC.
+
+00:06:34.567 --> 00:06:37.700
+Marca la hora, recibe
+con preferencia los cambios
+
+00:06:37.700 --> 00:06:40.933
+de contraseña y procesa
+el bloqueo de las cuentas.
+
+00:06:41.233 --> 00:06:45.433
+Por eso, si a un controlador
+no le cuadra una contraseña,
+
+00:06:45.433 --> 00:06:48.400
+le pregunta a él antes de dar el error.
+
+00:06:48.400 --> 00:06:50.300
+A lo mejor la acaban de cambiar.
+
+00:06:50.567 --> 00:06:54.167
+En el Consorcio, el primer
+controlador tiene los cinco roles.
+
+00:06:54.167 --> 00:06:59.000
+Y los dos guardan el catálogo global,
+para buscar en todo el bosque.
+
+00:07:00.200 --> 00:07:03.700
+Imagina otra mañana en la que falla
+el primer controlador.
+
+00:07:03.700 --> 00:07:07.567
+El segundo sigue en pie
+y nadie mueve los roles.
+
+00:07:07.567 --> 00:07:09.367
+¿Qué tarea se queda esperando?
+
+00:07:14.633 --> 00:07:20.333
+Ampliar el esquema, o sea, añadir un dato
+nuevo a los que puede llevar cada cuenta.
+
+00:07:20.333 --> 00:07:24.167
+Eso solo lo hace el primer
+controlador, y está apagado.
+
+00:07:24.567 --> 00:07:27.600
+Dar de alta a alguien sí se puede.
+
+00:07:27.600 --> 00:07:31.367
+El segundo controlador ya
+tiene su talonario de números,
+
+00:07:31.367 --> 00:07:33.000
+y con él crea la cuenta.
+
+00:07:33.300 --> 00:07:37.867
+Por eso viene bien tener apuntado
+qué controlador lleva cada rol.
+
+00:07:37.867 --> 00:07:42.467
+Así sabes qué tarea puede esperar
+y qué rol hay que pasar al otro.
+
+00:07:44.467 --> 00:07:46.400
+Lista resuelta.
+
+00:07:46.400 --> 00:07:49.567
+El cajón decide las directivas
+y quién gestiona.
+
+00:07:49.567 --> 00:07:52.600
+Los permisos van por otro lado,
+con los grupos.
+
+00:07:52.900 --> 00:07:56.667
+Una cuenta es su SID,
+aunque el nombre se repita.
+
+00:07:56.667 --> 00:08:01.333
+Sin camino hasta un controlador no hay
+comprobación, por muy sano que esté.
+
+00:08:01.633 --> 00:08:05.900
+Y cinco tareas tienen un solo dueño,
+aquí el primer controlador.
+
+00:08:06.200 --> 00:08:08.733
+La próxima vez que alguien
+no pueda entrar,
+
+00:08:08.733 --> 00:08:12.867
+tienes tres sospechosos, la cuenta,
+el camino y el controlador.
+
+00:08:12.867 --> 00:08:16.567
+El segundo vídeo va de grupos,
+directivas y contraseñas.
+
+00:08:16.567 --> 00:08:18.867
+Y en la lección tienes el cuestionario.
+
