@@ -39,7 +39,17 @@
     "mudanza": { "cambia": [1, 48], "antigua": [49, 98], "renueva": [99, 144] },
     "buzones": { "nadie": [1, 46], "vacio": [47, 96], "igual": [97, 138] },
     "ediciones": { "mira": [1, 48], "avisa": [49, 86], "copia": [87, 130], "entero": [131, 180] },
-    "postal": { "cabe": [1, 40], "recorta": [41, 86], "certifica": [87, 142] }
+    "postal": { "cabe": [1, 40], "recorta": [41, 86], "certifica": [87, 142] },
+    "tablon": { "llega": [1, 32], "avisos": [33, 68], "resuelve": [69, 104] },
+    "archivador": { "abre": [1, 32], "guarda": [33, 66], "instruye": [67, 100], "delega": [101, 136], "traslada": [137, 170] },
+    "carpeta": { "prueba": [1, 34], "grupo": [35, 68], "conserva": [69, 104] },
+    "bosque": { "dominio": [1, 32], "bosque": [33, 66], "esquema": [67, 100] },
+    "carnes": { "club": [1, 32], "baja": [33, 64], "vuelve": [65, 102] },
+    "bloques": { "forma": [1, 32], "separa": [33, 64], "compara": [65, 100] },
+    "comarcal": { "corta": [1, 34], "intenta": [35, 68], "instala": [69, 104], "cerca": [105, 138] },
+    "gemelos": { "copia": [1, 34], "choca": [35, 70], "pregunta": [71, 104], "apaga": [105, 136] },
+    "talonarios": { "rellena": [1, 32], "modelo": [33, 66], "reparte": [67, 100], "arranca": [101, 134] },
+    "cinco": { "presenta": [1, 36], "pdc": [37, 72], "reune": [73, 106] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -74,7 +84,17 @@
     "mudanza": ["antigua", "cambia", "cartel", "casa", "foco", "mensajero", "nota", "renueva", "vacia"],
     "buzones": ["bandeja", "foco", "hueco", "igual", "nadie", "puerta", "reloj1", "reloj2", "tarjeta", "vacio"],
     "ediciones": ["avisa", "cajon", "campana", "catalejo", "copia", "copiado", "entero", "foco", "mira", "original", "portada", "portada2"],
-    "postal": ["cabe", "certifica", "cinta", "entera", "foco", "rampa", "ranura", "recorta", "trozo"]
+    "postal": ["cabe", "certifica", "cinta", "entera", "foco", "rampa", "ranura", "recorta", "trozo"],
+    "tablon": ["aviso1", "aviso2", "aviso3", "avisos", "foco", "llega", "resuelve", "tecnico"],
+    "archivador": ["abre", "cajon1", "cajon2", "cajon3", "cajon4", "cajon5", "delega", "ficha", "foco", "guarda", "insignias", "instruye", "llave", "traslada"],
+    "carpeta": ["cierre", "conserva", "foco", "grupo", "insignia", "lector", "lector2", "prueba"],
+    "bosque": ["bosque", "cerco", "cupula", "dominio", "esquema", "foco", "isla2", "plantilla", "puerta"],
+    "carnes": ["baja", "bolsillos", "carne1", "carne2", "club", "foco", "libro", "muescas1", "muescas2", "vuelve"],
+    "bloques": ["compara", "cuenta", "cuenta2", "dominio", "fila2", "foco", "forma", "separa"],
+    "comarcal": ["cerca", "corta", "corte", "cpd", "foco", "hueco", "instala", "intenta", "nuevo", "oficina", "puesto", "respaldo"],
+    "gemelos": ["apaga", "choca", "copia", "dc1", "dc2", "foco", "libro1", "libro2", "pasarela", "pregunta"],
+    "talonarios": ["arranca", "candado", "foco", "impreso", "mesa", "modelo", "rellena", "reparte", "talon", "torre"],
+    "cinco": ["barrera", "dc1", "dc2", "esquema", "foco", "infra", "nombres", "pdc", "presenta", "reloj", "reune", "rid"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

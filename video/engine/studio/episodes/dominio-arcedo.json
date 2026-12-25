@@ -1,0 +1,1233 @@
+{
+  "version": 2,
+  "slug": "dominio-arcedo",
+  "title": "Active Directory: un alta, un traslado y una oficina sin conexión",
+  "shortTitle": "Active Directory por dentro",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s02-06",
+    "s02-07",
+    "s03-01",
+    "s03-02",
+    "s03-03",
+    "s03-04"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-04": {
+      "emocion": "calidez"
+    },
+    "s03-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "traslada"
+      }
+    },
+    "s04-04": {
+      "emocion": "sorpresa"
+    },
+    "s04-06": {
+      "emocion": "calidez"
+    },
+    "s05-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "compara"
+      }
+    },
+    "s06-05": {
+      "emocion": "sorpresa"
+    },
+    "s07-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "instala"
+      }
+    },
+    "s08-02": {
+      "emocion": "calidez"
+    },
+    "s08-06": {
+      "emocion": "sorpresa"
+    },
+    "s09-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "apaga"
+      }
+    },
+    "s10-01": {
+      "emocion": "alegria"
+    },
+    "s10-04": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "tablon",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO  ·  DATOS FICTICIOS",
+      "heading": "Tres avisos",
+      "beats": [
+        {
+          "at": "desk",
+          "big": "Servicio de Informática",
+          "detail": "Consorcio de Arcedo · acabas de llegar",
+          "layout": "protagonista",
+          "motion": "llega",
+          "actionCues": {
+            "1": "Acabas",
+            "11": "Servicio",
+            "22": "Arcedo"
+          }
+        },
+        {
+          "at": "tickets",
+          "big": "Tres avisos en la lista",
+          "detail": "Ejemplo · Ana Ruiz, persona de ejercicio",
+          "layout": "protagonista",
+          "motion": "avisos",
+          "actionCues": {
+            "33": "lista",
+            "42": "alta",
+            "63": "conexión"
+          }
+        },
+        {
+          "at": "title",
+          "big": "Active Directory por dentro",
+          "detail": "Aquí están las cuentas y los equipos",
+          "model": "portal",
+          "label": "REDES Y ENS  ·  IDENTIDAD",
+          "motion": "connect"
+        },
+        {
+          "at": "promise",
+          "big": "Tres cosas que vamos a ver",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "orden",
+              "label": "Cómo se ordena",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "ordena"
+            },
+            {
+              "id": "quien",
+              "label": "Qué la identifica",
+              "color": "amber",
+              "icon": "person",
+              "word": "identifica"
+            },
+            {
+              "id": "falla",
+              "label": "Qué falla sin él",
+              "color": "cyan",
+              "icon": "bell",
+              "word": "falla"
+            }
+          ],
+          "edges": [
+            {
+              "from": "orden",
+              "to": "quien",
+              "word": "identifica"
+            },
+            {
+              "from": "quien",
+              "to": "falla",
+              "word": "falla"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-estructura": {
+      "model": "tablon",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Los cajones del archivador",
+      "beats": [
+        {
+          "at": "where",
+          "big": "El alta de Ana",
+          "detail": "¿Dónde va su cuenta?",
+          "motion": "avisos",
+          "rings": [
+            {
+              "anchor": "aviso1",
+              "word": "Ana"
+            }
+          ],
+          "firstPose": 63
+        },
+        {
+          "at": "domain",
+          "big": "Un dominio: ad.arcedo.example",
+          "detail": "Cuentas y equipos que se gestionan juntos",
+          "model": "bosque",
+          "layout": "protagonista",
+          "motion": "dominio",
+          "actionCues": {
+            "1": "dominio",
+            "13": "gestionan",
+            "23": "juntos"
+          }
+        },
+        {
+          "at": "domain",
+          "word": "Ahí",
+          "big": "Comprueba quién es cada uno",
+          "detail": "Y en qué grupos está",
+          "model": "bosque",
+          "travel": [
+            {
+              "icon": "person",
+              "color": "cyan",
+              "path": [
+                [
+                  330,
+                  640
+                ],
+                {
+                  "anchor": "puerta"
+                }
+              ],
+              "from": "comprueba",
+              "to": "persona",
+              "curve": true,
+              "trail": true,
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "forest",
+          "big": "El bosque, por encima",
+          "detail": "Uno o varios dominios · en Arcedo, uno solo",
+          "model": "bosque",
+          "layout": "protagonista",
+          "motion": "bosque",
+          "actionCues": {
+            "33": "encima",
+            "46": "bosque",
+            "57": "varios"
+          }
+        },
+        {
+          "at": "schema",
+          "big": "El esquema, común a todos",
+          "detail": "Qué datos puede llevar cada objeto",
+          "model": "bosque",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "motion": "esquema",
+          "emphasis": [
+            {
+              "text": "común a todos",
+              "as": "subraya",
+              "word": "comparten"
+            }
+          ],
+          "actionCues": {
+            "67": "comparten",
+            "80": "lista",
+            "92": "cuenta"
+          }
+        },
+        {
+          "at": "drawers",
+          "big": "Unidades organizativas",
+          "detail": "Imagen · los cajones de un archivador",
+          "model": "archivador",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "abre",
+          "actionCues": {
+            "1": "dentro",
+            "12": "cajones",
+            "23": "archivador"
+          }
+        },
+        {
+          "at": "tree",
+          "big": "Algunas OU del Consorcio",
+          "model": "archivador",
+          "style": "steps",
+          "title": "Algunas OU del Consorcio",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "guarda",
+          "rows": [
+            [
+              "Personal",
+              "OU=Sede y OU=Oficinas"
+            ],
+            [
+              "Equipos",
+              "OU=Puestos y OU=Servidores"
+            ],
+            [
+              "Administración",
+              "OU=Administracion"
+            ]
+          ],
+          "rowCues": {
+            "1": "sede",
+            "2": "puestos",
+            "3": "administración"
+          },
+          "actionCues": {
+            "33": "gente",
+            "42": "sede",
+            "56": "oficinas"
+          }
+        },
+        {
+          "at": "gpo",
+          "big": "Cada cajón, sus ajustes",
+          "detail": "Se reparten con directivas de grupo (GPO)",
+          "model": "archivador",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "instruye",
+          "actionCues": {
+            "67": "cada",
+            "80": "ajustes",
+            "86": "reparten"
+          }
+        },
+        {
+          "at": "gpo",
+          "word": "servidor",
+          "big": "Dos cajones, ajustes distintos",
+          "detail": "Un servidor no necesita lo que un puesto",
+          "model": "archivador",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "pins": [
+            {
+              "anchor": "cajon3",
+              "text": "Puestos",
+              "word": "puesto"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "cajon4",
+              "word": "servidor"
+            }
+          ]
+        },
+        {
+          "at": "delegate",
+          "big": "Y para delegar",
+          "detail": "Gestiona los puestos, no el dominio",
+          "model": "archivador",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "delega",
+          "actionCues": {
+            "101": "delegar",
+            "112": "gestionar",
+            "124": "mandar"
+          }
+        },
+        {
+          "at": "notperm",
+          "big": "Los permisos: a cuentas o grupos",
+          "detail": "Los grupos, siempre de seguridad",
+          "model": "carpeta",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "cortina",
+          "motion": "grupo",
+          "actionCues": {
+            "35": "permisos",
+            "44": "carpeta",
+            "57": "grupos"
+          }
+        },
+        {
+          "at": "notperm",
+          "word": "Estar",
+          "big": "El cajón no abre la carpeta",
+          "detail": "Estar en una OU no da permisos",
+          "model": "carpeta",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "style": "warning",
+          "motion": "prueba",
+          "actionCues": {
+            "1": "Estar",
+            "12": "cajón",
+            "25": "ninguna"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "archivador",
+      "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+      "heading": "El traslado",
+      "shortTitle": "El traslado",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "Las carpetas siguen igual",
+          "detail": "Sus grupos son los de antes",
+          "model": "carpeta",
+          "style": "warning",
+          "motion": "grupo",
+          "actionCues": {
+            "35": "carpetas",
+            "44": "igual",
+            "57": "grupos"
+          }
+        },
+        {
+          "at": "review",
+          "big": "Un traslado tiene dos partes",
+          "model": "archivador",
+          "style": "steps",
+          "title": "Un traslado, dos partes",
+          "motion": "traslada",
+          "rows": [
+            [
+              "Moverla de cajón",
+              "Directivas y gestión"
+            ],
+            [
+              "Revisar sus grupos",
+              "Accesos a las carpetas"
+            ]
+          ],
+          "rowCues": {
+            "1": "moverla",
+            "2": "revisar"
+          },
+          "actionCues": {
+            "137": "dos",
+            "147": "moverla",
+            "157": "cajón"
+          }
+        },
+        {
+          "at": "rule-a",
+          "big": "Si no revisas sus grupos",
+          "detail": "Puede que falten accesos o que sobren",
+          "model": "carpeta",
+          "style": "closing",
+          "transition": "relevo",
+          "motion": "conserva",
+          "actionCues": {
+            "69": "Si",
+            "87": "falten",
+            "96": "sede"
+          }
+        }
+      ]
+    },
+    "s04-nombres": {
+      "model": "portal",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Dos nombres y un número",
+      "beats": [
+        {
+          "at": "name",
+          "big": "ana.ruiz",
+          "detail": "Nombre corto: sAMAccountName",
+          "motion": "connect"
+        },
+        {
+          "at": "long",
+          "big": "El nombre corto tiene un límite",
+          "layout": "datos",
+          "data": {
+            "kind": "cifra",
+            "from": 0,
+            "to": 20,
+            "unit": "caracteres",
+            "note": "sAMAccountName · valor del fabricante: Microsoft",
+            "word": "veinte"
+          }
+        },
+        {
+          "at": "long",
+          "word": "Con",
+          "big": "maria.fernandez-castellanos",
+          "layout": "datos",
+          "data": {
+            "kind": "barras",
+            "unit": "caracteres",
+            "rows": [
+              {
+                "label": "Máximo",
+                "value": 20,
+                "word": "compuesto"
+              },
+              {
+                "label": "Ejemplo",
+                "value": 27,
+                "word": "pasar",
+                "color": "coral"
+              }
+            ]
+          }
+        },
+        {
+          "at": "upn",
+          "big": "UPN: el nombre con arroba",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "pre",
+              "label": "ana.ruiz",
+              "color": "cyan",
+              "icon": "person",
+              "word": "arroba"
+            },
+            {
+              "id": "suf",
+              "label": "arcedo.example",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "coincide"
+            }
+          ],
+          "edges": [
+            {
+              "from": "pre",
+              "to": "suf",
+              "label": "@ · igual que el correo",
+              "word": "coincide"
+            }
+          ],
+          "marks": [
+            {
+              "edge": 0,
+              "text": "único en el bosque",
+              "word": "repetir",
+              "side": "bottom"
+            }
+          ]
+        },
+        {
+          "at": "sid",
+          "big": "SID: identificador de seguridad",
+          "detail": "El número que identifica a la cuenta",
+          "model": "bloques",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "layout": "protagonista",
+          "motion": "forma",
+          "actionCues": {
+            "1": "identifica",
+            "17": "número",
+            "24": "identificador"
+          }
+        },
+        {
+          "at": "parts",
+          "big": "El SID tiene dos partes",
+          "detail": "El RID es distinto en cada cuenta y grupo",
+          "model": "bloques",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "motion": "separa",
+          "pins": [
+            {
+              "anchor": "dominio",
+              "text": "SID del dominio",
+              "word": "dominio"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "separa",
+              "word": "tramo"
+            }
+          ],
+          "actionCues": {
+            "33": "dos",
+            "44": "primera",
+            "53": "igual"
+          }
+        },
+        {
+          "at": "club",
+          "big": "Como el número de socio",
+          "detail": "Imagen · mismo nombre, distinto número",
+          "model": "carnes",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "club",
+          "actionCues": {
+            "1": "número",
+            "14": "igual",
+            "20": "cada"
+          }
+        },
+        {
+          "at": "never",
+          "big": "Un SID no se reutiliza",
+          "detail": "Su número no vuelve a salir",
+          "model": "carnes",
+          "label": "IMAGEN  ·  VALOR DE MICROSOFT",
+          "motion": "baja",
+          "actionCues": {
+            "33": "alguien",
+            "48": "baja",
+            "55": "número"
+          }
+        },
+        {
+          "at": "return",
+          "big": "Piénsalo antes de borrar",
+          "detail": "Borrar no es una pausa",
+          "model": "carnes",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "style": "warning"
+        },
+        {
+          "at": "return",
+          "word": "Si",
+          "big": "Parece la cuenta de siempre",
+          "detail": "Lleva el mismo nombre",
+          "model": "carnes",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "club",
+          "actionCues": {
+            "1": "vuelve",
+            "14": "nombre",
+            "20": "parece"
+          }
+        },
+        {
+          "at": "empty",
+          "big": "Mismo nombre, otra cuenta",
+          "detail": "Sin sus grupos ni sus permisos",
+          "model": "carnes",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "vuelve",
+          "actionCues": {
+            "65": "Pero",
+            "75": "grupos",
+            "91": "permisos"
+          }
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "bloques",
+      "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+      "heading": "Dos números casi iguales",
+      "shortTitle": "Dos números casi iguales",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "Una cuenta, un solo SID",
+          "detail": "El mismo en DC1 y en DC2",
+          "model": "gemelos",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "style": "warning",
+          "motion": "copia",
+          "actionCues": {
+            "1": "sola",
+            "11": "dos",
+            "21": "número"
+          }
+        },
+        {
+          "at": "rule-b",
+          "big": "Dominio primero, cuenta al final",
+          "detail": "El RID es el último tramo",
+          "model": "bloques",
+          "style": "closing",
+          "transition": "empuje",
+          "motion": "separa",
+          "actionCues": {
+            "33": "primero",
+            "44": "dominio",
+            "53": "final"
+          }
+        }
+      ]
+    },
+    "s06-controladores": {
+      "model": "comarcal",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "El camino hasta el CPD",
+      "beats": [
+        {
+          "at": "office",
+          "big": "La oficina, sin conexión",
+          "detail": "Ejemplo · sin la línea ni su respaldo",
+          "layout": "protagonista",
+          "motion": "corta",
+          "actionCues": {
+            "1": "oficina",
+            "12": "línea",
+            "23": "respaldo"
+          }
+        },
+        {
+          "at": "where2",
+          "big": "Los controladores",
+          "detail": "Guardan el directorio y validan contraseñas",
+          "model": "gemelos",
+          "layout": "protagonista",
+          "motion": "pregunta",
+          "actionCues": {
+            "71": "guardan",
+            "82": "comprueban",
+            "92": "contraseñas"
+          }
+        },
+        {
+          "at": "where2",
+          "word": "Consorcio",
+          "big": "Los dos, en el CPD de la sede",
+          "detail": "En las oficinas no hay ninguno",
+          "model": "sede",
+          "motion": "connect",
+          "rings": [
+            {
+              "anchor": "CPD",
+              "word": "CPD"
+            }
+          ]
+        },
+        {
+          "at": "cut",
+          "big": "El directorio puede estar bien",
+          "detail": "Pero la oficina no lo alcanza",
+          "model": "comarcal",
+          "layout": "protagonista",
+          "motion": "intenta",
+          "actionCues": {
+            "35": "comprobación",
+            "46": "corta",
+            "57": "alcanza"
+          }
+        },
+        {
+          "at": "check",
+          "big": "¿Por dónde empiezas?",
+          "model": "comarcal",
+          "style": "steps",
+          "title": "Qué comprobar primero",
+          "rings": [
+            {
+              "anchor": "corte",
+              "word": "llega"
+            },
+            {
+              "anchor": "cpd",
+              "word": "controlador"
+            }
+          ],
+          "rows": [
+            [
+              "El camino",
+              "¿Llega la oficina al CPD?"
+            ],
+            [
+              "El controlador",
+              "¿Responde DC1 o DC2?"
+            ]
+          ],
+          "rowCues": {
+            "1": "llega",
+            "2": "controlador"
+          }
+        },
+        {
+          "at": "multi",
+          "big": "Escribe en cualquiera de los dos",
+          "detail": "Al otro, normalmente en menos de un minuto",
+          "model": "gemelos",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "layout": "protagonista",
+          "motion": "copia",
+          "actionCues": {
+            "1": "cambio",
+            "11": "cualquiera",
+            "21": "copia"
+          }
+        },
+        {
+          "at": "clash",
+          "big": "Gana la última escritura",
+          "detail": "KB 197132 de Microsoft",
+          "model": "gemelos",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "motion": "choca",
+          "actionCues": {
+            "35": "dos",
+            "47": "vez",
+            "57": "último"
+          }
+        },
+        {
+          "at": "site",
+          "big": "Un sitio de Active Directory",
+          "detail": "Redes bien comunicadas · en Arcedo, uno",
+          "model": "sede",
+          "transition": "cortina",
+          "motion": "connect",
+          "emphasis": [
+            {
+              "text": "sitio",
+              "as": "marca",
+              "word": "sitio"
+            }
+          ]
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "comarcal",
+      "label": "SUPUESTO  ·  NO HA OCURRIDO",
+      "heading": "Aunque se corte otra vez",
+      "shortTitle": "Aunque se corte otra vez",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Crear solo el sitio no basta",
+          "detail": "Sigue sin haber quien compruebe",
+          "style": "warning",
+          "motion": "cerca",
+          "actionCues": {
+            "105": "Crear",
+            "117": "sitio",
+            "127": "quien"
+          }
+        },
+        {
+          "at": "cost",
+          "big": "El controlador no sale gratis",
+          "detail": "Hay que protegerlo y mantenerlo",
+          "model": "balanza",
+          "style": "closing",
+          "transition": "relevo",
+          "motion": "inclina"
+        }
+      ]
+    },
+    "s08-roles": {
+      "model": "gemelos",
+      "label": "ARCEDO  ·  CASO DE EJEMPLO",
+      "heading": "Cinco tareas, un dueño cada una",
+      "beats": [
+        {
+          "at": "except",
+          "big": "Casi todo, en cualquiera",
+          "detail": "Hay tareas que solo hace uno",
+          "motion": "copia",
+          "firstPose": 11,
+          "actionCues": {
+            "11": "cambios",
+            "21": "cualquier"
+          }
+        },
+        {
+          "at": "forms",
+          "big": "Cualquiera rellena impresos",
+          "detail": "Imagen · una oficina de las de papel",
+          "model": "talonarios",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "rellena",
+          "actionCues": {
+            "1": "oficina",
+            "12": "cualquiera",
+            "23": "impresos"
+          }
+        },
+        {
+          "at": "model",
+          "big": "El modelo, una sola persona",
+          "detail": "Y los talonarios los reparte ella",
+          "model": "talonarios",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "modelo",
+          "actionCues": {
+            "33": "Pero",
+            "44": "modelo",
+            "55": "una"
+          }
+        },
+        {
+          "at": "roles",
+          "big": "Cinco roles de maestro único",
+          "detail": "En inglés, FSMO",
+          "model": "cinco",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "layout": "protagonista",
+          "motion": "presenta",
+          "actionCues": {
+            "1": "directorio",
+            "16": "tareas",
+            "27": "cinco"
+          }
+        },
+        {
+          "at": "seal",
+          "big": "Maestro de esquema",
+          "detail": "Uno por bosque: solo él lo modifica",
+          "model": "cinco",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "rings": [
+            {
+              "anchor": "esquema",
+              "word": "esquema"
+            }
+          ]
+        },
+        {
+          "at": "naming",
+          "big": "Maestro de nombres de dominio",
+          "detail": "Añade o quita dominios",
+          "model": "cinco",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "rings": [
+            {
+              "anchor": "nombres",
+              "word": "Otro"
+            }
+          ]
+        },
+        {
+          "at": "rid",
+          "big": "Maestro RID",
+          "detail": "Bloques de 500 números",
+          "model": "talonarios",
+          "label": "IMAGEN  ·  VALOR DE MICROSOFT",
+          "motion": "reparte",
+          "emphasis": [
+            {
+              "text": "500",
+              "as": "recuadra",
+              "word": "talonario"
+            }
+          ],
+          "actionCues": {
+            "67": "reparte",
+            "75": "cada",
+            "87": "talonario"
+          }
+        },
+        {
+          "at": "infra",
+          "big": "Maestro de infraestructura",
+          "detail": "Referencias a otros dominios",
+          "model": "cinco",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "motion": "presenta",
+          "rings": [
+            {
+              "anchor": "infra",
+              "word": "referencias"
+            }
+          ],
+          "firstPose": 16,
+          "actionCues": {
+            "16": "cuarto",
+            "27": "otros"
+          }
+        },
+        {
+          "at": "pdc",
+          "big": "Emulador de PDC",
+          "model": "cinco",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "style": "steps",
+          "title": "Emulador de PDC",
+          "motion": "pdc",
+          "rows": [
+            [
+              "La hora",
+              "Es la referencia del dominio"
+            ],
+            [
+              "Las contraseñas",
+              "Recibe antes los cambios"
+            ],
+            [
+              "El bloqueo",
+              "Lo procesa él"
+            ]
+          ],
+          "rowCues": {
+            "1": "hora",
+            "2": "contraseña",
+            "3": "bloqueo"
+          },
+          "actionCues": {
+            "37": "PDC",
+            "51": "recibe",
+            "63": "procesa"
+          }
+        },
+        {
+          "at": "ask",
+          "big": "Pregunta antes de dar el error",
+          "detail": "Por si acaban de cambiar la contraseña",
+          "model": "gemelos",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "layout": "protagonista",
+          "motion": "pregunta",
+          "actionCues": {
+            "71": "cuadra",
+            "82": "pregunta",
+            "92": "acaban"
+          }
+        },
+        {
+          "at": "dc1",
+          "big": "Los cinco roles, en DC1",
+          "detail": "10.20.72.11",
+          "model": "cinco",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "reune",
+          "actionCues": {
+            "73": "Consorcio",
+            "85": "primer",
+            "97": "cinco"
+          }
+        },
+        {
+          "at": "gc",
+          "big": "Catálogo global en los dos",
+          "detail": "Busca en todo el bosque · TCP 3268 y 3269",
+          "model": "gemelos",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "layout": "protagonista",
+          "motion": "copia",
+          "rings": [
+            {
+              "anchor": "dc1",
+              "word": "dos"
+            },
+            {
+              "anchor": "dc2",
+              "word": "catálogo"
+            }
+          ],
+          "firstPose": 21,
+          "actionCues": {
+            "21": "guardan"
+          }
+        }
+      ]
+    },
+    "s09-p4": {
+      "model": "gemelos",
+      "label": "SUPUESTO  ·  NO HA OCURRIDO",
+      "heading": "Una mañana sin DC1",
+      "shortTitle": "Una mañana sin DC1",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "El alta sí se puede hacer",
+          "detail": "DC2 usa los RID que ya tiene",
+          "model": "talonarios",
+          "label": "SUPUESTO  ·  EL EMPLEADO HACE DE DC2",
+          "motion": "arranca",
+          "actionCues": {
+            "101": "alta",
+            "111": "tiene",
+            "122": "crea"
+          }
+        },
+        {
+          "at": "decide",
+          "big": "¿Quién lleva cada rol?",
+          "detail": "Tenlo apuntado",
+          "model": "cinco",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "transition": "empuje",
+          "motion": "reune",
+          "actionCues": {
+            "73": "apuntado",
+            "85": "controlador",
+            "97": "rol"
+          }
+        }
+      ]
+    },
+    "s10-cierre": {
+      "model": "tablon",
+      "label": "PARA EL EXPEDIENTE",
+      "heading": "La lista, resuelta",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Lista resuelta",
+          "detail": "Un alta, un traslado y una oficina",
+          "layout": "protagonista",
+          "motion": "resuelve"
+        },
+        {
+          "at": "rule-1",
+          "big": "La OU decide",
+          "detail": "Las directivas y quién gestiona",
+          "model": "archivador",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "delega",
+          "actionCues": {
+            "101": "cajón",
+            "112": "directivas",
+            "124": "gestiona"
+          }
+        },
+        {
+          "at": "rule-1",
+          "word": "permisos",
+          "big": "Los permisos, con los grupos",
+          "detail": "No dependen del cajón",
+          "model": "carpeta",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "cortina",
+          "motion": "conserva",
+          "actionCues": {
+            "69": "permisos",
+            "87": "lado",
+            "96": "grupos"
+          }
+        },
+        {
+          "at": "rule-2",
+          "big": "Una cuenta es su SID",
+          "detail": "Aunque el nombre se repita",
+          "model": "bloques",
+          "label": "VALOR DEL FABRICANTE  ·  MICROSOFT",
+          "transition": "empuje",
+          "motion": "compara",
+          "actionCues": {
+            "65": "cuenta",
+            "78": "SID",
+            "91": "nombre"
+          }
+        },
+        {
+          "at": "rule-3",
+          "big": "Sin camino no hay comprobación",
+          "detail": "Aunque el controlador esté sano",
+          "model": "comarcal",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "layout": "protagonista",
+          "motion": "intenta",
+          "actionCues": {
+            "35": "camino",
+            "46": "controlador",
+            "57": "comprobación"
+          }
+        },
+        {
+          "at": "rule-4",
+          "big": "Cinco tareas, un dueño cada una",
+          "detail": "En Arcedo, las cinco en DC1",
+          "model": "cinco",
+          "label": "ARCEDO  ·  CASO DE EJEMPLO",
+          "motion": "reune",
+          "firstPose": 97,
+          "actionCues": {
+            "97": "dueño"
+          }
+        },
+        {
+          "at": "phrase",
+          "big": "Si alguien no puede entrar",
+          "detail": "¿Por dónde empiezas?",
+          "model": "carpeta",
+          "label": "PARA EL EXPEDIENTE",
+          "motion": "prueba",
+          "actionCues": {
+            "1": "próxima",
+            "12": "alguien",
+            "25": "entrar"
+          }
+        },
+        {
+          "at": "phrase",
+          "word": "sospechosos",
+          "big": "Tres sospechosos",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "cuenta",
+              "label": "La cuenta",
+              "color": "cyan",
+              "icon": "person",
+              "word": "cuenta"
+            },
+            {
+              "id": "camino",
+              "label": "El camino",
+              "color": "amber",
+              "icon": "key",
+              "word": "camino"
+            },
+            {
+              "id": "dc",
+              "label": "El controlador",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "controlador"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cuenta",
+              "to": "camino",
+              "word": "camino"
+            },
+            {
+              "from": "camino",
+              "to": "dc",
+              "word": "controlador"
+            }
+          ]
+        },
+        {
+          "at": "next",
+          "big": "Segundo vídeo",
+          "detail": "Grupos, directivas y contraseñas",
+          "model": "archivador",
+          "label": "ALERTÓPOLIS",
+          "motion": "abre",
+          "actionCues": {
+            "1": "segundo",
+            "12": "grupos",
+            "23": "contraseñas"
+          }
+        },
+        {
+          "at": "endcard",
+          "big": "Tu turno",
+          "detail": "El cuestionario de la lección",
+          "model": "tablon",
+          "label": "ALERTÓPOLIS",
+          "style": "closing",
+          "transition": "cortina",
+          "motion": "resuelve",
+          "firstPose": 97
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}
