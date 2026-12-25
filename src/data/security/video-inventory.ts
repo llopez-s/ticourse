@@ -1037,11 +1037,58 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "dominio-arcedo",
     "track": "opo",
     "lessonId": "op5m2",
-    "title": "controladores de dominio y roles FSMO",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/dominio-arcedo/video.json",
-    "chapters": []
+    "title": "Active Directory por dentro: OU, SID, controladores y roles FSMO",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "8gpdCmWsv-4",
+    "poster": "videos/dominio-arcedo-poster.png",
+    "transcript": "videos/dominio-arcedo-transcript.txt",
+    "captions": "videos/dominio-arcedo-captions.vtt",
+    "durationSeconds": 500,
+    "verifiedAgainst": "videos/dominio-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Tres avisos",
+        "start": 0
+      },
+      {
+        "title": "Los cajones del archivador",
+        "start": 23
+      },
+      {
+        "title": "El traslado",
+        "start": 94
+      },
+      {
+        "title": "Dos nombres y un número",
+        "start": 137
+      },
+      {
+        "title": "Dos números casi iguales",
+        "start": 205
+      },
+      {
+        "title": "El camino hasta el CPD",
+        "start": 242
+      },
+      {
+        "title": "Que no vuelva a pasar",
+        "start": 308
+      },
+      {
+        "title": "Los talonarios",
+        "start": 348
+      },
+      {
+        "title": "Una mañana sin DC1",
+        "start": 419
+      },
+      {
+        "title": "La lista, resuelta",
+        "start": 464
+      }
+    ]
   },
   {
     "id": "ens-arcedo",

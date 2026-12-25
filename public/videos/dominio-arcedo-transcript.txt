@@ -1,0 +1,105 @@
+Active Directory: un alta, un traslado y una oficina sin conexión
+Alertópolis · Redes y ENS · Identidad
+Consorcio Provincial de Arcedo · caso de ejemplo con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Tres avisos
+
+Acabas de llegar al Servicio de Informática de Arcedo. En la lista de avisos te esperan un alta, un traslado y una oficina sin conexión.
+Los tres pasan por el directorio, donde están apuntadas las cuentas y los equipos de la casa. Vamos a ver cómo se ordena, qué identifica a una cuenta y qué falla si no llegas hasta él.
+
+00:00:23  Los cajones del archivador
+
+Empezamos por el alta. Hay que crear la cuenta de Ana, y lo primero es saber dónde va.
+El Consorcio tiene un dominio, un conjunto de cuentas y equipos que se gestionan juntos. Ahí se comprueba quién es cada persona y en qué grupos está.
+Por encima está el bosque, que puede reunir varios dominios. Todos comparten el esquema, o sea, la lista de qué datos puede llevar cada cuenta y cada equipo.
+Y dentro del dominio van las unidades organizativas. Son como los cajones de un archivador. Hay uno para la gente de la sede, otro para las oficinas, y otros para puestos, servidores y cuentas de administración.
+¿Para qué tanto cajón? Primero, para dar a cada uno sus ajustes, que se reparten con directivas. Un servidor del CPD no necesita los mismos que un puesto de atención al público.
+Y segundo, para delegar. Una técnica puede gestionar los equipos de los puestos sin mandar en todo el dominio.
+Fíjate en lo que no hace. Los permisos de una carpeta se dan a cuentas o a grupos de seguridad. Estar en un cajón no abre ninguna carpeta.
+
+00:01:34  El traslado
+
+Segundo aviso, el traslado. Una administrativa pasa de una oficina a la sede. Mueven su cuenta de cajón y no tocan nada más. ¿Qué puede cambiar para ella?
+
+  A. Las carpetas que abre, que pasan a ser las de la sede
+  B. Las directivas que recibe y quién puede gestionar su cuenta
+  C. Su SID, porque depende de la OU en la que está la cuenta
+  D. Su dominio, porque cada OU es un dominio aparte
+
+Las directivas que le llegan y quién puede gestionar su cuenta. Las dos cosas las decide el cajón.
+Las carpetas siguen igual, porque sus grupos son los de antes. Así que un traslado bien hecho tiene dos partes, moverla de cajón y revisar sus grupos.
+Si te saltas la segunda, puede que le falten accesos en la sede. O que conserve otros que ya no le tocan.
+
+00:02:17  Dos nombres y un número
+
+Volvamos a la cuenta de Ana. Para entrar tiene un nombre corto, su nombre, un punto y su apellido.
+Ese nombre admite veinte caracteres como mucho. Con un apellido compuesto te puedes pasar, y conviene decidir antes cómo se acorta.
+Tiene otro con arroba, que aquí coincide con el correo. Ese no se puede repetir en todo el bosque.
+Pero lo que identifica a la cuenta no es ninguno de los dos. Es un número, el identificador de seguridad, el SID.
+Tiene dos partes. La primera es la del dominio, igual para todos. El último tramo es distinto en cada cuenta y en cada grupo.
+Como el número de socio de un club. Puede haber dos socios que se llamen igual, pero cada número es de uno solo. Y si alguien se da de baja, su número no vuelve a salir.
+Por eso hay que pensárselo antes de borrar una cuenta. Si esa persona vuelve y le creas otra con el mismo nombre, parece la de siempre. Pero no tiene ni sus grupos ni sus permisos.
+
+00:03:25  Dos números casi iguales
+
+Ahora estás revisando quién ha entrado en una carpeta. En el registro salen dos identificadores de cuentas, iguales menos en el último tramo. ¿Qué puedes asegurar?
+
+  A. Es la misma cuenta, vista desde dos controladores distintos
+  B. Son dos cuentas distintas de un mismo dominio
+  C. Es la misma persona, antes y después de cambiar de OU
+  D. Son cuentas de dos dominios distintos de un mismo bosque
+
+Que son dos cuentas distintas del mismo dominio. La primera parte coincide, y la que señala a cada una, no.
+Si pensabas en una sola cuenta, vista desde dos servidores, no puede ser. Su número es el mismo en todos. Lee primero el dominio y, al final, quién es.
+
+00:04:02  El camino hasta el CPD
+
+Tercer aviso, la oficina sin conexión. Se han caído la línea y su respaldo. Llaman con un móvil, porque ningún puesto llega al dominio.
+Los controladores son los servidores que guardan el directorio y comprueban las contraseñas. El Consorcio tiene dos, los dos en el CPD de la sede. En las oficinas no hay ninguno.
+O sea, que cada comprobación cruza esa conexión. Si se corta, el directorio puede estar perfecto, y la oficina no lo alcanza. Comprueba primero si desde allí se llega al CPD, antes de tocar un controlador.
+Dentro del CPD hay más margen. Puedes hacer un cambio en cualquiera de los dos, y se copia al otro, normalmente en menos de un minuto.
+¿Y si dos técnicos corrigen a la vez el teléfono de Ana, cada uno en un controlador? Se queda el último que se escribió.
+Y una palabra que sale enseguida, sitio. Así llama el directorio a un grupo de redes bien comunicadas entre sí. El Consorcio tiene uno solo.
+
+00:05:08  Que no vuelva a pasar
+
+Tras el susto, llegan las propuestas. Quieren que los puestos de esa oficina puedan validarse en un controlador aunque se quede aislada. ¿Cuál lo consigue?
+
+  A. Crear un sitio para la oficina, sin añadir ningún equipo
+  B. Pasar los roles de DC1 a DC2, que también está en el CPD
+  C. Poner en la oficina un controlador que también dé DNS
+  D. Crear una OU propia para los puestos de esa oficina
+
+Poner allí un controlador que también dé DNS, para que los puestos lo encuentren. La comprobación se hace en la oficina, sin cruzar la línea.
+Crear solo el sitio se queda corto. El directorio sabe qué redes hay allí, pero en la oficina sigue sin haber quien compruebe una contraseña. Y el controlador no sale gratis, porque también hay que protegerlo y mantenerlo.
+
+00:05:48  Los talonarios
+
+Hemos dicho que los cambios se pueden hacer en cualquier controlador. Pues hay tareas que solo puede hacer uno.
+Piensa en una oficina donde cualquiera rellena impresos. Pero cambiar el modelo, o repartir los talonarios numerados, lo hace una sola persona.
+En el directorio, esas tareas son cinco, los roles de maestro único. Uno cambia el esquema, que aquí sería el modelo del impreso, común a todo el bosque. Otro añade o quita dominios.
+El tercero reparte números para las cuentas nuevas. A cada controlador le da un talonario de quinientos. El cuarto cuida las referencias a otros dominios, y el Consorcio solo tiene un dominio.
+Y el que más se nota es el emulador de PDC. Marca la hora, recibe con preferencia los cambios de contraseña y procesa el bloqueo de las cuentas.
+Por eso, si a un controlador no le cuadra una contraseña, le pregunta a él antes de dar el error. A lo mejor la acaban de cambiar.
+En el Consorcio, el primer controlador tiene los cinco roles. Y los dos guardan el catálogo global, para buscar en todo el bosque.
+
+00:06:59  Una mañana sin DC1
+
+Imagina otra mañana en la que falla el primer controlador. El segundo sigue en pie y nadie mueve los roles. ¿Qué tarea se queda esperando?
+
+  A. Dar de alta la cuenta de una persona nueva
+  B. Cambiar el teléfono en los datos de una persona
+  C. Iniciar sesión en un puesto contra DC2
+  D. Ampliar el esquema con un atributo nuevo
+
+Ampliar el esquema, o sea, añadir un dato nuevo a los que puede llevar cada cuenta. Eso solo lo hace el primer controlador, y está apagado.
+Dar de alta a alguien sí se puede. El segundo controlador ya tiene su talonario de números, y con él crea la cuenta.
+Por eso viene bien tener apuntado qué controlador lleva cada rol. Así sabes qué tarea puede esperar y qué rol hay que pasar al otro.
+
+00:07:44  La lista, resuelta
+
+Lista resuelta. El cajón decide las directivas y quién gestiona. Los permisos van por otro lado, con los grupos.
+Una cuenta es su SID, aunque el nombre se repita. Sin camino hasta un controlador no hay comprobación, por muy sano que esté.
+Y cinco tareas tienen un solo dueño, aquí el primer controlador.
+La próxima vez que alguien no pueda entrar, tienes tres sospechosos, la cuenta, el camino y el controlador. El segundo vídeo va de grupos, directivas y contraseñas. Y en la lección tienes el cuestionario.

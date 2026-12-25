@@ -169,7 +169,7 @@
       "id": "s04-07",
       "scene": "s04-nombres",
       "text": "<serious> {return}Por eso hay que pensárselo antes de borrar una cuenta. Si esa persona vuelve y le creas otra con el mismo nombre, parece la de siempre. {empty}Pero no tiene ni sus grupos ni sus permisos.",
-      "pauseAfterMs": 400,
+      "pauseAfterMs": 900,
       "exam": {
         "objective": "Identidad",
         "text": "Mismo nombre no es misma cuenta: el SID no se reutiliza",
@@ -275,7 +275,7 @@
         "options": [
           "Crear un sitio para la oficina, sin añadir ningún equipo",
           "Pasar los roles de DC1 a DC2, que también está en el CPD",
-          "Poner en la oficina un controlador de dominio que también dé DNS",
+          "Poner en la oficina un controlador que también dé DNS",
           "Crear una OU propia para los puestos de esa oficina"
         ],
         "answer": 2,

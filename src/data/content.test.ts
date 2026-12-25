@@ -532,6 +532,18 @@ describe('lesson videos', () => {
     );
   });
 
+  it('links the ten Active Directory chapters to the player in op5m2', () => {
+    const video = youtubeVideos.find((v) => v.block.youtube === '8gpdCmWsv-4');
+    expect(video?.module).toBe('op5m2');
+    expect(video?.block.transcript).toBe('videos/dominio-arcedo-transcript.txt');
+    const lesson = ALL_MODULES.find((m) => m.id === 'op5m2')!;
+    const links = lesson.blocks.flatMap((b) => b.t === 'links' ? b.items : [])
+      .filter(({ href }) => href.includes('video=dominio-arcedo'));
+    expect(links.map(({ href }) => href)).toEqual(
+      [0, 23, 94, 137, 205, 242, 308, 348, 419, 464].map((s) => `/learn/op5m2?video=dominio-arcedo&start=${s}`),
+    );
+  });
+
   it('every video block points at relative public assets that exist', async () => {
     expect(videos.length).toBeGreaterThan(0);
     const fs = await loadFs();
