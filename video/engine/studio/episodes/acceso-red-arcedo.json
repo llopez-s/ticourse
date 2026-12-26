@@ -1,0 +1,1072 @@
+{
+  "version": 2,
+  "slug": "acceso-red-arcedo",
+  "title": "La toma no está rota: quién entra en la red y quién tuvo cada dirección",
+  "shortTitle": "Quién entra en la red",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s02-06",
+    "s04-01",
+    "s04-02",
+    "s04-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-04": {
+      "emocion": "calidez"
+    },
+    "s03-01": {
+      "emocion": "intriga"
+    },
+    "s03-04": {
+      "emocion": "calidez"
+    },
+    "s04-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "cruza"
+      }
+    },
+    "s05-01": {
+      "emocion": "alegria"
+    },
+    "s06-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "corrige"
+      }
+    },
+    "s07-01": {
+      "emocion": "sorpresa"
+    },
+    "s08-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "entra"
+      },
+      "seed": 727
+    },
+    "s08-02": {
+      "emocion": "sorpresa"
+    },
+    "s09-01": {
+      "emocion": "intriga"
+    },
+    "s10-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "corrige"
+      }
+    },
+    "s11-01": {
+      "emocion": "alegria"
+    },
+    "s11-03": {
+      "emocion": "calidez"
+    },
+    "s02-06": {
+      "seed": 3007
+    },
+    "s11-02": {
+      "seed": 3007
+    },
+    "s02-03": {
+      "seed": 727
+    },
+    "s07-02": {
+      "seed": 727
+    },
+    "s03-03": {
+      "seed": 727
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "sala",
+      "label": "CONSORCIO DE ARCEDO  ·  SUPUESTO  ·  DATOS FICTICIOS",
+      "heading": "La toma está rota",
+      "beats": [
+        {
+          "at": "room",
+          "big": "Llaman de una sala de reuniones",
+          "detail": "Consorcio de Arcedo · supuesto · datos ficticios",
+          "layout": "protagonista",
+          "motion": "llama",
+          "actionCues": {
+            "11": "sala",
+            "21": "Arcedo"
+          }
+        },
+        {
+          "at": "plug",
+          "big": "«La toma está rota»",
+          "detail": "El portátil de la visita no tiene red",
+          "layout": "protagonista",
+          "motion": "enchufa",
+          "stamps": [
+            {
+              "text": "SIN RED",
+              "word": "dicen",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "44": "pared",
+            "55": "dicen"
+          }
+        },
+        {
+          "at": "title",
+          "big": "Quién entra en la red",
+          "detail": "La toma funciona: está cerrada a propósito",
+          "model": "toma",
+          "label": "REDES Y ENS  ·  SERVICIOS DE RED",
+          "motion": "cierra"
+        },
+        {
+          "at": "promise",
+          "big": "Tres cosas que vamos a ver",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "decide",
+              "label": "Quién decide",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "decide"
+            },
+            {
+              "id": "red",
+              "label": "En qué red",
+              "color": "amber",
+              "icon": "folder",
+              "word": "red"
+            },
+            {
+              "id": "equipo",
+              "label": "Qué equipo fue",
+              "color": "cyan",
+              "icon": "person",
+              "word": "equipo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "decide",
+              "to": "red",
+              "word": "red"
+            },
+            {
+              "from": "red",
+              "to": "equipo",
+              "word": "equipo"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-toma": {
+      "model": "sede",
+      "label": "SUPUESTO  ·  ESTA TOMA USA 802.1X",
+      "heading": "El telefonillo",
+      "beats": [
+        {
+          "at": "closed",
+          "big": "El conmutador de la planta",
+          "detail": "Ahí acaba el cable de la pared",
+          "rings": [
+            {
+              "anchor": "acceso",
+              "word": "conmutador"
+            }
+          ]
+        },
+        {
+          "at": "closed",
+          "word": "tiene",
+          "big": "Y tiene la toma cerrada",
+          "detail": "Sin autorizar",
+          "model": "toma",
+          "layout": "protagonista",
+          "motion": "cierra"
+        },
+        {
+          "at": "talk",
+          "big": "Solo pasa una conversación",
+          "detail": "Identificarse, por EAPOL (EAP sobre LAN)",
+          "model": "toma",
+          "motion": "identifica",
+          "actionCues": {
+            "31": "deja",
+            "43": "conversación",
+            "54": "identificarse"
+          }
+        },
+        {
+          "at": "nodhcp",
+          "big": "La petición de dirección no pasa",
+          "detail": "DHCPDISCOVER",
+          "model": "toma",
+          "layout": "protagonista",
+          "style": "warning",
+          "motion": "rebota",
+          "stamps": [
+            {
+              "text": "NO PASA",
+              "word": "petición",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "61": "pide",
+            "70": "petición",
+            "85": "pasa"
+          }
+        },
+        {
+          "at": "manual",
+          "big": "Ponerla a mano tampoco sirve",
+          "detail": "Lo que abre la toma es demostrar quién eres",
+          "model": "toma",
+          "motion": "amano",
+          "emphasis": [
+            {
+              "text": "quién eres",
+              "as": "subraya",
+              "word": "demostrar"
+            }
+          ],
+          "actionCues": {
+            "91": "ponérsela",
+            "103": "Tampoco",
+            "116": "abre"
+          }
+        },
+        {
+          "at": "intercom",
+          "big": "Como el telefonillo de un portal",
+          "detail": "Imagen · desde la calle solo pasa tu voz",
+          "model": "telefonillo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "habla",
+          "actionCues": {
+            "1": "telefonillo",
+            "12": "voz",
+            "24": "espera"
+          }
+        },
+        {
+          "at": "std",
+          "big": "Control de acceso basado en puerto",
+          "detail": "IEEE 802.1X · edición 2020",
+          "model": "toma",
+          "motion": "identifica",
+          "rings": [
+            {
+              "anchor": "compuerta",
+              "word": "puerto"
+            }
+          ],
+          "actionCues": {
+            "31": "acceso",
+            "43": "boca",
+            "54": "estándar"
+          }
+        },
+        {
+          "at": "visitor",
+          "big": "Sin credenciales del Consorcio",
+          "detail": "La toma hace su trabajo",
+          "model": "sala",
+          "layout": "protagonista",
+          "motion": "enchufa",
+          "stamps": [
+            {
+              "text": "SIN AVERÍA",
+              "word": "avería",
+              "color": "cyan",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "33": "visita",
+            "44": "credencial",
+            "55": "avería"
+          }
+        }
+      ]
+    },
+    "s03-papeles": {
+      "model": "sala",
+      "label": "SUPUESTO  ·  ESTA TOMA USA 802.1X",
+      "heading": "Quién pregunta y quién decide",
+      "beats": [
+        {
+          "at": "own",
+          "big": "Ahora, un portátil del Consorcio",
+          "detail": "Supuesto · en unos segundos tiene red",
+          "layout": "protagonista",
+          "motion": "prueba",
+          "actionCues": {
+            "65": "enchufas",
+            "79": "segundos",
+            "89": "red"
+          }
+        },
+        {
+          "at": "ask",
+          "big": "Intervienen tres",
+          "model": "consulta",
+          "style": "steps",
+          "title": "Los dos primeros papeles",
+          "motion": "pide",
+          "rows": [
+            [
+              "Autenticador",
+              "Authenticator · el conmutador"
+            ],
+            [
+              "Suplicante",
+              "Supplicant (peer en EAP) · el portátil"
+            ]
+          ],
+          "rowCues": {
+            "1": "conmutador",
+            "2": "portátil"
+          },
+          "actionCues": {
+            "1": "conmutador",
+            "12": "identificación",
+            "23": "portátil"
+          }
+        },
+        {
+          "at": "server",
+          "big": "Servidor de autenticación",
+          "detail": "Servidor RADIUS del CPD · 10.20.72.60",
+          "model": "consulta",
+          "layout": "protagonista",
+          "motion": "pregunta",
+          "actionCues": {
+            "33": "credenciales",
+            "45": "consulta",
+            "55": "RADIUS"
+          }
+        },
+        {
+          "at": "upstairs",
+          "big": "Quien decide está arriba",
+          "detail": "Imagen · el telefonillo solo lleva tu voz",
+          "model": "telefonillo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "transition": "empuje",
+          "motion": "decide",
+          "actionCues": {
+            "33": "telefonillo",
+            "42": "decide",
+            "50": "abre"
+          }
+        },
+        {
+          "at": "legs",
+          "big": "Dos tramos distintos",
+          "detail": "Del portátil al servidor no hay tramo directo",
+          "model": "consulta",
+          "motion": "tramos",
+          "pins": [
+            {
+              "anchor": "tramo1",
+              "text": "EAPOL",
+              "word": "portátil"
+            },
+            {
+              "anchor": "tramo2",
+              "text": "RADIUS",
+              "word": "quien"
+            }
+          ],
+          "actionCues": {
+            "65": "portátil",
+            "79": "quien",
+            "88": "servidor"
+          }
+        },
+        {
+          "at": "p1812",
+          "big": "UDP 1812 · autenticación",
+          "detail": "Aquí el puerto es un número, no una boca",
+          "model": "consulta",
+          "layout": "protagonista",
+          "motion": "pregunta",
+          "actionCues": {
+            "33": "pregunta",
+            "45": "puerto",
+            "55": "número"
+          }
+        },
+        {
+          "at": "p1813",
+          "big": "UDP 1813 · contabilidad",
+          "detail": "Cuándo empieza y acaba cada sesión",
+          "model": "consulta",
+          "motion": "contabilidad",
+          "actionCues": {
+            "97": "manda",
+            "109": "contabilidad",
+            "119": "empieza",
+            "125": "acaba"
+          }
+        }
+      ]
+    },
+    "s04-p1": {
+      "model": "aduana",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "Falta una regla",
+      "shortTitle": "Falta una regla",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "El puesto no llega al cortafuegos",
+          "detail": "Su mensaje se queda en el conmutador",
+          "style": "warning",
+          "motion": "queda",
+          "actionCues": {
+            "42": "regla",
+            "52": "nada"
+          }
+        },
+        {
+          "at": "rule-a",
+          "big": "Origen: el conmutador",
+          "detail": "Origen: el conmutador · destino: el RADIUS",
+          "style": "closing",
+          "motion": "cruza",
+          "emphasis": [
+            {
+              "text": "el conmutador",
+              "as": "recuadra",
+              "word": "conmutador"
+            }
+          ],
+          "actionCues": {
+            "1": "conmutador",
+            "11": "quizá",
+            "20": "dirección"
+          }
+        }
+      ]
+    },
+    "s05-vlan": {
+      "model": "toma",
+      "label": "SUPUESTO  ·  ESTA TOMA USA 802.1X",
+      "heading": "A qué piso subes",
+      "beats": [
+        {
+          "at": "yes",
+          "big": "Access-Accept",
+          "detail": "El servidor dice que sí y la toma se abre",
+          "layout": "protagonista",
+          "motion": "abre",
+          "actionCues": {
+            "121": "servidor",
+            "132": "sí",
+            "143": "abre"
+          }
+        },
+        {
+          "at": "floor",
+          "big": "Y te dicen a qué piso subir",
+          "detail": "Imagen · además de abrir, te dicen el piso",
+          "model": "telefonillo",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "transition": "empuje",
+          "motion": "piso",
+          "actionCues": {
+            "65": "arriba",
+            "79": "dijeran",
+            "89": "piso"
+          }
+        },
+        {
+          "at": "vlan",
+          "big": "VLAN: una red separada",
+          "detail": "VLAN 10 · Usuarios",
+          "model": "carriles",
+          "layout": "protagonista",
+          "transition": "relevo",
+          "motion": "separa",
+          "rings": [
+            {
+              "anchor": "cinta1",
+              "word": "diez"
+            }
+          ],
+          "actionCues": {
+            "1": "VLAN",
+            "12": "separada",
+            "21": "puestos"
+          }
+        },
+        {
+          "at": "attrs",
+          "big": "La respuesta trae la VLAN",
+          "model": "carriles",
+          "style": "steps",
+          "title": "Respuesta · RFC 3580 §3.31",
+          "motion": "asigna",
+          "rows": [
+            [
+              "Tunnel-Private-Group-ID",
+              "10"
+            ],
+            [
+              "Tunnel-Type",
+              "VLAN (13)"
+            ],
+            [
+              "Tunnel-Medium-Type",
+              "802"
+            ]
+          ],
+          "rowCues": {
+            "1": "número",
+            "2": "dicen",
+            "3": "clase"
+          },
+          "actionCues": {
+            "31": "servidor",
+            "44": "conmutador",
+            "52": "aplica"
+          }
+        },
+        {
+          "at": "order",
+          "big": "Primero, identificarse",
+          "model": "estaciones",
+          "style": "steps",
+          "title": "En este orden",
+          "transition": "cortina",
+          "motion": "recorre",
+          "rows": [
+            [
+              "Identificación",
+              "Con 802.1X"
+            ],
+            [
+              "VLAN",
+              "La que le asignen"
+            ],
+            [
+              "Dirección",
+              "Por DHCP"
+            ]
+          ],
+          "rowCues": {
+            "1": "Primero",
+            "2": "después",
+            "3": "final"
+          },
+          "actionCues": {
+            "1": "Primero",
+            "12": "después",
+            "23": "final"
+          }
+        },
+        {
+          "at": "where",
+          "big": "Mira primero si se ha identificado",
+          "detail": "El DHCP va después",
+          "model": "estaciones",
+          "layout": "protagonista",
+          "motion": "revisa",
+          "actionCues": {
+            "37": "mira",
+            "49": "DHCP",
+            "61": "después"
+          }
+        }
+      ]
+    },
+    "s06-p2": {
+      "model": "carriles",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "En la red equivocada",
+      "shortTitle": "En la red equivocada",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "La toma ya decía la 10",
+          "detail": "La respuesta la cambia a la 50",
+          "style": "warning",
+          "motion": "desvia",
+          "rings": [
+            {
+              "anchor": "banderin",
+              "word": "diez"
+            }
+          ],
+          "actionCues": {
+            "61": "toma",
+            "74": "nada",
+            "82": "diez"
+          }
+        },
+        {
+          "at": "rule-b",
+          "big": "Manda la VLAN de la respuesta",
+          "detail": "Cuál gana: según fabricante; la RFC 3580 no lo fija",
+          "style": "closing",
+          "motion": "asigna",
+          "actionCues": {
+            "31": "conmutador",
+            "44": "servidor",
+            "52": "manda"
+          }
+        }
+      ]
+    },
+    "s07-impresora": {
+      "model": "impresora",
+      "label": "EJEMPLO  ·  NO CONSTA EN EL CONSORCIO",
+      "heading": "La impresora que no contesta",
+      "beats": [
+        {
+          "at": "printer",
+          "big": "Una impresora antigua, sin red",
+          "detail": "Ejemplo · en una toma como la de la sala",
+          "layout": "protagonista",
+          "travel": [
+            {
+              "icon": "bell",
+              "color": "amber",
+              "path": [
+                [
+                  330,
+                  640
+                ],
+                {
+                  "anchor": "impresora"
+                }
+              ],
+              "from": "aviso",
+              "to": "impresora",
+              "curve": true,
+              "trail": true,
+              "ring": true
+            }
+          ]
+        },
+        {
+          "at": "silent",
+          "big": "El conmutador pregunta",
+          "detail": "Nadie contesta · sin cliente 802.1X",
+          "motion": "calla",
+          "actionCues": {
+            "1": "pregunta",
+            "12": "contesta",
+            "22": "impresora"
+          }
+        },
+        {
+          "at": "mac",
+          "big": "Autenticación por dirección MAC",
+          "detail": "Función de algunos productos, no lo básico",
+          "layout": "protagonista",
+          "motion": "reconoce",
+          "actionCues": {
+            "31": "excepción",
+            "42": "MAC",
+            "52": "tarjeta"
+          }
+        },
+        {
+          "at": "guest",
+          "big": "VLAN de invitados",
+          "detail": "También, solo en algunos productos",
+          "motion": "invitados",
+          "actionCues": {
+            "61": "mandan",
+            "71": "invitados",
+            "80": "identifica"
+          }
+        },
+        {
+          "at": "list",
+          "big": "Una puerta menos vigilada",
+          "detail": "Lo básico de 802.1X no trae excepciones",
+          "style": "warning",
+          "motion": "reconoce",
+          "actionCues": {
+            "31": "ninguna",
+            "42": "excepción",
+            "52": "puerta"
+          }
+        },
+        {
+          "at": "list",
+          "word": "Apunta",
+          "big": "Apunta cada excepción",
+          "style": "steps",
+          "title": "Lista de excepciones",
+          "motion": "apunta",
+          "rows": [
+            [
+              "Qué equipo",
+              "La impresora"
+            ],
+            [
+              "Por qué",
+              "No tiene cliente 802.1X"
+            ],
+            [
+              "Qué red",
+              "Solo la que necesita"
+            ]
+          ],
+          "rowCues": {
+            "1": "equipo",
+            "2": "por",
+            "3": "red"
+          },
+          "actionCues": {
+            "101": "equipo",
+            "111": "red"
+          }
+        }
+      ]
+    },
+    "s08-p3": {
+      "model": "armario",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "Un año en el armario",
+      "shortTitle": "Un año en el armario",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Nadie ha mirado cómo está",
+          "detail": "Actualizaciones pendientes, sin revisar",
+          "style": "warning",
+          "motion": "pendiente",
+          "actionCues": {
+            "33": "actualice",
+            "47": "nadie",
+            "57": "está"
+          }
+        },
+        {
+          "at": "nac",
+          "big": "Revisar el equipo es un añadido",
+          "detail": "Muchos productos NAC (Network Access Control) sí",
+          "style": "closing",
+          "motion": "revisa",
+          "actionCues": {
+            "66": "acceso",
+            "79": "revisión",
+            "89": "pídela"
+          }
+        }
+      ]
+    },
+    "s09-direcciones": {
+      "model": "perimetro",
+      "label": "INCIDENTE DE EJEMPLO",
+      "heading": "Una dirección no es un equipo",
+      "beats": [
+        {
+          "at": "friday",
+          "big": "Intento de conexión sospechoso",
+          "detail": "Incidente de ejemplo · 10.20.10.176",
+          "layout": "protagonista",
+          "rings": [{"anchor": "cortafuegos", "word": "cortafuegos"}],
+          "stamps": [{"text": "MARTES", "word": "martes", "at": [1620, 330], "color": "amber"}, {"text": "¿QUÉ EQUIPO?", "word": "encontrar", "at": [1620, 620], "color": "cyan", "tilt": 5}],
+          "motion": "allow",
+          "actionCues": {
+            "1": "intento",
+            "12": "sospechoso"
+          }
+        },
+        {
+          "at": "lease",
+          "big": "Una dirección no es un equipo",
+          "detail": "VLAN 10 · concesión de 8 horas",
+          "model": "prestamo",
+          "motion": "presta",
+          "emphasis": [
+            {
+              "text": "un equipo",
+              "as": "subraya",
+              "word": "equipo"
+            }
+          ],
+          "actionCues": {
+            "1": "prestan",
+            "13": "horas",
+            "25": "otro"
+          }
+        },
+        {
+          "at": "history",
+          "big": "Hace falta un historial",
+          "detail": "Equipo · desde · hasta",
+          "model": "prestamo",
+          "layout": "protagonista",
+          "motion": "historial",
+          "actionCues": {
+            "37": "historial",
+            "48": "equipo",
+            "57": "desde",
+            "64": "hasta"
+          }
+        },
+        {
+          "at": "ipam",
+          "big": "Gestión de direcciones",
+          "model": "tablero",
+          "style": "steps",
+          "title": "IPAM · IP Address Management",
+          "motion": "junta",
+          "rows": [
+            [
+              "Direcciones",
+              "Las redes que hay"
+            ],
+            [
+              "Ámbitos DHCP",
+              "Lo que se reparte"
+            ],
+            [
+              "Zonas DNS",
+              "Los nombres"
+            ]
+          ],
+          "rowCues": {
+            "1": "redes",
+            "2": "DHCP",
+            "3": "nombres"
+          },
+          "actionCues": {
+            "1": "redes",
+            "15": "nombres",
+            "22": "DNS"
+          }
+        },
+        {
+          "at": "plan",
+          "big": "Planificar sin pisar a nadie",
+          "detail": "10.20.8.0/22 · en uso",
+          "model": "tablero",
+          "layout": "protagonista",
+          "motion": "planea",
+          "rings": [
+            {
+              "anchor": "ocupado",
+              "word": "pise"
+            }
+          ],
+          "actionCues": {
+            "31": "oficina",
+            "42": "libres",
+            "53": "pise"
+          }
+        },
+        {
+          "at": "only-if",
+          "big": "¿Guarda ese historial?",
+          "detail": "Si no, los registros del DHCP",
+          "model": "tablero",
+          "label": "PRODUCTO  ·  SIN NORMA IETF NI IEEE",
+          "motion": "guarda",
+          "actionCues": {
+            "61": "guarda",
+            "72": "tendrás",
+            "81": "registros"
+          }
+        }
+      ]
+    },
+    "s10-p4": {
+      "model": "relojes",
+      "label": "SUPUESTO  ·  NO HA OCURRIDO",
+      "heading": "El reloj del cortafuegos",
+      "shortTitle": "El reloj del cortafuegos",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "Las 16:10 son del reloj adelantado",
+          "detail": "Con el reloj en hora, eran las 15:30",
+          "style": "warning",
+          "motion": "corrige",
+          "actionCues": {
+            "11": "reloj"
+          }
+        },
+        {
+          "at": "rule-d",
+          "big": "Primero, la misma hora",
+          "detail": "Los dos registros, antes de señalar a nadie",
+          "style": "closing",
+          "motion": "iguala",
+          "emphasis": [
+            {
+              "text": "la misma hora",
+              "as": "subraya",
+              "word": "misma"
+            }
+          ],
+          "actionCues": {
+            "33": "registros",
+            "44": "misma",
+            "55": "señalar"
+          }
+        },
+        {
+          "at": "today",
+          "big": "Quién la tiene hoy no importa",
+          "detail": "Busca quién la tenía entonces",
+          "motion": "hoy",
+          "actionCues": {
+            "76": "tiene"
+          }
+        }
+      ]
+    },
+    "s11-cierre": {
+      "model": "sala",
+      "label": "SUPUESTO  ·  802.1X, EQUIPOS DE LA CASA",
+      "heading": "De vuelta a la sala",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "No hay que cambiar el cable",
+          "detail": "Supuesto · red para equipos del Consorcio",
+          "layout": "protagonista",
+          "motion": "llama",
+          "actionCues": {
+            "11": "nadie",
+            "21": "Esa"
+          }
+        },
+        {
+          "at": "rule-1",
+          "big": "El conmutador pregunta",
+          "detail": "El servidor RADIUS decide",
+          "model": "consulta",
+          "motion": "pide",
+          "actionCues": {
+            "12": "pregunta",
+            "23": "servidor"
+          }
+        },
+        {
+          "at": "rule-2",
+          "big": "La respuesta puede traer la VLAN",
+          "detail": "En qué red te pone",
+          "model": "carriles",
+          "transition": "empuje",
+          "motion": "separa",
+          "actionCues": {
+            "12": "decir",
+            "21": "VLAN"
+          }
+        },
+        {
+          "at": "rule-3",
+          "big": "802.1X mira quién eres",
+          "detail": "Por sí solo, no cómo está el equipo",
+          "model": "armario",
+          "transition": "relevo",
+          "motion": "pendiente",
+          "actionCues": {
+            "47": "eres",
+            "57": "mira"
+          }
+        },
+        {
+          "at": "rule-4",
+          "big": "Dirección + hora = equipo",
+          "detail": "Con la hora buena y el historial",
+          "model": "prestamo",
+          "layout": "protagonista",
+          "motion": "historial",
+          "actionCues": {
+            "48": "equipo",
+            "57": "dirección",
+            "64": "hora"
+          }
+        },
+        {
+          "at": "phrase",
+          "big": "No está rota",
+          "detail": "Prueba con un equipo que sí debería entrar",
+          "layout": "protagonista",
+          "model": "sala",
+          "transition": "cortina",
+          "motion": "prueba",
+          "actionCues": {
+            "65": "prueba",
+            "79": "sí",
+            "89": "entrar"
+          }
+        },
+        {
+          "at": "next",
+          "big": "Los dos vídeos de la lección",
+          "detail": "El proxy y el acceso a la red",
+          "model": "estaciones",
+          "label": "ALERTÓPOLIS",
+          "motion": "recorre",
+          "actionCues": {
+            "12": "dos",
+            "23": "lección"
+          }
+        },
+        {
+          "at": "endcard",
+          "big": "Tu turno",
+          "detail": "El cuestionario de la lección",
+          "model": "toma",
+          "label": "ALERTÓPOLIS",
+          "style": "closing",
+          "transition": "cortina",
+          "motion": "abre",
+          "actionCues": {
+            "132": "cuestionario",
+            "143": "toma"
+          }
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}

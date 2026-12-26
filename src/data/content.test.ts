@@ -544,6 +544,18 @@ describe('lesson videos', () => {
     );
   });
 
+  it('links the eleven 802.1X chapters to the player in op3m5', () => {
+    const video = youtubeVideos.find((v) => v.block.youtube === 'Aor4MQ20NgA');
+    expect(video?.module).toBe('op3m5');
+    expect(video?.block.transcript).toBe('videos/acceso-red-arcedo-transcript.txt');
+    const lesson = ALL_MODULES.find((m) => m.id === 'op3m5')!;
+    const links = lesson.blocks.flatMap((b) => b.t === 'links' ? b.items : [])
+      .filter(({ href }) => href.includes('video=acceso-red-arcedo'));
+    expect(links.map(({ href }) => href)).toEqual(
+      [0, 19, 71, 126, 162, 217, 255, 295, 332, 389, 433].map((s) => `/learn/op3m5?video=acceso-red-arcedo&start=${s}`),
+    );
+  });
+
   it('every video block points at relative public assets that exist', async () => {
     expect(videos.length).toBeGreaterThan(0);
     const fs = await loadFs();

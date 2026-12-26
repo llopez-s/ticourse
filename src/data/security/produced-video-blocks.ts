@@ -2,6 +2,16 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op3m5",
+    "block": {
+      "t": "video",
+      "title": "La toma no está rota: quién entra en la red y quién tuvo cada dirección",
+      "youtube": "Aor4MQ20NgA",
+      "poster": "videos/acceso-red-arcedo-poster.png",
+      "transcript": "videos/acceso-red-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "sp4m3",
     "block": {
       "t": "video",

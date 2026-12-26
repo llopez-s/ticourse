@@ -1,5 +1,84 @@
 [
   {
+    "id": "acceso-red-arcedo",
+    "track": "opo",
+    "lessonId": "op3m5",
+    "title": "La toma no está rota: quién entra en la red y quién tuvo cada dirección",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "Aor4MQ20NgA",
+    "poster": "videos/acceso-red-arcedo-poster.png",
+    "transcript": "videos/acceso-red-arcedo-transcript.txt",
+    "captions": "videos/acceso-red-arcedo-captions.vtt",
+    "durationSeconds": 473,
+    "verifiedAgainst": "videos/acceso-red-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La toma está rota",
+        "start": 0
+      },
+      {
+        "title": "El telefonillo",
+        "start": 19
+      },
+      {
+        "title": "Quién pregunta y quién decide",
+        "start": 71
+      },
+      {
+        "title": "Falta una regla",
+        "start": 126
+      },
+      {
+        "title": "A qué piso subes",
+        "start": 162
+      },
+      {
+        "title": "En la red equivocada",
+        "start": 217
+      },
+      {
+        "title": "La impresora que no contesta",
+        "start": 255
+      },
+      {
+        "title": "Un año en el armario",
+        "start": 295
+      },
+      {
+        "title": "Una dirección no es un equipo",
+        "start": 332
+      },
+      {
+        "title": "El reloj del cortafuegos",
+        "start": 389
+      },
+      {
+        "title": "De vuelta a la sala",
+        "start": 433
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-25",
+      "project": "video/acceso-red-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "c87507a268fe910134166418ef66a6269380aa0ad91ae161a5d9676f13bd0c96",
+      "audioSourceHash": "878843b3cdaae86bb2a6a90a3b5a3e09b8b3d91fe4a6086ff47c8a157d26c4f5",
+      "renderedFiles": [
+        "acceso-red-arcedo.mp4"
+      ],
+      "renderedHash": "80d64dbfe150e4139ab50cb3a85e8a1331304801d366851d856618ca6e6c3018",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/acceso-red-arcedo-poster.png": "1320c7722290566711607d5495655d1d9db91f2b8f87d2e419d7feb5945a6c13",
+        "videos/acceso-red-arcedo-transcript.txt": "ae8559ec0444002adb5dc755885fed687513bd54c9a0dd8dd2b004117f8c6552",
+        "videos/acceso-red-arcedo-captions.vtt": "eab267ca3b22a73ec2457c0258faf631822014f53a494b69cc9fae6a15e47379"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "activos-halden",
     "track": "secplus",
     "lessonId": "sp4m3",

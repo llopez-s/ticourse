@@ -5,11 +5,62 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "acceso-red-arcedo",
     "track": "opo",
     "lessonId": "op3m5",
-    "title": "acceso a la red con 802.1X",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/acceso-red-arcedo/video.json",
-    "chapters": []
+    "title": "La toma no está rota: quién entra en la red y quién tuvo cada dirección",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "Aor4MQ20NgA",
+    "poster": "videos/acceso-red-arcedo-poster.png",
+    "transcript": "videos/acceso-red-arcedo-transcript.txt",
+    "captions": "videos/acceso-red-arcedo-captions.vtt",
+    "durationSeconds": 473,
+    "verifiedAgainst": "videos/acceso-red-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La toma está rota",
+        "start": 0
+      },
+      {
+        "title": "El telefonillo",
+        "start": 19
+      },
+      {
+        "title": "Quién pregunta y quién decide",
+        "start": 71
+      },
+      {
+        "title": "Falta una regla",
+        "start": 126
+      },
+      {
+        "title": "A qué piso subes",
+        "start": 162
+      },
+      {
+        "title": "En la red equivocada",
+        "start": 217
+      },
+      {
+        "title": "La impresora que no contesta",
+        "start": 255
+      },
+      {
+        "title": "Un año en el armario",
+        "start": 295
+      },
+      {
+        "title": "Una dirección no es un equipo",
+        "start": 332
+      },
+      {
+        "title": "El reloj del cortafuegos",
+        "start": 389
+      },
+      {
+        "title": "De vuelta a la sala",
+        "start": 433
+      }
+    ]
   },
   {
     "id": "ach-matriz",
