@@ -56,6 +56,18 @@ describe('study plan', () => {
     }
   });
 
+  it('keeps the card step inside the time left after a resumed review', () => {
+    const short = buildPlan({ ...base, budget: 10, examPrep: true, series: { left: 5 }, cardsDue: 10 });
+    expect(short.steps.map(step => [step.kind, step.minutes])).toEqual([['series', 8], ['cards', 2]]);
+    expect(short.steps[1].title).toBe('Repasar 5 tarjetas');
+    expect(short.minutes).toBe(10);
+
+    const longer = buildPlan({ ...base, budget: 20, examPrep: true, series: { left: 10 }, cardsDue: 20 });
+    expect(longer.steps.map(step => [step.kind, step.minutes])).toEqual([['series', 15], ['cards', 5]]);
+    expect(longer.steps[1].title).toBe('Repasar 12 tarjetas');
+    expect(longer.minutes).toBe(20);
+  });
+
   it('piled-up cards: capped, with the rest left for later', () => {
     const plan = buildPlan({ ...base, budget: 20, cardsDue: 300 });
     expect(plan.steps[0]).toMatchObject({ kind: 'cards', title: 'Repasar 10 tarjetas', minutes: 4 });
@@ -119,6 +131,20 @@ describe('study plan', () => {
     expect(plan.steps).toHaveLength(1);
     expect(plan.steps[0]).toMatchObject({ kind: 'exam-resume', to: '/exam', title: 'Continuar el examen · pregunta 13 de 40' });
     expect(plan.summary).toContain('17 min');
+  });
+
+  it('offers the result instead of a zero-minute continuation when the exam has expired', () => {
+    const plan = buildPlan({ ...base, examPaused: { minutesLeft: 0, answered: 6, total: 40 } });
+    expect(plan.steps).toHaveLength(1);
+    expect(plan.steps[0]).toMatchObject({ kind: 'exam-resume', minutes: 1, to: '/exam', title: 'Corregir y ver el resultado' });
+    expect(plan.summary).toContain('Se agotó el tiempo');
+  });
+
+  it('offers correction when all answers were confirmed before closing the exam', () => {
+    const plan = buildPlan({ ...base, examPaused: { minutesLeft: 17, answered: 40, total: 40 } });
+    expect(plan.steps).toHaveLength(1);
+    expect(plan.steps[0]).toMatchObject({ kind: 'exam-resume', minutes: 1, to: '/exam', title: 'Corregir y ver el resultado' });
+    expect(plan.summary).toContain('Confirmaste todas las respuestas');
   });
 
   it('skipping a step brings up the next one and never the skipped one', () => {
