@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'acceso-red-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP3M5 — Servicios de conectividad: proxies, PAC y WPAD, relés, IPAM y 802.1X
@@ -257,6 +260,21 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       kind: 'exam',
       title: 'Lo que se confunde a menudo',
       md: '**Proxy directo frente a inverso:** el directo lo elige el **cliente**; el inverso es un **gateway** (RFC 9110) que se presenta como servidor de origen. **«Transparente»** suele significar **de interceptación**: no lo configura el cliente (RFC 3040 prefiere «interception proxy»). **Con proxy**, HTTP va en **absolute-form** y HTTPS con **CONNECT host:puerto**, sin puerto por defecto. **407** es del proxy (Proxy-Authenticate / Proxy-Authorization); **401**, del servidor. **502**: respuesta no válida de detrás; **504**: no llegó a tiempo. **Via** es estándar (9110), **Forwarded** también (7239); **X-Forwarded-For no** es norma. **Puertos de proxy:** 8080 es `http-alt` en la IANA; el 3128 es costumbre de producto. **PAC:** JavaScript con `FindProxyForURL(url, host)`, respuestas `DIRECT`, `PROXY` y `SOCKS`, tipo MIME `application/x-ns-proxy-autoconfig`; sin norma IETF. **WPAD:** borrador caducado de 1999, nunca RFC; opción DHCP **252** en el rango de uso privado; por defecto `/wpad.dat` en el puerto 80. **IPAM:** categoría de producto, sin norma. **802.1X:** suplicante, autenticador y servidor de autenticación; EAPOL entre los dos primeros y RADIUS entre los dos últimos; RADIUS **1812/1813**, no 1645/1646; VLAN con **Tunnel-Type = VLAN (13)**.',
+    },
+    {
+      t: 'video',
+      title: 'La toma no está rota: quién entra en la red y quién tuvo cada dirección',
+      youtube: 'Aor4MQ20NgA',
+      poster: 'videos/acceso-red-arcedo-poster.png',
+      transcript: 'videos/acceso-red-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op3m5?video=acceso-red-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [

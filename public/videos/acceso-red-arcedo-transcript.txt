@@ -1,0 +1,106 @@
+La toma no está rota: quién entra en la red y quién tuvo cada dirección
+Alertópolis · Redes y ENS · Servicios de red
+Consorcio Provincial de Arcedo · caso de ejemplo con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  La toma está rota
+
+Llaman de una sala de reuniones de Arcedo. Una visita ha enchufado su portátil a la pared, y dicen que la toma está rota.
+La toma funciona. Hoy toca saber quién decide si entras y en qué red te pone. Y después, cómo se averigua qué equipo tuvo una dirección.
+
+00:00:19  El telefonillo
+
+El cable de la pared acaba en un conmutador, el equipo que une los aparatos de la planta. Y el conmutador tiene esa toma cerrada.
+Cerrada quiere decir que solo deja pasar una conversación, la de identificarse. Si el portátil pide una dirección, esa petición no pasa.
+Hay quien prueba a ponérsela a mano. Tampoco sirve, porque lo que abre la toma es demostrar quién eres.
+Es como el telefonillo de un portal. Desde la calle solo pasa tu voz, y la puerta espera a que abran desde arriba.
+Esto se llama control de acceso basado en puerto, y el puerto es la boca del conmutador donde acaba el cable. El estándar es el 802.1X.
+El portátil de la visita no tiene ninguna credencial del Consorcio. No hay avería, la toma hace su trabajo.
+
+00:01:11  Quién pregunta y quién decide
+
+Para salir de dudas, enchufas ahí un portátil de la casa. En unos segundos tiene red. ¿Qué ha pasado en ese rato?
+Intervienen tres. El conmutador pide la identificación, y se llama autenticador. El portátil enseña sus credenciales, y es el suplicante.
+Pero el conmutador no sabe si esas credenciales son buenas. Se lo consulta al servidor de autenticación, un servidor RADIUS que está en el CPD.
+Vuelve al portal. El telefonillo solo lleva tu voz. Quien decide si abre está arriba.
+Fíjate en los dos tramos. El portátil habla con el conmutador, y es el conmutador quien habla con el servidor.
+Le pregunta por UDP, al puerto 1812, que aquí es un número y no una boca. Y al 1813 le manda la contabilidad, por ejemplo, cuándo empieza y acaba cada sesión.
+
+00:02:06  Falta una regla
+
+En otra red, un cortafuegos separa las plantas del servidor RADIUS, y nadie consigue identificarse. Falta una regla que deje pasar esas consultas. ¿Qué origen le pones?
+
+  A. Las direcciones de los puestos que se identifican
+  B. Las direcciones de los conmutadores de acceso
+  C. La dirección del servidor DHCP
+  D. Cualquiera, porque el puesto aún no tiene dirección
+
+Los conmutadores. La consulta que cruza el cortafuegos la envían ellos.
+Con la dirección de los puestos, la regla no serviría de nada. Mientras se identifica, un puesto solo habla con su conmutador. Y quizá ni tenga dirección todavía.
+
+00:02:42  A qué piso subes
+
+Volvemos a la sala de reuniones, con el portátil de la casa. El servidor ha dicho que sí, y la toma se abre. Es como si desde arriba, además de abrirte, te dijeran a qué piso subir.
+Aquí el piso es una VLAN, una red separada de las demás, aunque comparta los mismos conmutadores. Los puestos del Consorcio van a la diez.
+En su respuesta, el servidor puede poner el número de la VLAN. Con él van otros dos datos, que dicen que es una VLAN y en qué clase de red. El conmutador lo aplica.
+Solo entonces el portátil consigue su dirección. Primero se identifica, después se le asigna la red y al final pide la dirección.
+Ese orden te ahorra tiempo. Si un equipo de la casa no tiene ni dirección, mira primero si se ha identificado. El DHCP va después.
+
+00:03:37  En la red equivocada
+
+En otra red, un puesto se identifica bien, pero acaba en la VLAN cincuenta. Debería estar en la diez, y la toma está configurada en la diez. ¿Dónde lo corriges?
+
+  A. La VLAN configurada en esa toma del conmutador
+  B. El ámbito DHCP de la VLAN 10
+  C. La VLAN que el servidor RADIUS indica para ese puesto
+  D. La dirección del puesto, que hay que fijar a mano
+
+En el servidor RADIUS. Está respondiendo con la cincuenta para ese puesto, y el conmutador le hace caso.
+Tocar la configuración de la toma no arregla nada, porque ya decía la diez. Si el conmutador acepta la VLAN del servidor, manda esa y no la de la toma.
+
+00:04:15  La impresora que no contesta
+
+Esa tarde llega otro aviso de Arcedo. Han puesto una impresora antigua en una toma como la de la sala, y tampoco tiene red.
+El conmutador pregunta y no le contesta nadie. A la impresora le falta el programa para identificarse.
+Algunos productos permiten una excepción, reconocerla por su dirección MAC, la de su tarjeta de red. Otros mandan a una red de invitados a quien no se identifica.
+El comportamiento básico no incluye ninguna de las dos. Y cada excepción es una puerta menos vigilada. Apunta a qué equipo se la has dado y por qué, y déjale solo la red que necesita.
+
+00:04:55  Un año en el armario
+
+En otra red sacan del armario un portátil de la casa. Lleva un año sin actualizarse, pero su credencial aún vale. Solo hay 802.1X, sin más controles. ¿Qué pasa al enchufarlo?
+
+  A. No entra hasta que instale las actualizaciones
+  B. Entra, pero solo puede descargar actualizaciones
+  C. No entra: tras un año, el conmutador ya no lo conoce
+  D. Entra, como cualquier otro portátil de la casa
+
+Entra como cualquier otro. El servidor comprueba la credencial, y es buena.
+Dejarlo fuera hasta que se actualice sería lo prudente, pero aquí nadie ha mirado cómo está. Muchos productos de control de acceso añaden esa revisión. Si la necesitas, pídela aparte.
+
+00:05:32  Una dirección no es un equipo
+
+El viernes llega algo más serio. El cortafuegos apuntó el martes un intento de conexión sospechoso, desde una dirección de los puestos. Hay que encontrar el equipo.
+Pero una dirección no es un equipo. En esa red se prestan por ocho horas, y la que hoy tiene uno pudo tenerla otro el martes.
+Hace falta un historial, con qué equipo tuvo cada dirección, desde cuándo y hasta cuándo.
+Lo pueden guardar las herramientas de gestión de direcciones. Reúnen las redes que hay, lo que reparte el DHCP y los nombres del DNS.
+También sirven para planificar. Si abre una oficina, ves qué bloques quedan libres y no le das uno que pise al de otra.
+No siguen ninguna norma, son un tipo de producto. Antes de comprar una, pregunta si guarda ese historial. Si no, tendrás que buscarlo en los registros del DHCP.
+
+00:06:29  El reloj del cortafuegos
+
+Supón que ya tienes ese historial, y en hora. El equipo A tuvo la dirección hasta las cuatro menos veinte. El B, desde las cuatro menos ocho. El cortafuegos apuntó las cuatro y diez, pero su reloj va cuarenta minutos adelantado. ¿Qué equipo buscas?
+
+  A. El B: a las 16:10 la dirección ya era suya
+  B. El B: el intento fue en realidad a las 16:50
+  C. El A: el intento fue en realidad a las 15:30
+  D. El que conteste hoy en esa dirección
+
+El A. El intento fue en realidad a las tres y media, y entonces la dirección aún era suya.
+A las cuatro y diez ya la tenía el B, pero esa hora es la del reloj que va mal. Pon los dos registros en la misma hora antes de señalar a nadie. Y olvídate de quién la tiene hoy.
+
+00:07:13  De vuelta a la sala
+
+A la sala de reuniones no hay que mandar a nadie a cambiar el cable. Esa red es para equipos de la casa. El conmutador pregunta, y el servidor decide.
+Si dice que sí, puede decir también en qué VLAN. Comprueba quién eres, pero por sí solo no mira cómo está tu equipo. Y para saber qué equipo fue, necesitas la dirección y la hora buena.
+Antes de dar una toma por rota, prueba con un equipo que sí debería entrar.
+Con esto terminas los dos vídeos de esta lección. Ve a por el cuestionario, que mezcla la toma y el proxy.
