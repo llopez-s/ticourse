@@ -1,0 +1,1103 @@
+{
+  "version": 2,
+  "slug": "capa2-sara-arcedo",
+  "title": "VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión",
+  "shortTitle": "Capa 2 y Red SARA",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s02-06",
+    "s03-01",
+    "s03-02",
+    "s03-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-03": {
+      "emocion": "sorpresa"
+    },
+    "s02-05": {
+      "emocion": "calidez"
+    },
+    "s03-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "rodeo"
+      }
+    },
+    "s05-03": {
+      "emocion": "calidez"
+    },
+    "s06-01": {
+      "emocion": "intriga"
+    },
+    "s06-04": {
+      "emocion": "calidez"
+    },
+    "s07-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "plan"
+      }
+    },
+    "s08-03": {
+      "emocion": "alegria"
+    },
+    "s09-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "casa"
+      }
+    },
+    "s10-01": {
+      "emocion": "alegria"
+    },
+    "s11-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "firma"
+      }
+    },
+    "s12-01": {
+      "emocion": "alegria"
+    },
+    "s12-04": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "traslado",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "Dos encargos",
+      "beats": [
+        {
+          "at": "two",
+          "big": "Un servidor que se muda",
+          "detail": "Ejemplo con datos ficticios · no es el Consorcio",
+          "layout": "protagonista",
+          "motion": "carga",
+          "actionCues": {
+            "1": "segundo",
+            "13": "mudar",
+            "23": "servidor"
+          }
+        },
+        {
+          "at": "two",
+          "word": "además",
+          "big": "Y un dato que tiene otra administración",
+          "detail": "Ayuntamiento de ejemplo · no es el Consorcio",
+          "model": "formulario",
+          "layout": "protagonista",
+          "transition": "cortina",
+          "motion": "hueco",
+          "actionCues": {
+            "1": "además",
+            "14": "consultar",
+            "23": "administración"
+          }
+        },
+        {
+          "at": "title",
+          "big": "Capa 2 entre centros y Red SARA",
+          "detail": "Dos centros propios",
+          "layout": "doble",
+          "model": "alfombra",
+          "motion": "une",
+          "second": {
+            "model": "plaza",
+            "pose": 62,
+            "label": "Varias administraciones"
+          },
+          "actionCues": {
+            "1": "dos",
+            "11": "unir",
+            "19": "distinta"
+          }
+        },
+        {
+          "at": "promise",
+          "big": "Lo que vas a ver",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "cuando",
+              "label": "Cuándo compartir la red local",
+              "color": "cyan",
+              "icon": "folder",
+              "word": "cuándo"
+            },
+            {
+              "id": "riesgo",
+              "label": "Qué riesgo trae",
+              "color": "amber",
+              "icon": "bell",
+              "word": "riesgo"
+            },
+            {
+              "id": "sara",
+              "label": "Cómo se entra en la Red SARA",
+              "color": "cyan",
+              "icon": "key",
+              "word": "cómo"
+            }
+          ],
+          "edges": [
+            {
+              "from": "cuando",
+              "to": "riesgo",
+              "word": "riesgo"
+            },
+            {
+              "from": "riesgo",
+              "to": "sara",
+              "word": "cómo"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-mudanza": {
+      "model": "alfombra",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "La dirección escrita dentro",
+      "beats": [
+        {
+          "at": "l3",
+          "big": "VPN de capa 3",
+          "detail": "Une redes distintas",
+          "motion": "une",
+          "actionCues": {
+            "1": "sencillo",
+            "11": "operador",
+            "19": "otra"
+          }
+        },
+        {
+          "at": "move",
+          "big": "Al mudarse, otra dirección",
+          "detail": "La del centro nuevo",
+          "model": "traslado",
+          "transition": "empuje",
+          "motion": "cambia",
+          "actionCues": {
+            "33": "mudarse",
+            "44": "recibe",
+            "55": "dirección"
+          }
+        },
+        {
+          "at": "move",
+          "word": "cambia",
+          "big": "En el DNS, su nombre lleva al sitio nuevo",
+          "detail": "Imagen · la nota nueva dice dónde está la casa",
+          "model": "mudanza",
+          "layout": "protagonista",
+          "motion": "renueva",
+          "actionCues": {
+            "99": "cambia",
+            "116": "busca",
+            "124": "encuentra"
+          }
+        },
+        {
+          "at": "fixed",
+          "big": "La dirección, escrita dentro del programa",
+          "detail": "Un programa antiguo que nadie puede cambiar",
+          "model": "antiguo",
+          "layout": "protagonista",
+          "transition": "relevo",
+          "motion": "grabada",
+          "stamps": [
+            {
+              "text": "NO SE PUEDE",
+              "word": "puede",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "1": "pega",
+            "12": "dirección",
+            "23": "nadie"
+          }
+        },
+        {
+          "at": "l2",
+          "big": "VPN de capa 2\nLa misma red local",
+          "detail": "Mudar así un servidor: razonamiento de diseño, no norma",
+          "model": "alfombra",
+          "motion": "extiende",
+          "actionCues": {
+            "33": "conservar",
+            "44": "compartir",
+            "56": "misma"
+          }
+        },
+        {
+          "at": "same",
+          "big": "Se muda y conserva su dirección",
+          "detail": "Sigue en su red de siempre",
+          "model": "traslado",
+          "layout": "protagonista",
+          "motion": "conserva",
+          "actionCues": {
+            "65": "Con",
+            "77": "sigue",
+            "88": "movido"
+          }
+        },
+        {
+          "at": "gw",
+          "big": "La puerta de enlace no se muda",
+          "detail": "Es la única de esa red",
+          "model": "alfombra",
+          "motion": "puerta",
+          "actionCues": {
+            "67": "muda",
+            "77": "puerta",
+            "87": "Solo"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "puente",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "En el mismo edificio",
+      "shortTitle": "En el mismo edificio",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "Mismo edificio, redes distintas",
+          "detail": "Y si se corta la línea, dejan de verse",
+          "style": "warning",
+          "motion": "corta",
+          "actionCues": {
+            "41": "edificio",
+            "53": "corta",
+            "63": "dejan"
+          }
+        },
+        {
+          "at": "rule-a",
+          "big": "La red se extiende",
+          "detail": "Al extenderla, mira dónde se queda",
+          "style": "closing",
+          "motion": "garita",
+          "actionCues": {
+            "71": "extender",
+            "82": "queda",
+            "91": "puerta"
+          }
+        }
+      ]
+    },
+    "s04-precio": {
+      "model": "conmutador",
+      "label": "EL CONSORCIO NO TIENE VPLS NI EVPN",
+      "heading": "La misma megafonía",
+      "beats": [
+        {
+          "at": "vpls",
+          "big": "VPLS",
+          "detail": "La red del operador, como un conmutador · RFC 4761 y 4762",
+          "motion": "une",
+          "actionCues": {
+            "1": "consigue",
+            "12": "VPLS",
+            "20": "conmutador"
+          }
+        },
+        {
+          "at": "learn",
+          "big": "Aprende de lo que pasa",
+          "motion": "apunta",
+          "style": "steps",
+          "title": "De cada envío apunta",
+          "rows": [
+            [
+              "El centro",
+              "De cuál viene"
+            ],
+            [
+              "La MAC de origen",
+              "La tarjeta de red de quien envía"
+            ]
+          ],
+          "rowCues": {
+            "1": "centro",
+            "2": "MAC"
+          },
+          "actionCues": {
+            "31": "equipo",
+            "42": "apunta",
+            "52": "MAC"
+          }
+        },
+        {
+          "at": "flood",
+          "big": "¿No sabe dónde está? A todos los demás",
+          "detail": "Destino desconocido: lo envía a los demás centros",
+          "layout": "protagonista",
+          "motion": "inunda",
+          "actionCues": {
+            "63": "no",
+            "73": "envía",
+            "82": "demás"
+          }
+        },
+        {
+          "at": "speaker",
+          "big": "La misma megafonía en los dos edificios",
+          "detail": "Imagen · no es el Consorcio · un solo dominio de difusión",
+          "model": "megafonia",
+          "layout": "protagonista",
+          "transition": "cortina",
+          "motion": "suena",
+          "actionCues": {
+            "1": "mensajes",
+            "12": "avisa",
+            "23": "suena"
+          }
+        },
+        {
+          "at": "storm",
+          "big": "Un bucle se oye en los dos centros",
+          "detail": "Razonamiento de diseño, no texto de la norma",
+          "model": "megafonia",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "style": "warning",
+          "motion": "bucle",
+          "actionCues": {
+            "33": "conecta",
+            "48": "bucle",
+            "59": "ruido"
+          }
+        },
+        {
+          "at": "evpn",
+          "big": "EVPN\nMAC por BGP",
+          "detail": "RFC 7432 · en el plano de control",
+          "model": "telegrafo",
+          "transition": "empuje",
+          "motion": "cuenta",
+          "actionCues": {
+            "1": "EVPN",
+            "12": "cuentan",
+            "22": "cada"
+          }
+        },
+        {
+          "at": "dual",
+          "big": "Un centro, dos equipos del operador",
+          "detail": "EVPN · modo All-Active: trabajan los dos a la vez",
+          "model": "telegrafo",
+          "layout": "protagonista",
+          "motion": "doble",
+          "actionCues": {
+            "35": "centro",
+            "47": "margen",
+            "58": "avería"
+          }
+        },
+        {
+          "at": "plan",
+          "big": "La megafonía sigue siendo común",
+          "detail": "También con EVPN · razonamiento de diseño",
+          "model": "megafonia",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "motion": "suena",
+          "actionCues": {
+            "1": "megafonía",
+            "12": "siendo",
+            "23": "común"
+          }
+        },
+        {
+          "at": "plan",
+          "word": "Si",
+          "big": "Sustituye el programa antiguo",
+          "detail": "Si es la única razón para compartir red",
+          "model": "antiguo",
+          "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+          "transition": "relevo",
+          "motion": "jubila",
+          "actionCues": {
+            "33": "programa",
+            "44": "busca",
+            "54": "sustituirlo"
+          }
+        },
+        {
+          "at": "plan",
+          "word": "fecha",
+          "big": "Y vuelve a separar los dos centros",
+          "detail": "Cada uno, con su red · razonamiento de diseño",
+          "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+          "model": "alfombra",
+          "layout": "protagonista",
+          "motion": "separa",
+          "stamps": [
+            {
+              "text": "CON FECHA",
+              "word": "fecha",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "99": "fecha",
+            "108": "separar",
+            "117": "centros"
+          }
+        }
+      ]
+    },
+    "s05-sara": {
+      "model": "formulario",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "El dato está en otra casa",
+      "beats": [
+        {
+          "at": "second",
+          "big": "El dato ya lo tiene un ministerio",
+          "detail": "Se consulta, en vez de pedir otro papel",
+          "motion": "pide",
+          "actionCues": {
+            "31": "trámite",
+            "43": "ministerio",
+            "55": "vez"
+          }
+        },
+        {
+          "at": "own",
+          "big": "Esta línea solo une lo del ayuntamiento",
+          "detail": "Entre sus dos centros, y nada más",
+          "model": "plaza",
+          "transition": "cortina",
+          "motion": "lejos",
+          "actionCues": {
+            "1": "red",
+            "10": "sirve",
+            "19": "solo"
+          }
+        },
+        {
+          "at": "sara",
+          "big": "Red SARA",
+          "detail": "Sistemas de Aplicaciones y Redes para las Administraciones",
+          "model": "plaza",
+          "layout": "protagonista",
+          "motion": "conecta",
+          "actionCues": {
+            "29": "hablar",
+            "39": "SARA",
+            "51": "Conecta"
+          }
+        },
+        {
+          "at": "europe",
+          "big": "También llega a instituciones de la UE",
+          "detail": "Red mallada, según el Portal de Administración Electrónica",
+          "model": "plaza",
+          "layout": "protagonista",
+          "motion": "europa",
+          "actionCues": {
+            "63": "y",
+            "73": "llega",
+            "83": "europeas"
+          }
+        },
+        {
+          "at": "art13",
+          "big": "¿Dónde está escrito?",
+          "model": "boletin",
+          "motion": "articulo",
+          "style": "steps",
+          "title": "¿Dónde está escrito?",
+          "rows": [
+            [
+              "Artículo 13",
+              "Esquema Nacional de Interoperabilidad"
+            ],
+            [
+              "Real Decreto 4/2010",
+              "Vigente · uso preferente"
+            ]
+          ],
+          "rowCues": {
+            "1": "trece",
+            "2": "Real"
+          },
+          "actionCues": {
+            "1": "escrito",
+            "14": "artículo",
+            "23": "use"
+          }
+        },
+        {
+          "at": "old",
+          "big": "Cita vieja: artículo 43 de la Ley 11/2007",
+          "detail": "Ley derogada el 2-4-2021",
+          "model": "boletin",
+          "layout": "protagonista",
+          "motion": "derogada",
+          "stamps": [
+            {
+              "text": "DEROGADA",
+              "word": "esa",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "33": "viejo",
+            "46": "Cámbialo",
+            "54": "derogada"
+          }
+        }
+      ]
+    },
+    "s06-pedir": {
+      "model": "peticion",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "A quién se le pide",
+      "beats": [
+        {
+          "at": "who",
+          "big": "¿A quién se le pide la conexión?",
+          "detail": "¿Al operador o a la comunidad autónoma?",
+          "layout": "protagonista",
+          "motion": "duda",
+          "actionCues": {
+            "1": "quién",
+            "12": "operador",
+            "21": "acceso"
+          }
+        },
+        {
+          "at": "pas",
+          "big": "Proveedor de Acceso a la Red SARA (PAS)",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "ayto",
+              "label": "Ayuntamiento",
+              "color": "cyan",
+              "icon": "person",
+              "word": "ayuntamiento"
+            },
+            {
+              "id": "ccaa",
+              "label": "Comunidad autónoma",
+              "color": "amber",
+              "icon": "key",
+              "word": "comunidad"
+            },
+            {
+              "id": "sara",
+              "label": "Red SARA",
+              "color": "cyan",
+              "icon": "shield",
+              "word": "acceso"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ayto",
+              "to": "ccaa",
+              "word": "comunidad"
+            },
+            {
+              "from": "ccaa",
+              "to": "sara",
+              "label": "da acceso",
+              "word": "acceso"
+            }
+          ]
+        },
+        {
+          "at": "request",
+          "big": "La solicitud",
+          "model": "peticion",
+          "motion": "pide",
+          "style": "steps",
+          "title": "La solicitud · NTI §II.4",
+          "rows": [
+            [
+              "A su comunidad autónoma",
+              "Norma Técnica de Interoperabilidad (NTI)"
+            ],
+            [
+              "Se comunica al soporte",
+              "Centro de Soporte de la Red SARA"
+            ]
+          ],
+          "rowCues": {
+            "1": "ella",
+            "2": "soporte"
+          },
+          "actionCues": {
+            "31": "ella",
+            "45": "solicitud",
+            "56": "soporte"
+          }
+        },
+        {
+          "at": "ask",
+          "big": "Pregunta a la comunidad",
+          "model": "peticion",
+          "label": "LO FIJA CADA PROVEEDOR",
+          "motion": "pregunta",
+          "style": "steps",
+          "title": "Pregunta a tu comunidad",
+          "rows": [
+            [
+              "Línea",
+              "¿Cuál pide?"
+            ],
+            [
+              "Equipo",
+              "¿Cuál hay que poner?"
+            ],
+            [
+              "Averías",
+              "¿A quién se llama?"
+            ]
+          ],
+          "rowCues": {
+            "1": "línea",
+            "2": "equipo",
+            "3": "llama"
+          },
+          "actionCues": {
+            "65": "llega",
+            "74": "pregunta",
+            "85": "llama"
+          }
+        },
+        {
+          "at": "cons",
+          "big": "¿Y el Consorcio de Arcedo?",
+          "detail": "Si se tratara como entidad local · no consta si está conectado",
+          "model": "peticion",
+          "layout": "protagonista",
+          "label": "CONSORCIO PROVINCIAL DE ARCEDO  ·  SUPUESTO",
+          "motion": "supuesto",
+          "stamps": [
+            {
+              "text": "SUPUESTO",
+              "word": "tratara",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "95": "Consorcio",
+            "104": "tratara",
+            "114": "pediría"
+          }
+        }
+      ]
+    },
+    "s07-p2": {
+      "model": "boletin",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "Las mismas direcciones",
+      "shortTitle": "Las mismas direcciones",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "Privadas, pero en una red compartida",
+          "detail": "Plan común: artículo 14 del Real Decreto 4/2010",
+          "style": "warning",
+          "model": "calle",
+          "motion": "confunde",
+          "actionCues": {
+            "1": "privadas",
+            "13": "comparten",
+            "22": "repetida"
+          }
+        },
+        {
+          "at": "rule-b",
+          "big": "Revisa tus direcciones",
+          "detail": "Revisa las tuyas antes de pedir la conexión",
+          "style": "closing",
+          "model": "calle",
+          "motion": "numera",
+          "actionCues": {
+            "35": "Revisa",
+            "44": "antes",
+            "55": "conexión"
+          }
+        }
+      ]
+    },
+    "s08-area": {
+      "model": "esclusa",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "La zona entre dos barreras",
+      "beats": [
+        {
+          "at": "area",
+          "big": "Área de conexión",
+          "motion": "zona",
+          "style": "steps",
+          "title": "Área de conexión · NTI §III.1",
+          "rows": [
+            [
+              "Barrera externa",
+              "Da a la Red SARA"
+            ],
+            [
+              "Barrera interna",
+              "Da a la red de la comunidad"
+            ]
+          ],
+          "rowCues": {
+            "1": "da",
+            "2": "otra"
+          },
+          "actionCues": {
+            "1": "entrada",
+            "15": "protegida",
+            "24": "otra"
+          }
+        },
+        {
+          "at": "tunnels",
+          "big": "Entre sedes de la Red SARA, túneles cifrados",
+          "detail": "El tramo del ayuntamiento, según su proveedor · NTI §II.4.2",
+          "layout": "protagonista",
+          "motion": "tuneles",
+          "actionCues": {
+            "35": "entrada",
+            "47": "cifrados",
+            "59": "operador"
+          }
+        },
+        {
+          "at": "connected",
+          "big": "Conexión activa",
+          "detail": "Avisa la comunidad autónoma",
+          "motion": "aviso",
+          "actionCues": {
+            "67": "comunidad",
+            "79": "conexión",
+            "86": "activa"
+          }
+        },
+        {
+          "at": "connected",
+          "word": "Falta",
+          "big": "Falta comprobarlo",
+          "detail": "La conexión",
+          "layout": "doble",
+          "second": {
+            "model": "vitrina",
+            "pose": 30,
+            "label": "www.redsara.es"
+          }
+        }
+      ]
+    },
+    "s09-p3": {
+      "model": "salon",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "El portal que no se abre",
+      "shortTitle": "El portal que no se abre",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Desde fuera no se ve",
+          "detail": "Funcione o no la conexión",
+          "style": "warning",
+          "motion": "funciona",
+          "actionCues": {
+            "33": "caída",
+            "44": "Desde",
+            "52": "tampoco"
+          }
+        },
+        {
+          "at": "rule-c",
+          "big": "Prueba desde dentro",
+          "detail": "Prueba desde un puesto del ayuntamiento",
+          "style": "closing",
+          "motion": "dentro",
+          "actionCues": {
+            "61": "repetir",
+            "74": "puesto",
+            "86": "ayuntamiento"
+          }
+        }
+      ]
+    },
+    "s10-catalogo": {
+      "model": "salon",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "El catálogo",
+      "beats": [
+        {
+          "at": "portal",
+          "big": "Desde el ayuntamiento, el portal se abre",
+          "detail": "www.redsara.es · accesible desde la Red SARA",
+          "layout": "protagonista",
+          "motion": "dentro",
+          "stamps": [
+            {
+              "text": "SE ABRE",
+              "word": "primera",
+              "color": "cyan",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "61": "puesto",
+            "74": "abre",
+            "86": "funciona"
+          }
+        },
+        {
+          "at": "catalog",
+          "big": "Catálogo de servicios",
+          "detail": "Lo que unas administraciones prestan a otras · NTI §IV.1",
+          "model": "vitrina",
+          "layout": "protagonista",
+          "transition": "empuje",
+          "motion": "muestra",
+          "actionCues": {
+            "1": "catálogo",
+            "10": "servicios",
+            "19": "Cualquier"
+          }
+        },
+        {
+          "at": "find",
+          "big": "La consulta que hacía falta",
+          "model": "vitrina",
+          "motion": "elige",
+          "style": "steps",
+          "title": "Consulta de ejemplo",
+          "rows": [
+            [
+              "Datos técnicos",
+              "Cómo se usa"
+            ],
+            [
+              "Contacto de soporte",
+              "A quién se llama si falla"
+            ]
+          ],
+          "rowCues": {
+            "1": "técnicos",
+            "2": "llama"
+          },
+          "actionCues": {
+            "31": "aparece",
+            "41": "ministerio",
+            "50": "datos"
+          }
+        }
+      ]
+    },
+    "s11-p4": {
+      "model": "vitrina",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "¿Falta algo?",
+      "shortTitle": "¿Falta algo?",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "Conectado: puedes pedirlo",
+          "detail": "Servicios de negocio y comunes: con acuerdo previo",
+          "style": "warning",
+          "motion": "cerrada",
+          "actionCues": {
+            "95": "conectado",
+            "106": "permite",
+            "114": "usarlo"
+          }
+        },
+        {
+          "at": "rule-d",
+          "big": "Camino no es permiso",
+          "detail": "Se puede ir hablando mientras se tramita la conexión",
+          "style": "closing",
+          "motion": "firma",
+          "actionCues": {
+            "61": "permiso",
+            "69": "acuerdo",
+            "83": "tramita"
+          }
+        }
+      ]
+    },
+    "s12-cierre": {
+      "model": "traslado",
+      "label": "EJEMPLO  ·  NO ES EL CONSORCIO",
+      "heading": "Dos encargos menos",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Encargos resueltos",
+          "detail": "El servidor, con su dirección de siempre",
+          "layout": "protagonista",
+          "motion": "conserva",
+          "actionCues": {
+            "65": "Encargos"
+          }
+        },
+        {
+          "at": "rule-1",
+          "big": "La misma red local",
+          "detail": "Aquí, porque la dirección no podía cambiar",
+          "model": "antiguo",
+          "motion": "grabada",
+          "actionCues": {
+            "1": "servidor",
+            "12": "dirección",
+            "23": "dejaba"
+          }
+        },
+        {
+          "at": "rule-2",
+          "big": "Difusiones y bucles, compartidos",
+          "detail": "Mientras los dos centros compartan red",
+          "model": "megafonia",
+          "transition": "empuje",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "style": "warning",
+          "motion": "bucle",
+          "actionCues": {
+            "33": "centros",
+            "48": "difusiones",
+            "59": "bucles"
+          }
+        },
+        {
+          "at": "rule-2",
+          "word": "puerta",
+          "big": "La puerta de enlace, donde estaba",
+          "detail": "En el centro viejo",
+          "model": "alfombra",
+          "motion": "puerta",
+          "actionCues": {
+            "67": "puerta",
+            "77": "sigue",
+            "87": "viejo"
+          }
+        },
+        {
+          "at": "rule-3",
+          "big": "Red SARA: a la comunidad autónoma",
+          "detail": "Con las direcciones ya revisadas",
+          "model": "peticion",
+          "transition": "relevo",
+          "motion": "pide",
+          "actionCues": {
+            "31": "pidió",
+            "45": "comunidad",
+            "56": "revisadas"
+          }
+        },
+        {
+          "at": "rule-4",
+          "big": "La consulta, con su acuerdo previo",
+          "detail": "Con el ministerio que la presta",
+          "model": "formulario",
+          "layout": "protagonista",
+          "motion": "rellena",
+          "actionCues": {
+            "65": "consulta",
+            "78": "acordó",
+            "87": "ministerio"
+          }
+        },
+        {
+          "at": "phrase",
+          "big": "¿Qué quieres unir?",
+          "detail": "Dos centros tuyos",
+          "layout": "doble",
+          "model": "alfombra",
+          "motion": "extiende",
+          "second": {
+            "model": "plaza",
+            "pose": 62,
+            "label": "Dos administraciones"
+          },
+          "actionCues": {
+            "33": "claro",
+            "44": "unir",
+            "56": "dos"
+          }
+        },
+        {
+          "at": "next",
+          "big": "Las normas, con su número",
+          "detail": "En la lección op2m5",
+          "model": "boletin",
+          "label": "ALERTÓPOLIS",
+          "motion": "articulo",
+          "actionCues": {
+            "1": "lección",
+            "14": "normas",
+            "23": "número"
+          }
+        },
+        {
+          "at": "endcard",
+          "big": "Tu turno",
+          "detail": "El cuestionario de la lección",
+          "model": "plaza",
+          "label": "ALERTÓPOLIS",
+          "style": "closing",
+          "motion": "conecta",
+          "actionCues": {
+            "29": "cuestionario",
+            "39": "comprobar",
+            "51": "recuerdas"
+          }
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}
