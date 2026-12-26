@@ -1,5 +1,80 @@
 [
   {
+    "id": "bind-arcedo",
+    "track": "opo",
+    "lessonId": "op5m1",
+    "title": "LDAP: qué hace una aplicación con tu contraseña",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "T6X4w4bbNG8",
+    "poster": "videos/bind-arcedo-poster.png",
+    "transcript": "videos/bind-arcedo-transcript.txt",
+    "captions": "videos/bind-arcedo-captions.vtt",
+    "durationSeconds": 459,
+    "verifiedAgainst": "videos/bind-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La demostración",
+        "start": 0
+      },
+      {
+        "title": "Primero busca, luego comprueba",
+        "start": 20
+      },
+      {
+        "title": "El atajo",
+        "start": 73
+      },
+      {
+        "title": "La primera prueba",
+        "start": 112
+      },
+      {
+        "title": "Si está disponible",
+        "start": 178
+      },
+      {
+        "title": "La segunda prueba",
+        "start": 216
+      },
+      {
+        "title": "Un solo intento",
+        "start": 284
+      },
+      {
+        "title": "La tercera prueba",
+        "start": 322
+      },
+      {
+        "title": "Ana no entra",
+        "start": 380
+      },
+      {
+        "title": "El visto bueno",
+        "start": 420
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-26",
+      "project": "video/bind-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "e284412a4c7366c26e4fd2f2b9ff2afbfbe862127b3bd3ad83f27091065d4c88",
+      "audioSourceHash": "41fe7116b447db1e8a70ccaf05593a9d823c63a54b7f1648bf1df2af3d6bfe4a",
+      "renderedFiles": [
+        "bind-arcedo.mp4"
+      ],
+      "renderedHash": "d7a054f6aa1e390e555139170d67ccafbd1e1ff47949bdb03bdaecd92c6992d4",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/bind-arcedo-poster.png": "1f35d84e1bd16f19be8d5a3d9d55aef8825540d65f36689029c1e78037611da6",
+        "videos/bind-arcedo-transcript.txt": "5949d7ae4a491b06eb0ea30d3d7090c4f6cf2d85efe8a34c3354c8f0feed403b",
+        "videos/bind-arcedo-captions.vtt": "49b039c23793a173284d4741666021b724d407c21171b5333aa59b8f1ff1dab2"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "acceso-red-arcedo",
     "track": "opo",
     "lessonId": "op3m5",

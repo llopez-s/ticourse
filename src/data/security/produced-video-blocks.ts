@@ -2,6 +2,16 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op5m1",
+    "block": {
+      "t": "video",
+      "title": "LDAP: qué hace una aplicación con tu contraseña",
+      "youtube": "T6X4w4bbNG8",
+      "poster": "videos/bind-arcedo-poster.png",
+      "transcript": "videos/bind-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "op3m5",
     "block": {
       "t": "video",

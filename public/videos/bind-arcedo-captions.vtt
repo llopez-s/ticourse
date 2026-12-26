@@ -1,0 +1,444 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.800
+Un proveedor trae a Arcedo
+una aplicación para reservar salas.
+
+00:00:04.800 --> 00:00:09.200
+Se entra con la cuenta de siempre,
+y en la demostración todo sale bien.
+
+00:00:09.500 --> 00:00:14.233
+Antes de aceptarla, vamos a probarla
+con un directorio de pruebas.
+
+00:00:14.233 --> 00:00:19.400
+Qué hace con tu contraseña, quién puede
+leerla y qué pasa si la dejas en blanco.
+
+00:00:20.600 --> 00:00:24.500
+La aplicación no guarda tu
+contraseña, y hace bien.
+
+00:00:24.500 --> 00:00:27.100
+Le pregunta al directorio si es correcta,
+
+00:00:27.100 --> 00:00:30.133
+en LDAP, el idioma
+con el que se le consulta.
+
+00:00:30.433 --> 00:00:33.800
+Para hablar con él, primero
+hay que presentarse,
+
+00:00:33.800 --> 00:00:36.433
+con un nombre y una contraseña.
+
+00:00:36.433 --> 00:00:39.033
+A esa presentación se le llama bind.
+
+00:00:39.333 --> 00:00:42.233
+Pero ahí no va el usuario que tú tecleas.
+
+00:00:42.233 --> 00:00:44.600
+Va tu nombre distinguido.
+
+00:00:44.600 --> 00:00:47.433
+El directorio guarda
+las fichas en cajones,
+
+00:00:47.433 --> 00:00:50.267
+y ese nombre es el camino hasta la tuya.
+
+00:00:50.267 --> 00:00:52.133
+Nadie se lo sabe de memoria.
+
+00:00:52.433 --> 00:00:57.000
+Por eso la aplicación tiene
+una cuenta propia, la de consulta.
+
+00:00:57.000 --> 00:01:01.600
+Se presenta con ella, te busca por tu
+usuario y recibe tu nombre distinguido.
+
+00:01:01.900 --> 00:01:04.167
+Después se presenta otra vez,
+
+00:01:04.167 --> 00:01:07.767
+ahora con ese nombre
+y con la contraseña que has escrito.
+
+00:01:07.767 --> 00:01:10.800
+Si el directorio la da por buena, entras.
+
+00:01:10.800 --> 00:01:12.967
+Si no, te quedas en la puerta.
+
+00:01:14.167 --> 00:01:16.933
+Otro programa se salta la búsqueda.
+
+00:01:16.933 --> 00:01:18.433
+Coge tu nombre,
+
+00:01:18.433 --> 00:01:23.000
+le pega detrás el camino del cajón
+de la sede y se presenta con eso.
+
+00:01:23.000 --> 00:01:26.233
+¿A quién deja fuera,
+aunque su contraseña sea buena?
+
+00:01:31.500 --> 00:01:33.800
+A la gente de las oficinas.
+
+00:01:33.800 --> 00:01:38.767
+Sus fichas están en otro cajón,
+así que ese camino no lleva hasta ellas.
+
+00:01:39.167 --> 00:01:44.433
+La contraseña puede ser perfecta,
+pero va con un nombre que no es el suyo.
+
+00:01:44.433 --> 00:01:46.333
+Por eso se busca primero.
+
+00:01:46.333 --> 00:01:50.867
+Si mañana cambian a alguien de cajón,
+la búsqueda lo sigue encontrando.
+
+00:01:52.867 --> 00:01:56.233
+Primera prueba. Entras
+con una cuenta de pruebas mientras
+
+00:01:56.233 --> 00:01:58.367
+una herramienta graba el tráfico.
+
+00:01:58.367 --> 00:02:01.100
+Luego buscas la contraseña
+en la grabación.
+
+00:02:01.100 --> 00:02:02.700
+Y ahí está, tal cual.
+
+00:02:03.000 --> 00:02:07.267
+Presentarse así, con nombre y contraseña,
+se llama bind simple.
+
+00:02:07.267 --> 00:02:10.233
+Y la contraseña viaja
+sin protección propia.
+
+00:02:10.233 --> 00:02:13.967
+No es solo la tuya.
+La de la cuenta de consulta va igual.
+
+00:02:14.267 --> 00:02:15.667
+Hay dos arreglos.
+
+00:02:15.667 --> 00:02:17.900
+El primero es StartTLS.
+
+00:02:17.900 --> 00:02:21.800
+Se entra por el puerto de siempre,
+el trescientos ochenta y nueve,
+
+00:02:21.800 --> 00:02:23.900
+y lo primero que se pide es cifrar.
+
+00:02:23.900 --> 00:02:25.800
+Las contraseñas, después.
+
+00:02:26.100 --> 00:02:30.833
+Es como decir en una cafetería
+que a partir de ahora habláis en clave.
+
+00:02:30.833 --> 00:02:33.533
+Esa frase la oye la mesa de al lado.
+
+00:02:33.533 --> 00:02:36.600
+Lo que viene después, ya no lo entiende.
+
+00:02:36.900 --> 00:02:40.167
+El segundo es entrar
+por el seiscientos treinta y seis,
+
+00:02:40.167 --> 00:02:42.400
+cifrado desde el principio.
+
+00:02:42.400 --> 00:02:47.533
+Las normas de LDAP no lo describen,
+pero está en la lista oficial de puertos.
+
+00:02:47.833 --> 00:02:51.933
+En los dos casos hay que comprobar
+el certificado del servidor.
+
+00:02:51.933 --> 00:02:54.333
+Si la aplicación acepta cualquiera,
+
+00:02:54.333 --> 00:02:57.467
+puede acabar cifrando tu
+contraseña para un impostor.
+
+00:02:58.533 --> 00:03:02.333
+El proveedor lo cambia,
+y la aplicación ya pide cifrar.
+
+00:03:02.333 --> 00:03:05.100
+En los ajustes pone
+cifrar si está disponible.
+
+00:03:05.100 --> 00:03:09.867
+Un día, el directorio contesta que no
+puede. ¿Qué debería hacer la aplicación?
+
+00:03:15.133 --> 00:03:19.333
+Cortar y avisar,
+sin mandar ninguna contraseña.
+
+00:03:19.333 --> 00:03:22.933
+Es peor regalarla que quedarse
+un rato sin reservar salas.
+
+00:03:23.333 --> 00:03:28.633
+Si siguiera sin cifrar, todo parecería
+ir bien, y nadie se enteraría.
+
+00:03:28.633 --> 00:03:32.267
+Así que la opción de cifrar
+solo si se puede no te vale.
+
+00:03:32.267 --> 00:03:34.000
+Pide que sea obligatorio.
+
+00:03:36.500 --> 00:03:38.100
+Segunda prueba.
+
+00:03:38.100 --> 00:03:40.400
+Escribes el usuario de una compañera,
+
+00:03:40.400 --> 00:03:43.600
+dejas la contraseña
+en blanco y le das a entrar.
+
+00:03:43.600 --> 00:03:45.867
+La aplicación te saluda con su nombre.
+
+00:03:46.133 --> 00:03:47.767
+¿Cómo puede ser?
+
+00:03:47.767 --> 00:03:52.300
+El directorio recibió un nombre
+distinguido y una contraseña vacía.
+
+00:03:52.300 --> 00:03:56.300
+Eso tiene nombre propio,
+bind no autenticado,
+
+00:03:56.300 --> 00:03:58.300
+y este servidor contesta que sí.
+
+00:03:58.600 --> 00:04:01.333
+Pero ese sí no quiere decir que seas ella.
+
+00:04:01.333 --> 00:04:06.467
+El directorio apunta el nombre en su
+registro y te trata como a un desconocido.
+
+00:04:06.467 --> 00:04:10.667
+La sesión, o sea,
+la conversación abierta, es anónima.
+
+00:04:10.967 --> 00:04:14.933
+Lo mismo que si no hubieras
+dado ni nombre ni contraseña,
+
+00:04:14.933 --> 00:04:18.033
+que es el bind anónimo de toda la vida.
+
+00:04:18.033 --> 00:04:22.667
+La norma pide que todo servidor sepa
+hacerlo, aunque se puede cerrar.
+
+00:04:22.967 --> 00:04:25.700
+El problema está en la aplicación.
+
+00:04:25.700 --> 00:04:28.533
+Solo miró que la respuesta fuera un sí,
+
+00:04:28.533 --> 00:04:32.200
+y dio por comprobada a una persona
+que nadie había comprobado.
+
+00:04:32.433 --> 00:04:34.567
+Se arregla por los dos lados.
+
+00:04:34.567 --> 00:04:38.800
+La aplicación tiene que parar
+una contraseña vacía antes de enviarla.
+
+00:04:38.800 --> 00:04:40.633
+Y el servidor, por defecto,
+
+00:04:40.633 --> 00:04:43.700
+debería rechazar un nombre
+que llega sin contraseña.
+
+00:04:44.767 --> 00:04:48.733
+El proveedor asegura que lo de la casilla
+en blanco está arreglado.
+
+00:04:48.733 --> 00:04:51.800
+Te deja hacer un intento, solo uno.
+
+00:04:51.800 --> 00:04:53.233
+¿Con cuál lo compruebas?
+
+00:04:58.433 --> 00:05:02.600
+Con un usuario que exista
+y la contraseña vacía.
+
+00:05:02.600 --> 00:05:06.133
+Eso es lo que antes colaba,
+y ahora tiene que dar error.
+
+00:05:06.533 --> 00:05:11.967
+Con un usuario inventado también
+da error, pero ya lo daba antes.
+
+00:05:11.967 --> 00:05:15.333
+Si no hay ficha, no hay segundo bind.
+
+00:05:15.333 --> 00:05:18.033
+Que ya no se entra
+con la casilla en blanco
+
+00:05:18.033 --> 00:05:20.433
+solo se ve con un usuario que exista.
+
+00:05:22.933 --> 00:05:26.133
+Tercera prueba, dos personas seguidas.
+
+00:05:26.133 --> 00:05:28.367
+La primera entra sin problemas.
+
+00:05:28.367 --> 00:05:31.967
+A la segunda, la aplicación
+le dice que no existe.
+
+00:05:32.267 --> 00:05:35.200
+La explicación está otra vez en la sesión.
+
+00:05:35.200 --> 00:05:39.733
+En cada momento, esa conversación con
+el directorio tiene una sola identidad.
+
+00:05:40.033 --> 00:05:44.100
+Como la tele de casa,
+con un perfil para cada uno.
+
+00:05:44.100 --> 00:05:47.733
+Alguien pone el suyo,
+y el tuyo deja de contar.
+
+00:05:48.033 --> 00:05:50.300
+Con el bind pasa igual.
+
+00:05:50.300 --> 00:05:54.367
+El de la primera persona sustituyó
+al de la cuenta de consulta.
+
+00:05:54.367 --> 00:05:59.033
+Y en este directorio, una persona no
+tiene permiso para buscar a otras.
+
+00:05:59.333 --> 00:06:02.600
+Así que, antes de cada búsqueda,
+la aplicación tiene
+
+00:06:02.600 --> 00:06:04.900
+que volver a presentarse con su cuenta.
+
+00:06:04.900 --> 00:06:10.233
+O usar dos sesiones, una para buscar
+y otra para comprobar contraseñas.
+
+00:06:10.533 --> 00:06:14.800
+Y cuando termina, se despide
+con otra operación, unbind.
+
+00:06:14.800 --> 00:06:19.600
+Suena a deshacer el último bind, pero
+lo que hace es cerrar la sesión entera.
+
+00:06:20.800 --> 00:06:26.433
+Repites las pruebas con más gente, y hay
+una persona, Ana, que no puede entrar.
+
+00:06:26.433 --> 00:06:29.733
+En el registro, la cuenta
+de consulta se presenta bien,
+
+00:06:29.733 --> 00:06:33.667
+la búsqueda trae una ficha
+y el segundo bind se rechaza.
+
+00:06:33.667 --> 00:06:35.067
+¿Dónde miras primero?
+
+00:06:40.333 --> 00:06:42.800
+En las credenciales de Ana.
+
+00:06:42.800 --> 00:06:48.033
+Todo lo anterior ha ido bien, y lo único
+que el directorio rechaza es su bind.
+
+00:06:48.433 --> 00:06:52.700
+La cuenta de consulta funciona,
+porque con ella se encontró a Ana.
+
+00:06:52.700 --> 00:06:58.067
+Además, si fallara esa cuenta,
+no entraría nadie, y aquí solo falla Ana.
+
+00:07:00.567 --> 00:07:04.567
+Con los tres fallos corregidos,
+la aplicación se acepta.
+
+00:07:04.567 --> 00:07:06.300
+Se presenta con su cuenta,
+
+00:07:06.300 --> 00:07:10.433
+busca a la persona y se presenta
+otra vez con la contraseña tecleada.
+
+00:07:10.733 --> 00:07:14.433
+Cifra antes de enviar ninguna
+contraseña y, si no puede,
+
+00:07:14.433 --> 00:07:17.500
+corta. Una contraseña
+vacía no demuestra quién
+
+00:07:17.500 --> 00:07:20.033
+eres, aunque el directorio
+conteste que sí.
+
+00:07:20.200 --> 00:07:22.867
+Y cada bind sustituye al anterior,
+
+00:07:22.867 --> 00:07:26.467
+así que para volver a buscar
+hay que presentarse de nuevo.
+
+00:07:26.767 --> 00:07:29.433
+Una demostración enseña lo que funciona.
+
+00:07:29.433 --> 00:07:33.800
+Antes de aceptar una aplicación,
+prueba también lo que no te enseñan.
+
+00:07:33.800 --> 00:07:37.533
+Y para repasar todo esto,
+tienes el cuestionario de la lección.
+

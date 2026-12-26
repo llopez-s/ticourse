@@ -1,0 +1,99 @@
+LDAP: qué hace una aplicación con tu contraseña
+Alertópolis · Redes y ENS · Identidad
+Consorcio Provincial de Arcedo · caso de ejemplo con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  La demostración
+
+Un proveedor trae a Arcedo una aplicación para reservar salas. Se entra con la cuenta de siempre, y en la demostración todo sale bien.
+Antes de aceptarla, vamos a probarla con un directorio de pruebas. Qué hace con tu contraseña, quién puede leerla y qué pasa si la dejas en blanco.
+
+00:00:20  Primero busca, luego comprueba
+
+La aplicación no guarda tu contraseña, y hace bien. Le pregunta al directorio si es correcta, en LDAP, el idioma con el que se le consulta.
+Para hablar con él, primero hay que presentarse, con un nombre y una contraseña. A esa presentación se le llama bind.
+Pero ahí no va el usuario que tú tecleas. Va tu nombre distinguido. El directorio guarda las fichas en cajones, y ese nombre es el camino hasta la tuya. Nadie se lo sabe de memoria.
+Por eso la aplicación tiene una cuenta propia, la de consulta. Se presenta con ella, te busca por tu usuario y recibe tu nombre distinguido.
+Después se presenta otra vez, ahora con ese nombre y con la contraseña que has escrito. Si el directorio la da por buena, entras. Si no, te quedas en la puerta.
+
+00:01:13  El atajo
+
+Otro programa se salta la búsqueda. Coge tu nombre, le pega detrás el camino del cajón de la sede y se presenta con eso. ¿A quién deja fuera, aunque su contraseña sea buena?
+
+  A. Ninguna: si la contraseña es buena, el bind sale bien
+  B. Las que tienen su cuenta en OU=Oficinas
+  C. Las que tienen su cuenta en OU=Sede
+  D. Las que tienen un espacio dentro del nombre
+
+A la gente de las oficinas. Sus fichas están en otro cajón, así que ese camino no lleva hasta ellas.
+La contraseña puede ser perfecta, pero va con un nombre que no es el suyo. Por eso se busca primero. Si mañana cambian a alguien de cajón, la búsqueda lo sigue encontrando.
+
+00:01:52  La primera prueba
+
+Primera prueba. Entras con una cuenta de pruebas mientras una herramienta graba el tráfico. Luego buscas la contraseña en la grabación. Y ahí está, tal cual.
+Presentarse así, con nombre y contraseña, se llama bind simple. Y la contraseña viaja sin protección propia. No es solo la tuya. La de la cuenta de consulta va igual.
+Hay dos arreglos. El primero es StartTLS. Se entra por el puerto de siempre, el trescientos ochenta y nueve, y lo primero que se pide es cifrar. Las contraseñas, después.
+Es como decir en una cafetería que a partir de ahora habláis en clave. Esa frase la oye la mesa de al lado. Lo que viene después, ya no lo entiende.
+El segundo es entrar por el seiscientos treinta y seis, cifrado desde el principio. Las normas de LDAP no lo describen, pero está en la lista oficial de puertos.
+En los dos casos hay que comprobar el certificado del servidor. Si la aplicación acepta cualquiera, puede acabar cifrando tu contraseña para un impostor.
+
+00:02:58  Si está disponible
+
+El proveedor lo cambia, y la aplicación ya pide cifrar. En los ajustes pone cifrar si está disponible. Un día, el directorio contesta que no puede. ¿Qué debería hacer la aplicación?
+
+  A. Cortar y avisar, sin enviar ninguna contraseña
+  B. Seguir sin cifrar, porque el 389 admite el bind simple
+  C. Enviar el bind y volver a pedir StartTLS después
+  D. Seguir sin cifrar, pero solo con la cuenta de consulta
+
+Cortar y avisar, sin mandar ninguna contraseña. Es peor regalarla que quedarse un rato sin reservar salas.
+Si siguiera sin cifrar, todo parecería ir bien, y nadie se enteraría. Así que la opción de cifrar solo si se puede no te vale. Pide que sea obligatorio.
+
+00:03:36  La segunda prueba
+
+Segunda prueba. Escribes el usuario de una compañera, dejas la contraseña en blanco y le das a entrar. La aplicación te saluda con su nombre.
+¿Cómo puede ser? El directorio recibió un nombre distinguido y una contraseña vacía. Eso tiene nombre propio, bind no autenticado, y este servidor contesta que sí.
+Pero ese sí no quiere decir que seas ella. El directorio apunta el nombre en su registro y te trata como a un desconocido. La sesión, o sea, la conversación abierta, es anónima.
+Lo mismo que si no hubieras dado ni nombre ni contraseña, que es el bind anónimo de toda la vida. La norma pide que todo servidor sepa hacerlo, aunque se puede cerrar.
+El problema está en la aplicación. Solo miró que la respuesta fuera un sí, y dio por comprobada a una persona que nadie había comprobado.
+Se arregla por los dos lados. La aplicación tiene que parar una contraseña vacía antes de enviarla. Y el servidor, por defecto, debería rechazar un nombre que llega sin contraseña.
+
+00:04:44  Un solo intento
+
+El proveedor asegura que lo de la casilla en blanco está arreglado. Te deja hacer un intento, solo uno. ¿Con cuál lo compruebas?
+
+  A. Usuario real y contraseña equivocada: debe dar error
+  B. Usuario real y su contraseña buena: debe entrar
+  C. Usuario inventado y contraseña vacía: debe dar error
+  D. Usuario real y contraseña vacía: debe dar error
+
+Con un usuario que exista y la contraseña vacía. Eso es lo que antes colaba, y ahora tiene que dar error.
+Con un usuario inventado también da error, pero ya lo daba antes. Si no hay ficha, no hay segundo bind. Que ya no se entra con la casilla en blanco solo se ve con un usuario que exista.
+
+00:05:22  La tercera prueba
+
+Tercera prueba, dos personas seguidas. La primera entra sin problemas. A la segunda, la aplicación le dice que no existe.
+La explicación está otra vez en la sesión. En cada momento, esa conversación con el directorio tiene una sola identidad.
+Como la tele de casa, con un perfil para cada uno. Alguien pone el suyo, y el tuyo deja de contar.
+Con el bind pasa igual. El de la primera persona sustituyó al de la cuenta de consulta. Y en este directorio, una persona no tiene permiso para buscar a otras.
+Así que, antes de cada búsqueda, la aplicación tiene que volver a presentarse con su cuenta. O usar dos sesiones, una para buscar y otra para comprobar contraseñas.
+Y cuando termina, se despide con otra operación, unbind. Suena a deshacer el último bind, pero lo que hace es cerrar la sesión entera.
+
+00:06:20  Ana no entra
+
+Repites las pruebas con más gente, y hay una persona, Ana, que no puede entrar. En el registro, la cuenta de consulta se presenta bien, la búsqueda trae una ficha y el segundo bind se rechaza. ¿Dónde miras primero?
+
+  A. En la contraseña de la cuenta de consulta
+  B. En la base de la búsqueda, que no llega hasta Ana
+  C. En las credenciales de Ana, que no se aceptan
+  D. En el filtro, que encaja con varias personas
+
+En las credenciales de Ana. Todo lo anterior ha ido bien, y lo único que el directorio rechaza es su bind.
+La cuenta de consulta funciona, porque con ella se encontró a Ana. Además, si fallara esa cuenta, no entraría nadie, y aquí solo falla Ana.
+
+00:07:00  El visto bueno
+
+Con los tres fallos corregidos, la aplicación se acepta. Se presenta con su cuenta, busca a la persona y se presenta otra vez con la contraseña tecleada.
+Cifra antes de enviar ninguna contraseña y, si no puede, corta. Una contraseña vacía no demuestra quién eres, aunque el directorio conteste que sí.
+Y cada bind sustituye al anterior, así que para volver a buscar hay que presentarse de nuevo.
+Una demostración enseña lo que funciona. Antes de aceptar una aplicación, prueba también lo que no te enseñan. Y para repasar todo esto, tienes el cuestionario de la lección.

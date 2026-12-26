@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'bind-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP5M1 — Directorios y LDAP: modelo de datos (RFC 4512, 4514, 4519), LDAPv3
@@ -389,6 +392,21 @@ Respuesta
       kind: 'example',
       title: 'Qué puede salir mal, paso a paso',
       md: 'Ejemplo de razonamiento, no diagnóstico del Consorcio. Sin el StartTLS del mensaje 1, las contraseñas de los mensajes 2 y 4 viajan en claro por el 389 (RFC 4511 §6). Sin la comprobación de la contraseña vacía (paso 2 de la lista), una contraseña vacía puede dar `success` en una sesión anónima (RFC 4513 §6.3.1). Sin escapar el filtro, una persona puede convertir una igualdad en una búsqueda por subcadenas (RFC 4515 §3). Y si la contraseña de `svc-nominas` cambia en el directorio pero no en la aplicación, el Bind de `svc-nominas` (mensaje 2) empieza a devolver `invalidCredentials` (49): con la directiva de bloqueo del Consorcio (10 intentos fallidos), qué ocurre después lo cuenta el supuesto `op5s2`.',
+    },
+    {
+      t: 'video',
+      title: 'LDAP: qué hace una aplicación con tu contraseña',
+      youtube: 'T6X4w4bbNG8',
+      poster: 'videos/bind-arcedo-poster.png',
+      transcript: 'videos/bind-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op5m1?video=bind-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [
