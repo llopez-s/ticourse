@@ -16,6 +16,7 @@ PORCELANA = (
     "pasaportes", "ventanilla", "telefonia", "cocina", "portatil", "gotera", "rali", "pared",
     "vecina", "gestoria", "remisiones", "libreta", "mudanza", "buzones", "ediciones", "postal",
     "tablon", "archivador", "carpeta", "bosque", "carnes", "bloques", "comarcal", "gemelos", "talonarios", "cinco",
+    "sala", "toma", "telefonillo", "consulta", "aduana", "carriles", "estaciones", "impresora", "armario", "prestamo", "tablero", "relojes",
 )
 
 

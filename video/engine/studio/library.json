@@ -49,7 +49,19 @@
     "comarcal": { "corta": [1, 34], "intenta": [35, 68], "instala": [69, 104], "cerca": [105, 138] },
     "gemelos": { "copia": [1, 34], "choca": [35, 70], "pregunta": [71, 104], "apaga": [105, 136] },
     "talonarios": { "rellena": [1, 32], "modelo": [33, 66], "reparte": [67, 100], "arranca": [101, 134] },
-    "cinco": { "presenta": [1, 36], "pdc": [37, 72], "reune": [73, 106] }
+    "cinco": { "presenta": [1, 36], "pdc": [37, 72], "reune": [73, 106] },
+    "sala": { "llama": [1, 32], "enchufa": [33, 64], "prueba": [65, 96] },
+    "toma": { "cierra": [1, 30], "identifica": [31, 60], "rebota": [61, 90], "amano": [91, 120], "abre": [121, 150] },
+    "telefonillo": { "habla": [1, 32], "decide": [33, 64], "piso": [65, 96] },
+    "consulta": { "pide": [1, 32], "pregunta": [33, 64], "tramos": [65, 96], "contabilidad": [97, 128] },
+    "aduana": { "cruza": [1, 32], "queda": [33, 64] },
+    "carriles": { "separa": [1, 30], "asigna": [31, 60], "desvia": [61, 90], "corrige": [91, 120] },
+    "estaciones": { "recorre": [1, 36], "revisa": [37, 72] },
+    "impresora": { "calla": [1, 30], "reconoce": [31, 60], "invitados": [61, 90], "apunta": [91, 120] },
+    "armario": { "entra": [1, 32], "pendiente": [33, 64], "revisa": [65, 96] },
+    "prestamo": { "presta": [1, 36], "historial": [37, 72] },
+    "tablero": { "junta": [1, 30], "planea": [31, 60], "guarda": [61, 90] },
+    "relojes": { "corrige": [1, 32], "iguala": [33, 64], "hoy": [65, 96] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -94,7 +106,19 @@
     "comarcal": ["cerca", "corta", "corte", "cpd", "foco", "hueco", "instala", "intenta", "nuevo", "oficina", "puesto", "respaldo"],
     "gemelos": ["apaga", "choca", "copia", "dc1", "dc2", "foco", "libro1", "libro2", "pasarela", "pregunta"],
     "talonarios": ["arranca", "candado", "foco", "impreso", "mesa", "modelo", "rellena", "reparte", "talon", "torre"],
-    "cinco": ["barrera", "dc1", "dc2", "esquema", "foco", "infra", "nombres", "pdc", "presenta", "reloj", "reune", "rid"]
+    "cinco": ["barrera", "dc1", "dc2", "esquema", "foco", "infra", "nombres", "pdc", "presenta", "reloj", "reune", "rid"],
+    "sala": ["enchufa", "foco", "llama", "persona", "placa", "portatil", "prueba", "telefono"],
+    "toma": ["abre", "amano", "candado", "cierra", "compuerta", "etiqueta", "foco", "identifica", "portatil", "rebota", "red", "trampilla"],
+    "telefonillo": ["ascensor", "decide", "foco", "habla", "panel", "persona", "piso", "puerta", "ventana"],
+    "consulta": ["conmutador", "contabilidad", "foco", "libro", "pide", "portatil", "pregunta", "servidor", "tramo1", "tramo2", "tramos", "ventanilla1", "ventanilla2"],
+    "aduana": ["barrera", "conmutador", "cruza", "foco", "muro", "puesto", "queda", "servidor"],
+    "carriles": ["aguja", "asigna", "banderin", "cinta1", "cinta2", "corrige", "desvia", "foco", "puesto", "respuesta", "separa", "servidor"],
+    "estaciones": ["arco1", "arco2", "arco3", "carrito", "foco", "lupa", "recorre", "revisa"],
+    "impresora": ["apunta", "calla", "conmutador", "foco", "impresora", "invitados", "libreta", "placa", "reconoce", "salita"],
+    "armario": ["arco", "armario", "compuerta", "credencial", "entra", "foco", "lista", "pendiente", "portatil", "revisa"],
+    "prestamo": ["arena", "equipo1", "equipo2", "etiqueta", "foco", "gancho", "historial", "libro", "presta"],
+    "tablero": ["cajon", "foco", "guarda", "junta", "libre", "nombres", "nuevo", "ocupado", "planea", "redes", "reparto", "rollo"],
+    "relojes": ["barra1", "barra2", "bueno", "corrige", "foco", "hoy", "iguala", "marcador", "reloj", "tercero"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

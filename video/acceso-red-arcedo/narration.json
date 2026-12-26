@@ -59,7 +59,7 @@
     {
       "id": "s02-05",
       "scene": "s02-toma",
-      "text": "<confident> {std}Esto se llama control de acceso basado en puerto, y el puerto es la boca del conmutador donde acaba el cable. El estándar es el ochocientos dos punto uno equis.",
+      "text": "<confident> {std}Esto se llama control de acceso basado en puerto, y el puerto es la boca del conmutador donde acaba el cable. El estándar es el [802.1X|ochocientos dos punto uno equis].",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Servicios de red",
@@ -265,7 +265,7 @@
     {
       "id": "s08-01",
       "scene": "s08-p3",
-      "text": "<intrigued> {q3}En otra red sacan del armario un portátil de la casa. Lleva un año sin actualizarse, pero su credencial aún vale. Solo hay ochocientos dos punto uno equis, sin más controles. ¿Qué pasa al enchufarlo?",
+      "text": "<intrigued> {q3}En otra red sacan del armario un portátil de la casa. Lleva un año sin actualizarse, pero su credencial aún vale. Solo hay [802.1X|ochocientos dos punto uno equis], sin más controles. ¿Qué pasa al enchufarlo?",
       "pauseAfterMs": 250,
       "question": {
         "tag": "pregunta tipo test · ejemplo · otra red, no el Consorcio",
@@ -366,7 +366,7 @@
         "answer": 2,
         "trap": 0,
         "why": "16:10 menos 40 minutos son las 15:30, dentro de la concesión de A",
-        "trapWhy": "Las 16:10 son del reloj adelantado; en hora buena eran las 15:30",
+        "trapWhy": "Las 16:10 son del reloj adelantado; con el reloj en hora, eran las 15:30",
         "countdownMs": 5000,
         "revealAt": "ok-4",
         "trapAt": "trap-4"
