@@ -61,7 +61,20 @@
     "armario": { "entra": [1, 32], "pendiente": [33, 64], "revisa": [65, 96] },
     "prestamo": { "presta": [1, 36], "historial": [37, 72] },
     "tablero": { "junta": [1, 30], "planea": [31, 60], "guarda": [61, 90] },
-    "relojes": { "corrige": [1, 32], "iguala": [33, 64], "hoy": [65, 96] }
+    "relojes": { "corrige": [1, 32], "iguala": [33, 64], "hoy": [65, 96] },
+    "quiosco": { "demo": [1, 34], "vacia": [35, 66], "para": [67, 98], "primera": [99, 130], "segunda": [131, 162], "lista": [163, 196] },
+    "mostrador": { "pregunta": [1, 30], "presenta": [31, 62], "camino": [63, 96], "acepta": [97, 130], "rechaza": [131, 162] },
+    "cajonera": { "busca": [1, 36], "atajo": [37, 70], "muda": [71, 106], "inventado": [107, 138] },
+    "canaleta": { "graba": [1, 34], "dos": [35, 66], "cifra": [67, 104], "corta": [105, 138], "sigue": [139, 170] },
+    "cafeteria": { "habla": [1, 32], "clave": [33, 66] },
+    "puertas": { "blindada": [1, 34], "registro": [35, 68] },
+    "impostor": { "comprueba": [1, 34], "engana": [35, 70] },
+    "mando": { "titubea": [1, 30], "fija": [31, 64] },
+    "silueta": { "recibe": [1, 26], "asiente": [27, 50], "anonima": [51, 84], "iguala": [85, 118] },
+    "portero": { "mira": [1, 34], "criba": [35, 66], "rehusa": [67, 98] },
+    "tele": { "cambia": [1, 40] },
+    "hilo": { "una": [1, 30], "sustituye": [31, 64], "vuelve": [65, 98], "cierra": [99, 132] },
+    "bitacora": { "tercero": [1, 34], "primero": [35, 68] }
   },
   "anchors": {
     "campus": ["CPD", "DIST1", "DIST2", "planta-1", "planta-2", "planta-3"],
@@ -118,7 +131,20 @@
     "armario": ["arco", "armario", "compuerta", "credencial", "entra", "foco", "lista", "pendiente", "portatil", "revisa"],
     "prestamo": ["arena", "equipo1", "equipo2", "etiqueta", "foco", "gancho", "historial", "libro", "presta"],
     "tablero": ["cajon", "foco", "guarda", "junta", "libre", "nombres", "nuevo", "ocupado", "planea", "redes", "reparto", "rollo"],
-    "relojes": ["barra1", "barra2", "bueno", "corrige", "foco", "hoy", "iguala", "marcador", "reloj", "tercero"]
+    "relojes": ["barra1", "barra2", "bueno", "corrige", "foco", "hoy", "iguala", "marcador", "reloj", "tercero"],
+    "quiosco": ["boton", "clave", "demo", "foco", "lista", "pantalla", "para", "persona", "primera", "puerta", "segunda", "tablilla", "usuario", "vacia"],
+    "mostrador": ["acepta", "barrera", "camino", "clave", "encargado", "foco", "nombre", "pregunta", "presenta", "rechaza", "robot", "tarjeta"],
+    "cajonera": ["atajo", "busca", "cajon1", "cajon2", "ficha", "foco", "inventado", "lupa", "muda", "placa"],
+    "canaleta": ["app", "canal", "candado", "cifra", "corta", "directorio", "dos", "foco", "graba", "lupa", "sigue", "tira"],
+    "cafeteria": ["amigos", "bocadillo", "clave", "curioso", "foco", "habla"],
+    "puertas": ["blindada", "foco", "libro", "puerta1", "puerta2", "registro", "tablon"],
+    "impostor": ["bueno", "comprueba", "engana", "falso", "foco", "lupa", "sello1", "sello2"],
+    "mando": ["candado", "fija", "foco", "palanca", "pasador", "persona", "titubea"],
+    "silueta": ["anonima", "asiente", "carta1", "carta2", "figura", "foco", "iguala", "lampara", "libro", "recibe", "tarjeta"],
+    "portero": ["cordon", "criba", "foco", "lampara", "mira", "portero", "rehusa", "tarjeta", "ventanilla"],
+    "tele": ["cambia", "foco", "mando", "perfil1", "perfil2", "sofa"],
+    "hilo": ["cable", "cierra", "foco", "gancho", "gancho2", "placa", "sustituye", "telefono1", "telefono2", "una", "vuelve"],
+    "bitacora": ["barrera", "fila", "foco", "linea1", "linea2", "linea3", "primero", "tercero"]
   },
   "mixes": {
     "claro": { "voiceLufs": -19.5, "bedLufs": -25, "fxGain": 1 },

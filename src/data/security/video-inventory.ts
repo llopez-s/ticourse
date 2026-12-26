@@ -395,11 +395,58 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "bind-arcedo",
     "track": "opo",
     "lessonId": "op5m1",
-    "title": "conexión segura con LDAP",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/bind-arcedo/video.json",
-    "chapters": []
+    "title": "LDAP: qué hace una aplicación con tu contraseña",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "T6X4w4bbNG8",
+    "poster": "videos/bind-arcedo-poster.png",
+    "transcript": "videos/bind-arcedo-transcript.txt",
+    "captions": "videos/bind-arcedo-captions.vtt",
+    "durationSeconds": 459,
+    "verifiedAgainst": "videos/bind-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La demostración",
+        "start": 0
+      },
+      {
+        "title": "Primero busca, luego comprueba",
+        "start": 20
+      },
+      {
+        "title": "El atajo",
+        "start": 73
+      },
+      {
+        "title": "La primera prueba",
+        "start": 112
+      },
+      {
+        "title": "Si está disponible",
+        "start": 178
+      },
+      {
+        "title": "La segunda prueba",
+        "start": 216
+      },
+      {
+        "title": "Un solo intento",
+        "start": 284
+      },
+      {
+        "title": "La tercera prueba",
+        "start": 322
+      },
+      {
+        "title": "Ana no entra",
+        "start": 380
+      },
+      {
+        "title": "El visto bueno",
+        "start": 420
+      }
+    ]
   },
   {
     "id": "cambios-halden",
