@@ -491,11 +491,66 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "capa2-sara-arcedo",
     "track": "opo",
     "lessonId": "op2m5",
-    "title": "VPN de capa 2 y Red SARA",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/capa2-sara-arcedo/video.json",
-    "chapters": []
+    "title": "VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "i0nUK2rw9Y4",
+    "poster": "videos/capa2-sara-arcedo-poster.png",
+    "transcript": "videos/capa2-sara-arcedo-transcript.txt",
+    "captions": "videos/capa2-sara-arcedo-captions.vtt",
+    "durationSeconds": 515,
+    "verifiedAgainst": "videos/capa2-sara-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Dos encargos",
+        "start": 0
+      },
+      {
+        "title": "La dirección escrita dentro",
+        "start": 23
+      },
+      {
+        "title": "En el mismo edificio",
+        "start": 86
+      },
+      {
+        "title": "La misma megafonía",
+        "start": 124
+      },
+      {
+        "title": "El dato está en otra casa",
+        "start": 204
+      },
+      {
+        "title": "A quién se le pide",
+        "start": 252
+      },
+      {
+        "title": "Las mismas direcciones",
+        "start": 297
+      },
+      {
+        "title": "La zona entre dos barreras",
+        "start": 340
+      },
+      {
+        "title": "El portal que no se abre",
+        "start": 376
+      },
+      {
+        "title": "El catálogo",
+        "start": 412
+      },
+      {
+        "title": "¿Falta algo?",
+        "start": 439
+      },
+      {
+        "title": "Dos encargos menos",
+        "start": 473
+      }
+    ]
   },
   {
     "id": "capa4-arcedo",

@@ -1,0 +1,110 @@
+VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión
+Alertópolis · Redes y ENS · Infraestructuras de comunicaciones
+Ayuntamiento de ejemplo, con datos ficticios; no es el Consorcio Provincial de Arcedo
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Dos encargos
+
+Un ayuntamiento abre su segundo centro de datos. Tiene que mudar allí un servidor, y además necesita consultar datos de otra administración.
+Son dos encargos, y cada uno pide unir redes de una forma distinta. Vas a ver cuándo compartir la red local entre dos centros y qué riesgo trae. Y después, cómo se entra en la Red SARA.
+
+00:00:23  La dirección escrita dentro
+
+Empezamos por el servidor. Lo más sencillo es que cada centro tenga su propia red, y que el operador lleve los paquetes de una a otra. Eso es una VPN de capa tres.
+Al mudarse, el servidor recibe una dirección del centro nuevo. Se cambia en el DNS, y quien lo busca por su nombre lo encuentra allí.
+Aquí hay una pega. Un programa antiguo lleva la dirección del servidor escrita dentro, y ya nadie puede cambiarla.
+El servidor tiene que conservar su dirección, aunque el resto de su red se quede donde está. Para eso, los dos centros han de compartir la misma red local. Es lo que da una VPN de capa dos.
+Con ella, el servidor se muda y sigue en su red de siempre, como si no se hubiera movido del edificio.
+Lo que no se muda es la puerta de enlace, el encaminador por el que esa red sale hacia las demás. Solo hay una, y sigue en el centro viejo.
+
+00:01:26  En el mismo edificio
+
+El servidor ya está en el centro nuevo. En ese mismo edificio hay un puesto, pero de otra red. ¿Por dónde va lo que el servidor le envía?
+
+  A. Directo, porque los dos están en el mismo edificio
+  B. Por Internet, porque son redes distintas
+  C. Al centro viejo, y de allí vuelve al nuevo
+  D. A ningún sitio: al mudarse perdió la puerta de enlace
+
+Va al centro viejo y vuelve. Para llegar a otra red tiene que pasar por la puerta de enlace, y está allí.
+Compartir edificio no basta. Y si se corta la línea entre los centros, los dos equipos dejan de verse. Al extender una red, mira dónde se queda su puerta de enlace.
+
+00:02:04  La misma megafonía
+
+¿Cómo consigue el operador que dos centros parezcan una sola red local? Una forma es VPLS. Toda su red se comporta como un conmutador.
+Aprende igual que él. Cuando un equipo envía algo, apunta de qué centro viene y su dirección MAC, la de su tarjeta de red. Y si no sabe dónde está el destino, lo envía a todos los demás centros.
+Además, hay mensajes que van para todos, las difusiones. Es como poner la misma megafonía en los dos edificios. Lo que se avisa en uno suena en el otro.
+Y las averías también. Si alguien conecta mal un cable y forma un bucle, los avisos dan vueltas sin parar. El ruido llega a los dos centros.
+La otra forma es EVPN. Los equipos del operador se cuentan por BGP qué direcciones MAC tiene cada uno en su lado. Así las conocen antes de que llegue tráfico del otro centro.
+Con EVPN, un centro puede conectarse a dos equipos del operador, y trabajan los dos a la vez. Eso da margen si uno se avería.
+Pero la megafonía sigue siendo común. Si compartes red solo por aquel programa antiguo, busca con qué sustituirlo. Y pon fecha para volver a separar los dos centros.
+
+00:03:24  El dato está en otra casa
+
+Segundo encargo. Para un trámite hace falta un dato que ya tiene un ministerio. La idea es consultarlo, en vez de pedirle otro papel a quien hace el trámite.
+La red entre los dos centros no sirve para esto, porque solo une lo que es del ayuntamiento.
+Para hablar unas administraciones con otras está la Red SARA. Conecta las redes de las administraciones españolas, y también llega a las instituciones europeas.
+¿Dónde está escrito? En el artículo trece del Esquema Nacional de Interoperabilidad, el Real Decreto cuatro de dos mil diez. Dice que se use de forma preferente.
+Si copias de un informe viejo, puede que cite la Ley once de dos mil siete. Cámbialo, porque esa ley está derogada.
+
+00:04:12  A quién se le pide
+
+La conexión, ¿a quién se le pide? Parece cosa del operador, y seguramente ponga la línea. Pero no es quien te da acceso.
+Un ayuntamiento entra a través de su comunidad autónoma, que es proveedora de acceso, igual que los ministerios. A ella se dirige la solicitud, y se comunica también al soporte de la propia Red SARA.
+Cómo llega el ayuntamiento hasta allí depende de lo que tenga montado la comunidad. Así que pregunta qué línea pide, qué equipo hay que poner y a quién se llama si falla.
+¿Y el Consorcio de Arcedo, el de los otros vídeos? Si se tratara como entidad local, haría lo mismo. Se lo pediría a su comunidad.
+
+00:04:57  Las mismas direcciones
+
+Antes de conectarse, alguien repasa las direcciones. El ayuntamiento y otro organismo usan por dentro las mismas. Van a tener que hablarse, y nadie traduce direcciones por el camino. ¿Se pueden quedar como están?
+
+  A. No: hay que seguir el plan común, que evita repetirlas
+  B. Sí: al ser privadas, no salen de cada organismo
+  C. Sí: el operador las distingue por la línea de cada uno
+  D. No: los dos tienen que pasar a direcciones públicas
+
+No. Hay un plan de direcciones común para la Administración, y sirve justo para que no se repitan.
+Que sean privadas quiere decir que no van por Internet. Pero aquí los dos comparten red, y una dirección repetida no dice a cuál de los dos vas. Revisa las tuyas antes de pedir la conexión.
+
+00:05:40  La zona entre dos barreras
+
+La comunidad tiene su propia entrada a la Red SARA, el área de conexión. Es una zona protegida entre dos barreras. Una da a la Red SARA, y la otra, a la red de la comunidad.
+De esa entrada a las demás de la Red SARA, todo va en túneles cifrados. Y eso aunque la línea sea de un operador.
+Un tiempo después, la comunidad avisa. La conexión del ayuntamiento está activa. Falta comprobarlo, y sirve el portal de la Red SARA, una web con su catálogo de servicios.
+
+00:06:16  El portal que no se abre
+
+Esa noche, un técnico intenta abrir desde su casa el portal de la Red SARA. No está en la VPN del ayuntamiento, y la página no carga. ¿Qué puede concluir?
+
+  A. Que está caída, y hay que avisar a la comunidad
+  B. Que falta firmar el acuerdo para ver el portal
+  C. Que el ayuntamiento tiene direcciones repetidas
+  D. Nada: ese portal solo se abre desde la Red SARA
+
+Nada, porque ese portal solo se abre desde dentro de la Red SARA. Y su casa está fuera.
+Dar la conexión por caída sería precipitado. Desde allí tampoco se abriría funcionando todo. Hay que repetir la prueba desde un puesto del ayuntamiento.
+
+00:06:52  El catálogo
+
+Por la mañana, desde un puesto del ayuntamiento, el portal se abre a la primera. La conexión funciona.
+Allí está el catálogo, con los servicios que unas administraciones prestan a otras. Cualquier organismo conectado puede pedir el que necesite.
+Y aparece la consulta que hacía falta, la del ministerio. Es buen momento para apuntar los datos técnicos y a quién se llama si deja de responder.
+
+00:07:19  ¿Falta algo?
+
+Hay conexión, y la consulta está en el catálogo. Parece que solo queda usarla. ¿O falta algo antes?
+
+  A. Una línea directa con el ministerio que lo presta
+  B. Un acuerdo previo con el ministerio que lo presta
+  C. Nada: estar conectado ya permite usar el catálogo
+  D. Que el ayuntamiento pase a ser Proveedor de Acceso
+
+La norma de conexión pide un acuerdo previo con el ministerio que presta el servicio. Y hay que comunicarlo al soporte de la red.
+Estar conectado te permite pedirlo, no usarlo sin más. Tienes el camino, y te falta el permiso. Ese acuerdo se puede ir hablando mientras se tramita la conexión.
+
+00:07:53  Dos encargos menos
+
+Encargos resueltos. El servidor se mudó con su dirección, porque un programa no dejaba otra salida.
+Mientras los dos centros compartan red, compartirán también las difusiones y los bucles. Y la puerta de enlace sigue en el viejo.
+La conexión a la Red SARA se pidió a la comunidad autónoma, con las direcciones ya revisadas. Y la consulta se acordó con el ministerio.
+Antes de pedir nada, ten claro qué quieres unir, dos centros tuyos o dos administraciones. Cambia la red, y cambia a quién se la pides. En la lección están las normas con su número, y el cuestionario para comprobar lo que recuerdas.
