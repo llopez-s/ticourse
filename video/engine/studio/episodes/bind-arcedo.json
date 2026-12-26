@@ -1,0 +1,979 @@
+{
+  "version": 2,
+  "slug": "bind-arcedo",
+  "title": "LDAP: qué hace una aplicación con tu contraseña",
+  "shortTitle": "LDAP y tu contraseña",
+  "autoSfx": true,
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05",
+    "s03-01",
+    "s03-02",
+    "s03-03"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-05": {
+      "emocion": "calidez"
+    },
+    "s03-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "atajo"
+      }
+    },
+    "s04-01": {
+      "emocion": "sorpresa"
+    },
+    "s04-04": {
+      "emocion": "calidez"
+    },
+    "s05-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "corta"
+      }
+    },
+    "s06-01": {
+      "emocion": "sorpresa"
+    },
+    "s07-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "para"
+      }
+    },
+    "s08-03": {
+      "emocion": "calidez"
+    },
+    "s09-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "tercero"
+      }
+    },
+    "s10-01": {
+      "emocion": "alegria"
+    },
+    "s10-04": {
+      "emocion": "calidez"
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "quiosco",
+      "label": "CONSORCIO DE ARCEDO  ·  DATOS FICTICIOS",
+      "heading": "La demostración",
+      "beats": [
+        {
+          "at": "demo",
+          "big": "Una aplicación para reservar salas",
+          "detail": "Consorcio de Arcedo · caso de ejemplo · datos ficticios",
+          "layout": "protagonista",
+          "motion": "demo",
+          "actionCues": {
+            "8": "cuenta",
+            "22": "todo"
+          }
+        },
+        {
+          "at": "title",
+          "big": "LDAP: entrar con la cuenta de siempre",
+          "detail": "La probamos antes de aceptarla",
+          "model": "cajonera",
+          "label": "REDES Y ENS  ·  IDENTIDAD",
+          "motion": "busca",
+          "actionCues": {
+            "13": "probarla",
+            "25": "directorio"
+          }
+        },
+        {
+          "at": "promise",
+          "big": "Tres preguntas sobre tu contraseña",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "hace",
+              "label": "Qué hace con ella",
+              "color": "cyan",
+              "icon": "key",
+              "word": "hace"
+            },
+            {
+              "id": "lee",
+              "label": "Quién la lee",
+              "color": "amber",
+              "icon": "person",
+              "word": "quién"
+            },
+            {
+              "id": "blanco",
+              "label": "Y si va en blanco",
+              "color": "cyan",
+              "icon": "document",
+              "word": "pasa"
+            }
+          ],
+          "edges": [
+            {
+              "from": "hace",
+              "to": "lee",
+              "word": "quién"
+            },
+            {
+              "from": "lee",
+              "to": "blanco",
+              "word": "pasa"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-dos": {
+      "model": "mostrador",
+      "label": "EJEMPLO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "Primero busca, luego comprueba",
+      "beats": [
+        {
+          "at": "store",
+          "big": "No guarda tu contraseña",
+          "detail": "Ejemplo · no es NOM-APP, ni DC1, ni DC2",
+          "motion": "pregunta",
+          "actionCues": {
+            "11": "contraseña",
+            "20": "bien"
+          }
+        },
+        {
+          "at": "store",
+          "word": "pregunta",
+          "big": "Se la pregunta al directorio",
+          "layout": "diagrama",
+          "style": "diagram",
+          "arrange": "extremos",
+          "nodes": [
+            {
+              "id": "app",
+              "label": "Aplicación",
+              "color": "cyan",
+              "icon": "person",
+              "word": "pregunta"
+            },
+            {
+              "id": "dir",
+              "label": "Directorio",
+              "color": "amber",
+              "icon": "folder",
+              "word": "directorio"
+            }
+          ],
+          "edges": [
+            {
+              "from": "app",
+              "to": "dir",
+              "label": "LDAP",
+              "word": "LDAP"
+            }
+          ]
+        },
+        {
+          "at": "bind",
+          "big": "Bind: presentarse",
+          "detail": "Con un nombre y una contraseña",
+          "layout": "protagonista",
+          "motion": "presenta",
+          "actionCues": {
+            "31": "hablar",
+            "44": "nombre",
+            "53": "contraseña"
+          }
+        },
+        {
+          "at": "gap",
+          "big": "Tu usuario no es tu DN",
+          "label": "ANA RUIZ  ·  PERSONA DE EJERCICIO",
+          "motion": "camino",
+          "style": "steps",
+          "title": "Nombre distinguido (DN)",
+          "rows": [
+            [
+              "En la pantalla",
+              "ana.ruiz"
+            ],
+            [
+              "En el bind",
+              "CN=Ana Ruiz,OU=Sede,OU=Personal,…"
+            ]
+          ],
+          "rowCues": {
+            "1": "usuario",
+            "2": "distinguido"
+          },
+          "actionCues": {
+            "63": "usuario",
+            "77": "nombre",
+            "85": "directorio"
+          }
+        },
+        {
+          "at": "gap",
+          "word": "cajones",
+          "big": "Cada ficha, en su cajón",
+          "detail": "El DN es el camino hasta la tuya",
+          "model": "archivador",
+          "layout": "protagonista",
+          "motion": "abre",
+          "actionCues": {
+            "12": "camino",
+            "23": "tuya"
+          }
+        },
+        {
+          "at": "svc",
+          "big": "La cuenta de consulta",
+          "model": "cajonera",
+          "motion": "busca",
+          "style": "steps",
+          "title": "La aplicación tiene su cuenta",
+          "rows": [
+            [
+              "1 · Bind",
+              "Con la cuenta de consulta"
+            ],
+            [
+              "2 · Búsqueda",
+              "Llega una entrada, con su DN"
+            ]
+          ],
+          "rowCues": {
+            "1": "presenta",
+            "2": "recibe"
+          },
+          "actionCues": {
+            "1": "cuenta",
+            "13": "busca",
+            "25": "recibe"
+          }
+        },
+        {
+          "at": "second",
+          "big": "3 · Otro bind",
+          "detail": "El DN de Ana y la contraseña tecleada",
+          "model": "mostrador",
+          "transition": "relevo",
+          "motion": "acepta",
+          "actionCues": {
+            "97": "presenta",
+            "107": "nombre",
+            "116": "contraseña"
+          }
+        },
+        {
+          "at": "yes",
+          "big": "Dos respuestas",
+          "motion": "rechaza",
+          "style": "steps",
+          "title": "Lo que contesta el directorio",
+          "rows": [
+            [
+              "success (0)",
+              "Entra"
+            ],
+            [
+              "invalidCredentials (49)",
+              "No entra"
+            ]
+          ],
+          "rowCues": {
+            "1": "buena",
+            "2": "no"
+          },
+          "actionCues": {
+            "131": "directorio",
+            "139": "buena",
+            "147": "no"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "cajonera",
+      "label": "SUPUESTO  ·  PERSONAS DE EJERCICIO",
+      "heading": "El atajo",
+      "shortTitle": "El atajo",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "Contraseña buena, nombre equivocado",
+          "detail": "Ese DN no es el suyo",
+          "model": "mostrador",
+          "style": "warning",
+          "motion": "rechaza",
+          "actionCues": {
+            "131": "contraseña",
+            "139": "va",
+            "147": "no"
+          }
+        },
+        {
+          "at": "rule-a",
+          "big": "El DN se busca, no se adivina",
+          "detail": "Si cambian a alguien de cajón, lo encuentra",
+          "style": "closing",
+          "model": "cajonera",
+          "transition": "empuje",
+          "motion": "muda",
+          "actionCues": {
+            "71": "cambian",
+            "83": "cajón",
+            "95": "sigue"
+          }
+        }
+      ]
+    },
+    "s04-canal": {
+      "model": "canaleta",
+      "label": "EJEMPLO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "Que nadie la lea",
+      "beats": [
+        {
+          "at": "capture",
+          "big": "Primera prueba: grabar el tráfico",
+          "detail": "Con una cuenta de pruebas",
+          "layout": "protagonista",
+          "motion": "graba",
+          "stamps": [
+            {
+              "text": "SE LEE",
+              "word": "ahí",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "1": "Entras",
+            "15": "graba",
+            "24": "grabación"
+          }
+        },
+        {
+          "at": "simple",
+          "big": "Bind simple",
+          "motion": "dos",
+          "style": "steps",
+          "title": "En claro · RFC 4511 §6",
+          "rows": [
+            [
+              "La tuya",
+              "Viaja sin protección propia"
+            ],
+            [
+              "La de consulta",
+              "Va igual"
+            ]
+          ],
+          "rowCues": {
+            "1": "tuya",
+            "2": "consulta"
+          },
+          "actionCues": {
+            "35": "nombre",
+            "46": "viaja",
+            "58": "consulta"
+          }
+        },
+        {
+          "at": "starttls",
+          "big": "StartTLS\nTCP 389",
+          "detail": "Primero, cifrar. Las contraseñas, después",
+          "motion": "cifra",
+          "actionCues": {
+            "67": "entra",
+            "83": "cifrar",
+            "95": "contraseñas"
+          }
+        },
+        {
+          "at": "cafe",
+          "big": "«A partir de ahora, en clave»",
+          "detail": "Imagen · esa frase la oye la mesa de al lado",
+          "model": "cafeteria",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "habla",
+          "actionCues": {
+            "1": "decir",
+            "11": "partir",
+            "22": "oye"
+          }
+        },
+        {
+          "at": "cafe",
+          "word": "viene",
+          "big": "Lo que viene después no lo entiende",
+          "detail": "Imagen · oye que habláis, pero nada más",
+          "model": "cafeteria",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "clave",
+          "actionCues": {
+            "44": "ya",
+            "54": "entiende"
+          }
+        },
+        {
+          "at": "ldaps",
+          "big": "TCP 636 · LDAPS",
+          "detail": "Cifrado desde el principio",
+          "model": "puertas",
+          "layout": "protagonista",
+          "transition": "cortina",
+          "motion": "blindada",
+          "actionCues": {
+            "14": "seiscientos",
+            "26": "cifrado"
+          }
+        },
+        {
+          "at": "iana",
+          "big": "¿Dónde sale el 636?",
+          "model": "puertas",
+          "motion": "registro",
+          "style": "steps",
+          "title": "¿Dónde sale el 636?",
+          "rows": [
+            [
+              "Normas de LDAP",
+              "No está en ninguna RFC de LDAPv3"
+            ],
+            [
+              "Lista de puertos",
+              "Registro de IANA · ldaps"
+            ]
+          ],
+          "rowCues": {
+            "1": "normas",
+            "2": "lista"
+          },
+          "actionCues": {
+            "35": "normas",
+            "46": "está",
+            "56": "lista"
+          }
+        },
+        {
+          "at": "cert",
+          "big": "Comprueba el certificado",
+          "detail": "Del servidor, con StartTLS y con LDAPS",
+          "model": "impostor",
+          "transition": "relevo",
+          "motion": "comprueba",
+          "actionCues": {
+            "1": "dos",
+            "13": "comprobar",
+            "23": "certificado"
+          }
+        },
+        {
+          "at": "cert",
+          "word": "Si",
+          "big": "Cifrada… para un impostor",
+          "detail": "Si la aplicación acepta cualquier certificado",
+          "model": "impostor",
+          "layout": "protagonista",
+          "motion": "engana",
+          "actionCues": {
+            "46": "cifrando",
+            "61": "impostor"
+          }
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "canaleta",
+      "label": "SUPUESTO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "Si está disponible",
+      "shortTitle": "Si está disponible",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "Todo parecería ir bien",
+          "detail": "Y la contraseña volvería a leerse",
+          "style": "warning",
+          "motion": "sigue",
+          "actionCues": {
+            "139": "siguiera",
+            "150": "todo",
+            "161": "bien"
+          }
+        },
+        {
+          "at": "rule-b",
+          "big": "«Si se puede» no te vale",
+          "detail": "Pide que sea obligatorio: si no se puede, corta",
+          "style": "warning",
+          "model": "mando",
+          "transition": "empuje",
+          "motion": "titubea",
+          "emphasis": [
+            {
+              "text": "Si se puede",
+              "as": "tacha",
+              "word": "solo"
+            }
+          ],
+          "actionCues": {
+            "1": "opción",
+            "11": "solo",
+            "23": "no"
+          }
+        }
+      ]
+    },
+    "s06-vacia": {
+      "model": "quiosco",
+      "label": "EJEMPLO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "La casilla en blanco",
+      "beats": [
+        {
+          "at": "blank",
+          "big": "Segunda prueba: en blanco",
+          "detail": "Usuario ana.ruiz · contraseña vacía",
+          "layout": "protagonista",
+          "motion": "vacia",
+          "stamps": [
+            {
+              "text": "«HOLA, ANA»",
+              "word": "saluda",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1500,
+                330
+              ]
+            }
+          ],
+          "actionCues": {
+            "35": "blanco",
+            "45": "entrar",
+            "56": "saluda"
+          }
+        },
+        {
+          "at": "sent",
+          "big": "Lo que recibió el directorio",
+          "model": "silueta",
+          "motion": "recibe",
+          "style": "steps",
+          "title": "Lo que recibió el directorio",
+          "rows": [
+            [
+              "Nombre",
+              "CN=Ana Ruiz,OU=Sede,…"
+            ],
+            [
+              "Contraseña",
+              "(vacía)"
+            ]
+          ],
+          "rowCues": {
+            "1": "nombre",
+            "2": "vacía"
+          },
+          "actionCues": {
+            "1": "directorio",
+            "10": "nombre",
+            "18": "vacía"
+          }
+        },
+        {
+          "at": "unauth",
+          "big": "Bind no autenticado",
+          "detail": "RFC 4513 §5.1.2 · este servidor contesta success (0)",
+          "model": "silueta",
+          "layout": "protagonista",
+          "motion": "asiente",
+          "actionCues": {
+            "27": "nombre",
+            "35": "contesta",
+            "43": "sí"
+          }
+        },
+        {
+          "at": "anon",
+          "big": "La sesión es anónima",
+          "detail": "El nombre solo queda en el registro",
+          "model": "silueta",
+          "motion": "anonima",
+          "actionCues": {
+            "51": "quiere",
+            "65": "apunta",
+            "77": "registro"
+          }
+        },
+        {
+          "at": "same",
+          "big": "Bind anónimo: ni nombre ni contraseña",
+          "detail": "La norma pide que todos lo admitan; se puede cerrar",
+          "model": "silueta",
+          "layout": "protagonista",
+          "motion": "iguala",
+          "actionCues": {
+            "85": "mismo",
+            "96": "nombre",
+            "108": "anónimo"
+          }
+        },
+        {
+          "at": "fooled",
+          "big": "Solo miró que la respuesta fuera un sí",
+          "detail": "Imagen · un portero que solo mira la luz",
+          "model": "portero",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "transition": "empuje",
+          "motion": "mira",
+          "actionCues": {
+            "1": "miró",
+            "10": "sí",
+            "19": "persona"
+          }
+        },
+        {
+          "at": "client",
+          "big": "La aplicación: pararla antes",
+          "detail": "Una contraseña vacía no se envía",
+          "model": "portero",
+          "motion": "criba",
+          "actionCues": {
+            "35": "aplicación",
+            "46": "contraseña",
+            "56": "antes"
+          }
+        },
+        {
+          "at": "server",
+          "big": "El servidor: rechazarlo por defecto",
+          "detail": "Nombre sin contraseña · unwillingToPerform (53)",
+          "model": "portero",
+          "motion": "rehusa",
+          "actionCues": {
+            "67": "servidor",
+            "77": "rechazar",
+            "87": "sin"
+          }
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "quiosco",
+      "label": "SUPUESTO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "Un solo intento",
+      "shortTitle": "Un solo intento",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Un usuario inventado ya daba error",
+          "detail": "Sin ficha no hay segundo bind",
+          "style": "warning",
+          "model": "cajonera",
+          "motion": "inventado",
+          "actionCues": {
+            "107": "inventado",
+            "118": "error",
+            "128": "ficha"
+          }
+        },
+        {
+          "at": "rule-c",
+          "big": "Usuario real y casilla vacía",
+          "detail": "Antes entraba; ahora tiene que dar error",
+          "style": "closing",
+          "model": "portero",
+          "transition": "relevo",
+          "motion": "criba",
+          "actionCues": {
+            "35": "entra",
+            "46": "blanco",
+            "56": "usuario"
+          }
+        }
+      ]
+    },
+    "s08-sesion": {
+      "model": "quiosco",
+      "label": "EJEMPLO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "Una identidad cada vez",
+      "beats": [
+        {
+          "at": "first",
+          "big": "Tercera prueba: dos personas",
+          "detail": "La primera entra sin problemas",
+          "layout": "protagonista",
+          "motion": "primera",
+          "actionCues": {
+            "99": "personas",
+            "111": "entra",
+            "123": "sin"
+          }
+        },
+        {
+          "at": "nobody",
+          "big": "«Usuario no encontrado»",
+          "detail": "Y la segunda persona sí existe",
+          "style": "warning",
+          "motion": "segunda",
+          "actionCues": {
+            "144": "dice",
+            "153": "existe"
+          }
+        },
+        {
+          "at": "one",
+          "big": "Una sesión, una sola identidad",
+          "detail": "Ahora, la cuenta de consulta",
+          "model": "hilo",
+          "transition": "empuje",
+          "motion": "una",
+          "actionCues": {
+            "1": "sesión",
+            "10": "conversación",
+            "20": "identidad"
+          }
+        },
+        {
+          "at": "tv",
+          "big": "Como los perfiles de la tele",
+          "detail": "Imagen · alguien pone el suyo y el tuyo deja de contar",
+          "model": "tele",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "layout": "protagonista",
+          "motion": "cambia",
+          "actionCues": {
+            "1": "perfil",
+            "15": "pone",
+            "29": "deja"
+          }
+        },
+        {
+          "at": "replace",
+          "big": "Un bind sustituye al anterior",
+          "detail": "Aquí, una persona no puede buscar a otras",
+          "model": "hilo",
+          "motion": "sustituye",
+          "actionCues": {
+            "31": "sustituyó",
+            "46": "directorio",
+            "54": "permiso"
+          }
+        },
+        {
+          "at": "again",
+          "big": "Dos soluciones",
+          "model": "hilo",
+          "motion": "vuelve",
+          "style": "steps",
+          "title": "Dos soluciones",
+          "rows": [
+            [
+              "Otro bind",
+              "Con la cuenta de consulta, antes de buscar"
+            ],
+            [
+              "Dos sesiones",
+              "Una busca y otra comprueba"
+            ]
+          ],
+          "rowCues": {
+            "1": "presentarse",
+            "2": "dos"
+          },
+          "actionCues": {
+            "65": "volver",
+            "79": "dos",
+            "86": "comprobar"
+          }
+        },
+        {
+          "at": "unbind",
+          "big": "Unbind cierra la sesión",
+          "detail": "No deshace el último bind",
+          "model": "hilo",
+          "layout": "protagonista",
+          "motion": "cierra",
+          "emphasis": [
+            {
+              "text": "cierra la sesión",
+              "as": "subraya",
+              "word": "cerrar"
+            }
+          ],
+          "actionCues": {
+            "99": "despide",
+            "110": "cerrar",
+            "122": "entera"
+          }
+        }
+      ]
+    },
+    "s09-p4": {
+      "model": "bitacora",
+      "label": "EJEMPLO  ·  REGISTRO DE PRUEBAS",
+      "heading": "Ana no entra",
+      "shortTitle": "Ana no entra",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "La cuenta de consulta funciona",
+          "detail": "Con ella se encontró a Ana",
+          "style": "warning",
+          "model": "hilo",
+          "motion": "una",
+          "actionCues": {
+            "1": "cuenta",
+            "10": "funciona",
+            "20": "encontró"
+          }
+        },
+        {
+          "at": "rule-d",
+          "big": "Si fallara esa, no entraría nadie",
+          "detail": "Y aquí solo falla Ana",
+          "style": "closing",
+          "model": "bitacora",
+          "transition": "relevo",
+          "motion": "primero",
+          "actionCues": {
+            "35": "fallara",
+            "47": "entraría",
+            "58": "nadie"
+          }
+        }
+      ]
+    },
+    "s10-cierre": {
+      "model": "quiosco",
+      "label": "EJEMPLO  ·  DIRECTORIO DE PRUEBAS",
+      "heading": "El visto bueno",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Los tres fallos, corregidos",
+          "detail": "Captura · casilla en blanco · dos personas seguidas",
+          "layout": "protagonista",
+          "motion": "lista",
+          "actionCues": {
+            "172": "corregidos",
+            "180": "acepta"
+          }
+        },
+        {
+          "at": "rule-1",
+          "big": "Consulta, búsqueda y otro bind",
+          "detail": "El último, con la contraseña tecleada",
+          "model": "mostrador",
+          "motion": "acepta",
+          "actionCues": {
+            "97": "busca",
+            "107": "contraseña",
+            "116": "tecleada"
+          }
+        },
+        {
+          "at": "rule-2",
+          "big": "Primero, cifrar",
+          "detail": "Y si no se puede, cortar",
+          "model": "mando",
+          "transition": "empuje",
+          "motion": "fija",
+          "actionCues": {
+            "31": "antes",
+            "42": "contraseña",
+            "58": "corta"
+          }
+        },
+        {
+          "at": "rule-3",
+          "big": "Una contraseña vacía no te identifica",
+          "detail": "Aunque el directorio conteste que sí",
+          "model": "silueta",
+          "layout": "protagonista",
+          "motion": "anonima",
+          "actionCues": {
+            "51": "demuestra",
+            "65": "directorio",
+            "77": "sí"
+          }
+        },
+        {
+          "at": "rule-4",
+          "big": "Cada bind sustituye al anterior",
+          "detail": "Para volver a buscar, otra presentación",
+          "model": "hilo",
+          "motion": "sustituye",
+          "actionCues": {
+            "31": "sustituye",
+            "46": "buscar",
+            "54": "presentarse"
+          }
+        },
+        {
+          "at": "phrase",
+          "big": "Una demostración enseña lo que funciona",
+          "detail": "Imagen del principio: todo salía bien",
+          "model": "quiosco",
+          "layout": "protagonista",
+          "motion": "demo",
+          "actionCues": {
+            "8": "enseña",
+            "22": "funciona"
+          }
+        },
+        {
+          "at": "phrase",
+          "word": "Antes",
+          "big": "Prueba también lo que no te enseñan",
+          "detail": "Antes de aceptar una aplicación",
+          "model": "quiosco",
+          "layout": "protagonista",
+          "motion": "para",
+          "actionCues": {
+            "67": "aceptar",
+            "83": "prueba",
+            "90": "enseñan"
+          }
+        },
+        {
+          "at": "endcard",
+          "big": "Tu turno",
+          "detail": "El cuestionario de la lección",
+          "model": "puertas",
+          "label": "ALERTÓPOLIS",
+          "style": "closing",
+          "motion": "blindada",
+          "actionCues": {
+            "14": "cuestionario",
+            "26": "lección"
+          }
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}
