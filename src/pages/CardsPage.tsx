@@ -1,7 +1,8 @@
 import type { KeyboardEvent } from 'react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useStore } from '../lib/store';
-import { buildQueue, isMature, NEW_PER_DAY, reviewHint } from '../lib/srs';
+import { buildQueue, cardsForSession, isMature, NEW_PER_DAY, plannedCardSession, reviewHint, type PlannedCardSession } from '../lib/srs';
 import { todayStr } from '../lib/util';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/courseProgress';
@@ -26,14 +27,16 @@ const EXPLAIN_KEY = 'alertopolis:cards:v1:explain';
 
 export default function CardsPage() {
   const trackId = useStore((s) => s.track);
+  const [params] = useSearchParams();
+  const planned = plannedCardSession(params);
   return (
     <StudyAidsGate track={trackId} title="🃏 Flashcards">
-      {(aids) => <CardsView key={trackId} trackId={trackId} cards={aids.FLASHCARDS} />}
+      {(aids) => <CardsView key={`${trackId}:${planned?.mode ?? 'all'}:${planned?.limit ?? ''}`} trackId={trackId} cards={aids.FLASHCARDS} planned={planned} />}
     </StudyAidsGate>
   );
 }
 
-function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] }) {
+function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flashcard[]; planned: PlannedCardSession | null }) {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const gradeCard = useStore((s) => s.gradeCard);
@@ -219,14 +222,15 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
   ).length;
   const learnedCount = Object.keys(srs).filter((id) => ids.has(id)).length;
 
+  const sessionCards = cardsForSession(pending, planned);
   const start = () => {
-    setQueue([...pending.due, ...pending.fresh]);
+    setQueue(sessionCards);
     setDone(0);
     setAgain([]);
     setRevealed(false);
   };
 
-  const total = pending.due.length + pending.fresh.length;
+  const total = sessionCards.length;
   return (
     <div>
       <PageTitle
@@ -258,6 +262,11 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
         Modo comprensión: explicar y poner un ejemplo antes de ver la respuesta
       </label>
 
+      {planned && <div className="mb-4 space-y-2 rounded-xl border border-cyan-700 p-3 text-sm text-slate-200">
+        <p role="status">Tramo del plan de hoy · {planned.mode === 'due' ? 'repasos pendientes' : 'tarjetas nuevas'} · hasta {planned.limit} {planned.limit === 1 ? 'carta' : 'cartas'}. Las demás quedan para otro rato. «Otra vez» vuelve a poner esa carta en la serie.</p>
+        <Link to="/cards" className="inline-block min-h-11 py-2 text-cyan-300 underline">Ver todas las tarjetas disponibles</Link>
+      </div>}
+
       {total > 0 ? (
         <button
           ref={startButton}
@@ -266,7 +275,7 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
         >
           <div className="text-3xl">⚡</div>
           <div className="mt-2 text-lg font-bold text-slate-50">
-            Empezar sesión · {total} cartas
+            Empezar sesión · {total} {total === 1 ? 'carta' : 'cartas'}
           </div>
           <div className="mt-1 text-xs text-slate-400">
             +2 XP por carta · cuenta para las misiones diarias
@@ -276,11 +285,11 @@ function CardsView({ trackId, cards }: { trackId: TrackId; cards: Flashcard[] })
         <Panel className="text-center">
           <div className="text-3xl">😌</div>
           <h2 ref={emptyHeading} tabIndex={-1} className="mt-2 font-bold text-slate-100">
-            Nada pendiente por hoy
+            {planned ? 'No quedan cartas para este tramo' : 'Nada pendiente por hoy'}
           </h2>
           <p className="mt-1 text-sm text-slate-400">
-            Vuelve mañana — la constancia diaria es lo que fija la memoria a
-            largo plazo (y tu racha 🔥).
+            {planned ? 'Puedes consultar el resto de tarjetas disponibles desde el enlace del plan.'
+              : 'Vuelve mañana — la constancia diaria es lo que fija la memoria a largo plazo (y tu racha 🔥).'}
           </p>
         </Panel>
       )}

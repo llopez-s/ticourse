@@ -144,7 +144,7 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
     const n = Math.max(1, Math.min(sig.cardsDue, cap, Math.floor(Math.min(budget * share, left) / CARD_MIN)));
     const more = sig.cardsDue - n;
     add({
-      kind: 'cards', minutes: ceil(n * CARD_MIN), to: '/cards',
+      kind: 'cards', minutes: ceil(n * CARD_MIN), to: `/cards?session=due&limit=${n}`,
       title: `Repasar ${plural(n, 'tarjeta', 'tarjetas')}`,
       why: `Vencen hoy según tu repaso espaciado.${more > 0 ? ` Hay ${more} más; no hace falta hacerlas todas de una vez.` : ''}`,
     }, `repasa ${plural(n, 'tarjeta', 'tarjetas')}`);
@@ -216,7 +216,7 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
   if (!steps.length && sig.cardsFresh > 0 && !skipped.has('new-cards')) {
     const n = Math.min(sig.cardsFresh, Math.max(3, Math.floor(budget / 2)));
     add({
-      kind: 'new-cards', minutes: ceil(n * CARD_MIN * 2), to: '/cards',
+      kind: 'new-cards', minutes: ceil(n * CARD_MIN * 2), to: `/cards?session=fresh&limit=${n}`,
       title: `Aprender ${plural(n, 'tarjeta nueva', 'tarjetas nuevas')}`,
       why: 'No tienes nada pendiente para hoy; las tarjetas nuevas son opcionales.',
     }, `aprende ${plural(n, 'tarjeta nueva', 'tarjetas nuevas')}`);

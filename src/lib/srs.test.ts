@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQueue, countQueue, countQueueForBadge, review, reviewHint } from './srs';
+import { buildQueue, cardsForSession, countQueue, countQueueForBadge, plannedCardSession, review, reviewHint } from './srs';
 
 describe('repaso de tarjetas', () => {
   const today = '2026-12-31';
@@ -24,6 +24,21 @@ describe('repaso de tarjetas', () => {
     expect(buildQueue({ a: retry, b: retry, c: later }, ['b', 'c', 'a', 'd'], today, 0))
       .toEqual({ due: ['b', 'a'], fresh: [] });
   });
+  it('resolves planned card subsets without changing normal sessions or stale queue boundaries', () => {
+    const queue = { due: ['a', 'b', 'c'], fresh: ['x', 'y'] };
+    const plan = (s: string) => plannedCardSession(new URLSearchParams(s));
+    expect(cardsForSession(queue, plan('session=due&limit=2'))).toEqual(['a', 'b']);
+    expect(cardsForSession(queue, plan('session=fresh&limit=5'))).toEqual(['x', 'y']);
+    expect(cardsForSession({ due: [], fresh: ['x'] }, plan('session=due&limit=2'))).toEqual([]);
+    expect(cardsForSession({ due: ['a'], fresh: [] }, plan('session=fresh&limit=2'))).toEqual([]);
+    for (const invalid of ['', 'session=other&limit=2', 'session=due&limit=0', 'session=due&limit=1.5',
+      'session=due&limit=41', 'session=fresh&limit=11', 'session=due&limit=04', 'session=due&limit=2&limit=3']) {
+      expect(plan(invalid)).toBeNull();
+      expect(cardsForSession(queue, plan(invalid))).toEqual(['a', 'b', 'c', 'x', 'y']);
+    }
+    expect(queue).toEqual({ due: ['a', 'b', 'c'], fresh: ['x', 'y'] });
+  });
+
   it('counts due and fresh cards without changing daily cap or date boundaries', () => {
     const srs = {
       old: review(undefined, 0, '2026-12-30'),
