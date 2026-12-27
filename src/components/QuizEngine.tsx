@@ -80,6 +80,9 @@ export default function QuizEngine({
   const [missedOnly, setMissedOnly] = useState(false);
   const recordAnswer = useStore((s) => s.recordAnswer);
   const [generationAtMount] = useState(() => useStore.getState().resetGeneration);
+  const generation = useStore((s) => s.resetGeneration);
+  const stale = generation !== generationAtMount;
+  const isCurrentAttempt = () => useStore.getState().resetGeneration === generationAtMount;
 
   const [idx, setIdx] = useState(resume?.idx ?? 0);
   const [chosen, setChosen] = useState<number | null>(resume?.chosen ?? null);
@@ -253,7 +256,7 @@ export default function QuizEngine({
   // Security+ forms have their own persistence and never mount this guard.
   const unsavedExam = mode === 'exam' && !result && (chosen !== null || review.length > 0);
   useEffect(() => {
-    if (!unsavedExam) return;
+    if (!unsavedExam || stale) return;
     const warn = (event: BeforeUnloadEvent) => {
       if (finishedRef.current || persisted) return;
       event.preventDefault();
@@ -261,11 +264,11 @@ export default function QuizEngine({
     };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [unsavedExam, persisted]);
+  }, [unsavedExam, persisted, stale]);
 
   // countdown timer
   useEffect(() => {
-    if (deadline === null || result) return;
+    if (deadline === null || result || stale) return;
     const tick = () => setTimeLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
     const h = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
@@ -273,7 +276,7 @@ export default function QuizEngine({
       clearInterval(h);
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [deadline, result]);
+  }, [deadline, result, stale]);
 
   useEffect(() => {
     if (timeLimitSec && timeLeft === 0 && !result) finish(review);
@@ -296,6 +299,14 @@ export default function QuizEngine({
     }
   }, [idx, submitted, result, resume]);
 
+  // A reset in another tab invalidates this attempt, including its answer
+  // and result callbacks. Reopen from the panel to start a fresh session.
+  if (stale) return (
+    <div role="alert" className="space-y-3 rounded-xl border border-amber-500 p-4 text-slate-200">
+      <p>Este intento pertenece a un perfil anterior. El progreso se reinició y no se guardarán más respuestas.</p>
+      <Link to="/" className="block min-h-11 text-cyan-300 underline">Volver al panel</Link>
+    </div>
+  );
   if (!q && !result) return null;
 
   // ------------------------------------------------------------------ result
@@ -371,7 +382,7 @@ export default function QuizEngine({
         <div className="mb-4 flex flex-wrap gap-2">
           {onRetry && (
             <button
-              onClick={onRetry}
+              onClick={() => { if (isCurrentAttempt()) onRetry(); }}
               className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-cyan-400"
             >
               ↻ Reintentar
@@ -457,7 +468,7 @@ export default function QuizEngine({
   };
 
   const submit = () => {
-    if (chosen === null || submitted || expired()) return;
+    if (!isCurrentAttempt() || chosen === null || submitted || expired()) return;
     const ok = chosen === q.answer;
     const newCombo = ok ? combo + 1 : 0;
     setCombo(newCombo);
@@ -483,7 +494,7 @@ export default function QuizEngine({
 
   // Exam with negative marking: leaving a question blank is a real decision.
   const leaveBlank = () => {
-    if (submitted || mode !== 'exam' || expired()) return;
+    if (!isCurrentAttempt() || submitted || mode !== 'exam' || expired()) return;
     const rev = [...review, { q, chosen: -1, ok: false }];
     setReview(rev);
     setCombo(0);
@@ -496,6 +507,7 @@ export default function QuizEngine({
   };
 
   const next = () => {
+    if (!isCurrentAttempt()) return;
     if (idx + 1 >= total) {
       finish(review);
     } else {

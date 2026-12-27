@@ -95,8 +95,16 @@ function Notebook({ track, generation, questions }: {
   const [lesson, setLesson] = useState('');
   const [params, setParams] = useSearchParams();
   const planned = plannedReview(params);
-  const [filter, setFilter] = useState(params.get('due') === '1' ? 'due' : 'pending');
+  const dueOnly = params.get('due') === '1';
+  const [filter, setFilter] = useState(dueOnly ? 'due' : 'pending');
   const [reading, setReading] = useState<string[]>([]);
+  // HashRouter keeps this view mounted when the short plan opens the full
+  // notebook or history changes its query. Only reset on a new view intent,
+  // not when the learner changes a filter or the resume flag is consumed.
+  useLayoutEffect(() => {
+    setFilter(dueOnly ? 'due' : 'pending');
+    setReading([]);
+  }, [dueOnly, planned?.mode, planned?.limit]);
   const typeFilter = useRef<HTMLSelectElement>(null);
   const [saved, setSaved] = useState(() => readReview(track, generation));
 
