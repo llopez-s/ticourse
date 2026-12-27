@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
+import { cardsForSession, plannedCardSession } from './srs';
 
 const base: PlanSignals = {
   budget: 10, dueMistakes: 0, pendingMistakes: 0, cardsDue: 0, cardsFresh: 10, daysAway: 1, lessonsDone: 4,
@@ -27,7 +28,7 @@ describe('study plan', () => {
     });
     expect(plan.profile).toBe('returning');
     expect(plan.steps.map(s => [s.kind, s.to])).toEqual([
-      ['review', '/errors?due=1'], ['cards', '/cards'], ['lesson', '/learn/op1m5?resume'],
+      ['review', '/errors?due=1'], ['cards', '/cards?session=due&limit=5'], ['lesson', '/learn/op1m5?resume'],
     ]);
     expect(plan.minutes).toBeLessThanOrEqual(10);
     expect(plan.summary).toBe('Tienes 10 minutos. Repasa 2 errores del cuaderno, repasa 5 tarjetas y sigue con «WAN y wifi» (5 min).');
@@ -75,6 +76,17 @@ describe('study plan', () => {
     expect(plan.steps[0].why).toContain('no hace falta hacerlas todas de una vez');
   });
 
+  it('carries short card counts and due/new intent through the actual cards route', () => {
+    const plan = buildPlan({ ...base, budget: 20, cardsDue: 300 });
+    const params = new URL(plan.steps[0].to, 'https://example.test').searchParams;
+    const queue = { due: Array.from({ length: 300 }, (_, i) => 'd' + i), fresh: ['f1', 'f2'] };
+    expect(cardsForSession(queue, plannedCardSession(params))).toEqual(queue.due.slice(0, 10));
+    const fresh = buildPlan({ ...base, budget: 10, lesson: undefined, sprint: undefined });
+    expect(fresh.steps[0].to).toBe('/cards?session=fresh&limit=5');
+    expect(cardsForSession(queue, plannedCardSession(new URL(fresh.steps[0].to, 'https://example.test').searchParams)))
+      .toEqual(queue.fresh);
+  });
+
   it('convalidated lessons: goes on with the first lesson not covered', () => {
     const plan = buildPlan({ ...base, lessonsDone: 9, daysAway: 0, lesson: { id: 'sp2m1', title: 'Actores de amenaza', minutes: 20 } });
     expect(plan.steps[0]).toMatchObject({ kind: 'lesson', to: '/learn/sp2m1', title: 'Leer «Actores de amenaza»' });
@@ -100,7 +112,7 @@ describe('study plan', () => {
     const gcti = buildPlan({ ...base, lesson: { id: 's2m1', title: 'Kill Chain', minutes: 30 }, dueMistakes: 1 });
     const opo = buildPlan({ ...base, lesson: { id: 'op6m2', title: 'Categorización', minutes: 30 }, cardsDue: 4 });
     expect(gcti.steps.map(s => s.to)).toEqual(['/errors?due=1', '/learn/s2m1']);
-    expect(opo.steps.map(s => s.to)).toEqual(['/cards', '/learn/op6m2']);
+    expect(opo.steps.map(s => s.to)).toEqual(['/cards?session=due&limit=4', '/learn/op6m2']);
   });
 
   it('five minutes: exactly one activity', () => {

@@ -81,6 +81,23 @@ async function coldRoute(width, track, route) {
       assert.match(await start().textContent(), /Empezar sesión · 9 cartas/);
       await start().press('Enter');
       assert.equal(await question.textContent(), firstCard, 'The failed card is first after reloading');
+      if (mode === 'despues' && track === 'opo' && width === 390) {
+        // A dashboard-style due-only route starts exactly the requested short queue.
+        await page.goto(new URL('#/cards?session=due&limit=1', base).href);
+        await page.getByText('Tramo del plan de hoy', { exact: false }).waitFor();
+        assert.match(await start().textContent(), /Empezar sesión · 1 carta/);
+        await start().press('Enter');
+        assert.equal(await question.textContent(), firstCard);
+        await reveal();
+        await page.getByRole('button', { name: /Fácil/ }).click();
+        await page.getByRole('heading', { name: 'Sesión completada' }).waitFor();
+        // Due-only is now empty; a new-card plan selects no due cards and respects the cap.
+        await page.goto(new URL('#/cards?session=fresh&limit=2', base).href);
+        await page.getByText('Tramo del plan de hoy', { exact: false }).waitFor();
+        assert.match(await start().textContent(), /Empezar sesión · 2 cartas/);
+        await start().press('Enter');
+        await page.getByText('Quedan 2 · hechas 0', { exact: true }).waitFor();
+      }
       console.log(JSON.stringify({ track, route, viewport: width, queueText, deckSize, ...measurement }));
     } else {
       const search = page.getByRole('textbox', { name: 'Buscar término en el glosario' });

@@ -78,6 +78,24 @@ export function buildQueue(
   return { due, fresh };
 }
 
+/** An optional, short session selected explicitly by the dashboard plan. */
+export type PlannedCardSession = { mode: 'due' | 'fresh'; limit: number };
+
+export function plannedCardSession(params: URLSearchParams): PlannedCardSession | null {
+  const mode = params.get('session');
+  const raw = params.get('limit');
+  if ((mode !== 'due' && mode !== 'fresh') || !raw || !/^[1-9]\d?$/.test(raw)
+    || params.getAll('session').length !== 1 || params.getAll('limit').length !== 1) return null;
+  const limit = Number(raw);
+  if (limit > (mode === 'fresh' ? NEW_PER_DAY : 40)) return null;
+  return { mode, limit };
+}
+
+/** Resolve from the live queue, preserving due order and the daily fresh quota. */
+export function cardsForSession(queue: Queue, planned: PlannedCardSession | null): string[] {
+  return planned ? queue[planned.mode].slice(0, planned.limit) : [...queue.due, ...queue.fresh];
+}
+
 /** Badge counts do not need the review queue's arrays or its due-date sort. */
 export function countQueue(
   srs: Record<string, CardState>,
