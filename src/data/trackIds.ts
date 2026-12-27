@@ -1,7 +1,7 @@
 import type { TrackId } from '../lib/types';
 
 export const DEFAULT_TRACK: TrackId = 'gcti';
-export const TRACK_IDS: readonly TrackId[] = [DEFAULT_TRACK, 'secplus', 'opo'];
+export const TRACK_IDS: readonly TrackId[] = [DEFAULT_TRACK, 'secplus', 'opo', 'actic'];
 
 export function parseTrackId(value: string | undefined): TrackId | undefined {
   return TRACK_IDS.find((id) => id === value);

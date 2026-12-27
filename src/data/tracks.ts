@@ -52,6 +52,8 @@ import { withProducedVideos } from './security/produced-video-blocks';
 import { withAcronymExpansion } from './secplus/acronyms';
 import { FLASHCARDS_BY_TRACK, GLOSSARY_BY_TRACK } from './studyAids';
 
+import { ACTIC_TRACK } from './actic/track';
+
 export type { TrackId };
 
 /** Everything a study track owns. Pages read the active track from the store. */
@@ -223,6 +225,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     },
     supuestos: OP_SUPUESTOS,
   },
+  actic: ACTIC_TRACK,
 };
 
 export { TRACK_IDS } from './trackIds';

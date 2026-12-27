@@ -8,6 +8,7 @@ const LOADERS: Record<TrackId, () => Promise<StudyAids>> = {
   gcti: () => import('../data/study-aids/gcti'),
   secplus: () => import('../data/study-aids/secplus'),
   opo: () => import('../data/study-aids/opo'),
+  actic: () => import('../data/study-aids/actic'),
 };
 const loaded: Partial<Record<TrackId, StudyAids>> = {};
 

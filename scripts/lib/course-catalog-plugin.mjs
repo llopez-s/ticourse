@@ -7,7 +7,7 @@ const loadersId = 'virtual:course-lesson-loaders';
 const lessonPrefix = 'virtual:course-lesson/lesson-';
 const quizLoadersId = 'virtual:course-quiz-loaders';
 const quizPrefix = 'virtual:course-quiz/quiz-';
-const studyModule = /^virtual:course-(exam|search)-(loaders|gcti|secplus|opo)$/;
+const studyModule = /^virtual:course-(exam|search)-(loaders|gcti|secplus|opo|actic)$/;
 const isCourseModule = (id) => studyModule.test(id) || id === quizLoadersId || id.startsWith(quizPrefix) ||
   id === catalogId || id === loadersId || id.startsWith(lessonPrefix);
 

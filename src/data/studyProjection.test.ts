@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import exam from 'virtual:course-exam-loaders';
 import search from 'virtual:course-search-loaders';
 import { TRACKS, TRACK_IDS } from './tracks';
@@ -6,11 +6,23 @@ import { sampleExam } from './course';
 import { planScope, sampleScope } from './examSample';
 import { createCourseSearch } from '../lib/courseSearch';
 
-it.each(TRACK_IDS)('preserves ranked results and block links for %s', async id => {
-  const full = createCourseSearch(TRACKS[id]);
-  const projected = createCourseSearch((await search[id]()).default);
-  for (const q of ['red', 'redes', 'risk', 'DNS', 'análisis', 'seguridad', 'de red', 'zzzxxyy'])
-    expect(projected(q)).toEqual(full(q));
+describe.each(TRACK_IDS)('search projection for %s', (id) => {
+  let full: ReturnType<typeof createCourseSearch>;
+  let projected: ReturnType<typeof createCourseSearch>;
+  beforeAll(async () => {
+    full = createCourseSearch(TRACKS[id]);
+    projected = createCourseSearch((await search[id]()).default);
+  });
+
+  const queries = ['red', 'redes', 'risk', 'DNS', 'análisis', 'seguridad', 'de red', 'zzzxxyy'];
+  if (id === 'actic') queries.push('reserves', 'dades', 'préstec', 'autoria', '1.3.2');
+  it.each(queries)('preserves ranked results and block links for %s', (q) => {
+    const matches = projected(q);
+    expect(matches).toEqual(full(q));
+    if (id === 'actic' && q === 'reserves') {
+      expect(matches.some((m) => m.to.startsWith('/learn/ac1m3'))).toBe(true);
+    }
+  });
 });
 
 it.each(['opo', 'gcti'] as const)('preserves the complete draws for %s', async id => {

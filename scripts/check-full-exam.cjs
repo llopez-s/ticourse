@@ -1,4 +1,4 @@
-// Exercise both complete draws, including the GCTI lesson fallback, in isolated contexts.
+// Exercise the shared complete draws and the independent ACTIC clock in isolated contexts.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 
@@ -6,12 +6,37 @@ async function run(browser,base,track,width){
   const n=track==='opo'?100:82;
   const page=await browser.newPage({viewport:{width,height:800}});
   try {
+    page.setDefaultTimeout(60000);
+    page.setDefaultNavigationTimeout(120000);
     await page.addInitScript(track=>{
       if(!localStorage.getItem('intelforge-v1'))
         localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track}}));
     },track);
     await page.clock.install();
     await page.goto(base+'#/exam');
+    if(track==='actic'){
+      const {prepare,start,read,profile,widthOK}=require('./lib/actic-browser.cjs');
+      await prepare(page,'A');
+      const draft=await start(page);
+      assert.equal(new Set(draft.ids).size,60);
+      await widthOK(page,'simulacre '+width);
+      await page.clock.fastForward(101*60*1000);
+      await page.getByRole('heading',{name:'Resultat i revisió'}).waitFor();
+      await page.getByText('0 completes · 0 amb punts perduts · 60 en blanc').waitFor();
+      assert.equal((await read(page)).history[0].end,'timeout');
+      const state=await profile(page);
+      assert.equal(state.exams.filter(e=>e.track==='actic').length,1);
+      assert.equal(state.xp,0,'un simulacre en blanc no dona punts');
+      assert.deepEqual((await read(page)).evidence,{});
+      await page.reload();
+      await page.getByRole('button',{name:'Revisa les respostes'}).click();
+      await page.getByRole('heading',{name:'Resultat i revisió'}).waitFor();
+      assert.equal((await read(page)).history.length,1);
+      assert.equal((await profile(page)).xp,state.xp);
+      await widthOK(page,'revisió '+width);
+      console.log(track,width,'60 en blanc, venciment i revisió');
+      return;
+    }
     await page.getByRole('button',{name:/Simulacro completo/}).press('Enter');
     await page.locator('main button[aria-pressed]').first().waitFor();
     await page.clock.fastForward(181*60*1000);
@@ -60,7 +85,7 @@ async function run(browser,base,track,width){
   const browser=await chromium.launch({executablePath:process.env.CH});
   try{
     for(const width of [320,390,1366,360,768,1024,1920])
-      for(const track of ['opo','gcti'])
+      for(const track of ['opo','gcti','actic'])
         await run(browser,process.argv[2]||server.resolvedUrls.local[0],track,width);
   }finally{await browser.close();server?.httpServer.close()}
 })();

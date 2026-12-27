@@ -22,7 +22,8 @@ export function withStartupProfile(raw: string, render: () => string): string | 
     // Startup rendering is read-only. Track switches are handed to the app by the bootstrap.
     setTrack() {},
   };
-  if (!parseTrackId(progress.track)) return;
+  // ACTIC has its own adaptive dashboard. Avoid a transient dashboard in Spanish.
+  if (!parseTrackId(progress.track) || progress.track === 'actic') return;
   current = progress;
   try {
     return render();

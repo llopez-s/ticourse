@@ -50,7 +50,7 @@ const search = Object.fromEntries(TRACK_IDS.map(id => [id, {
   name: TRACKS[id].name, rows: projectSearch(TRACKS[id]),
 }]));
 
-const exam = Object.fromEntries(TRACK_IDS.filter(id => id !== 'secplus').map(id => {
+const exam = Object.fromEntries(TRACK_IDS.filter(id => id !== 'secplus' && id !== 'actic').map(id => {
   const { name, exam, examBank, domains, domainWeights, modules } = TRACKS[id];
   // Every seed draws from the reserved bank first. Only send the lesson
   // pools that can be used by at least one of the offered exam sizes.

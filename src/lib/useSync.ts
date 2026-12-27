@@ -58,7 +58,10 @@ async function syncProgress(request: SyncRequest, keepalive: boolean) {
     const merged = remote ? mergeProgress(local, remote) : local;
     const text = stableStringify(merged);
     if (text !== stableStringify(local)) useStore.setState(merged);
-    if (!remote || text !== stableStringify(remote)) await push(hash, merged, { keepalive });
+    // The active route belongs to each device. Two learners' tabs on
+    // different itineraries must not alternate writes when progress agrees.
+    const shared = remote ? { ...remote, track: local.track } : null;
+    if (!shared || text !== stableStringify(shared)) await push(hash, merged, { keepalive });
     if (!isCurrent()) return;
     lastSynced = { code: request.code, text };
     _set({ status: 'ok', lastSyncedAt: new Date().toISOString(), error: null });

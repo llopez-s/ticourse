@@ -24,7 +24,7 @@ async function bank(track: TrackId, ids: Set<string>) {
     const { default: questions } = await quizzes[m.id]();
     for (const q of questions) map.set(q.id, { q, lesson: m.id, section: m.sectionId });
   }));
-  if (track !== 'secplus' && [...ids].some(id => !map.has(id))) {
+  if (track !== 'secplus' && track !== 'actic' && [...ids].some(id => !map.has(id))) {
     const { default: scope } = await exams[track]();
     for (const q of scope.examBank ?? []) map.set(q.id, { q, section: sections.find(s => s.domain === q.domain)?.id });
   }

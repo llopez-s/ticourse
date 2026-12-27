@@ -19,10 +19,15 @@ const {chromium}=require('playwright');
       await page.locator('main h1').first().waitFor();
       await page.keyboard.press('End');
       await page.waitForTimeout(650);
-      for(const id of ['secplus','gcti','opo']){
+      for(const id of ['secplus','gcti','actic','opo']){
         const tab=page.locator('[data-track="'+id+'"]:visible').first();
         await tab.press('Enter');
         await page.locator('[data-track="'+id+'"][aria-selected="true"]:visible').first().waitFor();
+        if(id==='actic'){
+          await page.locator('.ac-hero h1').waitFor();
+          await page.locator('html[lang=ca]').waitFor({state:'attached'});
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        }else await page.locator('html[lang=es]').waitFor({state:'attached'});
       }
       await page.reload();
       await page.locator('main a[href^="#/learn/op1m3"]').first().waitFor();

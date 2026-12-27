@@ -43,3 +43,17 @@ it('shares the pull when manual and background sync overlap', async () => {
   expect(push).toHaveBeenCalledTimes(1);
   expect(useSyncStore.getState().status).toBe('ok');
 });
+
+it('does not alternate writes just because a second device studies ACTIC', async () => {
+  const local = { ...emptySnapshot(), track: 'actic' as const };
+  useStore.setState(local);
+  useSyncStore.getState().setCode('different-tracks');
+  vi.mocked(pull).mockResolvedValue({ ...local, track: 'opo' });
+  await syncNow();
+  expect(push).not.toHaveBeenCalled();
+  expect(useStore.getState().track).toBe('actic');
+  useStore.setState({ lessons: { ac1m1: true } });
+  await syncNow();
+  expect(push).toHaveBeenCalledTimes(1);
+  expect(vi.mocked(push).mock.calls[0][1].lessons.ac1m1).toBe(true);
+});

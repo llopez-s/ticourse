@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { clearBook, exportBook } from './actic/storage';
 import { saveProfileBackup } from './profileBackup';
 import { profileStorage } from './profileStorage';
 import { persist } from 'zustand/middleware';
@@ -150,7 +151,10 @@ const profileState = (s: Store) => ({
 });
 
 export function serializeCurrentProfile(): string {
-  return JSON.stringify({ version: PROGRESS_VERSION, state: profileState(useStore.getState()) }, null, 2);
+  const state = profileState(useStore.getState());
+  const extra = exportBook(state.resetGeneration);
+  // Detailed histories are compact to stay within the same 2 MiB limit.
+  return JSON.stringify({ version: PROGRESS_VERSION, state, ...extra }, null, extra.actic ? 0 : 2);
 }
 
 export function restoreFreshProfile(raw: string): void {
@@ -376,7 +380,11 @@ export const useStore = create<Store>()(
 
       recordExam: (r) => {
         const s = get();
+        if (r.track === 'actic' && s.exams.some(e => e.track === 'actic' && e.date === r.date)) return;
         set({ exams: [...s.exams, r] });
+        // Keep a record of abandoned ACTIC simulations without granting
+        // a streak, points or achievements for a completely blank paper.
+        if (r.track === 'actic' && r.blank === r.total) return;
         const passed = r.pct >= (COURSE_CATALOG[r.track]?.exam.passPct ?? 75);
         get().addXp(
           passed ? XP.examPass : XP.examTry,
@@ -476,6 +484,7 @@ export const useStore = create<Store>()(
         clearExamDrafts();
         const resetGeneration = Math.max(Date.now(), get().resetGeneration + 1);
         set({ ...initialState(), track: get().track, resetGeneration });
+        clearBook(resetGeneration);
         try {
           if (typeof window !== 'undefined') window.localStorage.setItem(PROFILE_RESET_STORAGE_KEY, String(resetGeneration));
         } catch { /* The in-memory profile was reset even if storage is unavailable. */ }

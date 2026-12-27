@@ -74,5 +74,7 @@ export const nextModule = (
  * has already seen them and would be scored on memory.
  */
 export function sampleExam(track: TrackId, n: number, seed: string): Question[] {
+  // ACTIC uses a separate, weighted ten-format engine. Never borrow lesson questions.
+  if (track === 'actic') return [];
   return sampleScope(TRACKS[track], n, seed);
 }

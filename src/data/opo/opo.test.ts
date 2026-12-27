@@ -9,7 +9,7 @@ const others = [TRACKS.gcti, TRACKS.secplus];
 
 describe('pista Redes y ENS', () => {
   it('is registered as a third track with its own disclaimer', () => {
-    expect(TRACK_IDS).toEqual(['gcti', 'secplus', 'opo']);
+    expect(TRACK_IDS).toEqual(['gcti', 'secplus', 'opo', 'actic']);
     expect(opo.disclaimer).toMatch(/no oficial/i);
     expect(opo.disclaimer).toMatch(/No afiliado/);
     expect(opo.icon).not.toBe('◆');

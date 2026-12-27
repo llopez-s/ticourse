@@ -65,8 +65,10 @@ async function task(browser,base,track,id,width) {
   const correct=bank[1].choices[bank[1].answer].replace(/[`*]/g,'');
   await press(correct);
   await page.locator('h2:focus').waitFor();
-  await page.locator('main a[href="#/learn/'+id+'"]').first().press('Enter');
-  await page.waitForURL('**/learn/'+id);
+  const target = bank[1].reviewTarget;
+  const lesson = '#/learn/'+id+(target ? '?block='+target.block : '');
+  await page.locator('main a[href="'+lesson+'"]').first().press('Enter');
+  await page.waitForURL(url => url.hash === lesson);
   if (!process.env.QUICK_BACK) await page.locator('main a.font-mono[href="#/section/'+id.split('m')[0]+'"]').last().waitFor();
   await page.goBack();
   await page.waitForURL('**/errors');
