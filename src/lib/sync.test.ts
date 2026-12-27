@@ -193,11 +193,9 @@ describe('mergeProgress — streak, day and exams', () => {
     expect(m.exams.map((e) => e.date)).toEqual(['2026-09-01', '2026-09-03']);
   });
 
-  it('resolves an exam-key collision the same way regardless of merge order', () => {
-    // Same composite key (date|track|pct|correct|total) but different
-    // `domains` breakdowns — the key deliberately excludes `domains`, and
-    // this is reachable in real use: two 30-question practice exams on the
-    // same day both scoring 24/30 with different per-domain splits.
+  it('keeps distinct same-day results regardless of merge order', () => {
+    // Two 30-question practice exams have the same date and scalar score,
+    // but different domain breakdowns. Neither should disappear.
     const examX = {
       date: '2026-09-01',
       track: 'secplus' as const,
@@ -216,6 +214,25 @@ describe('mergeProgress — streak, day and exams', () => {
     };
     const a = snap({ exams: [examX] });
     const b = snap({ exams: [examY] });
+    expect(mergeProgress(a, b).exams).toHaveLength(2);
+    expect(mergeProgress(a, b).exams).toEqual(mergeProgress(b, a).exams);
+    const both = snap({ exams: [examX, examY] });
+    expect(mergeProgress(both, snap()).exams).toHaveLength(2);
+    expect(mergeProgress(both, both).exams).toHaveLength(2);
+    expect(mergeProgress(snap({ exams: [examX, examX] }), a).exams).toHaveLength(2);
+    expect(mergeProgress(snap({ exams: [examX, examX] }), snap({ exams: [examX, examX] })).exams).toHaveLength(2);
+    expect(mergeProgress(a, snap({ exams: [{ ...examX, domains: { d2: examX.domains.d2, d1: examX.domains.d1 } }] })).exams).toHaveLength(1);
+    expect(mergeProgress(a, snap({ exams: [{ ...examX, wrong: 6, blank: 0 }] })).exams).toHaveLength(2);
+    const dated = [{ ...examX, date: '2026-09-01T10:00:00.000Z' }, { ...examX, date: '2026-09-01T11:00:00.000Z' }];
+    expect(mergeProgress(snap({ exams: dated }), snap({ exams: [examX] })).exams.map(e => e.date))
+      .toEqual(['2026-09-01', '2026-09-01T10:00:00.000Z', '2026-09-01T11:00:00.000Z']);
+  });
+
+  it('preserves the existing ACTIC merge policy for the same timestamp and scalar result', () => {
+    const first = { date: '2026-09-01T10:00:00.000Z', track: 'actic' as const, pct: 80, correct: 48, total: 60, domains: {} };
+    const later = { ...first, wrong: 12, blank: 0 };
+    const a = snap({ exams: [first] }), b = snap({ exams: [later] });
+    expect(mergeProgress(a, b).exams).toHaveLength(1);
     expect(mergeProgress(a, b).exams).toEqual(mergeProgress(b, a).exams);
   });
 });

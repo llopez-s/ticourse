@@ -61,7 +61,14 @@ try {
  assert.equal(await page.locator('iframe').count(),0);
  await page.getByRole('button',{name:/Reproducir «Un control/}).click();
  assert.match(await page.locator('iframe').getAttribute('src'),/start=93/);
- await page.getByText('Leer transcripción',{exact:true}).click();await page.getByText(/Esta es una cerradura/).first().waitFor();
+ const transcriptRoute=url=>url.pathname.endsWith('/controles-halden-transcript.txt');
+ const failTranscript=route=>route.abort();
+ await page.route(transcriptRoute,failTranscript);
+ await page.getByText('Leer transcripción',{exact:true}).click();
+ await page.getByText('No se pudo cargar la transcripción.',{exact:true}).waitFor();
+ await page.unroute(transcriptRoute,failTranscript);
+ await page.getByRole('button',{name:'Reintentar transcripción'}).click();
+ await page.getByText(/Esta es una cerradura/).first().waitFor();
  await page.screenshot({path:out+'/video-learning-desktop.png',fullPage:false});
  console.log('PASS video prerequisites, verified chapters, click-to-load, transcript alternative');
  const forms=[fixtures.FOUNDATION_EXIT,fixtures.EXAM_FORMS[0]];

@@ -57,3 +57,37 @@ it('does not alternate writes just because a second device studies ACTIC', async
   expect(push).toHaveBeenCalledTimes(1);
   expect(vi.mocked(push).mock.calls[0][1].lessons.ac1m1).toBe(true);
 });
+
+it('does not merge or push a stale in-memory session after a local profile conflict', async () => {
+  const values = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => { values.set(key, value); },
+    removeItem: (key: string) => { values.delete(key); },
+  });
+  try {
+    await useStore.persist.rehydrate();
+    useStore.setState({ ...emptySnapshot(), xp: 10 });
+    let release!: (remote: ProgressSnapshot) => void;
+    vi.mocked(pull).mockReturnValue(new Promise(resolve => { release = resolve; }));
+    useSyncStore.getState().setCode('conflict');
+    const pending = syncNow();
+    await vi.waitFor(() => expect(pull).toHaveBeenCalled());
+    const key = 'intelforge-v1';
+    const newer = JSON.parse(values.get(key)!);
+    newer.state.xp = 100;
+    values.set(key, JSON.stringify(newer));
+    useStore.setState({ xp: 20 });
+    release({ ...emptySnapshot(), xp: 80 });
+    await pending;
+    expect(useStore.getState().xp).toBe(20);
+    expect(JSON.parse(values.get(key)!).state.xp).toBe(100);
+    expect(push).not.toHaveBeenCalled();
+    await syncNow();
+    expect(pull).toHaveBeenCalledTimes(1);
+    expect(useSyncStore.getState().status).toBe('error');
+  } finally {
+    vi.unstubAllGlobals();
+    await useStore.persist.rehydrate();
+  }
+});

@@ -62,15 +62,20 @@ function parseVtt(source: string): CaptionCue[] {
 function TranscriptDetails({ src }: { src: string }) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [text, setText] = useState('');
+  // A ref guards rapid toggles/retry clicks before React commits the next render.
+  const currentStatus = useRef<typeof status>('idle');
   const load = async (open: boolean) => {
-    if (!open || status !== 'idle') return;
+    if (!open || currentStatus.current === 'loading' || currentStatus.current === 'ready') return;
+    currentStatus.current = 'loading';
     setStatus('loading');
     try {
       const response = await fetch(src);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setText(await response.text());
+      currentStatus.current = 'ready';
       setStatus('ready');
     } catch {
+      currentStatus.current = 'error';
       setStatus('error');
     }
   };
@@ -83,7 +88,12 @@ function TranscriptDetails({ src }: { src: string }) {
       {status === 'loading' ? <p role="status" className="mt-3">Cargando transcripción…</p> : null}
       {status === 'ready' ? <p className="mt-3 whitespace-pre-wrap leading-relaxed">{text}</p> : null}
       {status === 'error' ? (
-        <p role="alert" className="mt-3 text-amber-200">No se pudo cargar la transcripción.</p>
+        <div className="mt-3">
+          <p role="alert" className="text-amber-200">No se pudo cargar la transcripción.</p>
+          <button type="button" className="mt-2 text-cyan-300 underline" onClick={() => void load(true)}>
+            Reintentar transcripción
+          </button>
+        </div>
       ) : null}
       <a className="mt-3 inline-block text-cyan-300 underline underline-offset-2 hover:text-cyan-200" href={src}>
         Abrir archivo de transcripción

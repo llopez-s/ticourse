@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { bankOf, draw, startDraft, interact, endAt, grade, finish, type Bank } from './exam';
-import { emptyAnswer, tryStep, type Activity } from './assessment';
+import { bankOf, draw, startDraft, interact, endAt, grade, finish, MAX_POINTS, type Bank } from './exam';
+import { emptyAnswer, tryStep, passes, passAlignedPercentage, type Activity } from './assessment';
 import { initialBook, validBook, validClosedBook, type ActicBook, type ExamDraft, type Finished } from './book';
 import sample from '../../data/actic/exams/examA';
 
@@ -91,5 +91,39 @@ describe('Temporitzador i registre', () => {
     expect(draw(short, 'extra', [], 'nou')).toBeNull();
     delete short['A-2'];
     expect(startDraft(short, 'A', [], 'a', 100, 1)).toBeNull();
+  });
+
+  it('conserva l’aprovat exacte al 70 % en el resultat del perfil', () => {
+    const realBank = bankOf('A', sample);
+    const d = startDraft(realBank, 'A', [], 'threshold-2', 100, 1000)!;
+    const saved: ExamDraft['saved'] = {
+      0: {"picks":[[0],[0]],"tries":[1,1]},
+      3: {"picks":[[0]],"tries":[]},
+      9: {"picks":[[0],[0]],"tries":[]},
+      11: {"picks":[[0]],"tries":[]},
+      14: {"picks":[[0],[2]],"tries":[]},
+      20: {"picks":[[0],[0],[0]],"tries":[1,1,1]},
+      21: {"picks":[[1]],"tries":[]},
+      22: {"picks":[[0]],"tries":[]},
+      28: {"picks":[[0],[0],[0]],"tries":[3,3,3]},
+      35: {"picks":[[0,1],[1]],"tries":[]},
+      39: {"picks":[[2]],"tries":[]},
+      46: {"picks":[[0],[1]],"tries":[]},
+      51: {"picks":[[0]],"tries":[]},
+      59: {"picks":[[0,1],[1,2],[0]],"tries":[]},
+    };
+    for (const i of [17, 24, 25, 26, 27, 29, 31, 52, 55, 56, 57]) saved[i] = emptyAnswer();
+    for (const i of [1, 2, 4, 5, 6, 7, 8, 10, 12, 13, 15, 16, 18, 19, 23, 30, 32, 33, 34, 36, 37, 38, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 53, 54, 58]) {
+      const task = realBank[d.ids[i]];
+      saved[i] = { picks: task.rows.map(r => r.correct), tries: task.rows.map(() => 1) };
+    }
+    const earned = grade(realBank, { ...d, saved }).earned;
+    // The exact mathematical result is 399/570; decimal sums can fall a few ulps short.
+    expect(earned).toBeCloseTo(399, 10);
+    expect(passes(earned, MAX_POINTS)).toBe(true);
+    expect(passAlignedPercentage(earned, MAX_POINTS)).toBe(70);
+    expect(passAlignedPercentage(398.99, MAX_POINTS)).toBeLessThan(70);
+    expect(passAlignedPercentage(400, MAX_POINTS)).toBe((400 * 100) / MAX_POINTS);
+    expect(passAlignedPercentage(399, MAX_POINTS)).toBe(70);
   });
 });

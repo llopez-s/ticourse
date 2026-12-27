@@ -51,7 +51,7 @@ export type ExamDraftRead =
   | { status: 'none' }
   | { status: 'unavailable' }
   /** Stored by a newer or damaged version: kept as is, never overwritten silently. */
-  | { status: 'unreadable' }
+  | { status: 'unreadable'; raw: string }
   | { status: 'ok'; draft: ExamDraft };
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -94,9 +94,9 @@ export function readExamDraft(track: TrackId, store: Store | null = storage()): 
   if (raw === null) return { status: 'none' };
   try {
     const draft = parse(raw, track);
-    return draft ? { status: 'ok', draft } : { status: 'unreadable' };
+    return draft ? { status: 'ok', draft } : { status: 'unreadable', raw };
   } catch {
-    return { status: 'unreadable' };
+    return { status: 'unreadable', raw };
   }
 }
 
@@ -194,6 +194,34 @@ export function clearExamDraft(track: TrackId, store: Store | null = storage()):
   } catch {
     return false;
   }
+}
+
+export type ExamDraftClear = 'cleared' | 'changed' | 'failed';
+
+/** The learner confirmed a specific displayed draft. Recheck it before deleting,
+ * including unreadable bytes; localStorage is not a cross-tab transaction. */
+export function discardExamDraft(track: TrackId, expected: ExamDraftRead, store: Store | null = storage()): ExamDraftClear {
+  if (!store || expected.status === 'unavailable') return 'failed';
+  const current = readExamDraft(track, store);
+  if (current.status === 'unavailable') return 'failed';
+  if (expected.status === 'ok' && current.status === 'ok') {
+    if (JSON.stringify(expected.draft) !== JSON.stringify(current.draft)) return 'changed';
+  } else if (expected.status === 'unreadable' && current.status === 'unreadable') {
+    if (expected.raw !== current.raw) return 'changed';
+  } else {
+    return 'changed';
+  }
+  return clearExamDraft(track, store) ? 'cleared' : 'failed';
+}
+
+/** A grade may proceed only after this tab's persisted attempt was removed.
+ * A storage failure is distinguishable from another tab taking ownership. */
+export function finishExamDraft(track: TrackId, seed: string, tab: string, store: Store | null = storage()): ExamDraftClear {
+  if (!store) return 'failed';
+  const current = readExamDraft(track, store);
+  if (current.status === 'unavailable' || current.status === 'unreadable') return 'failed';
+  if (current.status !== 'ok' || current.draft.seed !== seed || current.draft.tab !== tab) return 'changed';
+  return clearExamDraft(track, store) ? 'cleared' : 'failed';
 }
 
 export const newTabId = () => Math.random().toString(36).slice(2, 12);

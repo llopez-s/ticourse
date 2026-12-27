@@ -176,7 +176,7 @@ describe('study plan', () => {
     }
     expect(JSON.stringify(draft)).toBe(before);
     expect(pausedExamClock(read, 2, 1000)).toEqual({ paused: undefined, refreshIn: null });
-    for (const missing of [null, { status: 'none' }, { status: 'unreadable' }, { status: 'unavailable' }] as const)
+    for (const missing of [null, { status: 'none' }, { status: 'unreadable', raw: 'damaged' }, { status: 'unavailable' }] as const)
       expect(pausedExamClock(missing, 1, 1000)).toEqual({ paused: undefined, refreshIn: null });
     const completed = pausedExamClock({ status: 'ok', draft: { ...draft, answers: [{ chosen: 0 }, { chosen: -1 }] } }, 1, 1000);
     expect(completed.refreshIn).toBeNull();

@@ -37,6 +37,15 @@ describe('local profile backup', () => {
     expect(storage.getItem(key)).toBe(value);
   });
 
+  it('preserves both legacy dates and independent timestamped exam attempts', () => {
+    const result = { track: 'opo', pct: 80, correct: 24, total: 30, domains: {} };
+    const exams = ['2026-09-01', '2026-09-01T10:00:00.000Z', '2026-09-01T11:00:00.000Z'].map(date => ({ ...result, date }));
+    const raw = wrap({ ...initial(), exams });
+    const storage = disk();
+    saveProfileBackup(storage, initial(), true, raw);
+    expect(readProfileBackup(storage.getItem(PROFILE_STORAGE_KEY)!).exams).toEqual(exams);
+  });
+
   it('blocks disconnected-but-nonempty memory and active sync even without a disk entry', () => {
     const storage = disk();
     expect(() => saveProfileBackup(storage, { ...initial(), xp: 1 }, true, copy)).toThrow('not-fresh');

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useStore } from './store';
+import { hasLocalProfileConflict, useStore } from './store';
 import { useSyncStore } from './syncStore';
 import { hashCode, mergeProgress, pull, push, stableStringify, SYNC_URL } from './sync';
 import { createSyncScheduler, type SyncScheduler } from './syncSchedule';
@@ -41,11 +41,19 @@ interface SyncRequest {
 let active: SyncRequest | null = null;
 let lastSynced: { code: string; text: string } | null = null;
 let scheduler: SyncScheduler | null = null;
+const conflictMessage = 'Otra pestaña guardó un progreso distinto. Descarga el progreso local antes de volver a sincronizar.';
 
 async function syncProgress(request: SyncRequest, keepalive: boolean) {
   const { _set } = useSyncStore.getState();
-  const isCurrent = () => active === request && useSyncStore.getState().code === request.code
-    && request.generation === useStore.getState().resetGeneration;
+  const isCurrent = () => {
+    if (active !== request || useSyncStore.getState().code !== request.code
+        || request.generation !== useStore.getState().resetGeneration) return false;
+    if (hasLocalProfileConflict()) {
+      _set({ status: 'error', error: conflictMessage });
+      return false;
+    }
+    return true;
+  };
   scheduler?.markSynced();
   _set({ status: 'syncing', error: null });
   try {
@@ -57,7 +65,17 @@ async function syncProgress(request: SyncRequest, keepalive: boolean) {
     const local = snapshot();
     const merged = remote ? mergeProgress(local, remote) : local;
     const text = stableStringify(merged);
-    if (text !== stableStringify(local)) useStore.setState(merged);
+    if (text !== stableStringify(local)) {
+      useStore.setState(merged);
+      if (hasLocalProfileConflict()) {
+        // The local persistence check detected a different browser snapshot
+        // during the write. Keep this session's original work for export.
+        useStore.setState(local);
+        isCurrent();
+        return;
+      }
+    }
+    if (!isCurrent()) return;
     // The active route belongs to each device. Two learners' tabs on
     // different itineraries must not alternate writes when progress agrees.
     const shared = remote ? { ...remote, track: local.track } : null;
@@ -79,6 +97,10 @@ async function syncProgress(request: SyncRequest, keepalive: boolean) {
 export function syncNow(keepalive = false): Promise<void> {
   const { code } = useSyncStore.getState();
   if (!code || !syncEnabled()) return Promise.resolve();
+  if (hasLocalProfileConflict()) {
+    useSyncStore.getState()._set({ status: 'error', error: conflictMessage });
+    return Promise.resolve();
+  }
   const generation = useStore.getState().resetGeneration;
   if (active?.code === code && active.generation === generation && active.done) return active.done;
   const request: SyncRequest = { code, generation };

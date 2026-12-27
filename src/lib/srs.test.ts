@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQueue, cardsForSession, countQueue, countQueueForBadge, plannedCardSession, review, reviewHint } from './srs';
+import { buildQueue, cardsForSession, currentRecallCard, countQueue, countQueueForBadge, plannedCardSession, review, reviewHint } from './srs';
 
 describe('repaso de tarjetas', () => {
   const today = '2026-12-31';
@@ -69,5 +69,15 @@ describe('repaso de tarjetas', () => {
     expect(countQueueForBadge(updated, ids, today, 1)).toEqual({ due: 1, fresh: 1 });
     const reset = {};
     expect(countQueueForBadge(reset, ids, today, 10)).toEqual({ due: 0, fresh: 3 });
+  });
+});
+
+describe('dynamic recall card identity', () => {
+  it('reveals only the current card that was explicitly opened', () => {
+    expect(currentRecallCard(['a', 'b'], '', 'a')).toEqual({ id: 'a', shown: true });
+    expect(currentRecallCard(['b'], '', 'a')).toEqual({ id: 'b', shown: false });
+    expect(currentRecallCard(['a', 'b'], 'a', 'a')).toEqual({ id: 'b', shown: false });
+    expect(currentRecallCard(['a'], 'a', null)).toEqual({ id: 'a', shown: false });
+    expect(currentRecallCard([], '', 'a')).toEqual({ id: undefined, shown: false });
   });
 });

@@ -4,6 +4,7 @@ import { bankOf, finish, grade, interact, MAX_POINTS, type Bank, type Interactio
 import { register, write } from './progress';
 import { useStore } from '../store';
 import type { ExamResult } from '../types';
+import { passAlignedPercentage } from './assessment';
 
 // No timed material in the SPA entry point or in ordinary lesson/search data.
 export async function fetchBank(form: Form): Promise<Bank> {
@@ -20,7 +21,7 @@ function sharedResult(d: ExamDraft, g: ReturnType<typeof grade>): ExamResult {
   return {
     track: 'actic',
     date: new Date(d.started).toISOString(),
-    pct: (g.earned * 100) / MAX_POINTS,
+    pct: passAlignedPercentage(g.earned, MAX_POINTS),
     correct: g.perfect,
     total: d.ids.length,
     blank: g.blank,

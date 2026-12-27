@@ -1,9 +1,14 @@
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Local date as YYYY-MM-DD */
-export function todayStr(): string {
-  const d = new Date();
+export function todayStr(d: Date = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Delay to the next local calendar day (not a fixed 24 hours across DST). */
+export function millisecondsUntilNextDay(now: Date): number {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return Math.max(1, midnight.getTime() - now.getTime());
 }
 
 /** Add n days to a YYYY-MM-DD string */

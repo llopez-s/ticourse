@@ -20,7 +20,8 @@ import {
 } from '../data/courseProgress';
 import { questsForDate, DAILY_ALL_BONUS, QUEST_POOL } from '../data/quests';
 import { useCardCounts, useTrackCatalog } from '../components/Layout';
-import { dayDiff, todayStr } from '../lib/util';
+import { dayDiff } from '../lib/util';
+import { useStudyDate } from '../lib/useStudyDate';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
 import { exemptActive, isDone } from '../lib/placement';
 import { Bar, Panel, Ring } from '../components/Bits';
@@ -29,7 +30,7 @@ import { SecurityEvidencePanel } from '../components/SecurityEvidencePanel';
 
 function QuestsPanel({ prerender }: { prerender: boolean }) {
   const day = useStore((s) => s.day);
-  const today = todayStr();
+  const today = useStudyDate();
   const quests = prerender ? QUEST_POOL : questsForDate(today);
   const live = day.date === today;
   const allDone = live && day.questsAwarded.includes('daily-all');
@@ -218,7 +219,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
     : 'Ver resumen del repaso');
   const pending = history?.filter(m => m.schedule.reps < 2);
   const cards = useCardCounts();
-  const today = todayStr();
+  const today = useStudyDate();
   const now = Date.now();
   const due = pending?.filter(m => isReviewDue(m, now, today)).length ?? 0;
   const path = track.modules.filter(m => !isOptionalSection(m.sectionId));
@@ -282,7 +283,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
       {/* top row: continue + readiness */}
       <div className="mb-5 grid gap-4 @min-[48rem]/shell:grid-cols-3">
         <Suspense fallback={<div className="min-h-64 rounded-xl border border-cyan-500/40 bg-ink-900 @min-[48rem]/shell:col-span-2" />}>
-          <StudySession track={track.id} generation={s.resetGeneration} signals={signals} className="@min-[48rem]/shell:col-span-2" />
+          <StudySession key={track.id} track={track.id} generation={s.resetGeneration} signals={signals} className="@min-[48rem]/shell:col-span-2" />
         </Suspense>
         <div className="flex items-center justify-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
           <Ring

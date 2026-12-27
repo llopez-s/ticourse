@@ -1,4 +1,5 @@
 import { dayDiff } from './util';
+import { stableStringify } from './syncSnapshot';
 import type { CardState, Conf, ExemptEntry, PlacementResult, ProgressSnapshot, SupuestoBest } from './types';
 
 const keysOf = <T>(a: Record<string, T>, b: Record<string, T>) =>
@@ -88,38 +89,50 @@ function mergeStreak(
   return { ...live, best: Math.max(best, current), current };
 }
 
-/** Identity of a stored exam attempt; ExamResult has no id field. */
-const examKey = (e: ProgressSnapshot['exams'][number]) =>
-  `${e.date}|${e.track}|${e.pct}|${e.correct}|${e.total}`;
-
-/** Content-only order for colliding exams; wrong/blank arrived on 2026-11-30. */
-const examTieBreak = (e: ProgressSnapshot['exams'][number]) =>
-  JSON.stringify(e.domains) + `|${e.wrong ?? ''}|${e.blank ?? ''}|${e.penalty ?? ''}`;
-
+/** Preserve all recorded result fields in legacy common-exam history. Domain
+ * order is not identity; different breakdowns or scoring data may be distinct. */
 function mergeExams(
   a: ProgressSnapshot,
   b: ProgressSnapshot,
 ): ProgressSnapshot['exams'] {
-  const byKey = new Map<string, ProgressSnapshot['exams'][number]>();
-  for (const e of [...a.exams, ...b.exams]) {
-    const key = examKey(e);
-    const existing = byKey.get(key);
-    if (!existing) {
-      byKey.set(key, e);
-      continue;
+  type Exam = ProgressSnapshot['exams'][number];
+  const count = (exams: Exam[]) => {
+    const groups = new Map<string, { exam: Exam; count: number }>();
+    for (const exam of exams) {
+      if (exam.track === 'actic') continue;
+      const key = stableStringify(exam);
+      const group = groups.get(key);
+      if (group) group.count++;
+      else groups.set(key, { exam, count: 1 });
     }
-    // Two exams can collide on examKey (it deliberately excludes `domains`)
-    // while carrying different per-domain breakdowns — e.g. two 30-question
-    // exams on the same day both scoring 24/30. The survivor must be decided
-    // from the entries' own content, never from which snapshot is `a` vs
-    // `b`, or mergeProgress(a, b) and mergeProgress(b, a) could disagree.
-    if (examTieBreak(e) < examTieBreak(existing)) {
-      byKey.set(key, e);
-    }
+    return groups;
+  };
+  const left = count(a.exams);
+  const right = count(b.exams);
+  // Identical same-day legacy attempts are inherently ambiguous across
+  // devices; retain the maximum multiplicity already present on either side.
+  // Summing counts would duplicate history on every sync.
+  const common = [...new Set([...left.keys(), ...right.keys()])].map(key => ({
+    key,
+    exam: (left.get(key) ?? right.get(key))!.exam,
+    count: Math.max(left.get(key)?.count ?? 0, right.get(key)?.count ?? 0),
+  }));
+
+  // ACTIC already uses a stable start timestamp and its profile recorder
+  // de-duplicates by date. Keep the existing merge policy for those records.
+  const actic = new Map<string, Exam>();
+  const tie = (e: Exam) => JSON.stringify(e.domains) + `|${e.wrong ?? ''}|${e.blank ?? ''}|${e.penalty ?? ''}`;
+  for (const exam of [...a.exams, ...b.exams]) {
+    if (exam.track !== 'actic') continue;
+    const key = `${exam.date}|${exam.track}|${exam.pct}|${exam.correct}|${exam.total}`;
+    const previous = actic.get(key);
+    if (!previous || tie(exam) < tie(previous)) actic.set(key, exam);
   }
-  return Array.from(byKey.values()).sort((x, y) =>
-    x.date === y.date ? examKey(x).localeCompare(examKey(y)) : x.date < y.date ? -1 : 1,
-  );
+  return [...common, ...[...actic].map(([key, exam]) => ({ key, exam, count: 1 }))]
+    .sort((x, y) => x.exam.date === y.exam.date
+      ? x.key < y.key ? -1 : x.key > y.key ? 1 : 0
+      : x.exam.date < y.exam.date ? -1 : 1)
+    .flatMap(({ exam, count }) => Array.from({ length: count }, () => exam));
 }
 
 /**

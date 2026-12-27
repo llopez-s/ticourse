@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../lib/store';
+import { useProfileIssue } from '../lib/profileStorage';
 import { useSyncStore } from '../lib/syncStore';
 import { levelInfo, nextRank, practicalTotal, rankFor, STAKES, CONF_LABEL } from '../lib/xp';
 import { lastNDays } from '../lib/util';
@@ -108,6 +109,8 @@ export default function ProfilePage() {
   const s = useStore();
   const track = useTrackCatalog();
   const resetAll = useStore((st) => st.resetAll);
+  const profileIssue = useProfileIssue();
+  const resetBlocked = profileIssue === 'conflict' || profileIssue === 'unreadable' || profileIssue === 'unavailable';
   const syncCode = useSyncStore((st) => st.code);
   const [confirmReset, setConfirmReset] = useState(false);
   const { level, into, need } = levelInfo(s.xp);
@@ -314,8 +317,12 @@ export default function ProfilePage() {
             )}
           </div>
         )}
+        {resetBlocked && (
+          <p role="status" className="mb-3 text-sm text-amber-200">Para proteger la copia guardada, descarga el progreso de esta sesión y recarga antes de reiniciar.</p>
+        )}
         {!confirmReset ? (
           <button
+            disabled={resetBlocked}
             onClick={() => setConfirmReset(true)}
             className="rounded-lg border border-rose-500/50 px-4 py-2 text-sm font-semibold text-rose-300 hover:bg-rose-950/40"
           >
@@ -324,6 +331,7 @@ export default function ProfilePage() {
         ) : (
           <div className="flex gap-2">
             <button
+              disabled={resetBlocked}
               onClick={() => {
                 resetAll();
                 setConfirmReset(false);

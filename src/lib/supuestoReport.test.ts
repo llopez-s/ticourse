@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Supuesto } from './supuesto';
-import { freshRun, scoreRun } from './supuestoGrade';
+import { freshRun, gradeTask, scoreRun } from './supuestoGrade';
 import { buildReport, reportFilename } from './supuestoReport';
 
 const s = {
@@ -51,5 +51,23 @@ describe('reportFilename', () => {
   it('uses id, mode slug and start date', () => {
     expect(reportFilename(s, freshRun('exam', new Date('2026-11-26T10:00:00Z')))).toBe('supuesto-op1s1-simulacro-2026-11-26.md');
     expect(reportFilename(s, freshRun('practice', new Date('2026-11-26T10:00:00Z')))).toBe('supuesto-op1s1-practica-2026-11-26.md');
+  });
+});
+
+describe('numeric answer precision in exported reports', () => {
+  const task = {
+    id: 'precise', kind: 'numeric', prompt: 'Disponibilidad con cuatro decimales',
+    answer: 99.9975, tolerance: 0.0001, unit: '%', points: 4, refs: [],
+  } as const;
+  const precise = { ...s, phases: [{ ...s.phases[0], tasks: [task] }] } as unknown as Supuesto;
+  it('distinguishes accepted and rejected inputs that round to the same two decimals', () => {
+    const t = precise.phases[0].tasks[0];
+    for (const [answer, earned] of [['100', 0], ['99,9975', 4], ['99,9974', 4], ['99,9973', 0]] as const) {
+      const run = { ...freshRun('exam', new Date('2026-11-26T10:00:00Z')), answers: { precise: answer } };
+      expect(gradeTask(t, answer).earned).toBe(earned);
+      const report = buildReport(precise, run, scoreRun(precise, run));
+      expect(report).toContain(`Tu respuesta: ${answer} %`);
+      expect(report).toContain('Respuesta correcta: 99,9975 % (± 0,0001)');
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DISTRICTS, MISSIONS, districtFor, findMission, missionFor, SYLLABUS } from '../../data/actic/curriculum';
 import { FLASHCARDS, GLOSSARY } from '../../data/study-aids/actic';
@@ -7,8 +7,8 @@ import { useBook, missionLink, independent, record } from '../../lib/actic/progr
 import { queue } from '../../lib/actic/plan';
 import { useStore } from '../../lib/store';
 import SyncPanel from '../../components/SyncPanel';
-import { buildQueue, NEW_PER_DAY, review } from '../../lib/srs';
-import { todayStr } from '../../lib/util';
+import { buildQueue, currentRecallCard, NEW_PER_DAY, review } from '../../lib/srs';
+import { useStudyDate } from '../../lib/useStudyDate';
 import ProfileExportPanel from '../../components/ProfileExportPanel';
 import { Calendar } from './Map';
 
@@ -121,10 +121,10 @@ export function ReviewBook() {
 export function Cards() {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
-  const [shown, setShown] = useState(false);
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
   const [later, setLater] = useState('');
   const ref = useRef<HTMLHeadingElement>(null);
-  const date = todayStr();
+  const date = useStudyDate();
   const { due, fresh } = buildQueue(
     srs,
     FLASHCARDS.map((c) => c.id),
@@ -132,7 +132,10 @@ export function Cards() {
     NEW_PER_DAY - (day.date === date ? day.newCards : 0),
   );
   const ids = [...due, ...fresh];
-  const current = ids.find((id) => id !== later) ?? ids[0];
+  const { id: current, shown } = currentRecallCard(ids, later, revealedFor);
+  useEffect(() => {
+    if (revealedFor !== null && current !== revealedFor) setRevealedFor(null);
+  }, [current, revealedFor]);
   const card = FLASHCARDS.find((c) => c.id === current);
   return (
     <div className="ac-stack ac-page">
@@ -148,7 +151,7 @@ export function Cards() {
         </h2>
         {card ? (
           !shown ? (
-            <button type="button" className="ac-btn" onClick={() => setShown(true)}>
+            <button type="button" className="ac-btn" onClick={() => setRevealedFor(card.id)}>
               Mostra la resposta
             </button>
           ) : (
@@ -173,7 +176,7 @@ export function Cards() {
                       onClick={() => {
                         useStore.getState().gradeCard(card.id, grade);
                         setLater(card.id);
-                        setShown(false);
+                        setRevealedFor(null);
                         requestAnimationFrame(() => ref.current?.focus());
                       }}
                     >

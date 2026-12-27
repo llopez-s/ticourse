@@ -41,3 +41,11 @@ export function expireRun(s: Supuesto, run: SupuestoRun, now: Date): SupuestoRun
     finishedAt: new Date(finished).toISOString(),
   };
 }
+
+/** Apply a live interaction only while an unfinished timed run is within its deadline.
+ * A finished run can still be self-assessed/recorded; practice has no deadline. */
+export function applyTimedUpdate(
+  s: Supuesto, run: SupuestoRun, now: Date, update: (r: SupuestoRun) => SupuestoRun,
+): SupuestoRun {
+  return isExpired(run, s.minutes, now.getTime()) ? expireRun(s, run, now) : update(run);
+}

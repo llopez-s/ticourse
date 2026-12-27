@@ -190,6 +190,13 @@ export function fraction(task: Activity, a?: Answer) {
 export const points = (task: Activity, a?: Answer) => fraction(task, a) * (10 * weight(task.kind));
 /** Compare raw values, tolerating only accumulated floating-point error. */
 export const passes = (earned: number, max: number) => max > 0 && earned + 1e-10 >= max * 0.7;
+/** Keep the shared profile's pass threshold aligned with the actual ACTIC grading.
+ * Only correct the sub-threshold floating-point residue tolerated by passes(). */
+export function passAlignedPercentage(earned: number, max: number): number {
+  if (max <= 0) return 0;
+  const pct = (earned * 100) / max;
+  return passes(earned, max) && pct < 70 ? 70 : pct;
+}
 export const decimal = (n: number) => n.toLocaleString('ca-ES', { maximumFractionDigits: 2 });
 export function percentage(earned: number, max: number) {
   if (max <= 0) return '—';

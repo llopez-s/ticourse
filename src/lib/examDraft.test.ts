@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, clearExamDraft, ownsExamDraft, readExamDraft,
+  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, clearExamDraft, discardExamDraft, finishExamDraft, ownsExamDraft, readExamDraft,
   saveExamDraft, type ExamDraft,
 } from './examDraft';
 import { signature } from './notebook';
@@ -106,7 +106,7 @@ describe('exam draft', () => {
     for (const raw of ['{', '{"v":2}', JSON.stringify({ ...draft(), track: 'gcti' }), JSON.stringify({ ...draft(), deadline: 5 }),
       JSON.stringify({ ...draft(), answers: [{ chosen: -2 }] }), 'x'.repeat(30_000)]) {
       store.data.set(EXAM_DRAFT_PREFIX + 'opo', raw);
-      expect(readExamDraft('opo', store), raw.slice(0, 20)).toEqual({ status: 'unreadable' });
+      expect(readExamDraft('opo', store), raw.slice(0, 20)).toEqual({ status: 'unreadable', raw });
       expect(saveExamDraft(draft({ fresh: true }), store)).toBe('taken');
       expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(raw);
     }
@@ -191,5 +191,44 @@ describe('exam draft', () => {
     expect(readExamDraft('opo', null)).toEqual({ status: 'unavailable' });
     const broken = { getItem: () => { throw new Error('denied'); }, setItem: () => {}, removeItem: () => {} };
     expect(readExamDraft('opo', broken)).toEqual({ status: 'unavailable' });
+  });
+
+  it('does not claim a grade when removing the stored draft fails', () => {
+    const store = memory();
+    saveExamDraft(draft({ fresh: true }), store);
+    const raw = store.data.get(EXAM_DRAFT_PREFIX + 'opo');
+    const failing = { ...store, removeItem: () => { throw new Error('removal unavailable'); } };
+    expect(finishExamDraft('opo', 'exam-0-1000', 'tab-a', failing)).toBe('failed');
+    expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(raw);
+    expect(finishExamDraft('opo', 'exam-0-1000', 'tab-b', store)).toBe('changed');
+    expect(finishExamDraft('opo', 'exam-0-1000', 'tab-a', store)).toBe('cleared');
+    expect(finishExamDraft('opo', 'exam-0-1000', 'tab-a', store)).toBe('changed');
+  });
+
+  it('does not discard a replacement or newer confirmed answers after the dialog', () => {
+    const store = memory();
+    saveExamDraft(draft({ fresh: true }), store);
+    const displayed = readExamDraft('opo', store);
+    for (const later of [draft({ answers: [{ chosen: 2 }] }), draft({ seed: 'new-attempt', tab: 'tab-b' })]) {
+      const raw = JSON.stringify(later);
+      store.data.set(EXAM_DRAFT_PREFIX + 'opo', raw);
+      expect(discardExamDraft('opo', displayed, store)).toBe('changed');
+      expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(raw);
+    }
+    const refreshed = readExamDraft('opo', store);
+    expect(discardExamDraft('opo', refreshed, store)).toBe('cleared');
+  });
+
+  it('preserves unreadable replacements and reports failed discard', () => {
+    const store = memory();
+    store.data.set(EXAM_DRAFT_PREFIX + 'opo', 'old damaged copy');
+    const displayed = readExamDraft('opo', store);
+    store.data.set(EXAM_DRAFT_PREFIX + 'opo', 'new damaged copy');
+    expect(discardExamDraft('opo', displayed, store)).toBe('changed');
+    const refreshed = readExamDraft('opo', store);
+    const failing = { ...store, removeItem: () => { throw new Error('removal unavailable'); } };
+    expect(discardExamDraft('opo', refreshed, failing)).toBe('failed');
+    expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe('new damaged copy');
+    expect(discardExamDraft('opo', refreshed, store)).toBe('cleared');
   });
 });
