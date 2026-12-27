@@ -129,7 +129,7 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
     const n = Math.max(1, Math.min(sig.dueMistakes, cap, Math.floor((budget * reviewShare) / QUESTION_MIN)));
     const more = sig.dueMistakes - n;
     add({
-      kind: 'review', minutes: ceil(n * QUESTION_MIN), to: '/errors?due=1',
+      kind: 'review', minutes: ceil(n * QUESTION_MIN), to: `/errors?due=1&review=due&limit=${n}`,
       title: `Repasar ${plural(n, 'error', 'errores')} que ${n === 1 ? 'toca' : 'tocan'} hoy`,
       why: (n === 1 ? 'Ha pasado al menos un día desde que la fallaste: es el momento de comprobar si la recuerdas.'
         : 'Ha pasado al menos un día desde que las fallaste: es el momento de comprobar si las recuerdas.')
@@ -208,7 +208,7 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
   if (!steps.length && sig.pendingMistakes > 0 && !skipped.has('review')) {
     const n = Math.min(sig.pendingMistakes, 3);
     add({
-      kind: 'review', minutes: ceil(n * QUESTION_MIN), to: '/errors',
+      kind: 'review', minutes: ceil(n * QUESTION_MIN), to: `/errors?review=practice&limit=${n}`,
       title: `Practicar ${plural(n, 'pregunta', 'preguntas')} del cuaderno`,
       why: 'No vence hoy; es práctica inmediata y no cuenta todavía como recuerdo demostrado.',
     }, `practica ${plural(n, 'pregunta', 'preguntas')} del cuaderno`);

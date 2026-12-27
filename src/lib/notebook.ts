@@ -36,6 +36,27 @@ export function reviewQueue<T extends { m: Mistake }>(rows: T[], now: number, to
   return groups[0].concat(groups[1], groups[2], groups[3]);
 }
 
+/** An explicit short notebook session proposed by the dashboard. */
+export type PlannedReview = { mode: 'due' | 'practice'; limit: number };
+
+export function plannedReview(params: URLSearchParams): PlannedReview | null {
+  const mode = params.get('review');
+  const raw = params.get('limit');
+  if ((mode !== 'due' && mode !== 'practice') || !raw || !/^[1-9]\d?$/.test(raw)
+    || params.getAll('review').length !== 1 || params.getAll('limit').length !== 1) return null;
+  const limit = Number(raw);
+  if (limit > (mode === 'practice' ? 3 : 10)) return null;
+  return { mode, limit };
+}
+
+/** Re-evaluate the exact pool when the student opens the plan, not when it was suggested. */
+export function plannedReviewQueue<T extends { m: Mistake }>(
+  rows: T[], plan: PlannedReview, now: number, today: string,
+): T[] {
+  return reviewQueue(rows.filter(({m}) => m.schedule.reps < 2
+    && isReviewDue(m, now, today) === (plan.mode === 'due')), now, today).slice(0, plan.limit);
+}
+
 export function signature(q: Question) {
   let n = 0;
   for (const c of JSON.stringify([q.prompt, q.choices, q.answer])) n = (Math.imul(n, 31) + c.charCodeAt(0)) | 0;

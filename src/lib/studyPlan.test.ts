@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
 import { cardsForSession, plannedCardSession } from './srs';
+import { plannedReview } from './notebook';
 
 const base: PlanSignals = {
   budget: 10, dueMistakes: 0, pendingMistakes: 0, cardsDue: 0, cardsFresh: 10, daysAway: 1, lessonsDone: 4,
@@ -28,7 +29,7 @@ describe('study plan', () => {
     });
     expect(plan.profile).toBe('returning');
     expect(plan.steps.map(s => [s.kind, s.to])).toEqual([
-      ['review', '/errors?due=1'], ['cards', '/cards?session=due&limit=5'], ['lesson', '/learn/op1m5?resume'],
+      ['review', '/errors?due=1&review=due&limit=2'], ['cards', '/cards?session=due&limit=5'], ['lesson', '/learn/op1m5?resume'],
     ]);
     expect(plan.minutes).toBeLessThanOrEqual(10);
     expect(plan.summary).toBe('Tienes 10 minutos. Repasa 2 errores del cuaderno, repasa 5 tarjetas y sigue con «WAN y wifi» (5 min).');
@@ -111,7 +112,7 @@ describe('study plan', () => {
   it('switching tracks: each plan only depends on the signals passed for that track', () => {
     const gcti = buildPlan({ ...base, lesson: { id: 's2m1', title: 'Kill Chain', minutes: 30 }, dueMistakes: 1 });
     const opo = buildPlan({ ...base, lesson: { id: 'op6m2', title: 'Categorización', minutes: 30 }, cardsDue: 4 });
-    expect(gcti.steps.map(s => s.to)).toEqual(['/errors?due=1', '/learn/s2m1']);
+    expect(gcti.steps.map(s => s.to)).toEqual(['/errors?due=1&review=due&limit=1', '/learn/s2m1']);
     expect(opo.steps.map(s => s.to)).toEqual(['/cards?session=due&limit=4', '/learn/op6m2']);
   });
 
@@ -170,8 +171,17 @@ describe('study plan', () => {
 
   it('falls back to immediate notebook practice and labels it as such', () => {
     const plan = buildPlan({ ...base, lesson: undefined, sprint: undefined, pendingMistakes: 5 });
-    expect(plan.steps[0]).toMatchObject({ kind: 'review', to: '/errors' });
+    expect(plan.steps[0]).toMatchObject({ kind: 'review', to: '/errors?review=practice&limit=3' });
     expect(plan.steps[0].why).toContain('no cuenta todavía como recuerdo demostrado');
+  });
+
+  it('hands off the exact notebook count and scope instead of defaulting to a fixed-size batch', () => {
+    const plan = buildPlan({ ...base, budget: 10, dueMistakes: 20 });
+    const parsed = plannedReview(new URL(plan.steps[0].to, 'https://example.test').searchParams);
+    expect(parsed).toEqual({ mode: 'due', limit: 2 });
+    const practice = buildPlan({ ...base, lesson: undefined, sprint: undefined, pendingMistakes: 1 });
+    expect(plannedReview(new URL(practice.steps[0].to, 'https://example.test').searchParams))
+      .toEqual({ mode: 'practice', limit: 1 });
   });
 
   it('every step explains itself and has a destination', () => {

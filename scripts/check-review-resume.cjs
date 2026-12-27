@@ -28,6 +28,17 @@ async function task(browser,base,track,id,width) {
   const press = name => page.getByRole('button',{name,exact:true}).press('Enter');
   const fit = async () => assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   const stored = key => page.evaluate(k=>localStorage.getItem(k),key);
+  if (!process.env.BASELINE && !process.env.QUICK_BACK && track==='opo' && width===390) {
+    await page.goto(base+'#/errors?due=1&review=due&limit=2');
+    await page.getByRole('region',{name:'Tramo del plan de hoy'}).waitFor();
+    const before = await stored(errors);
+    await press('Repasar 2 preguntas del plan');
+    assert.match(await page.locator('main h1:focus').innerText(),/1 de 2/);
+    await press('Pausar repaso');
+    await press('Cerrar serie y conservar errores');
+    assert.equal(await stored(errors),before,'Opening and closing a plan must not alter notebook answers');
+    assert.equal(await stored(draft),null);
+  }
   await page.goto(base+'#/errors');
   await press('Repasar 3');
   await press('Dejar en blanco');
@@ -80,6 +91,16 @@ async function task(browser,base,track,id,width) {
   const profile = JSON.parse(await stored('intelforge-v1')).state;
   assert.equal(profile.xp,150);
   assert.equal(profile.quizBest.s2m1,87);
+  if (!process.env.BASELINE && !process.env.QUICK_BACK && track==='opo' && width===390) {
+    await page.goto(base+'#/errors?review=practice&limit=2');
+    await page.getByRole('region',{name:'Tramo del plan de hoy'}).waitFor();
+    await press('Repasar 2 preguntas del plan');
+    assert.match(await page.locator('main h1:focus').innerText(),/1 de 2/);
+    await press('Pausar repaso');
+    await press('Cerrar serie y conservar errores');
+    assert.equal(await stored(errors),last);
+    assert.equal(await stored(draft),null);
+  }
   await page.context().close();
   console.log(track,width,'ok');
 }
