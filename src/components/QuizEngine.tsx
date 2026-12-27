@@ -320,7 +320,8 @@ export default function QuizEngine({
     </div>
   );
   if (pendingFinish) return (
-    <div role="alert" className="space-y-3 rounded-xl border border-amber-500 p-4 text-slate-200">
+    <div role="alert" data-unsaved-exam={!persisted || undefined} data-saved-exam={persisted || undefined}
+      className="space-y-3 rounded-xl border border-amber-500 p-4 text-slate-200">
       <h2 className="font-bold">No se ha podido finalizar el intento guardado.</h2>
       <p>Las respuestas confirmadas quedan cerradas. No se ha guardado la nota; conserva esta pestaña abierta y reintenta finalizar.</p>
       <button type="button" className="min-h-11 rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-ink-950"
