@@ -1,6 +1,10 @@
-# ◆ Alertópolis — Preparación GCTI · Security+
+# ◆ Alertópolis — GCTI, Security+, Redes y ENS y ACTIC avanzado
 
-Curso interactivo y gamificado, en español, con tres pistas: GCTI (cinco dominios), CompTIA Security+ SY0-701 (cinco dominios y preparación; SY0-801 opcional) y Redes y ENS (seis bloques de temario TIC de la Administración). XP, rachas y misiones comparten perfil; el avance de lecciones, quizzes y laboratorios es por pista.
+Alertópolis ofrece cuatro itinerarios. GCTI, CompTIA Security+ (SY0-701 y ampliación opcional SY0-801) y Redes y ENS se estudian en español. La preparación del nivel 3 del ACTIC se imparte en catalán. Los puntos y la racha se comparten entre itinerarios. Las misiones y las prácticas conservan su propio progreso.
+
+[Abrir ACTIC 3 en Alertópolis](https://llopez-s.github.io/ticourse/#/actic) · [Guía del curso](docs/actic-avancat.md) · [Matriz de objetivos](docs/actic-cobertura.md) · [Informe de pruebas](docs/actic-verificacio.md)
+
+El simulacro en curso se conserva en el navegador y la dirección donde lo iniciaste. La copia de perfil incluye el historial cerrado y el cuaderno de ACTIC. La sincronización comparte solo los campos compatibles del perfil general.
 
 **▶ [Jugar en el navegador](https://llopez-s.github.io/ticourse/)** · [Manual y recorrido completos](USER-GUIDE.md). El manual conserva la descripción detallada, ejemplos y cifras de la edición anterior; para el catálogo actual usa la tabla de este README.
 
@@ -26,18 +30,20 @@ Por defecto no sale progreso del navegador; Perfil → Sincronización permite c
 
 <!-- course-statistics:start -->
 
-| | CTI · GCTI | Security+ (SY0-701) | Security+ (SY0-801) · ampliación | Redes y ENS |
-|---|---:|---:|---:|---:|
-| Lecciones | 28 | 42 | 7 | 33 |
-| Preguntas de quiz | 251 | 308 | 56 | 264 |
-| Checkpoints obligatorios | 103 | 135 | 0 | 175 |
-| Checkpoints opcionales | 15 | 37 | 36 | 0 |
-| Laboratorios | 12 | 15 | 0 | 17 |
-| Flashcards | 133 | 226 | 73 | 206 |
-| Entradas de glosario | 248 | 696 | 102 | 501 |
-| Jefes | 5 | 5 | 0 | 6 |
-| Preguntas de nivel | 60 | 60 | 0 | 0 |
-| Supuestos prácticos | 0 | 0 | 0 | 11 |
+| | CTI · GCTI | Security+ (SY0-701) | Security+ (SY0-801) · ampliación | Redes y ENS | ACTIC 3 |
+|---|---:|---:|---:|---:|---:|
+| Lecciones | 28 | 42 | 7 | 33 | 19 |
+| Preguntas de quiz | 251 | 308 | 56 | 264 | — |
+| Checkpoints obligatorios | 103 | 135 | 0 | 175 | — |
+| Checkpoints opcionales | 15 | 37 | 36 | 0 | — |
+| Laboratorios | 12 | 15 | 0 | 17 | 19 |
+| Flashcards | 133 | 226 | 73 | 206 | 43 |
+| Entradas de glosario | 248 | 696 | 102 | 501 | 43 |
+| Jefes | 5 | 5 | 0 | 6 | 5 |
+| Preguntas de nivel | 60 | 60 | 0 | 0 | 15 |
+| Supuestos prácticos | 0 | 0 | 0 | 11 | — |
+
+**[ACTIC avanzado](docs/actic-avancat.md)** · 60 horas orientativas en catalán. La [matriz de cobertura](docs/actic-cobertura.md) detalla 70 indicadores y 208 resultados de aprendizaje. Incluye 41 archivos de práctica opcionales y 300 actividades de simulacro en un banco independiente (60 en A, 60 en B y 180 adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.
 
 <!-- course-statistics:end -->
 

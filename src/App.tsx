@@ -8,6 +8,8 @@ import { useSync } from './lib/useSync';
 import { useStore } from './lib/store';
 import SecurityLearningHelpObserver from './components/SecurityLearningHelpObserver';
 import RouteLoadBoundary from './components/RouteLoadBoundary';
+const RestoreActic = lazy(() => import('./pages/actic/Restore'));
+const ActicPortal = lazy(() => import('./pages/actic/Portal'));
 const SectionPage = lazy(() => import('./pages/SectionPage'));
 const NotebookPage = lazy(() => import('./pages/NotebookPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
@@ -32,6 +34,7 @@ const HOME_TITLE = document.title;
 
 function PageContent({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const ca = useStore((s) => s.track === 'actic');
   const resetGeneration = useStore((s) => s.resetGeneration);
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -44,14 +47,14 @@ function PageContent({ children }: { children: ReactNode }) {
       // Decorative emoji at the start of a heading would be read out as its name.
       const h1 = main?.querySelector('h1')?.textContent?.replace(/^[^\p{L}\p{N}¿¡«]+/u, '').trim();
       // A quiz carries its lesson's name: say which of the two this tab is.
-      if (h1) document.title = pathname === '/' ? HOME_TITLE : `${pathname.startsWith('/quiz/') ? 'Quiz · ' : ''}${h1} · Alertópolis`;
+      if (h1) document.title = pathname === '/' && !ca ? HOME_TITLE : `${pathname.startsWith('/quiz/') ? ca ? 'Pràctica · ' : 'Quiz · ' : ''}${h1} · Alertópolis`;
       return !!h1;
     };
-    if (!main || name()) return;
-    const seen = new MutationObserver(() => { if (name()) seen.disconnect(); });
+    if (!main || (name() && !ca)) return;
+    const seen = new MutationObserver(() => { if (name() && !ca) seen.disconnect(); });
     seen.observe(main, { childList: true, subtree: true });
     return () => seen.disconnect();
-  }, [pathname]);
+  }, [pathname, ca]);
   // A different lesson or assessment starts with its own local state. Query
   // parameters can still change tabs or video chapters within the same page.
   const independentWorkbook = pathname.startsWith('/security/') || pathname.startsWith('/supuesto/');
@@ -67,14 +70,26 @@ function PageContent({ children }: { children: ReactNode }) {
 
 export default function App() {
   useSync();
+  return <HashRouter><CourseRouter /></HashRouter>;
+}
+
+function CourseRouter() {
+  const { pathname } = useLocation();
+  const track = useStore(s => s.track);
+  const direct = /^\/actic(?:\/|$)|^\/(?:learn|section|quiz|print|boss)\/ac\d/.test(pathname);
+  const actic = direct || (track === 'actic' && /^\/(?:exam|placement|errors|cards|search|glossary|achievements|profile|print\/index)?\/?$/.test(pathname));
+  useLayoutEffect(() => {
+    if (direct && useStore.getState().track !== 'actic') useStore.getState().setTrack('actic');
+  }, [direct, pathname]);
+  if (pathname === '/recupera-actic') return <Suspense fallback={<p role="status" lang="ca">Carregant la restauració…</p>}><RestoreActic /></Suspense>;
   return (
-    <HashRouter>
-      <SecurityLearningHelpObserver />
+    <>
+      {!actic && <SecurityLearningHelpObserver />}
       <Layout>
         <Toasts />
-        <Suspense fallback={<p role="status" className="p-6 text-cyan-200">Cargando recorrido…</p>}>
+        <Suspense fallback={<p role="status" className="p-6 text-cyan-200">{actic ? 'Carregant l’itinerari…' : 'Cargando recorrido…'}</p>}>
           <PageContent>
-            <Routes>
+            {actic ? <ActicPortal /> : <Routes>
               <Route path="/security/study" element={<SecurityStudyPage />} />
               <Route path="/security/foundation/:id" element={<SecurityFoundationPage />} />
               <Route path="/security/practice/:id" element={<SecurityPracticePage />} />
@@ -99,11 +114,11 @@ export default function App() {
               <Route path="/achievements" element={<AchievementsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<Dashboard />} />
-            </Routes>
+            </Routes>}
           </PageContent>
         </Suspense>
         <Toasts after />
       </Layout>
-    </HashRouter>
+    </>
   );
 }

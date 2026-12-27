@@ -1,6 +1,11 @@
 // HashRouter navigation does not unload the document. Read the mounted
 // exam marker at the moment of navigation, before changing the active track.
 export function canLeaveExam() {
+  if (document.querySelector('[data-actic-clock]')) {
+    return window.confirm(document.querySelector('[data-unsaved-exam]')
+      ? 'Vols sortir? No s’ha pogut desar l’intent i pots perdre els canvis.'
+      : 'Vols sortir del simulacre? Pots tornar-hi des del mateix navegador, però el rellotge continuarà corrent.');
+  }
   if (document.querySelector('[data-unsaved-exam]'))
     return window.confirm('¿Salir del examen sin terminar? Perderás este intento y no se guardará la nota. Pulsa Cancelar para seguir respondiendo.');
   // A stored attempt survives, but its clock is real time and keeps running.

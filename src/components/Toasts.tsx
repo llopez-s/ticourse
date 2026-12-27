@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useToasts, type ToastMsg } from '../lib/store';
+import { useStore, useToasts, type ToastMsg } from '../lib/store';
 
 const STYLES: Record<ToastMsg['kind'], string> = {
   xp: 'border-cyan-500/40 bg-ink-900',
@@ -56,6 +56,7 @@ export default function Toasts({ after = false }: { after?: boolean }) {
 }
 
 function RewardStack({ inline }: { inline: boolean }) {
+  const ca = useStore(s => s.track === 'actic');
   const list = useToasts((s) => s.list);
   const remove = useToasts((s) => s.remove);
   return (
@@ -67,7 +68,11 @@ function RewardStack({ inline }: { inline: boolean }) {
         : 'fixed bottom-4 right-4 z-50 w-80 max-w-[90vw]'}`}
     >
       {list.map((t) => (
-        <Toast key={t.id} t={t} onDone={() => remove(t.id)} />
+        <Toast key={t.id} t={ca ? {
+          ...t,
+          title: { xp: '', level: 'Has pujat de nivell', ach: 'Has assolit una fita', quest: 'Objectiu diari assolit', info: 'Recompensa obtinguda' }[t.kind],
+          sub: undefined,
+        } : t} onDone={() => remove(t.id)} />
       ))}
     </div>
   );

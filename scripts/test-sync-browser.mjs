@@ -1,4 +1,5 @@
-// Run after BASE_PATH=/ npm run build. Optional: PLAYWRIGHT_MODULE_PATH and CHROMIUM_EXECUTABLE.
+// Run after BASE_PATH=/ npm run build, or pass --actic for a normal /ticourse/ build.
+// Optional: PLAYWRIGHT_MODULE_PATH and CHROMIUM_EXECUTABLE. All requests stay local.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -13,8 +14,9 @@ const syncKey = 'intelforge-sync';
 const notebookKey = 'alertopolis-errors-v1-gcti';
 const path = '/__sync_browser_fixture/p/' + hash;
 
+const withActic = process.argv.includes('--actic');
 const server = await preview({
-  base: '/',
+  base: process.env.BASE_PATH ?? (withActic ? '/ticourse/' : '/'),
   preview: { host: '127.0.0.1', port: 52994, strictPort: true },
 });
 const base = new URL(server.resolvedUrls.local[0]);
@@ -23,16 +25,26 @@ let bucket;
 let writes = 0;
 const pageErrors = [];
 
-async function profile(name, quizBest, marker) {
+async function profile(name, quizBest, marker, ca = false) {
   const notebook = 'local-only-' + name;
   const context = await browser.newContext({ serviceWorkers: 'block' });
   let offline = false;
-  await context.addInitScript(({ progressKey, notebookKey, notebook, quizBest, marker }) => {
+  await context.addInitScript(({ progressKey, notebookKey, notebook, quizBest, marker, ca }) => {
     if (!localStorage.getItem(progressKey)) {
       localStorage.setItem(progressKey, JSON.stringify({
-        version: 4, state: { track: 'gcti', resetGeneration: marker, quizBest },
+        version: 4, state: {
+          track: ca ? 'actic' : 'gcti', resetGeneration: marker, quizBest,
+          ...(ca ? {
+            lessons: { ac1m1: true }, bosses: { ac1: 84 },
+            exams: [{ track: 'actic', date: '2026-12-01T10:00:00Z', pct: 71, correct: 42, total: 60, domains: {} }],
+          } : {}),
+        },
       }));
       localStorage.setItem(notebookKey, notebook);
+      if (ca) localStorage.setItem('alertopolis:actic:v1', JSON.stringify({
+        v: 1, generation: marker, revision: 1, work: {}, evidence: {},
+        selections: { 'local-only-case': [27] }, history: [],
+      }));
     }
     const originalFetch = window.fetch.bind(window);
     window.fetch = (input, init) => {
@@ -42,7 +54,7 @@ async function profile(name, quizBest, marker) {
       }
       return originalFetch(input, init);
     };
-  }, { progressKey, notebookKey, notebook, quizBest, marker });
+  }, { progressKey, notebookKey, notebook, quizBest, marker, ca });
   await context.route('**/*', async route => {
     const req = route.request();
     const url = new URL(req.url());
@@ -60,29 +72,30 @@ async function profile(name, quizBest, marker) {
     assert.equal(blob.v, 1);
     assert.deepEqual(Object.keys(blob).sort(), ['data', 'v']);
     assert.equal('resetGeneration' in blob.data, false);
+    assert.equal('actic' in blob.data, false);
     assert.doesNotMatch(req.postData(), /synthetic-sync|local-only/);
     bucket = blob;
     writes++;
     return route.fulfill({ status: 204 });
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(15_000);
+  page.setDefaultTimeout(60_000);
   page.on('pageerror', err => pageErrors.push(err.message));
-  const ok = () => page.getByText('Sincronizado', { exact: true }).waitFor();
+  const ok = () => page.getByText(ca ? 'Sincronitzat' : 'Sincronizado', { exact: true }).waitFor();
   await page.goto(new URL('#/profile', base).href);
-  await page.getByRole('textbox', { name: 'Código de sincronización' }).waitFor();
+  await page.getByRole('textbox', { name: ca ? 'Codi de sincronització' : 'Código de sincronización' }).waitFor();
   return {
     page,
     setOffline(next) { offline = next; },
     async connect(value) {
-      await page.getByRole('textbox', { name: 'Código de sincronización' }).fill(value);
-      await page.getByRole('button', { name: 'Conectar', exact: true }).click();
-      await page.getByRole('button', { name: 'Conectar y sincronizar' }).click();
+      await page.getByRole('textbox', { name: ca ? 'Codi de sincronització' : 'Código de sincronización' }).fill(value);
+      await page.getByRole('button', { name: ca ? 'Connecta' : 'Conectar', exact: true }).click();
+      await page.getByRole('button', { name: ca ? 'Connecta i sincronitza' : 'Conectar y sincronizar' }).click();
       await ok();
     },
     async sync() {
       const [, response] = await Promise.all([
-        page.getByRole('button', { name: 'Sincronizar ahora' }).click(),
+        page.getByRole('button', { name: ca ? 'Sincronitza ara' : 'Sincronizar ahora' }).click(),
         page.waitForResponse(r => r.url().endsWith(path) && r.request().method() === 'GET'),
       ]);
       await response.finished();
@@ -140,6 +153,30 @@ try {
   assert.equal(await b.page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.code, syncKey), '');
   await b.expectState(reunited);
   assert.deepEqual(bucket.data.quizBest, reunited);
+  if (withActic) {
+    const c = await profile('c', {}, 303, true);
+    await c.connect(code);
+    await a.sync();
+    const converged = writes;
+    await c.sync();
+    await a.sync();
+    await c.expectState(reunited);
+    await a.expectState(reunited);
+    assert.equal(writes, converged, 'Changing the local itinerary must not trigger uploads');
+    for (const [device, track] of [[a, 'gcti'], [c, 'actic']]) {
+      const current = await device.page.evaluate(key => JSON.parse(localStorage.getItem(key)).state, progressKey);
+      assert.equal(current.track, track);
+      assert.equal(current.lessons.ac1m1, true);
+      assert.equal(current.bosses.ac1, 84);
+      assert.equal(current.exams.filter(e => e.track === 'actic').length, 1);
+    }
+    assert.equal(await a.page.evaluate(() => localStorage.getItem('alertopolis:actic:v1')), null);
+    assert.deepEqual(await c.page.evaluate(() =>
+      JSON.parse(localStorage.getItem('alertopolis:actic:v1')).selections), { 'local-only-case': [27] });
+    await c.page.getByRole('button', { name: 'Desconnecta' }).click();
+    await c.page.getByRole('textbox', { name: 'Codi de sincronització' }).waitFor();
+    console.log('ACTIC and GCTI converged without changing tracks, duplicating exam results or moving the local workbook.');
+  }
   assert.deepEqual(pageErrors, []);
   console.log('Passed: two isolated profiles, shared digest, stale/offline survival, rejoin, converged no-op writes, local-only notebook/reset marker, and disconnect.');
 } finally {

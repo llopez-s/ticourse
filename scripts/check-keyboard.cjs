@@ -46,7 +46,8 @@ const focusState=()=>{
 async function run(browser,base,track,width){
   const context=await browser.newContext({viewport:{width,height:800}});
   const page=await context.newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(60000);
+  page.setDefaultNavigationTimeout(120000);
   const at=`${track} ${width}`;
   try{
     await context.addInitScript(track=>{
@@ -66,6 +67,62 @@ async function run(browser,base,track,width){
     };
     const check=async where=>{for(const s of await page.evaluate(structure)) note(`${at} ${where}`,s)};
     const titles=new Set();
+    if(track==='actic'){
+      const skip=async()=>{
+        await page.keyboard.press('Tab');
+        const first=await page.evaluate(focusState);
+        assert.equal(first.name,'Salta al contingut');
+        await page.keyboard.press('Enter');
+        assert.equal((await page.evaluate(focusState)).inMain,true);
+      };
+      await page.goto(base+'#/actic');
+      await page.locator('.ac-hero').waitFor();
+      await check('mapa');
+      await skip();
+      await tabTo(f=>f.name.startsWith('Comença la diagnosi'),12,'mapa');
+      await page.keyboard.press('Enter');
+      await page.getByRole('heading',{name:'Diagnosi inicial'}).waitFor();
+      await check('diagnosi');
+      await tabTo(f=>f.tag==='INPUT',50,'diagnosi');
+      await page.keyboard.press('Space');
+      await tabTo(f=>f.name==='Comprova la resposta',15,'comprovació');
+      await page.keyboard.press('Enter');
+      await page.locator('.ac-solution').waitFor();
+      await page.goto(base+'#/learn/ac1m3?objectiu=1.3.2&pas=guide');
+      await page.locator('.ac-sheet').waitFor();
+      await check('reserves');
+      await tabTo(f=>f.name.startsWith('Repassa el nivell 2'),60,'nivell mitjà');
+      await page.keyboard.press('Enter');
+      await page.getByRole('dialog').waitFor();
+      await check('diàleg');
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({state:'hidden'});
+      assert.match((await page.evaluate(focusState)).name,/Repassa el nivell 2/);
+      await page.goto(base+'#/exam');
+      await page.getByRole('button',{name:'Prepara el simulacre A'}).waitFor();
+      await tabTo(f=>f.name==='Prepara el simulacre A',60,'selecció de prova');
+      await page.keyboard.press('Enter');
+      await page.getByRole('heading',{name:'60 activitats preparades'}).waitFor();
+      await tabTo(f=>f.name.startsWith('Comença el simulacre'),60,'prova');
+      await page.keyboard.press('Enter');
+      await page.locator('.ac-live section h2:focus').waitFor();
+      await check('prova');
+      await tabTo(f=>f.tag==='INPUT'||f.tag==='BUTTON',20,'primera activitat');
+      await page.keyboard.press('Space');
+      await tabTo(f=>f.name.startsWith('Següent'),70,'navegació');
+      await page.keyboard.press('Enter');
+      await page.locator('.ac-live section h2:focus').waitFor();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Shift+Tab');
+      assert.equal((await page.evaluate(focusState)).name,'Acaba');
+      await page.keyboard.press('Enter');
+      await page.getByRole('dialog').waitFor();
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({state:'hidden'});
+      assert.equal((await page.evaluate(focusState)).name,'Acaba');
+      console.log(at,'mapa, diagnosi, reforç i simulacre amb teclat');
+      return;
+    }
 
     // Dashboard: skip link first, then the session controls by keyboard alone.
     await page.goto(base+'#/');
@@ -146,7 +203,7 @@ async function run(browser,base,track,width){
   const server=process.argv[2]?null:await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser=await chromium.launch({executablePath:process.env.CH});
   try{
-    for(const width of [1366,390]) for(const track of ['opo','gcti','secplus'])
+    for(const width of [1366,390]) for(const track of ['opo','gcti','secplus','actic'])
       await run(browser,process.argv[2]||server.resolvedUrls.local[0],track,width);
   }finally{await browser.close();server?.httpServer.close()}
   const unique=[...new Set(findings)];

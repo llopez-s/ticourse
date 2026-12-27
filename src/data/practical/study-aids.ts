@@ -47,6 +47,7 @@ export const PRACTICAL_CARDS: Record<TrackId, Flashcard[]> = {
     { id: 'fc-p28', sectionId: 's3', front: 'MISP IDS flag, warninglists and correlation', back: 'to_ids: intended for detection exports, not a confidence score. Warninglist hit: review the value (private range, public DNS…), not proof. Correlation: shared values are a lead, not common ownership.' },
   ],
   opo: [],
+  actic: [],
 };
 
 export const PRACTICAL_GLOSSARY: Record<TrackId, GlossaryEntry[]> = {
@@ -94,4 +95,5 @@ export const PRACTICAL_GLOSSARY: Record<TrackId, GlossaryEntry[]> = {
     { sectionId: 's5', term: 'Indicator of attack / IoA (complementario)', def: 'Indicador de comportamiento (relaciones entre procesos, líneas de comando, patrones de acceso) que sigue siendo útil aunque el atacante cambie de infraestructura, a diferencia de muchos IOCs.' },
   ],
   opo: [],
+  actic: [],
 };

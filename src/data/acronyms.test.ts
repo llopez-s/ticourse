@@ -14,6 +14,7 @@ import type { TrackId } from '../lib/types';
  * su propio test: `secplus/acronyms/official.test.ts`.
  */
 const ACRONYMS: Record<TrackId, string> = {
+  actic: 'IA CSV API 3D ACTIC',
   gcti: `API APT ASCII ASN AV BIA CA CAD CDN CERT CIA CISO CN CoA CRL CSIRT CSV CT CTI CTL CVE
     CVSS DGA DLP EDR FN FP GEOINT GRU HR HTTPS IANA IDS INT IP IR ISAO IT JSON KAC KPI LNK MASINT MD5
     MFA MISP MSP MSS MX MZ NDA NS NTP OCSP OPSEC OS OT PDF PE PLA RAT SAN SaaS SHA-1 SHA-256 SIEM SLA SMB

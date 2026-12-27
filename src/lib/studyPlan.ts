@@ -249,7 +249,7 @@ export function readPlanPrefs(store: Pick<Storage, 'getItem'> | null = safeStora
     const d = JSON.parse(raw);
     if (d?.v !== 1 || !PLAN_MINUTES.includes(d.minutes)) return DEFAULT_PREFS;
     const prep: Record<string, boolean> = {};
-    for (const track of ['gcti', 'secplus', 'opo']) if (d.prep?.[track] === true) prep[track] = true;
+    for (const track of ['gcti', 'secplus', 'opo', 'actic']) if (d.prep?.[track] === true) prep[track] = true;
     return { minutes: d.minutes, prep };
   } catch {
     return DEFAULT_PREFS;

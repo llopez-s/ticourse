@@ -3,7 +3,7 @@
 export type Conf = 'low' | 'med' | 'high';
 export type Grade = 0 | 3 | 4 | 5; // Again / Hard / Good / Easy
 
-export type TrackId = 'gcti' | 'secplus' | 'opo';
+export type TrackId = 'gcti' | 'secplus' | 'opo' | 'actic';
 
 export type Domain =
   // GCTI
@@ -24,7 +24,13 @@ export type Domain =
   | 'Servicios de red'
   | 'Balanceo y alta disponibilidad'
   | 'Infraestructuras de comunicaciones'
-  | 'Identidad corporativa';
+  | 'Identidad corporativa'
+  // ACTIC nivell 3
+  | 'Informació i dades'
+  | 'Comunicació i col·laboració'
+  | 'Creació i fabricació digital'
+  | 'Seguretat, benestar i civisme'
+  | 'Autonomia i resolució de problemes';
 
 export interface Question {
   id: string;

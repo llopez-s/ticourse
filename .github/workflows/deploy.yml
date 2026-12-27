@@ -21,12 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Keep the site inputs plus the two video files used by the build and tests.
+          # Include the ACTIC coverage matrix and the two video files used by the build and tests.
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/*/
             /.github/
+            /docs/actic-cobertura.md
             /public/
             /scripts/
             /src/

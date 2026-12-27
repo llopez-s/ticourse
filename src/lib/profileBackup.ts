@@ -3,28 +3,10 @@ import { TRACK_IDS } from '../data/trackIds';
 import { initialState, PROGRESS_VERSION } from './progressSnapshot';
 import type { ProgressSnapshot } from './types';
 
+import { text, count, flag, list, map, shape, range, day, stamp, type Check } from './backupSchema';
+import { ACTIC_KEY, validClosedBook, type ActicBook } from './actic/book';
 export const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
-type Check = (value: unknown) => boolean;
-const object = (v: unknown): v is Record<string, unknown> =>
-  v !== null && typeof v === 'object' && !Array.isArray(v);
-const text: Check = (v) => typeof v === 'string' && v.length > 0 && v.length <= 256;
-const day: Check = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
-  && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
-const stamp: Check = (v) => typeof v === 'string' && v.length <= 40 && Number.isFinite(Date.parse(v));
-const range = (min: number, max: number): Check =>
-  (v) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
-const count: Check = (v) => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
-const flag: Check = (v) => typeof v === 'boolean';
 const track: Check = (v) => TRACK_IDS.some((id) => id === v);
-const list = (check: Check): Check => (v) => Array.isArray(v) && v.length <= 25000 && v.every(check);
-const map = (check: Check, key: Check = text): Check => (v) => object(v)
-  && Object.keys(v).length <= 25000
-  && Object.entries(v).every(([k, entry]) => key(k) && !Object.hasOwn(Object.prototype, k) && k !== 'prototype' && check(entry));
-const shape = (required: Record<string, Check>, optional: Record<string, Check> = {}): Check =>
-  (v) => object(v)
-    && Object.entries(required).every(([key, check]) => Object.hasOwn(v, key) && check(v[key]))
-    && Object.entries(v).every(([key, entry]) =>
-      Object.hasOwn(required, key) || (Object.hasOwn(optional, key) && optional[key](entry)));
 const numbers = (keys: string[]) => Object.fromEntries(keys.map((key) => [key, count]));
 const pc = range(0, 100);
 const breakdown = (v: unknown) => shape({ n: count, c: count })(v)
@@ -51,7 +33,7 @@ const valid = shape({
     xpEarned: range(0, Number.MAX_SAFE_INTEGER), date: day, questsAwarded: list(text),
   }),
 });
-const envelope = shape({ version: (v) => v === PROGRESS_VERSION, state: valid });
+const envelope = shape({ version: (v) => v === PROGRESS_VERSION, state: valid }, { actic: validClosedBook });
 
 /** Validate explicit downloads without changing the existing local or cloud readers. */
 export function readProfileBackup(raw: string): ProgressSnapshot {
@@ -67,7 +49,7 @@ export function readProfileBackup(raw: string): ProgressSnapshot {
 
 /** Preserve every existing profile, even a damaged or apparently empty save. */
 export function saveProfileBackup(
-  storage: Pick<Storage, 'getItem' | 'setItem'>,
+  storage: Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>,
   current: ProgressSnapshot & { resetGeneration: number },
   disconnected: boolean,
   raw: string,
@@ -77,10 +59,17 @@ export function saveProfileBackup(
   const empty = baseline;
   if (!disconnected || resetGeneration !== 0
     || JSON.stringify({ ...currentProgress, track: empty.track, day: { ...currentProgress.day, date: empty.day.date } }) !== JSON.stringify(empty)
-    || [PROFILE_STORAGE_KEY, PROFILE_RESET_STORAGE_KEY, SYNC_STORAGE_KEY].some((key) => storage.getItem(key) !== null)) {
+    || [PROFILE_STORAGE_KEY, PROFILE_RESET_STORAGE_KEY, SYNC_STORAGE_KEY, ACTIC_KEY].some((key) => storage.getItem(key) !== null)) {
     throw new Error('not-fresh');
   }
-  storage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
-    version: PROGRESS_VERSION, state: { ...snapshot, resetGeneration: 0 },
-  }));
+  const { actic } = JSON.parse(raw) as { actic?: ActicBook };
+  if (actic) storage.setItem(ACTIC_KEY, JSON.stringify({ ...actic, generation: 0 }));
+  try {
+    storage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+      version: PROGRESS_VERSION, state: { ...snapshot, resetGeneration: 0 },
+    }));
+  } catch (error) {
+    if (actic) storage.removeItem?.(ACTIC_KEY);
+    throw error;
+  }
 }

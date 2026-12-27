@@ -257,7 +257,7 @@ describe('lesson videos', () => {
   const loadFs = async (): Promise<Fs> => import(/* @vite-ignore */ ['node', 'fs'].join(':'));
   const publicFile = (path: string) => new URL(`../../public/${path}`, import.meta.url);
 
-  // Every t:'video' block of both tracks, with the lesson that embeds it.
+  // Every t:'video' block from all tracks, with the lesson that embeds it.
   const allVideos = ALL_MODULES.flatMap((m) =>
     m.blocks.flatMap((b) => (b.t === 'video' ? [{ module: m.id, block: b }] : [])),
   );
@@ -606,9 +606,12 @@ describe('lesson videos', () => {
     }
   });
 
-  it('every YouTube video block has a valid id and its poster and transcript in public/', async () => {
-    const fs = await loadFs();
-    for (const { module, block } of youtubeVideos) {
+  // Report slow or missing local resources by lesson. The timeout applies to
+  // a single block, independently of the size of the growing course catalog.
+  it.each(youtubeVideos)(
+    'YouTube block in $module ($block.youtube) has a valid id, poster and transcript in public/',
+    async ({ module, block }) => {
+      const fs = await loadFs();
       expect(isYouTubeId(block.youtube), `${module}: ${block.youtube}`).toBe(true);
       for (const [path, ext] of [[block.poster, /\.(png|jpe?g|webp)$/], [block.transcript, /\.txt$/]] as const) {
         expect(path, module).toMatch(ext);
@@ -616,8 +619,8 @@ describe('lesson videos', () => {
         expect(fs.existsSync(publicFile(path)), `${module}: ${path}`).toBe(true);
       }
       expect(fs.readFileSync(publicFile(block.transcript), 'utf8').length, block.transcript).toBeGreaterThan(200);
-    }
-  });
+    },
+  );
 
   it('no two video blocks share an asset', () => {
     const paths = [
