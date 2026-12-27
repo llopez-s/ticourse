@@ -2,6 +2,16 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op2m5",
+    "block": {
+      "t": "video",
+      "title": "VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión",
+      "youtube": "i0nUK2rw9Y4",
+      "poster": "videos/capa2-sara-arcedo-poster.png",
+      "transcript": "videos/capa2-sara-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "op5m1",
     "block": {
       "t": "video",

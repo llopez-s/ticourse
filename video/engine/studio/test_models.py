@@ -18,6 +18,8 @@ PORCELANA = (
     "tablon", "archivador", "carpeta", "bosque", "carnes", "bloques", "comarcal", "gemelos", "talonarios", "cinco",
     "sala", "toma", "telefonillo", "consulta", "aduana", "carriles", "estaciones", "impresora", "armario", "prestamo", "tablero", "relojes",
     "quiosco", "mostrador", "cajonera", "canaleta", "cafeteria", "puertas", "impostor", "mando", "silueta", "portero", "tele", "hilo", "bitacora",
+    "traslado", "alfombra", "antiguo", "puente", "conmutador", "megafonia", "telegrafo", "plaza", "boletin", "peticion", "calle", "esclusa", "salon", "vitrina",
+    "formulario",
 )
 
 

@@ -59,7 +59,7 @@
 
 - Sin erratas en la lección. Faltan en ella y en el dosier dos pasos prácticos de la NTI: la comunicación de la solicitud al
   Centro de Soporte (§II.4.3) y el acuerdo previo para usar un servicio (§IV.3.1). La pregunta 4 depende del segundo.
-  Es el hueco **L1** de la revisión (`les` y `dosier` §14). Texto propuesto, sin aplicar:
+  Es el hueco **L1** de la revisión (`les` y `dosier` §14). Aplicado el 27-12-2026 en op2m5, contrastado con el BOE. Texto propuesto:
 
   > Estar conectado permite **solicitar** cualquier servicio del catálogo (NTI §IV.1), no usarlo sin más. Para los servicios de
   > negocio y los comunes de administración electrónica hacen falta un **acuerdo previo** entre la administración que lo presta

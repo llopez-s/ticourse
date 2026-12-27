@@ -1,0 +1,497 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.867
+Un ayuntamiento abre
+su segundo centro de datos.
+
+00:00:03.867 --> 00:00:05.867
+Tiene que mudar allí un servidor,
+
+00:00:05.867 --> 00:00:09.233
+y además necesita consultar
+datos de otra administración.
+
+00:00:09.400 --> 00:00:14.433
+Son dos encargos, y cada uno pide
+unir redes de una forma distinta.
+
+00:00:14.433 --> 00:00:19.833
+Vas a ver cuándo compartir la red local
+entre dos centros y qué riesgo trae.
+
+00:00:19.833 --> 00:00:22.933
+Y después, cómo se entra en la Red SARA.
+
+00:00:24.133 --> 00:00:26.567
+Empezamos por el servidor.
+
+00:00:26.567 --> 00:00:30.167
+Lo más sencillo es que cada
+centro tenga su propia red,
+
+00:00:30.167 --> 00:00:33.667
+y que el operador lleve
+los paquetes de una a otra.
+
+00:00:33.667 --> 00:00:36.200
+Eso es una VPN de capa tres.
+
+00:00:36.500 --> 00:00:40.967
+Al mudarse, el servidor recibe
+una dirección del centro nuevo.
+
+00:00:40.967 --> 00:00:45.600
+Se cambia en el DNS, y quien lo busca
+por su nombre lo encuentra allí.
+
+00:00:45.900 --> 00:00:47.433
+Aquí hay una pega.
+
+00:00:47.433 --> 00:00:51.400
+Un programa antiguo lleva la dirección
+del servidor escrita dentro,
+
+00:00:51.400 --> 00:00:53.000
+y ya nadie puede cambiarla.
+
+00:00:53.300 --> 00:00:56.400
+El servidor tiene
+que conservar su dirección,
+
+00:00:56.400 --> 00:00:59.900
+aunque el resto de su red
+se quede donde está.
+
+00:00:59.900 --> 00:01:04.800
+Para eso, los dos centros han
+de compartir la misma red local.
+
+00:01:04.800 --> 00:01:07.200
+Es lo que da una VPN de capa dos.
+
+00:01:07.500 --> 00:01:12.367
+Con ella, el servidor se muda
+y sigue en su red de siempre,
+
+00:01:12.367 --> 00:01:14.933
+como si no se hubiera movido del edificio.
+
+00:01:15.233 --> 00:01:18.233
+Lo que no se muda es la puerta de enlace,
+
+00:01:18.233 --> 00:01:22.367
+el encaminador por el que esa
+red sale hacia las demás.
+
+00:01:22.367 --> 00:01:25.767
+Solo hay una, y sigue en el centro viejo.
+
+00:01:26.967 --> 00:01:30.033
+El servidor ya está en el centro nuevo.
+
+00:01:30.033 --> 00:01:34.733
+En ese mismo edificio hay
+un puesto, pero de otra red.
+
+00:01:34.733 --> 00:01:37.233
+¿Por dónde va lo que el servidor le envía?
+
+00:01:42.500 --> 00:01:45.167
+Va al centro viejo y vuelve.
+
+00:01:45.167 --> 00:01:50.567
+Para llegar a otra red tiene que pasar
+por la puerta de enlace, y está allí.
+
+00:01:50.967 --> 00:01:53.367
+Compartir edificio no basta.
+
+00:01:53.367 --> 00:01:58.400
+Y si se corta la línea entre los centros,
+los dos equipos dejan de verse.
+
+00:01:58.400 --> 00:02:02.300
+Al extender una red, mira dónde
+se queda su puerta de enlace.
+
+00:02:04.800 --> 00:02:09.267
+¿Cómo consigue el operador que dos
+centros parezcan una sola red local?
+
+00:02:09.267 --> 00:02:11.933
+Una forma es VPLS.
+
+00:02:11.933 --> 00:02:14.767
+Toda su red se comporta
+como un conmutador.
+
+00:02:15.067 --> 00:02:19.367
+Aprende igual que él. Cuando
+un equipo envía algo,
+
+00:02:19.367 --> 00:02:24.433
+apunta de qué centro viene y su dirección
+MAC, la de su tarjeta de red.
+
+00:02:24.433 --> 00:02:29.333
+Y si no sabe dónde está el destino,
+lo envía a todos los demás centros.
+
+00:02:29.633 --> 00:02:34.100
+Además, hay mensajes que van
+para todos, las difusiones.
+
+00:02:34.100 --> 00:02:37.733
+Es como poner la misma
+megafonía en los dos edificios.
+
+00:02:37.733 --> 00:02:40.233
+Lo que se avisa en uno suena en el otro.
+
+00:02:40.533 --> 00:02:42.400
+Y las averías también.
+
+00:02:42.400 --> 00:02:48.267
+Si alguien conecta mal un cable y forma un
+bucle, los avisos dan vueltas sin parar.
+
+00:02:48.267 --> 00:02:50.433
+El ruido llega a los dos centros.
+
+00:02:50.733 --> 00:02:53.633
+La otra forma es EVPN.
+
+00:02:53.633 --> 00:02:56.300
+Los equipos del operador
+se cuentan por BGP
+
+00:02:56.300 --> 00:02:59.600
+qué direcciones MAC tiene
+cada uno en su lado.
+
+00:02:59.600 --> 00:03:03.133
+Así las conocen antes de que llegue
+tráfico del otro centro.
+
+00:03:03.333 --> 00:03:08.200
+Con EVPN, un centro puede conectarse
+a dos equipos del operador,
+
+00:03:08.200 --> 00:03:10.300
+y trabajan los dos a la vez.
+
+00:03:10.300 --> 00:03:12.500
+Eso da margen si uno se avería.
+
+00:03:12.800 --> 00:03:15.533
+Pero la megafonía sigue siendo común.
+
+00:03:15.533 --> 00:03:21.033
+Si compartes red solo por aquel programa
+antiguo, busca con qué sustituirlo.
+
+00:03:21.033 --> 00:03:24.000
+Y pon fecha para volver
+a separar los dos centros.
+
+00:03:25.133 --> 00:03:27.033
+Segundo encargo.
+
+00:03:27.033 --> 00:03:31.067
+Para un trámite hace falta un dato
+que ya tiene un ministerio.
+
+00:03:31.067 --> 00:03:35.767
+La idea es consultarlo, en vez de pedirle
+otro papel a quien hace el trámite.
+
+00:03:36.067 --> 00:03:39.500
+La red entre los dos
+centros no sirve para esto,
+
+00:03:39.500 --> 00:03:42.300
+porque solo une
+lo que es del ayuntamiento.
+
+00:03:42.600 --> 00:03:46.767
+Para hablar unas administraciones
+con otras está la Red SARA.
+
+00:03:46.767 --> 00:03:50.000
+Conecta las redes
+de las administraciones españolas,
+
+00:03:50.000 --> 00:03:52.667
+y también llega
+a las instituciones europeas.
+
+00:03:52.833 --> 00:03:54.533
+¿Dónde está escrito?
+
+00:03:54.533 --> 00:03:58.500
+En el artículo trece del Esquema
+Nacional de Interoperabilidad,
+
+00:03:58.500 --> 00:04:01.300
+el Real Decreto cuatro de dos mil diez.
+
+00:04:01.300 --> 00:04:03.700
+Dice que se use de forma preferente.
+
+00:04:04.000 --> 00:04:09.233
+Si copias de un informe viejo, puede
+que cite la Ley once de dos mil siete.
+
+00:04:09.233 --> 00:04:12.067
+Cámbialo, porque esa ley está derogada.
+
+00:04:13.267 --> 00:04:16.033
+La conexión, ¿a quién se le pide?
+
+00:04:16.033 --> 00:04:20.367
+Parece cosa del operador,
+y seguramente ponga la línea.
+
+00:04:20.367 --> 00:04:22.333
+Pero no es quien te da acceso.
+
+00:04:22.633 --> 00:04:26.133
+Un ayuntamiento entra a través
+de su comunidad autónoma,
+
+00:04:26.133 --> 00:04:30.367
+que es proveedora de acceso,
+igual que los ministerios.
+
+00:04:30.367 --> 00:04:33.467
+A ella se dirige la solicitud,
+y se comunica también
+
+00:04:33.467 --> 00:04:35.500
+al soporte de la propia Red SARA.
+
+00:04:35.800 --> 00:04:37.333
+Cómo llega el ayuntamiento
+
+00:04:37.333 --> 00:04:41.300
+hasta allí depende de lo que tenga
+montado la comunidad.
+
+00:04:41.300 --> 00:04:43.733
+Así que pregunta qué línea pide,
+
+00:04:43.733 --> 00:04:47.400
+qué equipo hay que poner
+y a quién se llama si falla.
+
+00:04:47.700 --> 00:04:51.433
+¿Y el Consorcio de Arcedo,
+el de los otros vídeos?
+
+00:04:51.433 --> 00:04:55.000
+Si se tratara como entidad
+local, haría lo mismo.
+
+00:04:55.000 --> 00:04:56.867
+Se lo pediría a su comunidad.
+
+00:04:58.067 --> 00:05:02.833
+Antes de conectarse,
+alguien repasa las direcciones.
+
+00:05:02.833 --> 00:05:06.867
+El ayuntamiento y otro organismo
+usan por dentro las mismas.
+
+00:05:06.867 --> 00:05:11.733
+Van a tener que hablarse, y nadie
+traduce direcciones por el camino.
+
+00:05:11.733 --> 00:05:13.467
+¿Se pueden quedar como están?
+
+00:05:18.667 --> 00:05:23.100
+No. Hay un plan de direcciones
+común para la Administración,
+
+00:05:23.100 --> 00:05:25.300
+y sirve justo para que no se repitan.
+
+00:05:25.700 --> 00:05:29.400
+Que sean privadas quiere
+decir que no van por Internet.
+
+00:05:29.400 --> 00:05:31.733
+Pero aquí los dos comparten red,
+
+00:05:31.733 --> 00:05:35.967
+y una dirección repetida no
+dice a cuál de los dos vas.
+
+00:05:35.967 --> 00:05:38.867
+Revisa las tuyas antes
+de pedir la conexión.
+
+00:05:41.367 --> 00:05:46.700
+La comunidad tiene su propia entrada
+a la Red SARA, el área de conexión.
+
+00:05:46.700 --> 00:05:50.167
+Es una zona protegida entre dos barreras.
+
+00:05:50.167 --> 00:05:54.533
+Una da a la Red SARA, y la otra,
+a la red de la comunidad.
+
+00:05:54.833 --> 00:06:00.300
+De esa entrada a las demás de la Red SARA,
+todo va en túneles cifrados.
+
+00:06:00.300 --> 00:06:03.300
+Y eso aunque la línea sea de un operador.
+
+00:06:03.600 --> 00:06:07.033
+Un tiempo después, la comunidad avisa.
+
+00:06:07.033 --> 00:06:09.967
+La conexión del ayuntamiento está activa.
+
+00:06:09.967 --> 00:06:13.533
+Falta comprobarlo, y sirve
+el portal de la Red SARA,
+
+00:06:13.533 --> 00:06:15.900
+una web con su catálogo de servicios.
+
+00:06:17.100 --> 00:06:21.967
+Esa noche, un técnico intenta abrir
+desde su casa el portal de la Red SARA.
+
+00:06:21.967 --> 00:06:26.700
+No está en la VPN del ayuntamiento,
+y la página no carga.
+
+00:06:26.700 --> 00:06:28.100
+¿Qué puede concluir?
+
+00:06:33.333 --> 00:06:38.367
+Nada, porque ese portal solo
+se abre desde dentro de la Red SARA.
+
+00:06:38.367 --> 00:06:39.967
+Y su casa está fuera.
+
+00:06:40.367 --> 00:06:43.800
+Dar la conexión por caída
+sería precipitado.
+
+00:06:43.800 --> 00:06:46.233
+Desde allí tampoco se abriría funcionando
+
+00:06:46.233 --> 00:06:50.167
+todo. Hay que repetir la prueba
+desde un puesto del ayuntamiento.
+
+00:06:52.667 --> 00:06:55.800
+Por la mañana,
+desde un puesto del ayuntamiento,
+
+00:06:55.800 --> 00:06:57.933
+el portal se abre a la primera.
+
+00:06:57.933 --> 00:06:59.333
+La conexión funciona.
+
+00:06:59.600 --> 00:07:04.900
+Allí está el catálogo, con los servicios
+que unas administraciones prestan a otras.
+
+00:07:04.900 --> 00:07:08.400
+Cualquier organismo conectado
+puede pedir el que necesite.
+
+00:07:08.700 --> 00:07:13.100
+Y aparece la consulta que hacía
+falta, la del ministerio.
+
+00:07:13.100 --> 00:07:15.867
+Es buen momento para apuntar
+los datos técnicos
+
+00:07:15.867 --> 00:07:18.600
+y a quién se llama si deja de responder.
+
+00:07:19.800 --> 00:07:23.167
+Hay conexión, y la consulta
+está en el catálogo.
+
+00:07:23.167 --> 00:07:25.467
+Parece que solo queda usarla.
+
+00:07:25.467 --> 00:07:26.967
+¿O falta algo antes?
+
+00:07:32.233 --> 00:07:34.600
+La norma de conexión pide un acuerdo
+
+00:07:34.600 --> 00:07:37.433
+previo con el ministerio
+que presta el servicio.
+
+00:07:37.433 --> 00:07:41.033
+Y hay que comunicarlo
+al soporte de la red.
+
+00:07:41.433 --> 00:07:45.367
+Estar conectado te permite
+pedirlo, no usarlo sin más.
+
+00:07:45.367 --> 00:07:47.033
+Tienes el camino, y te falta
+
+00:07:47.033 --> 00:07:51.700
+el permiso. Ese acuerdo se puede ir
+hablando mientras se tramita la conexión.
+
+00:07:54.200 --> 00:07:56.033
+Encargos resueltos.
+
+00:07:56.033 --> 00:08:00.700
+El servidor se mudó con su dirección,
+porque un programa no dejaba otra salida.
+
+00:08:00.867 --> 00:08:03.433
+Mientras los dos centros compartan red,
+
+00:08:03.433 --> 00:08:06.433
+compartirán también
+las difusiones y los bucles.
+
+00:08:06.433 --> 00:08:08.933
+Y la puerta de enlace sigue en el viejo.
+
+00:08:09.233 --> 00:08:12.800
+La conexión a la Red SARA
+se pidió a la comunidad autónoma,
+
+00:08:12.800 --> 00:08:15.700
+con las direcciones ya revisadas.
+
+00:08:15.700 --> 00:08:18.400
+Y la consulta se acordó con el ministerio.
+
+00:08:18.700 --> 00:08:22.200
+Antes de pedir nada,
+ten claro qué quieres unir,
+
+00:08:22.200 --> 00:08:25.400
+dos centros tuyos o dos administraciones.
+
+00:08:25.400 --> 00:08:30.167
+Cambia la red, y cambia a quién se la
+pides. En la lección están las normas
+
+00:08:30.167 --> 00:08:34.033
+con su número, y el cuestionario
+para comprobar lo que recuerdas.
+

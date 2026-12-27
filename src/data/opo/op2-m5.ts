@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'capa2-sara-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP2M5 — Conectividad entre centros: VPN de capa 3 sobre MPLS (RFC 4364),
@@ -282,7 +285,7 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       t: 'list',
       items: [
         '**Punto de presencia** (§II.1): la sede que tiene conexión directa con la Red SARA, sin organización intermedia. Los hay de varios tipos: los Proveedores de Acceso, el CPD de SARA, la red sTESTA, centros externos de monitorización, prestadores de servicios de certificación y otros.',
-        '**Proveedor de Acceso a la Red SARA** (**PAS**, §II.3): tiene un área de conexión en sus dependencias y da acceso a sus unidades y organismos dependientes; en el caso de las comunidades autónomas, también a las **administraciones locales de su territorio**. Son PAS los ministerios, las comunidades y ciudades autónomas y los órganos constitucionales. Todo órgano usuario final entra a través de un PAS y le pide a él la conexión (§II.4).',
+        '**Proveedor de Acceso a la Red SARA** (**PAS**, §II.3): tiene un área de conexión en sus dependencias y da acceso a sus unidades y organismos dependientes; en el caso de las comunidades autónomas, también a las **administraciones locales de su territorio**. Son PAS los ministerios, las comunidades y ciudades autónomas y los órganos constitucionales. Todo órgano usuario final entra a través de un PAS y le pide a él la conexión; la solicitud se comunica además al **Centro de Soporte de la Red SARA** (§II.4).',
         '**Área de conexión** (§III.1): el **punto único de conexión** con las demás administraciones y con sTESTA. Tiene estructura de DMZ, entre un subsistema de seguridad **externo** y otro **interno**, y alberga los servicios básicos de DNS, correo, NTP, proxy y proxy inverso. El subsistema externo levanta una VPN con las demás sedes, de modo que todo el tráfico que pasa por el operador va **cifrado en túneles**.',
       ],
     },
@@ -291,6 +294,12 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       kind: 'example',
       title: 'El Consorcio de Arcedo y la Red SARA',
       md: 'El canon **no dice** que el Consorcio esté conectado a la Red SARA, ni con qué equipos. Lo que sí se puede decir es lo que prevé la norma: las entidades locales no tienen PAS propio, quedan asignadas al **PAS de su comunidad autónoma** (NTI §II.3). Si el Consorcio se tratara como entidad local a estos efectos, llegaría a la Red SARA a través del PAS de su comunidad autónoma, pidiéndole a ella la conexión (§II.4), y no directamente ni a través de su operador MPLS; el canon no fija ni ese encaje ni la conexión. La ficha del Portal de Administración Electrónica no lo explica: sale de la NTI. Y no hay que confundir las dos redes: la WAN MPLS une las sedes **del Consorcio**; la Red SARA une **administraciones distintas**.',
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Estar conectado no basta para usar un servicio',
+      md: 'Una organización conectada puede **solicitar** cualquiera de los servicios de la Red SARA (NTI §IV.1), pero no usarlos sin más. Para los servicios verticales o de negocio y los comunes de administración electrónica, la norma pide un **acuerdo previo** entre la administración que presta el servicio y la que lo recibe, **comunicarlo al Centro de Soporte de la Red SARA** y, si procede, cumplir las condiciones de la plataforma de intermediación de datos (§IV.3.1). El prestador puede añadir condiciones propias.',
     },
     { t: 'h', text: 'Qué norma citar y en qué estado está' },
     {
@@ -332,6 +341,21 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       kind: 'exam',
       title: 'Lo que se confunde a menudo',
       md: '**CE** del cliente, **PE** y **P** del operador; el **P no sabe nada** de las VPN (RFC 4364 §1.5). La VPN de la 4364 **no es una superposición** (§1.2); la SD-WAN sí. **RD**: 8 bytes (Type 2 + Value 6), forma la dirección **VPN-IPv4** de 12 bytes y **solo** hace únicos los prefijos. **Route Target**: comunidad extendida; **Import** y **Export Targets** deciden qué entra en cada VRF. Etiqueta **interior** = VPN, la asigna el PE de salida; **exterior** = túnel. PE-CE: estáticas, RIP, OSPF (PE como área 0) o **eBGP**. **VPLS**: 4761 con BGP, 4762 con LDP y *split horizon*; aprende MAC en el plano de datos. **EVPN** (7432): MAC por el plano de control, **ESI de 10 octetos**, Single-Active / All-Active, rutas de tipo **1 a 4**, **familia de direcciones 25 / subfamilia 70**. **Red SARA**: art. 13 del **Real Decreto 4/2010** (ENI) y **NTI de 2011**; las entidades locales entran por el **PAS de su comunidad autónoma** (NTI §II.3); **10 Gbps** ministerios / **100 Mbps** comunidades autónomas, según el Portal de Administración Electrónica. El BOE dice **sTESTA**; la Comisión, **TESTA** y su nueva generación.',
+    },
+    {
+      t: 'video',
+      title: 'VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión',
+      youtube: 'i0nUK2rw9Y4',
+      poster: 'videos/capa2-sara-arcedo-poster.png',
+      transcript: 'videos/capa2-sara-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op2m5?video=capa2-sara-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [
