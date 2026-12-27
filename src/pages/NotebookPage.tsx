@@ -4,7 +4,7 @@ import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, matches, notebook, revealQuestions, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
+import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, matches, notebook, revealQuestions, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
 import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
@@ -94,6 +94,7 @@ function Notebook({ track, generation, questions }: {
   const [section, setSection] = useState('');
   const [lesson, setLesson] = useState('');
   const [params, setParams] = useSearchParams();
+  const planned = plannedReview(params);
   const [filter, setFilter] = useState(params.get('due') === '1' ? 'due' : 'pending');
   const [reading, setReading] = useState<string[]>([]);
   const typeFilter = useRef<HTMLSelectElement>(null);
@@ -126,7 +127,7 @@ function Notebook({ track, generation, questions }: {
     const el = chosen === undefined ? heading.current : feedback.current;
     el?.focus({ preventScroll: true });
     el?.scrollIntoView({ block: 'center' });
-  }, [session, index, chosen]);
+  }, [session, index, chosen, planned?.mode, planned?.limit]);
 
   const container = useRef<HTMLDivElement>(null);
   // A solution may stay open for days. Recheck only the answers actually in
@@ -182,6 +183,7 @@ function Notebook({ track, generation, questions }: {
   // Opening a solution postpones credit, but it must remain readable until closed.
   const available = filter === 'due' ? visible.filter(r => isReviewDue(r.m, now, today)) : visible;
   const queue = reviewQueue(available, now, today);
+  const shortQueue = planned ? plannedReviewQueue(rows, planned, now, today) : [];
   const currentMistake = (item: Row) => list?.find(m => m.id === item.q.id);
   const allSpaced = session.every(item => (currentMistake(item)?.schedule.reps ?? 0) >= 2);
   const firstMiss = session.find((item, i) => answers[i] !== item.q.answer);
@@ -276,6 +278,17 @@ function Notebook({ track, generation, questions }: {
       <p>El historial detallado empieza con esta versión en este navegador. Incluye quizzes de lección y exámenes comunes finalizados. El repaso no da XP ni cambia tus notas.</p>
       <p>Para confirmar un recuerdo, acierta en dos repasos espaciados. Espera la fecha indicada y deja al menos 24 horas desde tu último intento. Si vuelves a ver la solución, el plazo vuelve a empezar.</p>
       {list && list.length > rows.length && <p>Hay preguntas actualizadas o retiradas. Se omiten para evitar mostrar una corrección equivocada.</p>}
+      {planned ? <section aria-label="Tramo del plan de hoy" className="space-y-3 rounded-xl border border-cyan-700 p-4">
+        <h2 className="font-bold">Tramo del plan de hoy</h2>
+        <p>Hasta {planned.limit} {planned.limit === 1 ? 'pregunta' : 'preguntas'} · {planned.mode === 'due' ? 'repaso espaciado pendiente' : 'práctica sin repaso pendiente'}. Las demás quedan para otro rato.</p>
+        <p role="status">{shortQueue.length
+          ? shortQueue.length === 1 ? '1 pregunta disponible para este tramo.' : shortQueue.length + ' preguntas disponibles para este tramo.'
+          : 'Ya no hay preguntas disponibles para este tramo.'}</p>
+        {!paused && shortQueue.length > 0 && <button className={primary} onClick={() => start(shortQueue)}>
+          Repasar {shortQueue.length} {shortQueue.length === 1 ? 'pregunta' : 'preguntas'} del plan
+        </button>}
+        <Link to={planned.mode === 'due' ? '/errors?due=1' : '/errors'} className="block min-h-11 py-2 text-cyan-300 underline">Ver cuaderno completo</Link>
+      </section> : <>
       <div className="grid gap-3 md:grid-cols-3">
         <select aria-label="Sección" className="min-w-0 bg-slate-800 p-3" value={section} onChange={e => {setReading([]); setSection(e.target.value); setLesson('');}}>
           <option value="">Todas las secciones</option>
@@ -321,6 +334,7 @@ function Notebook({ track, generation, questions }: {
           <Solution row={r} chosen={r.m.chosen} />
         </details>
       </article>)}
+      </>}
       <Link to="/" className="block text-cyan-300 underline">Volver al panel</Link>
     </>}
   </div>;

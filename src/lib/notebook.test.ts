@@ -1,6 +1,6 @@
 import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { expect, it, vi, afterEach } from 'vitest';
-import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, matches, notebook, reveal, revealQuestions, recordMistakes, updateMistake } from './notebook';
+import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, matches, notebook, reveal, revealQuestions, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
 
 const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
@@ -70,6 +70,25 @@ it('prioritizes due recall and recurrent errors without reordering history', () 
   expect(isReviewDue(recent.m, 2*day, '2026-01-03')).toBe(false);
   expect(isReviewDue({...miss,schedule:{...miss.schedule,reps:2}}, 2*day, '2026-01-03')).toBe(false);
   expect(isReviewDue({...miss,schedule:{...miss.schedule,due:'2026-01-04'}}, 2*day, '2026-01-03')).toBe(false);
+});
+
+it('selects only the live promised notebook pool and count without changing review order', () => {
+  const day = 86400000;
+  const miss = updateMistake(undefined, q, 0, 0, '2026-01-01')!;
+  const recent = {m:{...miss,id:'recent',attempted:day+1,misses:4}};
+  const older = {m:{...miss,id:'older'}};
+  const repeated = {m:{...miss,id:'repeated',attempted:day,misses:2}};
+  const solved = {m:{...miss,id:'solved',schedule:{...miss.schedule,reps:2}}};
+  const rows = [recent,older,repeated,solved];
+  expect(plannedReviewQueue(rows, {mode:'due',limit:1},2*day,'2026-01-03')).toEqual([repeated]);
+  expect(plannedReviewQueue(rows, {mode:'due',limit:10},2*day,'2026-01-03')).toEqual([repeated,older]);
+  expect(plannedReviewQueue(rows, {mode:'practice',limit:3},2*day,'2026-01-03')).toEqual([recent]);
+  expect(plannedReviewQueue([recent], {mode:'due',limit:2},2*day,'2026-01-03')).toEqual([]);
+  expect(plannedReviewQueue([older], {mode:'practice',limit:2},2*day,'2026-01-03')).toEqual([]);
+  expect(rows).toEqual([recent,older,repeated,solved]);
+  for (const bad of ['', 'due=1', 'review=due&limit=0', 'review=due&limit=11', 'review=practice&limit=4',
+    'review=practice&limit=1.5', 'review=due&limit=2&limit=3', 'review=other&limit=1'])
+    expect(plannedReview(new URLSearchParams(bad))).toBeNull();
 });
 
 it('rejects stale answers and reveals even before the tab processes a reset event', () => {
