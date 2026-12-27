@@ -93,6 +93,16 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
   // A running clock beats everything else: nothing below can be recovered later.
   if (sig.examPaused && !skipped.has('exam-resume')) {
     const p = sig.examPaused;
+    if (p.minutesLeft <= 0 || p.answered >= p.total) {
+      const completed = p.answered >= p.total;
+      const why = completed
+        ? 'Confirmaste todas las respuestas: abre el examen para corregir y ver el resultado.'
+        : 'Se agotó el tiempo: abre el examen para corregir las respuestas guardadas y ver el resultado.';
+      return {
+        steps: [{ kind: 'exam-resume', minutes: 1, to: '/exam', title: 'Corregir y ver el resultado', why }],
+        minutes: 1, profile: 'paused-exam', summary: why,
+      };
+    }
     const minutes = Math.min(p.minutesLeft, budget);
     const step: PlanStep = {
       kind: 'exam-resume', minutes, to: '/exam',
@@ -131,7 +141,7 @@ export function buildPlan(sig: PlanSignals): StudyPlan {
   if (sig.cardsDue > 0 && !skipped.has('cards') && room()) {
     const share = one ? 1 : finished || sig.examPrep ? 0.3 : 0.2;
     const cap = longAbsence ? 15 : 40;
-    const n = Math.max(1, Math.min(sig.cardsDue, cap, Math.floor((budget * share) / CARD_MIN)));
+    const n = Math.max(1, Math.min(sig.cardsDue, cap, Math.floor(Math.min(budget * share, left) / CARD_MIN)));
     const more = sig.cardsDue - n;
     add({
       kind: 'cards', minutes: ceil(n * CARD_MIN), to: '/cards',
