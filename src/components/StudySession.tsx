@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  PLAN_MINUTES, buildPlan, readPlanPrefs, writePlanPrefs,
+  PLAN_MINUTES, buildPlan, pausedExamClock, readPlanPrefs, writePlanPrefs,
   type PlanKind, type PlanMinutes, type PlanSignals,
 } from '../lib/studyPlan';
 import type { TrackId } from '../lib/types';
-import { readExamDraft } from '../lib/examDraft';
+import { EXAM_DRAFT_PREFIX, readExamDraft } from '../lib/examDraft';
+
+function readClock(track: TrackId, generation: number) {
+  return pausedExamClock(track === 'secplus' ? null : readExamDraft(track), generation, Date.now());
+}
 
 /**
  * «Tengo diez minutos. ¿Qué estudio ahora?» Shows one action first, says why, and
@@ -23,12 +27,32 @@ export default function StudySession({ track, generation, signals, className = '
   const [skipped, setSkipped] = useState<PlanKind[]>([]);
   const examPrep = !!prefs.prep[track];
   // A timed exam paused in this browser (GCTI, Redes y ENS): its clock keeps running.
-  const examPaused = useMemo(() => {
-    const read = track === 'secplus' ? null : readExamDraft(track);
-    if (read?.status !== 'ok' || read.draft.generation !== generation) return undefined;
-    return {
-      minutesLeft: Math.max(0, Math.ceil((read.draft.deadline - Date.now()) / 60_000)),
-      answered: read.draft.answers.length, total: read.draft.revision.length,
+  const [clock, setClock] = useState(() => ({ track, generation, ...readClock(track, generation) }));
+  // The old clock belongs to another course or reset generation during a switch.
+  const examPaused = clock.track === track && clock.generation === generation ? clock.paused : undefined;
+  useEffect(() => {
+    if (track === 'secplus') return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function refresh() {
+      clearTimeout(timer);
+      const next = readClock(track, generation);
+      setClock({ track, generation, ...next });
+      if (next.refreshIn !== null) timer = setTimeout(refresh, next.refreshIn);
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === EXAM_DRAFT_PREFIX + track) refresh();
+    };
+    refresh();
+    // A suspended/backgrounded tab may have skipped its scheduled tick.
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    // Another tab can resume, finish, discard or create an attempt.
+    window.addEventListener('storage', onStorage);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('storage', onStorage);
     };
   }, [track, generation]);
   const plan = useMemo(
