@@ -1,11 +1,12 @@
 import type { QuizStep } from '../lib/lessonDraft';
-import { recordMistakes, reviewPath, revealQuestions, type Confirmation } from '../lib/notebook';
+import { recordMistakes, reviewPath, revealQuestions } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Conf, Question, TrackId } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
 import { choiceOrder, todayStr } from '../lib/util';
-import { fmtPoints, netScore, penaltyLabel, reviewRows } from '../lib/examScore';
+import { fmtPoints, penaltyLabel, reviewRows } from '../lib/examScore';
+import { buildQuizResult, type QuizResult } from '../lib/quizResult';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
 import { md } from '../lib/md';
@@ -14,20 +15,7 @@ import { VIDEO_INVENTORY } from '../data/security/video-inventory';
 
 const questionLang = (q: Question) => q.id.startsWith('op') ? 'es' : 'en';
 
-export interface QuizResult {
-  total: number;
-  correct: number;
-  /** Net percentage: with a penalty, wrong answers already subtract here. */
-  pct: number;
-  wrong: number;
-  blank: number;
-  /** Net points (correct − wrong × penalty, never below 0). */
-  points: number;
-  maxCombo: number;
-  domains: Record<string, { n: number; c: number }>;
-  /** chosen = -1 for a question left blank or not reached before time ran out. */
-  review: { q: Question; chosen: number; ok: boolean; confirmed?: Confirmation }[];
-}
+export type { QuizResult } from '../lib/quizResult';
 
 interface Props {
   reviewTrack?: TrackId;
@@ -207,34 +195,6 @@ export default function QuizEngine({
   const correctCount = review.filter((r) => r.ok).length;
   const allowedWrong = total - Math.ceil(total * 0.8);
 
-  function buildResult(rev: QuizResult['review']): QuizResult {
-    const domains: QuizResult['domains'] = {};
-    let streak = 0;
-    let maxCombo = 0;
-    for (const r of rev) {
-      streak = r.ok ? streak + 1 : 0;
-      maxCombo = Math.max(maxCombo, streak);
-      const d = (domains[r.q.domain] ??= { n: 0, c: 0 });
-      d.n += 1;
-      if (r.ok) d.c += 1;
-    }
-    const correct = rev.filter((r) => r.ok).length;
-    const blank = rev.filter((r) => r.chosen < 0).length;
-    const wrong = rev.length - correct - blank;
-    const { points, pct } = netScore(correct, wrong, total, penalty ?? 0);
-    return {
-      total,
-      correct,
-      wrong,
-      blank,
-      points,
-      pct,
-      maxCombo,
-      domains,
-      review: rev,
-    };
-  }
-
   function finish(rev: QuizResult['review']) {
     if (finishedRef.current || useStore.getState().resetGeneration !== generationAtMount) return;
     const frozen = pendingFinishRef.current ?? rev;
@@ -258,7 +218,7 @@ export default function QuizEngine({
         .filter((qq) => !answeredIds.has(qq.id))
         .map((qq) => ({ q: qq, chosen: -1, ok: false })),
     ];
-    const r = buildResult(full);
+    const r = buildQuizResult(full, total, penalty);
     if (mode === 'exam' && !recordMistakes(reviewTrack ?? useStore.getState().track, generationAtMount, full)) setSaveFailed(true);
     setResult(r);
     onFinish(r);

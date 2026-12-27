@@ -6,6 +6,7 @@ import { persist } from 'zustand/middleware';
 import { useSyncStore } from './syncStore';
 import { PROFILE_RESET_STORAGE_KEY, PROFILE_STORAGE_KEY, readProfileResetNotice } from './storageKeys';
 import { freshDay, initialState, migrateProgress, PROGRESS_VERSION } from './progressSnapshot';
+import { projectProgress } from './progressShape';
 import { clearLabWorkbooks } from './labStorage';
 import { clearExamDrafts } from './examDraftStorage';
 import type {
@@ -130,24 +131,7 @@ export interface Store extends ProgressSnapshot {
 // Share the persisted allowlist with the explicit, offline profile export.
 const profileState = (s: Store) => ({
   resetGeneration: s.resetGeneration,
-  track: s.track,
-  xp: s.xp,
-  streak: s.streak,
-  activity: s.activity,
-  lessons: s.lessons,
-  quizBest: s.quizBest,
-  labs: s.labs,
-  bosses: s.bosses,
-  exams: s.exams,
-  srs: s.srs,
-  calibration: s.calibration,
-  totals: s.totals,
-  achievements: s.achievements,
-  exempt: s.exempt,
-  placement: s.placement,
-  practical: s.practical,
-  supuestos: s.supuestos,
-  day: s.day,
+  ...projectProgress(s),
 });
 
 export function serializeCurrentProfile(): string {

@@ -4,30 +4,11 @@ import { useSyncStore } from './syncStore';
 import { hashCode, mergeProgress, pull, push, stableStringify, SYNC_URL } from './sync';
 import { createSyncScheduler, type SyncScheduler } from './syncSchedule';
 import type { ProgressSnapshot } from './types';
+import { projectProgress } from './progressShape';
 
 /** Strip the action functions off the store, leaving the persisted snapshot. */
 export function snapshot(): ProgressSnapshot {
-  const s = useStore.getState();
-  return {
-    track: s.track,
-    xp: s.xp,
-    streak: s.streak,
-    activity: s.activity,
-    lessons: s.lessons,
-    quizBest: s.quizBest,
-    labs: s.labs,
-    bosses: s.bosses,
-    exams: s.exams,
-    srs: s.srs,
-    calibration: s.calibration,
-    totals: s.totals,
-    achievements: s.achievements,
-    exempt: s.exempt,
-    placement: s.placement,
-    practical: s.practical,
-    supuestos: s.supuestos,
-    day: s.day,
-  };
+  return projectProgress(useStore.getState());
 }
 
 export const syncEnabled = () => SYNC_URL !== '';
