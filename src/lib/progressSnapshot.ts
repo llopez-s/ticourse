@@ -1,58 +1,14 @@
 import { DEFAULT_TRACK } from '../data/trackIds';
-import type { DayState, ExamResult, ProgressSnapshot } from './types';
+import type { ExamResult, ProgressSnapshot } from './types';
+import { makeProgressSnapshot } from './progressShape';
 import { todayStr } from './util';
+
+export { freshDay } from './progressShape';
 
 export const PROGRESS_VERSION = 4;
 
-export function freshDay(date: string): DayState {
-  return {
-    date,
-    lessons: 0,
-    questions: 0,
-    correct: 0,
-    cards: 0,
-    labs: 0,
-    highConfCorrect: 0,
-    xpEarned: 0,
-    newCards: 0,
-    questsAwarded: [],
-  };
-}
-
 export function initialState(): ProgressSnapshot {
-  return {
-    track: DEFAULT_TRACK,
-    xp: 0,
-    streak: { current: 0, best: 0, lastDay: null, freezes: 1 },
-    activity: {},
-    lessons: {},
-    quizBest: {},
-    labs: {},
-    bosses: {},
-    exams: [],
-    srs: {},
-    calibration: {
-      low: { n: 0, c: 0 },
-      med: { n: 0, c: 0 },
-      high: { n: 0, c: 0 },
-    },
-    totals: {
-      questions: 0,
-      correct: 0,
-      cards: 0,
-      maxCombo: 0,
-      highConfCorrect: 0,
-      perfectQuizzes: 0,
-      questsDone: 0,
-      checkpoints: 0,
-    },
-    achievements: {},
-    exempt: {},
-    placement: [],
-    practical: {},
-    supuestos: {},
-    day: freshDay(todayStr()),
-  };
+  return makeProgressSnapshot(DEFAULT_TRACK, todayStr());
 }
 
 /**
