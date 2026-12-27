@@ -78,6 +78,13 @@ export function buildQueue(
   return { due, fresh };
 }
 
+/** Dynamic recall sessions must bind a revealed answer to its own card.
+ * Queue updates can replace the current card without a grading click. */
+export function currentRecallCard(ids: string[], later: string, revealedFor: string | null) {
+  const id = ids.find(candidate => candidate !== later) ?? ids[0];
+  return { id, shown: id !== undefined && id === revealedFor };
+}
+
 /** An optional, short session selected explicitly by the dashboard plan. */
 export type PlannedCardSession = { mode: 'due' | 'fresh'; limit: number };
 

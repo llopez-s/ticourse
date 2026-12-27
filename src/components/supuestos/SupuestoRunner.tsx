@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Supuesto, SupuestoMeta, SupuestoMode } from '../../lib/supuesto';
-import { expireRun, formatClock, isExpired, remainingMs } from '../../lib/supuestoClock';
+import { applyTimedUpdate, expireRun, formatClock, isExpired, remainingMs } from '../../lib/supuestoClock';
 import { applyHint, closeReview, needsSelfAssessment, newDocIds, reviewIndex, submitPhase } from '../../lib/supuestoFlow';
 import { freshRun, visibleDocs, type SupuestoRun, type TaskAnswer } from '../../lib/supuestoGrade';
 import { labButton, useLabSession, useLabState, useLabWorkspace } from '../labs/LabWorkspace';
@@ -116,11 +116,15 @@ export default function SupuestoRunner({ s, meta, mode }: { s: Supuesto; meta: S
     );
   }
 
-  const update = (fn: (r: SupuestoRun) => SupuestoRun) => setRun((r) => (r ? fn(r) : r));
+  const update = (fn: (r: SupuestoRun, when: Date) => SupuestoRun) => {
+    const when = new Date();
+    if (run && isExpired(run, s.minutes, when.getTime())) setMoved(true);
+    setRun((r) => r ? applyTimedUpdate(s, r, when, (current) => fn(current, when)) : r);
+  };
   const onAnswer = (taskId: string, value: TaskAnswer) =>
     update((r) => (r.submitted.includes(s.phases[r.phaseIndex].id) ? r : { ...r, answers: { ...r.answers, [taskId]: value } }));
   const onSubmit = () => {
-    update((r) => submitPhase(s, r));
+    update((r, when) => submitPhase(s, r, when));
     setTab('phase');
     setMoved(true);
     window.scrollTo(0, 0);

@@ -13,9 +13,25 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
   await context.route('**/*', request => new URL(request.request().url()).origin === base.origin
     ? request.continue() : request.abort());
+  await context.addInitScript(() => {
+    // Separate synthetic due rows; the dashboard needs only local counts, not answer banks.
+    for (const track of ['gcti', 'opo']) {
+      const storageKey = 'alertopolis-errors-v1-' + track;
+      if (localStorage.getItem(storageKey) !== null) continue;
+      localStorage.setItem(storageKey, JSON.stringify({ generation: 0, rows: [{
+        id: 'synthetic-' + track, signature: 0, chosen: 0, misses: 1, blanks: 0,
+        last: 0, attempted: 0, immediate: false,
+        schedule: { reps: 0, interval: 0, lapses: 0, ease: 2.5, due: '2000-01-01' },
+      }] }));
+    }
+  });
   const dashboard = await context.newPage();
   await dashboard.goto(new URL('#/', base).href);
+  await dashboard.locator('[data-study-primary="review"]').waitFor();
+  await dashboard.getByRole('button', { name: 'Ahora no, proponme otra cosa' }).click();
+  await dashboard.locator('[data-study-primary="review"]').waitFor({ state: 'hidden' });
   await dashboard.getByRole('tab', { name: /Redes y ENS/ }).click();
+  await dashboard.locator('[data-study-primary="review"]').waitFor();
   await dashboard.locator('[data-study-session]').waitFor();
   const writer = await context.newPage();
   await writer.goto(new URL('#/exam', base).href);
@@ -44,7 +60,28 @@ try {
   await resume.waitFor({ state: 'hidden' });
   assert.equal(await dashboard.evaluate(k => localStorage.getItem(k), key), null);
   await context.close();
-  console.log('Dashboard: detects cross-tab attempt, expires in place, leaves confirmed answers intact and hides discarded attempt.');
+  console.log('Dashboard: independent track skips, detects cross-tab attempt, expires in place, leaves confirmed answers intact and hides discarded attempt.');
+
+  const overnight = await browser.newContext({ viewport: { width: 390, height: 900 }, timezoneId: 'Europe/Madrid' });
+  await overnight.route('**/*', request => new URL(request.request().url()).origin === base.origin
+    ? request.continue() : request.abort());
+  await overnight.addInitScript(() => {
+    const key = 'intelforge-v1';
+    if (localStorage.getItem(key) !== null) return;
+    localStorage.setItem(key, JSON.stringify({ version: 4, state: {
+      track: 'gcti', resetGeneration: 0,
+      day: { date: '2026-12-27', lessons: 0, questions: 0, correct: 0, cards: 10,
+        labs: 0, highConfCorrect: 0, xpEarned: 20, newCards: 10, questsAwarded: [] },
+    } }));
+  });
+  const cards = await overnight.newPage();
+  await cards.clock.install({ time: new Date('2026-12-27T22:59:50Z') });
+  await cards.goto(new URL('#/cards', base).href);
+  await cards.getByRole('heading', { name: 'Nada pendiente por hoy' }).waitFor();
+  await cards.clock.runFor(11_000);
+  await cards.getByRole('button', { name: /Empezar sesión · 10 cartas/ }).waitFor();
+  await overnight.close();
+  console.log('Cards: exhausted local quota refreshes at midnight without navigation.');
 } finally {
   await browser.close();
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Supuesto } from './supuesto';
 import { freshRun } from './supuestoGrade';
-import { expireRun, formatClock, isExpired, remainingMs } from './supuestoClock';
+import { submitPhase } from './supuestoFlow';
+import { applyTimedUpdate, expireRun, formatClock, isExpired, remainingMs } from './supuestoClock';
 
 const START = new Date('2026-11-26T10:00:00.000Z');
 const supuesto = {
@@ -57,5 +58,45 @@ describe('expireRun', () => {
     const out = expireRun(supuesto, run, now);
     expect(out.finishedAt).toBe(now.toISOString());
     expect(out.answers).toEqual({ t1: 'a' });
+  });
+});
+
+describe('live timed interactions', () => {
+  const deadline = START.getTime() + 60 * 60_000;
+  const run = { ...freshRun('exam', START), answers: { t1: 'before' } };
+
+  it('accepts a change just before expiry and rejects changes at or after the deadline', () => {
+    expect(applyTimedUpdate(supuesto, run, new Date(deadline - 1), r => ({ ...r, answers: { t1: 'after' } })).answers.t1).toBe('after');
+    for (const time of [deadline, deadline + 1]) {
+      let called = false;
+      const out = applyTimedUpdate(supuesto, run, new Date(time), r => {
+        called = true;
+        return { ...r, answers: { t1: 'after' } };
+      });
+      expect(called).toBe(false);
+      expect(out.answers).toEqual(run.answers);
+      expect(out.finishedAt).toBe(new Date(deadline).toISOString());
+      expect(out.submitted).toEqual(['f1', 'f2']);
+    }
+  });
+
+  it('expires instead of submitting a late phase or final answer', () => {
+    const final = { ...run, phaseIndex: 1, submitted: ['f1'] };
+    const before = new Date(deadline - 1);
+    const late = new Date(deadline + 1);
+    expect(applyTimedUpdate(supuesto, final, before, r => submitPhase(supuesto, r, before)).finishedAt).toBe(before.toISOString());
+    for (const current of [run, final]) {
+      const out = applyTimedUpdate(supuesto, current, late, r => submitPhase(supuesto, r, late));
+      expect(out.finishedAt).toBe(new Date(deadline).toISOString());
+      expect(out.submitted).toEqual(['f1', 'f2']);
+      expect(out.answers).toEqual(current.answers);
+    }
+  });
+
+  it('does not prevent practice or post-exam self-assessment', () => {
+    const practice = freshRun('practice', START);
+    expect(applyTimedUpdate(supuesto, practice, new Date(deadline + 1), r => ({ ...r, answers: { t1: 'after' } })).answers.t1).toBe('after');
+    const finished = expireRun(supuesto, run, new Date(deadline));
+    expect(applyTimedUpdate(supuesto, finished, new Date(deadline + 1), r => ({ ...r, selfDone: true })).selfDone).toBe(true);
   });
 });

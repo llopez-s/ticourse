@@ -5,6 +5,8 @@ import { parseNumber, type SupuestoRun, type TaskAnswer, type Score } from './su
 const NONE = 'sin responder';
 
 const num = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
+// Numeric task answers must retain their authored/entered precision, unlike aggregate points.
+const answerNum = (n: number) => String(n).replace('.', ',');
 const grade = (n: number) => n.toFixed(1).replace('.', ',');
 
 const asList = (a: TaskAnswer): string[] => (Array.isArray(a) ? a : typeof a === 'string' && a !== '' ? [a] : []);
@@ -20,7 +22,7 @@ function correctText(t: Task, s: Supuesto): string {
   switch (t.kind) {
     case 'choice': return textOf(t.options, t.answer);
     case 'multi': return t.answer.map((id) => textOf(t.options, id)).join('; ');
-    case 'numeric': return `${num(t.answer)}${t.unit ? ` ${t.unit}` : ''}`;
+    case 'numeric': return `${answerNum(t.answer)}${t.unit ? ` ${t.unit}` : ''}${t.tolerance ? ` (± ${answerNum(t.tolerance)})` : ''}`;
     case 'table': return t.rows.map((r) => `${r.label}: ${t.fields.map((f) => `${f.label} = ${r.answer[f.id]}`).join(', ')}`).join('; ');
     case 'order': return t.answer.map((id, i) => `${i + 1}. ${textOf(t.items, id)}`).join(' ');
     case 'match': return Object.entries(t.answer).map(([l, r]) => `${textOf(t.left, l)} → ${textOf(t.right, r)}`).join('; ');
@@ -37,7 +39,7 @@ function givenText(t: Task, a: TaskAnswer, self: string[], s: Supuesto): string 
     case 'numeric': {
       if (a === undefined || a === '') return null;
       const v = typeof a === 'number' ? a : typeof a === 'string' ? parseNumber(a) : undefined;
-      if (v !== undefined) return `${num(v)}${t.unit ? ` ${t.unit}` : ''}`;
+      if (v !== undefined) return `${answerNum(v)}${t.unit ? ` ${t.unit}` : ''}`;
       return String(a);
     }
     case 'table': {

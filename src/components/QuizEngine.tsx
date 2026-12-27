@@ -40,10 +40,10 @@ interface Props {
   /** A resumed exam keeps its original end: the clock never restarts from timeLimitSec. */
   deadlineAt?: number;
   /**
-   * Called once, right before an attempt is graded. Returning false means another
-   * tab already continued or graded it, and nothing is recorded here.
+   * Called right before an attempt is graded. False means another tab owns it.
+   * 'retry' freezes confirmed answers until persistence permits finalization.
    */
-  claimFinish?: () => boolean;
+  claimFinish?: () => boolean | 'retry';
   /** The attempt is stored locally, so leaving the page no longer loses it. */
   persisted?: boolean;
   /** Quiz and exam attempts keep one order from the prompt through review. */
@@ -96,6 +96,8 @@ export default function QuizEngine({
   const [timeLeft, setTimeLeft] = useState(() =>
     deadlineAt ? Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000)) : timeLimitSec ?? 0);
   const finishedRef = useRef(false);
+  const pendingFinishRef = useRef<QuizResult['review'] | null>(null);
+  const [pendingFinish, setPendingFinish] = useState<QuizResult['review'] | null>(null);
   const prompt = useRef<HTMLParagraphElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -104,10 +106,10 @@ export default function QuizEngine({
   const pendingAnswers = useRef<{ ok: boolean; conf: Conf; combo: number }[]>([]);
 
   useLayoutEffect(() => {
-    if (onStep && !result &&
+    if (onStep && !result && !finishedRef.current &&
         useStore.getState().resetGeneration === generationAtMount)
-      onStep({ idx, chosen, conf, submitted, review, combo });
-  }, [onStep, idx, chosen, conf, submitted, review, combo, result, generationAtMount]);
+      onStep({ idx, chosen: pendingFinish ? null : chosen, conf, submitted, review: pendingFinish ?? review, combo });
+  }, [onStep, idx, chosen, conf, submitted, review, combo, result, pendingFinish, generationAtMount]);
 
   const q = questions[idx];
   // A restored correction is a new exposure, never another graded answer.
@@ -235,13 +237,23 @@ export default function QuizEngine({
 
   function finish(rev: QuizResult['review']) {
     if (finishedRef.current || useStore.getState().resetGeneration !== generationAtMount) return;
+    const frozen = pendingFinishRef.current ?? rev;
     finishedRef.current = true;
-    if (claimFinish && !claimFinish()) return;
+    const claim = claimFinish?.();
+    if (claim === 'retry') {
+      finishedRef.current = false;
+      pendingFinishRef.current = frozen;
+      setPendingFinish(frozen);
+      return;
+    }
+    if (claim === false) return;
+    pendingFinishRef.current = null;
+    setPendingFinish(null);
     creditAnswers();
     // unanswered questions score nothing: blank (no penalty) and not correct
-    const answeredIds = new Set(rev.map((r) => r.q.id));
+    const answeredIds = new Set(frozen.map((r) => r.q.id));
     const full = [
-      ...rev,
+      ...frozen,
       ...questions
         .filter((qq) => !answeredIds.has(qq.id))
         .map((qq) => ({ q: qq, chosen: -1, ok: false })),
@@ -268,7 +280,7 @@ export default function QuizEngine({
 
   // countdown timer
   useEffect(() => {
-    if (deadline === null || result || stale) return;
+    if (deadline === null || result || stale || pendingFinish) return;
     const tick = () => setTimeLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
     const h = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
@@ -276,10 +288,10 @@ export default function QuizEngine({
       clearInterval(h);
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [deadline, result, stale]);
+  }, [deadline, result, stale, pendingFinish]);
 
   useEffect(() => {
-    if (timeLimitSec && timeLeft === 0 && !result) finish(review);
+    if (timeLimitSec && timeLeft === 0 && !result && !pendingFinishRef.current) finish(review);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft]);
 
@@ -305,6 +317,14 @@ export default function QuizEngine({
     <div role="alert" className="space-y-3 rounded-xl border border-amber-500 p-4 text-slate-200">
       <p>Este intento pertenece a un perfil anterior. El progreso se reinició y no se guardarán más respuestas.</p>
       <Link to="/" className="block min-h-11 text-cyan-300 underline">Volver al panel</Link>
+    </div>
+  );
+  if (pendingFinish) return (
+    <div role="alert" className="space-y-3 rounded-xl border border-amber-500 p-4 text-slate-200">
+      <h2 className="font-bold">No se ha podido finalizar el intento guardado.</h2>
+      <p>Las respuestas confirmadas quedan cerradas. No se ha guardado la nota; conserva esta pestaña abierta y reintenta finalizar.</p>
+      <button type="button" className="min-h-11 rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-ink-950"
+        onClick={() => finish(pendingFinish)}>Reintentar finalizar</button>
     </div>
   );
   if (!q && !result) return null;
@@ -462,6 +482,7 @@ export default function QuizEngine({
   // ---------------------------------------------------------------- question
   const order = choiceOrders.get(q.id)!;
   const expired = () => {
+    if (pendingFinishRef.current) return true;
     if (deadline === null || Date.now() < deadline) return false;
     finish(review);
     return true;

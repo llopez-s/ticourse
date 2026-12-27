@@ -162,6 +162,10 @@ export function restoreFreshProfile(raw: string): void {
   saveProfileBackup(window.localStorage, profileState(useStore.getState()), !code && status === 'off', raw);
 }
 
+const persistedProfile = profileStorage();
+
+export const hasLocalProfileConflict = () => persistedProfile.hasConflict(PROFILE_STORAGE_KEY);
+
 export const useStore = create<Store>()(
   persist(
     (set, get) => ({
@@ -478,16 +482,30 @@ export const useStore = create<Store>()(
       },
 
       resetAll: () => {
+        const previous = get();
+        const resetGeneration = Math.max(Date.now(), previous.resetGeneration + 1);
+        const next = { ...initialState(), track: previous.track, resetGeneration };
+        // A confirmed reset must still refer to the current saved profile. Do
+        // not clear other local study data if that profile cannot be committed.
+        const browser = typeof window !== 'undefined';
+        if (browser && !persistedProfile.commitReset(PROFILE_STORAGE_KEY, {
+          state: profileState({ ...previous, ...next }), version: PROGRESS_VERSION,
+        })) return;
+        set(next);
+        if (browser && !persistedProfile.isCurrent(PROFILE_STORAGE_KEY)) {
+          // A different snapshot arrived during the non-atomic local write.
+          // Keep the memory copy exportable and leave the workbooks untouched.
+          set(previous);
+          return;
+        }
         const sync = useSyncStore.getState();
         if (sync.code) sync.disconnect();
         clearLabWorkbooks();
         clearExamDrafts();
-        const resetGeneration = Math.max(Date.now(), get().resetGeneration + 1);
-        set({ ...initialState(), track: get().track, resetGeneration });
         clearBook(resetGeneration);
         try {
           if (typeof window !== 'undefined') window.localStorage.setItem(PROFILE_RESET_STORAGE_KEY, String(resetGeneration));
-        } catch { /* The in-memory profile was reset even if storage is unavailable. */ }
+        } catch { /* The main profile is already reset; other tabs still refuse stale writes. */ }
       },
 
       _check: () => {
@@ -557,7 +575,7 @@ export const useStore = create<Store>()(
     }),
     {
       name: PROFILE_STORAGE_KEY,
-      storage: profileStorage(),
+      storage: persistedProfile,
       version: PROGRESS_VERSION,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version) as Store,

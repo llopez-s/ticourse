@@ -3,7 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { buildQueue, cardsForSession, isMature, NEW_PER_DAY, plannedCardSession, reviewHint, type PlannedCardSession } from '../lib/srs';
-import { todayStr } from '../lib/util';
+import { useStudyDate } from '../lib/useStudyDate';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/courseProgress';
 import type { Flashcard, TrackId } from '../lib/types';
@@ -40,7 +40,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const gradeCard = useStore((s) => s.gradeCard);
-  const today = todayStr();
+  const today = useStudyDate();
 
   const [queue, setQueue] = useState<string[] | null>(null);
   const [revealed, setRevealed] = useState(false);

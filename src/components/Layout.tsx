@@ -7,7 +7,7 @@ import { useStore } from '../lib/store';
 import { APP_NAME, APP_TAGLINE } from '../lib/brand';
 import { levelInfo, nextRank, rankFor } from '../lib/xp';
 import { countQueueForBadge, NEW_PER_DAY } from '../lib/srs';
-import { todayStr } from '../lib/util';
+import { useStudyDate } from '../lib/useStudyDate';
 import { isDone } from '../lib/placement';
 import { isOptionalSection, modulesOf, sectionsOf, trackOf } from '../data/courseProgress';
 import { COURSE_CATALOG } from '../data/courseCatalog';
@@ -22,17 +22,20 @@ function ProfileNotice() {
   return (
     <p role="alert" className="mb-4 rounded-xl border border-amber-500 p-3 text-sm text-amber-100">
       {ca ? <>
-        {issue === 'unreadable' ? 'No s’ha reconegut el perfil. S’ha conservat la còpia original.'
+        {issue === 'conflict' ? 'Una altra pestanya ha desat un progrés diferent. Per protegir-lo, aquesta sessió només es conserva en memòria.'
+          : issue === 'unreadable' ? 'No s’ha reconegut el perfil. S’ha conservat la còpia original.'
           : issue === 'unavailable' ? 'No es pot llegir el progrés local.' : 'No s’han pogut desar els canvis en aquest navegador.'}
-        {' '}Si recarregues, pots perdre el progrés de la sessió. <Link className="underline" to="/profile">Ves al perfil</Link>.
+        {' '}Si recarregues, pots perdre el progrés de la sessió. <Link className="underline" to="/profile">Descarrega una còpia del progrés des del perfil</Link>.
       </> : <>
-      {issue === 'unreadable'
+      {issue === 'conflict'
+        ? 'Otra pestaña ha guardado un progreso diferente. Para protegerlo, los cambios de esta sesión se mantienen solo en memoria.'
+        : issue === 'unreadable'
         ? 'No se reconoce el perfil guardado. Se conserva sin cambios. Comprueba si hay una versión más reciente de la aplicación.'
         : issue === 'unavailable'
           ? 'No se puede leer el progreso local. Comprueba los permisos de almacenamiento del navegador.'
           : 'No se ha podido guardar el progreso local. Comprueba el espacio disponible y los permisos del navegador.'}
       {' '}Puedes seguir practicando. Al recargar podrías perder los cambios de esta sesión.
-      {issue === 'unsaved' && <> <Link to="/profile" className="font-semibold underline">Descarga el progreso de esta sesión desde tu perfil</Link>.</>}
+      {' '}<Link to="/profile" className="font-semibold underline">Descarga el progreso de esta sesión desde tu perfil</Link>.
       </>}
     </p>
   );
@@ -62,7 +65,7 @@ export function useCardCounts() {
   const srs = useStore((s) => s.srs);
   const day = useStore((s) => s.day);
   const track = useTrackCatalog();
-  const today = todayStr();
+  const today = useStudyDate();
   const newUsed = day.date === today ? day.newCards : 0;
   return countQueueForBadge(
     srs,

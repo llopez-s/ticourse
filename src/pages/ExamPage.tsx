@@ -4,7 +4,6 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { sampleScope } from '../data/examSample';
 import QuizEngine, { type QuizResult } from '../components/QuizEngine';
-import { todayStr } from '../lib/util';
 import { penaltyLabel } from '../lib/examScore';
 import { Bar, PageTitle, Panel } from '../components/Bits';
 import { lazy } from 'react';
@@ -13,11 +12,17 @@ import type { ExamScope } from '../data/examSample';
 import type { QuizStep } from '../lib/lessonDraft';
 import { signature } from '../lib/notebook';
 import {
-  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, clearExamDraft, newTabId, ownsExamDraft, readExamDraft,
+  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, discardExamDraft, finishExamDraft, newTabId, readExamDraft,
   saveExamDraft, type ExamDraft, type ExamDraftCheck, type ExamDraftRead,
 } from '../lib/examDraft';
 
 type Config = { n: number; minutes: number };
+
+// Older attempts recorded only a day. Keep that representation while showing
+// the local start time for new ISO-timestamped attempts.
+const examDate = (date: string) => typeof date === 'string' && date.includes('T') && Number.isFinite(Date.parse(date))
+  ? new Date(date).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
+  : date;
 
 const pages = new Map(Object.entries(loaders).map(([id, load]) => [
   id, lazy(async () => {
@@ -53,7 +58,7 @@ function Exam({ track }: { track: ExamScope }) {
   const [attempt, setAttempt] = useState(0);
   // What this browser holds for the track: read again when another tab changes it.
   const [stored, setStored] = useState(() => readExamDraft(track.id));
-  const [notice, setNotice] = useState<'taken' | 'failed' | null>(null);
+  const [notice, setNotice] = useState<'taken' | 'failed' | 'discard-changed' | 'discard-failed' | null>(null);
   // Set once the attempt has reached local storage; until then leaving still loses it.
   const [persisted, setPersisted] = useState(false);
   const created = useRef(false);
@@ -76,6 +81,11 @@ function Exam({ track }: { track: ExamScope }) {
       if (event.key !== null && event.key !== EXAM_DRAFT_PREFIX + track.id) return;
       const now = readExamDraft(track.id);
       setStored(now);
+      if (created.current && (now.status === 'unavailable' || now.status === 'unreadable')) {
+        setPersisted(false);
+        setNotice('failed');
+        return;
+      }
       setActive(current => {
         if (!current || !created.current) return current;
         if (now.status === 'ok' && now.draft.seed === current.seed && now.draft.tab === tab) return current;
@@ -88,6 +98,14 @@ function Exam({ track }: { track: ExamScope }) {
   }, [track.id, tab]);
 
   function start(next: Config) {
+    // A result can stay open while another tab starts a new attempt.
+    const current = readExamDraft(track.id);
+    setStored(current);
+    if (current.status === 'ok' || current.status === 'unreadable') {
+      setNotice(null);
+      setActive(null);
+      return;
+    }
     const started = Date.now();
     created.current = false;
     setPersisted(false);
@@ -114,9 +132,15 @@ function Exam({ track }: { track: ExamScope }) {
       setPersisted(true);
       setNotice(null);
     } else if (result === 'taken' && created.current) {
-      setNotice('taken');
-      setActive(null);
-      setStored(readExamDraft(track.id));
+      const current = readExamDraft(track.id);
+      setStored(current);
+      if (current.status === 'unavailable' || current.status === 'unreadable') {
+        setPersisted(false);
+        setNotice('failed');
+      } else {
+        setNotice('taken');
+        setActive(null);
+      }
     } else {
       // Full, blocked or occupied storage: the attempt goes on, unprotected, and says so.
       setPersisted(false);
@@ -124,19 +148,25 @@ function Exam({ track }: { track: ExamScope }) {
     }
   }, [active, questions, track.id, generation, tab]);
 
-  // Grade only while this tab still owns the stored attempt, and remove it first:
-  // a crash after this point loses the attempt, but can never grade it twice.
-  const claimFinish = useCallback(() => {
+  // Do not grade a persisted attempt until its removal succeeds. A failed
+  // removal keeps the final answers frozen for an explicit retry.
+  const claimFinish = useCallback((): boolean | 'retry' => {
     if (!active) return false;
     if (created.current) {
-      if (!ownsExamDraft(track.id, active.seed, tab)) {
+      const result = finishExamDraft(track.id, active.seed, tab);
+      if (result === 'failed') {
+        setPersisted(false);
+        return 'retry';
+      }
+      if (result === 'changed') {
         setNotice('taken');
         setActive(null);
         setStored(readExamDraft(track.id));
         return false;
       }
-      clearExamDraft(track.id);
     }
+    // A completed result is no longer the owner of a pending draft.
+    created.current = false;
     setStored({ status: 'none' });
     return true;
   }, [active, track.id, tab]);
@@ -161,11 +191,15 @@ function Exam({ track }: { track: ExamScope }) {
     });
   }
 
+  const removeDisplayed = useCallback((expected: ExamDraftRead) => {
+    const result = discardExamDraft(track.id, expected);
+    if (result !== 'failed') setStored(readExamDraft(track.id));
+    setNotice(result === 'cleared' ? null : result === 'changed' ? 'discard-changed' : 'discard-failed');
+  }, [track.id]);
+
   function discard() {
     if (!window.confirm('¿Descartar este intento? Se borrarán sus respuestas y no se guardará ninguna nota.')) return;
-    clearExamDraft(track.id);
-    setStored(readExamDraft(track.id));
-    setNotice(null);
+    removeDisplayed(stored);
   }
 
   if (config && questions.length === 0) {
@@ -202,8 +236,8 @@ function Exam({ track }: { track: ExamScope }) {
         />
         {notice === 'failed' && (
           <p role="status" className="mb-4 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-amber-100">
-            No se puede guardar este intento en el navegador. Puedes seguir respondiendo, pero si recargas
-            o cierras la pestaña antes de terminar, se perderá.
+            No se puede guardar este intento en el navegador. Conserva esta pestaña abierta: si recargas
+            o la cierras, puedes perder las respuestas que aún no se han guardado.
           </p>
         )}
         <QuizEngine
@@ -222,7 +256,7 @@ function Exam({ track }: { track: ExamScope }) {
           passPct={passPct}
           onFinish={(r) =>
             recordExam({
-              date: todayStr(),
+              date: new Date(active!.started).toISOString(),
               track: track.id,
               pct: r.pct,
               correct: r.correct,
@@ -290,9 +324,15 @@ function Exam({ track }: { track: ExamScope }) {
           Este intento continuó, se entregó o se descartó en otra pestaña. Aquí no se ha guardado ninguna nota.
         </p>
       )}
+      {notice === 'discard-changed' && (
+        <p role="status" className="mb-4 text-amber-100">El intento guardado cambió. No se ha descartado.</p>
+      )}
+      {notice === 'discard-failed' && (
+        <p role="alert" className="mb-4 text-amber-100">No se pudo descartar el intento. Sigue guardado en este navegador.</p>
+      )}
       <PausedExam
         track={track} stored={stored} generation={generation}
-        onResume={resume} onDiscard={discard}
+        onResume={resume} onDiscard={discard} onClearStale={removeDisplayed}
       />
       <p id="exam-interruption" className="mb-4 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-200">
         <strong>El reloj es tiempo real.</strong> Si recargas, cierras la pestaña o cambias de itinerario,
@@ -358,7 +398,7 @@ function Exam({ track }: { track: ExamScope }) {
                   return (
                     <tr key={i} className="border-t border-ink-700">
                       <td className="py-2 pr-4 font-mono text-xs text-slate-400">
-                        {e.date}
+                        {examDate(e.date)}
                       </td>
                       <td
                         className={`py-2 pr-4 font-bold ${
@@ -391,12 +431,13 @@ function Exam({ track }: { track: ExamScope }) {
 const action = 'min-h-11 rounded-lg px-4 py-2 text-sm font-semibold';
 
 /** The attempt this browser holds for the track, and the two conscious choices: continue or discard. */
-function PausedExam({ track, stored, generation, onResume, onDiscard }: {
+function PausedExam({ track, stored, generation, onResume, onDiscard, onClearStale }: {
   track: ExamScope;
   stored: ExamDraftRead;
   generation: number;
   onResume: (draft: ExamDraft, check: Extract<ExamDraftCheck, { review: unknown }>) => void;
   onDiscard: () => void;
+  onClearStale: (expected: ExamDraftRead) => void;
 }) {
   const draft = stored.status === 'ok' ? stored.draft : null;
   const [now, setNow] = useState(Date.now);
@@ -426,8 +467,8 @@ function PausedExam({ track, stored, generation, onResume, onDiscard }: {
   );
   // Started before a profile reset: it belongs to progress that no longer exists.
   useEffect(() => {
-    if (check?.state === 'stale') clearExamDraft(track.id);
-  }, [check, track.id]);
+    if (check?.state === 'stale') onClearStale(stored);
+  }, [check, stored, onClearStale]);
   if (stored.status === 'unreadable') {
     return (
       <Panel className="mb-4 border-amber-500/40">
@@ -441,7 +482,14 @@ function PausedExam({ track, stored, generation, onResume, onDiscard }: {
       </Panel>
     );
   }
-  if (!draft || !check || check.state === 'stale') return null;
+  if (!draft || !check) return null;
+  if (check.state === 'stale') return (
+    <Panel className="mb-4 border-amber-500/40">
+      <h2 className="text-sm font-bold text-slate-100">Intento de un perfil anterior</h2>
+      <p className="mt-1 text-sm text-slate-300">El progreso se reinició. Este intento no se puntuará.</p>
+      <button onClick={onDiscard} className={`${action} mt-3 border border-ink-600 text-slate-200 hover:bg-ink-800`}>Descartar intento</button>
+    </Panel>
+  );
   const total = draft.revision.length;
   if (check.state === 'changed') {
     return (
