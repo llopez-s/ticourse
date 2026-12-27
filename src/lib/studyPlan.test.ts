@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
+import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, pausedExamClock, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
 import { cardsForSession, plannedCardSession } from './srs';
 import { plannedReview } from './notebook';
+import type { ExamDraft, ExamDraftRead } from './examDraft';
 
 const base: PlanSignals = {
   budget: 10, dueMistakes: 0, pendingMistakes: 0, cardsDue: 0, cardsFresh: 10, daysAway: 1, lessonsDone: 4,
@@ -158,6 +159,28 @@ describe('study plan', () => {
     expect(plan.steps).toHaveLength(1);
     expect(plan.steps[0]).toMatchObject({ kind: 'exam-resume', minutes: 1, to: '/exam', title: 'Corregir y ver el resultado' });
     expect(plan.summary).toContain('Confirmaste todas las respuestas');
+  });
+
+  it('updates the resumed exam at each real minute and switches to correction at its absolute deadline', () => {
+    const draft: ExamDraft = {
+      v: 1, track: 'opo', generation: 1, n: 2, minutes: 2, seed: 'clock', started: 1000, deadline: 121_000,
+      revision: [['q1', 1], ['q2', 2]], answers: [{ chosen: 0 }], chosen: null, conf: 'med', tab: 'tab',
+    };
+    const read: ExamDraftRead = { status: 'ok', draft };
+    const before = JSON.stringify(draft);
+    for (const [now, minutes, refreshIn] of [[1000, 2, 60_000], [60_999, 2, 1], [61_000, 1, 60_000], [120_999, 1, 1], [121_000, 0, null], [250_000, 0, null]] as const) {
+      const current = pausedExamClock(read, 1, now);
+      expect(current).toEqual({ paused: { minutesLeft: minutes, answered: 1, total: 2 }, refreshIn });
+      const step = buildPlan({ ...base, examPaused: current.paused }).steps[0];
+      expect(step.title).toBe(minutes > 0 ? 'Continuar el examen · pregunta 2 de 2' : 'Corregir y ver el resultado');
+    }
+    expect(JSON.stringify(draft)).toBe(before);
+    expect(pausedExamClock(read, 2, 1000)).toEqual({ paused: undefined, refreshIn: null });
+    for (const missing of [null, { status: 'none' }, { status: 'unreadable' }, { status: 'unavailable' }] as const)
+      expect(pausedExamClock(missing, 1, 1000)).toEqual({ paused: undefined, refreshIn: null });
+    const completed = pausedExamClock({ status: 'ok', draft: { ...draft, answers: [{ chosen: 0 }, { chosen: -1 }] } }, 1, 1000);
+    expect(completed.refreshIn).toBeNull();
+    expect(buildPlan({ ...base, examPaused: completed.paused }).steps[0].title).toBe('Corregir y ver el resultado');
   });
 
   it('skipping a step brings up the next one and never the skipped one', () => {
