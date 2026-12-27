@@ -142,7 +142,7 @@ function Exam({ track }: { track: ExamScope }) {
   }, [active, track.id, tab]);
 
   function resume(draft: ExamDraft, check: Extract<ExamDraftCheck, { review: unknown }>) {
-    const mine = claimExamDraft(track.id, tab);
+    const mine = claimExamDraft(track.id, tab, draft);
     if (!mine) {
       setStored(readExamDraft(track.id));
       return;
@@ -154,10 +154,10 @@ function Exam({ track }: { track: ExamScope }) {
     setNotice(null);
     setAttempt((a) => a + 1);
     setActive({
-      config: { n: draft.n, minutes: draft.minutes }, seed: draft.seed, started: draft.started,
+      config: { n: mine.n, minutes: mine.minutes }, seed: mine.seed, started: mine.started,
       // Time that ran out while away is graded on opening, with the answers confirmed so far.
-      deadline: check.state === 'expired' ? Math.min(draft.deadline, Date.now()) : draft.deadline,
-      resume: { idx: check.review.length, chosen: draft.chosen, conf: draft.conf, submitted: false, review: check.review, combo },
+      deadline: check.state === 'expired' ? Math.min(mine.deadline, Date.now()) : mine.deadline,
+      resume: { idx: check.review.length, chosen: mine.chosen, conf: mine.conf, submitted: false, review: check.review, combo },
     });
   }
 

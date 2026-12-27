@@ -145,6 +145,8 @@ export function saveExamDraft(draft: ExamDraft, store: Store | null = storage())
   const key = EXAM_DRAFT_PREFIX + draft.track;
   try {
     const current = readExamDraft(draft.track, store);
+    // Never replace a record we could not inspect, even if writes still work.
+    if (current.status === 'unavailable') return 'failed';
     if (current.status === 'unreadable') return 'taken';
     if (current.status === 'ok' && (current.draft.seed !== draft.seed || current.draft.tab !== draft.tab)) return 'taken';
     // The first write creates the record; later ones need it to still be there.
@@ -160,9 +162,12 @@ export function saveExamDraft(draft: ExamDraft, store: Store | null = storage())
 }
 
 /** Takes the attempt over for this tab; any other tab showing it stops. */
-export function claimExamDraft(track: TrackId, tab: string, store: Store | null = storage()): ExamDraft | null {
+export function claimExamDraft(track: TrackId, tab: string, expected: ExamDraft, store: Store | null = storage()): ExamDraft | null {
   const current = readExamDraft(track, store);
   if (current.status !== 'ok' || !store) return null;
+  // The rendered button can lag behind another tab's confirmed answers or a
+  // replacement attempt. Refuse that stale snapshot rather than take it over.
+  if (JSON.stringify(current.draft) !== JSON.stringify(expected)) return null;
   const draft = { ...current.draft, tab };
   try {
     store.setItem(EXAM_DRAFT_PREFIX + track, JSON.stringify(draft));

@@ -116,7 +116,7 @@ describe('exam draft', () => {
     const store = memory();
     saveExamDraft(draft({ fresh: true }), store);
     // a second tab resumes it
-    const taken = claimExamDraft('opo', 'tab-b', store)!;
+    const taken = claimExamDraft('opo', 'tab-b', draft(), store)!;
     expect(taken.tab).toBe('tab-b');
     expect(ownsExamDraft('opo', taken.seed, 'tab-b', store)).toBe(true);
     // the first tab can no longer write or grade
@@ -128,6 +128,41 @@ describe('exam draft', () => {
     expect(ownsExamDraft('opo', taken.seed, 'tab-b', store)).toBe(false);
     expect(saveExamDraft({ ...taken, answers: [] }, store)).toBe('taken');
     expect(readExamDraft('opo', store)).toEqual({ status: 'none' });
+  });
+
+  it('refuses to claim a rendered snapshot after confirmation or replacement in another tab', () => {
+    const store = memory();
+    saveExamDraft(draft({ fresh: true }), store);
+    const displayed = draft();
+    for (const later of [
+      draft({ answers: [{ chosen: 2, time: 3000, day: '2026-12-27' }] }),
+      draft({ chosen: 1 }),
+      draft({ conf: 'high' }),
+      draft({ tab: 'tab-b' }),
+      draft({ seed: 'exam-1-9000', tab: 'tab-b', started: 9000, deadline: 609_000 }),
+    ]) {
+      store.data.set(EXAM_DRAFT_PREFIX + 'opo', JSON.stringify(later));
+      const before = store.data.get(EXAM_DRAFT_PREFIX + 'opo');
+      expect(claimExamDraft('opo', 'tab-c', displayed, store)).toBeNull();
+      expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(before);
+      const refreshed = claimExamDraft('opo', 'tab-c', later, store)!;
+      expect(refreshed).toEqual({ ...later, tab: 'tab-c' });
+    }
+  });
+
+  it('never overwrites the last good attempt if reading fails but writing still works', () => {
+    const store = memory();
+    saveExamDraft(draft({ fresh: true, answers: [{ chosen: 1 }] }), store);
+    const before = store.data.get(EXAM_DRAFT_PREFIX + 'opo');
+    let writes = 0;
+    const partial = {
+      ...store,
+      getItem: () => { throw new Error('read unavailable'); },
+      setItem: (key: string, value: string) => { writes++; store.setItem(key, value); },
+    };
+    expect(saveExamDraft(draft({ fresh: true, seed: 'exam-new' }), partial)).toBe('failed');
+    expect(writes).toBe(0);
+    expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(before);
   });
 
   it('does not let a stale tab overwrite a newer attempt of the same track', () => {
