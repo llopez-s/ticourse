@@ -10,7 +10,7 @@ Per estudiar amb una còpia local a Windows, fes doble clic a [Obre-ACTIC.cmd](.
 
 Tens dues maneres de començar.
 
-- **Comença la diagnosi** si vols una primera recomanació. Hi ha quinze activitats i no et convaliden cap missió. Ajusta la sessió d’avui a 5, 10, 20 o 30 minuts i tria «Canvia la proposta» quan ho necessitis.
+- **Comença la diagnosi** per reduir el temps del curs. Les 15 activitats inicials cobreixen tres blocs de cada districte. Cada encert convalida el bloc avaluat. Ajusta la sessió d’avui a 5, 10, 20 o 30 minuts i tria «Canvia la proposta» quan ho necessitis.
 - **Primera missió** si vols començar directament. Pots saltar a un altre districte des del mapa. Per provar el full de reserves, obre [Reserves que no quadren](https://llopez-s.github.io/ticourse/#/learn/ac1m3?objectiu=1.3.2&pas=demo).
 
 A cada bloc, observa la demostració, practica amb orientacions i resol un cas nou. Si demanes ajuda, es registra el suport. La llibreta et proposa una altra situació perquè puguis demostrar què saps fer sense pistes. Cada objectiu necessita una resolució autònoma per comptar com a assolit. Els repassos s’espaiaran 2, 7 i 21 dies segons els encerts. El 80 % dels reptes és un criteri intern que s’aplica a les fites de cada districte.
@@ -20,6 +20,25 @@ Els simuladors funcionen al navegador. A **Fitxers de pràctica opcionals** hi h
 Des del mapa, obre **Guia i fitxers** per imprimir el temari, baixar el [quadern emplenable de 27 pàgines](../public/actic/quadern-actic-3.pdf) o descomprimir el [paquet de pràctiques](../public/actic/practiques-actic-3.zip). Desa una còpia del quadern per conservar les respostes en local. El curs no llegeix les notes del PDF.
 
 Consulta la [matriu dels 208 objectius](actic-cobertura.md) i l’[informe de verificació local](actic-verificacio.md) per revisar els criteris i repetir les comprovacions.
+
+## Com adaptar la durada
+
+A la **Diagnosi inicial**, comprova la resposta quan n’estiguis segur. Si l’encertes del tot, el bloc queda convalidat al moment. No cal arribar a una nota global. Les respostes parcials i els errors et porten a una pràctica relacionada. La resposta queda tancada quan la comproves. Si omets l’activitat, pots recuperar-la més endavant amb l’esborrany desat.
+
+Tria **Amplia la diagnosi** per demostrar altres blocs. Hi ha 55 activitats opcionals. Pots anar directament a una activitat des de la seva missió o seleccionar-la a **Tria un bloc**. Aquesta ampliació forma part del temps de repàs. Les 70 activitats de diagnosi són independents dels simulacres.
+
+| Encerts amb convalidació activa | Temps estalviat | Durada orientativa | Setmanes de fins a 5 h |
+| --- | ---: | ---: | ---: |
+| Cap | 0 min | 60 h | 12 |
+| Primera activitat, bloc 1.1.3 | 30 min | 59 h 30 min | 12 |
+| 15 de 15 a la diagnosi inicial | 7 h 40 min | 52 h 20 min | 11 |
+| 70 de 70 amb l’ampliació | 36 h | 24 h | 5 |
+
+El temps de cada missió es reparteix entre els seus blocs en franges de cinc minuts. Per això dos encerts poden estalviar temps diferents. Cada bloc es descompta un sol cop. La durada indica el temps previst per a tot l’itinerari adaptat. Inclou sempre l’acollida, els cinc reptes, el repàs i els dos simulacres amb revisió. El calendari del mapa i la guia que imprimeixes des del navegador s’actualitzen amb el pla. El quadern PDF conserva el programa complet de 60 h.
+
+A **Revisa les convalidacions**, al resum o al perfil, pots tornar a incloure un bloc i convalidar-lo de nou sense repetir la prova. També pots obrir-lo i practicar-lo voluntàriament. Es reconeixen els encerts complets que ja tenies desats. Si més endavant falles en un repte o simulacre, la llibreta et proposa un repàs i conserves la convalidació.
+
+Una missió queda coberta quan tots els blocs estan convalidats o resolts amb autonomia. La diagnosi no concedeix XP, no crea resolucions autònomes ni aprova reptes o simulacres. La convalidació només té efecte dins d’aquest curs de preparació.
 
 ## Fonts i decisions
 
@@ -31,6 +50,8 @@ Consulta la [matriu dels 208 objectius](actic-cobertura.md) i l’[informe de ve
 Les quotes per àrea, els enunciats i els criteris de crèdit parcial que la Generalitat no detalla són decisions pedagògiques. En una web estàtica, el material reservat es pot inspeccionar tècnicament. Les proves estan separades de les pràctiques per evitar repeticions durant l’ús habitual.
 
 ## Calendari orientatiu
+
+Aquesta és la proposta completa abans de la diagnosi. El mapa mostra les setmanes del teu pla personalitzat.
 
 | Setmana | Treball principal | Temps principal | Repàs adaptatiu |
 | ---: | --- | ---: | ---: |
@@ -128,6 +149,6 @@ Les respostes en blanc no sumen. «Valida» i el canvi d’activitat registren l
 
 ## Com reprendre la feina
 
-La versió web i la còpia local desen el progrés per separat. Per continuar una sessió, utilitza el mateix navegador, adreça i port. El mapa recorda l’última missió, el bloc i el pas, i prioritza el simulacre actiu. A **Perfil i progrés**, descarrega la còpia JSON abans de canviar de navegador o de passar de la còpia local al web. Guarda-la en privat. En un perfil de navegador buit, abans de triar cap itinerari, obre [Recupera l’ACTIC a Alertópolis](https://llopez-s.github.io/ticourse/#/recupera-actic), tria el fitxer i confirma la restauració. Una còpia només recupera les proves tancades. Acaba la prova oberta al navegador d’origen.
+La versió web i la còpia local desen el progrés per separat. Per continuar una sessió, utilitza el mateix navegador, adreça i port. El mapa recorda l’última missió, el bloc i el pas, i prioritza el simulacre actiu. A **Perfil i progrés**, descarrega la còpia JSON abans de canviar de navegador o de passar de la còpia local al web. Guarda-la en privat. En un perfil de navegador buit, abans de triar cap itinerari, obre [Recupera l’ACTIC a Alertópolis](https://llopez-s.github.io/ticourse/#/recupera-actic), tria el fitxer i confirma la restauració. La còpia inclou la diagnosi, les convalidacions, els blocs reincorporats i les proves tancades. Acaba la prova oberta al navegador d’origen.
 
 Si es mostra un avís d’espai, conserva la pàgina oberta i descarrega la feina de la sessió abans de recarregar. Evita editar la mateixa activitat en dues pestanyes. Les dades específiques de l’ACTIC es desen per separat. La sincronització general, quan està configurada, només comparteix els camps comuns del perfil.

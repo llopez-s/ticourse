@@ -51,7 +51,7 @@ const actic=counts.at(-1);
 for(const index of [1,2,3,9]) actic[index]='—';
 actic[4]=info.simulations;
 actic[7]=info.challenges;
-actic[8]=info.diagnosis;
+actic[8]=info.diagnosis+' + '+info.extendedDiagnosis+' opcionales';
 
 const start = '<!-- course-statistics:start -->';
 const end = '<!-- course-statistics:end -->';
@@ -61,7 +61,7 @@ const table = [
   '|---|---:|---:|---:|---:|---:|',
   ...labels.map((label, index) => '| ' + [label, ...counts.map((items) => items[index])].join(' | ') + ' |'),
   '',
-  '**[ACTIC avanzado](docs/actic-avancat.md)** · ' + info.hours + ' horas orientativas en catalán. La [matriz de cobertura](docs/actic-cobertura.md) detalla ' +
+  '**[ACTIC avanzado](docs/actic-avancat.md)** · ' + info.hours + ' horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. La [matriz de cobertura](docs/actic-cobertura.md) detalla ' +
     info.indicators + ' indicadores y ' + info.outcomes + ' resultados de aprendizaje. Incluye ' + info.files +
     ' archivos de práctica opcionales y ' + info.bank + ' actividades de simulacro en un banco independiente (' + info.a + ' en A, ' +
     info.b + ' en B y ' + info.extra + ' adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.',

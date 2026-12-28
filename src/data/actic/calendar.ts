@@ -14,13 +14,14 @@ export const WEEKS: [string, number, number][] = [
   ['Pràctica amb casos nous. Després, simulacre B i revisió final.', 150, 150],
 ];
 export function duration(minutes: number) {
+  if (!minutes) return '0 min';
   return (
     (minutes >= 60 ? Math.floor(minutes / 60) + ' h' : '') +
     (minutes % 60 ? (minutes >= 60 ? ' ' : '') + (minutes % 60) + ' min' : '')
   );
 }
 export function allocation(id: string, minutes: number) {
-  const demo = id === 'ac4m3' ? 12 : Math.round(minutes / 6);
-  const guide = minutes / 3;
+  const demo = id === 'ac4m3' && minutes === 75 ? 12 : Math.round(minutes / 6);
+  const guide = Math.round(minutes / 3);
   return [demo, guide, minutes - demo - guide];
 }

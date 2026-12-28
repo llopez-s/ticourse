@@ -1,3 +1,5 @@
+import { useItinerary } from './Credits';
+import { nextBlock } from '../../lib/actic/credits';
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { type Mission, type Aim, districtFor } from '../../data/actic/curriculum';
@@ -68,7 +70,7 @@ function Editor({ m, a, phase, go, station }: { station: Station } & Props) {
   const head = useRef<HTMLHeadingElement>(null);
   const verdict = useRef<HTMLDivElement>(null);
   const person = districtFor(m.sectionId)!.person;
-  const next = m.aims[m.aims.indexOf(a) + 1];
+  const next = nextBlock(useItinerary(), m, a);
   const guide = phase === 1;
   const seqKey = 'case-' + a.code;
   const round = b.selections[seqKey]?.[0] ?? 0;

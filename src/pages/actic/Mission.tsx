@@ -14,6 +14,8 @@ import {
 } from '../../lib/actic/progress';
 import { PILOT, steps } from '../../lib/actic/reservations';
 import { useStore } from '../../lib/store';
+import { blockMinutes, diagnosticFor, startBlock } from '../../lib/actic/credits';
+import { CreditToggle, useItinerary } from './Credits';
 import Practice from './Practice';
 import Reservations from './Reservations';
 
@@ -51,30 +53,43 @@ function Experiment({ m, expanded }: { m: Mission; expanded: boolean }) {
 
 function Lesson({ m }: { m: Mission }) {
   const b = useBook();
+  const plan = useItinerary();
   const [files, setFiles] = useState(false);
   const district = districtFor(m.sectionId)!;
   const { search, pathname } = useLocation();
   const navigate = useNavigate();
   const params = new URLSearchParams(search);
   const resume = b.selections['resume-' + m.id] ?? [0, 0];
+  // Choose the starting block on entry. Grading the last case must leave its feedback visible.
+  const [start] = useState(() => startBlock(plan, m, resume[0]));
   const target = params.get('objectiu');
   const ai = target
     ? Math.max(
         0,
         m.aims.findIndex((a) => a.code === target),
       )
-    : m.aims[resume[0]]
-      ? resume[0]
-      : 0;
+    : start;
   const a = m.aims[ai] ?? m.aims[0];
   const mode = modes.findIndex((p) => params.get('pas') === p);
   const phase =
-    mode >= 0 ? mode : pathname.startsWith('/quiz/') ? 2 : target ? 0 : modes[resume[1]] ? resume[1] : 0;
+    mode >= 0
+      ? mode
+      : pathname.startsWith('/quiz/')
+        ? 2
+        : target || ai !== resume[0]
+          ? 0
+          : modes[resume[1]]
+            ? resume[1]
+            : 0;
   const head = useRef<HTMLHeadingElement>(null);
   const completed = accomplished(b, m);
   const done = useStore((s) => s.lessons[m.id]);
-  const go = (n: number) => navigate(n === 2 ? independentLink(b, m, a.code) : missionLink(m, a.code, modes[n]));
-  const minutes = allocation(m.id, m.minutes);
+  const go = (n: number) =>
+    navigate(n === 2 ? independentLink(b, m, a.code) : missionLink(m, a.code, modes[n]));
+  const diagnostic = diagnosticFor(a.code);
+  const credited = plan.credits.has(a.code);
+  const planned = plan.missions[m.id];
+  const minutes = allocation(m.id, planned);
   const previous = useRef(search);
   useEffect(() => {
     if (previous.current !== search) {
@@ -103,7 +118,8 @@ function Lesson({ m }: { m: Mission }) {
       </Link>
       <div>
         <p className="ac-label">
-          Missió {m.code} · {duration(m.minutes)}
+          Missió {m.code} · {planned ? duration(planned) : 'Convalidada'}
+          {planned < m.minutes && ' · Estalvi de ' + duration(m.minutes - planned)}
         </p>
         <h1>{m.title}</h1>
       </div>
@@ -120,12 +136,18 @@ function Lesson({ m }: { m: Mission }) {
       </div>
       <details className="ac-card">
         <summary>
-          Objectius de la missió · {m.aims.filter((item) => independent(b, item) === item.outcomes.length).length}{' '}
-          / {m.aims.length} blocs
+          Objectius de la missió · {m.aims.filter((item) => !plan.pending.has(item.code)).length} /{' '}
+          {m.aims.length} blocs
         </summary>
         <p className="ac-small">
-          {minutes[0]} min de demostració · {minutes[1]} min de pràctica guiada · {minutes[2]} min de treball
-          autònom
+          {planned ? (
+            <>
+              {minutes[0]} min de demostració · {minutes[1]} min de pràctica guiada · {minutes[2]} min de
+              treball autònom
+            </>
+          ) : (
+            'Pots repassar qualsevol bloc de manera voluntària.'
+          )}
         </p>
         <ol className="ac-stack">
           {m.aims.map((item) => (
@@ -139,7 +161,8 @@ function Lesson({ m }: { m: Mission }) {
               </Link>
               <span className="ac-small">
                 {' '}
-                · {independent(b, item)}/{item.outcomes.length} amb autonomia
+                · {plan.credits.has(item.code) && 'Convalidat · '}
+                {independent(b, item)}/{item.outcomes.length} amb autonomia
               </span>
             </li>
           ))}
@@ -154,9 +177,35 @@ function Lesson({ m }: { m: Mission }) {
             {a.title}
           </h2>
         </div>
+        {plan.passed.has(a.code) ? (
+          <div className="ac-note ac-spread">
+            <div role="status">
+              <strong>
+                {credited ? 'Bloc convalidat' : 'Bloc inclòs al pla'} · {duration(blockMinutes[a.code])}
+              </strong>
+              {credited && (
+                <p className="ac-small">Pots practicar-lo quan vulguis. El temps ja s’ha descomptat.</p>
+              )}
+            </div>
+            <CreditToggle code={a.code} active={credited} />
+          </div>
+        ) : (
+          !b.work[diagnostic.key]?.checked && (
+            <p className="ac-small">
+              <Link to={diagnostic.to} className="ac-link">
+                Comprova si pots convalidar aquest bloc
+              </Link>{' '}
+              · {duration(blockMinutes[a.code])}
+            </p>
+          )
+        )}
         <nav className="ac-segment no-print" aria-label="Passos de la missió">
           {steps.map((s, i) => (
-            <Link key={s} aria-current={i === phase ? 'step' : undefined} to={missionLink(m, a.code, modes[i])}>
+            <Link
+              key={s}
+              aria-current={i === phase ? 'step' : undefined}
+              to={missionLink(m, a.code, modes[i])}
+            >
               {i + 1}. {s}
             </Link>
           ))}
@@ -199,9 +248,10 @@ function Lesson({ m }: { m: Mission }) {
           </Suspense>
         )}
       </details>
-      {done && (
+      {(done || plan.covered.has(m.id)) && (
         <p role="status" className="ac-note ac-success">
-          Missió completada. Pots repetir qualsevol bloc o començar el repte del districte.
+          {done ? 'Missió completada.' : 'Missió coberta amb convalidacions.'} Pots repetir qualsevol bloc o
+          començar el repte del districte.
         </p>
       )}
       <div className="ac-actions">

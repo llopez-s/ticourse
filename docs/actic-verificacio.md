@@ -1,17 +1,37 @@
 # Verificació local de l’ACTIC avançat
 
-**27 de desembre de 2026** · Alertópolis · Branca `feat/actic-avancat` a partir de `7097636a5de2137048bc1cc72680e07fdb8223a8`. Aquest informe recull les proves locals de la primera versió del curs abans d’integrar-la a `main`.
+## Convalidacions per bloc
+
+**28 de desembre de 2026** · Branca `feat/actic-convalidacions` a partir de `d4963936`. Les comprovacions locals utilitzen perfils de prova independents.
+
+| Cas | Resultat de la prova |
+| --- | --- |
+| Encert inicial | El bloc 1.1.3 descompta 30 min. El mapa mostra 59 h 30 min i la missió 1.1 queda en 1 h 30 min. |
+| Omissió i resposta parcial | Es recupera l’esborrany després de recarregar. En validar una resposta incompleta de tria múltiple, el bloc va a la llibreta i el pla es manté en 60 h. |
+| 15 encerts | 15 blocs convalidats i 52 h 20 min distribuïdes en 11 setmanes. |
+| 15 + 55 encerts | 70 blocs i 19 missions cobertes, 24 h en 5 setmanes. Els reptes, els simulacres, els XP i les resolucions autònomes queden intactes. L’orientació remet al primer repte. |
+| Revisió del pla | Tornar a incloure el primer bloc suma 30 min. Després de recarregar es pot convalidar de nou. La guia HTML, la navegació i el perfil reflecteixen els canvis. |
+| Continuïtat | Una còpia JSON amb un encert actiu i un de reincorporat al pla es restaura en un perfil buit. En canviar la versió del curs al mateix navegador i port, un perfil amb 15 encerts a `d4963936` passa de 60 h a 52 h 20 min sense escriure cap canvi al quadern ni als XP. |
+| Repàs | Un encert substitueix els errors anteriors del bloc en la proposta del dia. Un error posterior genera repàs i conserva la convalidació. |
+| Represa | El mapa torna a l’activitat opcional ajornada amb l’esborrany intacte. Després de cobrir una missió combinant convalidacions i casos autònoms, tornar a incloure un bloc permet reprendre la missió en aquest punt. |
+| Guia impresa | Amb tots els encerts, el PDF generat des del navegador mostra 24 h, 5 setmanes, 70 marques de convalidació, 208 caselles per repassar els objectius i 19 casos autònoms. |
+
+La prova `node scripts/check-actic-credits.cjs $url` comprova els fluxos d’ús i `node scripts/check-actic-profile.cjs $url` inclou l’exportació i la restauració. Les proves de `src/lib/actic/credits.test.ts` comproven també el càlcul de les setmanes i la combinació de pràctica i convalidació dins d’una mateixa missió. El recompte del curs exigeix una activitat per indicador i enunciats diferents dels 300 casos de simulacre.
+
+## Primera versió del curs
+
+**27 de desembre de 2026** · Alertópolis · Branca `feat/actic-avancat` a partir de `7097636a5de2137048bc1cc72680e07fdb8223a8`. Els resultats següents corresponen a la versió inicial, abans d’integrar-la a `main`.
 
 El curs es pot recórrer de principi a fi amb perfils locals. La [guia](actic-avancat.md) descriu el calendari, les fonts de la Generalitat i les regles pròpies de puntuació. La [matriu](actic-cobertura.md) permet trobar la missió, el criteri de revisió i els casos d’examen de cada indicador.
 
-## Què s’ha comprovat
+### Què es va comprovar a la primera versió
 
 | Àmbit | Resultat observat |
 | --- | --- |
 | Catàleg | Quatre itineraris. Canvis amb el selector a 320, 360, 390, 768, 1.024, 1.366 i 1.920 px. En seleccionar ACTIC, el document passa al català. En sortir, torna al castellà. Es conserven la lliçó, la millor nota i l’exempció del perfil de prova. |
 | Currículum | 19 missions, 70 indicadors i 208 resultats. Són 150 procediments, 53 actituds i 5 coneixements. Els 20 resultats amb IA explícita formen part d’aquests 208. Les claus de nivell 2 i 3 estan separades. |
 | Activitats | Els blocs combinen demostració, pràctica guiada i situacions autònomes. Els 69 blocs de decisions ofereixen 207 situacions i 1.230 alternatives incorrectes contextualitzades. El bloc 1.3.2 treballa tres objectius directament en una taula de reserves. |
-| Recorregut complet | Un perfil fictici resol la diagnosi de 15 activitats sense obtenir exempcions. Fa les 38 situacions dels 19 simuladors, completa els 208 objectius sense pistes i supera els cinc reptes mitjançant els controls de la pàgina. Es conserva la revisió en recarregar i no es repeteixen els punts. Cap petició als bancs cronometrats durant aquest recorregut. |
+| Recorregut complet | Un perfil fictici resol la diagnosi de 15 activitats abans que s’introduïssin les convalidacions per bloc. Fa les 38 situacions dels 19 simuladors, completa els 208 objectius sense pistes i supera els cinc reptes mitjançant els controls de la pàgina. Es conserva la revisió en recarregar i no es repeteixen els punts. Cap petició als bancs cronometrats durant aquest recorregut. |
 | Ajuda i transferència | A «Reserves que no quadren», un perfil demana suport, tanca el diàleg i recupera el focus, la regla i les seleccions. Resol després una llista diferent sense ajuda. Un segon perfil fa el cas directament. El reforç i l’autoavaluació externa no acrediten domini per si sols. |
 | Planificació | Les proves comproven sessions de 5, 10, 20 o 30 minuts, tria alternativa, prioritat de represa d’un simulacre i retorn als 2, 7 i 21 dies. Es conserven el nombre d’intents i les vuit observacions més recents per objectiu. |
 | Dos perfils | Amb la mateixa sessió de deu minuts, un error en validació de dades porta al bloc 1.3.2 i un error en privacitat al 4.2.4. S’ha canviat la proposta, s’ha recuperat després de recarregar i s’ha obert la pràctica de la llibreta. L’accés directe a lliçó, diagnosi, llibreta i examen de les tres altres pistes ha conservat l’idioma, la targeta i l’historial en tornar a l’ACTIC. |
@@ -94,6 +114,7 @@ $env:NODE_PATH = Join-Path $qa 'node_modules'
 $url = 'http://127.0.0.1:4183/ticourse/'
 node scripts/check-actic-pilot.cjs $url
 node scripts/check-actic-journey.cjs $url
+node scripts/check-actic-credits.cjs $url
 node scripts/check-actic-course.cjs $url
 node scripts/check-actic-exam.cjs $url
 node scripts/check-actic-layout.cjs $url
@@ -134,7 +155,7 @@ S’han provat les dues modalitats. La generació utilitza una carpeta nova i de
 
 ## Límits i revisió amb alumnat
 
-Les **60 hores** són una proposta de dedicació. El calendari suma una hora d’acollida, 36 de missions, 10 de reptes, 8 de repàs i 5 de simulacres amb revisió. Les proves addicionals i les pràctiques externes són opcionals. No s’ha fet una prova longitudinal de 60 hores amb persones.
+Les **60 hores** són la proposta de dedicació abans de les convalidacions. El calendari complet suma una hora d’acollida, 36 de missions, 10 de reptes, 8 de repàs i 5 de simulacres amb revisió. Les proves addicionals i les pràctiques externes són opcionals. No s’ha fet una prova longitudinal de 60 hores amb persones.
 
 La [fitxa per a la prova amb alumnat](actic-prova-amb-alumnat.md) inclou un encàrrec, una sessió de 45 minuts, solucions per a qui observa i comprovacions amb tecnologia de suport. Per validar la durada i la dificultat, convé observar un grup que necessiti recuperar el nivell mitjà i un grup que ja treballi amb autonomia. Cal registrar temps per format, pistes utilitzades, errors repetits i encert en una situació nova. També queda pendent una prova amb lector de pantalla real. Les comprovacions d’accessibilitat fetes cobreixen estructura, noms, focus, teclat i zoom. La pràctica de fabricació és una simulació, sense cap màquina connectada.
 

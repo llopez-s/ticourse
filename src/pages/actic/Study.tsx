@@ -11,9 +11,11 @@ import { buildQueue, currentRecallCard, NEW_PER_DAY, review } from '../../lib/sr
 import { useStudyDate } from '../../lib/useStudyDate';
 import ProfileExportPanel from '../../components/ProfileExportPanel';
 import { Calendar } from './Map';
+import { CreditSummary, useItinerary } from './Credits';
 
 export function ReviewBook() {
   const b = useBook();
+  const plan = useItinerary();
   const pending = queue(b).filter((t) => t.priority <= 2);
   const independentCount = MISSIONS.flatMap((m) => m.aims).reduce((n, a) => n + independent(b, a), 0);
   return (
@@ -24,6 +26,13 @@ export function ReviewBook() {
         decisió, aquí trobaràs una pràctica relacionada. El repàs torna al cap de 2, 7 o 21 dies segons els
         encerts.
       </p>
+      {plan.saved > 0 && (
+        <p className="ac-small">
+          {plan.credits.size === 1 ? 'Un bloc convalidat' : plan.credits.size + ' blocs convalidats'} ·{' '}
+          {duration(plan.saved)} d’estalvi. Si més endavant t’equivoques, podràs repassar el bloc i conservar
+          la convalidació.
+        </p>
+      )}
       {!pending.length && (
         <p className="ac-note">
           Avui no hi ha cap decisió pendent de repàs.{' '}
@@ -292,10 +301,10 @@ export function Search({ glossary = false }: { glossary?: boolean }) {
 export function Profile({ milestones = false }: { milestones?: boolean }) {
   const b = useBook();
   const xp = useStore((s) => s.xp);
-  const lessons = useStore((s) => s.lessons);
+  const plan = useItinerary();
   const bosses = useStore((s) => s.bosses);
   const exams = useStore((s) => s.exams).filter((e) => e.track === 'actic');
-  const n = MISSIONS.filter((m) => lessons[m.id]).length;
+  const n = plan.covered.size;
   const independently = MISSIONS.flatMap((m) => m.aims)
     .flatMap((a) => a.outcomes)
     .filter((o) => record(b, o.key)?.independent).length;
@@ -305,8 +314,9 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
     <div className="ac-stack ac-page">
       <h1>{milestones ? 'Fites del curs' : 'Perfil i progrés'}</h1>
       <p>
-        {xp} XP compartits · {n} de 19 missions · {exams.length} simulacres de l’ACTIC
+        {xp} XP compartits · {n} de 19 missions cobertes · {exams.length} simulacres de l’ACTIC
       </p>
+      <CreditSummary plan={plan} manage />
       <p className="ac-note">
         {independently} / 208 objectius amb evidència autònoma en aquest navegador. El progrés del curs i els
         resultats de pràctica són orientatius.
@@ -314,7 +324,7 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
       <ul className="ac-stack">
         {DISTRICTS.map((d) => {
           const list = MISSIONS.filter((m) => m.sectionId === d.id);
-          const solved = list.filter((m) => lessons[m.id]).length;
+          const solved = list.filter((m) => plan.covered.has(m.id)).length;
           return (
             <li key={d.id} data-area={d.num} className="ac-card ac-join">
               <p className="ac-label">
@@ -322,7 +332,7 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
               </p>
               <h2>{d.name}</h2>
               <p>
-                {solved} / {list.length} missions · Millor resultat del repte {bosses[d.id] ?? 0} %
+                {solved} / {list.length} missions cobertes · Millor resultat del repte {bosses[d.id] ?? 0} %
               </p>
               <div className="ac-actions">
                 <Link className="ac-link" to={'/section/' + d.id}>
@@ -337,8 +347,8 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
         })}
       </ul>
       <p className="ac-small">
-        Completa les missions i obtén almenys un 80 % al repte per assolir la fita del districte. És un criteri
-        intern del curs.
+        Per assolir la fita, cobreix les missions amb pràctiques o convalidacions i obtén almenys un 80 % al
+        repte. És un criteri intern del curs. La diagnosi no dona XP.
       </p>
       {!milestones && (
         <>
@@ -348,8 +358,9 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
           <div className="ac-card ac-stack">
             <h2>Continuïtat entre dispositius</h2>
             <p>
-              Les missions, les fites, les targetes i el resum de les proves són compatibles amb el perfil
-              compartit. Els objectius detallats, el treball i els simulacres complets queden aquí.
+              El perfil compartit conserva les missions completades, els reptes, les targetes i el resum de
+              les proves. La diagnosi, les convalidacions, els objectius detallats i els simulacres complets
+              es desen en aquest navegador.
             </p>
             <p>
               Per recuperar-los en un altre navegador, descarrega la còpia i obre aquesta adreça en un perfil buit
@@ -381,6 +392,7 @@ export function Profile({ milestones = false }: { milestones?: boolean }) {
 
 export function PrintGuide() {
   const { id } = useParams();
+  const plan = useItinerary();
   return (
     <div className="ac-stack ac-page ac-print">
       <div className="ac-spread no-print">
@@ -393,14 +405,19 @@ export function PrintGuide() {
       </div>
       <h1>Guia de l’ACTIC avançat</h1>
       <p>
-        Alertópolis · Curs independent de 60 hores. Fes una primera prova, comprova els errors amb l’exemple i
-        repeteix-la amb dades diferents. Marca cada criteri que puguis demostrar sense ajuda.
+        Alertópolis · Preparació independent · {duration(plan.total)} en total.
+        {plan.saved > 0 &&
+          ' La diagnosi t’estalvia ' +
+            duration(plan.saved) +
+            '. Els blocs convalidats són de repàs voluntari.'}{' '}
+        Fes una primera prova, comprova els errors amb l’exemple i repeteix-la amb dades diferents. Marca cada
+        criteri que puguis demostrar sense ajuda.
       </p>
       <section className="ac-card ac-stack no-print" aria-labelledby="materials-actic">
         <h2 id="materials-actic">Practica fora de línia</h2>
         <p>
-          El quadern inclou el calendari, les missions i els cinc reptes. Desa’n una còpia per conservar les
-          respostes. Les notes del PDF no canvien el progrés a Alertópolis.
+          El quadern inclou el calendari original de 60 h, les missions i els cinc reptes. Desa’n una còpia
+          per conservar les respostes. Les notes del PDF no canvien el progrés a Alertópolis.
         </p>
         <p>Descomprimeix el paquet per obrir les 19 guies i els 41 fitxers amb dades de pràctica.</p>
         <div className="ac-actions">
@@ -416,13 +433,14 @@ export function PrintGuide() {
       {MISSIONS.filter((m) => !id || id === m.sectionId).map((m) => (
         <section className="ac-stack" key={m.id}>
           <h2>
-            {m.code} · {m.title} · {duration(m.minutes)}
+            {m.code} · {m.title} · {plan.missions[m.id] ? duration(plan.missions[m.id]) : 'Convalidada'}
           </h2>
           <p>{m.goal}</p>
           {m.aims.map((a) => (
             <div key={a.code}>
               <h3>
                 {a.code} · {a.title}
+                {plan.credits.has(a.code) && ' · Convalidat'}
               </h3>
               <ol>
                 {a.outcomes.map((o) => (
