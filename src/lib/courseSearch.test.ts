@@ -22,6 +22,50 @@ describe('course search', () => {
     expect(search('routingswitch')).toEqual([]);
   });
 
+  it('shows the matching text when a result was found in the additional lab briefing', () => {
+    const scope = {
+      sections: [], modules: [], glossary: [],
+      labs: [{
+        id: 'practice', sectionId: 's1', title: 'Practice', icon: 'book', minutes: 5, xp: 1,
+        kind: 'order' as const, brief: 'A short introduction.',
+        mission: { n: 1, briefing: 'A synthetic exercise about planets and telescopes.' },
+      }],
+    };
+    for (const search of [createCourseSearch(scope), createCourseSearch({ name: 'synthetic', rows: projectSearch(scope) })]) {
+      expect(search('telescopes')).toEqual([expect.objectContaining({
+        key: 'practice', to: '/lab/practice', score: 3,
+        excerpt: '…duction. A synthetic exercise about planets and telescopes.',
+      })]);
+      expect(search('introduction')).toEqual([expect.objectContaining({
+        key: 'practice', to: '/lab/practice', score: 3, excerpt: 'A short introduction.',
+      })]);
+      expect(search('practice')).toEqual([expect.objectContaining({
+        key: 'practice', to: '/lab/practice', score: 11, excerpt: 'A short introduction.',
+      })]);
+    }
+  });
+
+  it('centers a long lab excerpt on the missing briefing match, not an earlier brief term', () => {
+    const scope = {
+      sections: [], modules: [], glossary: [],
+      labs: [{
+        id: 'practice', sectionId: 's1', title: 'Practice', icon: 'book', minutes: 5, xp: 1,
+        kind: 'order' as const, brief: 'A short simple introduction.',
+        mission: { n: 1, briefing: 'Ordinary background. '.repeat(20) + 'This part is about telescopes.' },
+      }],
+    };
+    for (const search of [createCourseSearch(scope), createCourseSearch({ name: 'synthetic', rows: projectSearch(scope) })]) {
+      const [combined] = search('short telescopes');
+      expect(combined).toMatchObject({ to: '/lab/practice', score: 6 });
+      expect(combined.excerpt).toContain('telescopes');
+      expect(combined.excerpt.startsWith('…')).toBe(true);
+      // The title-only word cannot justify substituting the combined lab field.
+      expect(search('practice short simple introduction')).toEqual([expect.objectContaining({
+        to: '/lab/practice', score: 12, excerpt: 'A short simple introduction.',
+      })]);
+    }
+  });
+
   it('finds lesson prose and tables, linking to the matching block', () => {
     const prose = searchCourse(TRACKS.gcti, 'Sherman Kent');
     expect(prose.find((result) => result.key === 's1m1')?.to).toMatch(/^\/learn\/s1m1\?block=\d+$/);

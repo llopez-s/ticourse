@@ -190,7 +190,17 @@ export function createCourseSearch(scope: SearchScope | SearchData) {
       }
 
       const field = fields[best];
-      const rawExcerpt = item.kind === 'lesson' && best > 0 ? field.text : excerptText;
+      // A lab's second field includes the mission briefing as well as the short brief.
+      // Center the excerpt on terms matched by that field but missing from the brief.
+      let labTerms: string[] | undefined;
+      if (item.kind === 'lab' && best > 0) {
+        const brief = normalize(excerptText);
+        labTerms = terms.filter((term) =>
+          !brief.includes(term) && field.normalized.includes(term)
+        );
+      }
+      const rawExcerpt = (item.kind === 'lesson' && best > 0) || labTerms?.length
+        ? field.text : excerptText;
       let prepared = excerpts.get(rawExcerpt);
       if (!prepared) {
         const text = clean(rawExcerpt);
@@ -199,7 +209,7 @@ export function createCourseSearch(scope: SearchScope | SearchData) {
       }
       results.push({
         ...item,
-        excerpt: excerpt(prepared.text, prepared.normalized, terms),
+        excerpt: excerpt(prepared.text, prepared.normalized, labTerms?.length ? labTerms : terms),
         to: field.to ?? item.to,
         score: bestScore + titleHits * 3,
       });
