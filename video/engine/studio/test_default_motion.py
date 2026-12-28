@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from PIL import Image
 
@@ -14,7 +15,7 @@ from graphics import Artwork
 from keys import keyed_frames, sample
 from anchors import screen
 from layout import (
-    POSE, Board, bind_travel, inside, overlaps, push_room, scene_score, screen_box, stillness, validate,
+    POSE, Board, bind_travel, inside, overlaps, push_room, scene_score, screen_box, stillness, time_of, validate,
 )
 
 ASSETS = {"network": {"clips": {"connect": [1, 38]}}}
@@ -136,6 +137,24 @@ class DefaultMotionTests(unittest.TestCase):
         self.assertEqual(strip["a"], answer)
         self.assertGreaterEqual(change, answer)
         self.assertEqual(poses[-1], 38)
+
+    def test_reveal_poses_wait_for_their_words(self):
+        tl = clock(1200, {"c1": 5, "ok": 400, "nota": 700, "c2": 800}, [QUIZ])
+        beats = [{"at": "c1", "big": "Antes"}, {"at": "c2", "big": "Después"}]
+        sc = {**BASE, "art": {"modelId": "network", "beats": beats}}
+
+        def strip(reveal):
+            tl["questions"] = [{**QUIZ, "reveal": reveal}]
+            with mock.patch("layout.time_of", side_effect=lambda beat, *rest: 520 if beat.get("target") == "medir" else time_of(beat, *rest)):
+                score = scene_score(self.art, sc, tl, ASSETS, "opo", ["s"], version=2, collect_only=True)
+            return next(r for r in models(score) if r["a"] == 400)
+
+        cued = strip({"motion": "connect", "actionCues": {"20": "medir"}})
+        self.assertEqual(cued["frames"].index(20) + cued["a"], 520)
+        self.assertEqual(cued["frames"][-1], 38)
+        self.assertLess(strip({"motion": "connect"})["frames"].index(20) + 400, 440)
+        with self.assertRaisesRegex(ValueError, "necesita su acción"):
+            strip({"actionCues": {"20": "medir"}})
 
     def test_collect_pass_tolerates_missing_box_but_the_real_pass_does_not(self):
         tl = clock(1200, {"c1": 5, "ok": 400, "nota": 500, "c2": 700}, [QUIZ])

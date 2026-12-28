@@ -1,0 +1,952 @@
+{
+ "version": 3,
+ "slug": "compensar-arcedo",
+ "title": "Madurez, medidas compensatorias y adicionales del ENS",
+ "shortTitle": "Después de firmar",
+ "autoSfx": true,
+ "pilot": [
+  "s01-01",
+  "s01-02",
+  "s02-01",
+  "s02-02",
+  "s02-03",
+  "s02-04",
+  "s02-05",
+  "s02-06",
+  "s03-01",
+  "s03-02",
+  "s03-03"
+ ],
+ "takes": {
+  "s01-01": {
+   "emocion": "intriga"
+  },
+  "s02-04": {
+   "emocion": "calidez"
+  },
+  "s03-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "manual"
+   }
+  },
+  "s04-02": {
+   "emocion": "sorpresa"
+  },
+  "s04-07": {
+   "emocion": "calidez"
+  },
+  "s05-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "aisla"
+   }
+  },
+  "s06-02": {
+   "emocion": "sorpresa"
+  },
+  "s06-03": {
+   "emocion": "calidez"
+  },
+  "s07-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "prueba"
+   }
+  },
+  "s07-02": {
+   "emocion": "alegria"
+  },
+  "s07-03": {
+   "seed": 1492
+  },
+  "s08-04": {
+   "seed": 4242
+  },
+  "s09-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "avisan",
+    "actionCues": {
+     "33": "medir",
+     "47": "cuánta",
+     "60": "avisa"
+    }
+   }
+  },
+  "s09-02": {
+   "emocion": "alegria"
+  },
+  "s10-01": {
+   "emocion": "alegria"
+  },
+  "s10-03": {
+   "emocion": "calidez"
+  }
+ },
+ "scenes": {
+  "s01-hook": {
+   "model": "expediente",
+   "label": "NÓMINAS  ·  SUPUESTO",
+   "heading": "Firmada y en su carpeta",
+   "beats": [
+    {
+     "at": "signed",
+     "big": "La lista ya está firmada",
+     "detail": "La Declaración de Aplicabilidad de las nóminas",
+     "layout": "amplia",
+     "motion": "firma",
+     "actionCues": {
+      "1": "lista",
+      "13": "medidas",
+      "21": "nóminas"
+     }
+    },
+    {
+     "at": "pc",
+     "big": "Este no admite el antivirus",
+     "detail": "Un ordenador antiguo, una semana después",
+     "model": "equipo",
+     "layout": "amplia",
+     "motion": "rechaza",
+     "actionCues": {
+      "1": "aparece",
+      "12": "ordenador",
+      "23": "admite"
+     },
+     "transition": "cortina",
+     "stamps": [
+      {
+       "text": "SIN ANTIVIRUS",
+       "word": "admite",
+       "color": "coral",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "title",
+     "big": "Firmar no instala nada",
+     "detail": "La lista dice qué hace falta. Ponerlo es otra cosa",
+     "model": "expediente",
+     "layout": "amplia-izquierda",
+     "motion": "abre",
+     "actionCues": {
+      "33": "Firmar",
+      "43": "lista",
+      "53": "instala"
+     }
+    },
+    {
+     "at": "promise",
+     "big": "Qué vas a ver",
+     "model": "expediente",
+     "motion": "saca",
+     "actionCues": {
+      "63": "medida",
+      "75": "cuando",
+      "86": "conviene"
+     },
+     "style": "steps",
+     "title": "Con cada medida",
+     "label": "QUÉ VAS A VER",
+     "rows": [
+      [
+       "¿Funciona?",
+       "Cuánto te puedes fiar"
+      ],
+      [
+       "¿No puedes ponerla?",
+       "La cambias por otra"
+      ],
+      [
+       "¿Conviene poner más?",
+       "Le sumas otra medida"
+      ]
+     ],
+     "rowCues": {
+      "1": "medida",
+      "2": "qué",
+      "3": "conviene"
+     }
+    }
+   ]
+  },
+  "s02-madurez": {
+   "model": "medidor",
+   "label": "MADUREZ DE CADA MEDIDA",
+   "heading": "Del cero al cinco",
+   "beats": [
+    {
+     "at": "ask",
+     "big": "¿Cuánto te puedes fiar?",
+     "detail": "De las medidas que ya están puestas",
+     "layout": "amplia",
+     "motion": "mide",
+     "actionCues": {
+      "1": "piensa",
+      "13": "puestas",
+      "22": "fiar"
+     }
+    },
+    {
+     "at": "scale",
+     "big": "Del cero al cinco",
+     "detail": "La madurez se mira medida por medida",
+     "model": "escalera",
+     "layout": "amplia",
+     "motion": "recorre",
+     "actionCues": {
+      "1": "madurez",
+      "15": "escala",
+      "28": "cinco"
+     },
+     "transition": "empuje"
+    },
+    {
+     "at": "low",
+     "big": "Del cero al uno",
+     "detail": "L0, inexistente. L1, inicial: se hace cuando alguien se acuerda",
+     "model": "copias",
+     "layout": "amplia-izquierda",
+     "motion": "suelta",
+     "actionCues": {
+      "1": "cero",
+      "11": "uno",
+      "22": "acuerda"
+     },
+     "label": "COPIAS  ·  EJEMPLO"
+    },
+    {
+     "at": "two",
+     "big": "Dos: sale siempre, en parte de memoria",
+     "detail": "L2, reproducible pero intuitivo",
+     "model": "copias",
+     "layout": "amplia-izquierda",
+     "motion": "memoria",
+     "actionCues": {
+      "33": "el",
+      "46": "siempre",
+      "57": "cabeza"
+     },
+     "label": "COPIAS  ·  EJEMPLO"
+    },
+    {
+     "at": "three",
+     "big": "Tres: está todo escrito",
+     "detail": "L3, proceso definido. Otra persona puede hacerlo igual",
+     "model": "copias",
+     "layout": "amplia-izquierda",
+     "motion": "escrito",
+     "actionCues": {
+      "67": "tres",
+      "81": "escrito",
+      "89": "otra"
+     },
+     "label": "COPIAS  ·  EJEMPLO",
+     "emphasis": [
+      {
+       "text": "escrito",
+       "as": "subraya",
+       "word": "escrito"
+      }
+     ]
+    },
+    {
+     "at": "four",
+     "big": "Cuatro: se mide y se decide",
+     "detail": "L4, gestionado y medible",
+     "model": "medidor",
+     "layout": "amplia",
+     "motion": "decide",
+     "actionCues": {
+      "35": "miden",
+      "47": "datos",
+      "56": "decide"
+     }
+    },
+    {
+     "at": "five",
+     "big": "Cinco: mejora constante",
+     "detail": "L5, optimizado. No se exige en ninguna categoría",
+     "model": "medidor",
+     "layout": "amplia",
+     "motion": "mejora",
+     "actionCues": {
+      "67": "cinco",
+      "78": "estar",
+      "86": "mejorando"
+     }
+    },
+    {
+     "at": "minimum",
+     "big": "El mínimo de cada categoría",
+     "detail": "Según la categoría del sistema",
+     "model": "escalera",
+     "motion": "minimos",
+     "actionCues": {
+      "41": "básica",
+      "53": "media",
+      "63": "alta"
+     },
+     "style": "closing"
+    }
+   ]
+  },
+  "s03-p1": {
+   "model": "llaves",
+   "label": "LOS ACCESOS DE QUIEN SE VA",
+   "heading": "Todo en la cabeza",
+   "beats": [
+    {
+     "at": "trap-1",
+     "big": "Depende de quien lo sabe",
+     "detail": "En sus vacaciones, una cuenta puede quedarse abierta",
+     "layout": "amplia",
+     "motion": "vacaciones",
+     "actionCues": {
+      "41": "sale",
+      "52": "vacaciones",
+      "63": "abierta"
+     },
+     "label": "TRAMPA A  ·  IMAGEN",
+     "style": "warning"
+    },
+    {
+     "at": "rule-a",
+     "big": "Medir y decidir ya es del cuatro",
+     "detail": "L4, el mínimo de la categoría ALTA",
+     "model": "medidor",
+     "layout": "amplia-izquierda",
+     "motion": "mide",
+     "actionCues": {
+      "1": "datos",
+      "13": "eficaz",
+      "22": "decidir"
+     },
+     "label": "MADUREZ"
+    }
+   ]
+  },
+  "s04-compensar": {
+   "model": "equipo",
+   "label": "UN ORDENADOR ANTIGUO  ·  SUPUESTO",
+   "heading": "El ordenador que no admite antivirus",
+   "beats": [
+    {
+     "at": "old",
+     "big": "Con antivirus, su programa deja de funcionar",
+     "detail": "Este equipo prepara un fichero de nóminas",
+     "layout": "amplia",
+     "motion": "rechaza",
+     "actionCues": {
+      "1": "programa",
+      "12": "funcionar",
+      "23": "instalas"
+     }
+    },
+    {
+     "at": "required",
+     "big": "La tabla exige protegerlo",
+     "detail": "op.exp.6, protección frente a código dañino",
+     "model": "muralla",
+     "layout": "amplia",
+     "motion": "falla",
+     "actionCues": {
+      "1": "medidas",
+      "13": "exige",
+      "30": "dañino"
+     },
+     "transition": "relevo",
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+    },
+    {
+     "at": "required",
+     "word": "Dejar",
+     "big": "Una nota no arregla nada",
+     "detail": "El riesgo sigue ahí",
+     "model": "equipo",
+     "layout": "amplia",
+     "motion": "nota",
+     "actionCues": {
+      "35": "nota",
+      "45": "viejo",
+      "54": "arregla"
+     },
+     "transition": "cortina",
+     "style": "warning",
+     "label": "UN ORDENADOR ANTIGUO  ·  SUPUESTO"
+    },
+    {
+     "at": "swap",
+     "big": "Medida compensatoria",
+     "detail": "Cambias una medida por otra. Artículo 28.3",
+     "model": "muralla",
+     "layout": "amplia-izquierda",
+     "motion": "encaja",
+     "actionCues": {
+      "37": "cambiar",
+      "50": "otra",
+      "63": "compensatoria"
+     },
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+     "emphasis": [
+      {
+       "text": "compensatoria",
+       "as": "marca",
+       "word": "compensatoria"
+      }
+     ]
+    },
+    {
+     "at": "risk",
+     "big": "El mismo riesgo",
+     "detail": "Imagen · el mismo riesgo que la original",
+     "model": "balanza",
+     "motion": "equilibra",
+     "actionCues": {
+      "81": "riesgo",
+      "88": "igual"
+     },
+     "style": "closing"
+    },
+    {
+     "at": "write",
+     "big": "Justifícalo y apúntalo en la lista",
+     "detail": "Qué has puesto y a qué medida sustituye",
+     "model": "despacho",
+     "layout": "amplia",
+     "motion": "apunta",
+     "actionCues": {
+      "1": "escrito",
+      "14": "Declaración",
+      "23": "sustituye"
+     },
+     "label": "DECLARACIÓN DE APLICABILIDAD"
+    },
+    {
+     "at": "approve",
+     "big": "Informática lo propone y lo monta",
+     "model": "despacho",
+     "layout": "protagonista",
+     "motion": "propone",
+     "actionCues": {
+      "37": "Informática",
+      "48": "proponer",
+      "60": "montarlo"
+     },
+     "pins": [
+      {
+       "anchor": "mesa1",
+       "text": "Informática",
+       "word": "Informática"
+      }
+     ]
+    },
+    {
+     "at": "approve",
+     "word": "Pero",
+     "big": "Lo aprueba el responsable de la seguridad",
+     "model": "despacho",
+     "layout": "protagonista",
+     "motion": "aprueba",
+     "actionCues": {
+      "69": "aprueba",
+      "80": "seguridad",
+      "91": "Unidad"
+     },
+     "pins": [
+      {
+       "anchor": "mesa2",
+       "text": "Unidad de Seguridad",
+       "word": "Unidad"
+      }
+     ]
+    },
+    {
+     "at": "detail",
+     "big": "Demuestra que la nueva protege",
+     "detail": "No hace falta que la original sea imposible",
+     "model": "muralla",
+     "layout": "amplia-izquierda",
+     "motion": "resiste",
+     "actionCues": {
+      "77": "imposible",
+      "91": "demuestres",
+      "98": "protege"
+     },
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+    }
+   ]
+  },
+  "s05-p2": {
+   "model": "equipo",
+   "label": "UN ORDENADOR ANTIGUO  ·  SUPUESTO",
+   "heading": "Cuatro propuestas",
+   "beats": [
+    {
+     "at": "trap-2",
+     "big": "Las copias llegan después",
+     "detail": "Recuperan los datos, pero no evitan que se infecte",
+     "layout": "amplia",
+     "motion": "tarde",
+     "actionCues": {
+      "105": "copias",
+      "116": "después",
+      "123": "daño"
+     },
+     "label": "TRAMPA A  ·  HACER COPIAS CADA NOCHE",
+     "style": "warning"
+    },
+    {
+     "at": "prove",
+     "big": "Falta justificarla y aprobarla",
+     "detail": "Justificas que protege igual o mejor y la Unidad lo aprueba",
+     "model": "despacho",
+     "layout": "amplia",
+     "motion": "aprueba",
+     "actionCues": {
+      "69": "justificar",
+      "80": "Unidad",
+      "91": "apruebe"
+     },
+     "transition": "relevo",
+     "label": "DECLARACIÓN DE APLICABILIDAD"
+    }
+   ]
+  },
+  "s06-adicional": {
+   "model": "respaldo",
+   "label": "REGISTRO ELECTRÓNICO",
+   "heading": "La copia que nadie pedía",
+   "beats": [
+    {
+     "at": "registry",
+     "big": "Una copia en otro edificio",
+     "detail": "En Valdecierzo. La tabla no se la exigía",
+     "layout": "amplia",
+     "motion": "lleva",
+     "actionCues": {
+      "1": "registro",
+      "12": "copia",
+      "24": "edificio"
+     }
+    },
+    {
+     "at": "monday",
+     "big": "Cifrados sus servidores y las copias del CPD",
+     "detail": "Un lunes, un ataque",
+     "model": "respaldo",
+     "layout": "amplia",
+     "motion": "cifra",
+     "actionCues": {
+      "35": "cifró",
+      "47": "copias",
+      "59": "CPD"
+     },
+     "style": "warning"
+    },
+    {
+     "at": "monday",
+     "word": "La",
+     "big": "La del otro edificio se salvó",
+     "detail": "Con ella se recuperó el registro",
+     "model": "respaldo",
+     "layout": "amplia",
+     "motion": "rescata",
+     "actionCues": {
+      "71": "otro",
+      "86": "salvó",
+      "97": "recuperó"
+     },
+     "stamps": [
+      {
+       "text": "SE SALVÓ",
+       "word": "salvó",
+       "color": "cyan",
+       "tilt": -7,
+       "at": [
+        1500,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "extra",
+     "big": "Una medida adicional",
+     "detail": "Imagen · no sustituye a nada: se suma",
+     "model": "sastre",
+     "motion": "tirantes",
+     "actionCues": {
+      "1": "copia",
+      "12": "adicional",
+      "30": "suma"
+     },
+     "style": "closing"
+    },
+    {
+     "at": "who",
+     "big": "La añade el responsable de la seguridad",
+     "detail": "Según los riesgos. También puede sumar refuerzos opcionales",
+     "model": "sastre",
+     "layout": "amplia",
+     "motion": "cajones",
+     "actionCues": {
+      "41": "añadir",
+      "56": "refuerzos",
+      "63": "sumar"
+     },
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+    },
+    {
+     "at": "privacy",
+     "big": "Con datos personales, manda lo más exigente",
+     "detail": "Su análisis de riesgos o su evaluación de impacto. Artículo 3",
+     "model": "salto",
+     "layout": "amplia",
+     "motion": "exige",
+     "actionCues": {
+      "39": "evaluación",
+      "51": "exigente",
+      "63": "manda"
+     },
+     "transition": "empuje",
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+    },
+    {
+     "at": "classified",
+     "big": "Complementarias: información clasificada",
+     "detail": "No son las adicionales. Artículo 2.2",
+     "model": "archivador",
+     "layout": "amplia-izquierda",
+     "motion": "guarda",
+     "actionCues": {
+      "33": "confundas",
+      "42": "complementarias",
+      "56": "clasificada"
+     },
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+     "emphasis": [
+      {
+       "text": "clasificada",
+       "as": "subraya",
+       "word": "clasificada"
+      }
+     ]
+    }
+   ]
+  },
+  "s07-p3": {
+   "model": "copias",
+   "label": "LAS COPIAS DE LAS NÓMINAS",
+   "heading": "Probar las copias",
+   "beats": [
+    {
+     "at": "trap-3",
+     "big": "No subas el nivel para pedir más",
+     "detail": "Sería empezar por el final",
+     "model": "termometro",
+     "layout": "amplia",
+     "motion": "fuerza",
+     "actionCues": {
+      "1": "Subir",
+      "14": "sería",
+      "27": "final"
+     },
+     "label": "TRAMPA A  ·  IMAGEN",
+     "style": "warning"
+    },
+    {
+     "at": "trap-3",
+     "word": "nivel",
+     "big": "El nivel mide el daño",
+     "detail": "El que haría un fallo, y eso no ha cambiado",
+     "model": "termometro",
+     "layout": "amplia",
+     "motion": "mide",
+     "actionCues": {
+      "39": "nivel",
+      "51": "fallo",
+      "62": "cambiado"
+     },
+     "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+    },
+    {
+     "at": "rule-b",
+     "big": "La tabla es el mínimo",
+     "detail": "Imagen · de ahí hacia arriba, puedes añadir",
+     "model": "salto",
+     "motion": "margen",
+     "actionCues": {
+      "73": "mínimo",
+      "83": "arriba",
+      "93": "añadir"
+     },
+     "style": "closing"
+    }
+   ]
+  },
+  "s08-cambios": {
+   "model": "percha",
+   "label": "PERFIL ESPECÍFICO  ·  IMAGEN",
+   "heading": "Otra lista, otra categoría",
+   "beats": [
+    {
+     "at": "profile",
+     "big": "Otra lista, ya hecha",
+     "detail": "Supuesto: ¿vale para las nóminas?",
+     "layout": "amplia",
+     "motion": "trae",
+     "actionCues": {
+      "1": "lista",
+      "14": "hecha",
+      "24": "nóminas"
+     }
+    },
+    {
+     "at": "forwhom",
+     "big": "Para unas entidades y una categoría",
+     "detail": "Lo valida y publica el Centro Criptológico Nacional",
+     "model": "percha",
+     "layout": "amplia",
+     "motion": "etiquetas",
+     "actionCues": {
+      "35": "entidades",
+      "47": "categoría",
+      "56": "publica"
+     }
+    },
+    {
+     "at": "check",
+     "big": "Dos cosas que comprobar",
+     "model": "percha",
+     "motion": "compara",
+     "actionCues": {
+      "65": "entidades",
+      "79": "categoría",
+      "91": "sigues"
+     },
+     "style": "steps",
+     "title": "Antes de usarlo",
+     "rows": [
+      [
+       "Sus entidades",
+       "¿Son como la tuya?"
+      ],
+      [
+       "Su categoría",
+       "¿Es la de tu sistema?"
+      ],
+      [
+       "¿Algo no encaja?",
+       "Sigues con la tabla"
+      ]
+     ],
+     "rowCues": {
+      "1": "entidades",
+      "2": "categoría",
+      "3": "sigues"
+     }
+    },
+    {
+     "at": "grow",
+     "big": "De MEDIA a ALTA",
+     "detail": "Basta con que una dimensión suba a ALTO",
+     "model": "panel",
+     "layout": "amplia-izquierda",
+     "motion": "sube",
+     "actionCues": {
+      "1": "dimensión",
+      "17": "alto",
+      "26": "alta"
+     },
+     "label": "UN SISTEMA QUE CAMBIA"
+    },
+    {
+     "at": "cells",
+     "big": "Vuelves a leer la tabla",
+     "model": "panel",
+     "layout": "protagonista",
+     "motion": "filas",
+     "actionCues": {
+      "35": "filas",
+      "48": "refuerzo",
+      "59": "quedan"
+     },
+     "pins": [
+      {
+       "anchor": "fila1",
+       "text": "Gana un refuerzo",
+       "word": "refuerzo"
+      },
+      {
+       "anchor": "fila4",
+       "text": "Se queda igual",
+       "word": "igual"
+      }
+     ]
+    }
+   ]
+  },
+  "s09-p4": {
+   "model": "correo",
+   "label": "CONCIENCIACIÓN  ·  mp.per.3",
+   "heading": "La fila que no cambia",
+   "beats": [
+    {
+     "at": "trap-4",
+     "big": "La celda es la misma",
+     "detail": "Por eso parece que no hay trabajo",
+     "model": "panel",
+     "layout": "amplia",
+     "motion": "igual",
+     "actionCues": {
+      "75": "celda",
+      "87": "parece",
+      "96": "trabajo"
+     },
+     "label": "TRAMPA A  ·  NADA, PORQUE NO CAMBIA",
+     "style": "warning"
+    },
+    {
+     "at": "rule-c",
+     "big": "Sube la categoría, sube la madurez",
+     "detail": "De un tres a un cuatro en cada medida que aplica",
+     "model": "escalera",
+     "motion": "sube",
+     "actionCues": {
+      "77": "subir",
+      "86": "madurez",
+      "97": "medidas"
+     },
+     "style": "closing"
+    }
+   ]
+  },
+  "s10-cierre": {
+   "model": "equipo",
+   "label": "UN AÑO DESPUÉS  ·  SUPUESTO",
+   "heading": "Un año después",
+   "beats": [
+    {
+     "at": "solved",
+     "big": "Sigue trabajando, pero aislado",
+     "detail": "Con su justificación y el visto bueno de la Unidad",
+     "layout": "amplia",
+     "motion": "visto",
+     "actionCues": {
+      "133": "trabajando",
+      "141": "justificación",
+      "150": "visto"
+     },
+     "stamps": [
+      {
+       "text": "APROBADO",
+       "word": "visto",
+       "color": "cyan",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "rule-1",
+     "big": "Si cambias una medida",
+     "detail": "La nueva cubre el mismo riesgo",
+     "model": "muralla",
+     "layout": "amplia",
+     "motion": "encaja",
+     "actionCues": {
+      "37": "cambias",
+      "50": "medida",
+      "63": "nueva"
+     },
+     "transition": "empuje",
+     "label": "COMPENSATORIA  ·  IMAGEN"
+    },
+    {
+     "at": "rule-2",
+     "big": "Si añades una",
+     "detail": "No hace falta tocar los niveles",
+     "model": "sastre",
+     "layout": "amplia",
+     "motion": "estira",
+     "actionCues": {
+      "73": "añades",
+      "83": "tocar",
+      "93": "niveles"
+     },
+     "transition": "cortina",
+     "label": "ADICIONAL  ·  IMAGEN"
+    },
+    {
+     "at": "rule-3",
+     "big": "De memoria no basta en MEDIA",
+     "detail": "Escríbelo, para que otra persona pueda hacerlo",
+     "model": "copias",
+     "layout": "amplia-izquierda",
+     "motion": "memoria",
+     "actionCues": {
+      "33": "una",
+      "46": "solo",
+      "57": "memoria"
+     },
+     "label": "MADUREZ"
+    },
+    {
+     "at": "phrase",
+     "big": "¿Sigue siendo verdad?",
+     "detail": "Lo que pone la carpeta",
+     "model": "expediente",
+     "layout": "amplia",
+     "motion": "abre",
+     "actionCues": {
+      "33": "abrirá",
+      "43": "preguntará",
+      "53": "verdad"
+     },
+     "label": "UN DÍA CUALQUIERA"
+    },
+    {
+     "at": "next",
+     "big": "Enséñale el procedimiento escrito",
+     "detail": "Y quién aprobó cada cambio",
+     "model": "expediente",
+     "layout": "amplia",
+     "motion": "saca",
+     "actionCues": {
+      "63": "procedimiento",
+      "75": "aprobó",
+      "86": "cambio"
+     },
+     "label": "UN DÍA CUALQUIERA"
+    },
+    {
+     "at": "endcard",
+     "big": "Ahora, el cuestionario",
+     "detail": "Está en la lección de medidas del ENS",
+     "model": "examen",
+     "layout": "amplia-izquierda",
+     "motion": "plantilla",
+     "actionCues": {
+      "1": "para",
+      "11": "tienes",
+      "24": "cuestionario"
+     },
+     "label": "PARA PRACTICAR"
+    }
+   ]
+  }
+ },
+ "mix": {
+  "profile": "claro"
+ }
+}

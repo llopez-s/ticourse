@@ -20,6 +20,10 @@ PORCELANA = (
     "quiosco", "mostrador", "cajonera", "canaleta", "cafeteria", "puertas", "impostor", "mando", "silueta", "portero", "tele", "hilo", "bitacora",
     "traslado", "alfombra", "antiguo", "puente", "conmutador", "megafonia", "telegrafo", "plaza", "boletin", "peticion", "calle", "esclusa", "salon", "vitrina",
     "formulario",
+    "escalera", "copias", "muralla", "percha",
+    "expediente", "medidor", "despacho", "termometro", "panel",
+    "equipo", "llaves", "respaldo", "sastre", "correo",
+    "salto",
 )
 
 

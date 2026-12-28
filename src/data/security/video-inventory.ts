@@ -761,11 +761,58 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "compensar-arcedo",
     "track": "opo",
     "lessonId": "op6m3",
-    "title": "madurez y medidas compensatorias",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/compensar-arcedo/video.json",
-    "chapters": []
+    "title": "Madurez, medidas compensatorias y adicionales del ENS",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "lyrEK4FqLOc",
+    "poster": "videos/compensar-arcedo-poster.png",
+    "transcript": "videos/compensar-arcedo-transcript.txt",
+    "captions": "videos/compensar-arcedo-captions.vtt",
+    "durationSeconds": 433,
+    "verifiedAgainst": "videos/compensar-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Firmada y en su carpeta",
+        "start": 0
+      },
+      {
+        "title": "Del cero al cinco",
+        "start": 19
+      },
+      {
+        "title": "Todo en la cabeza",
+        "start": 73
+      },
+      {
+        "title": "El ordenador que no admite antivirus",
+        "start": 115
+      },
+      {
+        "title": "Cuatro propuestas",
+        "start": 177
+      },
+      {
+        "title": "La copia que nadie pedía",
+        "start": 213
+      },
+      {
+        "title": "Probar las copias",
+        "start": 269
+      },
+      {
+        "title": "Otra lista, otra categoría",
+        "start": 310
+      },
+      {
+        "title": "La fila que no cambia",
+        "start": 355
+      },
+      {
+        "title": "Un año después",
+        "start": 397
+      }
+    ]
   },
   {
     "id": "concienciacion-halden",

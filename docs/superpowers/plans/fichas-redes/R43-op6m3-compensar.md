@@ -1,6 +1,6 @@
 ### R43 · op6m3 (segunda parte) · «Madurez, medidas compensatorias y adicionales»
 
-> **Guion sin congelar** (2026-12-24). Es la segunda mitad del antiguo `medidas-arcedo` (R23), partido en dos por decisión
+> **Producido el 2026-12-28** en el estudio de Blender (7:12) y añadido al final de op6m3. Guion del 2026-12-24. Es la segunda mitad del antiguo `medidas-arcedo` (R23), partido en dos por decisión
 > de Lidia. La versión vigente es `video/compensar-arcedo/narration.json` + `storyboard.json`.
 >
 > Rutas: `les` = `src/data/opo/op6-m3.ts`, `m2` = `src/data/opo/op6-m2.ts`, `s2` = `src/data/opo/supuestos/op6s2.ts`,
@@ -70,4 +70,4 @@ madurez y enumera seis, de L0 a L5. La lección dice «de L0 a L5», que es corr
 
 1. La voz dice «un dos», «un tres» y «un cuatro»; «L2», «L3» y «L4» salen solo en pantalla. ¿Lo prefieres así?
 2. Dónde va cada vídeo en la lección. Propuesta: `medidas-arcedo` antes de «Compensatorias, adicionales y
-   complementarias», y este al final, antes del cuestionario.
+   complementarias», y este al final, antes del cuestionario. Aplicada para este el 2026-12-28.

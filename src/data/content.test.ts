@@ -580,6 +580,18 @@ describe('lesson videos', () => {
     );
   });
 
+  it('links the ten maturity and compensating-measures chapters to the player in op6m3', () => {
+    const video = youtubeVideos.find((v) => v.block.youtube === 'lyrEK4FqLOc');
+    expect(video?.module).toBe('op6m3');
+    expect(video?.block.transcript).toBe('videos/compensar-arcedo-transcript.txt');
+    const lesson = ALL_MODULES.find((m) => m.id === 'op6m3')!;
+    const links = lesson.blocks.flatMap((b) => b.t === 'links' ? b.items : [])
+      .filter(({ href }) => href.includes('video=compensar-arcedo'));
+    expect(links.map(({ href }) => href)).toEqual(
+      [0, 19, 73, 115, 177, 213, 269, 310, 355, 397].map((s) => `/learn/op6m3?video=compensar-arcedo&start=${s}`),
+    );
+  });
+
   it('every video block points at relative public assets that exist', async () => {
     expect(videos.length).toBeGreaterThan(0);
     const fs = await loadFs();

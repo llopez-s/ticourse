@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'compensar-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP6M3 — Las medidas del anexo II
@@ -242,6 +245,21 @@ La categoría ALTA no arrastra a op.cont.2: esa fila solo mira la disponibilidad
       kind: 'exam',
       title: 'Lo que se confunde a menudo',
       md: '**Recuento:** 73 medidas en tres bloques, org 4, op 33 y mp 36. **Vía de exigencia:** si la tercera columna dice «Categoría», mira BÁSICA/MEDIA/ALTA; si dice una o varias dimensiones, mira su nivel aunque la categoría sea otra (si esas dimensiones tienen niveles distintos, la tabla no dice cuál manda) (`op.cont.2` con D MEDIO no aplica en un sistema ALTA). **Corchetes:** `[R2 o R3 o R4]` es elegir uno; lo que va fuera del corchete con «+» se suma siempre. **Refuerzos:** no siempre son incrementales entre sí. **Compensatorias:** artículo 28.3, «igual o mejor», las aprueba el responsable de la seguridad (no el del sistema). **Complementarias:** solo información clasificada (artículo 2.2). **Adicionales:** artículo 28.2 y apartado 2.6.e. **Madurez:** BÁSICA L2, MEDIA L3, ALTA L4. **Códigos con trampa:** `op.exp.8` Registro de la actividad (T) frente a `op.exp.9` Registro de la gestión de incidentes (categoría); `mp.info.3` Firma electrónica frente a `mp.info.4` Sellos de tiempo (solo T ALTO). La guía CCN-STIC 804 se titula «Medidas de implantación del ENS»; aquí solo consta su título.',
+    },
+    {
+      t: 'video',
+      title: 'Madurez, medidas compensatorias y adicionales del ENS',
+      youtube: 'lyrEK4FqLOc',
+      poster: 'videos/compensar-arcedo-poster.png',
+      transcript: 'videos/compensar-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op6m3?video=compensar-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [

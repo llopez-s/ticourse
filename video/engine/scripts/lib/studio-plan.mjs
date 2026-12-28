@@ -186,8 +186,9 @@ function modernWords(beat, version, here) {
 // voice lasts and the labels measure, so a design does not fail after the synthesis. Same messages as there.
 // What depends on real times or on measured text stays in Python.
 const transitionKinds = ['fundido', 'empuje', 'relevo', 'cortina'];
-const compositions = ['lateral', 'protagonista', 'doble', 'diagrama', 'datos'];
-const modelStages = ['lateral', 'protagonista'];
+const wide = ['amplia', 'amplia-izquierda']; // version 3 (studio/acabado.py)
+const compositions = ['lateral', 'protagonista', 'doble', 'diagrama', 'datos', ...wide];
+const modelStages = ['lateral', 'protagonista', ...wide];
 const frontStyles = ['normal', 'warning', 'closing'];
 const tones = ['cyan', 'amber', 'coral'];
 const nodeIcons = ['packet', 'envelope', 'document', 'folder', 'key', 'bell', 'person', 'shield'];
@@ -358,6 +359,8 @@ function checkData(beat, here, place) {
 function labelsOf(beat, { art, title, exam }) {
   const { big, detail, data, layout = 'lateral', style } = beat;
   const own = ['steps', 'times'].includes(style) && filled(beat.rows) ? beat.rows.flat() : [big, detail];
+  // A long eyebrow breaks at its dot and loses it, so an emphasis goes over one of its halves.
+  if (wide.includes(layout)) return [...(beat.label ?? art.label ?? title?.toUpperCase() ?? '').split('·').map((s) => s.trim()), big, detail];
   if (layout !== 'lateral') return [big, layout !== 'datos' && layout !== 'diagrama' && detail, beat.second?.label];
   return [
     ...(exam ? ['PARA EL EXAMEN · ' + exam.objective?.toUpperCase(), exam.text, exam.objective] : [beat.label ?? art.label ?? title?.toUpperCase()]),
@@ -459,9 +462,10 @@ function checkDiagram(beat, here, place) {
   }
 }
 
-function checkLayout(beat, here, exam) {
+function checkLayout(beat, here, { exam, version }) {
   const { layout = 'lateral', style = 'normal', detail, second } = beat;
   check(compositions.includes(layout), 'Composición desconocida · ' + layout + '. Usa ' + compositions.join(', ') + ' · ' + here);
+  check(version >= 3 || !wide.includes(layout), 'La composición «' + layout + '» exige la versión 3 del diseño · ' + here);
   if (layout === 'lateral') return;
   check(!exam, 'Tarjeta de examen solo en lateral · ' + here);
   if (layout === 'diagrama' || layout === 'datos') return;
@@ -511,7 +515,7 @@ function checkModern(step, model, here, scene) {
   checkEmphasis(beat, here, place, scene);
   checkShots(beat, model, here, place, { ...scene, opening });
   checkTransition(beat, here, scene);
-  checkLayout(beat, here, scene.exam);
+  checkLayout(beat, here, scene);
   const stage = beat.layout === 'datos';
   if (!stage && beat.layout !== 'diagrama') return;
   if (stage) check([undefined, 'normal'].includes(beat.style), 'Un paso de datos no lleva estilo · ' + here);
@@ -561,6 +565,7 @@ export function checkScene({ id, title, art, takes }, version = 1) {
     if (version >= 2) {
       const same = ['steps', 'times'].includes(style) && !filled(beat.rows) ? steps.slice(0, i).filter((s) => s.beat.style === style) : [];
       checkModern(step, current, here, {
+        version,
         art,
         title,
         exam: takes.find((t) => t.exam?.at === beat.at)?.exam,
@@ -609,6 +614,13 @@ export function checkScene({ id, title, art, takes }, version = 1) {
           within(first, start, end) &&
           Object.keys(poses).every((f) => /^[1-9]\d*$/.test(f) && within(Number(f), first, end)),
         'Pose fuera de la acción · ' + here
+      );
+      // Python looks for each word without its accents, and the first one wins: «cuando» hides a later «cuándo».
+      const told = Object.keys(poses).map(Number).sort((x, y) => x - y).map((f) => [poses[f], words.indexOf(token(poses[f]))]);
+      const back = told.findIndex(([, at], k) => k && at <= told[k - 1][1]);
+      check(
+        back < 0,
+        back < 0 || `«${told[back][0]}» no se dice después de «${told[back - 1][0]}» · ${here}. Se buscan sin tildes y cuenta la primera`
       );
     }
   }

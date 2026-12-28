@@ -285,7 +285,7 @@ los acercamientos, los datos y los énfasis tienen su propia tabla en [Montaje y
 
 | Campo | Qué hace |
 | --- | --- |
-| `version` | `2` activa el movimiento por defecto y los controles de esta sección. Sin él, o con `1`, nada cambia. |
+| `version` | `2` activa el movimiento por defecto y los controles de esta sección. `3` añade [la maqueta amplia y el acabado nuevo](#versión-3-maqueta-amplia-y-mejor-acabado). Sin él, o con `1`, nada cambia. |
 | `layout` | Composición del paso: `lateral` (la de siempre, por omisión), `protagonista` (maqueta grande con titular y detalle), `doble` (dos maquetas con su rótulo), `diagrama` (con `style: "diagram"`, ver `diagram`) o `datos` (con `data`, ver [Montaje y gestos](#montaje-y-gestos)). Un valor desconocido falla con «Composición desconocida». Fuera de `lateral` solo valen los estilos `normal`, `warning` y `closing`, sin `comparison` ni `conversion` («Estilo solo en lateral»), y las tarjetas de examen solo van en `lateral`. Al cambiar de composición con la misma maqueta, la tira se mueve 12 fotogramas con suavizado; si cambia la maqueta, hay un fundido de 6. Entre dos maquetas con la misma composición, `transition` permite otro cambio. Un tramo más corto que ese movimiento falla con «Composición demasiado breve para el cambio». |
 | `protagonista` | La maqueta se coloca entre 250 y 770 de alto, con la mayor escala que cabe (nunca más de 1,0): se reduce la maqueta, nunca el texto. El titular (`big`, 52 px) va en la franja 190-250 y el detalle (`detail`, 44 px) en 780-850. |
 | `doble` y `second` | Dos maquetas, la primera a la izquierda y la segunda a la derecha, cada una con su rótulo de 44 px debajo: `detail` para la primera y `second.label` para la segunda. `second` es `{"model", "options", "pose", "label"}`; sin `model` usa otra pose de la maqueta del paso. Si falta un rótulo, falla con «Falta el rótulo de cada maqueta · doble». La segunda maqueta tiene una pose fija y no se acerca. |
@@ -295,7 +295,7 @@ los acercamientos, los datos y los énfasis tienen su propia tabla en [Montaje y
 | `stamps` | Sellos: `[{"text", "word", "anchor" \| "at": [x, y], "color", "tilt"}]`, dos por paso como mucho («Como mucho 2 sellos por paso»). Solo en versión 2 («Los sellos exigen la versión 2 del diseño»). Un ancla que la acción aún no ha mostrado en esa palabra falla con «Ancla oculta en esa pose»: mueve el sello a una palabra posterior o dale un punto `at`. Un sello de tinta cae de golpe en la palabra, se asienta y se queda hasta el final del paso. `text` lleva hasta 14 caracteres en mayúsculas, a 54 px («Un sello lleva hasta 14 caracteres en mayúsculas»). `color` es `coral` (por omisión), `amber` o `cyan` («Color de sello desconocido»). `tilt` es el giro, de ±12 grados como mucho y −8 por omisión («Giro de sello fuera de ±12 grados»). Va en un ancla o en un punto, nunca en los dos ni en ninguno («Un sello va en un ancla o en un punto, no en los dos»). Con `anchor` sigue a la maqueta, y acaba con su tira si esta termina antes que el paso; sin maqueta falla con «Un sello con ancla necesita una maqueta». Con `at` queda fijo, con el centro dentro de 200-1700 × 150-800 («Punto de sello fuera de 200-1700 × 150-800»). Otros errores: «Falta la palabra del sello», «Palabra fuera del paso», «Sello sin tiempo para leerse» (menos de 30 fotogramas hasta el final del paso), «Sello fuera del escenario», «El sello pisa un rótulo» y, en un diagrama, «Un diagrama no admite sellos». |
 | `diagram` | Un paso con `layout: "diagrama"` y `style: "diagram"` (los dos juntos, y solo en versión 2) dibuja un diagrama sin maqueta, con el titular `big` de 52 px. `arrange` elige la disposición: `linea`, `extremos`, `pila` o `estrella`. `nodes` (de 2 a 5): `{"id", "label", "color": "cyan"\|"amber"\|"coral", "icon"?, "word"}`; `icon` es cualquiera de los ocho de `travel`, siempre en cian, y cada nodo entra en su palabra. `edges`: `{"from", "to", "label"?, "word", "back"?, "id"?}`; la flecha crece desde su origen, y `back: true` la dibuja como vuelta, separada de la de ida (como en NTP). `marks`: `{"edge", "text", "word", "side": "top"\|"bottom"}`, donde `edge` es el índice de la flecha o su `id`. Cada pieza se queda hasta el final del paso. Un diagrama no admite `pins`, `rings`, `stamps`, `detail`, `label`, `rows`, `motion`, `second`, `focus`, `comparison`, `conversion`, `transition`, `shots` ni tarjeta de examen. Tras el diagrama, la maqueta vuelve con un fundido. Errores frecuentes: «La flecha entra antes que sus nodos», «La marca entra antes que su flecha», «La flecha cruza otro nodo», «Un rótulo del diagrama pisa un nodo». |
 | `still`, `stillWhy` | Declara que el paso queda quieto a propósito. `stillWhy` es obligatorio; sin él falla con «Falta el motivo de la quietud». |
-| `reveal` | Va por toma, en `design.takes["<toma>"].reveal` de la toma que hace la pregunta (no en un paso: ahí falla con «reveal va en design.takes»); exige la versión 2 y, si la narración trae otro, manda el del diseño. `{"motion", "pins", "rings"}` dirige la maqueta que enseña la respuesta, que entra en su columna (1150-1780) y se acerca como cualquier tira si nadie la dirige. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». Una respuesta quieta más de 10 s falla nombrando la pregunta y pide `reveal.still` con `stillWhy` o una acción `reveal.motion`. |
+| `reveal` | Va por toma, en `design.takes["<toma>"].reveal` de la toma que hace la pregunta (no en un paso: ahí falla con «reveal va en design.takes»); exige la versión 2 y, si la narración trae otro, manda el del diseño. `{"motion", "actionCues", "pins", "rings"}` dirige la maqueta que enseña la respuesta (`actionCues` ata sus poses a palabras de la respuesta, como en un paso), que entra en su columna (1150-1780) y se acerca como cualquier tira si nadie la dirige. `{"still": true, "stillWhy": "…"}` exime de la quietud el tramo posterior a la respuesta; `stillWhy` es obligatorio. Empieza 12 fotogramas después de `answerAt`. Sin sitio para la maqueta, falla con «La respuesta no deja sitio para la maqueta». Una respuesta quieta más de 10 s falla nombrando la pregunta y pide `reveal.still` con `stillWhy` o una acción `reveal.motion`. |
 | `autoSfx` | En el diseño. `false` desactiva los efectos automáticos del episodio. Con `true` (por omisión) suenan `ping2` en la llegada de un viajero, `ding` en un anillo, `whoosh` en un cambio de composición y `lock` cuando cae un sello. |
 | `sfx: false` | En un paso. Desactiva los efectos automáticos de ese paso. |
 
@@ -329,6 +329,40 @@ La **quietud** de la escena se mide dos veces. El validador del montaje falla si
 medida sobre el vídeo terminado: porcentaje quieto, tramo más largo, banda de tiempo y hoja de contactos, con el
 número de composiciones distintas. Es un aviso, no frena la revisión; se compara con NTP (43 %, 14,3 s) y campus
 (94 %, 23,2 s).
+
+### Versión 3: maqueta amplia y mejor acabado
+
+Los episodios nuevos se diseñan con `"version": 3`. Conserva todo lo de la versión 2 y añade lo que sigue. Un
+episodio con `"version": 2` se monta igual que antes, byte a byte (`fixtures/montaje-v2.json` lo comprueba), así que
+los entregados no cambian. El código está en `studio/acabado.py`.
+
+| Qué cambia | Cómo queda |
+| --- | --- |
+| `layout: "amplia"` y `"amplia-izquierda"` | La maqueta ocupa seis décimas partes de la imagen (a la derecha, o a la izquierda), entre 112 y 866 de alto y a una escala de hasta 0,95: cerca de un 30 % más grande que en `protagonista`. El texto va al lado, en una columna de 580 px: antetítulo (`label`), titular (hasta 3 líneas), filete y detalle (hasta 5). Admite `transition` entre dos pasos con la misma composición, `shots`, `rings`, `travel`, `stamps` y `emphasis`. Solo valen los estilos `normal`, `warning` y `closing`, sin `comparison` ni `conversion`, y las tarjetas de examen siguen en `lateral`. Un `pin` casi nunca cabe: usa `protagonista`. En la versión 2 falla con «exige la versión 3 del diseño»; la 1 no tiene composiciones y la ignora. |
+| Columna de texto | En `lateral` y en las dos amplias, el titular, el filete y el detalle forman un bloque centrado a la altura de la maqueta. El antetítulo no se mueve de un paso a otro; si no cabe en un renglón y lleva un solo «·», se parte por él y el punto desaparece. En un titular, un código («L3», «28.3») no empieza renglón separado de su palabra si cabe una línea más; en un párrafo se evita cuando se puede. El estilo `question` conserva su sitio de siempre. En `protagonista`, `doble`, `diagrama` y `datos` el titular sube a la franja 165-219, para no rozar la maqueta |
+| Cortes de línea | Los titulares se reparten en líneas parecidas, los párrafos no dejan una palabra suelta al final y ninguna línea acaba en un artículo o una preposición si se puede evitar. Un salto escrito a mano se respeta. |
+| Fondo | La luz y el aro se colocan detrás de la maqueta en cada composición y cambian con un fundido de 10 fotogramas. Cada capítulo lleva uno de cuatro tonos. En las preguntas el fondo es neutro y no se mueve. |
+| Preguntas | El enunciado baja 24 px para separarse de la cabecera, y la respuesta se centra a la altura de su maqueta. |
+
+```json
+{
+  "version": 3,
+  "scenes": {
+    "s06": {
+      "model": "sede",
+      "beats": [
+        {"at": "hoy", "big": "La sede trabaja como siempre", "detail": "supuesto · un lunes por la mañana", "layout": "amplia"},
+        {"at": "borde", "big": "El cortafuegos corta la conexión", "model": "perimetro", "layout": "amplia", "transition": "cortina"},
+        {"at": "aviso", "big": "El aviso a la Agencia", "detail": "72 horas como mucho", "model": "sede", "layout": "amplia-izquierda"}
+      ]
+    }
+  }
+}
+```
+
+Cómo repartirlas: `amplia` para el gesto principal, `amplia-izquierda` cuando cambia la maqueta y quieres que la
+escena respire hacia el otro lado, `lateral` para tarjetas, tablas y filas, y `protagonista` cuando haya que
+señalar partes con `pins`. Para que luzcan, las maquetas llenan entre el 75 % y el 90 % del alto de la pose.
 
 ### Montaje y gestos
 
@@ -485,7 +519,8 @@ ficha. Para cada escena:
   para «el síntoma más grave», la obra para «quién valora, quién decide, quién construye»). Toda imagen que no sea el
   caso lo dice en pantalla («imagen · no es el Consorcio»), y un dato del caso dentro de esa imagen lo nombra en el
   detalle («imagen · en el Consorcio, la Unidad de Seguridad»).
-- **Alterna composiciones.** `lateral` para las tarjetas y las tablas, `protagonista` para el gesto principal,
+- **Alterna composiciones.** `amplia` y `amplia-izquierda` (versión 3) para el gesto principal, `lateral` para las
+  tarjetas y las tablas, `protagonista` para señalar partes de la maqueta,
   `doble` para comparar dos estados, `diagrama` para una relación de 2 a 5 piezas y `datos` para una cifra, unas
   barras o un plazo. Lo que no esté en el canon
   lleva «supuesto» en el rótulo, el detalle o la etiqueta.
@@ -499,7 +534,7 @@ ficha. Para cada escena:
   pregunta sin pasos acaba en «Escena quieta más de 10 s». Si esa marca lleva tarjeta de examen, el paso va en
   `lateral` («Tarjeta de examen solo en lateral»).
 - **Divide las acciones en etapas.** Una acción siempre se reproduce hasta su último fotograma dentro del paso, y las
-  palabras de `actionCues` solo se buscan en la toma del paso. Si una acción tiene que pararse a mitad (tres bloques
+  palabras de `actionCues` solo se buscan en la toma del paso, sin distinguir tildes: «cuando» y «cuándo» son la misma y gana la primera. Si una acción tiene que pararse a mitad (tres bloques
   encendidos de cinco, la torre aún sin sello), pártela en la maqueta: `escalon` y `vaciar`, `nomina` y `categoria`.
   Pídelo al escribir la maqueta, no después.
 - **Detalles legibles a 480 px.** Un objeto que explica algo ocupa al menos 1/20 del ancho del cuadro; un sello, una
@@ -661,12 +696,53 @@ omite los extremos. También incluye la primera transición, las cuentas de resp
 Anota la escucha de cada sección en la tabla de la ficha. Para controles anteriores sin este apartado,
 repite `qa` y `revisar`.
 
+### Orden de un episodio nuevo
+
+Lo caro son las poses y la voz: varias horas cada una. Lo que puede obligar a repetirlas se comprueba antes.
+Todas estas órdenes llevan `--episodio`; las de Python, no.
+
+| Paso | Orden | Qué se mira |
+| --- | --- | --- |
+| 1 | `validar`, `preparar`, `maquetas` | El diseño y las maquetas. |
+| 2 | `python -X utf8 video/engine/studio/roces.py <slug> [maqueta ...]` | Piezas enrasadas. |
+| 3 | `pases --hitos` | Tres imágenes finales de cada acción. Míralas todas: `pases` las aprovecha. |
+| 4 | `python -X utf8 video/engine/studio/seco.py <slug> [s04 ...]` | Las escenas con una voz simulada, rápida, lenta e irregular. |
+| 5 | `python -X utf8 video/engine/studio/turnos.py <slug>` | La voz y el resto de las poses. |
+| 6 | `seco.py` otra vez, con las tomas hechas | Con duraciones reales, antes de montar. |
+| 7 | Piloto, `producir`, `revisar --detalle` | El vídeo en movimiento y con sonido. |
+
+**Piezas enrasadas.** Si dos piezas tienen una cara en el mismo plano y se pisan, Cycles deja manchas oscuras
+que las pruebas no siempre enseñan. `roces.py` abre los modelos ya construidos, tarda alrededor de medio minuto
+por maqueta y dice qué piezas se pisan y en qué poses. También cuenta las que tapa otra pieza: corrige solo las
+que se ven. Separa las caras 3 o 4 mm o haz la pieza con un solo contorno.
+
+**Corregir una maqueta** obliga a repetir todas sus poses. Junta los arreglos de todas y reanuda una sola vez.
+
+**Turnos.** La voz y las poses se hacen de una en una. `turnos.py` saca primero los hitos, da paso a la voz
+cuando hay sitio de sobra y vuelve a las poses cuando no. Si la voz se para por falta de memoria, pierde el
+lote en curso; por eso espera más y pide más margen antes de cada nuevo intento. No cierra programas
+ajenos. `--voz-desde 22:00` reserva la voz para una hora tranquila y `--horas` limita la espera. El detalle
+queda en `video/<slug>/out/turnos-<fase>.log`.
+
+Lo que más cuenta es tener el equipo libre: con otros programas pesados abiertos, una pose pasa de unos
+segundos a más de un minuto y la voz puede no caber. Pide a la persona que cierre lo que pueda antes de
+empezar. Mientras trabaja, no abras otro Blender ni pases pruebas largas. Leer, escribir y mirar imágenes ya
+hechas no molesta.
+
+No dejes audios ni vídeos sueltos en `video/<slug>/out/`: el estudio los toma por un episodio ya grabado y se
+detiene con «Producción protegida», que nombra el archivo. Para una escucha usa el nombre `escucha-….mp3` o
+`escucha-….wav`; nunca se lo pongas a una grabación.
+
+**Voz antes que imagen.** Cuando la voz termine, y antes de gastar horas en el resto de las poses, lee los avisos
+«Acento» y «Escucha» de `turnos-voz.log`. Los primeros se corrigen siempre. Los segundos dicen la toma, la palabra y el segundo
+que alguien debe oír: ces o zetas dudosas y eses finales flojas. Si no se puede escuchar pronto, prueba otra semilla.
+
 ## 5. Corregir sin rehacer
 
 | Cambio | Qué revisar y qué se conserva |
 | --- | --- |
 | Una frase | Cambia el guion, su lectura `[visible\|hablado]`, el léxico del episodio o `takes.<id>.spoken`. Para otra interpretación ajusta solo `seed`. Usa `voz --take <id>` y `alinear --take <id>`. Se conservan las demás tomas. |
-| Acento | `acento.json` nombra la palabra y el segundo. Cambia `seed` en esa toma; si fallan varias con la misma emoción, el problema es el ejemplo. Declara `"acento": "escuchado"` solo si alguien la ha oído y está bien. |
+| Acento | `acento.json` nombra la palabra y el segundo. Cambia `seed` en esa toma; si fallan varias con la misma emoción, el problema es el ejemplo. Lo dudoso sale en `doubtful` y `weak`: no detiene nada, pero se escucha ese segundo o se prueba otra semilla. Declara `"acento": "escuchado"` solo si alguien la ha oído y está bien. |
 | Respiración confirmada | `breath` contiene ternas de segundo inicial, final y atenuación en dB de la toma cruda. Se aplican rampas suaves sin recortar tiempo. `tempo` acepta 0,858–1. Escucha el resultado en contexto. |
 | Subtítulos | `captionBreaks` enumera todos los bloques de esa toma. Usa `\n` para un salto dentro de un bloque. El texto y el orden deben coincidir. Se conserva la imagen y el AAC. |
 | Rótulo | Edita un paso y prueba `bocetos --scene <id>` (deja en la carpeta solo los de esa escena) o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
@@ -726,7 +802,7 @@ Conserva el mismo perfil de hilos y tamaño de lote al corregir una frase. La vo
 de ONNX y una modificación puede cambiar el sonido y la duración, aun con la misma semilla. La política
 normal en este equipo usa cuatro hilos y lotes de hasta cuatro tomas. Si no caben el modelo y la reserva,
 el proceso lo dice («Esperando recursos»), espera hasta cinco minutos y queda en pausa. Si falta sitio
-para la voz, adelanta los pases con `reanudar pases`: piden menos memoria y no la necesitan. En caso de presión sostenida
+para la voz, usa [`turnos.py`](#orden-de-un-episodio-nuevo) o adelanta los pases con `reanudar pases`: piden menos memoria y no la necesitan. En caso de presión sostenida
 de memoria o menos de 1 GiB libre en disco, también solicita una pausa. El código de salida 75 identifica
 la pausa. Comprueba `estado` antes de reanudar. Las unidades sin recibo válido se recalculan.
 

@@ -41,6 +41,12 @@ def examples():
     return found
 
 
+def wide_example():
+    """The example of version 3: wide compositions."""
+    (found,) = [b for b in re.findall(r"```json\n(.*?)\n```", DOC.read_text(encoding="utf-8"), re.S) if '"version": 3' in b]
+    return json.loads(found)
+
+
 def take(words=WORDS):
     display, cues, index = [], [], 0
     for token in words.split():
@@ -61,7 +67,6 @@ class DocExampleTests(unittest.TestCase):
 
     def mount(self, design, script):
         """The score montar builds from an example of the guide, read with that script, and its timeline."""
-        self.assertEqual(design["version"], 2)
         (sid, art), = design["scenes"].items()
         art = json.loads(json.dumps(art))
         for data in model_entries(art):  # plates.assemble names each model by its id
@@ -84,7 +89,7 @@ class DocExampleTests(unittest.TestCase):
         self.art.pose_box = lambda uid, frame: [200, 200, 900, 800]
         self.addCleanup(delattr, self.art, "pose_box")
         sc = {"id": sid, "title": "La sede", "takes": [sc_take], "art": art}
-        return scene_score(self.art, sc, tl, assets, "opo", [sid], version=2), tl
+        return scene_score(self.art, sc, tl, assets, "opo", [sid], version=design["version"]), tl
 
     def test_the_version_2_example_of_the_docs_passes_montar(self):
         score, tl = self.mount(examples()[0], WORDS)
@@ -104,6 +109,11 @@ class DocExampleTests(unittest.TestCase):
         self.assertLess(new["a"], score["beats"][1]["a"])
         self.assertTrue(new.get("window"))
         self.assertEqual(montage_scenes([score], tl), tl["scenes"])
+
+    def test_the_wide_example_of_the_docs_passes_montar(self):
+        score, _ = self.mount(wide_example(), MONTAGE_WORDS)
+        self.assertEqual([b["layout"] for b in score["beats"]], ["amplia", "amplia", "amplia-izquierda"])
+        self.assertTrue([r for r in score["items"] if r.get("role") == "curtain"])
 
     def test_a_beat_without_big_fails_in_spanish(self):
         art = {"modelId": "network", "beats": [{"at": "inicio"}]}
