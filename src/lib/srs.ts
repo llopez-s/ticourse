@@ -1,4 +1,4 @@
-import type { CardState, Grade } from './types';
+import type { CardState, DayState, Grade } from './types';
 import { addDays } from './util';
 
 function nextInterval(cs: CardState | undefined, grade: Grade): number {
@@ -48,6 +48,29 @@ export function reviewHint(cs: CardState | undefined, grade: Grade, _today: stri
 /** New cards introduced per day, Anki-style */
 export const NEW_PER_DAY = 10;
 
+export function remainingNewCards(day: DayState, today: string): number {
+  return Math.max(0, NEW_PER_DAY - (day.date === today ? day.newCards : 0));
+}
+
+/** The live eligibility rule applies both when showing a queue and when grading. */
+export function canReviewCard(card: CardState | undefined, today: string, newRemaining: number): boolean {
+  return card ? card.due <= today : Math.trunc(newRemaining) > 0;
+}
+
+/** Preserve a started session's order and limit, but drop entries made unavailable
+ * by a new day or synced progress. Due retries never consume the fresh quota. */
+export function retainEligibleCards(
+  ids: string[], srs: Record<string, CardState>, today: string, newRemaining: number,
+): string[] {
+  const available = ids.filter(id => {
+    const card = srs[id];
+    if (!canReviewCard(card, today, newRemaining)) return false;
+    if (!card) newRemaining--;
+    return true;
+  });
+  return available.length === ids.length ? ids : available;
+}
+
 /** A card is "mature" once its interval reaches 21 days (Anki convention). */
 export const isMature = (cs: CardState | undefined) =>
   !!cs && cs.interval >= 21;
@@ -68,11 +91,9 @@ export function buildQueue(
   const limit = Math.max(0, Math.trunc(newRemaining));
   for (const id of allIds) {
     const card = srs[id];
-    if (card) {
-      if (card.due <= today) due.push(id);
-    } else if (fresh.length < limit) {
-      fresh.push(id);
-    }
+    if (!canReviewCard(card, today, limit - fresh.length)) continue;
+    if (card) due.push(id);
+    else fresh.push(id);
   }
   due.sort((a, b) => srs[a].due.localeCompare(srs[b].due));
   return { due, fresh };
@@ -115,11 +136,9 @@ export function countQueue(
   const freshLimit = Math.trunc(Math.max(0, newRemaining));
   for (const id of allIds) {
     const card = srs[id];
-    if (card) {
-      if (card.due <= today) due++;
-    } else if (fresh < freshLimit) {
-      fresh++;
-    }
+    if (!canReviewCard(card, today, freshLimit - fresh)) continue;
+    if (card) due++;
+    else fresh++;
   }
   return { due, fresh };
 }

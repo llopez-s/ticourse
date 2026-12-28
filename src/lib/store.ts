@@ -19,7 +19,7 @@ import type {
 } from './types';
 import { levelInfo, STAKES, supuestoXp, XP } from './xp';
 import type { SupuestoMeta, SupuestoMode } from './supuesto';
-import { review } from './srs';
+import { canReviewCard, remainingNewCards, review } from './srs';
 import { dayDiff, todayStr } from './util';
 import { exemptionsFor, gradePlacement, revocationsFor } from './placement';
 import { ACHIEVEMENTS } from '../data/achievements';
@@ -123,7 +123,7 @@ export interface Store extends ProgressSnapshot {
   grantExemption: (blockId: string) => void;
   /** Undo a section's convalidation, leaving tombstones so sync respects it. */
   revokeExemption: (sectionId: string) => void;
-  gradeCard: (id: string, grade: Grade) => void;
+  gradeCard: (id: string, grade: Grade) => boolean;
   resetAll: () => void;
   _check: () => void;
 }
@@ -450,6 +450,9 @@ export const useStore = create<Store>()(
         const s = get();
         const t = todayStr();
         const prevCs = s.srs[id];
+        // An open session must not overwrite progress already synced from another
+        // device or consume fresh cards beyond the shared daily quota.
+        if (!canReviewCard(prevCs, t, remainingNewCards(s.day, t))) return false;
         const isNew = !prevCs;
         const cs = review(prevCs, grade, t);
         const day0 = s.day.date === t ? s.day : freshDay(t);
@@ -463,6 +466,7 @@ export const useStore = create<Store>()(
           totals: { ...s.totals, cards: s.totals.cards + 1 },
         });
         get().addXp(XP.card, null);
+        return true;
       },
 
       resetAll: () => {

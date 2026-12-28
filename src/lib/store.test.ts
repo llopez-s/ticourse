@@ -4,6 +4,8 @@ import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { withStartupProfile } from '../startupProfile';
 import { useSyncStore } from './syncStore';
 import { modulesOf } from '../data/course';
+import { NEW_PER_DAY, review } from './srs';
+import { addDays, todayStr } from './util';
 
 const reset = () => useStore.getState().resetAll();
 
@@ -278,4 +280,44 @@ it.each([
   expect(useToasts.getState().list.some(t => t.kind === 'ach')).toBe(false);
   useToasts.setState({ list: [] });
   reset();
+});
+
+
+describe('card grading uses the live study queue eligibility', () => {
+  it('does not introduce an eleventh new card after the daily quota changes', () => {
+    reset();
+    const day = useStore.getState().day;
+    useStore.setState({ day: { ...day, newCards: NEW_PER_DAY } });
+    const before = useStore.getState();
+    before.gradeCard('new-after-sync', 4);
+    expect(useStore.getState()).toBe(before);
+  });
+
+  it('does not advance an already-reviewed card after its state changes', () => {
+    reset();
+    const completed = review(undefined, 4, todayStr());
+    useStore.setState({ srs: { 'completed-elsewhere': completed } });
+    const before = useStore.getState();
+    before.gradeCard('completed-elsewhere', 4);
+    expect(useStore.getState()).toBe(before);
+  });
+
+  it('still permits due cards and same-day repeats at the quota, and refreshes the quota at midnight', () => {
+    reset();
+    const t = todayStr();
+    const due = review(undefined, 0, t);
+    useStore.setState({ srs: { retry: due }, day: { ...useStore.getState().day, newCards: NEW_PER_DAY } });
+    useStore.getState().gradeCard('retry', 0);
+    useStore.getState().gradeCard('retry', 4);
+    let next = useStore.getState();
+    expect(next.day.newCards).toBe(NEW_PER_DAY);
+    expect(next.day.cards).toBe(2);
+    expect(next.srs.retry.due).toBe(addDays(t, 1));
+    useStore.setState({ day: { ...next.day, date: addDays(t, -1) } });
+    useStore.getState().gradeCard('first-today', 4);
+    next = useStore.getState();
+    expect(next.day.date).toBe(t);
+    expect(next.day.newCards).toBe(1);
+    expect(next.day.cards).toBe(1);
+  });
 });
