@@ -4,6 +4,7 @@ import { DISTRICTS, MISSIONS, districtFor, findMission, missionFor, SYLLABUS } f
 import { FLASHCARDS, GLOSSARY } from '../../data/study-aids/actic';
 import { duration } from '../../data/actic/calendar';
 import { useBook, missionLink, independent, record } from '../../lib/actic/progress';
+import { selectActicSearch } from '../../lib/actic/search';
 import { queue } from '../../lib/actic/plan';
 import { useStore } from '../../lib/store';
 import SyncPanel from '../../components/SyncPanel';
@@ -206,39 +207,10 @@ export function Cards() {
   );
 }
 
-const norm = (s: string) =>
-  s
-    .toLocaleLowerCase('ca')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim();
 export function Search({ glossary = false }: { glossary?: boolean }) {
   const [q, setQ] = useState('');
   const [area, setArea] = useState('');
-  const match = (s: string) =>
-    norm(q)
-      .split(/\s+/)
-      .every((word) => norm(s).includes(word));
-  const terms = GLOSSARY.filter((t) => (!area || t.sectionId === area) && match(t.term + ' ' + t.def)).sort(
-    (a, b) => a.term.localeCompare(b.term, 'ca'),
-  );
-  const targets = glossary
-    ? []
-    : MISSIONS.filter((m) => !area || area === m.sectionId)
-        .flatMap((m) => m.aims.map((a) => ({ m, a })))
-        .filter(({ m, a }) =>
-          match(
-            [
-              m.title,
-              m.goal,
-              m.base,
-              m.transfer,
-              a.code,
-              a.title,
-              ...a.outcomes.map((o) => o.action + (o.ai ? ' IA' : '')),
-            ].join(' '),
-          ),
-        );
+  const { terms, targets, match } = selectActicSearch(MISSIONS, GLOSSARY, q, area, glossary);
   return (
     <div className="ac-stack ac-page">
       <h1>{glossary ? 'Glossari' : 'Cerca dins del curs'}</h1>
