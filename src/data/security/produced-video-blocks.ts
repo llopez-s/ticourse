@@ -2,6 +2,16 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op6m3",
+    "block": {
+      "t": "video",
+      "title": "Madurez, medidas compensatorias y adicionales del ENS",
+      "youtube": "lyrEK4FqLOc",
+      "poster": "videos/compensar-arcedo-poster.png",
+      "transcript": "videos/compensar-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "op2m5",
     "block": {
       "t": "video",
