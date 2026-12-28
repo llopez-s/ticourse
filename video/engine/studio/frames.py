@@ -166,6 +166,7 @@ def stills(inactive, movement, minimum=45):
             if i - start >= minimum:
                 result.append([int(start), int(i)])
             start = i + 1
+    frozen = []  # all of them in one message: each new attempt costs a whole render
     for begin, end, label in movement:
         duration = end - begin
         if duration < 3:
@@ -173,7 +174,9 @@ def stills(inactive, movement, minimum=45):
             # no visible pixel at 480 px; it is not an action the viewer is meant to see.
             continue
         actual = sum(not quiet for quiet in inactive[begin:end])
-        require(actual >= max(1, duration // 4), f"Acción congelada · {label} · f{begin}")
+        if actual < max(1, duration // 4):
+            frozen.append(f"{label} · f{begin}")
+    require(not frozen, "Acción congelada · " + "; ".join(frozen))
     return result
 
 

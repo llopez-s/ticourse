@@ -62,6 +62,43 @@ class Accent(unittest.TestCase):
         self.assertEqual(acento.seseo(x, SR, [VECINA], "copia")["judged"], 0)
         self.assertEqual(acento.seseo(x, SR, [word("copia", 0.5, 1.1)], "copia")["judged"], 0)
 
+    def test_what_is_not_clear_is_doubtful_and_does_not_stop(self):
+        # Almost as strong and sharp as an «s»: not proven, but someone should listen to that second.
+        edge = acento.seseo(speech(2, [(0.75, -16.5)]), SR, [VECINA], "vecina")
+        self.assertEqual((len(edge["seseo"]), [x["word"] for x in edge["doubtful"]]), (0, ["vecina"]))
+        soft = acento.seseo(speech(2, [(0.75, -22)]), SR, [VECINA], "vecina")
+        self.assertEqual(soft["doubtful"], [])
+
+    def test_a_hiss_closer_to_the_c_than_to_the_s_that_took_it_is_doubtful(self):
+        rows = [dict(kind="s", t=0.60, word="otras", judged=True), dict(kind="z", t=0.76, word="veces", judged=True)]
+        for at, expected in ((0.70, ["veces"]), (0.64, [])):
+            found = acento.doubtful(rows, {0: 0}, [(at, -9.0, 5000)], [])
+            self.assertEqual([x["word"] for x in found], expected)
+
+    def test_a_soft_unvoiced_c_after_the_hiss_clears_the_word(self):
+        # «otras veces» with the second word timed too early: the strong hiss is the «s» of the first one.
+        x = speech(2, [(0.70, -8), (0.86, -20)])
+        t = np.arange(len(x)) / SR
+        noise = x - speech(2, [])
+        mute = abs(t - 0.86) < 0.04
+        x[mute] = noise[mute]
+        for text, expected in (("vecina", 0), ("vefina ce", 1)):
+            words = [word(text.split()[0].replace("fina", "cifa"), 0.5, 1.1)]
+            found = acento.seseo(x, SR, words, text.replace("fina", "cifa"))
+            self.assertEqual(len(found["seseo"]) + len(found["doubtful"]), expected)
+
+    def test_a_final_s_that_is_not_heard_counts_only_where_it_should_sound(self):
+        quiet, loud = speech(2, []), speech(2, [(1.0, -8)])
+        words = [word("datos", 0.5, 1.05), word("para", 1.1, 1.4)]
+        self.assertEqual([x["word"] for x in acento.seseo(quiet, SR, words, "datos para")["weak"]], ["datos"])
+        self.assertEqual(acento.seseo(loud, SR, words, "datos para")["weak"], [])
+        words[1]["w"] = "de"
+        self.assertEqual(acento.seseo(quiet, SR, words, "datos de")["weak"], [])
+
+    def test_a_take_without_c_is_told_apart_from_an_unmeasured_one(self):
+        self.assertEqual(acento.seseo(speech(2, []), SR, [VECINA], "copia")["letters"], 0)
+        self.assertEqual(acento.seseo(speech(2, []), SR, [VECINA], "cocina vieja")["letters"], 1)
+
     def job(self, folder, phase, **take):
         row = dict(id="a", spoken="vecina", **take)
         return SimpleNamespace(home=Path(folder), phase=phase, takes=[row], tools=dict(profile=folder))

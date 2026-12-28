@@ -62,6 +62,8 @@ intercala `maquetas`, `bocetos`, `previa` y `revisar --previa` antes de `produci
 navegador reproduce el vídeo silenciado con subtítulos. Escucha además **toda la entrega con sonido**
 y completa la ficha. Solo tras la revisión del piloto pasa a `producir --episodio` y repite las pruebas
 con `--episodio`. El comando no toca YouTube, el inventario ni la aplicación.
+Con maquetas nuevas, sigue el [orden de un episodio nuevo](estudio-local.md#orden-de-un-episodio-nuevo): comprueba
+lo barato antes de gastar horas en las poses y la voz.
 
 ## Qué comparar
 
@@ -175,8 +177,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   en la imagen. `previa`, `render` y `producir` se detienen si hay seseo; `alinear`, `subtitulos` y `qa` solo avisan. El detalle
   queda en `acento.json`. Para corregirlo cambia la semilla, o la emoción si falla el ejemplo. Si alguien ha **escuchado** la
   toma y está bien, declara `"acento": "escuchado"`. No lo pongas sin que una persona la oiga.
-  Un ejemplo nuevo debe llevar al menos dos ces o zetas claras y pasar el control. El control mide el seseo, no la melodía ni
-  las eses aspiradas, y las tomas sin ces ni zetas salen como «sin medir»: esas hay que escucharlas.
+  Un ejemplo nuevo debe llevar al menos dos ces o zetas claras y pasar el control. Además del seseo claro,
+  el control avisa con «Escucha» de las ces y zetas dudosas (`doubtful`) y de las eses finales flojas (`weak`), con su segundo.
+  Esos avisos no detienen nada: se escuchan o se prueba otra semilla. Una ce castellana es un soplido suave y sin voz; si
+  aparece justo después del silbido acusado, este era la ese de la palabra anterior («otras veces») y no hay aviso. No mide la melodía: las tomas «sin medir» y las que no tienen ce ni zeta también hay que escucharlas.
   Medido el 2026-12-24 en siete vídeos: 20 de 33 ces y zetas con el primer ejemplo de intriga, 4 de 401 en neutra y 0 de 47 en el resto.
   Ese día se cambió la muestra de intriga por `intriga-c15418`, elegida de oído: con la misma frase y semilla pasó de 3 de 3 a 0 de 3.
   Los vídeos anteriores al cambio conservan sus tomas; al rehacerlos, las de intriga se vuelven a grabar.

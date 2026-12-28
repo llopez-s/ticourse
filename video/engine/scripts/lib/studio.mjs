@@ -95,6 +95,8 @@ export function protectedSnapshots(refs, file, slug, batch) {
 }
 
 const recordingFile = /\.(?:wav|flac|mp3|mov|mp4|m4a|m4v|aiff?|opus|ogg|webm|mkv|zip)$/i;
+// Synthetic audio left in `out/` for someone to listen to. It is never a recording nor a delivery.
+const listening = /^escucha-[a-z0-9-]+\.(?:wav|mp3)$/;
 
 // The owner can ask to correct a video already uploaded. Name the exact delivery it replaces and keep
 // an intact copy first. A recording, an approval mark or a video already on origin/main stay protected.
@@ -153,7 +155,7 @@ export function preflight(root, slug, { probe, list = readdirSync, batch, replac
     .split('\0')
     .filter((x) => x.startsWith('worktree '))
     .map((x) => x.slice(9));
-  for (const tree of new Set([root, ...trees])) {
+  for (const tree of new Set([root, ...trees].map((path) => resolve(path)))) {
     const dir = join(tree, 'video');
     if (!existsSync(dir)) continue;
     const alternate = join(tree, inventory);
@@ -171,18 +173,18 @@ export function preflight(root, slug, { probe, list = readdirSync, batch, replac
     if (recordings.length) hazards.push('grabación o entrega en ' + dir);
     for (const rel of ['tts', 'public/voice', 'out', 'recording', 'recordings']) {
       const folder = join(episode, rel);
-      if (
+      const found =
         existsSync(folder) &&
-        list(folder).some((name) => {
+        list(folder).find((name) => {
           if (rel !== 'out') return !name.startsWith('.');
+          if (listening.test(name)) return false;
           if (redo && /^(?:youtube-upload\.json|.+-youtube\.(?:jpg|png))$/.test(name)) return false;
           return (
             name !== 'estudio' &&
             (recordingFile.test(name) || /(?:\.blend|youtube|aprobado|approved|recording|blender|entrega)/i.test(name))
           );
-        })
-      )
-        hazards.push(folder);
+        });
+      if (found) hazards.push(join(folder, found));
     }
     for (const sub of ['piloto', 'episodio']) {
       const area = join(episode, 'out/estudio', sub);
@@ -240,7 +242,7 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
     ['opo', 'gcti', 'secplus'].includes(manifest.track) && safe(manifest.slug) && safe(manifest.output),
     'Pista o nombre inválido'
   );
-  check((design.version === 1 || design.version === 2) && design.slug === manifest.slug, 'El plan de planos no corresponde al guion');
+  check([1, 2, 3].includes(design.version) && design.slug === manifest.slug, 'El plan de planos no corresponde al guion');
   check(
     !design.music || (basename(design.music) === design.music && /^[^\\/:]+\.(mp3|flac|wav)$/i.test(design.music)),
     'Música no válida'

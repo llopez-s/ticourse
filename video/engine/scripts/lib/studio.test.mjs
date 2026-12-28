@@ -95,6 +95,22 @@ test('a writable production must be pending locally and on the remote snapshot',
   assert.throws(env.attempt, /sin excluir/);
 });
 
+test('a listening copy in out does not count as a recording, and the refusal names the file', (t) => {
+  const env = checkout(t);
+  const out = join(env.episode, 'out');
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'escucha-narracion.mp3'), '');
+  assert.equal(env.attempt().upstream, 'abc');
+  for (const name of ['narracion.mp3', 'escucha-entrega.mp4', 'voz-escucha-1.wav']) {
+    writeFileSync(join(out, name), '');
+    assert.throws(env.attempt, (error) => /protegida/.test(error.message) && error.message.includes(name));
+    rmSync(join(out, name));
+  }
+  mkdirSync(join(env.episode, 'recording'));
+  writeFileSync(join(env.episode, 'recording/escucha-a.wav'), '');
+  assert.throws(env.attempt, /protegida/);
+});
+
 test('an uploaded video can only be redone by naming it, with an intact copy and before it reaches main', (t) => {
   const env = checkout(t);
   const id = 'abcdefghi_1';
@@ -213,12 +229,28 @@ test('plan acepta version 2 y la expone', () => {
   assert.equal(v2.designVersion, 2);
 });
 
-test('plan rechaza version 3', () => {
+test('plan acepta version 3 y rechaza las que no existen', () => {
   const req = production();
+  assert.equal(plan({ ...req, design: { ...req.design, version: 3 } }).designVersion, 3);
   assert.throws(
-    () => plan({ ...req, design: { ...req.design, version: 3 } }),
+    () => plan({ ...req, design: { ...req.design, version: 4 } }),
     /El plan de planos no corresponde al guion/
   );
+});
+
+test('the wide compositions belong to version 3 and take shots and transitions', async () => {
+  const { checkScene } = await import('./studio-plan.mjs');
+  const display = 'uno dos tres cuatro cinco seis';
+  const cues = [{ id: 'a', displayIndex: 0 }, { id: 'b', displayIndex: 3 }];
+  const scene = (beats, version, exam) =>
+    checkScene({ id: 's1', title: 'Hora', art: { model: 'sede', beats }, takes: [{ display, cues, exam }] }, version);
+  const a = { at: 'a', big: 'Uno', layout: 'amplia', label: 'LA HORA', emphasis: [{ text: 'HORA', as: 'marca', word: 'dos' }] };
+  const b = { at: 'b', big: 'Dos', layout: 'amplia', model: 'perimetro', transition: 'cortina' };
+  assert.doesNotThrow(() => scene([a, b], 3));
+  assert.doesNotThrow(() => scene([a, { ...b, layout: 'amplia-izquierda', transition: undefined }], 3));
+  assert.throws(() => scene([{ ...a, emphasis: [] }, b], 2), /«amplia» exige la versión 3/);
+  assert.throws(() => scene([a, { ...b, style: 'steps', rows: [['x', 'y']] }], 3), /Estilo solo en lateral/);
+  assert.throws(() => scene([a, b], 3, { at: 'b', text: 'x', objective: 'y' }), /Tarjeta de examen solo en lateral/);
 });
 
 test('reject invalid production settings before allocating models', () => {
@@ -298,6 +330,10 @@ test('validate costly mistakes without loading a synthesizer or rendering a fram
     { model: 'balanceo', options: { units: 5 } },
   ])
     assert.throws(() => plan(scene({ ...valid, ...extra })));
+  // The poses follow the order of the words, and an accent does not tell two words apart.
+  assert.equal(plan(scene({ ...valid, actionCues: { 10: 'frase', 20: 'corta' } })).scenes[0].art.beats.length, 1);
+  for (const actionCues of [{ 10: 'corta', 20: 'frase' }, { 10: 'frase', 20: 'fráse' }])
+    assert.throws(() => plan(scene({ ...valid, actionCues })), /no se dice después de «(corta|frase)».*sin tildes/);
   // The load-balancing set takes from two to four servers.
   for (const units of [2, 3, 4]) assert.equal(plan(scene({ ...valid, model: 'balanceo', options: { units } })).scenes[0].art.beats.length, 1);
   for (const mix of [{ musicDb: 17 }, { musicEnergy: -0.2 }, { musicEnergy: 1.2 }, { fxGain: 0 }, { fxGain: '1' }]) {

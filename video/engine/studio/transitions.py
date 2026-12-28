@@ -5,13 +5,15 @@ beat before: the incoming strip starts early, still on its first pose, and the o
 `layout` is imported inside the functions, since it imports this module.
 """
 
+import acabado
 from cache import require
 from crop import window_at
 from graphics import CYAN, shape
 from keys import ease, sample
 
 FRAMES = {"fundido": 0, "empuje": 14, "relevo": 14, "cortina": 16}  # `fundido` is the crossfade of always
-STAGES = {"lateral": (960, 130, 1840, 850), "protagonista": (40, 250, 1880, 770)}  # window of each composition
+# Window of each composition; the wide ones are of version 3.
+STAGES = {"lateral": (960, 130, 1840, 850), "protagonista": (40, 250, 1880, 770), **acabado.STAGES}
 OPEN = (-8192, -8192, 8192, 8192)  # a window that hides nothing: outside its transition a strip is whole
 SHRINK, GROW = 0.7, 0.85  # `relevo`: share of its scale where the old model ends, and the new one starts
 FADE_OUT, FADE_IN = (0, 10), (1, 11)  # `relevo`: frames of the two fades; one of the models is always seen

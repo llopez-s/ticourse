@@ -4,6 +4,7 @@ from math import atan2, ceil, degrees, floor, hypot, log
 
 from cache import require
 from alignment import norm
+import acabado
 from blocking import bind, perform
 import datos
 import diagram
@@ -34,15 +35,18 @@ PIN_TEXT_GAP = 24  # clear space between a pin label and any other text: touchin
 RING_FRAMES, RING_SIZE = 14, 140
 
 # Version 2 compositions (spec §4). `diagrama` goes with `style: "diagram"` (spec §6).
-LAYOUTS = ("lateral", "protagonista", "doble", "diagrama", "datos")
+LAYOUTS = ("lateral", "protagonista", "doble", "diagrama", "datos", *acabado.WIDE)
 DRAWN = ("diagrama", "datos")  # compositions without a model on screen
+FITTED = ("node-label", "bar-label")  # their box is already measured with the breaks of Artwork.lines
 FRONT_STYLES = ("normal", "warning", "closing")  # the only styles outside `lateral`
+BESIDE = ("lateral", *acabado.WIDE)  # the text goes beside the model, not above it
 LATERAL_X = 1395
 # Opaque model box allowed per place: protagonista at the centre, doble's two halves.
 STAGES = {
     "protagonista": (40, 250, 1880, 770),
     "izquierda": (60, 250, 930, 750),
     "derecha": (990, 250, 1860, 750),
+    **acabado.STAGES,  # version 3
 }
 MOVE = 12  # frames of a layout change on the same model (12-15)
 CROSS = 6  # frames of a crossfade between two second models of doble
@@ -373,6 +377,7 @@ class Board:
         self.lanes = None  # version 2: channels kept for the models around a transition, and those spans
         self.splits = []  # version 2: (row, from, to) of the shots that need their own strip
         self.answer = None  # version 2: the answer strip of the last question, and its room (answer_model)
+        self.finish = False  # version 3: the finish of acabado.py
 
     def put(self, kind, a, b, x, y, channel, name, **cfg):
         keys = cfg.get("keys")
@@ -423,6 +428,8 @@ class Board:
     ):
         minimum = max(48 if key else 32, minimum)
         pt, labels = self.art.lines(text, width, size, minimum, lines, font)
+        if self.finish and role not in FITTED:
+            labels = acabado.rebreak(self.art, text, labels, pt, width, font)
         for i, label in enumerate(labels):
             face = self.art.face(font, pt)
             w = round(face.getlength(label) * 1.02)
@@ -457,14 +464,16 @@ class Board:
 
     def brand(self, track, title, index, total, neutral=False):
         n = self.duration
-        bg = self.art.texture(backdrop, "neutral" if neutral else "instrument", CYAN)
-        self.put("image", 0, n, 960, 540, 5, "Fondo", path=bg)
+        if not self.finish:  # version 3 lays it once the compositions of the scene are known
+            bg = self.art.texture(backdrop, "neutral" if neutral else "instrument", CYAN)
+            self.put("image", 0, n, 960, 540, 5, "Fondo", path=bg)
         self.text(0, n, 144, 75, "ALERT", 34, 125, WHITE, "Titulo")
         self.text(0, n, 260, 75, "ÓPOLIS", 34, 148, CYAN, "Titulo")
         self.text(0, n, 447, 76, TRACKS[track], 33, 535, MUTED, "Cifras")
         if title:
             self.text(0, n, 1820, 75, f"{index + 1:02}   {title}", 36, 810, MUTED, "Medio", align="RIGHT")
-            self.rect(0, n, 0, 1073, 1920, 7, LINE, layer=6)
+            if not self.finish:
+                self.rect(0, n, 0, 1073, 1920, 7, LINE, layer=6)
             first = round(1920 * index / total)
             if first:
                 self.rect(0, n, 0, 1073, first, 7, CYAN, layer=7)
@@ -1054,7 +1063,8 @@ class Board:
 
     def answer_column(self, q, trapped):
         """Version 2: lay out the answer and its explanation in a 960 px column, or None if they do not fit.
-        Returns (answer size, explanation size, explanation line count, explanation centre y, model bottom)."""
+        Returns (answer size, explanation size, explanation line count, explanation centre y, model bottom,
+        drop), where `drop` lowers the whole column to share its axis with the model (version 3; 0 before)."""
         try:
             size, lines = self.art.lines(q["options"][q["answer"]], ANSWER_WIDTH, 67, 56, 2, "Titulo")
         except ValueError:
@@ -1067,8 +1077,11 @@ class Board:
             except ValueError:
                 return None
             first = bottom + 36 + pt * 0.52
-            if first + (len(rows) - 1) * pt * 1.15 + pt * 0.52 <= floor:
-                return size, pt, len(rows), first + (len(rows) - 1) * pt * 0.575, floor
+            last = first + (len(rows) - 1) * pt * 1.15 + pt * 0.52
+            if last <= floor:
+                spare = (150 + floor - 12 - (164 + last)) / 2 if self.finish else 0
+                drop = round(min(max(spare, 0), acabado.ANSWER_DROP))
+                return size, pt, len(rows), first + (len(rows) - 1) * pt * 0.575, floor, drop
         return None
 
     def answer_model(self, reveal, end, model, floor):
@@ -1109,16 +1122,17 @@ class Board:
             )
         )
         tag = q["tag"].upper()
-        self.text(a, reveal, 110, 143, tag, 34, 1400, CYAN, "Cifras")
+        low = acabado.QUIZ_DROP if self.finish else 0  # version 3: air between the brand and the question
+        self.text(a, reveal, 110, 143 + low, tag, 34, 1400, CYAN, "Cifras")
         if "proposals" in art:
-            self.text(a, reveal, 105, 240, art["ask"], 62, 1440, key=True)
-            self.text(a, reveal, 110, 322, art["prompt"], 44, 1460, MUTED, "Medio")
+            self.text(a, reveal, 105, 240 + low, art["ask"], 62, 1440, key=True)
+            self.text(a, reveal, 110, 322 + low, art["prompt"], 44, 1460, MUTED, "Medio")
             for i, proposal in enumerate(art["proposals"]):
                 self.text(
                     a,
                     reveal,
                     110 + i * 764,
-                    390,
+                    390 + low,
                     "AB"[i] + " · " + proposal,
                     48,
                     725,
@@ -1128,30 +1142,30 @@ class Board:
                 )
         else:
             self.text(
-                a, reveal, 110, 243, q.get("scenario") or q["objective"], 40, 1440, MUTED, "Medio", lines=3
+                a, reveal, 110, 243 + low, q.get("scenario") or q["objective"], 40, 1440, MUTED, "Medio", lines=3
             )
-            self.text(a, reveal, 110, 377, q["q"], 48, 1440, lines=2)
-        self.rect(a, reveal, 110, 445, 1680, 2, LINE)
+            self.text(a, reveal, 110, 377 + low, q["q"], 48, 1440, lines=2)
+        self.rect(a, reveal, 110, 445 + low, 1680, 2, LINE)
         # All choices have identical color, type and duration, including before the question is heard.
         size = min(self.art.lines(t, 1530, 48, 35, 2, "Medio")[0] for t in q["options"])
         if any(len(self.art.lines(t, 1530, size, 35, 2, "Medio")[1]) > 1 for t in q["options"]):
             size = min(size, 39)
         for i, option in enumerate(q["options"]):
-            y = 506 + 95 * i
+            y = 506 + low + 95 * i
             self.index(a, reveal, 113, y, "ABCD"[i], MUTED)
             self.text(
                 a, reveal, 223, y, option, size, 1530, WHITE, "Medio", lines=2, minimum=size, role="option"
             )
         # No colored ring on the correct option, including the final frame of the pause.
-        self.rect(a, reveal, 1605, 191, 177, 177, PANEL, 88, LINE, thickness=4)
-        self.text(a, count, 1694, 277, "?", 84, 128, CYAN, "Titulo", align="CENTER", paper=PANEL)
-        self.rect(count, reveal, 1619, 389, 150, 6, CYAN, r=3, role="timer", grow=reveal - count - 1)
+        self.rect(a, reveal, 1605, 191 + low, 177, 177, PANEL, 88, LINE, thickness=4)
+        self.text(a, count, 1694, 277 + low, "?", 84, 128, CYAN, "Titulo", align="CENTER", paper=PANEL)
+        self.rect(count, reveal, 1619, 389 + low, 150, 6, CYAN, r=3, role="timer", grow=reveal - count - 1)
         for f in range(count, reveal, 30):
             self.text(
                 f,
                 min(f + 30, reveal),
                 1694,
-                277,
+                277 + low,
                 str((reveal - f + 29) // 30),
                 94,
                 144,
@@ -1170,11 +1184,11 @@ class Board:
             self.data["questions"][-1]["stillWhy"] = q["reveal"]["stillWhy"]
         column = self.answer_column(q, trap < end) if version >= 2 and model and not after else None
         if column:
-            size, pt, count_lines, middle, floor = column
-            self.text(reveal, end, 107, 185, "RESPUESTA  ·  " + ans, 40, ANSWER_WIDTH, CYAN, "Cifras", role="answer")
-            self.text(reveal, end, 106, 302, q["options"][q["answer"]], size, ANSWER_WIDTH, WHITE, "Titulo",
+            size, pt, count_lines, middle, floor, drop = column
+            self.text(reveal, end, 107, 185 + drop, "RESPUESTA  ·  " + ans, 40, ANSWER_WIDTH, CYAN, "Cifras", role="answer")
+            self.text(reveal, end, 106, 302 + drop, q["options"][q["answer"]], size, ANSWER_WIDTH, WHITE, "Titulo",
                       lines=2, minimum=size, key=True)  # fmt: skip
-            self.text(reveal, end, 110, round(middle), q["why"], pt, ANSWER_WIDTH, MUTED, "Medio",
+            self.text(reveal, end, 110, round(middle) + drop, q["why"], pt, ANSWER_WIDTH, MUTED, "Medio",
                       lines=count_lines, minimum=pt)  # fmt: skip
             self.answer_model(reveal, end, model, floor)
             if trap < end:
@@ -1241,15 +1255,23 @@ class Board:
             trap, end, 424, 761, q["trapWhy"], 43, 1310, WHITE, "Medio", lines=2, role="trap", paper=PANEL
         )
 
-    def explain(self, a, b, data, earlier, result_at, exam, layout="lateral"):
+    def explain(self, a, b, data, earlier, result_at, exam, layout="lateral", eyebrow=None):
         style = data.get("style", "normal")
         start = a
         label = data["big"]
         detail = data.get("detail")
         accent = AMBER if style in ("question", "warning") else CYAN
+        if self.columned(layout, style):
+            card = exam if style == "closing" and exam else None
+            tone = AMBER if exam or style == "warning" else CYAN
+            acabado.column(self, a, b, layout, eyebrow, card["text"] if card else label, detail or (label if card else None),
+                           tone, accent if style == "warning" else MUTED, bool(card))  # fmt: skip
+            if exam:
+                self.exam_card(a, b, exam)
+            return
         if layout != "lateral":
             # A short headline in the eyebrow's band (190-250); the model scales down, never the text.
-            self.text(a, b, 110, 220, label, 52, 1700, WHITE, "Titulo", minimum=48, key=True)
+            self.text(a, b, 110, acabado.CAPTION if self.finish else 220, label, 52, 1700, WHITE, "Titulo", minimum=48, key=True)
             if layout == "protagonista" and detail:
                 ink = AMBER if style == "warning" else MUTED
                 self.text(a, b, 960, 815, detail, 44, 1700, ink, "Medio", minimum=40, align="CENTER")
@@ -1305,8 +1327,15 @@ class Board:
                     fade=6,
                 )
         if exam:
-            self.data.setdefault("exam", []).append(dict(a=start, b=b, text=exam["text"], cue=exam["at"]))
-            require(b - start >= round(30 * exam["holdSec"]), "Tarjeta de examen demasiado breve")
+            self.exam_card(start, b, exam)
+
+    def columned(self, layout, style):
+        """True if the step writes its text in the column of version 3 (acabado.column), eyebrow included."""
+        return self.finish and layout in BESIDE and (layout != "lateral" or style in FRONT_STYLES)
+
+    def exam_card(self, a, b, exam):
+        self.data.setdefault("exam", []).append(dict(a=a, b=b, text=exam["text"], cue=exam["at"]))
+        require(b - a >= round(30 * exam["holdSec"]), "Tarjeta de examen demasiado breve")
 
 
 def time_of(data, field, marks, takes, segments, offset):
@@ -1436,11 +1465,11 @@ def inside(box, area):
     return area[0] <= box[0] and area[1] <= box[1] and box[2] <= area[2] and box[3] <= area[3]
 
 
-def fit(extent, stage):
-    """(x, y, scale) that centres the opaque box in the stage at the largest scale that fits (≤ 1.0)."""
+def fit(extent, stage, most=MAX_SCALE):
+    """(x, y, scale) that centres the opaque box in the stage at the largest scale that fits (≤ `most`)."""
     (w, h), (u0, v0, u1, v1) = extent
     left, top, right, bottom = stage
-    s = floor(min(MAX_SCALE, (right - left) / (u1 - u0), (bottom - top) / (v1 - v0)) * 1e4) / 1e4
+    s = floor(min(most, (right - left) / (u1 - u0), (bottom - top) / (v1 - v0)) * 1e4) / 1e4
     while True:
         x = round((left + right) / 2 - ((u0 + u1) / 2 - w / 2) * s, 2)
         y = round((top + bottom) / 2 - ((v0 + v1) / 2 - h / 2) * s, 2)
@@ -1499,7 +1528,7 @@ def default_motion(board, runs, explained, assets, pose_box, collect_only=False)
     ends = {(same(r), r["b"]) for r in texts}
     cuts = {a for run in runs for a, _ in run["places"][1:]}  # a layout change moves the model there
     for lo, hi, still, layout in explained:
-        heads = [i for i in range(lo, hi) if rows[i]["kind"] == "text"][:1] if layout != "lateral" else []
+        heads = [i for i in range(lo, hi) if rows[i]["kind"] == "text"][:1] if layout not in BESIDE else []
         for i in range(lo, hi):
             row = rows[i]
             if row["kind"] != "text" or still or row.get("role") == "tally":
@@ -1645,6 +1674,10 @@ def settle(row, lo, hi, place, pose_box, collect_only=False):
     if extent is None:
         require(collect_only, "Falta la caja de la pose para encajar la maqueta · " + row["id"])
         extent = POSE, [0, 0, *POSE]
+    if place[0] in acabado.WIDE:
+        left, top, right, bottom = STAGES[place[0]]
+        dx, dy = acabado.INSET
+        return fit(extent, (left + dx, top + dy, right - dx, bottom - dy), acabado.FIT)
     return fit(extent, STAGES[place[0]])
 
 
@@ -2002,6 +2035,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
     exams = {t["exam"]["at"]: t["exam"] for t in takes if t.get("exam") and t["exam"].get("at")}
     board = Board(artwork, uid, n)
     board.data["markers"] = marks
+    board.finish = version >= 3
     questions = [q for q in tl["questions"] if start <= q["from"] < stop]
     board.brand(track, art.get("shortTitle", sc["title"]), order.index(uid), len(order), bool(questions))
     events = []
@@ -2111,6 +2145,11 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             hidden = True  # a question clears the screen: the model that follows fades back in (C5)
             frames, directing = [frame], data.get("reveal") or {}
             answer_at = marks[data["revealAt"]]
+            if directing.get("actionCues"):
+                told = {"at": data["revealAt"]}
+                directing = bind(
+                    directing, lambda word, told=told: time_of({**told, "target": word}, "target", marks, takes, segments, start)
+                )
             if directing.get("motion"):
                 motion = directing["motion"]
                 require(motion in assets[current]["clips"], "Acción desconocida · " + motion)
@@ -2179,6 +2218,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
         drawn = layout in DRAWN  # its own composition: no model on screen
         if version >= 2:
             require(layout in LAYOUTS, "Composición desconocida · " + str(layout))
+            require(version >= 3 or layout not in acabado.WIDE, f"La composición «{layout}» exige la versión 3 del diseño · {uid}")
             if drawn:
                 odd = ("detail", "motion", "second", "comparison", "conversion", "focus", "rows", "label", "pins", "rings")
                 if layout == "datos":
@@ -2201,7 +2241,7 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
                 pending = [(d, u, min(v, a - lead), *rest) for d, u, v, *rest in pending]
         if version >= 2 and not drawn:
             # The model goes first so that a strip continued over several beats keeps its channel.
-            place = {"protagonista": ("protagonista",), "doble": ("izquierda",)}.get(layout)
+            place = {"lateral": None, "doble": ("izquierda",)}.get(layout, (layout,))
             spot = (current, data.get("focus"), inset)
             extend_strip(board, runs, a - lead, b, current, [frames[0]] * lead + frames, placement, spot, still,
                          push=not inset, place=place)  # fmt: skip
@@ -2237,9 +2277,9 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             if data.get("travel"):
                 pending.append((data, a, b, runs[-1]["index"], None))
         first = len(board.items)  # version 2: the eyebrow slides like the other labels (C4); its bar is cut
-        if layout == "lateral":
+        if layout == "lateral" and not board.columned(layout, data.get("style", "normal")):
             board.eyebrow(a, b, label, AMBER if exam or data.get("style") == "warning" else CYAN)
-        board.explain(a, b, data, earlier, result_at, exam, layout)
+        board.explain(a, b, data, earlier, result_at, exam, layout, label)
         if version >= 2:
             explained.append((first, len(board.items), still, layout))
             if data.get("enter"):
@@ -2309,9 +2349,13 @@ def scene_score(artwork, sc, tl, assets, track, order, version=1, collect_only=F
             run["leave"] = True
         pose_box = getattr(artwork, "pose_box", None)
         blocked = default_motion(board, runs + seconds, explained, assets, pose_box, collect_only)
-        board.data["version"] = 2
+        board.data["version"] = version
         if collect_only:
             return board.data
+        if board.finish:
+            places = [acabado.NEUTRAL if kind == "quiz" else data.get("layout", "lateral") for _, kind, data, _ in events]
+            starts = [0, *(e[0] for e in events[1:]), n]
+            acabado.scenery(board, list(zip(starts, starts[1:], places)), order.index(uid))
         place_travellers(board, pending, assets)
         anchored(board, directed, assets)
         bridge(board)
@@ -2407,7 +2451,10 @@ def composition(job, tl, assets):
     report_scenes(errors)
     still_warnings(scores)
     cover = Board(artwork, "portada", 1)
+    cover.finish = version >= 3
     cover.brand(track, "", 0, 1)
+    if cover.finish:
+        acabado.scenery(cover, [(0, 1, "lateral")], 0, track=False)  # a cover has no progress
     cover.eyebrow(0, 1, "ALERTÓPOLIS   /   " + job.cfg["manifest"].get("lesson", job.slug).upper())
     cover.text(0, 1, 104, 475, job.cfg["title"], 118, 810, WHITE, "Titulo", key=True, lines=3)
     cover.rect(0, 1, 109, 724, 345, 11, AMBER, r=5)
