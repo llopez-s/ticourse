@@ -1,3 +1,5 @@
+import { useItinerary } from './Credits';
+import { nextBlock } from '../../lib/actic/credits';
 import { useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { type Mission } from '../../data/actic/curriculum';
@@ -48,6 +50,7 @@ export default function Reservations({
   go: (n: number) => void;
 }) {
   const book = useBook();
+  const next = nextBlock(useItinerary(), mission, mission.aims[0]);
   const variant = book.selections['pilot-version']?.[0] ?? 0;
   const key = 'pilot-' + phase + (phase === 2 ? '-' + variant : '');
   const header = useRef<HTMLHeadingElement>(null);
@@ -257,8 +260,16 @@ export default function Reservations({
             <button type="button" className={helped ? 'ac-btn' : 'ac-btn ac-soft'} onClick={restart}>
               Practica amb una altra llista
             </button>
-            <Link className="ac-btn" to={missionLink(mission, '1.3.3', 'demo')}>
-              Construeix el tauler →
+            <Link
+              className="ac-btn"
+              to={next ? missionLink(mission, next.code, 'demo') : '/section/' + mission.sectionId}
+            >
+              {next
+                ? next.code === '1.3.3'
+                  ? 'Construeix el tauler'
+                  : 'Bloc següent · ' + next.title
+                : 'Continua al districte'}{' '}
+              →
             </Link>
           </>
         )}

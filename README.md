@@ -40,14 +40,14 @@ Por defecto no sale progreso del navegador; Perfil → Sincronización permite c
 | Flashcards | 133 | 226 | 73 | 206 | 43 |
 | Entradas de glosario | 248 | 696 | 102 | 501 | 43 |
 | Jefes | 5 | 5 | 0 | 6 | 5 |
-| Preguntas de nivel | 60 | 60 | 0 | 0 | 15 |
+| Preguntas de nivel | 60 | 60 | 0 | 0 | 15 + 55 opcionales |
 | Supuestos prácticos | 0 | 0 | 0 | 11 | — |
 
-**[ACTIC avanzado](docs/actic-avancat.md)** · 60 horas orientativas en catalán. La [matriz de cobertura](docs/actic-cobertura.md) detalla 70 indicadores y 208 resultados de aprendizaje. Incluye 41 archivos de práctica opcionales y 300 actividades de simulacro en un banco independiente (60 en A, 60 en B y 180 adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.
+**[ACTIC avanzado](docs/actic-avancat.md)** · 60 horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. La [matriz de cobertura](docs/actic-cobertura.md) detalla 70 indicadores y 208 resultados de aprendizaje. Incluye 41 archivos de práctica opcionales y 300 actividades de simulacro en un banco independiente (60 en A, 60 en B y 180 adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.
 
 <!-- course-statistics:end -->
 
-Cifras del catálogo activo; los bancos reservados y la ruta de fundamentos tienen su propio alcance. Regenera con `node scripts/course-statistics.mjs --write` después de editar el catálogo. GCTI y Security+ usan terminología/exámenes en inglés, Redes y ENS en español. Pruebas de nivel reversibles: ≥80% convalida teoría; labs y bosses nunca.
+Cifras del catálogo activo; los bancos reservados y la ruta de fundamentos tienen su propio alcance. Regenera con `node scripts/course-statistics.mjs --write` después de editar el catálogo. GCTI y Security+ usan terminología/exámenes en inglés, Redes y ENS en español. En los tres itinerarios en español, un 80 % o más en la prueba de nivel permite convalidar la teoría de forma reversible. Los laboratorios y los retos se mantienen. En ACTIC 3, la [convalidación por bloque](docs/actic-avancat.md#com-adaptar-la-durada) conserva los retos y simulacros.
 
 ## Ampliaciones prácticas de identidad y CTI
 

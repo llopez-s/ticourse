@@ -411,6 +411,50 @@
   border-color: var(--signal);
   background: #10333f;
 }
+.ac .ac-credit {
+  background: linear-gradient(110deg, #10293a, #101f34);
+  border: 1px solid #335368;
+  border-radius: 0.9rem;
+  padding: clamp(0.9rem, 3cqi, 1.4rem);
+  font-variant-numeric: tabular-nums;
+}
+.ac .ac-credit-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: center;
+  gap: 1rem;
+}
+.ac .ac-credit-duration {
+  font-size: clamp(1.7rem, 5cqi, 2.45rem);
+  font-weight: 720;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+.ac .ac-credit-bar {
+  margin-top: 0.65rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: #355069;
+  overflow: hidden;
+}
+.ac .ac-credit-bar span {
+  display: block;
+  background: #80edbd;
+  height: 100%;
+}
+.ac .ac-credit-group {
+  margin-top: 1.25rem;
+}
+.ac .ac-credit-group li {
+  border-top: 1px solid var(--edge);
+  padding-block: 0.75rem;
+}
+.ac .ac-credit-group li > div {
+  min-width: 0;
+}
+.ac .ac-credit button.ac-link {
+  min-height: 2.75rem;
+}
 .ac .ac-note {
   border-left: 3px solid #6db6e9;
   padding: 1rem;

@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DISTRICTS, MISSIONS, OFFICIAL_EXAM, districtFor } from '../../data/actic/curriculum';
-import { duration, WEEKS } from '../../data/actic/calendar';
+import { duration } from '../../data/actic/calendar';
+import { DIAGNOSIS } from '../../data/actic/diagnosis';
+import { courseWeeks, diagnosticFor, diagnosticKey, nextExtendedCheck } from '../../lib/actic/credits';
+import { useItinerary, useReadyDistrict } from './Credits';
 import { useBook, missionLink, pick, independent } from '../../lib/actic/progress';
 import { suggest } from '../../lib/actic/plan';
 import { filled } from '../../lib/actic/assessment';
@@ -44,7 +47,9 @@ function Planner() {
             </div>
             <p className="ac-small">
               {i > 0 ? 'Després · ' : ''}
-              {i > 0 && item.why === items[0].why ? 'Practica el pas següent amb un altre exemple.' : item.why}
+              {i > 0 && item.why === items[0].why
+                ? 'Practica el pas següent amb un altre exemple.'
+                : item.why}
             </p>
           </div>
         ))}
@@ -59,24 +64,31 @@ function Planner() {
 }
 
 export function Calendar({ expanded = false }: { expanded?: boolean }) {
+  const plan = useItinerary();
+  const weeks = courseWeeks(plan);
+  const study = Object.values(plan.missions).reduce((sum, minutes) => sum + minutes, 0);
   return (
     <details open={expanded} className="ac-card">
-      <summary>Calendari orientatiu · 12 setmanes de 5 hores</summary>
+      <summary>
+        Calendari orientatiu · {weeks.length} setmanes de {plan.saved ? 'fins a ' : ''}5 hores
+      </summary>
       <div className="ac-stack">
         <p>
-          Reserva 1 h per situar-te i fer la diagnosi, 36 h per a les missions i 10 h per als reptes. Les 8 h de
-          repàs inclouen fins a 2 h de reforç de nivell 2. Dedica les últimes 5 h als dos simulacres i a
-          revisar-los.
+          <strong>{duration(plan.total)} en total.</strong> Reserva 1 h per situar-te i fer la diagnosi,{' '}
+          {study > 0 && duration(study) + ' per a les missions, '}10 h per als reptes, 8 h per al repàs i 5 h
+          per als dos simulacres i la revisió.
+          {study === 0 && ' Has convalidat tots els blocs de les missions.'} Pots dedicar part del repàs a
+          ampliar la diagnosi i fins a 2 h al reforç de nivell 2.
         </p>
         <ol className="ac-steps">
-          {WEEKS.map(([title, main, review], i) => (
-            <li key={title}>
+          {weeks.map(([title, main, review], i) => (
+            <li key={i}>
               <div>
                 <strong>
-                  Setmana {i + 1} · {duration(main)}
+                  Setmana {i + 1} · {duration(main + review)}
                 </strong>
-                {review ? ' + ' + duration(review) + ' de repàs' : ''}
-                <p>{title}</p>
+                {review ? ' en total, amb ' + duration(review) + ' de repàs' : ''}
+                {title && <p>{title}</p>}
               </div>
             </li>
           ))}
@@ -94,19 +106,29 @@ export default function Map() {
   const b = useBook();
   const lessons = useStore((s) => s.lessons);
   const bosses = useStore((s) => s.bosses);
-  const n = MISSIONS.filter((m) => lessons[m.id]).length;
-  const diagnosed = Object.entries(b.work).filter(([k, v]) => k.startsWith('diag-') && v.checked).length;
+  const plan = useItinerary();
+  const n = plan.covered.size;
+  const diagnosed = DIAGNOSIS.filter((task) => b.work[diagnosticKey(task)]?.checked).length;
+  const extra = nextExtendedCheck(b);
   const last = MISSIONS[b.selections['last-mission']?.[0]];
-  const unfinished = last && !lessons[last.id] ? last : undefined;
-  const welcome = !b.active && !b.selections.skip?.[0] && diagnosed < 15 && !n && !last;
-  const ready = DISTRICTS.find(
-    (d) => !(bosses[d.id] >= 80) && MISSIONS.filter((m) => m.sectionId === d.id).every((m) => lessons[m.id]),
-  );
+  const unfinished = last && !plan.covered.has(last.id) ? last : undefined;
+  const welcome = !b.active && !b.selections.skip?.[0] && diagnosed < DIAGNOSIS.length && !n && !last;
+  const ready = useReadyDistrict(plan);
   const allDone = n === MISSIONS.length && !ready;
   const nextExam = ['A', 'B'].find(
     (form) => !b.history.some((h) => h.form === form && Object.values(h.saved).some(filled)),
   );
-  const minutes = PLAN_MINUTES[b.selections.minutes?.[0]] ?? 20;
+  function mainAction() {
+    if (b.active) return { to: '/exam', label: 'Ves al simulacre' };
+    if (welcome)
+      return { to: '/placement', label: diagnosed ? 'Continua la diagnosi' : 'Comença la diagnosi' };
+    if (unfinished) return { to: missionLink(unfinished), label: 'Reprèn la missió ' + unfinished.code };
+    if (ready) return { to: '/boss/' + ready.id, label: 'Comença el repte' };
+    if (allDone) return { to: '/exam', label: 'Prepara els simulacres' };
+    const minutes = PLAN_MINUTES[b.selections.minutes?.[0]] ?? 20;
+    return { to: suggest(b, minutes)[0].to, label: n ? 'Continua el curs' : 'Comença a practicar' };
+  }
+  const action = mainAction();
   return (
     <div className="ac-stack ac-page">
       <section className="ac-hero">
@@ -117,32 +139,14 @@ export default function Map() {
             La ciutat
             <br /> connectada
           </h1>
-          <p>Cinc equips necessiten la teva ajuda per obrir els serveis digitals d’Alertópolis.</p>
+          <p>
+            {welcome
+              ? 'Demostra què ja domines amb 15 activitats. Cada encert convalida un bloc i escurça el curs.'
+              : 'Cinc equips necessiten la teva ajuda per obrir els serveis digitals d’Alertópolis.'}
+          </p>
           <div className="ac-actions">
-            <Link
-              className="ac-btn"
-              to={
-                b.active
-                  ? '/exam'
-                  : welcome
-                    ? '/placement'
-                    : unfinished
-                      ? missionLink(unfinished)
-                      : suggest(b, minutes)[0].to
-              }
-            >
-              {b.active
-                ? 'Ves al simulacre'
-                : welcome
-                  ? diagnosed
-                    ? 'Continua la diagnosi'
-                    : 'Comença la diagnosi'
-                  : unfinished
-                    ? 'Reprèn la missió ' + unfinished.code
-                    : n
-                      ? 'Continua el curs'
-                      : 'Comença a practicar'}{' '}
-              <span aria-hidden="true">→</span>
+            <Link className="ac-btn" to={action.to}>
+              {action.label} <span aria-hidden="true">→</span>
             </Link>
             {welcome && (
               <Link className="ac-link" to={missionLink(MISSIONS[0])} onClick={() => pick('skip', 1)}>
@@ -153,23 +157,60 @@ export default function Map() {
         </div>
         <div className="ac-summary">
           <span>
-            <b>60 h</b> de preparació
+            <b>{duration(plan.total)}</b> de preparació
           </span>
           <span>
-            <b>{n} / 19</b> missions
+            <b>{n} / 19</b> missions{plan.saved ? ' cobertes' : ''}
           </span>
           <span>
             <b>{DISTRICTS.filter((d) => bosses[d.id] >= 80).length} / 5</b> reptes
           </span>
         </div>
       </section>
+      {!b.active && (plan.passed.size > 0 || !welcome) && (
+        <div className="ac-note ac-spread">
+          <div>
+            <strong>
+              {plan.credits.size} {plan.credits.size === 1 ? 'bloc convalidat' : 'blocs convalidats'}
+            </strong>
+            <p className="ac-small">
+              {plan.saved
+                ? duration(plan.saved) + ' d’estalvi · ' + plan.weeks + ' setmanes de fins a 5 h'
+                : 'Cada encert redueix el temps de preparació.'}
+            </p>
+          </div>
+          <div className="ac-actions">
+            {!!plan.passed.size && (
+              <Link className="ac-link" to="/actic/diagnosi?resum=1">
+                Revisa les convalidacions
+              </Link>
+            )}
+            {diagnosed < DIAGNOSIS.length && !welcome && (
+              <Link className="ac-link" to="/placement">
+                Reprèn la diagnosi
+              </Link>
+            )}
+            {extra && (
+              <Link className="ac-link" to={diagnosticFor(extra.indicator).to}>
+                Amplia la diagnosi
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
       {!b.active && ready && (
         <section className="ac-card ac-stack" data-area={ready.num}>
-          <p className="ac-label">Missions completades · {ready.name}</p>
+          <p className="ac-label">
+            Missions{' '}
+            {MISSIONS.filter((m) => m.sectionId === ready.id).every((m) => lessons[m.id])
+              ? 'completades'
+              : 'cobertes'}{' '}
+            · {ready.name}
+          </p>
           <h2>{ready.challenge}</h2>
           <p>
-            Ja pots combinar el que has après al districte. Reserva dues hores per al repte o fes una fase cada
-            vegada.
+            Ja pots combinar el que has après al districte. Reserva dues hores per al repte o fes una fase
+            cada vegada.
           </p>
           <Link className="ac-btn" to={'/boss/' + ready.id}>
             Ves al repte
@@ -178,7 +219,11 @@ export default function Map() {
       )}
       {!b.active && allDone && (
         <section className="ac-card ac-stack ac-success">
-          <h2>Has completat les 19 missions i els 5 reptes</h2>
+          <h2>
+            {MISSIONS.every((m) => lessons[m.id])
+              ? 'Has completat les 19 missions i els 5 reptes'
+              : 'Has cobert les 19 missions i superat els 5 reptes'}
+          </h2>
           <p>
             {nextExam === 'A'
               ? 'Posa a prova les cinc àrees amb el simulacre A. Reserva 100 minuts i 50 més per revisar què et convé practicar.'
@@ -207,7 +252,7 @@ export default function Map() {
         <div className="ac-grid">
           {DISTRICTS.map((d) => {
             const list = MISSIONS.filter((m) => m.sectionId === d.id);
-            const done = list.filter((m) => lessons[m.id]).length;
+            const done = list.filter((m) => plan.covered.has(m.id)).length;
             return (
               <Link key={d.id} to={'/section/' + d.id} className="ac-card ac-district" data-area={d.num}>
                 <span className="ac-d-number" aria-hidden="true">
@@ -220,8 +265,8 @@ export default function Map() {
                   </h3>
                   <p>{d.brief}</p>
                   <div className="ac-small">
-                    {done} / {list.length} missions · {duration(list.reduce((t, m) => t + m.minutes, 120))} amb el
-                    repte
+                    {done} / {list.length} missions{plan.saved ? ' cobertes' : ''} ·{' '}
+                    {duration(list.reduce((t, m) => t + plan.missions[m.id], 120))} amb el repte
                   </div>
                 </div>
               </Link>
@@ -259,6 +304,7 @@ export function District() {
   const d = districtFor(id ?? '');
   const b = useBook();
   const lessons = useStore((s) => s.lessons);
+  const plan = useItinerary();
   if (!d) return <Map />;
   return (
     <div className="ac-stack ac-page" data-area={d.num}>
@@ -285,19 +331,22 @@ export function District() {
       <ol className="ac-stack">
         {MISSIONS.filter((m) => m.sectionId === id).map((m) => {
           const all = m.aims.flatMap((a) => a.outcomes);
+          const credited = m.aims.filter((a) => plan.credits.has(a.code)).length;
           const solved = m.aims.reduce((sum, a) => sum + independent(b, a), 0);
           return (
             <li key={m.id}>
               <Link to={missionLink(m)} className="ac-card ac-stack ac-row">
                 <p className="ac-label">
-                  Missió {m.code} · {duration(m.minutes)}
+                  Missió {m.code} · {plan.missions[m.id] ? duration(plan.missions[m.id]) : 'Convalidada'}
                 </p>
                 <h2>
                   {m.title} <span aria-hidden="true">→</span>
                 </h2>
                 <p>{m.goal}</p>
                 <span className="ac-small">
-                  {lessons[m.id] ? 'Missió completada · ' : ''}
+                  {lessons[m.id] ? 'Missió completada · ' : plan.covered.has(m.id) ? 'Missió coberta · ' : ''}
+                  {credited > 0 &&
+                    credited + (credited === 1 ? ' bloc convalidat · ' : ' blocs convalidats · ')}
                   {solved} / {all.length} objectius resolts amb autonomia aquí
                 </span>
               </Link>

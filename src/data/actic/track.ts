@@ -32,7 +32,7 @@ export const ACTIC_TRACK: TrackMeta = {
   name: 'ACTIC 3',
   icon: '🏛️',
   disclaimer: 'Preparació independent i no oficial. L’acreditació correspon a la Generalitat de Catalunya.',
-  tagline: 'ACTIC avançat en català · 5 districtes, 19 missions i 60 hores de pràctica.',
+  tagline: 'ACTIC avançat en català · 5 districtes, 19 missions i fins a 60 hores segons la diagnosi.',
   domains: DISTRICTS.map((d) => d.domain),
   domainWeights: Object.fromEntries(DISTRICTS.map((d) => [d.domain, 0.2])),
   sections: DISTRICTS.map((d) => ({

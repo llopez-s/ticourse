@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const symbols = [
   ['curriculum', 'MISSIONS, DISTRICTS, SYLLABUS'],
   ['diagnosis', 'DIAGNOSIS'],
+  ['extendedDiagnosis', 'EXTENDED_DIAGNOSIS'],
   ['support', 'SUPPORT'],
   ['cases', 'loadStations'],
   ['materials', 'materials, worksheet, resourceUrl'],
@@ -42,6 +43,7 @@ export async function inventory(data, write = false) {
     DISTRICTS,
     SYLLABUS,
     DIAGNOSIS,
+    EXTENDED_DIAGNOSIS,
     SUPPORT,
     loadStations,
     materials,
@@ -73,6 +75,10 @@ export async function inventory(data, write = false) {
     [A.length, B.length, X.length, Y.length, Z.length, new Set(bank.map((t) => t.prompt)).size],
     [60, 60, 60, 60, 60, 300],
   );
+  const diagnostic = [...DIAGNOSIS, ...EXTENDED_DIAGNOSIS];
+  assert.deepEqual([DIAGNOSIS.length, EXTENDED_DIAGNOSIS.length], [15, 55]);
+  assert.deepEqual(diagnostic.map((t) => t.indicator).sort(), aims.map((a) => a.code).sort());
+  assert.equal(new Set([...diagnostic, ...bank].map((t) => t.prompt)).size, 370);
   const lines = [
     '# ACTIC avançat a Alertópolis',
     '',
@@ -213,6 +219,7 @@ export async function inventory(data, write = false) {
   return {
     hours: minutes / 60,
     diagnosis: DIAGNOSIS.length,
+    extendedDiagnosis: EXTENDED_DIAGNOSIS.length,
     simulations: numberOf(labs),
     indicators: aims.length,
     outcomes: outcomes.length,

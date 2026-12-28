@@ -2,6 +2,7 @@ import { MISSIONS, type Aim, type Mission } from '../../data/actic/curriculum';
 import type { PlanStep, PlanMinutes } from '../studyPlan';
 import type { ActicBook } from './book';
 import { independent, independentLink, latest, missionLink, record } from './progress';
+import { itinerary } from './credits';
 type Goal = { m: Mission; a: Aim };
 const goals = MISSIONS.flatMap((m) => m.aims.map((a) => ({ m, a })));
 export interface Task extends PlanStep {
@@ -9,7 +10,7 @@ export interface Task extends PlanStep {
   priority: number;
 }
 const day = 86400000;
-function candidate(b: ActicBook, { m, a }: Goal, now: number): Task | null {
+function candidate(b: ActicBook, { m, a }: Goal, now: number, credited: boolean): Task | null {
   const count = independent(b, a);
   const isNew = count === 0;
   const full = count === a.outcomes.length;
@@ -42,8 +43,15 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number): Task | null {
           : 'A la diagnosi ha costat aquest pas. Repassa’l amb un exemple.';
     return make(signal.source === 'exam' ? 0 : 1, why, 'guide');
   }
-  if (last.some((item) => item && item.score < 1)) {
-    const missed = a.outcomes.find((_, i) => last[i] && last[i]!.score < 1)!;
+  // A diagnostic success supersedes earlier practice mistakes for this block.
+  const creditTime = credited
+    ? (signals.find((e) => e.source === 'diagnosis' && e.score === 1)?.time ?? 0)
+    : -1;
+  const missed = a.outcomes.find((_, i) => {
+    const item = last[i];
+    return item && item.score < 1 && item.time > creditTime;
+  });
+  if (missed) {
     return make(
       1,
       'Repassa «' +
@@ -54,6 +62,8 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number): Task | null {
       'guide',
     );
   }
+  // A later mistake can still prompt a review, even for an exempt block.
+  if (credited) return null;
   if (file && file.time >= newest && !full) {
     return file.score === 1
       ? make(2, 'Ja has treballat amb el fitxer. Comprova la decisió en una simulació independent.', 'solo', 15)
@@ -75,8 +85,9 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number): Task | null {
   return make(4, 'Comença per un exemple i practica la decisió amb orientacions.', 'guide');
 }
 export function queue(b: ActicBook, now = Date.now()) {
+  const { credits } = itinerary(b);
   return goals
-    .map((g) => candidate(b, g, now))
+    .map((g) => candidate(b, g, now, credits.has(g.a.code)))
     .filter((t): t is Task => !!t)
     .sort((a, b) => a.priority - b.priority);
 }
@@ -106,7 +117,7 @@ export function suggest(b: ActicBook, budget: PlanMinutes, offset = 0, now = Dat
         to: '/cards',
         minutes: Math.min(budget, 10),
         title: 'Consolida els conceptes',
-        why: 'Has practicat tots els objectius. Repassa les targetes o prepara una prova.',
+        why: 'Tens tots els blocs coberts. Repassa les targetes o prepara una prova.',
       },
     ];
   const start = tasks.indexOf(first);

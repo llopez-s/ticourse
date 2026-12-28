@@ -5,6 +5,7 @@ import { loadStations } from './cases';
 import { ACTIC_TRACK } from './track';
 import { SUPPORT } from './support';
 import { DIAGNOSIS } from './diagnosis';
+import { EXTENDED_DIAGNOSIS } from './extendedDiagnosis';
 import { PILOT } from '../../lib/actic/reservations';
 import { fraction } from '../../lib/actic/assessment';
 
@@ -42,11 +43,13 @@ describe('Currículum ACTIC 2026 · N3', () => {
     expect([0, 1, 2].map((i) => blocks.reduce((s, t) => s + t[i], 0))).toEqual([360, 720, 1080]);
     expect(60 + MISSIONS.reduce((s, m) => s + m.minutes, 0) + 120 * DISTRICTS.length + 480 + 2 * 150).toBe(3600);
   });
-  it('ofereix tres activitats de diagnosi per districte i cap convalidació', () => {
+  it('ofereix tres activitats inicials per districte i una diagnosi pròpia per als 70 blocs', () => {
     expect(ACTIC_TRACK.placement).toEqual([]);
     for (const d of DISTRICTS)
       expect(DIAGNOSIS.filter((t) => missionFor(t.indicator).sectionId === d.id)).toHaveLength(3);
-    for (const t of DIAGNOSIS) {
+    const combined = [...DIAGNOSIS, ...EXTENDED_DIAGNOSIS];
+    expect(combined.map((t) => t.indicator).sort()).toEqual(aims.map((a) => a.code).sort());
+    for (const t of combined) {
       expect(aims.some((a) => a.code === t.indicator)).toBe(true);
       expect(fraction(t, { picks: t.rows.map((r) => r.correct), tries: [] })).toBe(1);
     }

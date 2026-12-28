@@ -51,6 +51,8 @@ export default function Portal() {
           <Route path="/print/index" element={<PrintGuide />} />
           <Route path="/print/:id" element={<PrintGuide />} />
           <Route path="/placement" element={<Diagnosis />} />
+          <Route path="/actic/diagnosi" element={<Diagnosis />} />
+          <Route path="/actic/diagnosi-ampliada" element={<Diagnosis extended />} />
           <Route path="/section/:id" element={<District />} />
           <Route path="/learn/:id" element={<MissionPage />} />
           <Route path="/quiz/:id" element={<MissionPage />} />

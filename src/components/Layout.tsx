@@ -1,6 +1,6 @@
 import { canLeaveExam, listenForExamExit } from '../lib/examExit';
 import { pinnedHeaderHeight } from '../lib/header';
-import { useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useProfileIssue } from '../lib/profileStorage';
 import { useStore } from '../lib/store';
@@ -14,6 +14,8 @@ import { COURSE_CATALOG } from '../data/courseCatalog';
 import { TRACK_IDS, trackByKey } from '../data/trackIds';
 import { Bar } from './Bits';
 import { BrandMark, Wordmark } from './Brand';
+
+const ActicProgress = lazy(() => import('../pages/actic/Credits').then((m) => ({ default: m.ActicProgress })));
 
 function ProfileNotice() {
   const issue = useProfileIssue();
@@ -154,7 +156,7 @@ function TrackSwitcher({ compact = false }: { compact?: boolean }) {
  * sections; `optional` renders only those, under their own «Opcional» header
  * (nothing at all when the track has none).
  */
-function SectionLinks({ optional = false }: { optional?: boolean }) {
+function SectionLinks({ optional = false, covered }: { optional?: boolean; covered?: ReadonlySet<string> }) {
   const lessons = useStore((s) => s.lessons);
   const exempt = useStore((s) => s.exempt);
   const bosses = useStore((s) => s.bosses);
@@ -170,7 +172,7 @@ function SectionLinks({ optional = false }: { optional?: boolean }) {
         const mods = modulesOf(sec.id);
         // Convalidated theory counts as done here too, or the permanent nav
         // contradicts the Dashboard card for the very same section.
-        const done = mods.filter((m) => isDone({ lessons, exempt }, m.id)).length;
+        const done = mods.filter((m) => covered?.has(m.id) ?? isDone({ lessons, exempt }, m.id)).length;
         const bossDown = (bosses[sec.id] ?? 0) >= 80;
         return (
           <NavLink key={sec.id} to={`/section/${sec.id}`} title={sec.title} className={navLink}>
@@ -361,7 +363,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/search" className={navLink}>
             <span className="text-base leading-none">⌕</span> {ca ? 'Cerca dins del curs' : 'Buscar en el curso'}
           </NavLink>
-          <SectionLinks />
+          {ca ? (
+            <Suspense fallback={<SectionLinks />}>
+              <ActicProgress>{(covered) => <SectionLinks covered={covered} />}</ActicProgress>
+            </Suspense>
+          ) : <SectionLinks />}
           <NavLink to="/exam" className={navLink}>
             <span className="text-base leading-none">⏱️</span> {ca ? 'Simulacres' : 'Examen de práctica'}
           </NavLink>

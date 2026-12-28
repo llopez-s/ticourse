@@ -2,7 +2,18 @@
 // All browser profiles, including the simulated out-of-space one, are temporary.
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const { run, open, fresh, button, head, read, profile, prepare, start } = require('./lib/actic-browser.cjs');
+const {
+  run,
+  open,
+  fresh,
+  button,
+  head,
+  read,
+  profile,
+  prepare,
+  start,
+  respond,
+} = require('./lib/actic-browser.cjs');
 
 const file = (page, bytes) =>
   page.locator('input[type=file]').setInputFiles({
@@ -51,6 +62,19 @@ async function original(browser, base, data) {
   await answer(page, task, 4);
   await page.getByText('Proposta resolta amb autonomia', { exact: true }).waitFor();
   assert.ok((await read(page)).evidence[key].independent);
+  // Back up one active credit and one explicitly returned to the learning plan.
+  const extra = data.EXTENDED_DIAGNOSIS[0];
+  for (const [path, item] of [
+    ['actic/diagnosi', data.DIAGNOSIS[0]],
+    ['actic/diagnosi-ampliada', extra],
+  ]) {
+    await open(page, base, path);
+    await head(page, item.prompt).waitFor();
+    await respond(page.locator('.ac section'), item);
+    await button(page, 'Comprova la resposta').click();
+    await page.getByText('Ho tens.', { exact: true }).waitFor();
+  }
+  await button(page, 'Torna a incloure el bloc ' + extra.indicator).click();
   await open(page, base, 'exam');
   await prepare(page, 'A');
   await start(page);
@@ -65,6 +89,10 @@ async function original(browser, base, data) {
   await open(page, base, 'profile');
   await head(page, 'Perfil i progrés').waitFor();
   const saved = await download(page);
+  assert.match(await page.locator('.ac-credit').innerText(), /59 h 30 min/);
+  assert.equal(saved.actic.work['diag-0'].solved, true);
+  assert.equal(saved.actic.work['extra-' + extra.indicator].solved, true);
+  assert.deepEqual(saved.actic.selections['study-' + extra.indicator], [1]);
   assert.equal(saved.actic.history.length, 1);
   assert.equal(saved.actic.history[0].form, 'A');
   assert.equal(saved.actic.evidence[key].count, 2);
@@ -102,6 +130,14 @@ async function restore(browser, base, saved) {
   await confirmRestore(page);
   await head(page, /La ciutat\s*connectada/).waitFor();
   assert.deepEqual(await read(page), saved.actic);
+  assert.match(await page.locator('.ac-summary').innerText(), /59 h 30 min/);
+  await open(page, base, 'profile');
+  await head(page, 'Perfil i progrés').waitFor();
+  assert.match(await page.locator('.ac-credit').innerText(), /1 bloc convalidat/);
+  await page.locator('.ac-credit summary').click();
+  await page.getByRole('button', { name: /^Convalida el bloc / }).click();
+  assert.match(await page.locator('.ac-credit').innerText(), /2 blocs convalidats/);
+  console.log('Convalidació i bloc tornat al pla restaurats amb la còpia JSON · OK');
   assert.equal((await profile(page)).exams.length, 1);
   assert.equal(banks.size, 0);
   await open(page, base, 'exam');

@@ -53,7 +53,11 @@ async function diagnosis(page, base, questions) {
     false,
   );
   assert.equal(Object.keys((await profile(page)).lessons).filter((k) => k.startsWith('ac')).length, 0);
-  console.log('diagnosi 15/15, cap exempció');
+  const summary = await page.locator('.ac-credit').innerText();
+  assert.match(summary, /15 blocs convalidats/);
+  assert.match(summary, /52 h 20 min/);
+  assert.match(summary, /11 setmanes/);
+  console.log('diagnosi 15/15, 7 h 40 min convalidades sense atorgar pràctiques');
 }
 async function materials(page, mission, ref) {
   const files = page.locator('.ac-files a[download]');

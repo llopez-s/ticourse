@@ -1,11 +1,22 @@
 // Local ACTIC routes, rendered accessibility tree and optional QA snapshots.
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { run, open, fresh, button, head, prepare, start, widthOK } = require('./lib/actic-browser.cjs');
+const {
+  run,
+  open,
+  fresh,
+  button,
+  head,
+  prepare,
+  start,
+  widthOK,
+  respond,
+} = require('./lib/actic-browser.cjs');
 const screens = [
   ['actic', 'mapa', /La ciutat/],
   ['section/ac1', 'districte', 'Biblioteca central'],
   ['placement', 'diagnosi', 'Diagnosi inicial'],
+  ['actic/diagnosi-ampliada', 'ampliada', 'Diagnosi ampliada'],
   ['learn/ac3m3', 'model', 'Una peça a mida'],
   ['learn/ac1m3', 'reserves', 'Reserves que no quadren'],
   ['learn/ac4m2?objectiu=4.2.4&pas=solo', 'decisions', 'Les dades imprescindibles'],
@@ -70,6 +81,16 @@ run(async (browser, base, data) => {
         assert.ok(!data.B.some((q) => text.includes(q.prompt)));
       }
       await verify(name);
+      if (name === 'ampliada') {
+        await respond(page.locator('.ac section'), data.EXTENDED_DIAGNOSIS[0]);
+        await button(page, 'Comprova la resposta').click();
+        await page.getByText('Ho tens.', { exact: true }).waitFor();
+        await verify('convalidat');
+        await button(page, 'Resum').click();
+        await head(page, 'La teva orientació').waitFor();
+        await page.locator('.ac-credit summary').click();
+        await verify('convalidacions');
+      }
       if (name === 'decisions') {
         await button(page, 'Repassa el nivell 2').click();
         await page.getByRole('dialog').waitFor();
