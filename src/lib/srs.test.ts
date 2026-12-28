@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQueue, cardsForSession, currentRecallCard, countQueue, countQueueForBadge, plannedCardSession, review, reviewHint } from './srs';
+import { buildQueue, cardsForSession, currentRecallCard, countQueue, countQueueForBadge, plannedCardSession, retainEligibleCards, review, reviewHint } from './srs';
 
 describe('repaso de tarjetas', () => {
   const today = '2026-12-31';
@@ -79,5 +79,23 @@ describe('dynamic recall card identity', () => {
     expect(currentRecallCard(['a', 'b'], 'a', 'a')).toEqual({ id: 'b', shown: false });
     expect(currentRecallCard(['a'], 'a', null)).toEqual({ id: 'a', shown: false });
     expect(currentRecallCard([], '', 'a')).toEqual({ id: undefined, shown: false });
+  });
+});
+
+
+describe('started sessions after synced progress', () => {
+  it('keeps the original order and limit, dropping completed cards and over-quota fresh ones', () => {
+    const today = '2026-12-28';
+    const ids = ['new-first', 'completed', 'retry', 'new-second', 'due'];
+    const srs = {
+      completed: review(undefined, 4, today),
+      retry: review(undefined, 0, today),
+      due: review(undefined, 4, '2026-12-27'),
+    };
+    expect(retainEligibleCards(ids, srs, today, 1)).toEqual(['new-first', 'retry', 'due']);
+    expect(retainEligibleCards(ids, srs, today, 0)).toEqual(['retry', 'due']);
+    const unchanged = ['retry', 'due', 'new-first'];
+    expect(retainEligibleCards(unchanged, srs, today, 1)).toBe(unchanged);
+    expect(ids).toEqual(['new-first', 'completed', 'retry', 'new-second', 'due']);
   });
 });

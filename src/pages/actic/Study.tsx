@@ -8,7 +8,7 @@ import { selectActicSearch } from '../../lib/actic/search';
 import { queue } from '../../lib/actic/plan';
 import { useStore } from '../../lib/store';
 import SyncPanel from '../../components/SyncPanel';
-import { buildQueue, currentRecallCard, NEW_PER_DAY, review } from '../../lib/srs';
+import { buildQueue, currentRecallCard, NEW_PER_DAY, remainingNewCards, review } from '../../lib/srs';
 import { useStudyDate } from '../../lib/useStudyDate';
 import ProfileExportPanel from '../../components/ProfileExportPanel';
 import { Calendar } from './Map';
@@ -139,7 +139,7 @@ export function Cards() {
     srs,
     FLASHCARDS.map((c) => c.id),
     date,
-    NEW_PER_DAY - (day.date === date ? day.newCards : 0),
+    remainingNewCards(day, date),
   );
   const ids = [...due, ...fresh];
   const { id: current, shown } = currentRecallCard(ids, later, revealedFor);

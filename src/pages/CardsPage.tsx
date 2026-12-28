@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useStore } from '../lib/store';
-import { buildQueue, cardsForSession, isMature, NEW_PER_DAY, plannedCardSession, reviewHint, type PlannedCardSession } from '../lib/srs';
+import { buildQueue, cardsForSession, currentRecallCard, isMature, NEW_PER_DAY, plannedCardSession, remainingNewCards, retainEligibleCards, reviewHint, type PlannedCardSession } from '../lib/srs';
 import { useStudyDate } from '../lib/useStudyDate';
 import type { Grade } from '../lib/types';
 import { sectionById } from '../data/courseProgress';
@@ -43,7 +43,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
   const today = useStudyDate();
 
   const [queue, setQueue] = useState<string[] | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
   const [done, setDone] = useState(0);
   // Session-only: which cards needed a second try, for the closing summary.
   const [again, setAgain] = useState<string[]>([]);
@@ -55,6 +55,15 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
   const startButton = useRef<HTMLButtonElement>(null);
   const emptyHeading = useRef<HTMLHeadingElement>(null);
   const wasStudying = useRef(false);
+  const remaining = remainingNewCards(day, today);
+  const activeQueue = useMemo(() => queue && retainEligibleCards(queue, srs, today, remaining),
+    [queue, srs, today, remaining]);
+  const { id: currentId, shown: revealed } = currentRecallCard(activeQueue ?? [], '', revealedFor);
+
+  useLayoutEffect(() => {
+    if (activeQueue !== queue) setQueue(activeQueue);
+    if (revealedFor !== null && revealedFor !== currentId) setRevealedFor(null);
+  }, [activeQueue, queue, revealedFor, currentId]);
 
   useLayoutEffect(() => {
     if (queue) {
@@ -71,8 +80,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
   );
 
   // ---------------------------------------------------------------- session
-  if (queue) {
-    const currentId = queue[0];
+  if (activeQueue) {
     if (!currentId) {
       return (
         <div className="mx-auto max-w-lg text-center">
@@ -108,22 +116,22 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
     const sec = sectionById(card.sectionId);
 
     const grade = (g: Grade) => {
-      gradeCard(currentId, g);
-      if (g === 0) setAgain(list => list.includes(currentId) ? list : [...list, currentId]);
+      const accepted = gradeCard(currentId, g);
+      if (accepted && g === 0) setAgain(list => list.includes(currentId) ? list : [...list, currentId]);
       setQueue((q) => {
         if (!q) return q;
-        const rest = q.slice(1);
-        return g === 0 ? [...rest, currentId] : rest; // "again" re-queues today
+        const rest = q.filter(id => id !== currentId);
+        return accepted && g === 0 ? [...rest, currentId] : rest; // "again" re-queues today
       });
-      setDone((d) => d + 1);
-      setRevealed(false);
+      if (accepted) setDone((d) => d + 1);
+      setRevealedFor(null);
     };
 
     return (
       <div className="mx-auto max-w-xl">
         <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
           <span className="font-mono">
-            Quedan {queue.length} · hechas {done}
+            Quedan {activeQueue.length} · hechas {done}
           </span>
           <span>
             {sec?.icon} S{sec?.num}
@@ -140,7 +148,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
             onKeyDown={(event) => {
               if (revealed || !plainKey(event) || (event.key !== 'Enter' && event.key !== ' ')) return;
               event.preventDefault();
-              setRevealed(true);
+              setRevealedFor(currentId);
             }}
             lang={trackId === 'opo' ? 'es' : 'en'}
             className={`scroll-mt-40 break-words text-lg font-medium leading-relaxed text-slate-100 ${
@@ -173,7 +181,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
           )}
           {!revealed ? (
             <button
-              onClick={() => setRevealed(true)}
+              onClick={() => setRevealedFor(currentId)}
               className="mt-6 w-full rounded-xl bg-cyan-500 py-3 text-sm font-bold text-ink-950 hover:bg-cyan-400"
             >
               Mostrar respuesta
@@ -209,12 +217,11 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
   }
 
   // -------------------------------------------------------------------- hub
-  const newUsed = day.date === today ? day.newCards : 0;
   const pending = buildQueue(
     srs,
     cards.map((c) => c.id),
     today,
-    NEW_PER_DAY - newUsed,
+    remaining,
   );
   const ids = new Set(cards.map((c) => c.id));
   const matureCount = Object.entries(srs).filter(
@@ -227,7 +234,7 @@ function CardsView({ trackId, cards, planned }: { trackId: TrackId; cards: Flash
     setQueue(sessionCards);
     setDone(0);
     setAgain([]);
-    setRevealed(false);
+    setRevealedFor(null);
   };
 
   const total = sessionCards.length;
