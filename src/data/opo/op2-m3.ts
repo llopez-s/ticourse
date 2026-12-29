@@ -1,4 +1,7 @@
 import type { Module } from '../../lib/types';
+import { VIDEO_INVENTORY } from '../security/video-inventory';
+
+const chapters = VIDEO_INVENTORY.find(video => video.id === 'confianza-cero-arcedo')?.chapters ?? [];
 
 // ---------------------------------------------------------------------------
 // OP2M3 — Acceso remoto: VPN de cliente (IPsec/IKEv2 y TLS/DTLS), túnel completo
@@ -285,6 +288,21 @@ export const OP2_M3: Module = {
       kind: 'example',
       title: 'El lunes del registro, leído con esta lección',
       md: 'Ejemplo de razonamiento, no diseño del Consorcio: (1) un segundo factor (op.acc.6 R8) habría hecho insuficiente la contraseña robada; (2) un acceso concedido por sesión y con mínimo privilegio, como pide la SP 800-207, habría limitado lo que esa sesión podía alcanzar; (3) el registro de la VPN es lo que permitió fijar la hora y el origen. Cómo se aplica todo esto al teletrabajo del personal es el trabajo del supuesto `op2s1`.',
+    },
+    {
+      t: 'video',
+      title: 'Confianza cero, bastión y escritorio remoto: administrar desde fuera',
+      youtube: 'F-7UE-eRAm8',
+      poster: 'videos/confianza-cero-arcedo-poster.png',
+      transcript: 'videos/confianza-cero-arcedo-transcript.txt',
+    },
+    {
+      t: 'links',
+      title: 'Capítulos del vídeo',
+      items: chapters.map(({ start, title }) => ({
+        label: `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')} · ${title}`,
+        href: `/learn/op2m3?video=confianza-cero-arcedo&start=${start}`,
+      })),
     },
   ],
   quiz: [

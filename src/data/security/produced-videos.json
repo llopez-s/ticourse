@@ -1,5 +1,84 @@
 [
   {
+    "id": "confianza-cero-arcedo",
+    "track": "opo",
+    "lessonId": "op2m3",
+    "title": "Confianza cero, bastión y escritorio remoto: administrar desde fuera",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "F-7UE-eRAm8",
+    "poster": "videos/confianza-cero-arcedo-poster.png",
+    "transcript": "videos/confianza-cero-arcedo-transcript.txt",
+    "captions": "videos/confianza-cero-arcedo-captions.vtt",
+    "durationSeconds": 476,
+    "verifiedAgainst": "videos/confianza-cero-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Una empresa pide entrar",
+        "start": 0
+      },
+      {
+        "title": "Aquel lunes",
+        "start": 19
+      },
+      {
+        "title": "El archivo histórico",
+        "start": 61
+      },
+      {
+        "title": "El segundo servidor",
+        "start": 102
+      },
+      {
+        "title": "Tres papeles en un mostrador",
+        "start": 138
+      },
+      {
+        "title": "Ayer sí, hoy no",
+        "start": 208
+      },
+      {
+        "title": "Un equipo en medio",
+        "start": 249
+      },
+      {
+        "title": "El camino corto",
+        "start": 320
+      },
+      {
+        "title": "El rastro de una sesión",
+        "start": 358
+      },
+      {
+        "title": "Cuatro personas y una cuenta",
+        "start": 409
+      },
+      {
+        "title": "La respuesta a la empresa",
+        "start": 445
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-29",
+      "project": "video/confianza-cero-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "b7f4952ad6260330312da07541bc5f7a0251296c4e57e1eccc653f2424ca20c3",
+      "audioSourceHash": "07092cc730b6a04c4a1ecb880144714d6a87d8334732d03c90d8b0ad8182cbe5",
+      "renderedFiles": [
+        "confianza-cero-arcedo.mp4"
+      ],
+      "renderedHash": "03fa22f7596c71d26b7b38a2851939d656e80e9fe1f655ec90ee9bb601832e14",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/confianza-cero-arcedo-poster.png": "5f9ef9913f27626173ded0a5b9f96eb605fdf0d3ec3d37e0614d2717557b453b",
+        "videos/confianza-cero-arcedo-transcript.txt": "cfeb4e0bb0651704abb4881f5af8ffd457822a0ec1f430cb3424b8ec342a9f5e",
+        "videos/confianza-cero-arcedo-captions.vtt": "40d1fa0ffce3405a7edda5037eca674b586675eea7decd8c3f3e981270f13b67"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "compensar-arcedo",
     "track": "opo",
     "lessonId": "op6m3",

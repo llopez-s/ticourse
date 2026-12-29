@@ -24,6 +24,18 @@ PORCELANA = (
     "expediente", "medidor", "despacho", "termometro", "panel",
     "equipo", "llaves", "respaldo", "sastre", "correo",
     "salto",
+    "interruptor",
+    "carta",
+    "noche",
+    "zona",
+    "pase",
+    "archivo", "postura", "agente", "registro",
+    "trio",
+    "fuga",
+    "intermedio",
+    "atajo",
+    "cuatro",
+    "bastion",
 )
 
 

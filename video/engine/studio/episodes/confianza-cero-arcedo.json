@@ -1,0 +1,1213 @@
+{
+ "version": 3,
+ "slug": "confianza-cero-arcedo",
+ "title": "Confianza cero, bastión y escritorio remoto: administrar desde fuera",
+ "shortTitle": "Administrar desde fuera",
+ "autoSfx": true,
+ "pilot": [
+  "s01-01",
+  "s01-02",
+  "s02-01",
+  "s02-02",
+  "s02-03",
+  "s02-04",
+  "s04-01",
+  "s04-02",
+  "s04-03"
+ ],
+ "takes": {
+  "s01-01": {
+   "emocion": "intriga"
+  },
+  "s02-01": {
+   "emocion": "intriga"
+  },
+  "s03-01": {
+   "emocion": "calidez"
+  },
+  "s04-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "segundo",
+    "actionCues": {
+     "33": "aparte",
+     "44": "trabajo",
+     "55": "digan"
+    }
+   }
+  },
+  "s05-05": {
+   "emocion": "calidez"
+  },
+  "s06-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "falla",
+    "actionCues": {
+     "67": "equipo",
+     "78": "política",
+     "89": "portátil"
+    }
+   }
+  },
+  "s07-05": {
+   "emocion": "calidez"
+  },
+  "s08-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "cierra",
+    "actionCues": {
+     "45": "acepten",
+     "55": "salto"
+    }
+   }
+  },
+  "s09-02": {
+   "emocion": "sorpresa",
+   "seed": 11
+  },
+  "s10-01": {
+   "emocion": "intriga",
+   "reveal": {
+    "motion": "comparten",
+    "actionCues": {
+     "1": "cuatro",
+     "12": "anota",
+     "25": "misma"
+    }
+   }
+  },
+  "s11-01": {
+   "emocion": "alegria"
+  },
+  "s11-04": {
+   "emocion": "calidez"
+  }
+ },
+ "scenes": {
+  "s01-hook": {
+   "model": "carta",
+   "label": "UNA PETICIÓN  ·  EJEMPLO",
+   "heading": "Una empresa pide entrar",
+   "beats": [
+    {
+     "at": "request",
+     "big": "Una empresa pide entrar",
+     "detail": "La que mantiene el registro electrónico de Arcedo",
+     "model": "carta",
+     "layout": "amplia",
+     "motion": "llega",
+     "actionCues": {
+      "1": "empresa",
+      "14": "registro",
+      "23": "pide"
+     }
+    },
+    {
+     "at": "quick",
+     "big": "¿Abrir el escritorio remoto a Internet?",
+     "detail": "Es lo que alguien propone",
+     "model": "interruptor",
+     "layout": "amplia",
+     "motion": "tienta",
+     "actionCues": {
+      "1": "alguien",
+      "12": "abrir",
+      "22": "Internet"
+     },
+     "transition": "cortina"
+    },
+    {
+     "at": "title",
+     "big": "Administrar desde fuera",
+     "detail": "Hay maneras mejores de hacerlo",
+     "model": "intermedio",
+     "layout": "amplia-izquierda",
+     "motion": "maneja",
+     "actionCues": {
+      "1": "Hay",
+      "14": "mejores",
+      "25": "hacerlo"
+     }
+    },
+    {
+     "at": "promise",
+     "big": "Qué vas a ver",
+     "model": "carta",
+     "motion": "lee",
+     "actionCues": {
+      "33": "decide",
+      "44": "administra",
+      "54": "apuntado"
+     },
+     "style": "steps",
+     "title": "Tres cosas",
+     "label": "QUÉ VAS A VER",
+     "rows": [
+      [
+       "Cada permiso",
+       "Cómo se decide"
+      ],
+      [
+       "El camino",
+       "Por dónde se administra"
+      ],
+      [
+       "El rastro",
+       "Qué conviene dejar apuntado"
+      ]
+     ],
+     "rowCues": {
+      "1": "decide",
+      "2": "administra",
+      "3": "apuntado"
+     }
+    }
+   ]
+  },
+  "s02-lunes": {
+   "model": "noche",
+   "label": "AQUEL LUNES  ·  SUPUESTO",
+   "heading": "Aquel lunes",
+   "beats": [
+    {
+     "at": "night",
+     "big": "Un lunes, casi a las dos de la madrugada",
+     "detail": "Alguien entra en la VPN de administración con una contraseña robada",
+     "model": "noche",
+     "layout": "amplia",
+     "motion": "entra",
+     "actionCues": {
+      "1": "lunes",
+      "13": "entró",
+      "23": "robada"
+     }
+    },
+    {
+     "at": "hop1",
+     "big": "De un servidor a otro",
+     "detail": "El segundo, casi tres horas después de entrar",
+     "model": "noche",
+     "layout": "protagonista",
+     "motion": "salta",
+     "actionCues": {
+      "35": "cinco",
+      "48": "tres",
+      "59": "otro"
+     },
+     "pins": [
+      {
+       "anchor": "garita",
+       "text": "Cortafuegos: permitido",
+       "word": "anotó"
+      }
+     ]
+    },
+    {
+     "at": "factor",
+     "big": "La contraseña sola no habría bastado",
+     "detail": "Con un segundo factor · el supuesto no dice qué pedía esa VPN",
+     "model": "noche",
+     "layout": "amplia",
+     "motion": "factor",
+     "actionCues": {
+      "73": "segundo",
+      "83": "sola",
+      "94": "bastado"
+     },
+     "stamps": [
+      {
+       "text": "UN SOLO FACTOR",
+       "word": "contraseña",
+       "color": "coral",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "question",
+     "big": "¿Por qué llegaba a los dos?",
+     "detail": "Supuesto de ejemplo",
+     "model": "noche",
+     "layout": "protagonista",
+     "pins": [
+      {
+       "anchor": "servidor1",
+       "text": "REG-DOC",
+       "word": "dentro"
+      },
+      {
+       "anchor": "servidor2",
+       "text": "REG-APP",
+       "word": "dos"
+      }
+     ]
+    },
+    {
+     "at": "zone",
+     "big": "Una red que se fía de lo de dentro",
+     "detail": "Un solo robo da para mucho",
+     "model": "zona",
+     "layout": "amplia-izquierda",
+     "motion": "fia",
+     "actionCues": {
+      "1": "red",
+      "11": "dentro",
+      "21": "robo"
+     },
+     "label": "ZONA DE CONFIANZA IMPLÍCITA  ·  IMAGEN",
+     "style": "warning"
+    },
+    {
+     "at": "small",
+     "big": "Lo más pequeña posible",
+     "detail": "De ahí parte la confianza cero",
+     "model": "zona",
+     "motion": "encoge",
+     "actionCues": {
+      "33": "zona",
+      "45": "debería",
+      "57": "pequeña"
+     },
+     "label": "ZONA DE CONFIANZA IMPLÍCITA  ·  IMAGEN",
+     "emphasis": [
+      {
+       "text": "confianza cero",
+       "as": "marca",
+       "word": "cero"
+      }
+     ]
+    }
+   ]
+  },
+  "s03-archivo": {
+   "model": "archivo",
+   "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+   "heading": "El archivo histórico",
+   "beats": [
+    {
+     "at": "archive",
+     "big": "Un archivo histórico",
+     "detail": "No se pasea entre las estanterías: se pide en el mostrador",
+     "model": "archivo",
+     "layout": "amplia",
+     "motion": "pide",
+     "actionCues": {
+      "1": "pasear",
+      "13": "Pides",
+      "23": "miran"
+     }
+    },
+    {
+     "at": "one",
+     "big": "Te traen ese, y nada más",
+     "detail": "Si la respuesta es sí",
+     "model": "archivo",
+     "layout": "amplia",
+     "motion": "trae",
+     "actionCues": {
+      "35": "dicen",
+      "46": "traen",
+      "57": "nada"
+     },
+     "stamps": [
+      {
+       "text": "SOLO ESE",
+       "word": "ese",
+       "color": "cyan",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "again",
+     "big": "¿Otro? Lo vuelven a mirar",
+     "detail": "Aunque ya te conozcan",
+     "model": "archivo",
+     "layout": "amplia",
+     "motion": "otro",
+     "actionCues": {
+      "69": "otro",
+      "80": "vuelven",
+      "91": "conozcan"
+     }
+    },
+    {
+     "at": "resource",
+     "big": "Cada aplicación y cada servidor",
+     "detail": "Todo dato y todo servicio es un recurso",
+     "model": "zona",
+     "layout": "amplia-izquierda",
+     "motion": "cero",
+     "actionCues": {
+      "69": "confianza",
+      "79": "eso",
+      "88": "cada"
+     },
+     "label": "CONFIANZA CERO  ·  SP 800-207"
+    },
+    {
+     "at": "session",
+     "big": "Un permiso por sesión",
+     "detail": "Y da lo justo para el trabajo: mínimo privilegio",
+     "model": "pase",
+     "layout": "amplia-izquierda",
+     "motion": "uno",
+     "actionCues": {
+      "1": "permiso",
+      "11": "sesión",
+      "21": "justo"
+     },
+     "transition": "relevo",
+     "label": "CONFIANZA CERO  ·  SP 800-207",
+     "emphasis": [
+      {
+       "text": "sesión",
+       "as": "subraya",
+       "word": "sesión"
+      }
+     ]
+    },
+    {
+     "at": "anywhere",
+     "big": "Da igual desde dónde lo pidas",
+     "detail": "Estar en la red de la sede no da ninguna ventaja",
+     "model": "archivo",
+     "layout": "amplia",
+     "motion": "igual",
+     "actionCues": {
+      "103": "igual",
+      "114": "Estar",
+      "125": "sede"
+     }
+    },
+    {
+     "at": "nothere",
+     "big": "Lo que viene es un supuesto",
+     "detail": "En el Consorcio no consta nada montado así",
+     "model": "sede",
+     "layout": "amplia",
+     "motion": "connect",
+     "actionCues": {
+      "1": "Consorcio"
+     },
+     "transition": "cortina",
+     "label": "EL CONSORCIO",
+     "stamps": [
+      {
+       "text": "SUPUESTO",
+       "word": "modo",
+       "color": "amber",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s04-p1": {
+   "model": "pase",
+   "label": "EL SEGUNDO SERVIDOR  ·  SUPUESTO",
+   "heading": "El segundo servidor",
+   "beats": [
+    {
+     "at": "trap-1",
+     "big": "Identificarse una vez no abre lo demás",
+     "detail": "Aquel permiso era solo para el primero",
+     "model": "pase",
+     "layout": "amplia",
+     "motion": "maestro",
+     "actionCues": {
+      "67": "identificado",
+      "78": "abre",
+      "89": "demás"
+     },
+     "label": "TRAMPA A  ·  SE ABRE, PORQUE YA SE IDENTIFICÓ",
+     "style": "warning"
+    },
+    {
+     "at": "rule-a",
+     "big": "El segundo, por otra decisión",
+     "detail": "Supuesto · aquel lunes, una misma cuenta llegó a dos servidores",
+     "model": "noche",
+     "motion": "frena",
+     "actionCues": {
+      "105": "lunes",
+      "114": "modelo",
+      "126": "decisión"
+     },
+     "label": "AQUEL LUNES  ·  SUPUESTO"
+    }
+   ]
+  },
+  "s05-mostrador": {
+   "model": "trio",
+   "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+   "heading": "Tres papeles en un mostrador",
+   "beats": [
+    {
+     "at": "counter",
+     "big": "¿Quién decide?",
+     "detail": "En ese archivo trabajan tres personas",
+     "model": "trio",
+     "layout": "amplia",
+     "motion": "presenta",
+     "actionCues": {
+      "1": "Una",
+      "13": "otra",
+      "25": "tercera"
+     }
+    },
+    {
+     "at": "pdp",
+     "big": "Dice sí o no, y lo deja apuntado",
+     "model": "trio",
+     "layout": "protagonista",
+     "motion": "decide",
+     "actionCues": {
+      "37": "primera",
+      "47": "Dice",
+      "56": "apuntado"
+     },
+     "pins": [
+      {
+       "anchor": "motor",
+       "text": "Motor de políticas",
+       "word": "motor"
+      }
+     ]
+    },
+    {
+     "at": "pa",
+     "big": "Convierte ese sí en una orden",
+     "detail": "Las dos juntas son el PDP, el punto donde se decide",
+     "model": "trio",
+     "layout": "protagonista",
+     "motion": "ordena",
+     "actionCues": {
+      "71": "segunda",
+      "79": "convierte",
+      "87": "orden"
+     },
+     "pins": [
+      {
+       "anchor": "administrador",
+       "text": "Administrador de políticas",
+       "word": "administrador"
+      }
+     ]
+    },
+    {
+     "at": "pep",
+     "big": "El mostrador es el PEP",
+     "detail": "El punto donde se cumple lo decidido",
+     "model": "trio",
+     "motion": "cumple",
+     "actionCues": {
+      "105": "Abre",
+      "117": "vigila",
+      "128": "corta"
+     }
+    },
+    {
+     "at": "identity",
+     "big": "No basta con saber quién eres",
+     "detail": "La identidad es solo una parte",
+     "model": "postura",
+     "layout": "amplia",
+     "motion": "quien",
+     "actionCues": {
+      "1": "decidir",
+      "12": "basta",
+      "23": "eres"
+     },
+     "label": "PARA DECIDIR  ·  IMAGEN"
+    },
+    {
+     "at": "posture",
+     "big": "También importa cómo está tu equipo",
+     "detail": "Por ejemplo, si tiene el cortafuegos encendido. Ese estado es la postura",
+     "model": "postura",
+     "layout": "amplia",
+     "motion": "equipo",
+     "actionCues": {
+      "33": "equipo",
+      "47": "cortafuegos",
+      "57": "postura"
+     },
+     "label": "PARA DECIDIR  ·  IMAGEN",
+     "emphasis": [
+      {
+       "text": "postura",
+       "as": "marca",
+       "word": "estado"
+      }
+     ],
+     "stamps": [
+      {
+       "text": "Y TU EQUIPO",
+       "word": "equipo",
+       "color": "cyan",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "agent",
+     "big": "Un programa que informa",
+     "detail": "En un portátil de la organización se puede instalar",
+     "model": "agente",
+     "layout": "amplia-izquierda",
+     "motion": "informa",
+     "actionCues": {
+      "1": "portátil",
+      "11": "programa",
+      "21": "informe"
+     },
+     "label": "MODELO DE AGENTE Y PASARELA  ·  SUPUESTO"
+    },
+    {
+     "at": "portal",
+     "big": "Un portal, sin instalar nada",
+     "detail": "Para los equipos de la empresa de mantenimiento. Del equipo se sabe menos",
+     "model": "agente",
+     "layout": "amplia-izquierda",
+     "motion": "portal",
+     "actionCues": {
+      "35": "portal",
+      "46": "instalar",
+      "57": "menos"
+     },
+     "label": "MODELO DE PORTAL DE RECURSOS  ·  SUPUESTO"
+    },
+    {
+     "at": "ztna",
+     "big": "ZTNA (Zero Trust Network Access): pregunta qué incluye",
+     "layout": "diagrama",
+     "style": "diagram",
+     "arrange": "linea",
+     "nodes": [
+      {
+       "id": "todo",
+       "label": "Controlar todo acceso",
+       "color": "cyan",
+       "icon": "shield",
+       "word": "controlar"
+      },
+      {
+       "id": "producto",
+       "label": "Nombre comercial",
+       "color": "amber",
+       "icon": "folder",
+       "word": "productos"
+      },
+      {
+       "id": "vpn",
+       "label": "Solo un recambio de la VPN",
+       "color": "amber",
+       "icon": "key",
+       "word": "recambio"
+      }
+     ],
+     "edges": [
+      {
+       "from": "producto",
+       "to": "todo",
+       "label": "para unos",
+       "word": "controlar"
+      },
+      {
+       "from": "producto",
+       "to": "vpn",
+       "label": "para otros",
+       "word": "recambio"
+      }
+     ]
+    }
+   ]
+  },
+  "s06-p2": {
+   "model": "postura",
+   "label": "AYER SÍ, HOY NO  ·  SUPUESTO",
+   "heading": "Ayer sí, hoy no",
+   "beats": [
+    {
+     "at": "trap-2",
+     "big": "La identidad es solo una parte",
+     "detail": "La política mira además el equipo y el contexto",
+     "model": "postura",
+     "layout": "amplia",
+     "motion": "quien",
+     "actionCues": {
+      "1": "contraseña",
+      "12": "factor",
+      "23": "parte"
+     },
+     "label": "TRAMPA B  ·  CON LA IDENTIDAD YA SE ENTRA",
+     "style": "warning"
+    },
+    {
+     "at": "rule-b",
+     "big": "No le cambies la contraseña",
+     "detail": "Busca qué condición ha fallado en lo que apuntó el motor de políticas",
+     "model": "registro",
+     "motion": "busca",
+     "actionCues": {
+      "1": "Busca",
+      "13": "apuntó",
+      "24": "motor"
+     },
+     "label": "LO QUE APUNTÓ EL MOTOR"
+    },
+    {
+     "at": "rule-b",
+     "word": "condición",
+     "big": "Y dile qué tiene que arreglar",
+     "detail": "El fallo está en su equipo",
+     "model": "postura",
+     "motion": "arregla",
+     "actionCues": {
+      "101": "dile"
+     },
+     "label": "AYER SÍ, HOY NO  ·  SUPUESTO"
+    }
+   ]
+  },
+  "s07-salto": {
+   "model": "intermedio",
+   "label": "ESCRITORIO REMOTO",
+   "heading": "Un equipo en medio",
+   "beats": [
+    {
+     "at": "desk",
+     "big": "El escritorio remoto",
+     "detail": "Ver la pantalla del servidor y manejarlo desde su oficina",
+     "model": "intermedio",
+     "layout": "amplia",
+     "motion": "maneja",
+     "actionCues": {
+      "1": "pantalla",
+      "14": "manejarlo",
+      "25": "oficina"
+     }
+    },
+    {
+     "at": "direct",
+     "big": "Abierto a Internet",
+     "detail": "Cualquiera puede ponerse a probar contraseñas",
+     "model": "interruptor",
+     "layout": "amplia",
+     "motion": "abre",
+     "actionCues": {
+      "33": "abres",
+      "42": "cualquiera",
+      "52": "contraseñas"
+     },
+     "transition": "cortina",
+     "style": "warning",
+     "label": "ESCRITORIO REMOTO  ·  EJEMPLO",
+     "stamps": [
+      {
+       "text": "EXPUESTO",
+       "word": "cualquiera",
+       "color": "coral",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "hard",
+     "big": "Muchos cortafuegos ni dejan pasar esa conexión",
+     "detail": "La directa, de fuera al servidor",
+     "model": "perimetro",
+     "layout": "amplia-izquierda",
+     "motion": "block",
+     "actionCues": {
+      "27": "cortafuegos"
+     },
+     "label": "CONEXIÓN DIRECTA"
+    },
+    {
+     "at": "indirect",
+     "big": "Pasar por un equipo intermedio",
+     "detail": "Recibe tu conexión, comprueba quién eres y abre otra hasta el servidor",
+     "model": "intermedio",
+     "motion": "puente",
+     "actionCues": {
+      "35": "Recibe",
+      "48": "comprueba",
+      "61": "abre"
+     },
+     "label": "CONEXIÓN INDIRECTA"
+    },
+    {
+     "at": "gateway",
+     "big": "Pasarela de escritorio remoto",
+     "detail": "Desde Internet solo se llega a ella. El servidor se queda dentro",
+     "model": "intermedio",
+     "motion": "pasarela",
+     "actionCues": {
+      "73": "Desde",
+      "85": "llega",
+      "95": "dentro"
+     },
+     "label": "CONEXIÓN INDIRECTA"
+    },
+    {
+     "at": "jump",
+     "big": "Bastión, o equipo de salto",
+     "detail": "Entras en uno solo, muy vigilado, y desde él vas a los servidores",
+     "model": "bastion",
+     "layout": "amplia",
+     "motion": "entra",
+     "actionCues": {
+      "1": "Entras",
+      "15": "desde",
+      "26": "servidores"
+     },
+     "label": "ADMINISTRAR SERVIDORES  ·  IDEA DE DISEÑO"
+    },
+    {
+     "at": "critical",
+     "big": "Acaba una conexión y empieza la otra",
+     "model": "bastion",
+     "layout": "protagonista",
+     "motion": "vigila",
+     "actionCues": {
+      "37": "ve",
+      "49": "acaba",
+      "61": "empieza"
+     },
+     "pins": [
+      {
+       "anchor": "linterna",
+       "text": "Lo ve todo",
+       "word": "todo"
+      }
+     ]
+    },
+    {
+     "at": "weight",
+     "big": "Si cae, medio camino hecho",
+     "detail": "Por eso su seguridad es crítica",
+     "model": "bastion",
+     "layout": "amplia",
+     "motion": "cae",
+     "actionCues": {
+      "69": "alguien",
+      "80": "hace",
+      "90": "camino"
+     },
+     "style": "warning",
+     "label": "ADMINISTRAR SERVIDORES  ·  IDEA DE DISEÑO"
+    },
+    {
+     "at": "weight",
+     "word": "primero",
+     "big": "El primero que se actualiza y se vigila",
+     "model": "bastion",
+     "layout": "amplia",
+     "motion": "cuida",
+     "actionCues": {
+      "101": "primero",
+      "113": "actualizar",
+      "122": "vigilar"
+     },
+     "label": "ADMINISTRAR SERVIDORES  ·  IDEA DE DISEÑO"
+    },
+    {
+     "at": "none",
+     "big": "En Arcedo no consta ninguno",
+     "detail": "Supuesto · habría que montarlo",
+     "model": "sede",
+     "layout": "protagonista",
+     "label": "EL CONSORCIO"
+    },
+    {
+     "at": "revoke",
+     "big": "Se abre cuando hace falta, y luego se cierra",
+     "detail": "Si la empresa no entra a diario",
+     "model": "bastion",
+     "layout": "amplia-izquierda",
+     "motion": "temporal",
+     "actionCues": {
+      "133": "empresa",
+      "145": "abre",
+      "155": "cierra"
+     },
+     "label": "EL ACCESO DE LA EMPRESA  ·  EJEMPLO"
+    }
+   ]
+  },
+  "s08-p3": {
+   "model": "atajo",
+   "label": "EL CAMINO CORTO  ·  SUPUESTO",
+   "heading": "El camino corto",
+   "beats": [
+    {
+     "at": "trap-3",
+     "big": "Una norma no cierra el camino",
+     "detail": "Quien robe una cuenta irá por el corto",
+     "model": "atajo",
+     "layout": "amplia",
+     "motion": "rodea",
+     "actionCues": {
+      "1": "Quien",
+      "11": "cuenta",
+      "21": "corto"
+     },
+     "label": "TRAMPA A  ·  NADA: YA SABEN QUE DEBEN USARLO",
+     "style": "warning"
+    },
+    {
+     "at": "rule-c",
+     "big": "Haz la prueba",
+     "detail": "Intenta entrar sin pasar por él: tiene que fallar",
+     "model": "atajo",
+     "motion": "prueba",
+     "actionCues": {
+      "69": "Intenta",
+      "81": "pasar",
+      "91": "puedes"
+     }
+    }
+   ]
+  },
+  "s09-registro": {
+   "model": "fuga",
+   "label": "AQUEL LUNES  ·  SUPUESTO",
+   "heading": "El rastro de una sesión",
+   "beats": [
+    {
+     "at": "log",
+     "big": "Se pudo reconstruir",
+     "detail": "Quedaron anotadas la cuenta, la hora y la dirección de origen",
+     "model": "fuga",
+     "layout": "amplia",
+     "motion": "rastro",
+     "actionCues": {
+      "1": "cuenta",
+      "11": "hora",
+      "21": "dirección"
+     }
+    },
+    {
+     "at": "flow",
+     "big": "Salieron de uno de los servidores",
+     "model": "fuga",
+     "motion": "sale",
+     "actionCues": {
+      "33": "dirección",
+      "43": "catorce",
+      "55": "hacia"
+     },
+     "style": "cifra",
+     "data": {
+      "kind": "cifra",
+      "from": 0,
+      "to": 14.2,
+      "decimals": 1,
+      "unit": "GB",
+      "word": "catorce",
+      "note": "Hacia la misma dirección de origen"
+     }
+    },
+    {
+     "at": "fields",
+     "big": "Anota cada sesión",
+     "detail": "Quién entra, cómo se identifica, desde dónde, y cuándo empieza y acaba",
+     "model": "registro",
+     "layout": "amplia",
+     "motion": "rellena",
+     "actionCues": {
+      "35": "quién",
+      "44": "identifica",
+      "52": "dónde",
+      "60": "empieza"
+     },
+     "label": "REGISTRO DE ACCESOS"
+    },
+    {
+     "at": "fails",
+     "big": "También los intentos fallidos",
+     "detail": "Muchos seguidos pueden ser el primer aviso",
+     "model": "registro",
+     "layout": "amplia",
+     "motion": "fallos",
+     "actionCues": {
+      "71": "fallidos",
+      "81": "seguidos",
+      "91": "aviso"
+     },
+     "label": "REGISTRO DE ACCESOS"
+    },
+    {
+     "at": "reach",
+     "big": "Y a qué servidores llega",
+     "detail": "Cada sesión, con su recorrido",
+     "model": "registro",
+     "layout": "amplia",
+     "motion": "alcance",
+     "actionCues": {
+      "103": "servidores",
+      "113": "llega",
+      "123": "sesión"
+     },
+     "label": "REGISTRO DE ACCESOS"
+    },
+    {
+     "at": "clock",
+     "big": "Con los relojes en hora",
+     "detail": "O no podrás casar lo que apuntó un equipo con lo de otro",
+     "model": "relojes",
+     "layout": "amplia-izquierda",
+     "motion": "iguala",
+     "actionCues": {
+      "33": "relojes"
+     },
+     "label": "REGISTRO DE ACCESOS"
+    },
+    {
+     "at": "ens",
+     "big": "Lo que pide el ENS",
+     "model": "registro",
+     "motion": "busca",
+     "actionCues": {
+      "1": "usuario",
+      "13": "fecha",
+      "24": "resultado"
+     },
+     "style": "steps",
+     "title": "Debe constar, entre otras cosas",
+     "label": "ENS  ·  op.exp.8",
+     "rows": [
+      [
+       "El usuario",
+       "Quién"
+      ],
+      [
+       "La fecha y la hora",
+       "Cuándo"
+      ],
+      [
+       "El resultado",
+       "Si se consiguió o falló"
+      ]
+     ],
+     "rowCues": {
+      "1": "usuario",
+      "2": "fecha",
+      "3": "resultado"
+     }
+    },
+    {
+     "at": "term",
+     "big": "El plazo lo pone cada organización",
+     "detail": "Con la trazabilidad en nivel MEDIO, tiene que dejarlo escrito",
+     "model": "registro",
+     "layout": "amplia",
+     "motion": "guarda",
+     "actionCues": {
+      "135": "plazo",
+      "146": "organización",
+      "155": "medio"
+     },
+     "label": "ENS  ·  op.exp.8  ·  TRAZABILIDAD",
+     "stamps": [
+      {
+       "text": "POR ESCRITO",
+       "word": "tiene",
+       "color": "amber",
+       "tilt": -7,
+       "at": [
+        1520,
+        250
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s10-p4": {
+   "model": "cuatro",
+   "label": "CUATRO TÉCNICOS, UNA CUENTA  ·  EJEMPLO",
+   "heading": "Cuatro personas y una cuenta",
+   "beats": [
+    {
+     "at": "trap-4",
+     "big": "Parece que no falta nada",
+     "detail": "Pero detrás de la cuenta puede estar cualquiera de los cuatro",
+     "model": "registro",
+     "layout": "amplia",
+     "motion": "rellena",
+     "actionCues": {
+      "35": "Están",
+      "44": "hora",
+      "52": "origen",
+      "60": "falta"
+     },
+     "label": "TRAMPA D  ·  NADA: TIENE TODOS LOS DATOS",
+     "style": "warning"
+    },
+    {
+     "at": "rule-d",
+     "big": "Una cuenta por persona",
+     "detail": "Y da de baja la de quien deje la empresa",
+     "model": "cuatro",
+     "motion": "baja",
+     "actionCues": {
+      "69": "baja",
+      "79": "quien",
+      "89": "empresa"
+     }
+    }
+   ]
+  },
+  "s11-cierre": {
+   "model": "carta",
+   "label": "LA RESPUESTA  ·  PROPUESTA DE EJEMPLO",
+   "heading": "La respuesta a la empresa",
+   "beats": [
+    {
+     "at": "recap",
+     "big": "Ya tienes qué contestar",
+     "detail": "A la empresa de mantenimiento",
+     "model": "carta",
+     "layout": "amplia",
+     "motion": "contesta",
+     "actionCues": {
+      "65": "Ya",
+      "76": "contestar",
+      "85": "empresa"
+     }
+    },
+    {
+     "at": "rule-1",
+     "big": "Su servidor, y nada más",
+     "detail": "Se decidirá en cada sesión",
+     "model": "pase",
+     "layout": "amplia",
+     "motion": "uno",
+     "actionCues": {
+      "1": "entrar",
+      "11": "nada",
+      "21": "sesión"
+     }
+    },
+    {
+     "at": "rule-2",
+     "big": "La persona y su equipo",
+     "detail": "Quién es y cómo está el equipo",
+     "model": "postura",
+     "layout": "amplia",
+     "motion": "equipo",
+     "actionCues": {
+      "33": "Se",
+      "47": "persona",
+      "57": "cómo"
+     },
+     "transition": "relevo"
+    },
+    {
+     "at": "rule-3",
+     "big": "Por un equipo intermedio",
+     "detail": "Sin ningún camino directo",
+     "model": "atajo",
+     "layout": "amplia",
+     "motion": "cierra",
+     "actionCues": {
+      "35": "Pasará",
+      "45": "intermedio",
+      "55": "directo"
+     },
+     "transition": "empuje"
+    },
+    {
+     "at": "rule-4",
+     "big": "Una cuenta para cada técnico",
+     "detail": "Para saber quién hizo qué",
+     "model": "cuatro",
+     "layout": "amplia",
+     "motion": "reparte",
+     "actionCues": {
+      "35": "cada",
+      "43": "cuenta",
+      "55": "saber"
+     },
+     "transition": "relevo"
+    },
+    {
+     "at": "phrase",
+     "big": "Llegará mucho menos lejos",
+     "detail": "Aunque alguien robe otra contraseña",
+     "model": "interruptor",
+     "layout": "amplia-izquierda",
+     "motion": "precinta",
+     "actionCues": {
+      "69": "robe",
+      "80": "llegará",
+      "90": "lunes"
+     },
+     "stamps": [
+      {
+       "text": "CERRADO",
+       "word": "menos",
+       "color": "cyan",
+       "tilt": -7,
+       "at": [
+        420,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "at": "next",
+     "big": "Repasa la lección",
+     "detail": "Si algo no te cuadra",
+     "model": "carta",
+     "layout": "amplia-izquierda",
+     "motion": "envia",
+     "actionCues": {
+      "97": "Repasa"
+     }
+    },
+    {
+     "at": "endcard",
+     "big": "Ahora, el cuestionario",
+     "detail": "El de la lección de acceso remoto",
+     "model": "examen",
+     "layout": "amplia-izquierda",
+     "motion": "plantilla",
+     "actionCues": {
+      "1": "luego"
+     },
+     "label": "PARA PRACTICAR"
+    }
+   ]
+  }
+ },
+ "mix": {
+  "profile": "claro"
+ }
+}

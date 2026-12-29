@@ -2,6 +2,16 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op2m3",
+    "block": {
+      "t": "video",
+      "title": "Confianza cero, bastión y escritorio remoto: administrar desde fuera",
+      "youtube": "F-7UE-eRAm8",
+      "poster": "videos/confianza-cero-arcedo-poster.png",
+      "transcript": "videos/confianza-cero-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "op6m3",
     "block": {
       "t": "video",

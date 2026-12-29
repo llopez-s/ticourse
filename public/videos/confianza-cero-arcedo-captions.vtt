@@ -1,0 +1,456 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:01.933
+La empresa que mantiene el
+
+00:00:01.933 --> 00:00:06.367
+registro electrónico de Arcedo pide
+entrar en un servidor desde fuera.
+
+00:00:06.367 --> 00:00:09.767
+Y alguien propone abrir
+su escritorio remoto a Internet.
+
+00:00:10.067 --> 00:00:12.433
+Hay maneras mejores de hacerlo.
+
+00:00:12.433 --> 00:00:15.100
+Vamos a ver cómo se decide cada permiso,
+
+00:00:15.100 --> 00:00:18.567
+por dónde se administra
+y qué conviene dejar apuntado.
+
+00:00:19.767 --> 00:00:22.533
+Ese registro ya dio un disgusto.
+
+00:00:22.533 --> 00:00:25.267
+Un lunes, casi a las dos de la madrugada,
+
+00:00:25.267 --> 00:00:29.300
+alguien entró en la VPN de administración
+con una contraseña robada.
+
+00:00:29.600 --> 00:00:32.933
+En menos de cinco minutos
+estaba en un servidor.
+
+00:00:32.933 --> 00:00:36.267
+Y casi tres horas después
+de entrar, en otro.
+
+00:00:36.267 --> 00:00:38.933
+El cortafuegos lo anotó
+todo como permitido.
+
+00:00:39.233 --> 00:00:43.467
+Con un segundo factor,
+la contraseña sola no habría bastado.
+
+00:00:43.467 --> 00:00:45.267
+Pero queda otra duda.
+
+00:00:45.267 --> 00:00:48.467
+Una vez dentro, ¿por qué esa
+cuenta llegaba a los dos?
+
+00:00:48.700 --> 00:00:54.233
+Cuando una red se fía de todo lo que tiene
+dentro, un solo robo da para mucho.
+
+00:00:54.233 --> 00:00:58.533
+Esa zona de confianza debería
+ser lo más pequeña posible.
+
+00:00:58.533 --> 00:01:00.767
+De ahí parte la confianza cero.
+
+00:01:01.967 --> 00:01:04.200
+Piensa en un archivo histórico.
+
+00:01:04.200 --> 00:01:06.767
+No te dejan pasear entre las estanterías.
+
+00:01:06.767 --> 00:01:10.400
+Pides un documento en el mostrador,
+y miran si puedes verlo.
+
+00:01:10.700 --> 00:01:14.367
+Si te dicen que sí,
+te traen ese y nada más.
+
+00:01:14.367 --> 00:01:15.767
+¿Quieres otro?
+
+00:01:15.767 --> 00:01:19.500
+Lo pides, y lo vuelven a mirar,
+aunque ya te conozcan.
+
+00:01:19.800 --> 00:01:24.367
+La confianza cero hace eso con cada
+aplicación y cada servidor.
+
+00:01:24.367 --> 00:01:28.600
+El permiso vale para esa sesión,
+y da lo justo para el trabajo.
+
+00:01:28.900 --> 00:01:31.767
+Y da igual desde dónde lo pidas.
+
+00:01:31.767 --> 00:01:35.067
+Estar sentado en la sede
+no te da ninguna ventaja.
+
+00:01:35.367 --> 00:01:39.133
+Que sepamos, el Consorcio
+no tiene nada montado así,
+
+00:01:39.133 --> 00:01:41.500
+de modo que lo que viene es un supuesto.
+
+00:01:42.700 --> 00:01:46.600
+Una técnica de la empresa trabaja
+en el servidor que le toca.
+
+00:01:46.600 --> 00:01:50.267
+Con la misma cuenta, prueba a abrir otro.
+
+00:01:50.267 --> 00:01:52.233
+¿Qué pasa con ese segundo acceso?
+
+00:01:57.500 --> 00:01:59.567
+Se decide aparte.
+
+00:01:59.567 --> 00:02:04.133
+Si su trabajo es solo con el primero,
+lo normal es que le digan que no.
+
+00:02:04.533 --> 00:02:08.333
+Haberse identificado para uno
+no le abre los demás.
+
+00:02:08.333 --> 00:02:12.367
+Aquel lunes, una misma cuenta
+llegó a dos servidores.
+
+00:02:12.367 --> 00:02:16.033
+Con este modelo, el segundo
+habría pasado por otra decisión.
+
+00:02:18.533 --> 00:02:20.067
+¿Y quién decide?
+
+00:02:20.067 --> 00:02:22.867
+En ese archivo trabajan tres personas.
+
+00:02:22.867 --> 00:02:27.533
+Una mira las normas, otra pasa el encargo
+y la tercera atiende el mostrador.
+
+00:02:27.833 --> 00:02:30.200
+La primera es el motor de políticas.
+
+00:02:30.200 --> 00:02:33.367
+Dice sí o no, y lo deja apuntado.
+
+00:02:33.367 --> 00:02:38.833
+La segunda, el administrador de políticas,
+convierte ese sí en una orden.
+
+00:02:38.833 --> 00:02:42.467
+Juntas son el PDP,
+el punto donde se decide.
+
+00:02:42.767 --> 00:02:47.733
+El mostrador es el PEP,
+el punto donde se cumple lo decidido.
+
+00:02:47.733 --> 00:02:51.567
+Abre la conexión, la vigila
+y la corta cuando se lo mandan.
+
+00:02:51.867 --> 00:02:54.767
+Para decidir no basta
+con saber quién eres.
+
+00:02:54.767 --> 00:02:57.767
+También importa cómo está
+tu equipo, por ejemplo,
+
+00:02:57.767 --> 00:03:00.200
+si tiene el cortafuegos encendido.
+
+00:03:00.200 --> 00:03:02.167
+A ese estado se le llama postura.
+
+00:03:02.433 --> 00:03:07.967
+En un portátil de la organización se puede
+instalar un programa que informe de eso.
+
+00:03:07.967 --> 00:03:10.533
+En los de la empresa, quizá no.
+
+00:03:10.533 --> 00:03:14.067
+Para ellos encaja mejor un portal,
+sin instalar nada,
+
+00:03:14.067 --> 00:03:15.967
+aunque del equipo se sabe menos.
+
+00:03:16.267 --> 00:03:20.267
+Hay productos que se anuncian
+como acceso de confianza cero.
+
+00:03:20.267 --> 00:03:22.333
+Pregunta qué incluyen.
+
+00:03:22.333 --> 00:03:24.900
+Para unos es controlar todo acceso.
+
+00:03:24.900 --> 00:03:27.967
+Para otros, solo un recambio de la VPN.
+
+00:03:29.167 --> 00:03:31.900
+Ayer la técnica entró sin problemas.
+
+00:03:31.900 --> 00:03:37.033
+Hoy repite, con la contraseña y el segundo
+factor correctos, y se le deniega.
+
+00:03:37.033 --> 00:03:40.333
+No hay ninguna avería.
+¿Qué puede explicarlo?
+
+00:03:45.600 --> 00:03:49.233
+Que hoy su equipo no cumpla
+lo que pide la política.
+
+00:03:49.233 --> 00:03:54.633
+El sí de ayer valía para ayer,
+y el estado del portátil también importa.
+
+00:03:55.033 --> 00:03:59.667
+Tener bien la contraseña y el segundo
+factor es solo una parte.
+
+00:03:59.667 --> 00:04:01.933
+No le cambies la contraseña.
+
+00:04:01.933 --> 00:04:05.633
+Busca en lo que apuntó el motor
+qué condición ha fallado,
+
+00:04:05.633 --> 00:04:07.467
+y dile qué tiene que arreglar.
+
+00:04:09.967 --> 00:04:11.967
+Volvamos a la petición.
+
+00:04:11.967 --> 00:04:17.000
+La empresa quiere ver la pantalla
+del servidor y manejarlo desde su oficina.
+
+00:04:17.000 --> 00:04:18.900
+Eso es el escritorio remoto.
+
+00:04:19.200 --> 00:04:23.700
+Si lo abres a Internet, cualquiera
+puede ponerse a probar contraseñas.
+
+00:04:23.700 --> 00:04:27.900
+Además, muchos cortafuegos ni
+dejan pasar esa conexión directa.
+
+00:04:28.200 --> 00:04:31.467
+La otra forma es pasar
+por un equipo intermedio.
+
+00:04:31.467 --> 00:04:36.200
+Recibe tu conexión, comprueba quién
+eres y abre otra hasta el servidor.
+
+00:04:36.500 --> 00:04:41.200
+Hay productos hechos para eso,
+las pasarelas de escritorio remoto.
+
+00:04:41.200 --> 00:04:42.967
+Desde Internet solo se llega
+
+00:04:42.967 --> 00:04:46.800
+a la pasarela. El escritorio remoto
+del servidor se queda dentro.
+
+00:04:47.100 --> 00:04:51.867
+En administración, esa idea se conoce
+como bastión, o equipo de salto.
+
+00:04:51.867 --> 00:04:56.267
+Entras en uno solo, muy vigilado,
+y desde él vas a los servidores.
+
+00:04:56.567 --> 00:05:02.133
+Ese equipo lo ve todo, porque en él acaba
+una conexión y empieza la otra.
+
+00:05:02.133 --> 00:05:06.233
+Si alguien se hace con él,
+tiene medio camino hecho.
+
+00:05:06.233 --> 00:05:09.000
+Es el primero que hay
+que actualizar y vigilar.
+
+00:05:09.300 --> 00:05:13.333
+Si en Arcedo no hay ninguno,
+habría que montarlo.
+
+00:05:13.333 --> 00:05:15.833
+Y si la empresa no entra a diario,
+
+00:05:15.833 --> 00:05:19.567
+su acceso se abre cuando
+haga falta y luego se cierra.
+
+00:05:20.767 --> 00:05:24.000
+Supón que el equipo
+de salto ya está montado.
+
+00:05:24.000 --> 00:05:27.133
+Pero, desde la VPN de administración,
+
+00:05:27.133 --> 00:05:32.567
+todavía se abre directamente el escritorio
+remoto de cada servidor. ¿Qué falta?
+
+00:05:37.833 --> 00:05:42.700
+Que los servidores solo acepten esas
+conexiones si vienen del equipo de salto.
+
+00:05:43.100 --> 00:05:46.200
+Decirle a la gente
+que lo use no cierra nada.
+
+00:05:46.200 --> 00:05:49.633
+Quien robe una cuenta
+irá por el camino corto.
+
+00:05:49.633 --> 00:05:52.300
+Cuando lo montes, haz la prueba.
+
+00:05:52.300 --> 00:05:56.267
+Intenta entrar sin pasar
+por él, y comprueba que no puedes.
+
+00:05:58.767 --> 00:06:00.767
+Falta el rastro.
+
+00:06:00.767 --> 00:06:05.267
+Lo de aquel lunes se pudo reconstruir
+porque quedaron anotadas la cuenta,
+
+00:06:05.267 --> 00:06:07.500
+la hora y la dirección de origen.
+
+00:06:07.800 --> 00:06:10.667
+Con esa dirección se encontró lo demás.
+
+00:06:10.667 --> 00:06:15.133
+Más de catorce gigas habían salido
+de uno de los servidores hacia ella.
+
+00:06:15.433 --> 00:06:18.633
+Así que anota quién entra,
+cómo se identifica,
+
+00:06:18.633 --> 00:06:21.700
+desde dónde, y cuándo empieza y acaba.
+
+00:06:21.700 --> 00:06:23.567
+También los intentos fallidos,
+
+00:06:23.567 --> 00:06:26.533
+porque muchos seguidos
+pueden ser el primer aviso.
+
+00:06:26.700 --> 00:06:29.767
+Y a qué servidores llega cada sesión.
+
+00:06:29.767 --> 00:06:32.533
+Todo con los relojes en hora, o luego no
+
+00:06:32.533 --> 00:06:35.733
+podrás casar lo que apuntó
+un equipo con lo de otro.
+
+00:06:36.033 --> 00:06:39.633
+El Esquema Nacional de Seguridad
+pide que consten el usuario,
+
+00:06:39.633 --> 00:06:42.933
+la fecha y el resultado,
+entre otras cosas.
+
+00:06:42.933 --> 00:06:46.067
+El plazo para guardarlo
+lo pone cada organización,
+
+00:06:46.067 --> 00:06:48.967
+y desde el nivel medio
+tiene que dejarlo escrito.
+
+00:06:50.033 --> 00:06:54.433
+La empresa tiene cuatro técnicos
+y usa una sola cuenta para todos.
+
+00:06:54.433 --> 00:06:58.933
+Un cambio ha roto el servidor,
+y repasas los accesos anotados.
+
+00:06:58.933 --> 00:07:00.367
+¿Qué no vas a encontrar?
+
+00:07:05.567 --> 00:07:07.600
+Cuál de los cuatro fue.
+
+00:07:07.600 --> 00:07:11.700
+Lo que se anota es la cuenta,
+y es la misma para todos.
+
+00:07:12.100 --> 00:07:16.267
+Están la hora y el origen,
+y parece que no falta nada.
+
+00:07:16.267 --> 00:07:18.433
+Pero falta la persona.
+
+00:07:18.433 --> 00:07:23.233
+Pide una cuenta para cada técnico,
+y da de baja la de quien deje la empresa.
+
+00:07:25.733 --> 00:07:28.333
+Ya tienes qué contestar a la empresa.
+
+00:07:28.333 --> 00:07:33.367
+Podrá entrar en su servidor y en nada más,
+y se decidirá en cada sesión.
+
+00:07:33.667 --> 00:07:37.067
+Se mirará quién es la persona
+y cómo está su equipo.
+
+00:07:37.067 --> 00:07:41.000
+Pasará por un equipo intermedio,
+sin ningún camino directo.
+
+00:07:41.300 --> 00:07:45.367
+Y cada técnico tendrá su cuenta,
+para saber quién hizo qué.
+
+00:07:45.667 --> 00:07:50.900
+Aunque alguien robe otra contraseña,
+llegará mucho menos lejos que aquel lunes.
+
+00:07:50.900 --> 00:07:54.933
+Repasa la lección si algo no te cuadra,
+y luego haz el cuestionario.
+
