@@ -1,4 +1,4 @@
-import type { QuizStep } from '../lib/lessonDraft';
+import { advanceQuizStep, confirmQuizStep, initialQuizStep, skipQuizStep, type QuizMode, type QuizStep } from '../lib/quizStep';
 import { recordMistakes, reviewPath, revealQuestions } from '../lib/notebook';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -6,12 +6,13 @@ import type { Conf, Question, TrackId } from '../lib/types';
 import { CONF_LABEL, STAKES } from '../lib/xp';
 import { choiceOrder, todayStr } from '../lib/util';
 import { fmtPoints, penaltyLabel, reviewRows } from '../lib/examScore';
-import { buildQuizResult, type QuizResult } from '../lib/quizResult';
+import { buildQuizResult, completeQuizReview, type QuizResult } from '../lib/quizResult';
 import { useStore } from '../lib/store';
 import { Bar } from './Bits';
 import { md } from '../lib/md';
 import { Link } from 'react-router-dom';
 import { VIDEO_INVENTORY } from '../data/security/video-inventory';
+import { focusLessonBlock } from '../lib/header';
 
 const questionLang = (q: Question) => q.id.startsWith('op') ? 'es' : 'en';
 
@@ -22,7 +23,7 @@ interface Props {
   resume?: QuizStep;
   onStep?: (step: QuizStep) => void;
   questions: Question[];
-  mode: 'quiz' | 'boss' | 'exam' | 'placement';
+  mode: QuizMode;
   adversary?: string;
   timeLimitSec?: number;
   /** A resumed exam keeps its original end: the clock never restarts from timeLimitSec. */
@@ -72,13 +73,9 @@ export default function QuizEngine({
   const stale = generation !== generationAtMount;
   const isCurrentAttempt = () => useStore.getState().resetGeneration === generationAtMount;
 
-  const [idx, setIdx] = useState(resume?.idx ?? 0);
-  const [chosen, setChosen] = useState<number | null>(resume?.chosen ?? null);
-  const [conf, setConf] = useState<Conf>(resume?.conf ?? 'med');
-  const [submitted, setSubmitted] = useState(resume?.submitted ?? false);
+  const [step, setStep] = useState(() => initialQuizStep(resume));
+  const { idx, chosen, conf, submitted, combo, review } = step;
   const [lastDelta, setLastDelta] = useState<number | null>(null);
-  const [combo, setCombo] = useState(resume?.combo ?? 0);
-  const [review, setReview] = useState<QuizResult['review']>(resume?.review ?? []);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [deadline] = useState(() => deadlineAt ?? (timeLimitSec ? Date.now() + timeLimitSec * 1000 : null));
   const [timeLeft, setTimeLeft] = useState(() =>
@@ -96,8 +93,8 @@ export default function QuizEngine({
   useLayoutEffect(() => {
     if (onStep && !result && !finishedRef.current &&
         useStore.getState().resetGeneration === generationAtMount)
-      onStep({ idx, chosen: pendingFinish ? null : chosen, conf, submitted, review: pendingFinish ?? review, combo });
-  }, [onStep, idx, chosen, conf, submitted, review, combo, result, pendingFinish, generationAtMount]);
+      onStep({ ...step, chosen: pendingFinish ? null : step.chosen, review: pendingFinish ?? step.review });
+  }, [onStep, step, result, pendingFinish, generationAtMount]);
 
   const q = questions[idx];
   // A restored correction is a new exposure, never another graded answer.
@@ -210,14 +207,7 @@ export default function QuizEngine({
     pendingFinishRef.current = null;
     setPendingFinish(null);
     creditAnswers();
-    // unanswered questions score nothing: blank (no penalty) and not correct
-    const answeredIds = new Set(frozen.map((r) => r.q.id));
-    const full = [
-      ...frozen,
-      ...questions
-        .filter((qq) => !answeredIds.has(qq.id))
-        .map((qq) => ({ q: qq, chosen: -1, ok: false })),
-    ];
+    const full = completeQuizReview(questions, frozen);
     const r = buildQuizResult(full, total, penalty);
     if (mode === 'exam' && !recordMistakes(reviewTrack ?? useStore.getState().track, generationAtMount, full)) setSaveFailed(true);
     setResult(r);
@@ -260,10 +250,12 @@ export default function QuizEngine({
     else if (submitted || idx > 0) {
       // The sticky header and the former submit position can hide part of the text.
       const target = submitted ? feedback.current : prompt.current;
-      target?.focus({ preventScroll: true });
-      const reveal = () => target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (!target) return;
+      const reveal = () => focusLessonBlock(target);
       // PageContent resets the scroll after child layout effects on route entry.
+      // Reuse the reading surface's measured header clearance after that reset.
       if (resume && idx === resume.idx && submitted === resume.submitted) {
+        target.focus({ preventScroll: true });
         const frame = requestAnimationFrame(reveal);
         return () => cancelAnimationFrame(frame);
       }
@@ -451,52 +443,34 @@ export default function QuizEngine({
 
   const submit = () => {
     if (!isCurrentAttempt() || chosen === null || submitted || expired()) return;
-    const ok = chosen === q.answer;
-    const newCombo = ok ? combo + 1 : 0;
-    setCombo(newCombo);
+    const confirmed = mode === 'exam' ? { time: Date.now(), day: todayStr() } : undefined;
+    const transition = confirmQuizStep(step, q, mode, total, confirmed);
+    if (!transition) return;
+    const ok = transition.step.review.at(-1)!.ok;
+    const newCombo = transition.step.combo;
     if (immediateFeedback) setLastDelta(recordAnswer(ok, conf, { combo: newCombo }));
     else pendingAnswers.current.push({ ok, conf, combo: newCombo });
     if (mode === 'quiz' && useStore.getState().resetGeneration === generationAtMount)
       setSaveFailed(!recordMistakes(reviewTrack ?? useStore.getState().track, generationAtMount, [{ q, chosen }]));
-    const confirmed = mode === 'exam' ? { time: Date.now(), day: todayStr() } : undefined;
-    const rev = [...review, { q, chosen, ok, confirmed }];
-    setReview(rev);
-    if (mode === 'exam' || placement) {
-      // no per-question reveal: the whole review comes at the end
-      if (idx + 1 >= total) finish(rev);
-      else {
-        setIdx(idx + 1);
-        setChosen(null);
-        setConf('med');
-      }
-    } else {
-      setSubmitted(true);
-    }
+    setStep(transition.step);
+    if (transition.finish) finish(transition.step.review);
   };
 
   // Exam with negative marking: leaving a question blank is a real decision.
   const leaveBlank = () => {
     if (!isCurrentAttempt() || submitted || mode !== 'exam' || expired()) return;
-    const rev = [...review, { q, chosen: -1, ok: false }];
-    setReview(rev);
-    setCombo(0);
-    if (idx + 1 >= total) finish(rev);
-    else {
-      setIdx(idx + 1);
-      setChosen(null);
-      setConf('med');
-    }
+    const transition = skipQuizStep(step, q, mode, total);
+    if (!transition) return;
+    setStep(transition.step);
+    if (transition.finish) finish(transition.step.review);
   };
 
   const next = () => {
     if (!isCurrentAttempt()) return;
-    if (idx + 1 >= total) {
-      finish(review);
-    } else {
-      setIdx(idx + 1);
-      setChosen(null);
-      setConf('med');
-      setSubmitted(false);
+    const transition = advanceQuizStep(step, total);
+    if (transition.finish) finish(transition.step.review);
+    else {
+      setStep(transition.step);
       setLastDelta(null);
     }
   };
@@ -582,7 +556,7 @@ export default function QuizEngine({
                 className={cls}
                 disabled={submitted}
                 aria-pressed={chosen === origIdx}
-                onClick={() => setChosen(origIdx)}
+                onClick={() => setStep(current => current.chosen === origIdx ? current : { ...current, chosen: origIdx })}
               >
                 {md(c)}
               </button>
@@ -606,7 +580,7 @@ export default function QuizEngine({
                 <button
                   key={c}
                   aria-pressed={conf === c}
-                  onClick={() => setConf(c)}
+                  onClick={() => setStep(current => current.conf === c ? current : { ...current, conf: c })}
                   className={`min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                     conf === c
                       ? c === 'high'
@@ -644,7 +618,7 @@ export default function QuizEngine({
             role="group"
             aria-labelledby="answer-verdict"
             aria-describedby={recoveredAnswer ? 'recall-notice answer-reason' : 'answer-reason'}
-            className={`scroll-mt-32 animate-pop-in mt-4 rounded-lg border px-4 py-3 text-sm ${
+            className={`scroll-mt-32 mt-4 rounded-lg border px-4 py-3 text-sm ${
               chosen === q.answer
                 ? 'border-emerald-500/40 bg-emerald-950/30'
                 : 'border-rose-500/40 bg-rose-950/30'

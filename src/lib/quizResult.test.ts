@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQuizResult, type QuizResult } from './quizResult';
+import { buildQuizResult, completeQuizReview, type QuizResult } from './quizResult';
 import type { Domain, Question } from './types';
 
 const domains: Domain[] = ['Requirements', 'Analysis', 'Dissemination'];
@@ -36,6 +36,21 @@ describe('quiz result aggregation', () => {
     expect(Object.keys(result.domains)).toEqual(['Dissemination', 'Requirements', 'Analysis']);
     expect(result.review).toBe(review);
     expect(result.review[1].confirmed).toBe(confirmed);
+  });
+
+  it('keeps confirmed answers and explicit blanks before appending unreached questions', () => {
+    const questions = [question(0), question(1), question(2), question(3)];
+    const retained: QuizResult['review'] = [
+      { q: questions[0], chosen: 0, ok: true, confirmed: { time: 123, day: '2026-01-15' } },
+      { q: questions[2], chosen: -1, ok: false },
+    ];
+    const full = completeQuizReview(questions, retained);
+    expect(full).toEqual([...retained,
+      { q: questions[1], chosen: -1, ok: false }, { q: questions[3], chosen: -1, ok: false },
+    ]);
+    expect(full[0]).toBe(retained[0]);
+    expect(full[1]).toBe(retained[1]);
+    expect(buildQuizResult(full, questions.length, 1 / 3)).toMatchObject({ correct: 1, blank: 3, wrong: 0, points: 1, pct: 25 });
   });
 
   it('uses the supplied total, an optional penalty and a zero score floor', () => {

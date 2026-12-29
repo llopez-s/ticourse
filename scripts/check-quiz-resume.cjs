@@ -1,12 +1,13 @@
-// Disposable browser contexts. Pass the Pages base URL for the deployed build.
+// Disposable browser contexts. Pass a base URL; --focus-only runs the narrow-screen regression.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
-async function run(browser, url, track, id, width) {
+async function run(browser, url, track, id, width, fixedTime) {
   const page = await browser.newPage({viewport:{width,height:800}});
   const key = 'alertopolis:quiz:v1:' + id;
   page.setDefaultTimeout(16000);
   try {
+    if (fixedTime !== undefined) await page.clock.setFixedTime(new Date(fixedTime));
     await page.addInitScript(track => {
       if (!localStorage.getItem('intelforge-v1'))
         localStorage.setItem('intelforge-v1', JSON.stringify({version:3,state:{track,xp:150}}));
@@ -150,14 +151,22 @@ async function back(browser,url) {
 }
 
 (async()=>{
-  const server=process.argv[2]?null:await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
+  const baseArg=process.argv.slice(2).find(arg=>!arg.startsWith('--'));
+  const server=baseArg?null:await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser=await chromium.launch({executablePath:process.env.CH});
   try {
-    const url=process.argv[2]||server.resolvedUrls.local[0];
+    const url=baseArg||server.resolvedUrls.local[0];
+    // This seed produces a long recovered correction at 320px. The focused
+    // verdict must stay visible beneath the measured sticky header.
+    const focusSeed=Date.UTC(2026,0,15,12);
+    if(process.argv.includes('--focus-only')) {
+      await run(browser,url,'opo','op1m1',320,focusSeed);
+      return;
+    }
     await failures(browser,url);
     await back(browser,url);
     for (const width of [390,1366,320,360,768,1024,1920])
       await Promise.all(Object.entries({gcti:'s1m1',secplus:'sp1m1',opo:'op1m1'}).map(
-        ([track,id])=>run(browser,process.argv[2]||server.resolvedUrls.local[0],track,id,width)));
+        ([track,id])=>run(browser,url,track,id,width,width===320&&track==='opo'?focusSeed:undefined)));
   } finally { await browser.close(); server?.httpServer.close(); }
 })();
