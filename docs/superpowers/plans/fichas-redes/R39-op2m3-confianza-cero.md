@@ -1,6 +1,6 @@
 ### R39 · op2m3 (segunda parte) · «Confianza cero y administración desde fuera»
 
-> **Guion sin congelar** (2026-12-24). Es la segunda mitad del antiguo `remoto-arcedo` (R08), que se partió en dos por
+> **Producido el 2026-12-29** en el estudio de Blender (7:55) y añadido al final de op2m3. Guion del 2026-12-24. Es la segunda mitad del antiguo `remoto-arcedo` (R08), que se partió en dos por
 > decisión de Lidia. La versión vigente es `video/confianza-cero-arcedo/narration.json` + `storyboard.json`.
 >
 > Rutas: `les` = `src/data/opo/op2-m3.ts`, `s6` = `src/data/opo/supuestos/op6s2.ts`, `reg` =

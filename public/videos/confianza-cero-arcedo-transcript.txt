@@ -1,0 +1,106 @@
+Confianza cero, bastión y escritorio remoto: administrar desde fuera
+Alertópolis · Redes y ENS · Infraestructuras de comunicaciones
+Consorcio Provincial de Arcedo: caso de ejemplo, con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Una empresa pide entrar
+
+La empresa que mantiene el registro electrónico de Arcedo pide entrar en un servidor desde fuera. Y alguien propone abrir su escritorio remoto a Internet.
+Hay maneras mejores de hacerlo. Vamos a ver cómo se decide cada permiso, por dónde se administra y qué conviene dejar apuntado.
+
+00:00:19  Aquel lunes
+
+Ese registro ya dio un disgusto. Un lunes, casi a las dos de la madrugada, alguien entró en la VPN de administración con una contraseña robada.
+En menos de cinco minutos estaba en un servidor. Y casi tres horas después de entrar, en otro. El cortafuegos lo anotó todo como permitido.
+Con un segundo factor, la contraseña sola no habría bastado. Pero queda otra duda. Una vez dentro, ¿por qué esa cuenta llegaba a los dos?
+Cuando una red se fía de todo lo que tiene dentro, un solo robo da para mucho. Esa zona de confianza debería ser lo más pequeña posible. De ahí parte la confianza cero.
+
+00:01:01  El archivo histórico
+
+Piensa en un archivo histórico. No te dejan pasear entre las estanterías. Pides un documento en el mostrador, y miran si puedes verlo.
+Si te dicen que sí, te traen ese y nada más. ¿Quieres otro? Lo pides, y lo vuelven a mirar, aunque ya te conozcan.
+La confianza cero hace eso con cada aplicación y cada servidor. El permiso vale para esa sesión, y da lo justo para el trabajo.
+Y da igual desde dónde lo pidas. Estar sentado en la sede no te da ninguna ventaja.
+Que sepamos, el Consorcio no tiene nada montado así, de modo que lo que viene es un supuesto.
+
+00:01:42  El segundo servidor
+
+Una técnica de la empresa trabaja en el servidor que le toca. Con la misma cuenta, prueba a abrir otro. ¿Qué pasa con ese segundo acceso?
+
+  A. Se abre, porque ya se identificó para el primero
+  B. Se abre si los dos servidores están en la misma red
+  C. Se deniega, y se corta también su sesión en el primero
+  D. Se decide aparte, y la respuesta puede ser que no
+
+Se decide aparte. Si su trabajo es solo con el primero, lo normal es que le digan que no.
+Haberse identificado para uno no le abre los demás. Aquel lunes, una misma cuenta llegó a dos servidores. Con este modelo, el segundo habría pasado por otra decisión.
+
+00:02:18  Tres papeles en un mostrador
+
+¿Y quién decide? En ese archivo trabajan tres personas. Una mira las normas, otra pasa el encargo y la tercera atiende el mostrador.
+La primera es el motor de políticas. Dice sí o no, y lo deja apuntado. La segunda, el administrador de políticas, convierte ese sí en una orden. Juntas son el PDP, el punto donde se decide.
+El mostrador es el PEP, el punto donde se cumple lo decidido. Abre la conexión, la vigila y la corta cuando se lo mandan.
+Para decidir no basta con saber quién eres. También importa cómo está tu equipo, por ejemplo, si tiene el cortafuegos encendido. A ese estado se le llama postura.
+En un portátil de la organización se puede instalar un programa que informe de eso. En los de la empresa, quizá no. Para ellos encaja mejor un portal, sin instalar nada, aunque del equipo se sabe menos.
+Hay productos que se anuncian como acceso de confianza cero. Pregunta qué incluyen. Para unos es controlar todo acceso. Para otros, solo un recambio de la VPN.
+
+00:03:28  Ayer sí, hoy no
+
+Ayer la técnica entró sin problemas. Hoy repite, con la contraseña y el segundo factor correctos, y se le deniega. No hay ninguna avería. ¿Qué puede explicarlo?
+
+  A. Que hoy su equipo no cumple lo que pide la política
+  B. Nada: con la identidad correcta se tiene que entrar
+  C. Que el PEP ha cambiado la política por su cuenta
+  D. Que el permiso de ayer sigue abierto y lo impide
+
+Que hoy su equipo no cumpla lo que pide la política. El sí de ayer valía para ayer, y el estado del portátil también importa.
+Tener bien la contraseña y el segundo factor es solo una parte. No le cambies la contraseña. Busca en lo que apuntó el motor qué condición ha fallado, y dile qué tiene que arreglar.
+
+00:04:09  Un equipo en medio
+
+Volvamos a la petición. La empresa quiere ver la pantalla del servidor y manejarlo desde su oficina. Eso es el escritorio remoto.
+Si lo abres a Internet, cualquiera puede ponerse a probar contraseñas. Además, muchos cortafuegos ni dejan pasar esa conexión directa.
+La otra forma es pasar por un equipo intermedio. Recibe tu conexión, comprueba quién eres y abre otra hasta el servidor.
+Hay productos hechos para eso, las pasarelas de escritorio remoto. Desde Internet solo se llega a la pasarela. El escritorio remoto del servidor se queda dentro.
+En administración, esa idea se conoce como bastión, o equipo de salto. Entras en uno solo, muy vigilado, y desde él vas a los servidores.
+Ese equipo lo ve todo, porque en él acaba una conexión y empieza la otra. Si alguien se hace con él, tiene medio camino hecho. Es el primero que hay que actualizar y vigilar.
+Si en Arcedo no hay ninguno, habría que montarlo. Y si la empresa no entra a diario, su acceso se abre cuando haga falta y luego se cierra.
+
+00:05:20  El camino corto
+
+Supón que el equipo de salto ya está montado. Pero, desde la VPN de administración, todavía se abre directamente el escritorio remoto de cada servidor. ¿Qué falta?
+
+  A. Nada: quien administra ya sabe que debe usarlo
+  B. Cambiar el puerto del escritorio remoto en cada servidor
+  C. Que los servidores solo acepten administración desde él
+  D. Poner otro equipo de salto y repartir los servidores
+
+Que los servidores solo acepten esas conexiones si vienen del equipo de salto.
+Decirle a la gente que lo use no cierra nada. Quien robe una cuenta irá por el camino corto. Cuando lo montes, haz la prueba. Intenta entrar sin pasar por él, y comprueba que no puedes.
+
+00:05:58  El rastro de una sesión
+
+Falta el rastro. Lo de aquel lunes se pudo reconstruir porque quedaron anotadas la cuenta, la hora y la dirección de origen.
+Con esa dirección se encontró lo demás. Más de catorce gigas habían salido de uno de los servidores hacia ella.
+Así que anota quién entra, cómo se identifica, desde dónde, y cuándo empieza y acaba. También los intentos fallidos, porque muchos seguidos pueden ser el primer aviso.
+Y a qué servidores llega cada sesión. Todo con los relojes en hora, o luego no podrás casar lo que apuntó un equipo con lo de otro.
+El Esquema Nacional de Seguridad pide que consten el usuario, la fecha y el resultado, entre otras cosas. El plazo para guardarlo lo pone cada organización, y desde el nivel medio tiene que dejarlo escrito.
+
+00:06:49  Cuatro personas y una cuenta
+
+La empresa tiene cuatro técnicos y usa una sola cuenta para todos. Un cambio ha roto el servidor, y repasas los accesos anotados. ¿Qué no vas a encontrar?
+
+  A. A qué hora empezó la sesión en la que se hizo
+  B. Cuál de las cuatro personas lo hizo
+  C. Desde qué dirección se conectó quien lo hizo
+  D. Nada: tiene todos los datos que hacen falta
+
+Cuál de los cuatro fue. Lo que se anota es la cuenta, y es la misma para todos.
+Están la hora y el origen, y parece que no falta nada. Pero falta la persona. Pide una cuenta para cada técnico, y da de baja la de quien deje la empresa.
+
+00:07:25  La respuesta a la empresa
+
+Ya tienes qué contestar a la empresa. Podrá entrar en su servidor y en nada más, y se decidirá en cada sesión.
+Se mirará quién es la persona y cómo está su equipo. Pasará por un equipo intermedio, sin ningún camino directo.
+Y cada técnico tendrá su cuenta, para saber quién hizo qué.
+Aunque alguien robe otra contraseña, llegará mucho menos lejos que aquel lunes. Repasa la lección si algo no te cuadra, y luego haz el cuestionario.

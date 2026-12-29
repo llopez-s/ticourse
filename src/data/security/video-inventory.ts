@@ -847,11 +847,62 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "confianza-cero-arcedo",
     "track": "opo",
     "lessonId": "op2m3",
-    "title": "confianza cero y administración remota",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/confianza-cero-arcedo/video.json",
-    "chapters": []
+    "title": "Confianza cero, bastión y escritorio remoto: administrar desde fuera",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "F-7UE-eRAm8",
+    "poster": "videos/confianza-cero-arcedo-poster.png",
+    "transcript": "videos/confianza-cero-arcedo-transcript.txt",
+    "captions": "videos/confianza-cero-arcedo-captions.vtt",
+    "durationSeconds": 476,
+    "verifiedAgainst": "videos/confianza-cero-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Una empresa pide entrar",
+        "start": 0
+      },
+      {
+        "title": "Aquel lunes",
+        "start": 19
+      },
+      {
+        "title": "El archivo histórico",
+        "start": 61
+      },
+      {
+        "title": "El segundo servidor",
+        "start": 102
+      },
+      {
+        "title": "Tres papeles en un mostrador",
+        "start": 138
+      },
+      {
+        "title": "Ayer sí, hoy no",
+        "start": 208
+      },
+      {
+        "title": "Un equipo en medio",
+        "start": 249
+      },
+      {
+        "title": "El camino corto",
+        "start": 320
+      },
+      {
+        "title": "El rastro de una sesión",
+        "start": 358
+      },
+      {
+        "title": "Cuatro personas y una cuenta",
+        "start": 409
+      },
+      {
+        "title": "La respuesta a la empresa",
+        "start": 445
+      }
+    ]
   },
   {
     "id": "conformidad-arcedo",
