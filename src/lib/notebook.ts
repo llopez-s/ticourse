@@ -88,6 +88,17 @@ export function matchesRevision(id: string, previous: number, current: number) {
   return !!change && previous === change[0] && current === change[1];
 }
 
+/** Join the current notebook to the immutable question catalogue without
+ * displaying retired, reordered or otherwise incompatible corrections. */
+export function projectNotebookRows<T extends { q: Question }>(
+  list: readonly Mistake[] | null, questions: ReadonlyMap<string, T>,
+): (T & { m: Mistake })[] {
+  return (list ?? []).flatMap(m => {
+    const item = questions.get(m.id);
+    return item && matches(m, item.q) ? [{ ...item, m }] : [];
+  });
+}
+
 // The answer may be committed long before a timed assessment releases its results.
 // This timestamp lives only in the open attempt, never in the stored notebook.
 export type Confirmation = { time: number; day: string };
