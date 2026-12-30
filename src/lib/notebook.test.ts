@@ -1,6 +1,6 @@
 import { PROFILE_RESET_STORAGE_KEY } from './storageKeys';
 import { expect, it, vi, afterEach } from 'vitest';
-import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, matches, notebook, reveal, revealQuestions, recordMistakes, updateMistake } from './notebook';
+import { retryNotebook, hasNotebookDraft, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, matches, projectNotebookRows, notebook, reveal, revealQuestions, recordMistakes, updateMistake } from './notebook';
 import type { Question } from './types';
 
 const q: Question = {id:'s1m1q1', prompt:'Pregunta', choices:['Uno','Dos'], answer:1, explain:'Razón', domain:'Analysis'};
@@ -256,4 +256,31 @@ it('keeps short and large review queues equivalent, including stable ties and or
     expect(rows).toEqual(history);
     expect(actual).not.toBe(rows);
   }
+});
+
+it('projects compatible notebook rows from each current list and catalogue, preserving their order and references', () => {
+  const first = { ...q, id: 'synthetic-first' };
+  const last = { ...q, id: 'synthetic-last' };
+  const retired = { ...q, id: 'synthetic-retired' };
+  const make = (question: Question) => updateMistake(undefined, question, 0, 0, '2026-01-01')!;
+  const a = make(first);
+  const b = make(last);
+  const stale = { ...a, signature: a.signature + 1 };
+  const invalid = { ...a, chosen: first.choices.length };
+  const list = Object.freeze([b, make(retired), stale, a, invalid]);
+  const firstItem: Readonly<{ q: Question; lesson: string; section: string }> =
+    Object.freeze({ q: first, lesson: 'first', section: 'synthetic' });
+  const lastItem = Object.freeze({ q: last, lesson: 'last', section: 'synthetic' });
+  const questions = new Map([[first.id, firstItem], [last.id, lastItem]]);
+  const rows = projectNotebookRows(list, questions);
+  expect(rows).toEqual([{ ...lastItem, m: b }, { ...firstItem, m: a }]);
+  expect(rows[0].m).toBe(b);
+  expect(rows[1].q).toBe(first);
+  expect(projectNotebookRows(null, questions)).toEqual([]);
+  const changed = { ...a, misses: 9 };
+  expect(projectNotebookRows([changed], questions)[0].m).toBe(changed);
+  const refreshed = new Map(questions);
+  refreshed.set(first.id, { ...firstItem, q: { ...first, prompt: 'Revised synthetic text' } });
+  expect(projectNotebookRows(list, refreshed).map(row => row.m)).toEqual([b]);
+  expect(projectNotebookRows(list, questions)).toEqual(rows);
 });
