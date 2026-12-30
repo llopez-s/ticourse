@@ -15,6 +15,7 @@ import {
 } from '../../lib/actic/progress';
 import { useStore } from '../../lib/store';
 import { fraction, readyToValidate, type Activity } from '../../lib/actic/assessment';
+import { fullySolved, grantProven } from '../../lib/actic/credits';
 import Controls, { Solution } from './Controls';
 
 export default function Challenge() {
@@ -55,8 +56,10 @@ export default function Challenge() {
     const saved = write((prev) => {
       if (prev.selections[root]?.[2]) return prev;
       const nextBook = withPick(prev, root, [4, attempt, 1]);
+      // From the second attempt on, the solutions have already been shown.
+      const solved = attempt ? [] : fullySolved(tasks.map((task) => ({ task, portion: score(task) })));
       return register(
-        nextBook,
+        grantProven(nextBook, solved, 'challenge'),
         tasks.map((t) => ({
           activity: taskKey(t),
           source: 'challenge',

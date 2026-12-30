@@ -138,6 +138,12 @@ Pages. `vite.config.ts` sets `base` to `/ticourse/` for that sub-path; build wit
   ship one: `SP_PLACEMENT` (`secplus/placement.ts`) and `GCTI_PLACEMENT` (`placement-gcti.ts`,
   spreading `placement-gcti-sN.ts`). A track with an empty `placement` still degrades cleanly —
   the Dashboard, Profile and `/placement` all check for it.
+  **ACTIC does not use `placement`/`exempt`.** Its credits are per indicator and live in the ACTIC
+  workbook (`alertopolis:actic:v1`), derived by `diagnosticAwards` in `lib/actic/credits.ts` from
+  the saved answers: first question (`diag-*`/`extra-*`), second question (`retry-<code>`), mission
+  and district tests (`lib/actic/validation.ts`, ≥80% of blocks) and `proven-<code>` for blocks
+  fully right in a mock or in the first attempt of a challenge. Mocks and challenges can therefore
+  credit blocks, but are never credited themselves, and no credit grants XP.
 - **SM-2 spaced repetition** (`lib/srs.ts`) drives flashcards (10 new cards/day).
 - State shape and persistence live in `lib/store.ts` (Zustand + `persist`, key `intelforge-v1`).
   Changing the store shape can invalidate a user's saved progress — migrate carefully.

@@ -27,6 +27,25 @@ A la **Diagnosi inicial**, comprova la resposta quan n’estiguis segur. Si l’
 
 Tria **Amplia la diagnosi** per demostrar altres blocs. Hi ha 55 activitats opcionals. Pots anar directament a una activitat des de la seva missió o seleccionar-la a **Tria un bloc**. Aquesta ampliació forma part del temps de repàs. Les 70 activitats de diagnosi són independents dels simulacres.
 
+Si falles una activitat, tria **Prova una altra pregunta**. Cada bloc en té una segona de diferent. Després de contestar-les totes dues, pots completar el bloc amb el cas autònom de la missió.
+
+### Altres maneres de convalidar
+
+| Via | Què respons | Què convalides |
+| --- | --- | --- |
+| Prova d’una missió | Una pregunta per bloc pendent | Tota la missió amb un 80 % dels blocs demostrats |
+| Prova d’un districte | 10 blocs, amb dos o més de cada missió | Totes les missions del districte amb 8 blocs demostrats |
+| Simulacre | Les 60 activitats de sempre | Cada bloc amb totes les activitats correctes. Un «cert o fals» sol no és suficient |
+| Repte | Les tres fases, al primer intent | Cada bloc amb totes les decisions correctes |
+
+Obre **Proves de convalidació** des del mapa, o entra a una missió o a un districte. El 80 % es calcula amb blocs encertats del tot. En una missió de dos, tres o quatre blocs cal demostrar-los tots. En una de cinc o sis se’n pot fallar un. Els blocs que ja has demostrat compten i no es tornen a preguntar.
+
+La prova es corregeix al final i es pot reprendre. Una resposta en blanc compta com a error, però pots contestar aquella pregunta en un altre intent. Si no arribes al 80 %, els blocs encertats queden convalidats. Si superes la prova amb algun error, el bloc fallat també queda convalidat i surt a la sessió del dia per repassar-lo.
+
+Els simulacres i els reptes acabats abans d’afegir aquesta opció no convaliden blocs.
+
+### Quant de temps estalvies
+
 | Encerts amb convalidació activa | Temps estalviat | Durada orientativa | Setmanes de fins a 5 h |
 | --- | ---: | ---: | ---: |
 | Cap | 0 min | 60 h | 12 |
@@ -38,7 +57,7 @@ El temps de cada missió es reparteix entre els seus blocs en franges de cinc mi
 
 A **Revisa les convalidacions**, al resum o al perfil, pots tornar a incloure un bloc i convalidar-lo de nou sense repetir la prova. També pots obrir-lo i practicar-lo voluntàriament. Es reconeixen els encerts complets que ja tenies desats. Si més endavant falles en un repte o simulacre, la llibreta et proposa un repàs i conserves la convalidació.
 
-Una missió queda coberta quan tots els blocs estan convalidats o resolts amb autonomia. La diagnosi no concedeix XP, no crea resolucions autònomes ni aprova reptes o simulacres. La convalidació només té efecte dins d’aquest curs de preparació.
+Una missió queda coberta quan tots els blocs estan convalidats o resolts amb autonomia. La diagnosi i les proves de convalidació no concedeixen XP, no creen resolucions autònomes ni aproven reptes o simulacres. La convalidació només té efecte dins d’aquest curs de preparació.
 
 ## Fonts i decisions
 

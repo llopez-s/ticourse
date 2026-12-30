@@ -2,6 +2,7 @@ import { Route, Routes, Link } from 'react-router-dom';
 import { useWorkbook } from '../../lib/actic/progress';
 import { lazy, Suspense } from 'react';
 import Diagnosis from './Diagnosis';
+import Validation, { ValidationIndex } from './Validation';
 import Map, { District } from './Map';
 import MissionPage from './Mission';
 import './actic.css';
@@ -53,6 +54,8 @@ export default function Portal() {
           <Route path="/placement" element={<Diagnosis />} />
           <Route path="/actic/diagnosi" element={<Diagnosis />} />
           <Route path="/actic/diagnosi-ampliada" element={<Diagnosis extended />} />
+          <Route path="/actic/convalida" element={<ValidationIndex />} />
+          <Route path="/actic/convalida/:id" element={<Validation />} />
           <Route path="/section/:id" element={<District />} />
           <Route path="/learn/:id" element={<MissionPage />} />
           <Route path="/quiz/:id" element={<MissionPage />} />

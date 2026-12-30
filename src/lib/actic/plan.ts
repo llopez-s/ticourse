@@ -43,10 +43,9 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number, credited: boolean)
           : 'A la diagnosi ha costat aquest pas. Repassa’l amb un exemple.';
     return make(signal.source === 'exam' ? 0 : 1, why, 'guide');
   }
-  // A diagnostic success supersedes earlier practice mistakes for this block.
-  const creditTime = credited
-    ? (signals.find((e) => e.source === 'diagnosis' && e.score === 1)?.time ?? 0)
-    : -1;
+  // A diagnostic, exam or challenge success supersedes earlier practice mistakes.
+  const successes = signals.filter((e) => e.source !== 'file' && e.score === 1);
+  const creditTime = credited ? Math.max(0, ...successes.map((e) => e.time)) : -1;
   const missed = a.outcomes.find((_, i) => {
     const item = last[i];
     return item && item.score < 1 && item.time > creditTime;
