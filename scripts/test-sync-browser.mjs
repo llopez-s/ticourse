@@ -25,15 +25,16 @@ let bucket;
 let writes = 0;
 const pageErrors = [];
 
-async function profile(name, quizBest, marker, ca = false) {
+async function profile(name, quizBest, marker, ca = false, options = {}) {
   const notebook = 'local-only-' + name;
   const context = await browser.newContext({ serviceWorkers: 'block' });
   let offline = false;
-  await context.addInitScript(({ progressKey, notebookKey, notebook, quizBest, marker, ca }) => {
+  await context.addInitScript(({ progressKey, notebookKey, notebook, quizBest, marker, ca, scoreFixture }) => {
     if (!localStorage.getItem(progressKey)) {
       localStorage.setItem(progressKey, JSON.stringify({
         version: 4, state: {
           track: ca ? 'actic' : 'gcti', resetGeneration: marker, quizBest,
+          ...(scoreFixture ? { lessons: { s1m1: true } } : {}),
           ...(ca ? {
             lessons: { ac1m1: true }, bosses: { ac1: 84 },
             exams: [{ track: 'actic', date: '2026-12-01T10:00:00Z', pct: 71, correct: 42, total: 60, domains: {} }],
@@ -41,6 +42,9 @@ async function profile(name, quizBest, marker, ca = false) {
         },
       }));
       localStorage.setItem(notebookKey, notebook);
+      if (scoreFixture) localStorage.setItem('alertopolis:plan:v1', JSON.stringify({
+        v: 1, minutes: 10, prep: { gcti: true },
+      }));
       if (ca) localStorage.setItem('alertopolis:actic:v1', JSON.stringify({
         v: 1, generation: marker, revision: 1, work: {}, evidence: {},
         selections: { 'local-only-case': [27] }, history: [],
@@ -54,7 +58,7 @@ async function profile(name, quizBest, marker, ca = false) {
       }
       return originalFetch(input, init);
     };
-  }, { progressKey, notebookKey, notebook, quizBest, marker, ca });
+  }, { progressKey, notebookKey, notebook, quizBest, marker, ca, scoreFixture: !!options.scoreFixture });
   await context.route('**/*', async route => {
     const req = route.request();
     const url = new URL(req.url());
@@ -63,6 +67,7 @@ async function profile(name, quizBest, marker, ca = false) {
     assert.equal(url.pathname, path, 'Only the normalized code digest identifies the dataset');
     if (offline) return route.abort('internetdisconnected');
     if (req.method() === 'GET') {
+      await options.beforePull?.();
       return bucket
         ? route.fulfill({ json: bucket })
         : route.fulfill({ status: 404 });
@@ -87,11 +92,11 @@ async function profile(name, quizBest, marker, ca = false) {
   return {
     page,
     setOffline(next) { offline = next; },
-    async connect(value) {
+    async connect(value, wait = true) {
       await page.getByRole('textbox', { name: ca ? 'Codi de sincronització' : 'Código de sincronización' }).fill(value);
       await page.getByRole('button', { name: ca ? 'Connecta' : 'Conectar', exact: true }).click();
       await page.getByRole('button', { name: ca ? 'Connecta i sincronitza' : 'Conectar y sincronizar' }).click();
-      await ok();
+      if (wait) await ok();
     },
     async sync() {
       const [, response] = await Promise.all([
@@ -176,6 +181,38 @@ try {
     await c.page.getByRole('button', { name: 'Desconnecta' }).click();
     await c.page.getByRole('textbox', { name: 'Codi de sincronització' }).waitFor();
     console.log('ACTIC and GCTI converged without changing tracks, duplicating exam results or moving the local workbook.');
+  }
+  // A sync that finishes while the dashboard is mounted must refresh the
+  // reasoning text even when the weakest quiz remains the same lesson.
+  // All earlier profiles are disposable; close them before reusing the mock bucket.
+  for (const context of browser.contexts()) await context.close();
+  const priorBucket = bucket;
+  let releasePull;
+  const waiting = new Promise(resolve => { releasePull = resolve; });
+  let dashboard;
+  try {
+    bucket = {
+      v: 1, data: { ...priorBucket.data, lessons: { s1m1: true }, quizBest: { s1m1: 60 } },
+    };
+    dashboard = await profile('dashboard-score', { s1m1: 40 }, 404, false, {
+      scoreFixture: true,
+      beforePull: () => waiting,
+    });
+    await dashboard.connect(code, false);
+    await dashboard.page.evaluate(() => { location.hash = '#/'; });
+    const practice = dashboard.page.locator('[data-study-primary="practice"]');
+    await practice.getByText(/tu nota más baja \(40 %\)/).waitFor();
+    assert.equal(await practice.getAttribute('href'), '#/quiz/s1m1');
+    releasePull();
+    await dashboard.page.waitForFunction(key =>
+      JSON.parse(localStorage.getItem(key))?.state?.quizBest?.s1m1 === 60, progressKey);
+    await practice.getByText(/tu nota más baja \(60 %\)/).waitFor({ timeout: 5000 });
+    assert.equal(await practice.getAttribute('href'), '#/quiz/s1m1');
+    console.log('Dashboard: remote score changes 40→60 for the same recommended quiz, without reloading.');
+  } finally {
+    releasePull();
+    await dashboard?.page.context().close();
+    bucket = priorBucket;
   }
   assert.deepEqual(pageErrors, []);
   console.log('Passed: two isolated profiles, shared digest, stale/offline survival, rejoin, converged no-op writes, local-only notebook/reset marker, and disconnect.');

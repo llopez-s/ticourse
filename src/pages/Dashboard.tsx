@@ -11,7 +11,6 @@ import {
   isOptionalSection,
   labsOf,
   modulesOf,
-  nextModule,
   moduleById,
   trackOf,
   sectionMastery,
@@ -21,7 +20,8 @@ import { useCardCounts, useTrackCatalog } from '../components/Layout';
 import { dayDiff } from '../lib/util';
 import { useStudyDate } from '../lib/useStudyDate';
 import { levelInfo, practicalTotal, rankFor } from '../lib/xp';
-import { exemptActive, isDone } from '../lib/placement';
+import { isDone } from '../lib/placement';
+import { summarizeStudyPath } from '../lib/dashboardPath';
 import { Ring } from '../components/Bits';
 import { Skyline } from '../components/Skyline';
 import { SecurityEvidencePanel } from '../components/SecurityEvidencePanel';
@@ -33,7 +33,11 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const { level } = levelInfo(s.xp);
   const rank = rankFor(level, track.ranks);
   const readiness = examReadiness(track.id, s);
-  const next = nextModule(track.id, s);
+  const { lessons, exempt: exemptions, quizBest } = s;
+  const { total: pathLength, read, exempt, next, untested, weakest } = useMemo(
+    () => summarizeStudyPath(track.modules, { lessons, exempt: exemptions, quizBest }),
+    [track.modules, lessons, exemptions, quizBest],
+  );
   const history = notebook(track.id, s.resetGeneration);
   const draft = readReview(track.id, s.resetGeneration).review;
   // Match local references without downloading question banks on the panel.
@@ -49,9 +53,6 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const today = useStudyDate();
   const now = Date.now();
   const due = pending?.filter(m => isReviewDue(m, now, today)).length ?? 0;
-  const path = track.modules.filter(m => !isOptionalSection(m.sectionId));
-  const read = path.filter(m => s.lessons[m.id]).length;
-  const exempt = path.filter(m => !s.lessons[m.id] && exemptActive(s, m.id)).length;
   const marks = bookmarks(track.id, s.resetGeneration) ?? [];
   const recent = marks.map(mark => moduleById(mark.lesson))
     .find(mod => mod && trackOf(mod.sectionId) === track.id && !isDone(s, mod.id));
@@ -62,26 +63,27 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
   const cardText = `${cards.due} para repasar hoy · ${cards.fresh} nuevas disponibles`;
   const returning = !!(read || exempt || recent || pending?.length || cards.due);
   // What the session planner may use: only counts and ids already stored in this browser.
-  const read_ = path.filter(m => isDone(s, m.id));
-  const untested = read_.find(m => m.hasQuiz && s.quizBest[m.id] === undefined);
-  const weakest = read_.filter(m => m.hasQuiz && s.quizBest[m.id] !== undefined && s.quizBest[m.id] < 80)
-    .sort((x, y) => s.quizBest[x.id] - s.quizBest[y.id])[0];
+  const seriesLeft = unfinished && series ? series.items.length - series.answers.length : undefined;
   const quizLength = track.id === 'gcti' ? 10 : 8;
+  const pendingMistakes = (pending?.length ?? 0) - due;
+  const resumeAt = resume?.index;
+  const sprint = track.id === 'secplus' ? undefined : track.exam.sprint;
+  const daysAway = s.streak.lastDay ? Math.max(0, dayDiff(s.streak.lastDay, today)) : null;
+  const lessonsDone = read + exempt;
   const signals = useMemo(() => ({
-    series: unfinished && series ? { left: series.items.length - series.answers.length } : undefined,
+    series: seriesLeft === undefined ? undefined : { left: seriesLeft },
     dueMistakes: due,
-    pendingMistakes: (pending?.length ?? 0) - due,
+    pendingMistakes,
     cardsDue: cards.due,
     cardsFresh: cards.fresh,
-    lesson: next ? { id: next.id, title: next.title, minutes: next.minutes, resumeAt: resume ? resume.index : undefined } : undefined,
+    lesson: next ? { id: next.id, title: next.title, minutes: next.minutes, resumeAt } : undefined,
     quiz: untested ? { id: untested.id, title: untested.title, questions: quizLength } : undefined,
-    practice: weakest ? { id: weakest.id, title: weakest.title, questions: quizLength, best: s.quizBest[weakest.id] } : undefined,
-    sprint: track.id === 'secplus' ? undefined : track.exam.sprint,
-    daysAway: s.streak.lastDay ? Math.max(0, dayDiff(s.streak.lastDay, today)) : null,
-    lessonsDone: read + exempt,
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [unfinished, series?.answers.length, due, pending?.length,
-    cards.due, cards.fresh, next?.id, resume?.index, untested?.id, weakest?.id, track.id, s.streak.lastDay, today, read, exempt]);
+    practice: weakest ? { id: weakest.module.id, title: weakest.module.title, questions: quizLength, best: weakest.best } : undefined,
+    sprint,
+    daysAway,
+    lessonsDone,
+  }), [seriesLeft, due, pendingMistakes, cards.due, cards.fresh, next, resumeAt,
+    untested, weakest, quizLength, sprint, daysAway, lessonsDone]);
 
   return (
     <div className="study-home">
@@ -145,7 +147,7 @@ export default function Dashboard({ prerender = false }: { prerender?: boolean }
       </div>
       <details className="mb-4 text-sm text-slate-300">
         <summary className="cursor-pointer py-3 text-cyan-200">
-          Cómo se calcula · {read} de {path.length} lecciones leídas{exempt > 0 && ` · ${exempt} solo por convalidación`}
+          Cómo se calcula · {read} de {pathLength} lecciones leídas{exempt > 0 && ` · ${exempt} solo por convalidación`}
         </summary>
         <p>El porcentaje promedia las secciones evaluables. En cada una cuentan las lecturas y convalidaciones (40 %), la mejor nota de cada quiz o convalidación (30 %), los laboratorios (15 %) y el jefe (15 %, máximo al llegar a 80 %). Si falta un componente, se reparte su peso entre los demás.</p>
         <p className="mt-2">Una nota antigua puede ocultar un fallo reciente. Consulta el cuaderno para decidir qué reforzar. Las tarjetas nuevas son opcionales y el límite diario se comparte entre cursos.</p>
