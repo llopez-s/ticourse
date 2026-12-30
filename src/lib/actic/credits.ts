@@ -54,7 +54,7 @@ export function passedDiagnostic(task: Activity, work?: Exercise) {
 
 const studyKey = (code: string) => 'study-' + code;
 
-function awards(b: ActicBook) {
+export function diagnosticAwards(b: ActicBook) {
   const passed = new Set<string>();
   const credits = new Set<string>();
   tasks.forEach((task) => {
@@ -69,7 +69,7 @@ function awards(b: ActicBook) {
 // Completion by demonstration and diagnostic credit remain separate. Only
 // a full set of genuinely independent cases grants the shared lesson XP.
 export function itinerary(b: ActicBook, lessons: Record<string, boolean> = {}) {
-  const { passed, credits } = awards(b);
+  const { passed, credits } = diagnosticAwards(b);
   const covered = new Set<string>();
   const pending = new Set<string>();
   const missions: Record<string, number> = {};
@@ -113,7 +113,7 @@ export function nextBlock(plan: Itinerary, m: Mission, current: Aim) {
 // Only a learner's choice to keep a block in the plan needs to be stored.
 // Re-enabling a credit can never fabricate a successful diagnostic attempt.
 export function setCredit(book: ActicBook, code: string, enabled: boolean): ActicBook {
-  const { passed, credits } = awards(book);
+  const { passed, credits } = diagnosticAwards(book);
   if (!passed.has(code) || credits.has(code) === enabled) return book;
   const selections = { ...book.selections };
   if (enabled) delete selections[studyKey(code)];

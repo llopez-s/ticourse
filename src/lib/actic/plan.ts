@@ -2,7 +2,7 @@ import { MISSIONS, type Aim, type Mission } from '../../data/actic/curriculum';
 import type { PlanStep, PlanMinutes } from '../studyPlan';
 import type { ActicBook } from './book';
 import { independent, independentLink, latest, missionLink, record } from './progress';
-import { itinerary } from './credits';
+import { diagnosticAwards } from './credits';
 type Goal = { m: Mission; a: Aim };
 const goals = MISSIONS.flatMap((m) => m.aims.map((a) => ({ m, a })));
 export interface Task extends PlanStep {
@@ -85,7 +85,7 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number, credited: boolean)
   return make(4, 'Comença per un exemple i practica la decisió amb orientacions.', 'guide');
 }
 export function queue(b: ActicBook, now = Date.now()) {
-  const { credits } = itinerary(b);
+  const { credits } = diagnosticAwards(b);
   return goals
     .map((g) => candidate(b, g, now, credits.has(g.a.code)))
     .filter((t): t is Task => !!t)
