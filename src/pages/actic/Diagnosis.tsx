@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DISTRICTS, missionFor } from '../../data/actic/curriculum';
 import { DIAGNOSIS } from '../../data/actic/diagnosis';
@@ -18,6 +18,7 @@ import { suggest } from '../../lib/actic/plan';
 import { duration } from '../../data/actic/calendar';
 import {
   blockMinutes,
+  checksFor,
   diagnosticFor,
   diagnosticKey,
   EXTRA_POSITION,
@@ -78,6 +79,7 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
   const plan = useItinerary();
   const ref = useRef<HTMLHeadingElement>(null);
   const [params, setParams] = useSearchParams();
+  const [retry, setRetry] = useState(params.get('intent') === '2' ? params.get('bloc') : null);
   const questions = extended ? EXTENDED_DIAGNOSIS : DIAGNOSIS;
   const total = questions.length;
   const position = extended ? EXTRA_POSITION : 'diagnosis';
@@ -93,10 +95,13 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
     if (params.size) setParams({}, { replace: true });
     if (focus) requestAnimationFrame(() => ref.current?.focus());
   };
-  const reviewed = (j: number) => b.work[diagnosticKey(questions[j])]?.checked;
+  const reviewed = (j: number) => !!questions[j] && !!b.work[diagnosticKey(questions[j])]?.checked;
   const done = questions.filter((_, j) => reviewed(j)).length;
-  const task = questions[i];
-  const key = task ? diagnosticKey(task) : '';
+  // After a miss, a second question on the same block. Once started, it stays.
+  const checks = questions[i] ? checksFor(questions[i].indicator) : [];
+  const second =
+    reviewed(i) && (retry === questions[i]?.indicator || !!b.work[checks[1]?.key]) ? checks[1] : undefined;
+  const { task, key } = second ?? checks[0] ?? { task: undefined, key: '' };
   const current = b.work[key] ?? blankWork();
   const mission = task && missionFor(task.indicator);
   const district = DISTRICTS.find((d) => d.id === mission?.sectionId);
@@ -127,7 +132,8 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
           ? 'Tria els blocs que ja domines o segueix l’ordre proposat.'
           : 'Resol tres situacions de cada districte.'}{' '}
         Cada encert complet convalida el bloc avaluat i n’estalvia el temps. Pots ometre activitats i
-        reprendre-les. Un cop comprovada, la resposta queda tancada.
+        reprendre-les. Un cop comprovada, la resposta queda tancada. Si falles, tens una segona pregunta
+        diferent.
       </p>
       <div className="ac-spread">
         <strong>
@@ -168,6 +174,7 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
         <section className="ac-card ac-stack">
           <p className="ac-label">
             {i + 1} / {total} · {district?.name} · {NAMES[task.kind]}
+            {second && ' · Segona oportunitat'}
           </p>
           <p className="ac-small">
             {task.indicator} · {title(task.indicator)} · {duration(blockMinutes[task.indicator])}
@@ -195,9 +202,23 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
                 </div>
               )}
               <Solution task={task} answer={current.answer} />
-              <Link className="ac-link" to={missionLink(mission, task.indicator, 'guide')}>
-                Practica aquest objectiu
-              </Link>
+              <div className="ac-actions">
+                {!second && !plan.passed.has(task.indicator) && (
+                  <button
+                    type="button"
+                    className="ac-btn ac-soft"
+                    onClick={() => {
+                      setRetry(task.indicator);
+                      requestAnimationFrame(() => ref.current?.focus());
+                    }}
+                  >
+                    Prova una altra pregunta
+                  </button>
+                )}
+                <Link className="ac-link" to={missionLink(mission, task.indicator, 'guide')}>
+                  Practica aquest objectiu
+                </Link>
+              </div>
             </>
           )}
           <div className="ac-actions">
@@ -261,7 +282,7 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
           <h3>{extended ? 'Resultats de l’ampliació' : 'Resultats de la diagnosi inicial'}</h3>
           {groups.map(({ district: d, area }) => {
             const n = area.filter(reviewed).length;
-            const hits = area.filter((j) => plan.passed.has(questions[j].indicator)).length;
+            const hits = area.filter((j) => plan.origins.get(questions[j].indicator) === 'diagnosis').length;
             return (
               <p key={d.id}>
                 <Link to={'/section/' + d.id} className="ac-link">
@@ -333,6 +354,9 @@ export default function Diagnosis({ extended = false }: { extended?: boolean }) 
             Consulta els resultats de l’ampliació
           </Link>
         )}
+        <Link className="ac-link" to="/actic/convalida">
+          Convalida missions o districtes sencers amb una prova
+        </Link>
         <p className="ac-small">
           Les convalidacions redueixen el temps de les missions. Es mantenen els reptes, el repàs i els
           simulacres.

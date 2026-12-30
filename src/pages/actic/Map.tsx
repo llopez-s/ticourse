@@ -11,6 +11,7 @@ import { filled } from '../../lib/actic/assessment';
 import { useStore } from '../../lib/store';
 import { PLAN_MINUTES } from '../../lib/studyPlan';
 import City from './City';
+import { TestLink } from './Validation';
 
 function Planner() {
   const b = useBook();
@@ -195,6 +196,9 @@ export default function Map() {
                 Amplia la diagnosi
               </Link>
             )}
+            <Link className="ac-link" to="/actic/convalida">
+              Proves de convalidació
+            </Link>
           </div>
         </div>
       )}
@@ -328,6 +332,7 @@ export function District() {
           <p>{d.brief}</p>
         </div>
       </div>
+      <TestLink id={d.id} />
       <ol className="ac-stack">
         {MISSIONS.filter((m) => m.sectionId === id).map((m) => {
           const all = m.aims.flatMap((a) => a.outcomes);

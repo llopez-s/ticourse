@@ -43,7 +43,7 @@ Por defecto no sale progreso del navegador; Perfil → Sincronización permite c
 | Preguntas de nivel | 60 | 60 | 0 | 0 | 15 + 55 opcionales |
 | Supuestos prácticos | 0 | 0 | 0 | 11 | — |
 
-**[ACTIC avanzado](docs/actic-avancat.md)** · 60 horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. La [matriz de cobertura](docs/actic-cobertura.md) detalla 70 indicadores y 208 resultados de aprendizaje. Incluye 41 archivos de práctica opcionales y 300 actividades de simulacro en un banco independiente (60 en A, 60 en B y 180 adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.
+**[ACTIC avanzado](docs/actic-avancat.md)** · 60 horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. También se puede convalidar una misión o un distrito enteros con una prueba y un 80 % de bloques demostrados, usar una segunda pregunta por bloque y sumar los aciertos de simulacros y retos. La [matriz de cobertura](docs/actic-cobertura.md) detalla 70 indicadores y 208 resultados de aprendizaje. Incluye 41 archivos de práctica opcionales y 300 actividades de simulacro en un banco independiente (60 en A, 60 en B y 180 adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.
 
 <!-- course-statistics:end -->
 

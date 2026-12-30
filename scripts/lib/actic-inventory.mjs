@@ -10,6 +10,7 @@ const symbols = [
   ['curriculum', 'MISSIONS, DISTRICTS, SYLLABUS'],
   ['diagnosis', 'DIAGNOSIS'],
   ['extendedDiagnosis', 'EXTENDED_DIAGNOSIS'],
+  ['secondChecks', 'SECOND_CHECKS'],
   ['support', 'SUPPORT'],
   ['cases', 'loadStations'],
   ['materials', 'materials, worksheet, resourceUrl'],
@@ -44,6 +45,7 @@ export async function inventory(data, write = false) {
     SYLLABUS,
     DIAGNOSIS,
     EXTENDED_DIAGNOSIS,
+    SECOND_CHECKS,
     SUPPORT,
     loadStations,
     materials,
@@ -78,7 +80,8 @@ export async function inventory(data, write = false) {
   const diagnostic = [...DIAGNOSIS, ...EXTENDED_DIAGNOSIS];
   assert.deepEqual([DIAGNOSIS.length, EXTENDED_DIAGNOSIS.length], [15, 55]);
   assert.deepEqual(diagnostic.map((t) => t.indicator).sort(), aims.map((a) => a.code).sort());
-  assert.equal(new Set([...diagnostic, ...bank].map((t) => t.prompt)).size, 370);
+  assert.deepEqual(SECOND_CHECKS.map((t) => t.indicator).sort(), aims.map((a) => a.code).sort());
+  assert.equal(new Set([...diagnostic, ...SECOND_CHECKS, ...bank].map((t) => t.prompt)).size, 440);
   const lines = [
     '# ACTIC avançat a Alertópolis',
     '',

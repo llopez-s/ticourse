@@ -1,5 +1,24 @@
 # Verificació local de l’ACTIC avançat
 
+## Proves de convalidació
+
+**30 de desembre de 2026** · Branca `feat/actic-proves-convalidacio` a partir de `a2648a7b`. Perfils de prova independents.
+
+| Cas | Resultat de la prova |
+| --- | --- |
+| Segona oportunitat | Després d’un error a la diagnosi s’obre una pregunta diferent. També s’hi arriba des de la missió. L’esborrany es conserva en recarregar i l’encert convalida el bloc. |
+| Prova de missió | A la missió 1.3, 4 de 5 blocs convaliden tota la missió i el pla passa a 57 h. No hi ha correcció ni pistes fins al final. El bloc fallat surt a la llibreta de repàs. |
+| Per sota del 80 % | A la missió 1.1, una resposta en blanc deixa la prova en 3 de 4. Els tres encerts queden convalidats i el segon intent només demana la pregunta pendent. |
+| Prova de districte | 8 de 10 blocs cobreixen les quatre missions del districte 5. Els cinc reptes continuen pendents. |
+| Repte i simulacre | Un repte correcte al primer intent convalida els seus cinc blocs. Al simulacre A, el bloc amb una activitat fallada no es convalida, ni tampoc cap bloc que només tingui un «cert o fals». |
+| XP i bancs reservats | Les proves de missió no sumen XP ni marquen lliçons com a fetes. No es descarrega cap banc de simulacre. |
+| Pantalles | Llista, presentació, pregunta i resultat a 360 i 1.366 px, i llista a 320 px, sense desbordament horitzontal. |
+| Versió anterior | Una còpia amb una prova superada es carrega a la compilació d’`a2648a7b` sense canvis. Aquella versió mostra 4 blocs convalidats perquè no coneix la regla del 80 %. En tornar a la versió nova se’n recuperen els 5. |
+
+Les 70 segones preguntes les ha respost un revisor automàtic sense veure la clau. Va coincidir en 69. La que no coincidia i una cinquantena de detalls de redacció es van corregir després, i aquestes correccions no han tingut una segona revisió a cegues. Cap persona no les ha revisat encara.
+
+La prova `node scripts/check-actic-validation.cjs $url <carpeta-dist-anterior>` comprova les vies noves. La carpeta és opcional i ha de contenir una compilació que ja inclogui l’ACTIC. `check-actic-exam.cjs` comprova la convalidació des del simulacre. Les regles dels llindars són a `src/lib/actic/validation.test.ts`.
+
 ## Convalidacions per bloc
 
 **28 de desembre de 2026** · Branca `feat/actic-convalidacions` a partir de `d4963936`. Les comprovacions locals utilitzen perfils de prova independents.
@@ -115,6 +134,7 @@ $url = 'http://127.0.0.1:4183/ticourse/'
 node scripts/check-actic-pilot.cjs $url
 node scripts/check-actic-journey.cjs $url
 node scripts/check-actic-credits.cjs $url
+node scripts/check-actic-validation.cjs $url
 node scripts/check-actic-course.cjs $url
 node scripts/check-actic-exam.cjs $url
 node scripts/check-actic-layout.cjs $url
@@ -151,7 +171,7 @@ S’han provat les dues modalitats. La generació utilitza una carpeta nova i de
 1. Abans de canviar de versió, desa la còpia JSON des del perfil i conserva el directori compilat anterior en una carpeta separada. Si hi ha un simulacre en curs, acaba’l al mateix navegador. El temporitzador manté l’hora límit encara que es tanqui la pàgina.
 2. Si falla la importació o la correcció, conserva la darrera còpia vàlida i el perfil actual. Atura l’actualització. Obre la versió anterior en un altre perfil o port i carrega-hi la còpia feta amb aquella versió.
 3. Per tornar a l’ACTIC, obre `#/recupera-actic` amb el navegador de destinació buit i importa la còpia nova. L’itinerari ACTIC guarda els intents i el treball detallat al navegador. El servei general només sincronitza camps compartits.
-4. Per reproduir la prova amb una compilació anterior ja conservada, utilitza `node scripts/check-actic-rollback.cjs $url <carpeta-dist-anterior>`. La prova treballa en perfils efímers, separats del navegador de l’alumne.
+4. Per reproduir la prova amb una compilació anterior ja conservada, utilitza `node scripts/check-actic-rollback.cjs $url <carpeta-dist-anterior>`. Cal una compilació anterior a l’ACTIC, com `7097636a`. La prova treballa en perfils efímers, separats del navegador de l’alumne.
 
 ## Límits i revisió amb alumnat
 
