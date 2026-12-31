@@ -1,5 +1,84 @@
 [
   {
+    "id": "remoto-arcedo",
+    "track": "opo",
+    "lessonId": "op2m3",
+    "title": "La VPN de quien teletrabaja",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "K9rWn__y1ww",
+    "poster": "videos/remoto-arcedo-poster.png",
+    "transcript": "videos/remoto-arcedo-transcript.txt",
+    "captions": "videos/remoto-arcedo-captions.vtt",
+    "durationSeconds": 507,
+    "verifiedAgainst": "videos/remoto-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Suena el teléfono",
+        "start": 0
+      },
+      {
+        "title": "Hasta la pasarela",
+        "start": 19
+      },
+      {
+        "title": "Quién se presenta primero",
+        "start": 65
+      },
+      {
+        "title": "El aviso del certificado",
+        "start": 124
+      },
+      {
+        "title": "En el hotel no contesta nadie",
+        "start": 163
+      },
+      {
+        "title": "La que sale del hotel",
+        "start": 237
+      },
+      {
+        "title": "El rodeo por la sede",
+        "start": 276
+      },
+      {
+        "title": "La sede se queda sin línea",
+        "start": 348
+      },
+      {
+        "title": "Conectado, pero ¿a qué?",
+        "start": 385
+      },
+      {
+        "title": "La aplicación nueva",
+        "start": 433
+      },
+      {
+        "title": "Se calla el teléfono",
+        "start": 470
+      }
+    ],
+    "production": {
+      "reviewed": "2026-12-31",
+      "project": "video/remoto-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "64286476383136753acdd01d439dbbf043df2eb1b66f51eb18975ee114f73b16",
+      "audioSourceHash": "3dc7d74cfe593f221d06484c7b10887bc43fc8face97a23197239a43ed8e22f3",
+      "renderedFiles": [
+        "remoto-arcedo.mp4"
+      ],
+      "renderedHash": "43eeb6466d4fd91b5a3ebfaef7540b62f0cac90ca8ace8d99bdbb83781ec987e",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/remoto-arcedo-poster.png": "c0645188ac53e39e9218c4be17f3b3421749aaf21cb5cfba276f8518040ad00a",
+        "videos/remoto-arcedo-transcript.txt": "6401238f32ebac4cb1cfa2026fdfb2870b36b0d70dfd36b14d6a77955a231fc3",
+        "videos/remoto-arcedo-captions.vtt": "0aeb47705f2bdb5c4b56e9d036aa8354b5b4bc092ceaaeb3cab76850862d2070"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "confianza-cero-arcedo",
     "track": "opo",
     "lessonId": "op2m3",

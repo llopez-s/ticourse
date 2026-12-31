@@ -1,0 +1,470 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.600
+Hoy empieza el teletrabajo
+en el Consorcio de Arcedo,
+
+00:00:03.600 --> 00:00:07.200
+y en Informática no
+para de sonar el teléfono.
+
+00:00:07.200 --> 00:00:09.567
+La primera llamada llega desde un hotel.
+
+00:00:09.867 --> 00:00:12.833
+Las dudas son sobre la VPN.
+
+00:00:12.833 --> 00:00:16.100
+Para contestarlas hay
+que saber hasta dónde protege,
+
+00:00:16.100 --> 00:00:18.633
+con qué se construye y qué tráfico lleva.
+
+00:00:19.833 --> 00:00:25.200
+Desde casa, el portátil sale a Internet
+por una red que el Consorcio no controla.
+
+00:00:25.200 --> 00:00:28.667
+Por eso, antes de trabajar,
+levanta una VPN.
+
+00:00:28.967 --> 00:00:31.933
+Es un túnel cifrado entre dos puntos.
+
+00:00:31.933 --> 00:00:33.767
+Uno es el portátil.
+
+00:00:33.767 --> 00:00:38.133
+El otro es la pasarela, el equipo
+de la sede que recibe esas conexiones.
+
+00:00:38.433 --> 00:00:41.833
+Si alguien espía la wifi de una cafetería,
+
+00:00:41.833 --> 00:00:45.433
+verá que hay un túnel,
+pero no lo que lleva dentro.
+
+00:00:45.733 --> 00:00:49.400
+Ahora bien, el túnel
+se acaba en la pasarela.
+
+00:00:49.400 --> 00:00:53.700
+De ahí a los servidores,
+esta VPN ya no protege nada.
+
+00:00:53.700 --> 00:00:59.000
+Si una aplicación interna no cifra por su
+cuenta, en ese último tramo se puede leer.
+
+00:00:59.300 --> 00:01:04.300
+Así que no le digas a nadie que con la VPN
+va todo cifrado hasta el final.
+
+00:01:05.500 --> 00:01:09.500
+Entre dos oficinas, un túnel
+así lo levantan dos equipos.
+
+00:01:09.500 --> 00:01:13.533
+Aquí hay una persona,
+y la pasarela tiene que saber quién es.
+
+00:01:13.833 --> 00:01:16.333
+Pero primero se presenta la pasarela.
+
+00:01:16.333 --> 00:01:19.900
+Enseña su certificado,
+que es como un carné digital,
+
+00:01:19.900 --> 00:01:22.733
+y el portátil comprueba
+que es la del Consorcio.
+
+00:01:23.033 --> 00:01:27.700
+Después, la persona da
+su contraseña y su segundo factor.
+
+00:01:27.700 --> 00:01:33.267
+La pasarela se los pasa a un servidor del
+CPD, que los comprueba y contesta sí o no.
+
+00:01:33.567 --> 00:01:36.867
+Ese diálogo con la persona se llama EAP.
+
+00:01:36.867 --> 00:01:39.233
+Entre dos oficinas no hace falta,
+
+00:01:39.233 --> 00:01:42.500
+porque allí no hay nadie
+a quien pedirle la contraseña.
+
+00:01:42.667 --> 00:01:45.167
+El segundo factor no es opcional.
+
+00:01:45.167 --> 00:01:48.833
+Si entras desde una red
+que la organización no controla,
+
+00:01:48.833 --> 00:01:51.433
+el Esquema Nacional de Seguridad lo pide.
+
+00:01:51.433 --> 00:01:55.100
+Y lo pide ya en el nivel bajo,
+el menos exigente.
+
+00:01:55.400 --> 00:01:58.767
+Con el sí, la pasarela le da
+al portátil una dirección
+
+00:01:58.767 --> 00:02:02.433
+interna y le dice
+a qué servidores DNS preguntar.
+
+00:02:02.433 --> 00:02:03.833
+Ya está conectado.
+
+00:02:05.033 --> 00:02:07.833
+Llaman desde la wifi de una estación.
+
+00:02:07.833 --> 00:02:11.600
+Al conectar la VPN, el portátil
+avisa de que no puede comprobar
+
+00:02:11.600 --> 00:02:14.933
+el certificado de la pasarela.
+¿Qué le dices?
+
+00:02:20.200 --> 00:02:23.833
+Que no siga y que no dé su contraseña.
+
+00:02:23.833 --> 00:02:28.267
+Podría estar hablando con un equipo
+que se hace pasar por la pasarela.
+
+00:02:28.667 --> 00:02:34.800
+Si acepta, el túnel irá cifrado, sí,
+pero quizá hasta el equipo de un atacante.
+
+00:02:34.800 --> 00:02:38.833
+Mientras tanto, mira tú si
+el certificado ha caducado.
+
+00:02:38.833 --> 00:02:41.767
+Si el aviso les sale a todos,
+empieza por ahí.
+
+00:02:44.267 --> 00:02:46.600
+Volvamos a la llamada del hotel.
+
+00:02:46.600 --> 00:02:51.167
+El portátil envía el primer mensaje,
+y no le contesta nadie.
+
+00:02:51.167 --> 00:02:54.000
+Con los datos del móvil,
+conecta a la primera.
+
+00:02:54.300 --> 00:02:59.467
+Si no hay ni respuesta, la contraseña
+todavía no ha entrado en juego.
+
+00:02:59.467 --> 00:03:01.700
+La pista está en la red del hotel.
+
+00:03:02.000 --> 00:03:07.633
+La VPN del Consorcio usa IPsec,
+como los túneles de las oficinas.
+
+00:03:07.633 --> 00:03:12.800
+Va por UDP, una de las dos formas más
+comunes de enviar datos por Internet.
+
+00:03:12.800 --> 00:03:14.767
+La otra es TCP.
+
+00:03:14.767 --> 00:03:18.833
+Hay redes que bloquean todo el UDP,
+y el primer mensaje no pasa.
+
+00:03:19.133 --> 00:03:22.167
+Por ahora, que use los datos del móvil.
+
+00:03:22.167 --> 00:03:28.067
+IPsec también puede ir por TCP, pero una
+guía técnica lo deja como último recurso.
+
+00:03:28.067 --> 00:03:31.167
+Y el Consorcio tendría
+que abrir un puerto nuevo.
+
+00:03:31.467 --> 00:03:34.533
+No todas las VPN son de IPsec.
+
+00:03:34.533 --> 00:03:39.300
+Otras usan TLS, como las webs
+seguras, y van por TCP.
+
+00:03:39.300 --> 00:03:43.000
+TLS tiene además una versión
+pensada para UDP.
+
+00:03:43.000 --> 00:03:45.267
+El puerto lo elige cada fabricante.
+
+00:03:45.567 --> 00:03:49.933
+La tabla acaba con otra VPN,
+que también va por UDP.
+
+00:03:49.933 --> 00:03:55.400
+Con las demás, los dos extremos acuerdan
+cómo cifrar, como quien come a la carta.
+
+00:03:55.400 --> 00:03:56.967
+Esta es un menú cerrado.
+
+00:03:58.167 --> 00:04:02.467
+Otra organización tiene gente en hoteles
+que bloquean todo el UDP y dejan
+
+00:04:02.467 --> 00:04:04.233
+salir el TCP.
+
+00:04:04.233 --> 00:04:07.167
+No quiere depender del móvil.
+
+00:04:07.167 --> 00:04:09.767
+¿Qué VPN podría conectar desde allí?
+
+00:04:15.033 --> 00:04:18.900
+La tercera, la que usa TLS sobre TCP.
+
+00:04:18.900 --> 00:04:21.633
+Es la única de las cuatro
+que no necesita UDP.
+
+00:04:22.033 --> 00:04:28.033
+La segunda opción también es TLS, pero
+en su versión para UDP, así que no sale.
+
+00:04:28.033 --> 00:04:31.733
+Si alguien conecta desde
+casa y no desde otro sitio,
+
+00:04:31.733 --> 00:04:34.100
+pregunta primero qué deja salir esa red.
+
+00:04:36.600 --> 00:04:38.200
+Siguiente llamada.
+
+00:04:38.200 --> 00:04:41.933
+Una web de fuera va más lenta
+con la VPN que sin ella.
+
+00:04:41.933 --> 00:04:43.467
+Tiene explicación.
+
+00:04:43.467 --> 00:04:48.300
+El Consorcio usa túnel completo, así
+que todo lo del portátil pasa por la sede.
+
+00:04:48.600 --> 00:04:53.467
+La página llega a la sede,
+y de allí sale otra vez hacia la casa.
+
+00:04:53.467 --> 00:04:56.367
+Cruza dos veces la misma
+línea de Internet.
+
+00:04:56.667 --> 00:04:58.833
+¿Y para qué ese rodeo?
+
+00:04:58.833 --> 00:05:02.933
+Para que, desde casa, haya los mismos
+controles que en la oficina.
+
+00:05:03.233 --> 00:05:06.100
+La otra opción es el túnel dividido.
+
+00:05:06.100 --> 00:05:11.800
+Por la VPN va solo lo de la organización,
+y el resto sale directo desde casa.
+
+00:05:12.100 --> 00:05:17.133
+La sede se quita tráfico de encima,
+pero deja de ver esa parte.
+
+00:05:17.133 --> 00:05:22.567
+Y si alguien se cuela en el portátil desde
+Internet, tiene al lado la red interna.
+
+00:05:22.867 --> 00:05:24.500
+¿Y cuál es mejor?
+
+00:05:24.500 --> 00:05:26.767
+Las guías técnicas no coinciden.
+
+00:05:26.767 --> 00:05:30.033
+La de VPN desaconseja
+con fuerza el dividido.
+
+00:05:30.033 --> 00:05:33.900
+La de teletrabajo pide plantearse
+quitarlo en redes poco fiables,
+
+00:05:33.900 --> 00:05:35.333
+como una wifi pública.
+
+00:05:35.633 --> 00:05:40.700
+La de confianza cero, que tiene
+su propio vídeo, va por otro lado.
+
+00:05:40.700 --> 00:05:44.433
+Prefiere que llegues a lo que usas
+sin pasar por la sede.
+
+00:05:44.433 --> 00:05:47.700
+Si te preguntan, di de qué guía hablas.
+
+00:05:48.900 --> 00:05:51.833
+Se corta la línea de Internet de la sede.
+
+00:05:51.833 --> 00:05:57.233
+Una compañera sigue en casa con el túnel
+completo, y su línea va perfecta.
+
+00:05:57.233 --> 00:05:58.800
+¿Qué deja de funcionarle?
+
+00:06:04.067 --> 00:06:07.267
+Las aplicaciones y también las webs.
+
+00:06:07.267 --> 00:06:10.967
+Todo pasaba por la sede,
+y la sede se ha quedado sin línea.
+
+00:06:11.367 --> 00:06:15.200
+Con túnel dividido,
+las webs seguirían funcionando.
+
+00:06:15.200 --> 00:06:17.767
+Aquí no salen directas desde casa.
+
+00:06:17.767 --> 00:06:19.867
+Si llaman diez personas a la vez,
+
+00:06:19.867 --> 00:06:23.167
+cada una en su casa,
+empieza por la línea de la sede.
+
+00:06:25.667 --> 00:06:27.633
+La última duda del día.
+
+00:06:27.633 --> 00:06:32.300
+Hay quien piensa que, una vez conectado,
+ya puede llegar a cualquier servidor.
+
+00:06:32.600 --> 00:06:35.133
+El Consorcio no lo quiere así.
+
+00:06:35.133 --> 00:06:37.600
+La VPN del personal tiene sus propias
+
+00:06:37.600 --> 00:06:42.433
+direcciones. Desde ellas se llega a los
+expedientes, al registro y a los servicios
+
+00:06:42.433 --> 00:06:44.167
+que necesitan para funcionar.
+
+00:06:44.333 --> 00:06:48.800
+A la red de gestión, desde
+la que se configuran los equipos, nunca.
+
+00:06:48.800 --> 00:06:51.833
+Y las cuentas de administración
+no entran por aquí.
+
+00:06:51.833 --> 00:06:53.500
+Tienen otra VPN.
+
+00:06:53.800 --> 00:06:58.367
+Parece mucho recorte,
+hasta que un portátil cae en malas manos.
+
+00:06:58.367 --> 00:07:01.733
+Cuantos menos sitios alcance,
+menos daño puede hacer.
+
+00:07:02.033 --> 00:07:04.967
+Y para ti es un orden de búsqueda.
+
+00:07:04.967 --> 00:07:07.767
+Primero, si la pasarela responde.
+
+00:07:07.767 --> 00:07:10.433
+Luego, si identifica a la persona.
+
+00:07:10.433 --> 00:07:13.167
+Y al final,
+si los filtros la dejan llegar.
+
+00:07:14.367 --> 00:07:18.667
+Estrenáis una aplicación interna,
+y en la sede abre bien.
+
+00:07:18.667 --> 00:07:23.400
+Por la VPN no la abre nadie,
+aunque todo lo demás les funciona.
+
+00:07:23.400 --> 00:07:24.800
+¿Qué miras primero?
+
+00:07:29.933 --> 00:07:32.433
+Los filtros de la VPN.
+
+00:07:32.433 --> 00:07:36.933
+La aplicación es nueva, y quizá
+nadie la ha añadido a lo permitido.
+
+00:07:37.333 --> 00:07:43.400
+Reiniciar el servidor es una reacción muy
+habitual, pero en la sede ya abre bien.
+
+00:07:43.400 --> 00:07:48.333
+Cuando se estrene un servicio, pregunta
+antes si también se va a usar desde casa.
+
+00:07:50.533 --> 00:07:54.000
+Se acaba el día, y el teléfono se calla.
+
+00:07:54.000 --> 00:07:58.600
+La pasarela se presenta antes que tú,
+y en ella termina el cifrado.
+
+00:07:58.900 --> 00:08:03.633
+Si una red bloquea UDP,
+la mayoría de estas VPN no arranca.
+
+00:08:03.633 --> 00:08:08.067
+Y con túnel completo,
+hasta las webs dependen de la sede.
+
+00:08:08.367 --> 00:08:13.167
+Y si alguien conecta pero no llega
+a una aplicación, mira los filtros.
+
+00:08:13.467 --> 00:08:15.600
+Queda la petición más delicada,
+
+00:08:15.600 --> 00:08:19.300
+administrar un servidor desde
+fuera sin dejarlo expuesto.
+
+00:08:19.300 --> 00:08:22.033
+Eso está en el vídeo de la confianza cero.
+
+00:08:22.033 --> 00:08:26.000
+Para practicar con lo de hoy,
+tienes el cuestionario de la lección.
+

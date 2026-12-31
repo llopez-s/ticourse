@@ -2625,11 +2625,62 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "remoto-arcedo",
     "track": "opo",
     "lessonId": "op2m3",
-    "title": "VPN para teletrabajar",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/remoto-arcedo/video.json",
-    "chapters": []
+    "title": "La VPN de quien teletrabaja",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "K9rWn__y1ww",
+    "poster": "videos/remoto-arcedo-poster.png",
+    "transcript": "videos/remoto-arcedo-transcript.txt",
+    "captions": "videos/remoto-arcedo-captions.vtt",
+    "durationSeconds": 507,
+    "verifiedAgainst": "videos/remoto-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Suena el teléfono",
+        "start": 0
+      },
+      {
+        "title": "Hasta la pasarela",
+        "start": 19
+      },
+      {
+        "title": "Quién se presenta primero",
+        "start": 65
+      },
+      {
+        "title": "El aviso del certificado",
+        "start": 124
+      },
+      {
+        "title": "En el hotel no contesta nadie",
+        "start": 163
+      },
+      {
+        "title": "La que sale del hotel",
+        "start": 237
+      },
+      {
+        "title": "El rodeo por la sede",
+        "start": 276
+      },
+      {
+        "title": "La sede se queda sin línea",
+        "start": 348
+      },
+      {
+        "title": "Conectado, pero ¿a qué?",
+        "start": 385
+      },
+      {
+        "title": "La aplicación nueva",
+        "start": 433
+      },
+      {
+        "title": "Se calla el teléfono",
+        "start": 470
+      }
+    ]
   },
   {
     "id": "responsables-arcedo",

@@ -1,0 +1,108 @@
+La VPN de quien teletrabaja
+Alertópolis · Redes y ENS · Infraestructuras de comunicaciones
+Consorcio Provincial de Arcedo: caso de ejemplo, con datos ficticios
+Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Suena el teléfono
+
+Hoy empieza el teletrabajo en el Consorcio de Arcedo, y en Informática no para de sonar el teléfono. La primera llamada llega desde un hotel.
+Las dudas son sobre la VPN. Para contestarlas hay que saber hasta dónde protege, con qué se construye y qué tráfico lleva.
+
+00:00:19  Hasta la pasarela
+
+Desde casa, el portátil sale a Internet por una red que el Consorcio no controla. Por eso, antes de trabajar, levanta una VPN.
+Es un túnel cifrado entre dos puntos. Uno es el portátil. El otro es la pasarela, el equipo de la sede que recibe esas conexiones.
+Si alguien espía la wifi de una cafetería, verá que hay un túnel, pero no lo que lleva dentro.
+Ahora bien, el túnel se acaba en la pasarela. De ahí a los servidores, esta VPN ya no protege nada. Si una aplicación interna no cifra por su cuenta, en ese último tramo se puede leer.
+Así que no le digas a nadie que con la VPN va todo cifrado hasta el final.
+
+00:01:05  Quién se presenta primero
+
+Entre dos oficinas, un túnel así lo levantan dos equipos. Aquí hay una persona, y la pasarela tiene que saber quién es.
+Pero primero se presenta la pasarela. Enseña su certificado, que es como un carné digital, y el portátil comprueba que es la del Consorcio.
+Después, la persona da su contraseña y su segundo factor. La pasarela se los pasa a un servidor del CPD, que los comprueba y contesta sí o no.
+Ese diálogo con la persona se llama EAP. Entre dos oficinas no hace falta, porque allí no hay nadie a quien pedirle la contraseña.
+El segundo factor no es opcional. Si entras desde una red que la organización no controla, el Esquema Nacional de Seguridad lo pide. Y lo pide ya en el nivel bajo, el menos exigente.
+Con el sí, la pasarela le da al portátil una dirección interna y le dice a qué servidores DNS preguntar. Ya está conectado.
+
+00:02:04  El aviso del certificado
+
+Llaman desde la wifi de una estación. Al conectar la VPN, el portátil avisa de que no puede comprobar el certificado de la pasarela. ¿Qué le dices?
+
+  A. Que acepte el aviso: el túnel irá cifrado igual
+  B. Que no siga ni dé su contraseña, y que lo vais a revisar
+  C. Que cambie su contraseña y vuelva a intentarlo
+  D. Que quite el segundo factor hasta que llegue a casa
+
+Que no siga y que no dé su contraseña. Podría estar hablando con un equipo que se hace pasar por la pasarela.
+Si acepta, el túnel irá cifrado, sí, pero quizá hasta el equipo de un atacante. Mientras tanto, mira tú si el certificado ha caducado. Si el aviso les sale a todos, empieza por ahí.
+
+00:02:43  En el hotel no contesta nadie
+
+Volvamos a la llamada del hotel. El portátil envía el primer mensaje, y no le contesta nadie. Con los datos del móvil, conecta a la primera.
+Si no hay ni respuesta, la contraseña todavía no ha entrado en juego. La pista está en la red del hotel.
+La VPN del Consorcio usa IPsec, como los túneles de las oficinas. Va por UDP, una de las dos formas más comunes de enviar datos por Internet. La otra es TCP. Hay redes que bloquean todo el UDP, y el primer mensaje no pasa.
+Por ahora, que use los datos del móvil. IPsec también puede ir por TCP, pero una guía técnica lo deja como último recurso. Y el Consorcio tendría que abrir un puerto nuevo.
+No todas las VPN son de IPsec. Otras usan TLS, como las webs seguras, y van por TCP. TLS tiene además una versión pensada para UDP. El puerto lo elige cada fabricante.
+La tabla acaba con otra VPN, que también va por UDP. Con las demás, los dos extremos acuerdan cómo cifrar, como quien come a la carta. Esta es un menú cerrado.
+
+00:03:57  La que sale del hotel
+
+Otra organización tiene gente en hoteles que bloquean todo el UDP y dejan salir el TCP. No quiere depender del móvil. ¿Qué VPN podría conectar desde allí?
+
+  A. Una de IPsec por UDP 4500
+  B. Una basada en DTLS
+  C. Una basada en TLS sobre TCP
+  D. Una de WireGuard
+
+La tercera, la que usa TLS sobre TCP. Es la única de las cuatro que no necesita UDP.
+La segunda opción también es TLS, pero en su versión para UDP, así que no sale. Si alguien conecta desde casa y no desde otro sitio, pregunta primero qué deja salir esa red.
+
+00:04:36  El rodeo por la sede
+
+Siguiente llamada. Una web de fuera va más lenta con la VPN que sin ella. Tiene explicación. El Consorcio usa túnel completo, así que todo lo del portátil pasa por la sede.
+La página llega a la sede, y de allí sale otra vez hacia la casa. Cruza dos veces la misma línea de Internet.
+¿Y para qué ese rodeo? Para que, desde casa, haya los mismos controles que en la oficina.
+La otra opción es el túnel dividido. Por la VPN va solo lo de la organización, y el resto sale directo desde casa.
+La sede se quita tráfico de encima, pero deja de ver esa parte. Y si alguien se cuela en el portátil desde Internet, tiene al lado la red interna.
+¿Y cuál es mejor? Las guías técnicas no coinciden. La de VPN desaconseja con fuerza el dividido. La de teletrabajo pide plantearse quitarlo en redes poco fiables, como una wifi pública.
+La de confianza cero, que tiene su propio vídeo, va por otro lado. Prefiere que llegues a lo que usas sin pasar por la sede. Si te preguntan, di de qué guía hablas.
+
+00:05:48  La sede se queda sin línea
+
+Se corta la línea de Internet de la sede. Una compañera sigue en casa con el túnel completo, y su línea va perfecta. ¿Qué deja de funcionarle?
+
+  A. Las aplicaciones internas; las webs siguen por su línea
+  B. Nada: el túnel ya estaba levantado antes del corte
+  C. Las aplicaciones internas y también las webs
+  D. Solo las webs, porque pasan por el proxy
+
+Las aplicaciones y también las webs. Todo pasaba por la sede, y la sede se ha quedado sin línea.
+Con túnel dividido, las webs seguirían funcionando. Aquí no salen directas desde casa. Si llaman diez personas a la vez, cada una en su casa, empieza por la línea de la sede.
+
+00:06:25  Conectado, pero ¿a qué?
+
+La última duda del día. Hay quien piensa que, una vez conectado, ya puede llegar a cualquier servidor.
+El Consorcio no lo quiere así. La VPN del personal tiene sus propias direcciones. Desde ellas se llega a los expedientes, al registro y a los servicios que necesitan para funcionar.
+A la red de gestión, desde la que se configuran los equipos, nunca. Y las cuentas de administración no entran por aquí. Tienen otra VPN.
+Parece mucho recorte, hasta que un portátil cae en malas manos. Cuantos menos sitios alcance, menos daño puede hacer.
+Y para ti es un orden de búsqueda. Primero, si la pasarela responde. Luego, si identifica a la persona. Y al final, si los filtros la dejan llegar.
+
+00:07:13  La aplicación nueva
+
+Estrenáis una aplicación interna, y en la sede abre bien. Por la VPN no la abre nadie, aunque todo lo demás les funciona. ¿Qué miras primero?
+
+  A. Si la red de cada casa bloquea el UDP
+  B. Si los filtros de la VPN dejan llegar a esa aplicación
+  C. Si hay que reiniciar el servidor de la aplicación
+  D. Si a esas personas les falla el segundo factor
+
+Los filtros de la VPN. La aplicación es nueva, y quizá nadie la ha añadido a lo permitido.
+Reiniciar el servidor es una reacción muy habitual, pero en la sede ya abre bien. Cuando se estrene un servicio, pregunta antes si también se va a usar desde casa.
+
+00:07:50  Se calla el teléfono
+
+Se acaba el día, y el teléfono se calla. La pasarela se presenta antes que tú, y en ella termina el cifrado.
+Si una red bloquea UDP, la mayoría de estas VPN no arranca. Y con túnel completo, hasta las webs dependen de la sede.
+Y si alguien conecta pero no llega a una aplicación, mira los filtros.
+Queda la petición más delicada, administrar un servidor desde fuera sin dejarlo expuesto. Eso está en el vídeo de la confianza cero. Para practicar con lo de hoy, tienes el cuestionario de la lección.
