@@ -94,4 +94,6 @@ test('the opo track (Redes y ENS): a block of the track on the card, its own bad
   assert.throws(() => checkManifest({ ...manifest, lesson: 'tema3' }, 'video.json', 'x'), /lesson/);
   for (const renderer of ['cycles', 'eevee']) assert.doesNotThrow(() => checkManifest({ ...manifest, renderer }, 'video.json', 'x'));
   assert.throws(() => checkManifest({ ...manifest, renderer: 'workbench' }, 'video.json', 'x'), /renderer/);
+  assert.doesNotThrow(() => checkManifest({ ...manifest, narrator: 'locutor' }, 'video.json', 'x'));
+  assert.throws(() => checkManifest({ ...manifest, narrator: 'Otra voz' }, 'video.json', 'x'), /narrator/);
 });

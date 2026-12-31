@@ -18,6 +18,5 @@ export function studioTools(engine, root) {
     ffprobe: tool('ffprobe', findFfmpeg(root, process.platform, nodeFs)?.ffprobe || 'ffprobe'),
     models: process.env.QWEN_MODELS || (local.models ? resolve(base, local.models) : join(base, 'modelos')),
     asr: process.env.WHISPER_MODEL || (local.asr ? resolve(base, local.asr) : join(base, 'whisper-small')),
-    profile: join(engine, 'voices/qwc-norte-plaza'),
   };
 }

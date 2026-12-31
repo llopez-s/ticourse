@@ -1,4 +1,4 @@
-"""One intonation example per take. Norte's identity always comes from the original reference.
+"""One intonation example per take. The voice's identity always comes from the original reference.
 
 Kept apart from norte.py and voice.py on purpose: their fingerprints are part of the keys of every
 delivered take, recognition and timbre check, so a single changed byte there would invalidate them all.
@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 import voice
 from cache import HERE, Cache, atomic, key, load, require
+from voces import NORTE, voice_id, voice_name
 
 EMOTIONS = load(HERE / "emociones.json")
 NEUTRAL = "neutra"
@@ -104,13 +105,13 @@ def groups(rows, size):
 
 
 def synthesize(job):
-    """voice.synthesize, untouched, unless a take declares an emotion.
+    """voice.synthesize, untouched, for Norte without emotions: it signs every take as Norte.
 
     With emotions, neutral takes keep the keys they would have in voice.synthesize, and takes of any
     emotion share one actor and its batches. An emotional key depends on the content of its example,
     not on the emotion's name nor on this file.
     """
-    if not any(emotion(row) for row in job.takes):
+    if voice_id(job) == NORTE and not any(emotion(row) for row in job.takes):
         return voice.synthesize(job)
     check_examples(job)
     models = Path(job.tools["models"])
@@ -166,7 +167,7 @@ def synthesize(job):
             "code": codes[uid].key,
             "wav": str(waves[uid].file),
             "modelo": "Qwen3-TTS Base 1.7B",
-            "voice": "qwc-norte-plaza",
+            "voice": voice_id(job),
             "lang": "es-ES",
             "temperature": 0.77,
             "sub": 0.84,
@@ -213,7 +214,7 @@ def generate(job, base, models, pending, codes, contexts, signatures, table, thr
         ids = [row["id"] for row in group]
         moods = [emotion(row) or NEUTRAL for row in group]
         expected = max(1, max(len(row["spoken"]) for row in group) * 0.82)
-        print("  Norte ·", ", ".join(f"{a} ({b})" for a, b in zip(ids, moods)), "·", threads, "hilos")
+        print(f"  {voice_name(job)} ·", ", ".join(f"{a} ({b})" for a, b in zip(ids, moods)), "·", threads, "hilos")
 
         def report(frame):
             job.emergency_checkpoint()

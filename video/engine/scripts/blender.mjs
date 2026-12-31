@@ -11,6 +11,7 @@ import { progressSummary } from './lib/studio-status.mjs';
 import { detour, parsePhase, pausedMessage, resumed } from './lib/studio-resume.mjs';
 import { directionSheet } from './lib/studio-plan.mjs';
 import { studioTools } from './lib/studio-tools.mjs';
+import { voiceFolder, voiceFor } from './lib/studio-voice.mjs';
 import { checkDestination, partialDestination, plan, preflight, read, safe } from './lib/studio.mjs';
 
 const engine = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -217,6 +218,7 @@ async function main() {
   try {
     const acquired = performance.now();
     const manifest = readManifest(slug);
+    tools.profile = voiceFolder(engine, voiceFor(manifest));
     const stored = existsSync(job) ? read(job) : undefined;
     if (!['validar', 'doctor'].includes(phase) && !resume && existsSync(pause)) throw Error(pausedMessage(stored, phase));
     const origin = !['doctor', 'validar'].includes(phase) ? preflight(root, slug, { replacing: opt.rehacer }) : undefined;
@@ -262,7 +264,7 @@ async function main() {
     request.notice = trackNotice(manifest.track, manifest.profile, manifest.simulationLabel);
     if (phase === 'validar') return console.log(JSON.stringify(request, null, 2));
     if (!['doctor', 'preparar', 'maquetas', 'pases', 'comparar'].includes(args.phase)) {
-      const verify = spawnSync(process.execPath, [join(engine, 'scripts/qa-blender.mjs'), '--norte', tools.profile], {
+      const verify = spawnSync(process.execPath, [join(engine, 'scripts/qa-blender.mjs'), '--voz', tools.profile], {
         encoding: 'utf8',
         windowsHide: true,
       });

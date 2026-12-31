@@ -4,6 +4,7 @@ import html
 import secrets
 from pathlib import Path
 from cache import atomic, key, load, publish, require, sha
+from voces import voice_id
 
 
 def match_level(source, output, target=-18.0):
@@ -14,7 +15,7 @@ def match_level(source, output, target=-18.0):
     samples, sr = sf.read(source)
     require(
         sr == 24000 and samples.ndim == 1 and len(samples) >= sr * 0.4,
-        "Se espera una toma mono de Norte a 24 kHz",
+        "Se espera una toma mono de la voz a 24 kHz",
     )
     meter = pyln.Meter(sr)
     before = meter.integrated_loudness(samples)
@@ -53,8 +54,8 @@ def playlist(job, waves):
         if origin:
             old = other.get(uid)
             require(
-                old and old["display"] == row["display"] and old.get("voice") == "qwc-norte-plaza",
-                "La versión anterior debe ser la misma frase con Norte · " + uid,
+                old and old["display"] == row["display"] and old.get("voice") == voice_id(job),
+                "La versión anterior debe ser la misma frase con la misma voz · " + uid,
             )
             src = Path(old["wav"])
             require(
@@ -127,7 +128,7 @@ def playlist(job, waves):
     small,label{color:#60edf8}article{padding:1.4rem 0;border-top:1px solid #33506a;margin-top:1.5rem}
     audio{max-width:92%;vertical-align:middle}label{display:inline-block;margin:.35rem 1rem .35rem 0}
     summary{color:#ffc467;cursor:pointer;font-size:1rem}details{margin-top:1rem}</style>
-    <h1>Escucha de Norte</h1><p>Compara cifras, siglas, pausas, respiraciones y finales de frase. Las tomas
+    <h1>Escucha de la voz</h1><p>Compara cifras, siglas, pausas, respiraciones y finales de frase. Las tomas
     conservan el ritmo original. Solo se ha ajustado la ganancia.</p>"""
         + "".join(cards)
         + """<script>document.addEventListener('play',e=>{for(const a of document.querySelectorAll('audio'))

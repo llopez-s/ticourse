@@ -4,6 +4,7 @@ import { join, relative, sep } from 'node:path';
 import { checkDestination, read, safe } from './studio.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
 import { varietyFigures, varietyWarnings } from './studio-plan.mjs';
+import { voiceName } from './studio-voice.mjs';
 
 const plain = (value) =>
   String(value ?? 'pendiente')
@@ -150,7 +151,7 @@ export function fillSheet({ template, control, review, script, takes, diction, s
     'Fecha de revisión, responsable y SHA-256 del MP4':
       day + ' UTC · prueba automática · ' + m.renderedHash + ' · Anotar responsable y fecha de revisión humana.',
     'Versión de Blender, CPU o GPU, hilos y lote de voz':
-      control.evidence.blender + ' · CPU · Norte, ' + voice.threads + ' hilos, límite de lote ' + voice.batchLimit + '.',
+      control.evidence.blender + ' · CPU · ' + voiceName(m.voice) + ', ' + voice.threads + ' hilos, límite de lote ' + voice.batchLimit + '.',
     'Trabajo en frío, en caliente, espera por memoria y cola':
       'Ejecución ' +
       run +

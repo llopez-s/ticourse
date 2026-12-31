@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { adversaryConfig, adversaryVoiceErrors } from './adversary.mjs';
 import { checkScene, checkMix, checkTake, episodeVariety, NEUTRAL, varietyWarnings } from './studio-plan.mjs';
+import { voiceFor } from './studio-voice.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
 
 export const read = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -322,8 +323,13 @@ export function plan({ manifest, sources, script, design, scope, scene, take }) 
     adversaryVoice = adversaryConfig(narration.adversaryVoice);
   }
   const ids = scenes.flatMap((s) => s.takes.map((t) => t.id));
+  const voice = voiceFor(manifest);
   for (const [id, cfg] of Object.entries(design.takes ?? {})) {
     checkTake(id, cfg, rows.get(id)?.parsed?.display);
+    check(
+      [undefined, NEUTRAL, ...voice.emotions].includes(cfg.emocion),
+      `${voice.name} no tiene ejemplo de ${cfg.emocion} · ${id}. Tiene ${voice.emotions.join(', ')}. Para el resto deja su lectura de siempre`
+    );
     check(
       !own(cfg, 'tempo') || (Number.isFinite(cfg.tempo) && cfg.tempo >= 0.858 && cfg.tempo <= 1),
       'Tempo no válido · ' + id

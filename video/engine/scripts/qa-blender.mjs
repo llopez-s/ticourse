@@ -3,17 +3,18 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, createReadStream, openSync, readFileSync, readSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { acquireHeavyLock } from './lib/heavy-lock.mjs';
 import { findFfmpeg, nodeFs } from './lib/produce.mjs';
 import { safe, selectSources } from './lib/studio.mjs';
 import { profileFor } from './lib/profiles.mjs';
+import { VOICES } from './lib/studio-voice.mjs';
 import {
   checkCaptions, checkDecode, checkFastStart, checkMedia, checkSync, checkTimeline, checkTranscript, requireQuality,
 } from './lib/blender-quality.mjs';
 
-const usage = 'node video/engine/scripts/qa-blender.mjs --norte <carpeta del perfil> | --video <slug> [--guion | --studio piloto|episodio [--design plan.json] [--ensayo nombre]]';
+const usage = 'node video/engine/scripts/qa-blender.mjs --voz <carpeta del perfil> | --video <slug> [--guion | --studio piloto|episodio [--design plan.json] [--ensayo nombre]]';
 const text = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const json = file => JSON.parse(text(file));
 
@@ -24,16 +25,16 @@ async function digest(file) {
 }
 
 // Pin the designed voice itself, independently of whatever profile the operator supplies.
-async function checkNorte(folder) {
+async function checkVoice(folder) {
+  const id = basename(resolve(folder));
+  const voice = Object.values(VOICES.voices).find((v) => v.id === id);
+  requireQuality(voice, 'Voz sin registrar en studio/voces.json: ' + id);
   const profile = json(join(folder, 'perfil.json'));
-  const phrase = '¿Os habéis fijado en el reloj de la plaza? Son las cinco y diez.';
-  requireQuality(profile.id === 'qwc-norte-plaza' && profile.vozSintetica === true && profile.idioma === 'es-ES'
-    && profile.transcripcion === phrase && text(join(folder, 'referencia.txt')).trim() === phrase,
-  'El perfil o la transcripción no corresponden a Norte');
-  for (const [file, hash] of [
-    ['referencia.wav', 'e561939b1b03787f4fc593828120a87c588b9166f4e4a753d885562da6be744c'],
-    ['referencia.npy', '1da5255ab7902bc175fcba9004f05bdb23d06776f7565419dc28e53a500ed0bf'],
-  ]) requireQuality(await digest(join(folder, file)) === hash, 'Referencia de Norte distinta: ' + file);
+  requireQuality(profile.id === id && profile.vozSintetica === true && profile.idioma === 'es-ES'
+    && profile.transcripcion === voice.phrase && text(join(folder, 'referencia.txt')).trim() === voice.phrase,
+  'El perfil o la transcripción no corresponden a ' + voice.name);
+  for (const [file, hash] of Object.entries(voice.sha256))
+    requireQuality(await digest(join(folder, file)) === hash, 'Referencia de ' + voice.name + ' distinta: ' + file);
   return { id: profile.id, idioma: profile.idioma, referencia: 'WAV, transcripción y códigos verificados' };
 }
 
@@ -154,18 +155,18 @@ async function checkVideo(slug, scriptOnly, studio, design, ensayo) {
 }
 
 try {
-  const { values: { video, norte, guion, studio, design, ensayo, help } } = parseArgs({ options: {
+  const { values: { video, voz, guion, studio, design, ensayo, help } } = parseArgs({ options: {
     studio: { type: 'string' }, design: { type: 'string' }, ensayo: { type: 'string' },
-    video: { type: 'string' }, norte: { type: 'string' }, guion: { type: 'boolean' }, help: { type: 'boolean' },
+    video: { type: 'string' }, voz: { type: 'string' }, guion: { type: 'boolean' }, help: { type: 'boolean' },
   } });
   if (help) console.log(usage);
   else {
-    requireQuality(Boolean(video) !== Boolean(norte) && (!guion || video), usage);
+    requireQuality(Boolean(video) !== Boolean(voz) && (!guion || video), usage);
     requireQuality(!studio || (['piloto', 'episodio'].includes(studio) && video && !guion), usage);
     requireQuality((!ensayo || studio && safe(ensayo)) && (!design || studio === 'piloto'), usage);
     const release = video && !guion ? acquireHeavyLock('qa-blender ' + video, { log: { log: console.error } }) : () => {};
     try {
-      console.log(JSON.stringify(norte ? await checkNorte(norte) : await checkVideo(video, guion, studio, design, ensayo), null, 2));
+      console.log(JSON.stringify(voz ? await checkVoice(voz) : await checkVideo(video, guion, studio, design, ensayo), null, 2));
     } finally {
       release();
     }

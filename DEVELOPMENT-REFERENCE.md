@@ -34,11 +34,11 @@ Fetch `origin/main` and run `npm run video:studio -- siguiente` for a new video 
 Follow the [local studio guide](video/engine/docs/estudio-local.md) for that slug, through pilot, episode
 and local delivery. Respect any narrower brief. Report any listening or editorial decisions still pending.
 The minimum for future videos on all three tracks is the released **«NTP y la hora»** (`hora-arcedo`, op3m4).
-Use original Blender scenes and the Norte es-ES reference for synthetic narration by default. Honour a
+Use original Blender scenes and the Locutor es-ES voice for synthetic narration by default (episodes already made with Norte keep it, see `video/engine/studio/voces.json`). Honour a
 requested human recording or another brief and apply the same quality checks. Verify the actual voice
 in the finished media. Leave recorded, approved and published episodes untouched.
 
-The Remotion recipes below describe that engine only. They do not generate the Blender timeline or Norte.
+The Remotion recipes below describe that engine only. They do not generate the Blender timeline or its voices.
 Keep local voice references, editable projects, renders and channel credentials out of Git. Separate local
 production, authorised private upload, publication and verified lesson integration.
 

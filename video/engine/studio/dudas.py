@@ -20,7 +20,7 @@ PLAIN = {
     "comprobar lectura alternativa con el guion": "Se lee distinto de como está escrito",
     "palabra sin duración en ASR": "Puede faltar una palabra",
     "baja confianza ASR": "Alguna palabra no se entiende bien",
-    "timbre": "La voz no se parece del todo a Norte",
+    "timbre": "La voz no se parece del todo a la de referencia",
     "pausa": "Hay una pausa larga",
     "posible aspiración o sibilante": "Se oye una respiración o un silbido",
     "nivel": "Suena más fuerte o más floja que las demás",

@@ -5,6 +5,7 @@ import shutil
 from alignment import FPS, boundaries, captions, subtitle_text, timecode, timeline
 from cache import atomic, load, require
 from resources import run
+from voces import voice_id, voice_name
 
 
 def soften(src, output, regions):
@@ -151,7 +152,7 @@ def texts(job, tl):
         "selected": cfg["ids"],
         "credits": [
             "Maquetas originales en Blender",
-            "Voz sintética Norte · Qwen3-TTS Base 1.7B",
+            f"Voz sintética {voice_name(job)} · Qwen3-TTS Base 1.7B",
             *(
                 ["Mensajes de simulación · " + cfg["adversaryVoice"]["voice"]]
                 if cfg.get("adversaryVoice")
@@ -160,7 +161,7 @@ def texts(job, tl):
             cfg["music"],
             cfg["notice"],
         ],
-        "locucion": {"modelo": "Qwen3-TTS Base 1.7B · ONNX", "id": "qwc-norte-plaza", "idioma": "es-ES"},
+        "locucion": {"modelo": "Qwen3-TTS Base 1.7B · ONNX", "id": voice_id(job), "idioma": "es-ES"},
         "encoding": {"crf": 15, "audioKbps": 256},
     }
     files = {
