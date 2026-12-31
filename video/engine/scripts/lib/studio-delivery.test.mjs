@@ -18,12 +18,14 @@ const draft = uploadSheet({
   hashtags: '#Redes',
   tags: ['redes', 'VPN'],
   playlist: 'Redes y ENS',
+  voice: 'Locutor',
 });
 
 test('la ficha de subida nace del episodio y no se puede enviar sin el resumen', () => {
   assert.match(draft, /Hay cuatro preguntas tipo test\. Pausa el vídeo para resolverlas/);
   assert.match(draft, /Capítulos\n00:00 Uno\n00:19 Dos\n01:01 Tres\n\n/);
   assert.match(draft, /Música «Go On Going», de Stayloose\./);
+  assert.match(draft, /\nLocución sintética en español de España con la voz Locutor, creada/);
   assert.deepEqual(uploadProblems(readSheet(draft), chapters, 90, limits), ['queda texto pendiente de escribir']);
   const ready = refreshSheet(draft.replace(/PENDIENTE: el caso[^\n]*/, 'Llega un aviso.'), chapters, ' (SHA)');
   assert.deepEqual(uploadProblems(readSheet(ready), chapters, 90, limits), []);
@@ -40,9 +42,9 @@ test('los límites salen todos a la vez', () => {
 });
 test('la transcripción pública separa las opciones y comprueba cuántas preguntas trae', () => {
   const raw = 'T\r\nAlertópolis\r\n\r\nHola.\r\n¿Qué eliges?\r\nA. Una\r\nB. Dos\r\nC. Tres\r\nD. Cuatro\r\nEs la B.\r\n';
-  const options = { title: 'T', context: 'Redes · Bloque', notice: 'Ficticio', questions: 1 };
+  const options = { title: 'T', context: 'Redes · Bloque', notice: 'Ficticio', questions: 1, voice: 'Norte' };
   const out = publicTranscript(raw, options);
-  assert.match(out, /^T\nAlertópolis · Redes · Bloque\nFicticio\nLocución sintética[^\n]*\n\nHola\./);
+  assert.match(out, /^T\nAlertópolis · Redes · Bloque\nFicticio\nLocución sintética[^\n]* la voz Norte,[^\n]*\n\nHola\./);
   assert.match(out, /¿Qué eliges\?\n\n {2}A\. Una\n {2}B\. Dos\n {2}C\. Tres\n {2}D\. Cuatro\n\nEs la B\./);
   assert.throws(() => publicTranscript(raw, { ...options, questions: 2 }), /1 preguntas y el guion 2/);
 });

@@ -9,7 +9,8 @@ Usa `git ls-files` / `rg -l` y abre coincidencias/rangos. Para lógica/UI empiez
 Para un vídeo nuevo de cualquier pista, sigue el [procedimiento de producción](video/engine/docs/produccion-blender.md)
 y completa la [ficha de revisión](video/engine/docs/ficha-calidad.md). El mínimo es la edición publicada de
 [«NTP y la hora»](https://llopez-s.github.io/ticourse/#/learn/op3m4?video=hora-arcedo&start=0).
-Usa Blender y, para locución sintética, la referencia Norte en español de España salvo indicación distinta.
+Usa Blender y, para locución sintética, la voz Locutor en español de España salvo indicación distinta.
+Los episodios ya hechos con Norte la conservan ([voces.json](video/engine/studio/voces.json)).
 Antes del render, `subtitulos --episodio` debe salir sin avisos de acento, y las tomas «sin medir» se escuchan.
 Para «Produce el siguiente vídeo pendiente de Alertópolis en local» usa el
 [encargo común](video/engine/docs/produccion-blender.md#encargo-común-para-las-tres-pistas).

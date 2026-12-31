@@ -9,6 +9,7 @@ import { ENGINE_DIR, REPO_ROOT, videoPaths } from './lib/paths.mjs';
 import { trackNotice } from './lib/profiles.mjs';
 import { read } from './lib/studio.mjs';
 import { studioTools } from './lib/studio-tools.mjs';
+import { voiceName } from './lib/studio-voice.mjs';
 import { readSheet, refreshSheet, uploadProblems, uploadSheet, verifiedDelivery } from './lib/studio-delivery.mjs';
 import { HASHTAGS, TAGS_MAX_CHARS, THUMB_MAX_BYTES, TITLE_MAX, tagsLength, youtubeTags, youtubeTitle } from './youtube-meta.mjs';
 import { PLAYLIST_TITLES, assertChannel, myChannel, parseClientSecret, refreshAccessToken } from './lib/youtube-api.mjs';
@@ -65,6 +66,7 @@ async function main() {
           hashtags: HASHTAGS[manifest.track],
           tags: youtubeTags({ exam: [] }, manifest.track, [], manifest.tags ?? []),
           playlist: PLAYLIST_TITLES[manifest.track],
+          voice: voiceName(control.media.voice),
         });
     const version = ` (SHA-256 ${sha.slice(0, 8)}…${sha.slice(-8)} de la entrega revisada), miniatura y subtítulos de la ejecución ${control.run}.`;
     writeFileSync(sheet, refreshSheet(text, chapters, version));

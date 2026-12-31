@@ -1,0 +1,50 @@
+{
+  "usual": "locutor",
+  "voices": {
+    "norte": {
+      "id": "qwc-norte-plaza",
+      "name": "Norte",
+      "phrase": "¿Os habéis fijado en el reloj de la plaza? Son las cinco y diez.",
+      "sha256": {
+        "referencia.wav": "e561939b1b03787f4fc593828120a87c588b9166f4e4a753d885562da6be744c",
+        "referencia.npy": "1da5255ab7902bc175fcba9004f05bdb23d06776f7565419dc28e53a500ed0bf"
+      },
+      "emotions": [
+        "intriga",
+        "sorpresa",
+        "calidez",
+        "alegria"
+      ],
+      "made": [
+        "hora-arcedo",
+        "campus-arcedo",
+        "capa4-arcedo",
+        "categoria-arcedo",
+        "conformidad-arcedo",
+        "datos-arcedo",
+        "dns-arcedo",
+        "dominio-arcedo",
+        "acceso-red-arcedo",
+        "bind-arcedo",
+        "capa2-sara-arcedo",
+        "compensar-arcedo",
+        "confianza-cero-arcedo",
+        "remoto-arcedo"
+      ]
+    },
+    "locutor": {
+      "id": "qwc-locutor-radio",
+      "name": "Locutor",
+      "phrase": "¿Sabéis qué pasó anoche en el centro de datos? Nada. ¡Y eso, creedme, es una noticia buenísima! Os lo cuento, empezando por el principio.",
+      "sha256": {
+        "referencia.wav": "42b88e871a37cbf758227421acb1690084315fcb75ed9d11da97738fe6b7b556",
+        "referencia.npy": "0b675ab2dee5fa14be7745caab7631b49585f2c31fa2e5a1e82a11ded94d76a5"
+      },
+      "emotions": [
+        "sorpresa",
+        "calidez",
+        "complicidad"
+      ]
+    }
+  }
+}

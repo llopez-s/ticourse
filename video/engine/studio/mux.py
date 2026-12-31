@@ -4,6 +4,7 @@ import json
 import struct
 from cache import atomic, require
 from resources import run
+from voces import voice_name
 
 
 def inspect(job, path):
@@ -75,7 +76,7 @@ def mux(job, tl, clips, aac, srt, preview=False):
         "title=" + escape(title),
         "artist=Alertópolis",
         "genre=Educación",
-        "comment=" + escape("Locución sintética en español de España · Norte · " + job.cfg["music"]),
+        "comment=" + escape(f"Locución sintética en español de España · {voice_name(job)} · " + job.cfg["music"]),
     ]
     listing = ["ffconcat version 1.0"]
     for clip, sc in zip(clips, scenes, strict=True):

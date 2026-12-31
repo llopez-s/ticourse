@@ -7,7 +7,7 @@ import { requireQuality as check } from './blender-quality.mjs';
 const { actions, mixes, anchors: anchorsOf } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
 // Any other key is a typo: «emotion» would silently leave the take neutral.
 const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'acento', 'reveal'];
-// Norte's intonation examples, shared with studio/emociones.py. «neutra» is the original reference.
+// The intonation examples every voice has, shared with studio/emociones.py. «neutra» is the original reference.
 const emotions = Object.keys(JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8')));
 export const NEUTRAL = 'neutra';
 const record = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -780,8 +780,8 @@ export function directionSheet(plan) {
     if (!scene.art?.beats?.length) list.push('Falta dirigir el movimiento y los rótulos de esta escena.', '');
     for (const take of scene.takes) {
       list.push('### ' + take.id + ' · pausa de ' + take.pauseMs + ' ms', '', clean(take.display), '');
-      if (take.display !== take.spoken) list.push('Lectura de Norte · ' + clean(take.spoken), '');
-      if (take.emocion) list.push('Emoción de Norte · ' + clean(take.emocion), '');
+      if (take.display !== take.spoken) list.push('Lectura de la voz · ' + clean(take.spoken), '');
+      if (take.emocion) list.push('Emoción de la voz · ' + clean(take.emocion), '');
       if (take.scriptedSpoken)
         list.push('Contrasta la pronunciación alternativa con el guion · ' + clean(take.scriptedSpoken), '');
       if (take.intercept) list.push('Mensaje de la simulación · ' + clean(take.intercept.text), '');

@@ -59,7 +59,7 @@ en pantalla y en el texto de consulta durante la pausa escrita.
 | Recurso local | Configuración |
 | --- | --- |
 | Ejecutables | `BLENDER`, `FFMPEG`, `FFPROBE` o PATH. Usa una compilación completa de FFmpeg. |
-| Norte | Recupera la [referencia sintética privada](produccion-blender.md#voz) y comprueba su identidad. |
+| Voces | Recupera las [referencias sintéticas privadas](produccion-blender.md#voz), Locutor y Norte, y comprueba su identidad. |
 | Qwen3-TTS Base 1.7B, 12 Hz | `QWEN_MODELS` o `video/engine/.cache/modelos`. Usa la exportación ONNX compatible con el perfil. |
 | Transcripción | `WHISPER_MODEL` o `video/engine/.cache/whisper-small`. Directorio local del modelo CTranslate2 de faster-whisper, con su vocabulario y tokenizer. |
 | Música | Copia la pista autorizada en `video/engine/music/library/`. Se cotejan su nombre y SHA-256 con [LICENSES.md](../music/LICENSES.md). |
@@ -85,7 +85,7 @@ resuelven desde `.cache`. Las variables de entorno tienen prioridad. Ejemplo de 
 ```
 
 ```sh
-node video/engine/scripts/qa-blender.mjs --norte video/engine/voices/qwc-norte-plaza
+node video/engine/scripts/qa-blender.mjs --voz video/engine/voices/qwc-locutor-radio
 npm run video:studio -- --video <slug> doctor
 npm run video:studio -- --video <slug> preparar
 ```
@@ -95,13 +95,13 @@ validada trabaja con CPU. La presencia de una GPU en Windows no garantiza que se
 motores. `preparar` deja `plan.json` y `desglose-generado.md`. La hoja agrupa por toma el texto,
 la lectura, las marcas, los efectos y las pausas. Señala las escenas que necesitan dirección. El estudio
 la vuelve a generar al preparar el proyecto. El diseño elegido se conserva. Si el guion tiene reservada
-una grabación real, respeta ese encargo. Esta ruta está pensada para producir con Norte.
+una grabación real, respeta ese encargo. Esta ruta está pensada para producir con las [voces sintéticas](produccion-blender.md#voz).
 
 Antes de cargar el modelo, cada orden de producción comprueba los programas, paquetes y archivos que
 necesitará hasta la última fase solicitada. Esto permite corregir de antemano una ruta de fuente errónea,
 una pista sin licencia verificada o la ausencia del modelo de transcripción.
 
-Los recursos privados (`video/engine/.cache`, Norte en `video/engine/voices` y la música de biblioteca) cuelgan
+Los recursos privados (`video/engine/.cache`, las voces en `video/engine/voices` y la música de biblioteca) cuelgan
 de la carpeta del motor de cada copia de trabajo y están fuera de Git. Un árbol de trabajo nuevo (`git worktree`)
 no los tiene, y `doctor` falla ahí, por ejemplo con «No module named 'psutil'». Produce desde la copia que tiene
 los medios: cámbiala a la rama del vídeo y deja el árbol de trabajo sin rama (`git switch --detach`).
@@ -153,8 +153,8 @@ para una escena cuyo guion ya contiene la marca `inicio` y las palabras que acti
   Conserva las escenas en el mismo orden para aprovechar la caché. Los cambios de plano se sitúan en `at`
   o en la primera coincidencia de `word` a partir de esa marca dentro de la toma.
 - `takes` ajusta la voz de una toma: `seed`, `spoken`, `tempo`, `breath`, `captionBreaks`, `acento` y `emocion`, el
-  [ejemplo de entonación de Norte](produccion-blender.md#voz) (`intriga`, `sorpresa`, `calidez`,
-  `alegria` o `neutra`). En la versión 2 también admite [`reveal`](#versión-2-movimiento-2d).
+  [ejemplo de entonación de su voz](produccion-blender.md#voz) (con el Locutor, `sorpresa`, `calidez`,
+  `complicidad` o `neutra`). En la versión 2 también admite [`reveal`](#versión-2-movimiento-2d).
   Otra clave falla con «Ajuste de toma desconocido».
 - `shortTitle` acorta el título de cabecera. `label` admite una etiqueta general o propia de un paso.
   `big`, `detail`, `title`, `rows` y `comparison` controlan el titular, los datos y las comparaciones.

@@ -10,6 +10,7 @@ import { ENGINE_DIR, REPO_ROOT, videoPaths } from './lib/paths.mjs';
 import { trackNotice } from './lib/profiles.mjs';
 import { read } from './lib/studio.mjs';
 import { studioTools } from './lib/studio-tools.mjs';
+import { voiceName } from './lib/studio-voice.mjs';
 import { insertVideo, producedEntry, publicTranscript, sha256, verifiedDelivery } from './lib/studio-delivery.mjs';
 
 const usage = 'npm run video:integrar -- --video <slug> [--aplicar]';
@@ -60,7 +61,7 @@ async function main() {
   const notice = track === 'opo' ? ARCEDO : trackNotice(track, manifest.profile, manifest.simulationLabel);
   const assets = {
     [`videos/${slug}-poster.png`]: poster.stdout,
-    [`videos/${slug}-transcript.txt`]: Buffer.from(publicTranscript(text(files.transcript), { title, context, notice, questions })),
+    [`videos/${slug}-transcript.txt`]: Buffer.from(publicTranscript(text(files.transcript), { title, context, notice, questions, voice: voiceName(control.media.voice) })),
     [`videos/${slug}-captions.vtt`]: Buffer.from(text(files.vtt)),
   };
   const writes = new Map();

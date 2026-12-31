@@ -4,9 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { read } from './studio.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
+import { voiceCredit } from './studio-voice.mjs';
 
-export const NORTE_CREDIT =
-  'Locución sintética en español de España con la voz Norte, creada con Qwen3-TTS de Qwen Team.';
 export const PENDING = 'PENDIENTE';
 const WORDS = ['ninguna', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
 
@@ -51,7 +50,7 @@ const musicCredit = (file) => {
 };
 
 /** First draft of ficha-subida.md. Only the summary is left to write: the rest comes from the episode. */
-export function uploadSheet({ title, youtubeTitle, chapters, questions, music, notice, hashtags, tags, playlist }) {
+export function uploadSheet({ title, youtubeTitle, chapters, questions, music, notice, hashtags, tags, playlist, voice }) {
   const asked = WORDS[questions] ?? questions;
   return `# YouTube · ${title}
 
@@ -66,7 +65,7 @@ ${PENDING}: el caso en dos o tres frases y lo que se aprende con él.
 ${questions ? `Hay ${asked} ${questions === 1 ? 'pregunta' : 'preguntas'} tipo test. Pausa el vídeo para resolver${questions === 1 ? 'la' : 'las'} a tu ritmo.\n\n` : ''}Capítulos
 ${chapterLines(chapters)}
 
-${NORTE_CREDIT}
+${voiceCredit(voice)}
 Maquetas y animación 3D realizadas en Blender con asistencia de IA.
 ${musicCredit(music)}
 
@@ -131,7 +130,7 @@ export function uploadProblems(meta, chapters, seconds, { titleMax, tagsMax, tag
 }
 
 /** The transcript of the web says where it comes from, and sets the options of each question apart. */
-export function publicTranscript(text, { title, context, notice, questions }) {
+export function publicTranscript(text, { title, context, notice, questions, voice }) {
   const source = lf(text);
   const head = `${title}\nAlertópolis\n\n`;
   check(source.startsWith(head), 'La transcripción no empieza como se espera');
@@ -141,7 +140,7 @@ export function publicTranscript(text, { title, context, notice, questions }) {
     return `\n\n${options.replace(/^/gm, '  ')}\n\n`;
   });
   check(found === questions, `La transcripción trae ${found} preguntas y el guion ${questions}`);
-  return `${title}\nAlertópolis · ${context}\n${notice}\n${NORTE_CREDIT}\n\n${body.replace(/^\n+/, '')}`;
+  return `${title}\nAlertópolis · ${context}\n${notice}\n${voiceCredit(voice)}\n\n${body.replace(/^\n+/, '')}`;
 }
 
 const quote = (text) => `'${text.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
