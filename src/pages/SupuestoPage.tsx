@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { moduleById, sectionById, supuestoMetaById } from '../data/course';
+import { moduleById, sectionById, supuestoMetaById } from '../data/courseProgress';
 import { loadSupuesto } from '../data/supuestos';
 import { useSyncTrack } from '../components/Layout';
 import { labButton, LabWorkspaceProvider } from '../components/labs/LabWorkspace';

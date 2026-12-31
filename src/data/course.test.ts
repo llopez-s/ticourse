@@ -13,13 +13,16 @@ import {
   nextModule,
   placementBlockById,
   placementBlocks,
+  questionsOf,
   sampleExam,
   sectionMastery,
   sectionsOf,
   supuestosOf,
+  supuestoMetaById,
   trackOf,
 } from './course';
 import { COURSE_CATALOG } from './courseCatalog';
+import { loadBossQuestions } from './courseBoss';
 import * as catalog from './courseProgress';
 import { LABS } from './labs';
 import { TRACKS, TRACK_IDS } from './tracks';
@@ -42,8 +45,12 @@ describe('course catalog', () => {
   it('preserves the data and ordering used by overview routes', () => {
     for (const track of TRACK_IDS) {
       expect(catalog.sectionsOf(track)).toEqual(sectionsOf(track));
+      expect(placementBlocks(track)).toEqual(TRACKS[track].placement);
       expect(COURSE_CATALOG[track].placement.map(({ id }) => id))
         .toEqual(placementBlocks(track).map(({ id }) => id));
+      for (const meta of TRACKS[track].supuestos) {
+        expect(catalog.supuestoMetaById(meta.id)).toEqual(supuestoMetaById(meta.id));
+      }
 
       for (const section of sectionsOf(track)) {
         expect(catalog.sectionById(section.id)).toEqual(section);
@@ -55,13 +62,12 @@ describe('course catalog', () => {
             id, sectionId, title, icon, minutes, xp, ...(mission && { mission: { n: mission.n } }),
           }),
         ));
-        expect(catalog.supuestosOf(section.id)).toEqual(supuestosOf(section.id).map(
-          ({ id, sectionIds, title, minutes, integrator }) => ({ id, sectionIds, title, minutes, integrator }),
-        ));
+        expect(catalog.supuestosOf(section.id)).toEqual(supuestosOf(section.id));
       }
     }
 
     expect(catalog.sectionById('missing-section')).toBeUndefined();
+    expect(catalog.supuestoMetaById('missing-case')).toBeUndefined();
     expect(catalog.modulesOf('missing-section')).toEqual([]);
     expect(catalog.labsOf('missing-section')).toEqual([]);
   });
@@ -295,4 +301,12 @@ describe('quiz chunks', () => {
   it.each(['s1m1', 'op1m1', 'sp1m1', 'sp7m1'])('preserves %s including explanations', async id => {
     expect((await quizLoaders[id]()).default).toEqual(ALL_MODULES.find(m => m.id === id)?.quiz);
   });
+});
+
+// Bosses reuse lesson chunks; preserve exact order and the full question data.
+it('loads only the ordered quiz pool for each non-ACTIC boss section', async () => {
+  for (const section of SECTIONS.filter((s) => s.boss && s.track !== 'actic')) {
+    expect(await loadBossQuestions(section.id)).toEqual(questionsOf(section.id));
+  }
+  expect(await loadBossQuestions('missing-section')).toEqual([]);
 });

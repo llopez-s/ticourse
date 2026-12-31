@@ -1,6 +1,9 @@
-import { useMemo, useState } from 'react';
+import { lazy, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { contentSections, questionsOf, sectionById } from '../data/course';
+import { contentSections, sectionById } from '../data/courseProgress';
+import { TRACK_IDS } from '../data/trackIds';
+import { loadBossQuestions } from '../data/courseBoss';
+import type { BossMeta, Question, SectionMeta } from '../lib/types';
 import { useStore } from '../lib/store';
 import QuizEngine from '../components/QuizEngine';
 import { sample } from '../lib/util';
@@ -9,80 +12,82 @@ import { useSyncTrack } from '../components/Layout';
 const BOSS_Q = 12;
 const BOSS_TIME = 360;
 
+// Keep lazy components stable across renders. Only request the chosen section's
+// quiz chunks when the learner starts; the timer mounts after they arrive.
+const battles = new Map(TRACK_IDS.filter((track) => track !== 'actic').flatMap((track) =>
+  contentSections(track).map((section) => [section.id, lazy(async () => {
+    const bank = await loadBossQuestions(section.id);
+    return { default: ({ boss }: { boss: BossMeta }) => <Battle section={section} boss={boss} bank={bank} /> };
+  })] as const),
+));
+
 export default function BossPage() {
   const { sectionId } = useParams();
   const section = sectionById(sectionId ?? '');
-  const finishBoss = useStore((s) => s.finishBoss);
   const bossBest = useStore((s) => s.bosses[sectionId ?? ''] ?? 0);
-  const [attempt, setAttempt] = useState(0);
   const [started, setStarted] = useState(false);
   useSyncTrack(section?.id);
-
-  const questions = useMemo(
-    () =>
-      section
-        ? sample(
-            questionsOf(section.id),
-            BOSS_Q,
-            `boss-${section.id}-${attempt}-${Date.now()}`,
-          )
-        : [],
-    [section, attempt],
-  );
-
-  if (!section || !section.boss)
+  const Boss = section && battles.get(section.id);
+  if (!section || !section.boss || !Boss)
     return <p className="text-slate-400">Boss no encontrado.</p>;
 
   const boss = section.boss;
-  const secs = contentSections(section.track);
-  const nextSec = secs[secs.findIndex((x) => x.id === section.id) + 1];
+  if (started) return <Boss boss={boss} />;
 
-  if (!started) {
-    return (
-      <div className="mx-auto max-w-xl">
-        <div className="animate-boss-glow rounded-2xl border border-rose-500/40 bg-gradient-to-b from-ink-900 to-rose-950/30 p-8 text-center">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-rose-400">
-            Operation {boss.codename}
+  return (
+    <div className="mx-auto max-w-xl">
+      <div className="animate-boss-glow rounded-2xl border border-rose-500/40 bg-gradient-to-b from-ink-900 to-rose-950/30 p-8 text-center">
+        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-rose-400">
+          Operation {boss.codename}
+        </div>
+        <div className="my-4 text-6xl">☠️</div>
+        <h1 className="text-3xl font-black tracking-tight text-slate-50">
+          {boss.adversary}
+        </h1>
+        {bossBest >= 80 && (
+          <div className="mt-2 text-sm font-bold text-emerald-400">
+            ⚔️ Ya derrotado ({bossBest}%) — puedes volver a luchar por práctica
           </div>
-          <div className="my-4 text-6xl">☠️</div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-50">
-            {boss.adversary}
-          </h1>
-          {bossBest >= 80 && (
-            <div className="mt-2 text-sm font-bold text-emerald-400">
-              ⚔️ Ya derrotado ({bossBest}%) — puedes volver a luchar por práctica
-            </div>
-          )}
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-            {boss.flavor}
-          </p>
-          <div className="mx-auto mt-5 flex max-w-sm justify-center gap-4 text-xs text-slate-400">
-            <span>🎯 {BOSS_Q} preguntas</span>
-            <span>⏱ 6:00</span>
-            <span>⚔️ ≥80% para vencer</span>
-          </div>
-          <div className="mt-2 text-xs text-slate-500">
-            Recompensa: +200 XP · 🧊 +1 streak freeze · fragmento del dossier
-          </div>
-          <button
-            onClick={() => setStarted(true)}
-            className="mt-6 rounded-xl bg-rose-500 px-8 py-3 text-base font-black text-ink-950 transition-colors hover:bg-rose-400"
+        )}
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+          {boss.flavor}
+        </p>
+        <div className="mx-auto mt-5 flex max-w-sm justify-center gap-4 text-xs text-slate-400">
+          <span>🎯 {BOSS_Q} preguntas</span>
+          <span>⏱ 6:00</span>
+          <span>⚔️ ≥80% para vencer</span>
+        </div>
+        <div className="mt-2 text-xs text-slate-500">
+          Recompensa: +200 XP · 🧊 +1 streak freeze · fragmento del dossier
+        </div>
+        <button
+          onClick={() => setStarted(true)}
+          className="mt-6 rounded-xl bg-rose-500 px-8 py-3 text-base font-black text-ink-950 transition-colors hover:bg-rose-400"
+        >
+          ⚔️ ENTRAR EN COMBATE
+        </button>
+        <div className="mt-4">
+          <Link
+            to={`/section/${section.id}`}
+            className="text-xs text-slate-500 hover:text-slate-300"
           >
-            ⚔️ ENTRAR EN COMBATE
-          </button>
-          <div className="mt-4">
-            <Link
-              to={`/section/${section.id}`}
-              className="text-xs text-slate-500 hover:text-slate-300"
-            >
-              ← Mejor me preparo un poco más
-            </Link>
-          </div>
+            ← Mejor me preparo un poco más
+          </Link>
         </div>
       </div>
-    );
-  }
+    </div>
+  );
+}
 
+function Battle({ section, boss, bank }: { section: SectionMeta; boss: BossMeta; bank: Question[] }) {
+  const finishBoss = useStore((s) => s.finishBoss);
+  const [attempt, setAttempt] = useState(0);
+  const questions = useMemo(
+    () => sample(bank, BOSS_Q, `boss-${section.id}-${attempt}-${Date.now()}`),
+    [section.id, bank, attempt],
+  );
+  const secs = contentSections(section.track);
+  const nextSec = secs[secs.findIndex((x) => x.id === section.id) + 1];
   return (
     <div>
       <div className="mb-4 text-center">

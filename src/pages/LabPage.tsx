@@ -6,8 +6,8 @@ import {
   ORDER_DATA,
   SELECT_DATA,
 } from '../data/labs';
-import { moduleById, sectionById, trackOf } from '../data/course';
-import { TRACKS } from '../data/tracks';
+import { moduleById, sectionById, trackOf } from '../data/courseProgress';
+import { COURSE_CATALOG } from '../data/courseCatalog';
 import { useStore } from '../lib/store';
 import { useSyncTrack } from '../components/Layout';
 import ClassifyLab from '../components/labs/ClassifyLab';
@@ -47,7 +47,7 @@ export default function LabPage() {
   if (!meta) return <p className="text-slate-400">Lab no encontrado.</p>;
 
   const section = sectionById(meta.sectionId);
-  const labTrack = TRACKS[trackOf(meta.sectionId)];
+  const labTrack = COURSE_CATALOG[trackOf(meta.sectionId)];
   const campaign = labTrack.campaign;
   const missionCount = labTrack.labs.filter((l) => l.mission).length;
   const onComplete = () => completeLab(meta.id, meta.xp);

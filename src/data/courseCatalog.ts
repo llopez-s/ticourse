@@ -11,8 +11,6 @@ export type CatalogLab = Pick<LabMeta, 'id' | 'sectionId' | 'title' | 'icon' | '
   mission?: { n: number };
 };
 
-type CatalogSupuesto = Pick<SupuestoMeta, 'id' | 'sectionIds' | 'title' | 'minutes' | 'integrator'>;
-
 export type CourseTrackCatalog = Pick<
   TrackMeta,
   'id' | 'name' | 'icon' | 'tagline' | 'disclaimer' | 'campaign' | 'ranks' | 'sections'
@@ -21,7 +19,7 @@ export type CourseTrackCatalog = Pick<
   labs: CatalogLab[];
   placement: Pick<PlacementBlock, 'id' | 'sectionId'>[];
   flashcardIds: string[];
-  supuestos: CatalogSupuesto[];
+  supuestos: SupuestoMeta[];
   exam: Pick<TrackMeta['exam'], 'passPct' | 'sprint'>;
 };
 

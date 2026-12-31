@@ -13,6 +13,7 @@ const modulesById = new Map(modules.map((mod) => [mod.id, mod] as const));
 const modulesBySection = groupBySection(modules);
 const labsBySection = groupBySection(tracks.flatMap((track) => track.labs));
 const placements = new Map(tracks.flatMap((track) => track.placement.map((block) => [block.id, block] as const)));
+const supuestos = new Map(tracks.flatMap((track) => track.supuestos.map((meta) => [meta.id, meta] as const)));
 
 function groupBySection<T extends { sectionId: string }>(items: readonly T[]): Map<string, T[]> {
   const groups = new Map<string, T[]>();
@@ -32,6 +33,7 @@ export const modulesOf = (sectionId: string): readonly CatalogModule[] => module
 export const moduleById = (id: string) => modulesById.get(id);
 export const labsOf = (sectionId: string): readonly CatalogLab[] => labsBySection.get(sectionId) ?? [];
 export const placementBlockById = (id: string) => placements.get(id);
+export const supuestoMetaById = (id: string) => supuestos.get(id);
 export const supuestosOf = (sectionId: string) =>
   COURSE_CATALOG[trackOf(sectionId)].supuestos.filter((meta) => !meta.integrator && meta.sectionIds.includes(sectionId));
 

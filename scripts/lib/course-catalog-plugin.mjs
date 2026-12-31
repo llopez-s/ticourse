@@ -101,6 +101,31 @@ export function courseCatalogPlugin() {
       if (!Object.hasOwn(lessons, lessonId)) this.error('Unknown course lesson: ' + lessonId);
       return 'export default ' + JSON.stringify(lessons[lessonId]) + ';';
     },
+    generateBundle(_options, bundle) {
+      // These routes receive only metadata and their own practical content.
+      // Fail the existing CI build if a static import reintroduces the full curriculum.
+      const chunks = Object.values(bundle).filter((entry) => entry.type === 'chunk');
+      for (const route of ['LabPage', 'SupuestoPage', 'BossPage', 'PlacementPage']) {
+        const entry = chunks.find((chunk) =>
+          normalizePath(chunk.facadeModuleId ?? '').endsWith(`/src/pages/${route}.tsx`),
+        );
+        if (!entry) this.error(`Missing practical route chunk: ${route}`);
+        const seen = new Set();
+        const pending = [entry];
+        while (pending.length) {
+          const chunk = pending.pop();
+          if (seen.has(chunk.fileName)) continue;
+          seen.add(chunk.fileName);
+          if (Object.keys(chunk.modules).some((id) =>
+            /\/src\/data\/(course|tracks)\.ts$/.test(normalizePath(id)),
+          )) this.error(`${route} statically imports the full curriculum; use the course catalog`);
+          for (const name of chunk.imports) {
+            const dependency = bundle[name];
+            if (dependency?.type === 'chunk') pending.push(dependency);
+          }
+        }
+      }
+    },
     handleHotUpdate({ file, modules, server }) {
       if (!sourceFiles.has(normalizePath(file))) return;
       projection = undefined;

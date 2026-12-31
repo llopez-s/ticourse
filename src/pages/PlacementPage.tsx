@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import QuizEngine from '../components/QuizEngine';
 import { PageTitle, Panel } from '../components/Bits';
 import { useSyncTrack } from '../components/Layout';
-import { useTrack } from '../lib/useTrack';
-import { modulesOf, placementBlockById, placementBlocks, sectionById } from '../data/course';
+import { modulesOf, sectionById } from '../data/courseProgress';
+import { placementBlockById, placementBlocks } from '../data/placementContent';
 import { useStore } from '../lib/store';
 import { PLACEMENT_PASS_PCT, isDone, sectionExempt, sectionExemptScore } from '../lib/placement';
 import type { PlacementBlock } from '../lib/types';
@@ -103,8 +103,8 @@ function BlockCard({ block }: { block: PlacementBlock }) {
 }
 
 function BlockList() {
-  const track = useTrack();
-  const blocks = placementBlocks(track.id);
+  const track = useStore((state) => state.track);
+  const blocks = placementBlocks(track);
 
   return (
     <div>
