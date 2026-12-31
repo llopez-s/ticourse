@@ -30,8 +30,7 @@ export const labsOf = (sectionId: string) =>
   LABS.filter((l) => l.sectionId === sectionId);
 export const questionsOf = (sectionId: string): Question[] =>
   modulesOf(sectionId).flatMap((m) => m.quiz);
-export const placementBlockById = (id: string) =>
-  ALL_PLACEMENT.find((b) => b.id === id);
+export { placementBlockById, placementBlocks } from './placementContent';
 
 // ---- track scoping ----------------------------------------------------------
 export const trackOf = (sectionId: string): TrackId =>
@@ -48,7 +47,6 @@ export const supuestosOf = (sectionId: string): SupuestoMeta[] =>
 export const supuestoMetaById = (id: string): SupuestoMeta | undefined =>
   TRACK_IDS.flatMap((t) => TRACKS[t].supuestos).find((m) => m.id === id);
 export const modulesOfTrack = (track: TrackId) => TRACKS[track].modules;
-export const placementBlocks = (track: TrackId) => TRACKS[track].placement;
 export const questionsOfTrack = (track: TrackId): Question[] =>
   TRACKS[track].modules.flatMap((m) => m.quiz);
 /**

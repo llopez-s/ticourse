@@ -17,7 +17,7 @@ import { S3_MODULES } from './s3';
 import { S4_MODULES } from './s4';
 import { S5_MODULES } from './s5';
 import { S6_MODULES } from './s6';
-import { GCTI_PLACEMENT } from './placement-gcti';
+import { placementBlocks } from './placementContent';
 import { GCTI_BANK } from './gcti-bank';
 import {
   SP_DOMAIN_WEIGHTS,
@@ -33,7 +33,6 @@ import { SP5_MODULES } from './secplus/sp5';
 import { SP6_MODULES } from './secplus/sp6';
 import { SP7_MODULES } from './secplus/sp7';
 import { SP_LABS } from './secplus/labs';
-import { SP_PLACEMENT } from './secplus/placement';
 import { OP_DOMAIN_WEIGHTS, OP_DOMAINS, OP_RANKS, OP_SECTIONS } from './opo/sections';
 import { OP1_MODULES } from './opo/op1';
 import { OP2_MODULES } from './opo/op2';
@@ -127,10 +126,10 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     domainWeights: Object.fromEntries(GCTI_DOMAINS.map((d) => [d, 0.2])),
     sections: GCTI_SECTIONS,
     modules: GCTI_BASE_MODULES.map(withPracticalExpansion).map(withQuestionReview(GCTI_REVIEW)),
-    placement: GCTI_PLACEMENT,
+    placement: placementBlocks('gcti'),
     // The placement questions and the GCTI bank are written apart from the
     // lesson quizzes, so they are the reserved questions for the mock.
-    examBank: [...GCTI_PLACEMENT.flatMap((b) => b.questions), ...GCTI_BANK],
+    examBank: [...placementBlocks('gcti').flatMap((b) => b.questions), ...GCTI_BANK],
     flashcards: FLASHCARDS_BY_TRACK.gcti,
     glossary: GLOSSARY_BY_TRACK.gcti,
     labs: GCTI_LABS,
@@ -170,7 +169,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
       ...SP6_MODULES,
       ...SP7_MODULES,
     ].map(withPracticalExpansion).map(withTrainingReview).map(withProducedVideos).map(withAcronymExpansion),
-    placement: SP_PLACEMENT,
+    placement: placementBlocks('secplus'),
     flashcards: FLASHCARDS_BY_TRACK.secplus,
     glossary: GLOSSARY_BY_TRACK.secplus,
     labs: SP_LABS,
@@ -203,7 +202,7 @@ export const TRACKS: Record<TrackId, TrackMeta> = {
     sections: OP_SECTIONS,
     modules: [...OP1_MODULES, ...OP2_MODULES, ...OP3_MODULES, ...OP4_MODULES, ...OP5_MODULES, ...OP6_MODULES]
       .map(withQuestionReview(OPO_REVIEW)),
-    placement: [],
+    placement: placementBlocks('opo'),
     flashcards: FLASHCARDS_BY_TRACK.opo,
     glossary: GLOSSARY_BY_TRACK.opo,
     labs: OP_LABS,

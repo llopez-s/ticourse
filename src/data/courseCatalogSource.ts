@@ -24,8 +24,8 @@ function projectTrack(track: TrackMeta): CourseTrackCatalog {
     })),
     placement: track.placement.map(({ id, sectionId }) => ({ id, sectionId })),
     flashcardIds: track.flashcards.map(({ id }) => id),
-    supuestos: track.supuestos.map(({ id, sectionIds, title, minutes, integrator }) => ({
-      id, sectionIds, title, minutes, integrator,
+    supuestos: track.supuestos.map(({ id, track, sectionIds, version, title, brief, minutes, integrator }) => ({
+      id, track, sectionIds, version, title, brief, minutes, integrator,
     })),
     exam: { passPct: track.exam.passPct, sprint: track.exam.sprint },
   };

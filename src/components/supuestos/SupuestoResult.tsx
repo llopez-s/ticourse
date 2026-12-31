@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { moduleById, sectionById } from '../../data/course';
+import { moduleById, sectionById } from '../../data/courseProgress';
 import { downloadLabFile } from '../../lib/labWorkspace';
 import { useStore } from '../../lib/store';
 import type { Supuesto, SupuestoMeta } from '../../lib/supuesto';
