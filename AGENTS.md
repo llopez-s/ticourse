@@ -19,4 +19,5 @@ Sigue el [estudio local](video/engine/docs/estudio-local.md) desde la selección
 Comprueba primero si el guion ya tiene una grabación o una entrega. Conserva los vídeos grabados,
 aprobados o publicados. Antes de entregar, verifica el archivo final y revisa la reproducción completa
 con subtítulos. Distingue la producción local, la subida privada, la publicación y la integración en el
-curso según el alcance del encargo. Mantén las referencias de voz y los materiales privados fuera de Git.
+curso según el alcance del encargo. Para subir e integrar usa `npm run video:subir` y `npm run video:integrar`
+(ver [YouTube y plataforma](video/engine/docs/produccion-blender.md#youtube-y-plataforma)), sin copiar scripts. Mantén las referencias de voz y los materiales privados fuera de Git.

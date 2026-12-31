@@ -3,6 +3,7 @@ import { ALL_MODULES, ALL_PLACEMENT, ALL_QUESTIONS, contentSections, sectionById
 import { isYouTubeBlock, isYouTubeId } from '../lib/youtube';
 import { CLASSIFY_DATA, LABS, ORDER_DATA, SELECT_DATA } from './labs';
 import { TRACKS } from './tracks';
+import { VIDEO_INVENTORY } from './security/video-inventory';
 import { GCTI_BANK } from './gcti-bank';
 import { PLACEMENT_BLOCK_N } from '../lib/placement';
 
@@ -602,6 +603,22 @@ describe('lesson videos', () => {
     expect(links.map(({ href }) => href)).toEqual(
       [0, 19, 61, 102, 138, 208, 249, 320, 358, 409, 445].map((s) => `/learn/op2m3?video=confianza-cero-arcedo&start=${s}`),
     );
+  });
+
+  it('every list of chapters opens the player of its own lesson at each chapter of a video it shows', () => {
+    const lists = ALL_MODULES.flatMap((m) =>
+      m.blocks.flatMap((b) => {
+        const links = b.t === 'links' ? b.items.map((i) => i.href).filter((href) => href.includes('?video=')) : [];
+        return links.length ? [{ lesson: m, links }] : [];
+      }),
+    );
+    expect(lists.length).toBeGreaterThan(0);
+    for (const { lesson, links } of lists) {
+      const id = new URLSearchParams(links[0].split('?')[1]).get('video');
+      const video = VIDEO_INVENTORY.find((v) => v.id === id);
+      expect(lesson.blocks.some((b) => b.t === 'video' && b.transcript === video?.transcript), `${lesson.id} · ${id}`).toBe(true);
+      expect(links).toEqual(video?.chapters.map((c) => `/learn/${lesson.id}?video=${id}&start=${c.start}`));
+    }
   });
 
   it('every video block points at relative public assets that exist', async () => {

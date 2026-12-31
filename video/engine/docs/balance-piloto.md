@@ -418,7 +418,7 @@ un solo clip de 3.816.926 bytes. En este intento el render duró 75,19 s y el pr
 
 Se probó el selector `siguiente` con el inventario completo. Propuso `campus-arcedo` para Redes y
 ENS y `examen-indice` para GCTI. Ambos superaron `validar`. En Security+ indicó que no quedaban
-guiones nuevos. El orden alfabético sirve de desempate cuando no hay un encargo concreto.
+guiones nuevos. Desde el 2026-12-29 el orden es el de las lecciones; el alfabético solo desempata.
 
 ## Límites y prioridades
 

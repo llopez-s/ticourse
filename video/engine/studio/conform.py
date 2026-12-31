@@ -145,7 +145,7 @@ def texts(job, tl):
         **cfg["manifest"],
         "clarity": True,
         "music": cfg["music"],
-        "renderer": "Blender Cycles + VSE",
+        "renderer": f"Blender {'EEVEE' if cfg['manifest'].get('renderer') == 'eevee' else 'Cycles'} + VSE",
         "scope": cfg["scope"],
         "sourceHash": cfg["sourceHash"],
         "selected": cfg["ids"],

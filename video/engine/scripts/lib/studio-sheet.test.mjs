@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync
 import { join, dirname, basename, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { saveReview, stillnessRow } from './studio-sheet.mjs';
+import { accentRow, heardRow, saveReview, stillnessRow } from './studio-sheet.mjs';
 
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 function setup(t) {
@@ -120,6 +120,9 @@ test('la ficha separa comprobaciones y aprobación y nunca sustituye notas human
   assert.match(draft, /1 capítulo, 1 pregunta ensayada/);
   assert.match(draft, /249,7 s en cola/);
   assert.match(draft, /1 escena · música/);
+  assert.match(draft, /Acento:[^|]*\| Sin medición de acento/);
+  assert.match(draft, /Variedad:[^|]*\| No aplica/);
+  assert.match(draft, /sin escuchar: hola/);
   assert.match(draft, /Decisión de entrega\*\* · Pendiente/);
   assert.match(draft, /Quietud: % quieto[^|]*\| Sin medición de quietud/);
   assert.doesNotMatch(draft, /\[x\]|undefined|NaN|\| <hola>/);
@@ -156,4 +159,23 @@ test('la ficha no se emite para una previa, otro SHA o una reproducción a media
   writeFileSync(join(args.home, 'entrega/blender/montaje.json'), '{"changed":true}');
   await assert.rejects(saveReview(args), /posterior/);
   assert.ok(!existsSync(args.folder));
+});
+test('la ficha cuenta el acento medido y nombra lo que falta por oír', () => {
+  const row = accentRow({
+    a: { letters: 3, judged: 2, seseo: [], doubtful: [{ word: 'hacia' }], weak: [] },
+    b: { letters: 0, judged: 0, seseo: [], doubtful: [], weak: [] },
+  });
+  assert.equal(row, '2 ces y zetas medidas de 3 · 0 con seseo · dudosas en a · tomas sin medir: b');
+});
+test('un «vale» solo cuenta para la toma exacta de este máster', () => {
+  const takes = { a: { sha256: '1' }, b: { sha256: '2' }, c: { sha256: '3' } };
+  const answers = {
+    a: { sha256: '1', decision: 'vale' },
+    b: { sha256: 'antigua', decision: 'vale' },
+    c: { sha256: '3', decision: 'repetir' },
+  };
+  assert.equal(
+    heardRow(['a', 'b', 'c'], takes, answers),
+    '3 tomas con alerta · con «vale» de una persona: a · por repetir: c · sin escuchar: b'
+  );
 });

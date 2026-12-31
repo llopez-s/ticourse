@@ -1,6 +1,6 @@
 # Revisión de un vídeo de Alertópolis
 
-Copia esta ficha en la carpeta local de entrega. Sigue el [procedimiento](produccion-blender.md).
+Copia esta ficha en la carpeta local de entrega. Si `revisar` ya la ha creado, completa esa y no abras otra. Sigue el [procedimiento](produccion-blender.md).
 Deja pendiente cada comprobación sin evidencia. Si un paso no corresponde al encargo, explica el motivo.
 Tras cualquier cambio, abre de nuevo las comprobaciones afectadas y vincúlalas al nuevo máster.
 

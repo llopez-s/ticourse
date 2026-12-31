@@ -53,6 +53,7 @@ const suites = [
   'studio-resume',
   'studio-sheet',
   'studio-readings',
+  'studio-delivery',
 ];
 const jobs = [
   () => check('Node', process.execPath, ['--test', ...suites.map((name) => join(scripts, 'lib', name + '.test.mjs'))]),

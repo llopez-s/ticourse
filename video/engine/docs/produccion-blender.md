@@ -22,8 +22,9 @@ diseño, el alcance, el estado y la ficha de esa producción. Para un **vídeo n
 actualiza las referencias con `git fetch origin main` y ejecuta `npm run video:studio -- siguiente`.
 Puedes acotar la búsqueda con `--pista opo`, `--pista gcti` o `--pista secplus`.
 
-1. **Elegir y comprobar.** `siguiente` solo lee. Ofrece el primer guion disponible en orden alfabético
-   del identificador, salvo que haya una prioridad editorial explícita. Descarta los que ya tienen un
+1. **Elegir y comprobar.** `siguiente` solo lee. Dentro de cada pista ofrece antes las primeras partes que faltan en
+   lecciones que ya enseñan otro vídeo y después sigue el orden del curso: lección y parte. Una segunda parte lo dice
+   en su `video.json` con `"part": "2"`. Una prioridad editorial explícita manda sobre ese orden. Descarta los que ya tienen un
    piloto o episodio local iniciado y los protegidos por las comprobaciones del estudio. Usa `selected.slug`
    para todo el encargo. Si no queda ninguno, informa de ello. Contrasta los encargos de grabación y los
    materiales externos antes de sintetizar. No sustituyas por otro un vídeo pedido por nombre.
@@ -176,7 +177,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
   Primero revisa los ejemplos de emoción que usa el episodio, antes de sintetizar, y después cada toma, antes de gastar horas
   en la imagen. `previa`, `render` y `producir` se detienen si hay seseo; `alinear`, `subtitulos` y `qa` solo avisan. El detalle
   queda en `acento.json`. Para corregirlo cambia la semilla, o la emoción si falla el ejemplo. Si alguien ha **escuchado** la
-  toma y está bien, declara `"acento": "escuchado"`. No lo pongas sin que una persona la oiga.
+  toma y está bien, guarda su «vale» con [`dudas --respuestas`](estudio-local.md#escuchar-solo-lo-dudoso): vale para esa
+  toma exacta y caduca si cambia. No lo guardes sin que una persona la oiga.
   Un ejemplo nuevo debe llevar al menos dos ces o zetas claras y pasar el control. Además del seseo claro,
   el control avisa con «Escucha» de las ces y zetas dudosas (`doubtful`) y de las eses finales flojas (`weak`), con su segundo.
   Esos avisos no detienen nada: se escuchan o se prueba otra semilla. Una ce castellana es un soplido suave y sin voz; si
@@ -242,6 +244,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
 - **Coste.** Prueba primero ambos extremos de cada plano, sus momentos de máxima extensión y un corte
   corto con varias uniones. Revisa un pase completo a media resolución antes del definitivo. En CPU,
   limita hilos y prioridad, mide el primer tramo y deja memoria libre. Alterna síntesis, Whisper y Cycles.
+  Un episodio nuevo puede usar EEVEE, unas tres veces más rápido, con `"renderer": "eevee"` en su `video.json`; ver
+  [Elegir el motor de imagen](estudio-local.md#elegir-el-motor-de-imagen).
   El estudio usa `heavy-lock` en todas las fases de cálculo. Blender iniciado aparte queda fuera del candado. Reanuda por escenas
   solo si coinciden proyecto, medios, ajustes, intervalo, fotogramas y huellas. Nunca cierres sesiones ajenas.
 
@@ -327,25 +331,36 @@ reabre el editable y ve el MP4 entero con subtítulos. El comando cubre solo la 
    de reproducción. Conserva la portada original y crea una copia comprimida para el canal. Escribe
    título, descripción, capítulos, idioma, créditos reales de voz, música e imágenes, aviso de
    simulación cuando proceda y material independiente. Revisa derechos, declaración de contenido
-   sintético, pista, canal Alertópolis y lista de reproducción.
-2. **Subir y publicar.** Si se ha pedido subir, verifica la huella del archivo revisado y empieza en
-   privado. Comprueba antes el registro de subida para evitar duplicados. En Blender usa Studio o una
-   integración que acepte el máster y sus metadatos exactos. El cargador de Remotion espera sus propios
-   archivos. Verifica procesamiento HD, miniatura, subtítulos servidos y capítulos. Publica solo con
+   sintético, pista, canal Alertópolis y lista de reproducción. `--preparar` crea `out/ficha-subida.md` con todo
+   menos el resumen, y la miniatura. Si la ficha ya existe, solo pone al día los capítulos y la versión.
+2. **Subir y publicar.** No copies scripts de otro episodio: estas órdenes sirven para todos.
+
+   ```sh
+   npm run video:subir -- --video <slug> --preparar
+   npm run video:subir -- --video <slug> --comprobar
+   npm run video:subir -- --video <slug> --subir
+   npm run video:subir -- --video <slug> --estado
+   ```
+
+   Las dos primeras no usan la red. `--subir` siempre deja el vídeo en privado, declara la voz sintética y, si se corta,
+   sigue donde estaba sin subirlo dos veces. `--publicar <id>` lo hace público: solo si la propietaria lo pide para ese vídeo. Si se ha pedido subir, verifica la huella del archivo revisado y empieza en
+   privado. El cargador de Remotion espera sus propios archivos: no lo uses aquí. Verifica procesamiento HD, miniatura, subtítulos servidos y capítulos. Publica solo con
    autorización para hacerlo. Si ya está publicado, confirma el ID del canal y del vídeo, estado público
    e inserción disponible y continúa con ese ID.
-3. **Integrar.** Cuando se solicite incorporarlo, usa el montaje real para añadir el registro a
-   [produced-videos.json](../../../src/data/security/produced-videos.json) siguiendo `hora-arcedo`.
-   Lleva al sitio solo póster, transcripción y VTT. Calcula las huellas de esos archivos públicos
-   después de optimizar el PNG y ajustar encabezados. Normaliza CRLF a LF en texto. En `production`
-   indica `"renderer": "Blender"`, `"assetHashFormat": "lf-text-v1"` y las huellas `timelineHash`,
-   `audioSourceHash` y `renderedHash` del informe. Redondea `seconds` hacia arriba en `durationSeconds`.
-   De cada capítulo copia solo `title` y `start` (segundo redondeado hacia abajo). Comparte los títulos
-   entre el MP4, YouTube, la transcripción y la web.
-4. **Lección.** Sigue [el ejemplo de NTP](../../../src/data/opo/op3-m4.ts). Coloca un único bloque
-   `t: 'video'` antes del cuestionario, con póster y transcripción. Genera los enlaces desde
-   `VIDEO_INVENTORY` con `/learn/<lesson>?video=<slug>&start=<segundos>`. Conserva los enlaces
-   existentes y el progreso. Evita crear una cronología ficticia de Remotion o editar los derivados a mano.
+3. **Integrar.** Cuando se solicite incorporarlo, en una rama nueva:
+
+   ```sh
+   npm run video:integrar -- --video <slug>
+   npm run video:integrar -- --video <slug> --aplicar
+   ```
+
+   La primera orden solo dice qué cambiaría. La segunda copia al sitio póster, transcripción y VTT, añade el registro con sus
+   huellas a [produced-videos.json](../../../src/data/security/produced-videos.json), pone el vídeo y sus capítulos en la
+   lección y rehace el inventario. Se detiene si el vídeo subido no es la entrega revisada o si ya está registrado, y
+   avisa si aún no es público. No toca Git.
+4. **Lección.** Revisa el resultado con `git diff`. Una primera parte queda delante de la segunda. Los enlaces salen de
+   `chapterLinks` y del inventario, y una prueba común comprueba que cada lista de capítulos abre su vídeo en su lección:
+   no hace falta escribir una por episodio. Conserva los enlaces existentes y el progreso. No edites los derivados a mano.
 
 ```sh
 node scripts/build-security-inventory.mjs

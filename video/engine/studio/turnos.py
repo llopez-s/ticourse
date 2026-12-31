@@ -144,6 +144,8 @@ def main():
                 code = current.pause()
         if current:
             say(current.name, {0: "terminado", PAUSED: "en pausa"}.get(code, f"error {code}"))
+            if current.name == "voz" and code == 0:
+                say("tomas por escuchar ·", HERE.parents[1] / opt.slug / "out/estudio/episodio/dudas/index.html")
             turns.ended(current.name, code, now)
             current = None
             if code not in (0, PAUSED):

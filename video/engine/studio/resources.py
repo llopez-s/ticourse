@@ -67,6 +67,8 @@ def timing_key(cfg):
                 "compareTakes",
             )
         }
+        # Only when it is not the usual engine: earlier timings stay valid.
+        | ({"renderer": "eevee"} if (cfg.get("manifest") or {}).get("renderer") == "eevee" else {})
     )
 
 
@@ -160,6 +162,8 @@ def blender_command(executable, script, threads):
         "-b",
         "--factory-startup",
         "-noaudio",
+        # With Vulkan, EEVEE hangs in the background on the production laptop.
+        *(["--gpu-backend", "opengl"] if script == "eevee.py" else []),
         "-t",
         threads,
         "--python-exit-code",
@@ -177,6 +181,10 @@ def pose_window(threads, maximum, remaining):
         # Amortize the load of persistent Cycles data. Recheck even a large, fast batch.
         return min(remaining, 32)
     return min(remaining, (1, 2, 4, 7, 12)[threads - 1])
+
+
+# EEVEE compiles its shaders on every start (50-70 s) and its speed does not depend on free threads.
+EEVEE_BATCH = 400
 
 
 def subjobs(jobs, start, count):
@@ -330,6 +338,7 @@ class Job:
         self.waited = 0
         self.pressure = self.busy = self.calm = 0
         self.deferred = set()
+        self.on_gpu = False
         self.io = {}
         self.metrics = {}
         self.samples, self.phase_samples = LoadSamples(), LoadSamples()
@@ -455,21 +464,8 @@ class Job:
             self.status.update(utilization=self.samples.snapshot())
         self.busy = self.busy + 1 if system_cpu > 94 and external > 78 else 0
         self.calm = self.calm + 1 if system_cpu < 83 or external < 55 else 0
-        # A long render must recover after a short burst of foreground work.
-        if os.name == "nt" and (self.busy >= 10 or self.deferred):
-            old = self.deferred
-            self.deferred = adjust_children(
-                active,
-                self.proc.pid,
-                old,
-                yield_now=self.busy >= 10,
-                resume=self.calm >= 6,
-                normal=psutil.BELOW_NORMAL_PRIORITY_CLASS,
-                idle=psutil.IDLE_PRIORITY_CLASS,
-            )
-            if self.deferred - old:
-                self.status["yieldCount"] = self.status.get("yieldCount", 0) + 1
-            self.status["yielded"] = bool(self.deferred)
+        if os.name == "nt":
+            self.give_way(active)
         self.phase_peak = max(self.phase_peak, mib)
         self.phase_cpu = max(self.phase_cpu, round(cpu, 1))
         self.pressure = self.pressure + 1 if avail < 512 else 0
@@ -601,13 +597,43 @@ class Job:
             self.progress(0, 0, label)
         self.checkpoint()
 
+    def give_way(self, active):
+        """Lower our workers while other programs fill the processor, and restore them afterwards.
+        EEVEE stays below normal: it waits for the GPU and barely uses the processor, but at idle priority
+        on a full machine it gets no turn at all and the render stops."""
+        crowded = self.busy >= 10 and not self.on_gpu
+        if not crowded and not self.deferred:
+            return
+        old = self.deferred
+        self.deferred = adjust_children(
+            active,
+            self.proc.pid,
+            old,
+            yield_now=crowded,
+            # A long render must recover after a short burst of foreground work.
+            resume=self.calm >= 6,
+            normal=psutil.BELOW_NORMAL_PRIORITY_CLASS,
+            idle=psutil.IDLE_PRIORITY_CLASS,
+        )
+        if self.deferred - old:
+            self.status["yieldCount"] = self.status.get("yieldCount", 0) + 1
+        self.status["yielded"] = bool(self.deferred)
+
     def dispatch_poses(self, script, payload, label):
+        self.on_gpu = script == "eevee.py"
+        try:
+            self.pose_batches(script, payload, label)
+        finally:
+            self.on_gpu = False
+
+    def pose_batches(self, script, payload, label):
         jobs = payload["jobs"]
         areas = pose_work(jobs)
         count = len(areas) - 1
         goal = budget(self.initial["logical"], self.initial["physical"], 4096, 0, self.cfg["threads"])
         start = time.monotonic()
         offset, retries = 0, 0
+        eevee = script == "eevee.py"
         while offset < count:
             self.checkpoint()
             # Each independent pool may run for minutes. Do not bind the whole
@@ -616,8 +642,10 @@ class Job:
             if offset or retries:
                 memory, disk = payload.get("reserve", (1050, 1))
                 self.reserve(memory, 200 + disk * (count - offset))
-            n = pose_window(self.threads, goal, count - offset)
+            n = min(count - offset, EEVEE_BATCH) if eevee else pose_window(self.threads, goal, count - offset)
             current = {**payload, "jobs": subjobs(jobs, offset, n)}
+            if eevee:
+                current["stop"] = str(self.pause)
             name = label if not offset else f"{label}-{offset + 1:04d}"
             if retries:
                 name += f"-r{retries}"
@@ -632,10 +660,10 @@ class Job:
                 n = paused.args[0]
                 self.status["memoryYields"] = self.status.get("memoryYields", 0) + 1
                 self.pressure = 0
-                print(f"  Cycles · memoria liberada en la pose {offset + n}/{count}.")
+                print(f"  {'EEVEE' if eevee else 'Cycles'} · memoria liberada en la pose {offset + n}/{count}.")
                 self.record(task="ceder-memoria", worker=name, done=offset + n, total=count)
                 if self.status["memoryYields"] > 2:
-                    raise Paused("Memoria insuficiente para reanudar Cycles.") from paused
+                    raise Paused("Memoria insuficiente para reanudar las poses.") from paused
             self.record(
                 task="ciclos",
                 worker=label,
@@ -648,7 +676,7 @@ class Job:
         self.progress(count, count, label)
 
     def blender(self, script, payload, label):
-        if script == "cycles.py" and payload.get("action") == "render":
+        if script in ("cycles.py", "eevee.py") and payload.get("action") == "render":
             self.dispatch_poses(script, payload, label)
             return
         command = blender_command(self.tools["blender"], script, self.threads)

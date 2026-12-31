@@ -686,7 +686,11 @@ const ACTION_SHARE = 0.8;
 const ACTION_REPEATS = 2;
 const ENOUGH_STEPS = 4;
 export function episodeVariety(scenes, version = 1) {
-  if (version < 2) return [];
+  return version < 2 ? [] : varietyFigures(scenes).warnings;
+}
+
+/** The same counts for the quality sheet, so that nobody copies them by hand. */
+export function varietyFigures(scenes) {
   const models = new Map(),
     motions = new Map(),
     seen = new Set();
@@ -725,10 +729,11 @@ export function episodeVariety(scenes, version = 1) {
       for (const cue of cues ?? []) told.add(cue.id);
     }
   }
-  const montage = montageWarnings(scenes);
-  if (!seen.size) return montage;
-  const out = [],
-    wanted = Math.ceil(words / WORDS_PER_MODEL);
+  const montage = montageWarnings(scenes),
+    wanted = Math.ceil(words / WORDS_PER_MODEL),
+    figures = { models: seen.size, wanted, steps, moving };
+  if (!seen.size) return { ...figures, warnings: montage };
+  const out = [];
   if (seen.size < wanted) out.push('Variedad · pocas maquetas · ' + seen.size + ' de ' + wanted);
   if (steps >= ENOUGH_STEPS) {
     for (const [name, n] of models)
@@ -738,7 +743,7 @@ export function episodeVariety(scenes, version = 1) {
   }
   for (const [name, n] of motions)
     if (n > ACTION_REPEATS) out.push('Variedad · acción repetida · ' + name + ' · ' + n + ' veces');
-  return [...out, ...montage];
+  return { ...figures, warnings: [...out, ...montage] };
 }
 
 // Generated locally by preparar. Source wording and identifiers stay together.

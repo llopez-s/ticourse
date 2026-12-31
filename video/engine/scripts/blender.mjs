@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local production only. No network, publishing or recording paths.
-import { existsSync, mkdirSync, renameSync, writeFileSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -23,6 +23,7 @@ const phases = [
   'voz',
   'escuchar',
   'alinear',
+  'dudas',
   'maquetas',
   'pases',
   'comparar',
@@ -47,7 +48,7 @@ const usage =
   'node video/engine/scripts/blender.mjs --video <slug> [' +
   phases.join('|') +
   ']\n' +
-  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)] [--rehacer <id de YouTube> (corregir un vídeo subido)]\n' +
+  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--respuestas archivo.txt (con dudas)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)] [--rehacer <id de YouTube> (corregir un vídeo subido)]\n' +
   '  Tras una pausa, reanudar sigue donde estaba y reanudar <fase> hace antes esa fase.\n  Por defecto produce el piloto local. Nunca sube ni publica. Ver docs/produccion-blender.md.';
 
 function write(file, data) {
@@ -81,6 +82,7 @@ async function main() {
       take: string,
       design: string,
       contra: string,
+      respuestas: string,
       batch: string,
       threads: string,
       help: flag,
@@ -144,6 +146,7 @@ async function main() {
   if (opt.ensayo && !safe(opt.ensayo)) throw Error('Nombre de ensayo no válido');
   if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca con --ensayo: un episodio ya usa la biblioteca común.');
   if (opt.contra && phase !== 'escuchar') throw Error('Usa --contra con escuchar');
+  if (opt.respuestas && phase !== 'dudas') throw Error('Usa --respuestas con dudas');
   if (opt.vse && opt.compacto) throw Error('Elige --vse o --compacto');
   if (opt.resumen && phase !== 'estado') throw Error('Usa --resumen con estado');
   if (opt.detalle && phase !== 'revisar') throw Error('Usa --detalle con revisar');
@@ -284,6 +287,8 @@ async function main() {
     const input = JSON.stringify({
       ...request,
       ...args,
+      // Only this run: a stored request must never answer again for new takes.
+      answers: opt.respuestas ? readFileSync(resolve(opt.respuestas), 'utf8') : undefined,
       engine,
       work,
       partial,

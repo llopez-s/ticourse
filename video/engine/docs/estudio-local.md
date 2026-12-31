@@ -289,7 +289,7 @@ los acercamientos, los datos y los énfasis tienen su propia tabla en [Montaje y
 | `layout` | Composición del paso: `lateral` (la de siempre, por omisión), `protagonista` (maqueta grande con titular y detalle), `doble` (dos maquetas con su rótulo), `diagrama` (con `style: "diagram"`, ver `diagram`) o `datos` (con `data`, ver [Montaje y gestos](#montaje-y-gestos)). Un valor desconocido falla con «Composición desconocida». Fuera de `lateral` solo valen los estilos `normal`, `warning` y `closing`, sin `comparison` ni `conversion` («Estilo solo en lateral»), y las tarjetas de examen solo van en `lateral`. Al cambiar de composición con la misma maqueta, la tira se mueve 12 fotogramas con suavizado; si cambia la maqueta, hay un fundido de 6. Entre dos maquetas con la misma composición, `transition` permite otro cambio. Un tramo más corto que ese movimiento falla con «Composición demasiado breve para el cambio». |
 | `protagonista` | La maqueta se coloca entre 250 y 770 de alto, con la mayor escala que cabe (nunca más de 1,0): se reduce la maqueta, nunca el texto. El titular (`big`, 52 px) va en la franja 190-250 y el detalle (`detail`, 44 px) en 780-850. |
 | `doble` y `second` | Dos maquetas, la primera a la izquierda y la segunda a la derecha, cada una con su rótulo de 44 px debajo: `detail` para la primera y `second.label` para la segunda. `second` es `{"model", "options", "pose", "label"}`; sin `model` usa otra pose de la maqueta del paso. Si falta un rótulo, falla con «Falta el rótulo de cada maqueta · doble». La segunda maqueta tiene una pose fija y no se acerca. |
-| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, por debajo de la cabecera (y ≥ 120) y a 24 px como mínimo de cualquier otro texto (pegados, se leen como una sola frase), en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
+| `pins` | `[{"anchor", "text", "word"}]`. Un rótulo de 40 px o más, fuera de la caja de la maqueta, por debajo de la cabecera (y ≥ 120) y a 24 px como mínimo de cualquier otro texto (pegados, se leen como una sola frase), en el primer lado con sitio (derecha, izquierda, arriba, abajo), unido al ancla por un trazo de 3 px que la sigue aunque la maqueta se mueva. Sin sitio, falla con «Sin sitio para el rótulo · ancla». Con `"side": "izquierda"` (o `derecha`, `arriba`, `abajo`) solo prueba ese lado: úsalo si el trazo cruza otra pieza y parece nombrarla. Un ancla que aún no es visible en esa pose falla con «Ancla oculta en esa pose». |
 | `rings` | `[{"anchor", "word"}]`. Un anillo que crece una vez sobre el ancla durante 14 fotogramas y desaparece. Si el nombre de la acción (`motion`) coincide con el de un ancla, el anillo se añade solo al empezar la acción. Sin sitio, «Sin sitio para el anillo · ancla». |
 | `travel` | Viajeros: `[{"icon", "path", "from", "to", "stops", "ring", "curve", "trail", "color"}]`. `icon` es `packet`, `envelope`, `document`, `folder`, `key`, `bell`, `person` o `shield`; otro falla con «Icono de viajero desconocido». Un punto de `path` es `{"anchor"}`, `{"node": id}` (solo dentro de un diagrama, en el centro del nodo) o `[x, y]`. El nodo debe estar ya dibujado cuando llega el viajero («El viajero llega al nodo antes de que aparezca»). `from`, `to` y `stops` (índice del punto, palabra) son las palabras en que sale, llega y pasa. Con `ring: true` el destino, que debe ser un ancla, recibe un anillo al llegar. Falla con «Viajero demasiado rápido» si recorre más de 1.400 px en menos de 15 fotogramas. `curve` lo lleva en arco, y cada tramo entre dos puntos hace el suyo: con `true` la altura es automática (el 22 % del tramo, 260 px como mucho, sin salirse del escenario por arriba) y con un número son los píxeles de altura, entre −400 y 400 (positivo hacia arriba, negativo hacia abajo). Otro valor falla con «Curva de viajero no válida · true o entre -400 y 400 px, sin cero», y un arco que se sale, con «Viajero fuera del escenario». `trail: true` añade una estela: tres copias siguen al viajero y se apagan («La estela de un viajero es true o false»). `color` es `cyan` (por omisión), `amber` o `coral` («Color de viajero desconocido»); `packet` y `envelope` solo van en cian («El icono packet solo va en cian · usa uno de document, folder, key, bell, person, shield»). |
 | `stamps` | Sellos: `[{"text", "word", "anchor" \| "at": [x, y], "color", "tilt"}]`, dos por paso como mucho («Como mucho 2 sellos por paso»). Solo en versión 2 («Los sellos exigen la versión 2 del diseño»). Un ancla que la acción aún no ha mostrado en esa palabra falla con «Ancla oculta en esa pose»: mueve el sello a una palabra posterior o dale un punto `at`. Un sello de tinta cae de golpe en la palabra, se asienta y se queda hasta el final del paso. `text` lleva hasta 14 caracteres en mayúsculas, a 54 px («Un sello lleva hasta 14 caracteres en mayúsculas»). `color` es `coral` (por omisión), `amber` o `cyan` («Color de sello desconocido»). `tilt` es el giro, de ±12 grados como mucho y −8 por omisión («Giro de sello fuera de ±12 grados»). Va en un ancla o en un punto, nunca en los dos ni en ninguno («Un sello va en un ancla o en un punto, no en los dos»). Con `anchor` sigue a la maqueta, y acaba con su tira si esta termina antes que el paso; sin maqueta falla con «Un sello con ancla necesita una maqueta». Con `at` queda fijo, con el centro dentro de 200-1700 × 150-800 («Punto de sello fuera de 200-1700 × 150-800»). Otros errores: «Falta la palabra del sello», «Palabra fuera del paso», «Sello sin tiempo para leerse» (menos de 30 fotogramas hasta el final del paso), «Sello fuera del escenario», «El sello pisa un rótulo» y, en un diagrama, «Un diagrama no admite sellos». |
@@ -616,6 +616,7 @@ de máxima calidad. Sustituye `producir` por la fase que corresponda.
 | Fase | Resultado o uso |
 | --- | --- |
 | `voz`, `alinear`, `subtitulos` | WAV por toma, transcripción de contraste, timbre, [acento](produccion-blender.md#voz) y alertas, cronología, VTT, SRT y texto. |
+| `dudas` | Página con solo las tomas que hay que oír y por qué. También sale al terminar `subtitulos`. Ver [Escuchar solo lo dudoso](#escuchar-solo-lo-dudoso). |
 | `escuchar` | Copias privadas igualadas a −18 LUFS o al nivel común que evita saturación. Añade `--contra ruta/tomas.json` para una escucha A/B en orden ciego. |
 | `maquetas` | Construcción y extremos a media resolución. Examina `pruebas/`. |
 | `pases`, `comparar` | Acciones 3D a resolución final. `pases --hitos` solo procesa extremos y centros. `comparar` genera mapas de diferencia. Añade `--todas` para comprobar cada pose o `--proponer` para buscar fondos reutilizables. |
@@ -650,7 +651,8 @@ la mezcla en altavoz y auriculares. La aceptación de contenido, naturalidad, ri
 El comando `revisar` guarda una ficha por ejecución verificada y SHA en
 `revision/fichas/<ejecución>-<huella>/ficha-calidad.md`. Extrae las medidas del control del máster
 y conserva los informes de esa revisión. Los campos humanos y las fuentes siguen pendientes. Una
-nueva reproducción de la misma versión respeta las anotaciones. Tras una corrección, repite el
+nueva reproducción de la misma versión respeta las anotaciones. Es la única ficha de calidad: no escribas otra aparte
+ni copies cifras a mano. Quietud, acento, variedad, maquetas y tomas escuchadas salen de los controles. Tras una corrección, repite el
 visionado y completa la ficha del nuevo máster. Con controles anteriores a esta función, repite
 `qa` y luego `revisar` para crearla.
 
@@ -707,7 +709,7 @@ Todas estas órdenes llevan `--episodio`; las de Python, no.
 | 2 | `python -X utf8 video/engine/studio/roces.py <slug> [maqueta ...]` | Piezas enrasadas. |
 | 3 | `pases --hitos` | Tres imágenes finales de cada acción. Míralas todas: `pases` las aprovecha. |
 | 4 | `python -X utf8 video/engine/studio/seco.py <slug> [s04 ...]` | Las escenas con una voz simulada, rápida, lenta e irregular. |
-| 5 | `python -X utf8 video/engine/studio/turnos.py <slug>` | La voz y el resto de las poses. |
+| 5 | `python -X utf8 video/engine/studio/turnos.py <slug>` | La voz y el resto de las poses. Al terminar la voz, la persona escucha `dudas/index.html`. |
 | 6 | `seco.py` otra vez, con las tomas hechas | Con duraciones reales, antes de montar. |
 | 7 | Piloto, `producir`, `revisar --detalle` | El vídeo en movimiento y con sonido. |
 
@@ -717,6 +719,11 @@ por maqueta y dice qué piezas se pisan y en qué poses. También cuenta las que
 que se ven. Separa las caras 3 o 4 mm o haz la pieza con un solo contorno.
 
 **Corregir una maqueta** obliga a repetir todas sus poses. Junta los arreglos de todas y reanuda una sola vez.
+
+**Solo las poses que se usan.** `pases` calcula todas las acciones de cada maqueta, también las que el episodio
+no enseña. Sirve para adelantar mientras no hay voz. Con la voz terminada, sáltatela: `previa` y `producir` piden
+solo las poses del montaje. Si `pases` está a medias, páusala y usa `reanudar previa` y `reanudar producir`: aprovechan
+las que ya están. En `remoto-arcedo` sobraban 293 de 2.414, todas de tres maquetas de biblioteca.
 
 **Turnos.** La voz y las poses se hacen de una en una. `turnos.py` saca primero los hitos, da paso a la voz
 cuando hay sitio de sobra y vuelve a las poses cuando no. Si la voz se para por falta de memoria, pierde el
@@ -733,16 +740,33 @@ No dejes audios ni vídeos sueltos en `video/<slug>/out/`: el estudio los toma p
 detiene con «Producción protegida», que nombra el archivo. Para una escucha usa el nombre `escucha-….mp3` o
 `escucha-….wav`; nunca se lo pongas a una grabación.
 
+### Escuchar solo lo dudoso
+
+Cuando termina la voz, el estudio deja `video/<slug>/out/estudio/episodio/dudas/index.html`. Trae solo las tomas con algún
+aviso, dice qué ha notado en cada una y salta al segundo que hay que oír. Las que no se pudieron medir van
+aparte, al final. La persona pulsa «Vale» o «Repetir», copia las respuestas y las pega en la conversación.
+
+```sh
+npm run video:studio -- --video <slug> dudas --episodio --respuestas respuestas.txt
+```
+
+Guarda en ese archivo el texto tal como lo ha pegado. Las respuestas quedan en `escucha.json`, cada una unida a la
+huella de la toma que se oyó: si la toma cambia, vuelve a salir. Las que tienen «vale» ya no se piden, permiten seguir
+aunque el control de acento avise y constan en la ficha. Para las de «repetir», cambia la semilla y lanza `subtitulos`: la
+página pedirá solo las nuevas. **Nunca escribas una respuesta que no haya dado una persona.**
+
+Pide esta escucha antes del render, mientras salen las poses. Oír las tomas dudosas no sustituye a ver el vídeo entero.
+
 **Voz antes que imagen.** Cuando la voz termine, y antes de gastar horas en el resto de las poses, lee los avisos
 «Acento» y «Escucha» de `turnos-voz.log`. Los primeros se corrigen siempre. Los segundos dicen la toma, la palabra y el segundo
-que alguien debe oír: ces o zetas dudosas y eses finales flojas. Si no se puede escuchar pronto, prueba otra semilla.
+que alguien debe oír: ces o zetas dudosas y eses finales flojas. Están también en la página. Si no se puede escuchar pronto, prueba otra semilla.
 
 ## 5. Corregir sin rehacer
 
 | Cambio | Qué revisar y qué se conserva |
 | --- | --- |
 | Una frase | Cambia el guion, su lectura `[visible\|hablado]`, el léxico del episodio o `takes.<id>.spoken`. Para otra interpretación ajusta solo `seed`. Usa `voz --take <id>` y `alinear --take <id>`. Se conservan las demás tomas. |
-| Acento | `acento.json` nombra la palabra y el segundo. Cambia `seed` en esa toma; si fallan varias con la misma emoción, el problema es el ejemplo. Lo dudoso sale en `doubtful` y `weak`: no detiene nada, pero se escucha ese segundo o se prueba otra semilla. Declara `"acento": "escuchado"` solo si alguien la ha oído y está bien. |
+| Acento | `acento.json` nombra la palabra y el segundo. Cambia `seed` en esa toma; si fallan varias con la misma emoción, el problema es el ejemplo. Lo dudoso sale en `doubtful` y `weak`: no detiene nada, pero se escucha ese segundo o se prueba otra semilla. Si alguien la ha oído y está bien, guarda su «vale» con `dudas --respuestas`. |
 | Respiración confirmada | `breath` contiene ternas de segundo inicial, final y atenuación en dB de la toma cruda. Se aplican rampas suaves sin recortar tiempo. `tempo` acepta 0,858–1. Escucha el resultado en contexto. |
 | Subtítulos | `captionBreaks` enumera todos los bloques de esa toma. Usa `\n` para un salto dentro de un bloque. El texto y el orden deben coincidir. Se conserva la imagen y el AAC. |
 | Rótulo | Edita un paso y prueba `bocetos --scene <id>` (deja en la carpeta solo los de esa escena) o `render --scene <id>`. Reutiliza las poses y las otras escenas si coinciden sus tiempos y capas. |
@@ -775,7 +799,9 @@ de la unidad en devolver el control. Nunca se cierra una aplicación ajena.
 Para Cycles se vuelve a medir el presupuesto al despachar cada grupo de poses. Si solo queda un hilo
 en un equipo de varios núcleos, se realiza un pase y se comprueba de nuevo. Con más holgura el proceso
 conserva los datos de escena durante hasta 32 poses. Solo se reduce la prioridad de procesos propios y se
-restaura cuando vuelve a haber margen. El visor espera a tener 1.536 MiB libres en Windows.
+restaura cuando vuelve a haber margen. EEVEE es la excepción: conserva su prioridad, por debajo de la normal.
+Espera a la gráfica y casi no usa el procesador, pero con la prioridad mínima y el equipo lleno no le toca
+turno y el cálculo se para (20 minutos sin una sola pose en `remoto-arcedo`, 30-12-2026). El visor espera a tener 1.536 MiB libres en Windows.
 
 Antes de calcular las poses, `estados.py` guarda una huella de cada fotograma de la maqueta: la posición,
 la escala y la visibilidad de cada objeto. Si dos poses tienen la misma huella y el mismo recorte, Cycles
@@ -861,6 +887,25 @@ Para volver a medir usa otro nombre de ensayo. La entrega y sus recibos siguen d
   a 1.824 MiB, además del margen de 768 MiB para otras aplicaciones. Si falta memoria, el estudio
   espera. En `tasks.jsonl`, busca `presupuesto-vse` para saber qué perfil se utilizó. La resolución,
   el muestreo de Cycles y los ajustes de vídeo se conservan.
+
+### Elegir el motor de imagen
+
+Cycles es el motor por omisión. Un episodio puede usar EEVEE si su `video.json` lleva `"renderer": "eevee"`; el otro
+valor válido es `"cycles"`. El motor vale para el episodio entero: no se mezclan los dos en un mismo vídeo ni se
+cambia en uno ya producido.
+
+- EEVEE trabaja con la tarjeta gráfica integrada, a través de OpenGL. Con Vulkan se queda colgado en este equipo.
+- Lleva activados los reflejos por trazado de rayos en pantalla y 64 muestras por imagen (16 en las pruebas a menor
+  resolución). La luz queda muy cerca de la de Cycles. Las sombras de contacto son más suaves y el suelo puede tener
+  algo de grano.
+- Cada arranque prepara los materiales durante cerca de un minuto. Por eso Blender sigue abierto hasta 400 poses, en
+  lugar de 32.
+- Calcula siempre el cuadro entero: no usa los recortes de `regions.json`. Reserva unos 800 MiB más que Cycles.
+- Sus imágenes y sus tiempos se guardan aparte de los de Cycles, así que probar un motor no invalida lo hecho con el otro.
+- `comparar` sigue usando Cycles.
+
+Medido el 30-12-2026 con la maqueta `tubo` y el equipo libre: 15,4 s por pose con Cycles y 5,3 s con EEVEE, en las mismas
+poses. Con el equipo ocupado por otros programas, 32 s y 10 s.
 
 ### Calibrar una nueva animación
 

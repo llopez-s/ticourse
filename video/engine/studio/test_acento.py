@@ -10,7 +10,7 @@ import numpy as np
 import soundfile as sf
 
 import acento
-from cache import load
+from cache import atomic, load, sha
 
 SR = 24000
 
@@ -120,6 +120,12 @@ class Accent(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "español de España\na · «vecina»"):
                     run(phase)
                 self.assertEqual(run(phase, acento="escuchado"), [acento.FLAG])
+            # A saved «vale» counts only for the exact take that was heard.
+            atomic(Path(tmp) / "escucha.json", {"a": dict(sha256=sha(wav), decision="vale", note="")})
+            self.assertEqual(run("render"), [acento.FLAG])
+            sf.write(wav, speech(2.1, [(0.75, -8)]), SR)
+            with self.assertRaisesRegex(ValueError, "español de España"):
+                run("render")
             self.assertEqual(len(load(Path(tmp) / "acento.json")["a"]["seseo"]), 1)
 
     def test_an_example_with_seseo_fails_before_speech(self):
