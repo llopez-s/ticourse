@@ -244,7 +244,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Revisa la referencia de voz' }
 - **Coste.** Prueba primero ambos extremos de cada plano, sus momentos de máxima extensión y un corte
   corto con varias uniones. Revisa un pase completo a media resolución antes del definitivo. En CPU,
   limita hilos y prioridad, mide el primer tramo y deja memoria libre. Alterna síntesis, Whisper y Cycles.
-  Un episodio nuevo puede usar EEVEE, unas tres veces más rápido, con `"renderer": "eevee"` en su `video.json`; ver
+  Un episodio nuevo puede usar EEVEE, unas dos veces más rápido por imagen, con `"renderer": "eevee"` en su `video.json`; ver
   [Elegir el motor de imagen](estudio-local.md#elegir-el-motor-de-imagen).
   El estudio usa `heavy-lock` en todas las fases de cálculo. Blender iniciado aparte queda fuera del candado. Reanuda por escenas
   solo si coinciden proyecto, medios, ajustes, intervalo, fotogramas y huellas. Nunca cierres sesiones ajenas.

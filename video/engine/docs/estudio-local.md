@@ -905,7 +905,8 @@ cambia en uno ya producido.
 - `comparar` sigue usando Cycles.
 
 Medido el 30-12-2026 con la maqueta `tubo` y el equipo libre: 15,4 s por pose con Cycles y 5,3 s con EEVEE, en las mismas
-poses. Con el equipo ocupado por otros programas, 32 s y 10 s.
+poses. Con el equipo ocupado por otros programas, 32 s y 10 s. En un episodio entero la ventaja es menor: `remoto-arcedo` fue a 6,1 s por
+pose sin contar una tanda atascada, y los cuatro episodios anteriores con Cycles, a 12,6 s de media (arranques incluidos).
 
 ### Calibrar una nueva animación
 
