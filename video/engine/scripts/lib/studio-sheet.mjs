@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { checkDestination, read, safe } from './studio.mjs';
 import { requireQuality as check } from './blender-quality.mjs';
+import { varietyFigures, varietyWarnings } from './studio-plan.mjs';
 
 const plain = (value) =>
   String(value ?? 'pendiente')
@@ -67,11 +68,65 @@ export function stillnessRow(stillness) {
     : text + '. Sin tramos de más de 10 s fuera de lo exento.';
 }
 
-export function fillSheet({ template, control, review, script, takes, diction, stats, day }) {
+/** What acento.json measured, and who heard the rest. `null` when it belongs to another version of the voice. */
+export function accentRow(accent) {
+  if (!accent) return 'Sin medición de acento de esta versión. Vuelve a ejecutar alinear.';
+  const rows = Object.entries(accent);
+  const sum = (key) => rows.reduce((n, [, r]) => n + (r[key]?.length ?? r[key] ?? 0), 0);
+  const ids = (list) => (list.length ? list.map(([uid]) => uid).join(', ') : 'ninguna');
+  return (
+    sum('judged') +
+    ' ces y zetas medidas de ' +
+    sum('letters') +
+    ' · ' +
+    sum('seseo') +
+    ' con seseo · dudosas en ' +
+    ids(rows.filter(([, r]) => r.doubtful?.length)) +
+    ' · tomas sin medir: ' +
+    ids(rows.filter(([, r]) => !r.judged))
+  );
+}
+
+/** Answers saved with «dudas --respuestas». They only count for the exact WAV that this master uses. */
+export function heardRow(pending, takes, answers = {}) {
+  const now = Object.entries(answers).filter(([uid, r]) => takes[uid]?.sha256 === r.sha256);
+  const said = (what) => now.filter(([, r]) => r.decision === what).map(([uid]) => uid);
+  const left = pending.filter((uid) => !now.some(([id]) => id === uid));
+  return [
+    counted(pending.length, 'toma con alerta', 'tomas con alerta'),
+    'con «vale» de una persona: ' + (said('vale').join(', ') || 'ninguna'),
+    'por repetir: ' + (said('repetir').join(', ') || 'ninguna'),
+    'sin escuchar: ' + (left.join(', ') || 'ninguna'),
+  ].join(' · ');
+}
+
+function varietyRows(scenes, version) {
+  if (version < 2) return ['No aplica a un diseño de la versión 1.', 'No aplica a un diseño de la versión 1.'];
+  const { models, wanted, steps, moving, warnings } = varietyFigures(scenes);
+  const all = [...varietyWarnings(scenes, version), ...warnings];
+  const still = scenes.flatMap((s) => (s.art?.beats ?? []).filter((b) => b.still)).length;
+  return [
+    (all.length ? all.join('; ') + '. Anotar el motivo de cada uno' : 'Ningún aviso') +
+      ' · ' +
+      counted(still, 'imagen marcada como tal', 'imágenes marcadas como tales') +
+      '.',
+    counted(models, 'maqueta distinta', 'maquetas distintas') +
+      ', mínimo ' +
+      wanted +
+      ' · ' +
+      moving +
+      ' de ' +
+      steps +
+      ' pasos con acción 3D. Anotar cuántas maquetas son nuevas.',
+  ];
+}
+
+export function fillSheet({ template, control, review, script, takes, diction, stats, day, accent, answers, version = 1 }) {
   const { media: m, run, project: p, scope } = control;
   const manifest = script.manifest;
   const voice = Object.values(takes)[0];
   const pending = Object.keys(control.voiceAlerts);
+  const [variety, models] = varietyRows(script.scenes, version);
   const moods = Object.entries(takes).filter(([, t]) => t.emocion);
   const fields = {
     'Episodio, pista, lección y perfil': [script.title, m.slug, manifest.track, manifest.lesson, manifest.profile].join(
@@ -116,8 +171,12 @@ export function fillSheet({ template, control, review, script, takes, diction, s
       stats.built +
       ' nuevos. Anotar los cambios.',
     'Alertas de voz revisadas, comparación a igual sonoridad y dispositivo de escucha':
-      (pending.length ? 'Pendientes en ' + pending.join(', ') : 'Sin alertas automáticas') +
-      '. Faltan la escucha completa y el contraste de niveles.',
+      heardRow(pending, takes, answers) + '. Faltan la escucha completa y el contraste de niveles.',
+    'Acento: ces y zetas medidas y con seseo (`acento.json`), tomas «sin medir» y quién las escuchó': accentRow(accent),
+    'Variedad: avisos «Variedad · …» de `validar` (ninguno, o el motivo de cada uno), imágenes marcadas como tales':
+      variety,
+    'Maquetas distintas y mínimo pedido, cuántas son nuevas y pasos con acción 3D, frente a NTP (14 maquetas en 5:18)':
+      models,
     'Fotogramas de lectura, pausas, capítulos y reapertura del editable y del visor':
       counted(p.samples.length, 'render reabierto', 'renders reabiertos') +
       ', ' +
@@ -132,7 +191,7 @@ export function fillSheet({ template, control, review, script, takes, diction, s
     ),
   };
   const rendered = template
-    .replace('Copia esta ficha en la carpeta local de entrega. ', '')
+    .replace('Copia esta ficha en la carpeta local de entrega. Si `revisar` ya la ha creado, completa esa y no abras otra. ', '')
     .split('\n')
     .map((line) => {
       const row = line.match(/^\|\s*([^|]+?)\s*\|\s*\|\s*$/);
@@ -264,6 +323,10 @@ export async function saveReview({ root, home, folder, review, hash }) {
     (_, name) => '](' + local(dir, join(docs, name))
   );
   const diction = read(sources.diction);
+  // The accent has no hash of its own: it is written together with the diction, so both must be of this version.
+  const beside = (name) => (existsSync(join(home, name)) ? read(join(home, name)) : undefined);
+  const live = join(home, 'diccion.json');
+  const sameVoice = existsSync(live) && (await hash(live)) === control.evidence.diction;
   const text = fillSheet({
     template,
     control,
@@ -272,6 +335,9 @@ export async function saveReview({ root, home, folder, review, hash }) {
     takes: read(sources.takes),
     diction,
     stats,
+    accent: sameVoice ? beside('acento.json') : undefined,
+    answers: beside('escucha.json'),
+    version: beside('plan.json')?.designVersion ?? 1,
     day: new Date().toISOString().slice(0, 10),
   });
   mkdirSync(dir, { recursive: true });

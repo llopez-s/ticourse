@@ -36,6 +36,10 @@ PORCELANA = (
     "atajo",
     "cuatro",
     "bastion",
+    "tubo",
+    "centralita", "oficinas", "credencial", "doblellave", "hotel", "peaje", "rodeo", "guias", "pasillo", "pasos", "estreno",
+    "menu",
+    "reparto",
 )
 
 

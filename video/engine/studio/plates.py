@@ -270,6 +270,14 @@ def peaks(ident, asset):
     return sorted(set(found))
 
 
+def renderer(job):
+    """Engine of every pose of the episode: shadows differ, so one video never mixes two.
+    Crop calibration measures Cycles whatever the episode says."""
+    chosen = (job.cfg.get("manifest") or {}).get("renderer", "cycles")
+    require(chosen in ("cycles", "eevee"), "Motor de imagen desconocido · " + str(chosen))
+    return "cycles" if job.phase == "comparar" else chosen
+
+
 def frames_for(
     job, assets, requests, preview=False, full_frame=False, measurements=None, candidates=None, detail=False
 ):
@@ -279,6 +287,8 @@ def frames_for(
 
     require(not (detail and preview), "Una pose de detalle no tiene vista previa")
     store = art_store(job)
+    eevee = renderer(job) == "eevee"
+    script = "eevee.py" if eevee else "cycles.py"
     jobs, tasks, results, requested = [], {}, {}, {}
     # Timing measurements need real renders of every pose.
     states = {} if measurements is not None else fingerprints(job, store, assets, list(requests))
@@ -294,14 +304,14 @@ def frames_for(
             rules = candidates[ident]
         elif not asset["uncalibrated"]:
             rules = WINDOWS[ident]["windows"]
-        plan = pose_plan(asset, requested[ident], crop=not (preview or full_frame or detail), rules=rules)
+        plan = pose_plan(asset, requested[ident], crop=not (preview or full_frame or detail or eevee), rules=rules)
         if detail:
             plan = {frame: plan[frame] for frame in requested[ident]}  # without pose 1, which nothing shows
         copies[ident] = twins(plan, states.get(ident))
         for frame, (anchor, box) in sorted(plan.items()):
             mode = "detalle" if detail else "previo" if preview else "region" if box else "completo"
-            kind = f"{mode}-{ident}-{frame:04d}"
-            sign = key([asset["key"], frame, box, mode, job.blender_revision, store.version("cycles.py")])
+            kind = f"{'eevee-' if eevee else ''}{mode}-{ident}-{frame:04d}"
+            sign = key([asset["key"], frame, box, mode, job.blender_revision, store.version(script)])
             artifact = store.artifact(kind, ".png", sign)
             spec = dict(kind=kind, key=sign, frame=frame, box=box, anchor=anchor)
             if not artifact.valid and frame not in copies[ident]:
@@ -320,12 +330,14 @@ def frames_for(
         count = sum(len(s["frames"]) for s in jobs)
         # Four times the pixels: more memory for the buffers and the denoiser, and larger files.
         memory, disk = (1900, 8) if detail else (1050, 1)
+        if eevee:  # nine full poses peaked at 1781 MiB
+            memory += 800
         job.reserve(memory, 200 + disk * count)
         label = "poses-detalle" if detail else "poses-previas" if preview else "poses"
         payload = dict(action="render", jobs=jobs, cache=str(store.base))
-        if detail:
+        if detail or eevee:
             payload["reserve"] = [memory, disk]
-        job.blender("cycles.py", payload, label)
+        job.blender(script, payload, label)
     total = sum(len(plan) for plan in tasks.values())
     done = 0
     for ident, tasks_for_asset in tasks.items():

@@ -67,7 +67,9 @@ function collect(home, elapsed, warm) {
     .trim()
     .split('\n')
     .filter(Boolean)
-    .map((line) => JSON.parse(line));
+    .map((line) => JSON.parse(line))
+    // Las imágenes de EEVEE cuentan igual que las de Cycles.
+    .map((t) => ({ ...t, task: t.task.replace(/^eevee-/, '') }));
   const poses = stats.filter((t) => t.cached === false && /^(?:completo|region|detalle)-/.test(t.task));
   const control = join(home, 'control.json');
   const acceptance = existsSync(control) ? read(control) : null;

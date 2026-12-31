@@ -27,11 +27,21 @@ def match_level(source, output, target=-18.0):
     return dict(before=round(before, 3), gain=round(gain, 3), lufs=round(actual, 3))
 
 
-def playlist(job, waves):
+def shared_level(paths, target=-18):
+    """The usual level, or the highest one that none of these takes needs a limiter for."""
     import numpy as np
     import soundfile as sf
     import pyloudnorm as pyln
 
+    for path in paths:
+        x, sr = sf.read(path)
+        require(x.ndim == 1 and sr == 24000 and len(x) >= 9600 and np.abs(x).max() > 0.01, "Toma incorrecta")
+        ceiling = pyln.Meter(sr).integrated_loudness(x) - 20 * np.log10(abs(x).max()) - 1
+        target = min(target, float(ceiling))
+    return target
+
+
+def playlist(job, waves):
     origin = job.cfg.get("compareTakes")
     other = load(origin) if origin else {}
     selection = {}
@@ -52,14 +62,7 @@ def playlist(job, waves):
             )
             candidates.append(("Anterior", src))
         # Never change articulation or trim the ends in a listening comparison.
-        target = -18
-        for _, path in candidates:
-            x, sr = sf.read(path)
-            require(
-                x.ndim == 1 and sr == 24000 and len(x) >= 9600 and np.abs(x).max() > 0.01, "Toma incorrecta"
-            )
-            ceiling = pyln.Meter(sr).integrated_loudness(x) - 20 * np.log10(abs(x).max()) - 1
-            target = min(target, float(ceiling))
+        target = shared_level([path for _, path in candidates])
         selection[uid] = (row["display"], target, candidates)
     revision = store.version("listen.py")
     ident = key(

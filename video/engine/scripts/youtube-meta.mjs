@@ -25,7 +25,7 @@ const TRACK_TAGS = {
   gcti: ['GCTI', 'threat intelligence', 'inteligencia de amenazas', 'ciberseguridad', 'FOR578', 'Alertópolis'],
   opo: ['redes', 'oposiciones TIC', 'redes de comunicaciones', 'administración pública', 'informática', 'Alertópolis'],
 };
-const HASHTAGS = {
+export const HASHTAGS = {
   secplus: '#SecurityPlus #Ciberseguridad #Alertópolis',
   gcti: '#ThreatIntelligence #Ciberseguridad #Alertópolis',
   opo: '#Redes #OposicionesTIC #Alertópolis',

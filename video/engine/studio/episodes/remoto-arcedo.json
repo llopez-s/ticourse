@@ -1,0 +1,1234 @@
+{
+  "version": 3,
+  "slug": "remoto-arcedo",
+  "title": "La VPN de quien teletrabaja",
+  "shortTitle": "La VPN de quien teletrabaja",
+  "autoSfx": true,
+  "pilot": [
+    "s02-01",
+    "s02-02",
+    "s02-03",
+    "s02-04",
+    "s02-05"
+  ],
+  "takes": {
+    "s01-01": {
+      "emocion": "intriga"
+    },
+    "s02-03": {
+      "emocion": "intriga"
+    },
+    "s03-01": {
+      "emocion": "calidez"
+    },
+    "s03-06": {
+      "emocion": "alegria"
+    },
+    "s04-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "comprueba",
+        "actionCues": {
+          "13": "hablando",
+          "23": "pasar"
+        }
+      }
+    },
+    "s05-06": {
+      "emocion": "calidez"
+    },
+    "s06-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "solo",
+        "actionCues": {
+          "110": "única",
+          "122": "necesita"
+        }
+      }
+    },
+    "s07-01": {
+      "emocion": "sorpresa"
+    },
+    "s07-03": {
+      "emocion": "intriga"
+    },
+    "s08-01": {
+      "emocion": "sorpresa",
+      "reveal": {
+        "motion": "corta",
+        "actionCues": {
+          "125": "Todo",
+          "135": "quedado"
+        }
+      }
+    },
+    "s09-01": {
+      "emocion": "calidez"
+    },
+    "s10-01": {
+      "emocion": "intriga",
+      "reveal": {
+        "motion": "hueco",
+        "actionCues": {
+          "49": "nueva",
+          "61": "añadido"
+        }
+      }
+    },
+    "s11-01": {
+      "emocion": "alegria"
+    },
+    "s11-04": {
+      "emocion": "calidez"
+    },
+    "s02-02": {
+      "seed": 11
+    },
+    "s09-04": {
+      "seed": 11
+    },
+    "s05-05": {
+      "seed": 11
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "centralita",
+      "label": "CONSORCIO DE ARCEDO  ·  EJEMPLO",
+      "heading": "Suena el teléfono",
+      "beats": [
+        {
+          "at": "ring",
+          "big": "Primer día de teletrabajo",
+          "detail": "Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios",
+          "model": "centralita",
+          "layout": "amplia",
+          "motion": "suena",
+          "actionCues": {
+            "1": "empieza",
+            "13": "Informática",
+            "25": "sonar"
+          }
+        },
+        {
+          "at": "hotel",
+          "big": "La primera llamada",
+          "detail": "Desde un hotel · no conecta",
+          "model": "centralita",
+          "layout": "amplia",
+          "motion": "hotel",
+          "actionCues": {
+            "49": "llamada",
+            "58": "llega"
+          }
+        },
+        {
+          "at": "title",
+          "big": "La VPN de quien teletrabaja",
+          "detail": "Las llamadas del primer día",
+          "model": "oficinas",
+          "layout": "amplia-izquierda",
+          "motion": "persona",
+          "actionCues": {
+            "33": "dudas"
+          }
+        },
+        {
+          "at": "promise",
+          "big": "Qué vas a ver",
+          "model": "tubo",
+          "motion": "tubo",
+          "actionCues": {
+            "35": "protege",
+            "53": "construye",
+            "65": "lleva"
+          },
+          "style": "steps",
+          "title": "Tres preguntas",
+          "label": "QUÉ VAS A VER",
+          "rows": [
+            [
+              "Protección",
+              "Hasta dónde llega"
+            ],
+            [
+              "Construcción",
+              "Con qué se hace"
+            ],
+            [
+              "Tráfico",
+              "Qué va por dentro"
+            ]
+          ],
+          "rowCues": {
+            "1": "protege",
+            "2": "construye",
+            "3": "tráfico"
+          }
+        }
+      ]
+    },
+    "s02-tramo": {
+      "model": "tubo",
+      "label": "TELETRABAJO  ·  EJEMPLO",
+      "heading": "Hasta la pasarela",
+      "beats": [
+        {
+          "at": "net",
+          "big": "Una red que el Consorcio no controla",
+          "detail": "Desde casa se sale por ella a Internet",
+          "model": "tubo",
+          "layout": "amplia",
+          "motion": "sale",
+          "actionCues": {
+            "1": "casa",
+            "13": "Internet",
+            "25": "antes"
+          }
+        },
+        {
+          "at": "tunnel",
+          "big": "Un túnel cifrado entre dos puntos",
+          "detail": "El portátil y la pasarela de la sede",
+          "model": "tubo",
+          "layout": "protagonista",
+          "motion": "tubo",
+          "actionCues": {
+            "35": "túnel",
+            "53": "pasarela",
+            "65": "recibe"
+          },
+          "pins": [
+            {
+              "anchor": "pasarela",
+              "text": "Pasarela VPN",
+              "word": "pasarela"
+            }
+          ],
+          "rings": [
+            {
+              "anchor": "portatil",
+              "word": "portátil"
+            }
+          ]
+        },
+        {
+          "at": "cafe",
+          "big": "Se ve que hay un túnel",
+          "detail": "Lo que lleva dentro, no",
+          "model": "tubo",
+          "layout": "amplia-izquierda",
+          "motion": "espia",
+          "actionCues": {
+            "77": "alguien",
+            "89": "wifi",
+            "97": "túnel"
+          }
+        },
+        {
+          "at": "inner",
+          "big": "El túnel se acaba en la pasarela",
+          "detail": "Después, esta VPN ya no protege",
+          "model": "tubo",
+          "motion": "acaba",
+          "actionCues": {
+            "111": "túnel",
+            "121": "servidores"
+          },
+          "label": "NIST SP 800-77r1  ·  §2.4.2"
+        },
+        {
+          "at": "own",
+          "big": "En ese tramo se puede leer",
+          "detail": "Si la aplicación no cifra por su cuenta",
+          "model": "tubo",
+          "layout": "amplia",
+          "motion": "lee",
+          "actionCues": {
+            "135": "aplicación",
+            "147": "leer"
+          },
+          "style": "warning"
+        },
+        {
+          "at": "claim",
+          "big": "¿Cifrado hasta el final?",
+          "detail": "El de esta VPN, solo hasta la pasarela",
+          "model": "tubo",
+          "layout": "amplia-izquierda",
+          "motion": "acaba",
+          "actionCues": {
+            "111": "VPN",
+            "121": "cifrado"
+          },
+          "stamps": [
+            {
+              "text": "NO",
+              "word": "final",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                850,
+                350
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s03-entrada": {
+      "model": "oficinas",
+      "label": "TELETRABAJO  ·  EJEMPLO",
+      "heading": "Quién se presenta primero",
+      "beats": [
+        {
+          "at": "who",
+          "big": "Entre oficinas, dos equipos",
+          "detail": "Los dos se conocen de antemano",
+          "model": "oficinas",
+          "layout": "amplia",
+          "motion": "dos",
+          "actionCues": {
+            "1": "oficinas",
+            "12": "túnel",
+            "23": "equipos"
+          }
+        },
+        {
+          "at": "who",
+          "word": "Aquí",
+          "big": "Aquí hay una persona",
+          "detail": "La pasarela tiene que saber quién es",
+          "model": "oficinas",
+          "layout": "amplia",
+          "motion": "persona",
+          "actionCues": {
+            "33": "persona",
+            "42": "pasarela",
+            "51": "saber"
+          }
+        },
+        {
+          "at": "cert",
+          "big": "Primero se presenta la pasarela",
+          "detail": "Enseña su certificado, y el portátil lo comprueba",
+          "model": "credencial",
+          "layout": "amplia",
+          "motion": "presenta",
+          "actionCues": {
+            "1": "presenta",
+            "13": "certificado",
+            "24": "comprueba"
+          },
+          "transition": "cortina",
+          "label": "IKEV2 CON EAP  ·  RFC 7296"
+        },
+        {
+          "at": "creds",
+          "big": "Después, la persona",
+          "detail": "Su contraseña y un segundo factor, en otro dispositivo",
+          "model": "credencial",
+          "layout": "amplia-izquierda",
+          "motion": "entrega",
+          "actionCues": {
+            "35": "persona",
+            "44": "contraseña",
+            "55": "segundo"
+          }
+        },
+        {
+          "at": "radius",
+          "big": "Un servidor lo comprueba",
+          "detail": "Y le contesta sí o no a la pasarela",
+          "model": "credencial",
+          "layout": "protagonista",
+          "motion": "contesta",
+          "actionCues": {
+            "71": "pasa",
+            "84": "comprueba",
+            "94": "contesta"
+          },
+          "pins": [
+            {
+              "anchor": "servidor",
+              "text": "Servidor RADIUS · CPD",
+              "word": "servidor",
+              "side": "izquierda"
+            }
+          ]
+        },
+        {
+          "at": "eap",
+          "big": "Ese diálogo se llama EAP",
+          "detail": "Extensible Authentication Protocol · dentro de IKEv2",
+          "model": "oficinas",
+          "layout": "amplia",
+          "motion": "conversa",
+          "actionCues": {
+            "65": "diálogo",
+            "76": "persona",
+            "87": "EAP"
+          }
+        },
+        {
+          "at": "eap",
+          "word": "Entre",
+          "big": "Entre oficinas no hace falta",
+          "detail": "No hay nadie a quien pedirle la contraseña",
+          "model": "oficinas",
+          "layout": "amplia",
+          "motion": "callan",
+          "actionCues": {
+            "99": "oficinas",
+            "110": "falta",
+            "120": "nadie"
+          }
+        },
+        {
+          "at": "ens",
+          "big": "El segundo factor no es opcional",
+          "detail": "La contraseña sola no basta",
+          "model": "doblellave",
+          "layout": "amplia",
+          "motion": "una",
+          "actionCues": {
+            "1": "segundo"
+          },
+          "transition": "empuje",
+          "label": "ESQUEMA NACIONAL DE SEGURIDAD"
+        },
+        {
+          "at": "ens",
+          "word": "Si",
+          "big": "Desde una zona no controlada, lo pide el ENS",
+          "detail": "Medida op.acc.6, refuerzo R8",
+          "model": "doblellave",
+          "layout": "amplia",
+          "motion": "dos",
+          "actionCues": {
+            "33": "entras",
+            "44": "controla",
+            "54": "Seguridad"
+          },
+          "label": "ESQUEMA NACIONAL DE SEGURIDAD"
+        },
+        {
+          "at": "ens",
+          "word": "ya",
+          "big": "Ya en el nivel bajo",
+          "detail": "El menos exigente de los tres",
+          "model": "doblellave",
+          "layout": "amplia-izquierda",
+          "motion": "bajo",
+          "actionCues": {
+            "78": "bajo",
+            "88": "menos"
+          },
+          "label": "ESQUEMA NACIONAL DE SEGURIDAD"
+        },
+        {
+          "at": "addr",
+          "big": "Una dirección interna",
+          "detail": "Y los servidores DNS del Consorcio",
+          "model": "credencial",
+          "layout": "amplia",
+          "motion": "direccion",
+          "actionCues": {
+            "105": "dirección",
+            "118": "DNS",
+            "128": "Ya"
+          },
+          "stamps": [
+            {
+              "text": "CONECTADO",
+              "word": "conectado",
+              "color": "cyan",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s04-p1": {
+      "model": "impostor",
+      "label": "EL AVISO DEL CERTIFICADO  ·  EJEMPLO",
+      "heading": "El aviso del certificado",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "Cifrado, pero ¿hasta quién?",
+          "detail": "Quizá hasta el equipo de un atacante",
+          "model": "impostor",
+          "layout": "amplia",
+          "motion": "engana",
+          "actionCues": {
+            "35": "túnel",
+            "46": "pero",
+            "61": "equipo"
+          },
+          "label": "TRAMPA A  ·  ACEPTAR EL AVISO",
+          "style": "warning"
+        },
+        {
+          "at": "check",
+          "big": "¿Ha caducado?",
+          "detail": "Si les sale a todos, empieza por el certificado",
+          "model": "impostor",
+          "motion": "comprueba",
+          "actionCues": {
+            "1": "mira",
+            "13": "caducado",
+            "23": "aviso"
+          },
+          "label": "MIENTRAS TANTO, INFORMÁTICA"
+        }
+      ]
+    },
+    "s05-hotel": {
+      "model": "hotel",
+      "label": "LA LLAMADA DEL HOTEL  ·  EJEMPLO",
+      "heading": "En el hotel no contesta nadie",
+      "beats": [
+        {
+          "at": "hotelcall",
+          "big": "En el hotel no contesta nadie",
+          "detail": "Sale el primer mensaje y no vuelve nada",
+          "model": "hotel",
+          "layout": "amplia",
+          "motion": "llama",
+          "actionCues": {
+            "1": "llamada",
+            "14": "mensaje",
+            "24": "contesta"
+          }
+        },
+        {
+          "at": "mobile",
+          "big": "Con los datos del móvil, sí",
+          "detail": "La misma VPN conecta a la primera",
+          "model": "hotel",
+          "layout": "amplia-izquierda",
+          "motion": "movil",
+          "actionCues": {
+            "35": "Con",
+            "48": "móvil",
+            "61": "conecta"
+          }
+        },
+        {
+          "at": "notpass",
+          "big": "La contraseña aún no se ha pedido",
+          "detail": "La pista está en la red del hotel",
+          "model": "hotel",
+          "layout": "amplia",
+          "motion": "guarda",
+          "actionCues": {
+            "71": "contraseña",
+            "83": "entrado",
+            "91": "pista"
+          }
+        },
+        {
+          "at": "ipsec",
+          "big": "La VPN del Consorcio usa IPsec",
+          "detail": "IKEv2 · UDP 500 y 4500",
+          "model": "peaje",
+          "layout": "protagonista",
+          "motion": "ipsec",
+          "actionCues": {
+            "201": "Consorcio",
+            "213": "IPsec",
+            "226": "UDP"
+          },
+          "label": "EL CONSORCIO  ·  EJEMPLO",
+          "pins": [
+            {
+              "anchor": "udp",
+              "text": "UDP",
+              "word": "UDP"
+            },
+            {
+              "anchor": "tcp",
+              "text": "TCP",
+              "word": "TCP"
+            }
+          ]
+        },
+        {
+          "at": "blocked",
+          "big": "Hay redes que bloquean el UDP",
+          "detail": "Y el primer mensaje no pasa",
+          "model": "hotel",
+          "layout": "amplia",
+          "motion": "bloquea",
+          "actionCues": {
+            "101": "redes",
+            "112": "UDP",
+            "127": "mensaje"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "UDP BLOQUEADO",
+              "word": "primer",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "fix",
+          "big": "Por ahora, los datos del móvil",
+          "detail": "Es la solución de hoy",
+          "model": "hotel",
+          "layout": "amplia-izquierda",
+          "motion": "movil",
+          "actionCues": {
+            "35": "ahora",
+            "48": "datos",
+            "61": "móvil"
+          }
+        },
+        {
+          "at": "tcp",
+          "big": "IPsec por TCP, último recurso",
+          "detail": "El Consorcio tendría que abrir un puerto nuevo",
+          "model": "hotel",
+          "layout": "amplia",
+          "motion": "cerrado",
+          "actionCues": {
+            "137": "TCP",
+            "148": "último",
+            "159": "puerto"
+          },
+          "label": "RFC 9329  ·  NIST SP 800-77r1"
+        },
+        {
+          "at": "tls",
+          "big": "Otras VPN usan TLS",
+          "detail": "Como las webs seguras · sobre TCP",
+          "model": "peaje",
+          "layout": "amplia",
+          "motion": "tls",
+          "actionCues": {
+            "1": "Otras",
+            "13": "webs",
+            "23": "TCP"
+          },
+          "transition": "cortina",
+          "label": "OTRAS VPN"
+        },
+        {
+          "at": "dtls",
+          "big": "DTLS, la versión para UDP",
+          "detail": "El puerto lo elige cada fabricante",
+          "model": "peaje",
+          "layout": "amplia",
+          "motion": "dtls",
+          "actionCues": {
+            "35": "TLS",
+            "45": "versión",
+            "58": "UDP"
+          },
+          "label": "OTRAS VPN"
+        },
+        {
+          "at": "wg",
+          "big": "Cuatro VPN",
+          "model": "peaje",
+          "motion": "wg",
+          "actionCues": {
+            "67": "tabla",
+            "78": "también"
+          },
+          "style": "steps",
+          "title": "Por dónde va cada una",
+          "label": "LAS CUATRO VPN",
+          "rows": [
+            [
+              "IPsec y DTLS",
+              "UDP"
+            ],
+            [
+              "TLS",
+              "TCP"
+            ],
+            [
+              "WireGuard",
+              "UDP"
+            ]
+          ],
+          "rowCues": {
+            "3": "otra"
+          }
+        },
+        {
+          "at": "menu",
+          "big": "A la carta o menú cerrado",
+          "detail": "WireGuard no negocia los algoritmos",
+          "model": "menu",
+          "motion": "elige",
+          "actionCues": {
+            "1": "Con",
+            "16": "acuerdan",
+            "44": "Esta",
+            "64": "cerrado"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        }
+      ]
+    },
+    "s06-p2": {
+      "model": "peaje",
+      "label": "OTRA RED, NO EL CONSORCIO",
+      "heading": "La que sale del hotel",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "DTLS va sobre UDP",
+          "detail": "Justo lo que esos hoteles bloquean",
+          "model": "peaje",
+          "layout": "amplia",
+          "motion": "choca",
+          "actionCues": {
+            "137": "segunda",
+            "147": "versión",
+            "159": "así"
+          },
+          "label": "TRAMPA B  ·  LA BASADA EN DTLS",
+          "style": "warning"
+        },
+        {
+          "at": "rule-b",
+          "big": "¿Qué deja salir esa red?",
+          "detail": "Pregúntalo si desde casa sí conecta",
+          "model": "peaje",
+          "motion": "mira",
+          "actionCues": {
+            "169": "casa",
+            "180": "pregunta",
+            "190": "salir"
+          },
+          "label": "LA REGLA"
+        }
+      ]
+    },
+    "s07-camino": {
+      "model": "centralita",
+      "label": "LA WEB LENTA  ·  EJEMPLO",
+      "heading": "El rodeo por la sede",
+      "beats": [
+        {
+          "at": "slow",
+          "big": "Una web va más lenta con la VPN",
+          "detail": "La siguiente llamada",
+          "model": "centralita",
+          "layout": "amplia",
+          "motion": "lenta",
+          "actionCues": {
+            "135": "llamada",
+            "148": "fuera",
+            "158": "VPN"
+          }
+        },
+        {
+          "at": "full",
+          "big": "Túnel completo",
+          "detail": "Todo lo del portátil pasa por la sede",
+          "model": "rodeo",
+          "layout": "amplia",
+          "motion": "completo",
+          "actionCues": {
+            "1": "Consorcio",
+            "11": "completo",
+            "23": "todo"
+          },
+          "transition": "empuje",
+          "label": "FULL TUNNEL  ·  EL CONSORCIO, EJEMPLO"
+        },
+        {
+          "at": "trip",
+          "big": "La página da un rodeo",
+          "detail": "Entra en la sede y vuelve a salir hacia la casa",
+          "model": "rodeo",
+          "layout": "protagonista",
+          "motion": "viaje",
+          "actionCues": {
+            "35": "llega",
+            "53": "sale",
+            "65": "Cruza"
+          },
+          "pins": [
+            {
+              "anchor": "linea",
+              "text": "La misma línea, dos veces",
+              "word": "Cruza"
+            }
+          ]
+        },
+        {
+          "at": "why",
+          "big": "¿Para qué ese rodeo?",
+          "detail": "Los mismos controles en casa que en la oficina",
+          "model": "rodeo",
+          "layout": "amplia-izquierda",
+          "motion": "controla",
+          "actionCues": {
+            "79": "rodeo",
+            "92": "casa",
+            "103": "controles"
+          }
+        },
+        {
+          "at": "split",
+          "big": "Otra opción: túnel dividido",
+          "detail": "Por la VPN, solo lo de la organización",
+          "model": "reparto",
+          "layout": "amplia",
+          "motion": "divide",
+          "actionCues": {
+            "1": "dividido",
+            "13": "organización",
+            "26": "resto"
+          },
+          "label": "SPLIT TUNNELING"
+        },
+        {
+          "at": "relief",
+          "big": "La sede se descarga, pero no lo ve",
+          "detail": "Ese tráfico ya no pasa por sus controles",
+          "model": "reparto",
+          "layout": "amplia",
+          "motion": "alivia",
+          "actionCues": {
+            "37": "quita",
+            "52": "pero",
+            "60": "ver"
+          },
+          "label": "SPLIT TUNNELING"
+        },
+        {
+          "at": "bridge",
+          "big": "Un intruso podría usar el túnel",
+          "detail": "Del portátil a la red interna",
+          "model": "reparto",
+          "layout": "amplia",
+          "motion": "cuela",
+          "actionCues": {
+            "69": "alguien",
+            "81": "portátil",
+            "92": "lado"
+          },
+          "style": "warning",
+          "label": "NIST SP 800-77r1  ·  §7.2.1.2"
+        },
+        {
+          "at": "g1",
+          "big": "Las guías no coinciden",
+          "detail": "La de VPN lo desaconseja con fuerza",
+          "model": "guias",
+          "layout": "amplia",
+          "motion": "primera",
+          "actionCues": {
+            "1": "guías",
+            "13": "VPN",
+            "22": "fuerza"
+          },
+          "transition": "relevo",
+          "label": "NIST SP 800-77r1  ·  §7.2.1.2"
+        },
+        {
+          "at": "g2",
+          "big": "La de teletrabajo, con matices",
+          "detail": "Plantéate quitarlo en redes poco fiables",
+          "model": "guias",
+          "layout": "amplia",
+          "motion": "segunda",
+          "actionCues": {
+            "33": "teletrabajo",
+            "45": "plantearse",
+            "55": "redes"
+          },
+          "label": "NIST SP 800-46r2  ·  §3.3.3"
+        },
+        {
+          "at": "g3",
+          "big": "La de confianza cero, otra idea",
+          "detail": "No nombra el túnel dividido: pide llegar sin pasar por la sede",
+          "model": "guias",
+          "layout": "amplia-izquierda",
+          "motion": "tercera",
+          "actionCues": {
+            "65": "confianza",
+            "77": "llegues",
+            "89": "sin"
+          },
+          "label": "NIST SP 800-207  ·  §3.4.1",
+          "stamps": [
+            {
+              "text": "DI QUÉ GUÍA",
+              "word": "preguntan",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                420,
+                250
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s08-p3": {
+      "model": "rodeo",
+      "label": "SE CORTA LA LÍNEA  ·  SUPUESTO",
+      "heading": "La sede se queda sin línea",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Eso sería con túnel dividido",
+          "detail": "Aquí las webs no salen directas desde casa",
+          "model": "reparto",
+          "layout": "amplia",
+          "motion": "divide",
+          "actionCues": {
+            "13": "dividido",
+            "26": "webs"
+          },
+          "label": "TRAMPA A  ·  LAS WEBS SIGUEN",
+          "style": "warning"
+        },
+        {
+          "at": "rule-c",
+          "big": "¿Muchas casas a la vez?",
+          "detail": "Empieza por la línea de la sede",
+          "model": "centralita",
+          "motion": "muchas",
+          "actionCues": {
+            "81": "personas",
+            "93": "casa"
+          },
+          "label": "LA REGLA"
+        }
+      ]
+    },
+    "s09-filtros": {
+      "model": "pasillo",
+      "label": "LA VPN DEL PERSONAL  ·  EJEMPLO",
+      "heading": "Conectado, pero ¿a qué?",
+      "beats": [
+        {
+          "at": "expect",
+          "big": "¿Conectado es llegar a todo?",
+          "detail": "Hay quien lo piensa",
+          "model": "pasillo",
+          "layout": "amplia",
+          "motion": "todo",
+          "actionCues": {
+            "1": "piensa",
+            "11": "conectado",
+            "24": "cualquier"
+          }
+        },
+        {
+          "at": "profile",
+          "big": "Direcciones propias",
+          "detail": "10.20.64.0/24 · solo para la VPN del personal",
+          "model": "credencial",
+          "layout": "amplia-izquierda",
+          "motion": "direccion",
+          "actionCues": {
+            "105": "VPN",
+            "118": "propias"
+          }
+        },
+        {
+          "at": "filters",
+          "big": "Solo lo que necesitan",
+          "detail": "El resto queda cerrado",
+          "model": "pasillo",
+          "layout": "protagonista",
+          "motion": "filtra",
+          "actionCues": {
+            "33": "ellas",
+            "45": "expedientes",
+            "61": "servicios"
+          },
+          "pins": [
+            {
+              "anchor": "puerta1",
+              "text": "Expedientes",
+              "word": "expedientes",
+              "side": "izquierda"
+            },
+            {
+              "anchor": "puerta2",
+              "text": "Registro",
+              "word": "registro",
+              "side": "arriba"
+            },
+            {
+              "anchor": "puerta3",
+              "text": "Directorio, DNS y proxy",
+              "word": "servicios",
+              "side": "derecha"
+            }
+          ]
+        },
+        {
+          "at": "mgmt",
+          "big": "A la red de gestión, nunca",
+          "detail": "Desde ella se configuran los equipos",
+          "model": "pasillo",
+          "layout": "amplia",
+          "motion": "gestion",
+          "actionCues": {
+            "71": "red",
+            "83": "configuran",
+            "93": "equipos"
+          },
+          "label": "VLAN 99  ·  RED DE GESTIÓN"
+        },
+        {
+          "at": "admins",
+          "big": "Administrar va por otra VPN",
+          "detail": "Esas cuentas no entran por aquí",
+          "model": "pasillo",
+          "layout": "amplia",
+          "motion": "admin",
+          "actionCues": {
+            "103": "cuentas",
+            "115": "aquí",
+            "125": "otra"
+          }
+        },
+        {
+          "at": "stolen",
+          "big": "Un portátil en malas manos",
+          "detail": "Cuantos menos sitios alcance, menos daño",
+          "model": "pasillo",
+          "layout": "amplia",
+          "motion": "robado",
+          "actionCues": {
+            "137": "portátil",
+            "148": "malas",
+            "158": "menos"
+          },
+          "style": "warning",
+          "label": "EJEMPLO"
+        },
+        {
+          "at": "steps",
+          "big": "Un orden de búsqueda",
+          "model": "pasos",
+          "motion": "recorre",
+          "actionCues": {
+            "1": "Primero",
+            "23": "Luego",
+            "45": "final"
+          },
+          "style": "steps",
+          "title": "Si algo falla",
+          "label": "EN ESTE ORDEN",
+          "rows": [
+            [
+              "¿Responde?",
+              "La pasarela"
+            ],
+            [
+              "¿Autentica?",
+              "A la persona"
+            ],
+            [
+              "¿Deja llegar?",
+              "Los filtros"
+            ]
+          ],
+          "rowCues": {
+            "1": "Primero",
+            "2": "Luego",
+            "3": "final"
+          }
+        }
+      ]
+    },
+    "s10-p4": {
+      "model": "estreno",
+      "label": "LA APLICACIÓN NUEVA  ·  EJEMPLO",
+      "heading": "La aplicación nueva",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "Reiniciar no cambia el camino",
+          "detail": "Es una reacción muy habitual",
+          "model": "estreno",
+          "layout": "amplia",
+          "motion": "reinicia",
+          "actionCues": {
+            "71": "Reiniciar",
+            "83": "servidor",
+            "95": "habitual"
+          },
+          "label": "TRAMPA C  ·  REINICIAR EL SERVIDOR",
+          "style": "warning"
+        },
+        {
+          "at": "trap-4",
+          "word": "pero",
+          "big": "En la sede ya abre bien",
+          "detail": "El servidor funciona",
+          "model": "estreno",
+          "layout": "amplia",
+          "motion": "sede",
+          "actionCues": {
+            "1": "pero"
+          },
+          "label": "TRAMPA C  ·  REINICIAR EL SERVIDOR"
+        },
+        {
+          "at": "rule-d",
+          "big": "Servicio nuevo, una pregunta",
+          "detail": "¿Se va a usar también desde casa?",
+          "model": "estreno",
+          "layout": "amplia-izquierda",
+          "motion": "permite",
+          "actionCues": {
+            "105": "estrene",
+            "117": "pregunta",
+            "128": "usar"
+          },
+          "label": "LA REGLA"
+        }
+      ]
+    },
+    "s11-cierre": {
+      "model": "centralita",
+      "label": "FIN DEL PRIMER DÍA  ·  EJEMPLO",
+      "heading": "Se calla el teléfono",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Se calla el teléfono",
+          "detail": "Lo que han enseñado las llamadas",
+          "model": "centralita",
+          "layout": "amplia",
+          "motion": "calla",
+          "actionCues": {
+            "103": "acaba",
+            "114": "teléfono",
+            "129": "calla"
+          }
+        },
+        {
+          "at": "rule-1",
+          "big": "La pasarela se presenta primero",
+          "detail": "Y en ella termina el cifrado",
+          "model": "credencial",
+          "layout": "amplia",
+          "motion": "presenta",
+          "actionCues": {
+            "1": "pasarela",
+            "13": "presenta",
+            "24": "antes"
+          },
+          "transition": "relevo",
+          "label": "RECUERDA  ·  1"
+        },
+        {
+          "at": "rule-2",
+          "big": "Sin UDP, la mayoría no arranca",
+          "detail": "IPsec, DTLS y WireGuard van por UDP",
+          "model": "hotel",
+          "layout": "amplia",
+          "motion": "bloquea",
+          "actionCues": {
+            "101": "red",
+            "112": "UDP",
+            "127": "mayoría"
+          },
+          "transition": "empuje",
+          "label": "RECUERDA  ·  2"
+        },
+        {
+          "at": "rule-3",
+          "big": "Todo pasa por la sede",
+          "detail": "Con túnel completo, hasta las webs",
+          "model": "rodeo",
+          "layout": "amplia",
+          "motion": "completo",
+          "actionCues": {
+            "1": "túnel",
+            "11": "completo",
+            "23": "webs"
+          },
+          "transition": "cortina",
+          "label": "RECUERDA  ·  3"
+        },
+        {
+          "at": "rule-4",
+          "big": "Conectar no es llegar a todo",
+          "detail": "Si no llega a una aplicación, mira los filtros",
+          "model": "pasos",
+          "layout": "amplia",
+          "motion": "atasca",
+          "actionCues": {
+            "67": "conecta",
+            "79": "llega",
+            "90": "mira"
+          },
+          "label": "RECUERDA  ·  4"
+        },
+        {
+          "at": "phrase",
+          "big": "Administrar desde fuera",
+          "detail": "Sin dejar el servidor expuesto",
+          "model": "bastion",
+          "layout": "amplia-izquierda",
+          "motion": "entra",
+          "actionCues": {
+            "1": "petición",
+            "15": "administrar",
+            "26": "fuera"
+          },
+          "label": "LO QUE QUEDA"
+        },
+        {
+          "at": "next",
+          "big": "El vídeo de la confianza cero",
+          "detail": "Ahí está la respuesta",
+          "model": "zona",
+          "layout": "amplia-izquierda",
+          "motion": "encoge",
+          "actionCues": {
+            "33": "Eso"
+          },
+          "label": "LO QUE QUEDA"
+        },
+        {
+          "at": "endcard",
+          "big": "Ahora, el cuestionario",
+          "detail": "El de la lección de acceso remoto",
+          "model": "examen",
+          "layout": "amplia-izquierda",
+          "motion": "plantilla",
+          "actionCues": {
+            "1": "practicar"
+          },
+          "label": "PARA PRACTICAR"
+        }
+      ]
+    }
+  },
+  "mix": {
+    "profile": "claro"
+  }
+}

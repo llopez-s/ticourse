@@ -313,6 +313,20 @@ class PinRingTests(unittest.TestCase):
         moved = next(r for r in self.pins(d) if r["kind"] == "text")["box"]
         self.assertFalse(overlaps(moved, free))
 
+    def test_pin_goes_to_the_side_the_design_asks_for(self):
+        spots = {}
+        for side in (None, "derecha", "izquierda"):
+            b, i = self.board((700, 300, 1200, 880))
+            b.pin(i, [400, 400], "DIST1", "DIST1", 20, 400, side=side)
+            spots[side] = next(r for r in self.pins(b) if r["kind"] == "text")["box"]
+        self.assertEqual(spots[None], spots["derecha"])
+        self.assertLess(spots["izquierda"][2], 700)
+        b, i = self.board((40, 300, 1200, 880))
+        with self.assertRaisesRegex(ValueError, "Sin sitio para el rótulo"):
+            b.pin(i, [400, 400], "DIST1", "DIST1", 20, 400, side="izquierda")
+        with self.assertRaisesRegex(ValueError, "Lado de rótulo desconocido"):
+            b.pin(i, [400, 400], "DIST1", "DIST1", 20, 400, side="left")
+
     def test_pin_keeps_a_margin_from_other_text(self):
         low = (964, 300, 1826, 880)
         b, i = self.board(low)

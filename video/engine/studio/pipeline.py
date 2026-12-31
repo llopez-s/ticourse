@@ -9,10 +9,11 @@ ROUTES = {
     "voz": ["voz"],
     "escuchar": ["voz", "escuchar"],
     "alinear": ["voz", "alinear"],
+    "dudas": ["voz", "alinear", "dudas"],
     "maquetas": ["maquetas"],
     "pases": ["maquetas", "pases"],
     "comparar": ["maquetas", "comparar"],
-    "subtitulos": ["voz", "alinear", "tiempos", "subtitulos"],
+    "subtitulos": ["voz", "alinear", "dudas", "tiempos", "subtitulos"],
     "mezcla": ["voz", "alinear", "tiempos", "mezcla"],
     "montar": ["voz", "alinear", "tiempos", "maquetas", "montar"],
     "bocetos": ["voz", "alinear", "tiempos", "maquetas", "montar", "bocetos"],
@@ -83,7 +84,12 @@ def produce(job):
                 asr = recognize(job, {**waves, **extras})
                 report = voice_checks(job, waves, asr)
                 message_checks(job, report, lines, asr)
-                check_accent(job, waves, asr, report)
+                accent = check_accent(job, waves, asr, report)
+            elif phase == "dudas":
+                from dudas import write
+
+                texts = {t["id"]: t["display"] for t in [*job.takes, *lines]}
+                write(job, {**waves, **extras}, texts, report, accent)
             elif phase == "tiempos":
                 from conform import conform
 
