@@ -4,7 +4,7 @@ import quizzes from 'virtual:course-quiz-loaders';
 import exams from 'virtual:course-exam-loaders';
 import { moduleById, modulesOf, sectionsOf } from '../data/courseProgress';
 import { useStore } from '../lib/store';
-import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, matches, notebook, revealQuestions, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
+import { hasNotebookDraft, retryNotebook, isReviewDue, reviewQueue, plannedReview, plannedReviewQueue, projectNotebookRows, notebook, revealQuestions, recordMistakes, reviewPath, type Mistake } from '../lib/notebook';
 import { readReview, restoreReview, saveReview } from '../lib/reviewSession';
 import { md } from '../lib/md';
 import { shuffle, todayStr } from '../lib/util';
@@ -108,10 +108,9 @@ function Notebook({ track, generation, questions }: {
   const typeFilter = useRef<HTMLSelectElement>(null);
   const [saved, setSaved] = useState(() => readReview(track, generation));
 
-  const rows = (list ?? []).flatMap(m => {
-    const item = questions.get(m.id);
-    return item && matches(m, item.q) ? [{ ...item, m }] : [];
-  });
+  // A filter or review step must not re-sign every recorded question. Both inputs
+  // are replaced on data changes; eligibility still uses the live clock below.
+  const rows = useMemo(() => projectNotebookRows(list, questions), [list, questions]);
   const paused = restoreReview(saved, rows);
   const initial = params.get('resume') === '1' ? paused : undefined;
   const [session, setSession] = useState<Row[]>(initial?.items ?? []);

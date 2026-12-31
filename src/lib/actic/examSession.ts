@@ -1,6 +1,7 @@
 import { DISTRICTS } from '../../data/actic/curriculum';
 import type { ExamDraft, Finished, Form } from './book';
 import { bankOf, finish, interact, MAX_POINTS, type grade, type Bank, type Interaction } from './exam';
+import { fullySolved, grantProven } from './credits';
 import { register, write } from './progress';
 import { useStore } from '../store';
 import type { ExamResult } from '../types';
@@ -54,7 +55,7 @@ export function dispatchExam(bank: Bank, visible: ExamDraft, event: Interaction,
       subjects.set(task.indicator, Math.min(subjects.get(task.indicator) ?? 1, portion));
     }
     return register(
-      next,
+      grantProven(next, fullySolved(grading.results), 'exam'),
       [...subjects].map(([code, score]) => ({
         source: 'exam',
         activity: 'exam-' + draft.id,

@@ -66,7 +66,8 @@ def nearest(ident, frame):
     found = nearest.found.get(ident)
     if found is None:
         found = {}
-        for folder in LIBRARY.glob(f"completo-{ident}-*"):
+        prefix = "eevee-" if nearest.renderer == "eevee" else ""  # never the poses of the other engine
+        for folder in LIBRARY.glob(f"{prefix}completo-{ident}-*"):
             files = [p for p in folder.glob("*.png") if ".part" not in p.name]
             if files:
                 found[int(folder.name[-4:])] = max(files, key=lambda p: p.stat().st_mtime)
@@ -76,6 +77,7 @@ def nearest(ident, frame):
 
 
 nearest.found = {}
+nearest.renderer = "cycles"
 
 
 def main(slug, *only):
@@ -91,6 +93,7 @@ def main(slug, *only):
     request, assets = load(work / "episodio/plan.json"), load(work / "episodio/maquetas.json")
     design = load(HERE / "episodes" / (slug + ".json"))
     scenes = request["scenes"]
+    nearest.renderer = request["manifest"].get("renderer", "cycles")
     for s in scenes:
         s["art"] = {**s["art"], **copy.deepcopy(design["scenes"][s["id"]])}
         for entry in model_entries(s["art"]):

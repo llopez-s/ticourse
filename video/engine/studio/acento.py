@@ -10,7 +10,7 @@ Kept apart from voice.py, whose fingerprint keys every delivered recognition.
 import re
 from pathlib import Path
 from alignment import norm
-from cache import atomic, require
+from cache import atomic, require, sha
 
 HOP = 0.005
 MIN_EVENT = 0.035
@@ -230,6 +230,7 @@ def check_example_accents(job):
 def check_accent(job, waves, asr, report):
     """Write acento.json, flag diccion.json and stop before the image if a take has seseo."""
     import soundfile as sf
+    from dudas import approved
 
     result, wrong = {}, []
     for row in job.takes:
@@ -238,7 +239,7 @@ def check_accent(job, waves, asr, report):
         found = result[uid] = seseo(samples, sr, asr[uid]["words"], row["spoken"])
         if found["seseo"]:
             report[uid]["flags"].append(FLAG)
-            if row.get("acento") != "escuchado":
+            if row.get("acento") != "escuchado" and not approved(job, uid, sha(waves[uid])):
                 wrong.append(f"{uid} · {describe(found)}")
     atomic(job.home / "acento.json", result)
     if any(found["seseo"] for found in result.values()):
@@ -259,5 +260,6 @@ def check_accent(job, waves, asr, report):
         not wrong or job.phase not in COSTLY,
         "Hay tomas que no suenan a español de España\n"
         + "\n".join(wrong)
-        + "\nCambia su semilla o su emoción. Si alguien la ha escuchado y está bien, declara «acento»: «escuchado»",
+        + "\nCambia su semilla o su emoción. Si alguien la ha escuchado y está bien, guarda su «vale» con «dudas --respuestas»",
     )
+    return result

@@ -2,9 +2,23 @@ import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DISTRICTS, MISSIONS } from '../../data/actic/curriculum';
 import { duration } from '../../data/actic/calendar';
-import { blockMinutes, FULL_MINUTES, itinerary, setCredit, type Itinerary } from '../../lib/actic/credits';
+import {
+  blockMinutes,
+  FULL_MINUTES,
+  itinerary,
+  setCredit,
+  type Itinerary,
+  type Origin,
+} from '../../lib/actic/credits';
 import { missionLink, useBook, write } from '../../lib/actic/progress';
 import { useStore } from '../../lib/store';
+
+const ORIGINS: Record<Origin, string> = {
+  diagnosis: 'Resolt en una prova o a la diagnosi',
+  test: 'Inclòs en una prova superada',
+  exam: 'Encertat en un simulacre',
+  challenge: 'Encertat en un repte',
+};
 
 export function useItinerary() {
   const b = useBook();
@@ -87,7 +101,7 @@ export function CreditSummary({ plan, manage = false }: { plan: Itinerary; manag
                         </Link>
                         <p className="ac-small">
                           {plan.credits.has(a.code) ? 'Convalidat' : 'Inclòs al pla'} ·{' '}
-                          {duration(blockMinutes[a.code])}
+                          {duration(blockMinutes[a.code])} · {ORIGINS[plan.origins.get(a.code)!]}
                         </p>
                       </div>
                       <CreditToggle code={a.code} active={plan.credits.has(a.code)} />

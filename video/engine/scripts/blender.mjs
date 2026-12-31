@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local production only. No network, publishing or recording paths.
-import { existsSync, mkdirSync, renameSync, writeFileSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -11,6 +11,7 @@ import { progressSummary } from './lib/studio-status.mjs';
 import { detour, parsePhase, pausedMessage, resumed } from './lib/studio-resume.mjs';
 import { directionSheet } from './lib/studio-plan.mjs';
 import { studioTools } from './lib/studio-tools.mjs';
+import { voiceFolder, voiceFor } from './lib/studio-voice.mjs';
 import { checkDestination, partialDestination, plan, preflight, read, safe } from './lib/studio.mjs';
 
 const engine = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +24,7 @@ const phases = [
   'voz',
   'escuchar',
   'alinear',
+  'dudas',
   'maquetas',
   'pases',
   'comparar',
@@ -47,7 +49,7 @@ const usage =
   'node video/engine/scripts/blender.mjs --video <slug> [' +
   phases.join('|') +
   ']\n' +
-  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)] [--rehacer <id de YouTube> (corregir un vídeo subido)]\n' +
+  '  [--episodio] [--scene <id>] [--take <id>] [--design plan.json] [--contra tomas.json (al escuchar)] [--respuestas archivo.txt (con dudas)] [--threads N] [--batch N]\n  [--ensayo <id> [--biblioteca]] [--sin-recorte] [--hitos] [--todas|--proponer|--regiones archivo.json (al comparar)] [--compacto|--vse] [--previa] [--detalle (al revisar)] [--resumen (con estado)] [--rehacer <id de YouTube> (corregir un vídeo subido)]\n' +
   '  Tras una pausa, reanudar sigue donde estaba y reanudar <fase> hace antes esa fase.\n  Por defecto produce el piloto local. Nunca sube ni publica. Ver docs/produccion-blender.md.';
 
 function write(file, data) {
@@ -81,6 +83,7 @@ async function main() {
       take: string,
       design: string,
       contra: string,
+      respuestas: string,
       batch: string,
       threads: string,
       help: flag,
@@ -144,6 +147,7 @@ async function main() {
   if (opt.ensayo && !safe(opt.ensayo)) throw Error('Nombre de ensayo no válido');
   if (opt.biblioteca && !opt.ensayo) throw Error('Usa --biblioteca con --ensayo: un episodio ya usa la biblioteca común.');
   if (opt.contra && phase !== 'escuchar') throw Error('Usa --contra con escuchar');
+  if (opt.respuestas && phase !== 'dudas') throw Error('Usa --respuestas con dudas');
   if (opt.vse && opt.compacto) throw Error('Elige --vse o --compacto');
   if (opt.resumen && phase !== 'estado') throw Error('Usa --resumen con estado');
   if (opt.detalle && phase !== 'revisar') throw Error('Usa --detalle con revisar');
@@ -214,6 +218,7 @@ async function main() {
   try {
     const acquired = performance.now();
     const manifest = readManifest(slug);
+    tools.profile = voiceFolder(engine, voiceFor(manifest));
     const stored = existsSync(job) ? read(job) : undefined;
     if (!['validar', 'doctor'].includes(phase) && !resume && existsSync(pause)) throw Error(pausedMessage(stored, phase));
     const origin = !['doctor', 'validar'].includes(phase) ? preflight(root, slug, { replacing: opt.rehacer }) : undefined;
@@ -259,7 +264,7 @@ async function main() {
     request.notice = trackNotice(manifest.track, manifest.profile, manifest.simulationLabel);
     if (phase === 'validar') return console.log(JSON.stringify(request, null, 2));
     if (!['doctor', 'preparar', 'maquetas', 'pases', 'comparar'].includes(args.phase)) {
-      const verify = spawnSync(process.execPath, [join(engine, 'scripts/qa-blender.mjs'), '--norte', tools.profile], {
+      const verify = spawnSync(process.execPath, [join(engine, 'scripts/qa-blender.mjs'), '--voz', tools.profile], {
         encoding: 'utf8',
         windowsHide: true,
       });
@@ -284,6 +289,8 @@ async function main() {
     const input = JSON.stringify({
       ...request,
       ...args,
+      // Only this run: a stored request must never answer again for new takes.
+      answers: opt.respuestas ? readFileSync(resolve(opt.respuestas), 'utf8') : undefined,
       engine,
       work,
       partial,

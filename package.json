@@ -15,6 +15,8 @@
     "video:audio:elevenlabs": "node video/edr/generate-elevenlabs.mjs",
     "video:audio:import": "node video/edr/import-audio.mjs",
     "video:studio": "node video/engine/scripts/blender.mjs",
+    "video:subir": "node video/engine/scripts/subir-estudio.mjs",
+    "video:integrar": "node video/engine/scripts/integrar-estudio.mjs",
     "video:studio:test": "node video/engine/scripts/probar-estudio.mjs",
     "video:bench": "node video/engine/scripts/medir-blender.mjs",
     "video:review": "node video/engine/scripts/revisar-blender.mjs",

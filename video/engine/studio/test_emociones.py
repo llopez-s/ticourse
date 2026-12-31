@@ -38,7 +38,7 @@ class Studio(unittest.TestCase):
         ]:
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_text(file.name)
-        self.profile = self.root / "perfil"
+        self.profile = self.root / "qwc-norte-plaza"  # the folder names the voice
         self.example(self.profile, 1, "Referencia de siempre.")
         for i, name in enumerate(("intriga", "sorpresa"), 2):
             self.example(self.profile / "emociones" / name, i, "Ejemplo de " + name)
@@ -117,8 +117,21 @@ class InvariantTests(Studio):
         # An explicit «neutra» reaching Python also takes the original route.
         neutral = [{**r, "emocion": "neutra"} for r in self.ROWS]
         with patch("voice.synthesize", return_value="original") as original:
-            self.assertEqual(emociones.synthesize(SimpleNamespace(takes=neutral)), "original")
+            self.assertEqual(emociones.synthesize(SimpleNamespace(takes=neutral, tools=dict(profile=str(self.profile)))), "original")
             original.assert_called_once()
+
+    def test_another_voice_signs_its_own_takes(self):
+        before = self.run_with(emociones.synthesize, self.ROWS, "norte")
+        self.profile = self.root / "qwc-locutor-radio"
+        self.example(self.profile, 5, "Referencia del locutor.")
+        other = self.run_with(emociones.synthesize, self.ROWS, "locutor")
+        self.assertEqual({row["voice"] for row in before.log.values()}, {"qwc-norte-plaza"})
+        self.assertEqual({row["voice"] for row in other.log.values()}, {"qwc-locutor-radio"})
+        self.assertFalse(set(before.keys.values()) & set(other.keys.values()))
+        self.profile = self.root / "sin-registrar"
+        self.example(self.profile, 6, "Nadie la conoce.")
+        with self.assertRaisesRegex(ValueError, "Voz sin registrar"):
+            self.run_with(emociones.synthesize, self.ROWS, "otra")
 
     def test_one_emotion_leaves_the_other_takes_untouched(self):
         before = self.run_with(voice.synthesize, self.ROWS, "antes")
@@ -291,7 +304,7 @@ class ErrorTests(Studio):
 
     def test_vocabulary(self):
         self.assertEqual(
-            list(emociones.EMOTIONS), ["intriga", "sorpresa", "calidez", "alegria"]
+            list(emociones.EMOTIONS), ["intriga", "sorpresa", "calidez", "alegria", "complicidad"]
         )
         for name in ("enfado", "", 3, ["intriga"], "Intriga", "../intriga"):
             with self.assertRaisesRegex(ValueError, "Emoción desconocida · s01-01 .*sorpresa"):

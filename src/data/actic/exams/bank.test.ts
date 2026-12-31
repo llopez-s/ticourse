@@ -19,6 +19,8 @@ import { initialBook, validBook, type Form } from '../../../lib/actic/book';
 import { MISSIONS } from '../curriculum';
 import { loadStations } from '../cases';
 import { DIAGNOSIS } from '../diagnosis';
+import { EXTENDED_DIAGNOSIS } from '../extendedDiagnosis';
+import { SECOND_CHECKS } from '../secondChecks';
 import { CHALLENGES } from '../challenges';
 import { ACTIC_MODULES } from '../track';
 import { materials } from '../materials';
@@ -59,7 +61,10 @@ describe('Banc reservat de l’ACTIC avançat', () => {
     expect(new Set(prompts.map(normalized)).size).toBe(300);
     expect(new Set(all.map((t) => normalized(t.why))).size).toBe(300);
     const cases = await Promise.all(Object.values(loadStations).map((get) => get()));
-    const publicContent = JSON.stringify([DIAGNOSIS, CHALLENGES, ACTIC_MODULES, materials, SUPPORT, cases]);
+    const publicContent = JSON.stringify([
+      [DIAGNOSIS, EXTENDED_DIAGNOSIS, SECOND_CHECKS],
+      [CHALLENGES, ACTIC_MODULES, materials, SUPPORT, cases],
+    ]);
     const exposed = all.filter(
       (t) => publicContent.includes(JSON.stringify(t.prompt)) || publicContent.includes(JSON.stringify(t.why)),
     );

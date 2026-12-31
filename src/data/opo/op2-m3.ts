@@ -1,4 +1,5 @@
 import type { Module } from '../../lib/types';
+import { chapterLinks } from '../security/chapter-links';
 import { VIDEO_INVENTORY } from '../security/video-inventory';
 
 const chapters = VIDEO_INVENTORY.find(video => video.id === 'confianza-cero-arcedo')?.chapters ?? [];
@@ -289,6 +290,14 @@ export const OP2_M3: Module = {
       title: 'El lunes del registro, leído con esta lección',
       md: 'Ejemplo de razonamiento, no diseño del Consorcio: (1) un segundo factor (op.acc.6 R8) habría hecho insuficiente la contraseña robada; (2) un acceso concedido por sesión y con mínimo privilegio, como pide la SP 800-207, habría limitado lo que esa sesión podía alcanzar; (3) el registro de la VPN es lo que permitió fijar la hora y el origen. Cómo se aplica todo esto al teletrabajo del personal es el trabajo del supuesto `op2s1`.',
     },
+    {
+      t: 'video',
+      title: 'La VPN de quien teletrabaja',
+      youtube: 'K9rWn__y1ww',
+      poster: 'videos/remoto-arcedo-poster.png',
+      transcript: 'videos/remoto-arcedo-transcript.txt',
+    },
+    chapterLinks('remoto-arcedo', 'op2m3'),
     {
       t: 'video',
       title: 'Confianza cero, bastión y escritorio remoto: administrar desde fuera',

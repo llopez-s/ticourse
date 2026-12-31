@@ -9,7 +9,8 @@ Usa `git ls-files` / `rg -l` y abre coincidencias/rangos. Para lógica/UI empiez
 Para un vídeo nuevo de cualquier pista, sigue el [procedimiento de producción](video/engine/docs/produccion-blender.md)
 y completa la [ficha de revisión](video/engine/docs/ficha-calidad.md). El mínimo es la edición publicada de
 [«NTP y la hora»](https://llopez-s.github.io/ticourse/#/learn/op3m4?video=hora-arcedo&start=0).
-Usa Blender y, para locución sintética, la referencia Norte en español de España salvo indicación distinta.
+Usa Blender y, para locución sintética, la voz Locutor en español de España salvo indicación distinta.
+Los episodios ya hechos con Norte la conservan ([voces.json](video/engine/studio/voces.json)).
 Antes del render, `subtitulos --episodio` debe salir sin avisos de acento, y las tomas «sin medir» se escuchan.
 Para «Produce el siguiente vídeo pendiente de Alertópolis en local» usa el
 [encargo común](video/engine/docs/produccion-blender.md#encargo-común-para-las-tres-pistas).
@@ -19,4 +20,5 @@ Sigue el [estudio local](video/engine/docs/estudio-local.md) desde la selección
 Comprueba primero si el guion ya tiene una grabación o una entrega. Conserva los vídeos grabados,
 aprobados o publicados. Antes de entregar, verifica el archivo final y revisa la reproducción completa
 con subtítulos. Distingue la producción local, la subida privada, la publicación y la integración en el
-curso según el alcance del encargo. Mantén las referencias de voz y los materiales privados fuera de Git.
+curso según el alcance del encargo. Para subir e integrar usa `npm run video:subir` y `npm run video:integrar`
+(ver [YouTube y plataforma](video/engine/docs/produccion-blender.md#youtube-y-plataforma)), sin copiar scripts. Mantén las referencias de voz y los materiales privados fuera de Git.

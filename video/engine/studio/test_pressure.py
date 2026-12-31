@@ -88,7 +88,7 @@ class MemoryTests(unittest.TestCase):
         job.threads = 6
         job.cfg = {"threads": 6}
         job.worker.side_effect = [YieldMemory(2), None]
-        Job.dispatch_poses(job, "cycles.py", dict(jobs=[dict(frames=[1, 2, 3, 4])]), "poses")
+        Job.pose_batches(job, "cycles.py", dict(jobs=[dict(frames=[1, 2, 3, 4])]), "poses")
         one, two = job.worker.call_args_list
         self.assertEqual(one.args[1]["jobs"][0]["frames"], [1, 2, 3, 4])
         self.assertEqual(two.args[1]["jobs"][0]["frames"], [3, 4])

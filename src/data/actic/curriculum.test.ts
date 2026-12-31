@@ -6,6 +6,7 @@ import { ACTIC_TRACK } from './track';
 import { SUPPORT } from './support';
 import { DIAGNOSIS } from './diagnosis';
 import { EXTENDED_DIAGNOSIS } from './extendedDiagnosis';
+import { SECOND_CHECKS } from './secondChecks';
 import { PILOT } from '../../lib/actic/reservations';
 import { fraction } from '../../lib/actic/assessment';
 
@@ -53,6 +54,34 @@ describe('Currículum ACTIC 2026 · N3', () => {
       expect(aims.some((a) => a.code === t.indicator)).toBe(true);
       expect(fraction(t, { picks: t.rows.map((r) => r.correct), tries: [] })).toBe(1);
     }
+  });
+  it('té una segona pregunta diferent per bloc, sense pistes per la llargada', () => {
+    expect(SECOND_CHECKS.map((t) => t.indicator)).toEqual(aims.map((a) => a.code));
+    const all = [...DIAGNOSIS, ...EXTENDED_DIAGNOSIS, ...SECOND_CHECKS];
+    expect(new Set(all.map((t) => t.prompt)).size).toBe(140);
+    expect(new Set(all.map((t) => t.why)).size).toBe(140);
+    let longest = 0;
+    let choices = 0;
+    for (const t of SECOND_CHECKS) {
+      expect(fraction(t, { picks: t.rows.map((r) => r.correct), tries: [] }), t.indicator).toBe(1);
+      expect(t.kind).not.toBe('boolean');
+      expect(t.why.length, t.indicator).toBeGreaterThan(60);
+      for (const r of t.rows) {
+        expect(new Set(r.options).size, t.indicator).toBe(r.options.length);
+        expect(r.options.every((o) => o === o.trim() && o.length > 0)).toBe(true);
+        expect(r.correct.every((k) => !!r.options[k])).toBe(true);
+        if (t.kind === 'single' || t.kind === 'gaps') {
+          const [good, ...rest] = r.options.map((o) => o.length);
+          choices++;
+          if (good > Math.max(...rest)) longest++;
+        }
+      }
+      if (t.kind === 'pair') expect(new Set(t.rows.flatMap((r) => r.correct)).size).toBe(t.rows.length);
+      // Every category is used at least once.
+      if (t.kind === 'group')
+        expect(new Set(t.rows.flatMap((r) => r.correct)).size, t.indicator).toBe(t.rows[0].options.length);
+    }
+    expect(longest / choices).toBeLessThan(0.45);
   });
   it('tot resultat disposa de demostració, actuació, variant i criteri de retorn', async () => {
     const seen = new Set<string>();

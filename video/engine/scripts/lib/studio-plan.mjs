@@ -7,7 +7,7 @@ import { requireQuality as check } from './blender-quality.mjs';
 const { actions, mixes, anchors: anchorsOf } = JSON.parse(readFileSync(new URL('../../studio/library.json', import.meta.url), 'utf8'));
 // Any other key is a typo: «emotion» would silently leave the take neutral.
 const takeKeys = ['seed', 'spoken', 'tempo', 'breath', 'captionBreaks', 'emocion', 'acento', 'reveal'];
-// Norte's intonation examples, shared with studio/emociones.py. «neutra» is the original reference.
+// The intonation examples every voice has, shared with studio/emociones.py. «neutra» is the original reference.
 const emotions = Object.keys(JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8')));
 export const NEUTRAL = 'neutra';
 const record = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -686,7 +686,11 @@ const ACTION_SHARE = 0.8;
 const ACTION_REPEATS = 2;
 const ENOUGH_STEPS = 4;
 export function episodeVariety(scenes, version = 1) {
-  if (version < 2) return [];
+  return version < 2 ? [] : varietyFigures(scenes).warnings;
+}
+
+/** The same counts for the quality sheet, so that nobody copies them by hand. */
+export function varietyFigures(scenes) {
   const models = new Map(),
     motions = new Map(),
     seen = new Set();
@@ -725,10 +729,11 @@ export function episodeVariety(scenes, version = 1) {
       for (const cue of cues ?? []) told.add(cue.id);
     }
   }
-  const montage = montageWarnings(scenes);
-  if (!seen.size) return montage;
-  const out = [],
-    wanted = Math.ceil(words / WORDS_PER_MODEL);
+  const montage = montageWarnings(scenes),
+    wanted = Math.ceil(words / WORDS_PER_MODEL),
+    figures = { models: seen.size, wanted, steps, moving };
+  if (!seen.size) return { ...figures, warnings: montage };
+  const out = [];
   if (seen.size < wanted) out.push('Variedad · pocas maquetas · ' + seen.size + ' de ' + wanted);
   if (steps >= ENOUGH_STEPS) {
     for (const [name, n] of models)
@@ -738,7 +743,7 @@ export function episodeVariety(scenes, version = 1) {
   }
   for (const [name, n] of motions)
     if (n > ACTION_REPEATS) out.push('Variedad · acción repetida · ' + name + ' · ' + n + ' veces');
-  return [...out, ...montage];
+  return { ...figures, warnings: [...out, ...montage] };
 }
 
 // Generated locally by preparar. Source wording and identifiers stay together.
@@ -775,8 +780,8 @@ export function directionSheet(plan) {
     if (!scene.art?.beats?.length) list.push('Falta dirigir el movimiento y los rótulos de esta escena.', '');
     for (const take of scene.takes) {
       list.push('### ' + take.id + ' · pausa de ' + take.pauseMs + ' ms', '', clean(take.display), '');
-      if (take.display !== take.spoken) list.push('Lectura de Norte · ' + clean(take.spoken), '');
-      if (take.emocion) list.push('Emoción de Norte · ' + clean(take.emocion), '');
+      if (take.display !== take.spoken) list.push('Lectura de la voz · ' + clean(take.spoken), '');
+      if (take.emocion) list.push('Emoción de la voz · ' + clean(take.emocion), '');
       if (take.scriptedSpoken)
         list.push('Contrasta la pronunciación alternativa con el guion · ' + clean(take.scriptedSpoken), '');
       if (take.intercept) list.push('Mensaje de la simulación · ' + clean(take.intercept.text), '');

@@ -2,7 +2,7 @@ import { MISSIONS, type Aim, type Mission } from '../../data/actic/curriculum';
 import type { PlanStep, PlanMinutes } from '../studyPlan';
 import type { ActicBook } from './book';
 import { independent, independentLink, latest, missionLink, record } from './progress';
-import { itinerary } from './credits';
+import { diagnosticAwards } from './credits';
 type Goal = { m: Mission; a: Aim };
 const goals = MISSIONS.flatMap((m) => m.aims.map((a) => ({ m, a })));
 export interface Task extends PlanStep {
@@ -43,10 +43,9 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number, credited: boolean)
           : 'A la diagnosi ha costat aquest pas. Repassa’l amb un exemple.';
     return make(signal.source === 'exam' ? 0 : 1, why, 'guide');
   }
-  // A diagnostic success supersedes earlier practice mistakes for this block.
-  const creditTime = credited
-    ? (signals.find((e) => e.source === 'diagnosis' && e.score === 1)?.time ?? 0)
-    : -1;
+  // A diagnostic, exam or challenge success supersedes earlier practice mistakes.
+  const successes = signals.filter((e) => e.source !== 'file' && e.score === 1);
+  const creditTime = credited ? Math.max(0, ...successes.map((e) => e.time)) : -1;
   const missed = a.outcomes.find((_, i) => {
     const item = last[i];
     return item && item.score < 1 && item.time > creditTime;
@@ -85,7 +84,7 @@ function candidate(b: ActicBook, { m, a }: Goal, now: number, credited: boolean)
   return make(4, 'Comença per un exemple i practica la decisió amb orientacions.', 'guide');
 }
 export function queue(b: ActicBook, now = Date.now()) {
-  const { credits } = itinerary(b);
+  const { credits } = diagnosticAwards(b);
   return goals
     .map((g) => candidate(b, g, now, credits.has(g.a.code)))
     .filter((t): t is Task => !!t)

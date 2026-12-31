@@ -88,6 +88,27 @@ describe('Convalidacions de la diagnosi ACTIC', () => {
     expect(validBook(b)).toBe(true);
   });
 
+  it('calcula el pla de pràctica sense tornar a recórrer la cobertura de totes les missions', () => {
+    const book = initialBook();
+    let evidenceReads = 0;
+    const measured = {
+      ...book,
+      evidence: new Proxy(book.evidence, {
+        get(target, key, receiver) {
+          evidenceReads++;
+          return Reflect.get(target, key, receiver);
+        },
+      }),
+    };
+    const aims = MISSIONS.flatMap((m) => m.aims);
+    const outcomes = aims.reduce((sum, a) => sum + a.outcomes.length, 0);
+    const expected = queue(book, 1000);
+    expect(queue(measured, 1000)).toEqual(expected);
+    // Each candidate consults independent completion, latest evidence and the block's signals.
+    // Deriving diagnostic credits must not scan the outcome evidence a second time.
+    expect(evidenceReads).toBeLessThanOrEqual(2 * outcomes + aims.length);
+  });
+
   it('salta el bloc convalidat, permet reincorporar-lo i no perd els errors posteriors del simulacre', () => {
     const b = correct(0);
     const code = DIAGNOSIS[0].indicator;

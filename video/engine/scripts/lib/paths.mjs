@@ -36,6 +36,12 @@ export const OPTIONAL_MANIFEST_KEYS = Object.freeze({
   adversary: /^[A-Z][A-Z ]{1,30}[A-Z]$/,
   /** Lesson the video belongs to (module id, e.g. "sp4m7" or "s3m3"): the app lesson that embeds it. */
   lesson: /^(sp?|op)\d+m\d+$/,
+  /** Place among the videos of its lesson, when a topic was split («2» = second part). The studio makes them in order. */
+  part: /^[1-9]$/,
+  /** Engine of the 3D images in the Blender studio. Absent = Cycles. EEVEE is about three times faster; a video never mixes both. */
+  renderer: /^(cycles|eevee)$/,
+  /** Synthetic voice of the Blender studio (key of studio/voces.json). Absent = the usual one, or the one it was made with. */
+  narrator: /^[a-z]+$/,
   /** Library track under the mastered mix (a file in video/engine/music/library/, listed in music/LICENSES.md). */
   music: /^[^/\\]+\.(mp3|wav|flac)$/i,
   /**

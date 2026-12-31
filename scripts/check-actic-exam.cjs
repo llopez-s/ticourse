@@ -33,7 +33,7 @@ async function sets(browser, base, bank) {
     if (!turn) assert.deepEqual([...banks], ['A']);
     assert.equal(await page.getByText(/^Ja has vist /).count(), 0);
     const d = await start(page);
-    let missed = false;
+    let missed;
     const formats = new Set();
     for (const [i, id] of d.ids.entries()) {
       const task = bank[id];
@@ -46,7 +46,7 @@ async function sets(browser, base, bank) {
         assert.equal(await page.locator('.ac-solution').count(), 0);
       }
       const wrong = !turn && !missed && task.kind === 'single';
-      missed = missed || wrong;
+      if (wrong) missed = task;
       await respond(scope, task, wrong);
       await button(page, i === 59 ? 'Valida i acaba' : 'Valida').click();
     }
@@ -57,6 +57,14 @@ async function sets(browser, base, bank) {
     assert.equal(b.history.length, turn + 1);
     assert.equal(b.history.at(-1).end, 'validated');
     assert.equal(b.history.at(-1).points, turn ? 570 : 562);
+    // Only blocks with every activity right, and never on a lone true/false.
+    const byBlock = Map.groupBy(d.ids.map((id) => bank[id]), (task) => task.indicator);
+    const proven = [...byBlock].filter(([code]) => (b.selections['proven-' + code] ?? []).includes(1));
+    if (!turn) {
+      assert.ok(proven.length > 0 && proven.length < byBlock.size);
+      assert.ok(proven.every(([, tasks]) => tasks.some((task) => task.kind !== 'boolean')));
+      assert.equal(b.selections['proven-' + missed.indicator], undefined);
+    }
     console.log('lot', form, 'global', seen.size, 'punts', b.history.at(-1).points);
     if (!turn) {
       const review = page.locator('details').filter({ has: page.locator('.ac-solution') });

@@ -24,6 +24,7 @@ HOLD = 120  # a pose held longer than this (4 s) is pushed during the whole hold
 MAX_SCALE = 1.0  # a model strip never magnifies its pose beyond native resolution (spec §7)
 SETTLE = 14  # frames to return to the base scale before the next action
 POSE = (1120, 1024)  # pose pixels in which anchors are expressed (anchors.POSE)
+PIN_SIDES = ("derecha", "izquierda", "arriba", "abajo")  # in the order a pin tries them
 PIN_SIZE = 40  # a pin label is never smaller than this
 ANSWER_WIDTH = 960  # the answer column of version 2 (spec §8)
 ANSWER_LEFT, ANSWER_RIGHT = 1150, 1780  # and the room of its model
@@ -684,9 +685,11 @@ class Board:
             rel = r if rel is None else [min(rel[0], r[0]), min(rel[1], r[1]), max(rel[2], r[2]), max(rel[3], r[3])]
         return [base[0] + rel[0], base[1] + rel[1], base[0] + rel[2], base[1] + rel[3]]
 
-    def pin(self, strip, px, name, text, at, end, late=None, blocked=()):
+    def pin(self, strip, px, name, text, at, end, late=None, blocked=(), side=None):
         """A label tied to a model anchor by a 3 px stroke. The label sits outside the model's opaque box,
-        on the first side with room, and both follow the anchor at every frame (slide in, fade out)."""
+        on the first side with room, and both follow the anchor at every frame (slide in, fade out).
+        `side` asks for one side only, when the stroke would cross another part and seem to name it."""
+        require(side in (None, *PIN_SIDES), "Lado de rótulo desconocido · " + str(side))
         row = self.items[strip]
         require(row["kind"] == "model" and row["a"] <= at < end <= row["b"], "Rótulo fuera de la tira · " + name)
         leaves = end < self.duration
@@ -713,7 +716,7 @@ class Board:
              tx + 8 <= ax <= tx + w - 8),
         ]  # fmt: skip
         chosen = None
-        for rect, line, joined in sides:
+        for rect, line, joined in sides if side is None else [sides[PIN_SIDES.index(side)]]:
             if not joined or max(abs(line[2] - line[0]), abs(line[3] - line[1])) < 1:
                 continue
             at_rest = [[rect[0] + dx, rect[1] + dy, rect[2] + dx, rect[3] + dy] for _, dx, dy, _ in track]
@@ -1944,7 +1947,7 @@ def anchored(board, directed, assets):
                 require(a <= at < b, "Palabra fuera del paso · " + str(pin.get("word")))
                 i, row = strip_at(at, pin["anchor"], d.get("strip"))
                 px, late = anchor_of(row, pin["anchor"])
-                board.pin(i, px, pin["anchor"], pin["text"], at, b, late, d.get("avoid", ()))
+                board.pin(i, px, pin["anchor"], pin["text"], at, b, late, d.get("avoid", ()), pin.get("side"))
             for ring in data.get("rings", []):
                 at = d["when"](ring)
                 require(a <= at < b, "Palabra fuera del paso · " + str(ring.get("word")))

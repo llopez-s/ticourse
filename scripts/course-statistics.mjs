@@ -61,7 +61,7 @@ const table = [
   '|---|---:|---:|---:|---:|---:|',
   ...labels.map((label, index) => '| ' + [label, ...counts.map((items) => items[index])].join(' | ') + ' |'),
   '',
-  '**[ACTIC avanzado](docs/actic-avancat.md)** · ' + info.hours + ' horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. La [matriz de cobertura](docs/actic-cobertura.md) detalla ' +
+  '**[ACTIC avanzado](docs/actic-avancat.md)** · ' + info.hours + ' horas orientativas en catalán. Cada acierto en el diagnóstico convalida el bloque evaluado y acorta el calendario. También se puede convalidar una misión o un distrito enteros con una prueba y un 80 % de bloques demostrados, usar una segunda pregunta por bloque y sumar los aciertos de simulacros y retos. La [matriz de cobertura](docs/actic-cobertura.md) detalla ' +
     info.indicators + ' indicadores y ' + info.outcomes + ' resultados de aprendizaje. Incluye ' + info.files +
     ' archivos de práctica opcionales y ' + info.bank + ' actividades de simulacro en un banco independiente (' + info.a + ' en A, ' +
     info.b + ' en B y ' + info.extra + ' adicionales). Los guiones indican formatos que se trabajan en el itinerario propio.',

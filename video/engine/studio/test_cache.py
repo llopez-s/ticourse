@@ -328,7 +328,7 @@ class DependencyTests(unittest.TestCase):
         worker.tune.side_effect = lambda: setattr(worker, "threads", next(pools))
         worker.tools = {"blender": "blender"}
         worker.threads = 6
-        worker.dispatch_poses.side_effect = lambda *a: Job.dispatch_poses(worker, *a)
+        worker.dispatch_poses.side_effect = lambda *a: Job.pose_batches(worker, *a)
         Job.blender(worker, "cycles.py", dict(action="render", jobs=jobs, cache="store"), "poses")
         calls = worker.worker.call_args_list
         commands = [c.args[0] for c in calls]

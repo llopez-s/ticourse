@@ -66,6 +66,22 @@ describe('Tancament del simulacre i projecció del resultat', () => {
     expect(recordExam).toHaveBeenCalledTimes(1);
   });
 
+  it('grants credit for a fully solved objective on the same recorded exam closure', () => {
+    const d = attempt();
+    const code = '1.1.1';
+    const answers = d.ids.flatMap((id, i) => {
+      const task = bank[id];
+      return task.indicator === code ? [[i, { picks: task.rows.map((row) => row.correct), tries: task.kind === 'steps' ? task.rows.map(() => 1) : [] }]] as const : [];
+    });
+    const [cursor, edit] = answers[0];
+    const visible = open({ ...d, cursor, edit, saved: Object.fromEntries(answers.slice(1)) });
+    expect(dispatchExam(bank, visible, { type: 'finish' }, 2_000)).toBeDefined();
+    const book = readBook(0).book;
+    expect(book.selections).toEqual({ 'proven-1.1.1': [1] });
+    expect(record(book, code)?.recent[0].score).toBe(1);
+    expect(recordExam).toHaveBeenCalledOnce();
+  });
+
   it('does not score an unregistered edit at the deadline or create evidence from an empty form', () => {
     const d = attempt();
     const visible = open({ ...d, edit: correct });

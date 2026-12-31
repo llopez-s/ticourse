@@ -14,8 +14,9 @@ import {
 } from '../../lib/actic/progress';
 import { PILOT, steps } from '../../lib/actic/reservations';
 import { useStore } from '../../lib/store';
-import { blockMinutes, diagnosticFor, startBlock } from '../../lib/actic/credits';
+import { blockMinutes, diagnosticFor, openCheck, startBlock } from '../../lib/actic/credits';
 import { CreditToggle, useItinerary } from './Credits';
+import { TestLink } from './Validation';
 import Practice from './Practice';
 import Reservations from './Reservations';
 
@@ -87,6 +88,8 @@ function Lesson({ m }: { m: Mission }) {
   const go = (n: number) =>
     navigate(n === 2 ? independentLink(b, m, a.code) : missionLink(m, a.code, modes[n]));
   const diagnostic = diagnosticFor(a.code);
+  const open = openCheck(b, a.code);
+  const retry = open && open.key !== diagnostic.key;
   const credited = plan.credits.has(a.code);
   const planned = plan.missions[m.id];
   const minutes = allocation(m.id, planned);
@@ -134,6 +137,7 @@ function Lesson({ m }: { m: Mission }) {
           <p>{m.goal}</p>
         </div>
       </div>
+      <TestLink id={m.id} />
       <details className="ac-card">
         <summary>
           Objectius de la missió · {m.aims.filter((item) => !plan.pending.has(item.code)).length} /{' '}
@@ -190,10 +194,12 @@ function Lesson({ m }: { m: Mission }) {
             <CreditToggle code={a.code} active={credited} />
           </div>
         ) : (
-          !b.work[diagnostic.key]?.checked && (
+          open && (
             <p className="ac-small">
-              <Link to={diagnostic.to} className="ac-link">
-                Comprova si pots convalidar aquest bloc
+              <Link to={diagnostic.to + (retry ? '&intent=2' : '')} className="ac-link">
+                {retry
+                  ? 'Torna a provar de convalidar aquest bloc amb una altra pregunta'
+                  : 'Comprova si pots convalidar aquest bloc'}
               </Link>{' '}
               · {duration(blockMinutes[a.code])}
             </p>

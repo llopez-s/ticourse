@@ -5,6 +5,16 @@ const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
     "lessonId": "op2m3",
     "block": {
       "t": "video",
+      "title": "La VPN de quien teletrabaja",
+      "youtube": "K9rWn__y1ww",
+      "poster": "videos/remoto-arcedo-poster.png",
+      "transcript": "videos/remoto-arcedo-transcript.txt"
+    }
+  },
+  {
+    "lessonId": "op2m3",
+    "block": {
+      "t": "video",
       "title": "Confianza cero, bastión y escritorio remoto: administrar desde fuera",
       "youtube": "F-7UE-eRAm8",
       "poster": "videos/confianza-cero-arcedo-poster.png",

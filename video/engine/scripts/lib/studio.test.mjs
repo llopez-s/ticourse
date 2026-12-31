@@ -14,6 +14,7 @@ import {
   safe,
   selectSources,
 } from './studio.mjs';
+import { VOICES } from './studio-voice.mjs';
 
 function tmp(t) {
   const root = mkdtempSync(join(tmpdir(), 'estudio-prueba-'));
@@ -362,19 +363,24 @@ test('validate costly mistakes without loading a synthesizer or rendering a fram
 test('the emotion of a take is declared in the design and leaves neutral requests unchanged', async () => {
   const { directionSheet } = await import('./studio-plan.mjs');
   const req = production();
-  const ask = (emocion) => plan({ ...req, design: { ...req.design, takes: { 's1-a': { seed: 5, emocion } } } });
+  const ask = (emocion, narrator) =>
+    plan({ ...req, manifest: { ...req.manifest, narrator }, design: { ...req.design, takes: { 's1-a': { seed: 5, emocion } } } });
   const original = JSON.stringify(plan({ ...req, design: { ...req.design, takes: { 's1-a': { seed: 5 } } } }));
   assert.ok(!original.includes('emocion'));
   assert.equal(JSON.stringify(ask('neutra')), original);
   const listed = JSON.parse(readFileSync(new URL('../../studio/emociones.json', import.meta.url), 'utf8'));
-  assert.deepEqual(Object.keys(listed), ['intriga', 'sorpresa', 'calidez', 'alegria']);
+  assert.deepEqual(Object.keys(listed), ['intriga', 'sorpresa', 'calidez', 'alegria', 'complicidad']);
   for (const name of Object.keys(listed)) {
-    const p = ask(name);
+    // Every emotion belongs to some voice, and a voice without its example says so before any model loads.
+    const [narrator] = Object.keys(VOICES.voices).filter((k) => VOICES.voices[k].emotions.includes(name));
+    const p = ask(name, narrator);
     assert.equal(p.scenes[0].takes[0].emocion, name);
-    assert.equal(p.sourceHash, JSON.parse(original).sourceHash);
-    assert.match(directionSheet(p), new RegExp('Emoción de Norte · ' + name));
+    assert.equal(p.sourceHash, ask('neutra', narrator).sourceHash);
+    assert.match(directionSheet(p), new RegExp('Emoción de la voz · ' + name));
   }
-  assert.doesNotMatch(directionSheet(ask('neutra')), /Emoción de Norte/);
+  assert.throws(() => ask('intriga', 'locutor'), /Locutor no tiene ejemplo de intriga · s1-a\. Tiene sorpresa, calidez, complicidad/);
+  assert.throws(() => ask('complicidad', 'norte'), /Norte no tiene ejemplo de complicidad/);
+  assert.doesNotMatch(directionSheet(ask('neutra')), /Emoción de la voz/);
   for (const bad of ['enfado', 'Intriga', 'toString', '', null, 3, ['intriga']])
     assert.throws(() => ask(bad), /Emoción desconocida · s1-a · .*sorpresa/);
 });
@@ -396,7 +402,7 @@ test('direction sheet follows real script cues and keeps the spoken and display 
   const text = directionSheet(p);
   assert.match(text, /alternativa con el guion · Una frase corta/);
   assert.match(text, /s1-a · pausa de 200 ms/);
-  assert.match(text, /Lectura de Norte · Un ejemplo para Norte/);
+  assert.match(text, /Lectura de la voz · Un ejemplo para Norte/);
   assert.match(text, /marca \| Una frase corta/);
   assert.match(text, /Falta dirigir/);
 });

@@ -1,7 +1,7 @@
 # Motor de vídeos de lección
 
 **Para producir un vídeo nuevo**, empieza por el [procedimiento de producción y control de calidad](docs/produccion-blender.md).
-La referencia mínima para las tres pistas es «NTP y la hora». Allí encontrarás la voz Norte en español de
+La referencia mínima para las tres pistas es «NTP y la hora». Allí encontrarás las voces en español de
 España, el montaje en Blender, las pruebas sobre la entrega y la incorporación a la lección. El resto de
 este README documenta la ruta de Remotion. Los comandos de Remotion no montan un proyecto de Blender.
 
@@ -477,7 +477,7 @@ exactamente una vez en sus segmentos. `build-timeline` avisa de las palabras que
 ## Voz: ElevenLabs, Chatterbox o edge-tts
 
 Estas son las voces compatibles con la síntesis interna de Remotion. Para nuevas locuciones sintéticas
-usa como referencia [Norte](docs/produccion-blender.md#voz). El cálculo de crédito de `voice-plan.mjs`
+usa las [voces del estudio](docs/produccion-blender.md#voz). El cálculo de crédito de `voice-plan.mjs`
 solo sirve para presupuestar las alternativas que admite. En Remotion el proveedor lo decide `narration.json` → `"voice"`.
 
 - `"elevenlabs/eleven_v3/<voice_id>"` (actual: **Sarah**, `EXAVITQu4vr4xnSDxMaL`). Usa
