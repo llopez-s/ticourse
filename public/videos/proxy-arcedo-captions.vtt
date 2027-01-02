@@ -1,0 +1,467 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.967
+En un puesto recién cambiado de Arcedo,
+
+00:00:02.967 --> 00:00:06.133
+la aplicación de expedientes
+abre sin problemas.
+
+00:00:06.133 --> 00:00:08.500
+Pero no carga ninguna web de fuera.
+
+00:00:08.800 --> 00:00:11.533
+Es que no salen por el mismo sitio.
+
+00:00:11.533 --> 00:00:13.700
+Vamos a ver quién se pone en medio,
+
+00:00:13.700 --> 00:00:18.333
+quién manda cada error y cómo
+sabe el navegador por dónde salir.
+
+00:00:19.533 --> 00:00:22.833
+La aplicación de expedientes
+está en la red de la casa,
+
+00:00:22.833 --> 00:00:26.433
+y el puesto llega a ella
+sin intermediarios.
+
+00:00:26.433 --> 00:00:29.733
+Las webs de fuera tienen
+una parada más, el proxy.
+
+00:00:30.033 --> 00:00:32.467
+El proxy es como un recadero.
+
+00:00:32.467 --> 00:00:36.600
+Tú le dices qué quieres,
+va él y te lo trae.
+
+00:00:36.600 --> 00:00:38.767
+Y en la tienda solo lo ven a él.
+
+00:00:39.067 --> 00:00:40.967
+¿Para qué tanta vuelta?
+
+00:00:40.967 --> 00:00:43.533
+Para tener un solo sitio donde filtrar,
+
+00:00:43.533 --> 00:00:47.133
+dejar registro y guardar copias
+de lo que mucha gente pide.
+
+00:00:47.433 --> 00:00:50.167
+En el Consorcio no hay atajo.
+
+00:00:50.167 --> 00:00:54.500
+El cortafuegos solo deja salir
+la navegación que viene del proxy.
+
+00:00:54.500 --> 00:00:57.333
+Un puesto que lo intente
+por su cuenta no llega.
+
+00:00:57.633 --> 00:01:01.133
+Este se llama proxy directo,
+y lo elige el navegador,
+
+00:01:01.133 --> 00:01:03.800
+porque lo dice su configuración.
+
+00:01:03.800 --> 00:01:05.633
+Más adelante veremos dónde.
+
+00:01:06.833 --> 00:01:09.567
+¿Y qué le dice el navegador al proxy?
+
+00:01:09.567 --> 00:01:11.767
+Si la web va sin cifrar,
+
+00:01:11.767 --> 00:01:16.733
+le manda la dirección completa
+de la página, para que sepa adónde ir.
+
+00:01:17.033 --> 00:01:20.433
+Con HTTPS no puede hacer eso.
+
+00:01:20.433 --> 00:01:23.233
+El cifrado va de tu navegador a la web,
+
+00:01:23.233 --> 00:01:26.200
+y el proxy no puede leer
+la petición sin romperlo.
+
+00:01:26.500 --> 00:01:31.600
+Entonces le pide otra cosa,
+que abra un camino hasta ese servidor.
+
+00:01:31.600 --> 00:01:37.000
+Si el proxy acepta, se convierte en un
+túnel, y pasa los datos sin mirarlos.
+
+00:01:37.300 --> 00:01:40.433
+Ahora el recadero lleva
+una caja precintada.
+
+00:01:40.433 --> 00:01:44.267
+Por fuera pone a qué tienda va,
+y con eso le basta.
+
+00:01:45.467 --> 00:01:50.567
+Te piden un informe con las páginas que un
+puesto visitó en la web de un proveedor.
+
+00:01:50.567 --> 00:01:55.333
+La web usa HTTPS, y el proxy no descifra.
+
+00:01:55.333 --> 00:01:57.300
+¿Qué puedes sacar de su registro?
+
+00:02:02.433 --> 00:02:07.700
+Que el puesto pidió un túnel hasta
+el servidor del proveedor, y a qué hora.
+
+00:02:07.700 --> 00:02:09.400
+Qué páginas abrió, no.
+
+00:02:09.800 --> 00:02:14.500
+La dirección completa de cada página
+la tendrías con una web sin cifrar.
+
+00:02:14.500 --> 00:02:18.767
+Con HTTPS, esa parte va cifrada.
+
+00:02:18.767 --> 00:02:20.800
+Dilo antes de prometer el informe.
+
+00:02:23.300 --> 00:02:25.267
+Volvamos a la avería.
+
+00:02:25.267 --> 00:02:30.333
+Mira qué sale en la pantalla, porque un
+código de error también es una respuesta,
+
+00:02:30.333 --> 00:02:32.100
+y alguien la ha enviado.
+
+00:02:32.400 --> 00:02:36.900
+El 407 lo manda el proxy,
+que te pide que te identifiques.
+
+00:02:36.900 --> 00:02:41.200
+El 401 también pide credenciales,
+pero las pide la propia web.
+
+00:02:41.500 --> 00:02:44.667
+El 504 es de alguien que está en medio.
+
+00:02:44.667 --> 00:02:48.833
+Pasó tu petición al siguiente,
+y no le contestaron a tiempo.
+
+00:02:49.133 --> 00:02:54.033
+En nuestro puesto no sale ningún número,
+solo que no se puede conectar.
+
+00:02:54.033 --> 00:02:58.667
+Lo más probable es que no haya
+contestado nadie, ni siquiera el proxy.
+
+00:02:58.967 --> 00:03:02.700
+Pruebas en el puesto de al lado,
+y allí las webs abren.
+
+00:03:02.700 --> 00:03:07.333
+El proxy funciona, así que hay
+que mirar cómo sale este puesto.
+
+00:03:08.533 --> 00:03:11.267
+Mientras lo miras, entra otra llamada.
+
+00:03:11.267 --> 00:03:15.233
+Una vecina no consigue abrir
+la sede electrónica desde su casa,
+
+00:03:15.233 --> 00:03:16.967
+y ella no tiene ningún proxy.
+
+00:03:17.267 --> 00:03:18.800
+En su lado, no.
+
+00:03:18.800 --> 00:03:23.500
+Pero delante de los servidores
+de la sede hay un equipo del Consorcio.
+
+00:03:23.500 --> 00:03:26.533
+Recibe cada petición
+y se la pasa a uno de ellos.
+
+00:03:26.833 --> 00:03:29.067
+Eso es un proxy inverso.
+
+00:03:29.067 --> 00:03:34.033
+Lo pone el dueño de la web, y quien
+navega cree que habla con el servidor.
+
+00:03:34.033 --> 00:03:36.367
+La norma lo llama gateway.
+
+00:03:36.667 --> 00:03:39.200
+Hay un tercero, el de interceptación.
+
+00:03:39.200 --> 00:03:44.533
+Es la red la que desvía tu tráfico hacia
+él, sin que el navegador lo haya elegido.
+
+00:03:44.533 --> 00:03:46.933
+Mucha gente lo llama transparente.
+
+00:03:47.233 --> 00:03:51.533
+Si dudas entre los tres,
+pregunta quién lo ha puesto.
+
+00:03:51.533 --> 00:03:54.933
+El que navega,
+el dueño de la web o la red.
+
+00:03:56.133 --> 00:04:00.200
+A la vecina le sale un 504.
+¿Quién se ha quedado
+
+00:04:00.200 --> 00:04:02.400
+esperando una respuesta que no llega?
+
+00:04:07.667 --> 00:04:11.267
+El equipo que está delante
+de la sede electrónica. Le pasó
+
+00:04:11.267 --> 00:04:15.567
+la petición a un servidor de dentro,
+y no tuvo respuesta a tiempo.
+
+00:04:15.967 --> 00:04:20.433
+El proxy de los puestos solo
+atiende a los equipos del Consorcio,
+
+00:04:20.433 --> 00:04:22.400
+y ella viene de fuera.
+
+00:04:22.400 --> 00:04:25.733
+Así que no le pidas
+a la vecina que reinicie nada,
+
+00:04:25.733 --> 00:04:27.667
+y empieza por los servidores.
+
+00:04:29.667 --> 00:04:32.500
+La sede electrónica ya la están revisando.
+
+00:04:32.500 --> 00:04:34.600
+Queda nuestro puesto.
+
+00:04:34.600 --> 00:04:37.867
+¿Cómo sabe un navegador
+qué pasa por el proxy y qué no?
+
+00:04:38.033 --> 00:04:40.733
+Se lo dice un archivo, el PAC.
+
+00:04:40.733 --> 00:04:42.633
+Es un programa muy corto,
+
+00:04:42.633 --> 00:04:46.167
+que el navegador descarga
+y consulta antes de cada petición.
+
+00:04:46.400 --> 00:04:50.300
+El del Consorcio deja
+tres cosas sin proxy.
+
+00:04:50.300 --> 00:04:52.233
+Los nombres de una sola palabra,
+
+00:04:52.233 --> 00:04:57.100
+los del dominio interno y las direcciones
+internas escritas con números.
+
+00:04:57.100 --> 00:05:01.133
+Mira una regla tras otra y se queda
+con la primera que se cumple.
+
+00:05:01.133 --> 00:05:03.567
+Si no se cumple ninguna, toca el proxy.
+
+00:05:03.867 --> 00:05:08.533
+En el puesto nuevo, alguien escribió
+mal la dirección de ese archivo.
+
+00:05:08.533 --> 00:05:14.133
+El navegador no lo encuentra, no sabe que
+hay un proxy, y choca con el cortafuegos.
+
+00:05:14.433 --> 00:05:17.867
+Corriges la dirección
+y las webs vuelven a cargar.
+
+00:05:17.867 --> 00:05:22.233
+Expedientes nunca falló, porque
+para llegar ahí no hace falta el proxy.
+
+00:05:23.433 --> 00:05:25.233
+Con el puesto ya arreglado,
+
+00:05:25.233 --> 00:05:29.200
+alguien abre desde él la web
+pública del propio Consorcio.
+
+00:05:29.200 --> 00:05:30.867
+¿Por dónde sale la petición?
+
+00:05:36.033 --> 00:05:37.567
+Por el proxy.
+
+00:05:37.567 --> 00:05:39.867
+Ese nombre tiene más de una palabra,
+
+00:05:39.867 --> 00:05:44.367
+no es del dominio interno y tampoco
+es una dirección con números.
+
+00:05:44.367 --> 00:05:47.000
+No encaja en ninguna de las tres reglas.
+
+00:05:47.400 --> 00:05:50.567
+Que la web sea de la casa no cambia nada.
+
+00:05:50.567 --> 00:05:53.333
+El archivo compara lo que has escrito,
+
+00:05:53.333 --> 00:05:59.200
+y no sabe de quién es. Para que saliera
+sin proxy, habría que añadir otra regla.
+
+00:06:01.700 --> 00:06:05.633
+Para que no se repita,
+alguien propone marcar una casilla,
+
+00:06:05.633 --> 00:06:08.667
+la de detectar la configuración
+automáticamente.
+
+00:06:08.667 --> 00:06:11.167
+Así cada navegador buscaría su archivo.
+
+00:06:11.467 --> 00:06:15.233
+Primero preguntaría al servidor
+que reparte las direcciones.
+
+00:06:15.233 --> 00:06:18.400
+Más tarde buscaría
+en el DNS un nombre fijo.
+
+00:06:18.400 --> 00:06:22.067
+Si no está en el dominio interno,
+probaría en uno más general.
+
+00:06:22.367 --> 00:06:25.800
+En el Consorcio, ese dominio
+más general ya es el público,
+
+00:06:25.800 --> 00:06:29.200
+que se gestiona fuera.
+Y quien responda con un archivo
+
+00:06:29.200 --> 00:06:32.067
+suyo decide por dónde
+sale toda la navegación.
+
+00:06:32.367 --> 00:06:34.667
+Además, el método viene de un borrador
+
+00:06:34.667 --> 00:06:38.733
+de mil novecientos noventa
+y nueve que nunca llegó a norma.
+
+00:06:38.733 --> 00:06:42.633
+El Consorcio prefiere dar a cada
+navegador la dirección exacta.
+
+00:06:42.933 --> 00:06:45.000
+¿Y si un día falla el proxy?
+
+00:06:45.000 --> 00:06:48.567
+El archivo puede dar
+varias salidas, en orden.
+
+00:06:48.567 --> 00:06:52.100
+Si no responde la primera,
+el navegador prueba la siguiente.
+
+00:06:53.300 --> 00:06:56.733
+En otra red, el archivo tiene dos reglas.
+
+00:06:56.733 --> 00:07:00.267
+La primera deja sin proxy
+todo lo de la empresa.
+
+00:07:00.267 --> 00:07:05.133
+Más abajo, otra manda por el proxy
+la web de pagos de la empresa.
+
+00:07:05.133 --> 00:07:07.200
+¿Por dónde sale quien abre pagos?
+
+00:07:12.467 --> 00:07:14.267
+Sale sin proxy.
+
+00:07:14.267 --> 00:07:18.567
+Pagos también es de la empresa,
+así que ya decide la primera regla.
+
+00:07:18.967 --> 00:07:24.200
+La segunda regla es más concreta,
+pero el archivo nunca llega a mirarla.
+
+00:07:24.200 --> 00:07:27.733
+Escribe antes las excepciones
+y después la regla general.
+
+00:07:30.233 --> 00:07:35.467
+El puesto ya navega, y la vecina ha
+podido abrir la sede electrónica.
+
+00:07:35.467 --> 00:07:38.400
+Al proxy directo lo elige quien navega.
+
+00:07:38.400 --> 00:07:40.667
+El inverso lo pone el dueño de la web.
+
+00:07:40.900 --> 00:07:46.967
+Con HTTPS, el proxy sabe a qué servidor
+vas, pero no qué página lees.
+
+00:07:46.967 --> 00:07:50.200
+Si sale un código,
+es que alguien ha contestado.
+
+00:07:50.200 --> 00:07:52.733
+Y el PAC decide por dónde
+va cada petición.
+
+00:07:52.933 --> 00:07:56.967
+Si una web no carga, averigua
+hasta dónde llegó la petición,
+
+00:07:56.967 --> 00:07:58.833
+y sabrás qué equipo mirar.
+
+00:07:59.133 --> 00:08:04.300
+En el segundo vídeo, una toma de red
+que no deja entrar a cualquiera.
+
+00:08:04.300 --> 00:08:09.033
+Y con lo de hoy, ya puedes empezar
+el cuestionario de la lección.
+

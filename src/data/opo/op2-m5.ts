@@ -1,4 +1,5 @@
 import type { Module } from '../../lib/types';
+import { chapterLinks } from '../security/chapter-links';
 import { VIDEO_INVENTORY } from '../security/video-inventory';
 
 const chapters = VIDEO_INVENTORY.find(video => video.id === 'capa2-sara-arcedo')?.chapters ?? [];
@@ -342,6 +343,14 @@ Dos operadores distintos: una avería del operador MPLS no se lleva el respaldo.
       title: 'Lo que se confunde a menudo',
       md: '**CE** del cliente, **PE** y **P** del operador; el **P no sabe nada** de las VPN (RFC 4364 §1.5). La VPN de la 4364 **no es una superposición** (§1.2); la SD-WAN sí. **RD**: 8 bytes (Type 2 + Value 6), forma la dirección **VPN-IPv4** de 12 bytes y **solo** hace únicos los prefijos. **Route Target**: comunidad extendida; **Import** y **Export Targets** deciden qué entra en cada VRF. Etiqueta **interior** = VPN, la asigna el PE de salida; **exterior** = túnel. PE-CE: estáticas, RIP, OSPF (PE como área 0) o **eBGP**. **VPLS**: 4761 con BGP, 4762 con LDP y *split horizon*; aprende MAC en el plano de datos. **EVPN** (7432): MAC por el plano de control, **ESI de 10 octetos**, Single-Active / All-Active, rutas de tipo **1 a 4**, **familia de direcciones 25 / subfamilia 70**. **Red SARA**: art. 13 del **Real Decreto 4/2010** (ENI) y **NTI de 2011**; las entidades locales entran por el **PAS de su comunidad autónoma** (NTI §II.3); **10 Gbps** ministerios / **100 Mbps** comunidades autónomas, según el Portal de Administración Electrónica. El BOE dice **sTESTA**; la Comisión, **TESTA** y su nueva generación.',
     },
+    {
+      t: 'video',
+      title: 'VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas',
+      youtube: 'i4B8Lnb-vho',
+      poster: 'videos/mpls-sara-arcedo-poster.png',
+      transcript: 'videos/mpls-sara-arcedo-transcript.txt',
+    },
+    chapterLinks('mpls-sara-arcedo', 'op2m5'),
     {
       t: 'video',
       title: 'VPN de capa 2 (VPLS y EVPN) y Red SARA: cómo se pide la conexión',

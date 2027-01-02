@@ -1,0 +1,444 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.167
+Supón que el Consorcio de Arcedo
+estrena una cuarta oficina.
+
+00:00:05.167 --> 00:00:09.400
+La línea del operador está encendida,
+pero desde la sede no se llega.
+
+00:00:09.700 --> 00:00:13.233
+¿Llamas al operador, o el fallo es tuyo?
+
+00:00:13.233 --> 00:00:18.067
+Para saberlo hay que ver hasta dónde llega
+lo tuyo y cómo se separan los clientes.
+
+00:00:18.067 --> 00:00:21.200
+Y después, cómo viaja
+un paquete por dentro.
+
+00:00:22.400 --> 00:00:24.667
+Empieza por lo que puedes tocar.
+
+00:00:24.667 --> 00:00:29.000
+El encaminador de la oficina
+es del cliente, o sea, del Consorcio.
+
+00:00:29.000 --> 00:00:32.300
+La norma lo llama CE,
+el borde del cliente.
+
+00:00:32.600 --> 00:00:37.533
+Al otro extremo de la línea está
+el PE, el borde del operador.
+
+00:00:37.533 --> 00:00:41.667
+Y por dentro de su red hay
+más encaminadores, los P,
+
+00:00:41.667 --> 00:00:45.400
+con una sola letra, que no
+se conectan con ningún cliente.
+
+00:00:45.700 --> 00:00:49.900
+Tu encaminador y el PE
+se cuentan las redes que conocen.
+
+00:00:49.900 --> 00:00:52.733
+El tuyo le dice cuál hay en la oficina.
+
+00:00:52.733 --> 00:00:55.867
+El PE le dice cuáles
+hay en las otras sedes.
+
+00:00:56.167 --> 00:01:01.000
+Con los encaminadores de las otras
+sedes, el tuyo no habla de rutas.
+
+00:01:01.000 --> 00:01:06.567
+Por eso, abrir una oficina no obliga a
+montar un túnel con cada una de las otras.
+
+00:01:06.867 --> 00:01:12.800
+Tu encaminador y el PE se pueden contar
+las redes con un protocolo, como BGP.
+
+00:01:12.800 --> 00:01:15.367
+Si algo cambia, avisa él solo.
+
+00:01:15.367 --> 00:01:18.933
+La otra opción es escribir
+las rutas a mano en cada extremo.
+
+00:01:19.233 --> 00:01:22.000
+Así que entra primero en tu encaminador.
+
+00:01:22.000 --> 00:01:26.700
+Si la línea está caída,
+revisa el cable y avisa al operador.
+
+00:01:26.700 --> 00:01:31.467
+Si está activa, mira si le cuentas
+al PE la red de la oficina.
+
+00:01:31.467 --> 00:01:33.133
+Eso sí es cosa tuya.
+
+00:01:34.333 --> 00:01:36.700
+Un caso de otra empresa.
+
+00:01:36.700 --> 00:01:40.933
+El operador tiene escritas a mano
+las rutas hacia una delegación.
+
+00:01:40.933 --> 00:01:46.033
+Allí estrenan una red más, y desde
+la central no se llega a ella. ¿Qué falta?
+
+00:01:51.300 --> 00:01:54.833
+Que el operador añada esa red en su PE.
+
+00:01:54.833 --> 00:01:59.433
+Allí las rutas se escriben a mano,
+y esta no la ha escrito nadie.
+
+00:01:59.833 --> 00:02:03.233
+El PE no la descubre
+viendo pasar el tráfico.
+
+00:02:03.233 --> 00:02:06.267
+Así aprende un conmutador,
+que es otra cosa.
+
+00:02:06.267 --> 00:02:09.733
+Con rutas a mano,
+cada red nueva hay que pedirla.
+
+00:02:12.233 --> 00:02:14.433
+Volvemos a la oficina nueva.
+
+00:02:14.433 --> 00:02:17.433
+Tu lado está bien,
+así que llamas al operador.
+
+00:02:17.433 --> 00:02:21.767
+Te atiende una técnica, y abre
+la tabla de rutas del Consorcio.
+
+00:02:22.067 --> 00:02:24.433
+¿Por qué tenéis una tabla propia?
+
+00:02:24.433 --> 00:02:28.100
+Porque en ese PE hay más clientes.
+Y dos de ellos pueden
+
+00:02:28.100 --> 00:02:31.167
+usar las mismas direcciones
+privadas, sin saberlo.
+
+00:02:31.467 --> 00:02:33.500
+Piensa en un guardamuebles.
+
+00:02:33.500 --> 00:02:38.267
+Cada cliente alquila su trastero,
+y dentro numera las cajas como quiere.
+
+00:02:38.267 --> 00:02:42.800
+Habrá muchas cajas con el número uno,
+pero cada una está detrás de su puerta.
+
+00:02:43.100 --> 00:02:46.800
+En el PE, el trastero es la VRF,
+
+00:02:46.800 --> 00:02:49.467
+una tabla de rutas
+aparte para cada cliente.
+
+00:02:49.467 --> 00:02:54.067
+Y cada línea que llega al PE
+está atada a una de esas tablas.
+
+00:02:54.367 --> 00:02:57.400
+Si un paquete entra
+por la línea de tu oficina,
+
+00:02:57.400 --> 00:03:00.567
+el PE busca el destino en vuestra tabla.
+
+00:03:00.567 --> 00:03:03.333
+Las de los demás, ni las abre.
+
+00:03:03.333 --> 00:03:07.900
+Así tenéis una red privada dentro
+de la del operador, una VPN.
+
+00:03:09.100 --> 00:03:11.800
+Todo depende de atar bien la línea.
+
+00:03:11.800 --> 00:03:13.800
+Supón que el operador se equivoca,
+
+00:03:13.800 --> 00:03:19.100
+y ata la de la oficina nueva
+a la tabla de otro cliente. ¿Qué pasa?
+
+00:03:24.367 --> 00:03:30.567
+Que la oficina queda en la red de ese
+otro cliente, y fuera de la del Consorcio.
+
+00:03:30.967 --> 00:03:35.133
+El PE no reconoce a nadie
+por sus direcciones.
+
+00:03:35.133 --> 00:03:38.200
+Se fía de la línea
+por la que entra el paquete.
+
+00:03:38.200 --> 00:03:42.100
+Por eso, en un alta,
+comprueba que llegas a lo tuyo,
+
+00:03:42.100 --> 00:03:44.433
+y también que no llegas a nada ajeno.
+
+00:03:46.633 --> 00:03:49.933
+En nuestro caso, la línea está bien atada,
+
+00:03:49.933 --> 00:03:53.367
+y el PE de la oficina conoce la red nueva.
+
+00:03:53.367 --> 00:03:57.433
+Pero en el PE de la sede,
+vuestra tabla no la tiene.
+
+00:03:57.733 --> 00:04:01.933
+Los PE se pasan las rutas
+unos a otros por BGP.
+
+00:04:01.933 --> 00:04:04.467
+Y ahí viajan juntas
+las de muchos clientes,
+
+00:04:04.467 --> 00:04:06.900
+con direcciones que se pueden repetir.
+
+00:04:07.200 --> 00:04:11.767
+Es como si el guardamuebles hiciera
+un inventario de todos los trasteros.
+
+00:04:11.767 --> 00:04:14.200
+Saldría varias veces la caja uno.
+
+00:04:14.200 --> 00:04:19.667
+Para no confundirlas, delante se escribe
+otro número, distinto en cada trastero.
+
+00:04:19.967 --> 00:04:25.633
+En las rutas, ese número de delante
+es el RD, el distinguidor de ruta.
+
+00:04:25.633 --> 00:04:29.433
+Evita que se confundan dos
+rutas iguales, y nada más.
+
+00:04:29.433 --> 00:04:31.233
+No decide en qué tabla entran.
+
+00:04:31.533 --> 00:04:35.900
+Eso lo decide una marca que viaja
+con la ruta, el route target.
+
+00:04:35.900 --> 00:04:41.433
+Cada tabla marca las rutas que anuncia, y
+tiene una lista con las marcas que acepta.
+
+00:04:41.433 --> 00:04:44.600
+Si la marca no está en la lista,
+la ruta no entra.
+
+00:04:44.900 --> 00:04:48.333
+Y ahí está el fallo.
+Las rutas de la oficina
+
+00:04:48.333 --> 00:04:52.033
+nueva salen con una marca
+que la tabla de la sede no acepta.
+
+00:04:52.333 --> 00:04:55.533
+La técnica corrige la marca de salida.
+
+00:04:55.533 --> 00:04:58.600
+Ahora la sede ya tiene
+la ruta hacia la oficina.
+
+00:04:59.800 --> 00:05:01.600
+Pero falta la mitad.
+
+00:05:01.600 --> 00:05:05.833
+La tabla de la oficina todavía
+no acepta las rutas de la sede.
+
+00:05:05.833 --> 00:05:10.567
+Haces un ping a la sede, un mensaje
+de prueba que espera respuesta.
+
+00:05:10.567 --> 00:05:11.967
+¿Dónde se pierde?
+
+00:05:17.133 --> 00:05:20.833
+En el PE de la oficina, nada más salir.
+
+00:05:20.833 --> 00:05:25.933
+Busca la sede en esa tabla,
+no la encuentra, y ahí se acaba el viaje.
+
+00:05:26.333 --> 00:05:32.500
+El PE de la sede sí sabría devolver
+la respuesta, porque esa ruta ya la tiene.
+
+00:05:32.500 --> 00:05:37.800
+Para que un ping conteste hacen falta
+las dos rutas, la de ida y la de vuelta.
+
+00:05:40.300 --> 00:05:44.700
+La técnica completa la lista
+de la oficina, y el ping contesta.
+
+00:05:44.700 --> 00:05:47.000
+Vamos a seguir un paquete por dentro.
+
+00:05:47.000 --> 00:05:52.367
+La red del operador es MPLS, o sea,
+lleva los paquetes mirando unas etiquetas.
+
+00:05:52.667 --> 00:05:56.267
+Imagina un mueble que va
+en camión a otro guardamuebles.
+
+00:05:56.267 --> 00:05:58.133
+Lleva dos notas.
+
+00:05:58.133 --> 00:06:03.033
+La de fuera dice adónde sigue el camión,
+y la cambian en cada parada.
+
+00:06:03.033 --> 00:06:05.833
+La de dentro dice en qué trastero se deja.
+
+00:06:06.133 --> 00:06:11.567
+El paquete también lleva dos etiquetas,
+y se las pone el PE al entrar.
+
+00:06:11.567 --> 00:06:15.433
+La de fuera sirve para llegar
+hasta el PE de la sede.
+
+00:06:15.433 --> 00:06:21.100
+Los de dentro, los P, la leen, la cambian
+por otra y pasan el paquete al siguiente.
+
+00:06:21.400 --> 00:06:25.567
+En este caso, la de dentro dice
+en qué tabla hay que buscar,
+
+00:06:25.567 --> 00:06:28.600
+y no cambia por el camino.
+
+00:06:28.600 --> 00:06:32.600
+La eligió el propio PE de la sede
+cuando anunció la ruta.
+
+00:06:32.900 --> 00:06:35.667
+Los P no miran esa etiqueta.
+
+00:06:35.667 --> 00:06:40.233
+Por eso no saben nada de la oficina
+nueva, ni falta que les hace.
+
+00:06:40.533 --> 00:06:42.233
+Y hay un atajo.
+
+00:06:42.233 --> 00:06:44.833
+El último P puede quitar la de fuera,
+
+00:06:44.833 --> 00:06:48.067
+porque al PE de la sede
+le basta con la de dentro.
+
+00:06:49.267 --> 00:06:52.667
+La oficina ya trabaja, y sale otra duda.
+
+00:06:52.667 --> 00:06:55.367
+Una aplicación interna va sin cifrar,
+
+00:06:55.367 --> 00:06:59.167
+y no quieres que la pueda leer
+ni el operador. ¿Qué lo consigue?
+
+00:07:04.433 --> 00:07:07.700
+Cifrarla antes
+de entregársela al operador.
+
+00:07:07.700 --> 00:07:10.433
+Por ejemplo, con IPsec entre las sedes.
+
+00:07:10.833 --> 00:07:14.167
+La tabla aparte te separa
+de los demás clientes.
+
+00:07:14.167 --> 00:07:19.067
+Pero los paquetes los lleva el operador,
+y si van en claro, puede leerlos.
+
+00:07:19.067 --> 00:07:22.867
+Esta VPN separa,
+pero no cifra por sí sola.
+
+00:07:25.367 --> 00:07:27.900
+La cuarta oficina ya funciona.
+
+00:07:27.900 --> 00:07:30.100
+Tu encaminador lo revisas tú.
+
+00:07:30.100 --> 00:07:33.100
+La línea y lo que hay detrás, el operador.
+
+00:07:33.400 --> 00:07:36.833
+Cada línea va atada
+a la tabla de su cliente.
+
+00:07:36.833 --> 00:07:42.200
+El RD distingue las rutas, y el route
+target decide en qué tabla entran.
+
+00:07:42.500 --> 00:07:45.733
+Por el camino, la etiqueta
+de fuera lleva hasta el PE,
+
+00:07:45.733 --> 00:07:49.567
+y la de dentro, en este caso,
+señala la tabla.
+
+00:07:49.567 --> 00:07:52.767
+Y si algo es confidencial, lo cifras tú.
+
+00:07:53.067 --> 00:07:57.467
+Si dos sedes no se ven,
+puede que falte una sola ruta,
+
+00:07:57.467 --> 00:07:59.933
+la de ida o la de vuelta.
+
+00:07:59.933 --> 00:08:03.467
+En el segundo vídeo,
+la misma red local en dos centros,
+
+00:08:03.467 --> 00:08:06.467
+y la red de las administraciones.
+
+00:08:06.467 --> 00:08:09.500
+El cuestionario de la lección
+cubre las dos partes.
+
