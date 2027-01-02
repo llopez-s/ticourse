@@ -105,7 +105,7 @@
         "q": "¿Qué se puede sacar del registro del proxy?",
         "options": [
           "La dirección completa de cada página que abrió",
-          "Que pidió un túnel a proveedor.example:443, y a qué hora",
+          "Que pidió un túnel a proveedor.example, y a qué hora",
           "Solo que hubo tráfico cifrado, sin saber hacia dónde",
           "Nada: con HTTPS, el navegador no habla con el proxy"
         ],
@@ -345,7 +345,7 @@
     {
       "id": "s10-04",
       "scene": "s10-wpad",
-      "text": "<firm> {draft}Además, el método viene de un borrador de mil novecientos noventa y nueve que nunca llegó a norma. El Consorcio prefiere dar a cada navegador la dirección exacta.",
+      "text": "<firm> {draft}Además, el método viene de un borrador de mil novecientos noventa y nueve que nunca llegó a norma. {exact}El Consorcio prefiere dar a cada navegador la dirección exacta.",
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Servicios de red",

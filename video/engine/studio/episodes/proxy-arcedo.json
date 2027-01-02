@@ -1,0 +1,1169 @@
+{
+  "version": 3,
+  "slug": "proxy-arcedo",
+  "title": "El proxy, sus errores y el archivo PAC: por dónde sale cada web",
+  "takes": {
+    "s02-02": {
+      "emocion": "calidez"
+    },
+    "s03-04": {
+      "emocion": "complicidad"
+    },
+    "s05-05": {
+      "emocion": "complicidad"
+    },
+    "s06-01": {
+      "emocion": "calidez"
+    },
+    "s10-03": {
+      "emocion": "sorpresa"
+    },
+    "s12-01": {
+      "emocion": "calidez"
+    },
+    "s04-01": {
+      "reveal": {
+        "motion": "rellena",
+        "actionCues": {
+          "44": "túnel",
+          "52": "servidor",
+          "60": "hora"
+        }
+      }
+    },
+    "s07-01": {
+      "reveal": {
+        "motion": "espera",
+        "actionCues": {
+          "83": "servidor",
+          "95": "respuesta"
+        }
+      }
+    },
+    "s09-01": {
+      "reveal": {
+        "motion": "ninguna",
+        "actionCues": {
+          "77": "palabra",
+          "87": "dominio",
+          "97": "dirección",
+          "106": "ninguna"
+        }
+      }
+    },
+    "s11-01": {
+      "reveal": {
+        "motion": "primera",
+        "actionCues": {
+          "126": "empresa",
+          "136": "decide"
+        }
+      }
+    },
+    "s03-01": {
+      "seed": 324
+    },
+    "s07-03": {
+      "seed": 7
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "mesa",
+      "label": "UN PUESTO NUEVO  ·  SUPUESTO",
+      "heading": "Dentro sí, fuera no",
+      "beats": [
+        {
+          "at": "works",
+          "big": "Expedientes abre sin problemas",
+          "detail": "Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios",
+          "model": "mesa",
+          "layout": "amplia",
+          "motion": "abre",
+          "actionCues": {
+            "1": "puesto",
+            "12": "expedientes",
+            "22": "abre"
+          }
+        },
+        {
+          "at": "stuck",
+          "big": "Las webs de fuera, no",
+          "detail": "Se quedan cargando",
+          "model": "mesa",
+          "layout": "amplia",
+          "motion": "cuelga",
+          "actionCues": {
+            "54": "fuera"
+          },
+          "style": "warning"
+        },
+        {
+          "at": "title",
+          "big": "El proxy, sus errores y el archivo PAC",
+          "detail": "No salen por el mismo sitio",
+          "model": "salida",
+          "layout": "amplia-izquierda",
+          "motion": "caminos",
+          "actionCues": {
+            "11": "salen",
+            "21": "mismo"
+          }
+        },
+        {
+          "at": "promise",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Qué vas a ver",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Quién se pone en medio",
+              "color": "cyan",
+              "word": "medio"
+            },
+            {
+              "id": "b",
+              "label": "Quién manda cada error",
+              "color": "amber",
+              "word": "error"
+            },
+            {
+              "id": "c",
+              "label": "Por dónde sale el navegador",
+              "color": "cyan",
+              "word": "navegador"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "b",
+              "word": "error"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "word": "navegador"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-medio": {
+      "model": "salida",
+      "label": "LA SALIDA A INTERNET  ·  CONSORCIO",
+      "heading": "El recadero",
+      "beats": [
+        {
+          "at": "inside",
+          "big": "Expedientes va directo",
+          "detail": "Está en la red interna",
+          "model": "salida",
+          "layout": "amplia",
+          "motion": "dentro",
+          "actionCues": {
+            "31": "expedientes",
+            "41": "puesto",
+            "51": "intermediarios"
+          }
+        },
+        {
+          "at": "proxy",
+          "big": "Fuera se sale por el proxy",
+          "detail": "Dirección 10.20.72.50, puerto 8080",
+          "model": "salida",
+          "layout": "protagonista",
+          "motion": "parada",
+          "actionCues": {
+            "61": "webs",
+            "72": "parada",
+            "83": "proxy"
+          },
+          "pins": [
+            {
+              "anchor": "proxy",
+              "text": "Proxy web del Consorcio",
+              "word": "parada"
+            }
+          ]
+        },
+        {
+          "at": "errand",
+          "big": "El proxy es como un recadero",
+          "detail": "Le pides algo, va él y te lo trae",
+          "model": "recadero",
+          "layout": "amplia",
+          "motion": "encargo",
+          "actionCues": {
+            "1": "recadero",
+            "13": "dices",
+            "25": "va"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "shop",
+          "big": "En la tienda solo lo ven a él",
+          "detail": "La web recibe la petición del proxy",
+          "model": "recadero",
+          "layout": "amplia-izquierda",
+          "motion": "tienda",
+          "actionCues": {
+            "48": "tienda",
+            "58": "ven"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "why",
+          "big": "Un solo sitio",
+          "model": "recadero",
+          "layout": "lateral",
+          "motion": "local",
+          "actionCues": {
+            "69": "filtrar",
+            "81": "registro",
+            "93": "copias"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "style": "steps",
+          "title": "Un solo sitio para todo",
+          "rows": [
+            [
+              "Filtrar",
+              "Qué se puede abrir"
+            ],
+            [
+              "Registrar",
+              "Quién pide y cuándo"
+            ],
+            [
+              "Guardar copias",
+              "Lo que pide mucha gente"
+            ]
+          ],
+          "rowCues": {
+            "1": "filtrar",
+            "2": "registro",
+            "3": "copias"
+          }
+        },
+        {
+          "at": "fw",
+          "big": "El cortafuegos no deja atajos",
+          "detail": "Solo sale la navegación que viene del proxy",
+          "model": "salida",
+          "layout": "amplia",
+          "motion": "muro",
+          "actionCues": {
+            "93": "cortafuegos",
+            "105": "proxy",
+            "118": "intente"
+          },
+          "stamps": [
+            {
+              "text": "SOLO EL PROXY",
+              "word": "proxy",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "choose",
+          "big": "Proxy directo",
+          "detail": "Forward proxy · lo elige el cliente",
+          "model": "garitas",
+          "layout": "lateral",
+          "motion": "elige",
+          "actionCues": {
+            "1": "directo",
+            "12": "elige",
+            "22": "configuración"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN"
+        }
+      ]
+    },
+    "s03-tunel": {
+      "model": "tunel",
+      "label": "LO QUE VE EL PROXY  ·  IMAGEN",
+      "heading": "La caja precintada",
+      "beats": [
+        {
+          "at": "what",
+          "big": "¿Qué le pide al proxy?",
+          "model": "tunel",
+          "layout": "amplia",
+          "motion": "llama",
+          "actionCues": {
+            "12": "navegador"
+          }
+        },
+        {
+          "at": "absolute",
+          "big": "Sin cifrar, la dirección entera",
+          "detail": "proveedor.example/catalogo",
+          "model": "tunel",
+          "layout": "amplia",
+          "motion": "postal",
+          "actionCues": {
+            "25": "cifrar",
+            "36": "completa",
+            "47": "sepa"
+          }
+        },
+        {
+          "at": "https",
+          "big": "Con HTTPS, no puede leerla",
+          "detail": "El cifrado va del navegador a la web",
+          "model": "tunel",
+          "layout": "amplia-izquierda",
+          "motion": "candado",
+          "actionCues": {
+            "59": "HTTPS",
+            "70": "cifrado",
+            "81": "leer"
+          }
+        },
+        {
+          "at": "connect",
+          "big": "Pide que le abra un camino",
+          "detail": "CONNECT proveedor.example:443",
+          "model": "tunel",
+          "layout": "amplia",
+          "motion": "pide",
+          "actionCues": {
+            "93": "pide",
+            "103": "abra",
+            "113": "servidor"
+          }
+        },
+        {
+          "at": "tunnel",
+          "big": "El proxy se convierte en túnel",
+          "detail": "Pasa los datos sin mirarlos · RFC 9110 §9.3.6",
+          "model": "tunel",
+          "layout": "amplia",
+          "motion": "cruza",
+          "actionCues": {
+            "123": "acepta",
+            "134": "túnel",
+            "146": "pasa"
+          },
+          "emphasis": [
+            {
+              "text": "sin mirarlos",
+              "as": "subraya",
+              "word": "sin"
+            }
+          ]
+        },
+        {
+          "at": "sealed",
+          "big": "Una caja precintada",
+          "detail": "Por fuera, solo la tienda",
+          "model": "recadero",
+          "layout": "amplia",
+          "motion": "precinto",
+          "actionCues": {
+            "105": "recadero",
+            "116": "precintada",
+            "127": "tienda"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "relevo"
+        }
+      ]
+    },
+    "s04-p1": {
+      "model": "registro",
+      "label": "UN INFORME DE NAVEGACIÓN  ·  EJEMPLO",
+      "heading": "El informe imposible",
+      "shortTitle": "El informe imposible",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "La página, solo sin cifrar",
+          "detail": "Con HTTP, la URL completa pasa por el proxy",
+          "model": "tunel",
+          "layout": "amplia",
+          "motion": "postal",
+          "actionCues": {
+            "36": "página",
+            "47": "cifrar"
+          },
+          "style": "warning"
+        },
+        {
+          "at": "rule-a",
+          "big": "El servidor, sí; la página, no",
+          "detail": "Lo que queda en el registro con HTTPS",
+          "model": "tunel",
+          "layout": "lateral",
+          "motion": "candado",
+          "actionCues": {
+            "59": "HTTPS",
+            "70": "cifrada",
+            "81": "antes"
+          }
+        }
+      ]
+    },
+    "s05-codigos": {
+      "model": "mesa",
+      "label": "EJEMPLO DE DIAGNÓSTICO",
+      "heading": "Quién manda el error",
+      "beats": [
+        {
+          "at": "look",
+          "big": "Un código también es una respuesta",
+          "detail": "Alguien la ha enviado",
+          "model": "mesa",
+          "layout": "amplia",
+          "motion": "lupa",
+          "actionCues": {
+            "65": "pantalla",
+            "76": "código",
+            "87": "alguien"
+          }
+        },
+        {
+          "at": "c407",
+          "big": "407: lo manda el proxy",
+          "detail": "Pide que te identifiques",
+          "model": "ventanillas",
+          "layout": "amplia",
+          "motion": "medio",
+          "actionCues": {
+            "1": "407",
+            "12": "manda",
+            "22": "identifiques"
+          },
+          "label": "QUIÉN CONTESTA  ·  IMAGEN",
+          "transition": "cortina"
+        },
+        {
+          "at": "c401",
+          "big": "401: lo manda la web",
+          "detail": "También pide credenciales",
+          "model": "ventanillas",
+          "layout": "amplia-izquierda",
+          "motion": "fondo",
+          "actionCues": {
+            "33": "401",
+            "43": "credenciales",
+            "53": "web"
+          },
+          "label": "QUIÉN CONTESTA  ·  IMAGEN"
+        },
+        {
+          "at": "c504",
+          "big": "504: quien está en medio",
+          "detail": "Gateway Timeout · no le contestaron a tiempo",
+          "model": "ventanillas",
+          "layout": "lateral",
+          "motion": "espera",
+          "actionCues": {
+            "63": "medio",
+            "75": "siguiente",
+            "88": "tiempo"
+          },
+          "label": "QUIÉN CONTESTA  ·  IMAGEN"
+        },
+        {
+          "at": "nocode",
+          "big": "Sin número, sin respuesta",
+          "detail": "Lo más probable: ni siquiera el proxy",
+          "model": "ventanillas",
+          "layout": "amplia",
+          "motion": "nadie",
+          "actionCues": {
+            "101": "número",
+            "112": "probable",
+            "123": "nadie"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "SIN CÓDIGO",
+              "word": "número",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "neighbor",
+          "big": "Al lado sí abren",
+          "detail": "El proxy funciona",
+          "model": "mesa",
+          "layout": "amplia-izquierda",
+          "motion": "vecino",
+          "actionCues": {
+            "99": "lado",
+            "110": "abren",
+            "121": "mirar"
+          }
+        }
+      ]
+    },
+    "s06-inverso": {
+      "model": "recepcion",
+      "label": "LLAMADA DE EJEMPLO",
+      "heading": "La vecina y la sede",
+      "beats": [
+        {
+          "at": "home",
+          "big": "Una vecina no abre la sede",
+          "detail": "Y en su casa no hay ningún proxy",
+          "model": "recepcion",
+          "layout": "amplia",
+          "motion": "llama",
+          "actionCues": {
+            "1": "llamada",
+            "12": "vecina",
+            "23": "casa"
+          }
+        },
+        {
+          "at": "front",
+          "big": "Un equipo delante de los servidores",
+          "detail": "Recibe cada petición y la reparte",
+          "model": "recepcion",
+          "layout": "protagonista",
+          "motion": "reparte",
+          "actionCues": {
+            "35": "delante",
+            "47": "Recibe",
+            "59": "pasa"
+          },
+          "pins": [
+            {
+              "anchor": "mostrador",
+              "text": "Equipo del Consorcio",
+              "word": "equipo",
+              "side": "izquierda"
+            }
+          ]
+        },
+        {
+          "at": "gateway",
+          "big": "Proxy inverso",
+          "detail": "Gateway en la RFC 9110 · lo pone el dueño de la web",
+          "model": "garitas",
+          "layout": "amplia",
+          "motion": "duena",
+          "actionCues": {
+            "33": "inverso",
+            "43": "dueño",
+            "54": "cree"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN"
+        },
+        {
+          "at": "intercept",
+          "big": "Proxy de interceptación",
+          "detail": "El «transparente»\nRFC 3040",
+          "model": "garitas",
+          "layout": "amplia-izquierda",
+          "motion": "tuerce",
+          "actionCues": {
+            "65": "tercero",
+            "77": "desvía",
+            "91": "elegido"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN"
+        },
+        {
+          "at": "who",
+          "big": "¿Quién lo ha puesto?",
+          "model": "garitas",
+          "layout": "lateral",
+          "motion": "quien",
+          "actionCues": {
+            "105": "navega",
+            "116": "dueño",
+            "127": "red"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN",
+          "style": "steps",
+          "title": "¿Quién lo ha puesto?",
+          "rows": [
+            [
+              "Directo",
+              "Quien navega"
+            ],
+            [
+              "Inverso",
+              "El dueño de la web"
+            ],
+            [
+              "Interceptación",
+              "La red"
+            ]
+          ],
+          "rowCues": {
+            "1": "navega",
+            "2": "dueño",
+            "3": "red"
+          }
+        }
+      ]
+    },
+    "s07-p2": {
+      "model": "recepcion",
+      "label": "LLAMADA DE EJEMPLO",
+      "heading": "Alguien se ha quedado esperando",
+      "shortTitle": "Alguien se ha quedado esperando",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "Ese proxy es para salir",
+          "detail": "Atiende a los puestos del Consorcio",
+          "model": "salida",
+          "layout": "amplia",
+          "motion": "parada",
+          "actionCues": {
+            "61": "puestos",
+            "72": "atiende",
+            "83": "Consorcio"
+          },
+          "style": "warning",
+          "label": "EL OTRO PROXY  ·  CONSORCIO"
+        },
+        {
+          "at": "rule-b",
+          "big": "Empieza por los servidores",
+          "detail": "La vecina no tiene que reiniciar nada",
+          "model": "recepcion",
+          "layout": "amplia-izquierda",
+          "motion": "revisa",
+          "actionCues": {
+            "107": "vecina",
+            "118": "empieza",
+            "128": "servidores"
+          },
+          "emphasis": [
+            {
+              "text": "los servidores",
+              "as": "subraya",
+              "word": "servidores"
+            }
+          ]
+        }
+      ]
+    },
+    "s08-pac": {
+      "model": "salida",
+      "label": "UN PUESTO NUEVO  ·  SUPUESTO",
+      "heading": "El archivo que decide",
+      "beats": [
+        {
+          "at": "how",
+          "big": "¿Por dónde sale cada petición?",
+          "detail": "Queda arreglar nuestro puesto",
+          "model": "salida",
+          "layout": "amplia-izquierda",
+          "motion": "caminos",
+          "actionCues": {
+            "1": "puesto",
+            "11": "navegador",
+            "21": "proxy"
+          }
+        },
+        {
+          "at": "pac",
+          "big": "El archivo PAC",
+          "detail": "Un programa en JavaScript, muy corto",
+          "model": "chuleta",
+          "layout": "amplia",
+          "motion": "trae",
+          "actionCues": {
+            "1": "archivo",
+            "12": "descarga",
+            "23": "consulta"
+          },
+          "label": "PROXY AUTO-CONFIG  ·  IMAGEN"
+        },
+        {
+          "at": "rules",
+          "big": "Tres cosas sin proxy",
+          "model": "criba",
+          "layout": "lateral",
+          "motion": "reglas",
+          "actionCues": {
+            "1": "nombres",
+            "14": "dominio",
+            "26": "direcciones"
+          },
+          "label": "EL PAC DEL CONSORCIO  ·  SIMPLIFICADO",
+          "style": "steps",
+          "title": "Sin proxy (DIRECT)",
+          "rows": [
+            [
+              "Nombres sin puntos",
+              "Una sola palabra"
+            ],
+            [
+              "El dominio interno",
+              ".ad.arcedo.example"
+            ],
+            [
+              "Direcciones internas",
+              "10.20.*"
+            ]
+          ],
+          "rowCues": {
+            "1": "nombres",
+            "2": "dominio",
+            "3": "direcciones"
+          }
+        },
+        {
+          "at": "rest",
+          "big": "Decide la primera que se cumple",
+          "detail": "Y si no se cumple ninguna, al proxy",
+          "model": "criba",
+          "layout": "lateral",
+          "motion": "resto",
+          "actionCues": {
+            "39": "regla",
+            "52": "primera",
+            "64": "ninguna"
+          },
+          "label": "EL PAC DEL CONSORCIO  ·  SIMPLIFICADO"
+        },
+        {
+          "at": "broken",
+          "big": "La dirección del PAC está mal",
+          "detail": "El navegador no sabe que hay un proxy",
+          "model": "mesa",
+          "layout": "amplia",
+          "motion": "falla",
+          "actionCues": {
+            "133": "escribió",
+            "144": "dirección",
+            "155": "encuentra"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "MAL ESCRITA",
+              "word": "archivo",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "wall",
+          "big": "Sale directo, y choca",
+          "detail": "El cortafuegos lo para",
+          "model": "salida",
+          "layout": "amplia-izquierda",
+          "motion": "choca",
+          "actionCues": {
+            "143": "cortafuegos"
+          },
+          "style": "warning"
+        },
+        {
+          "at": "fixed",
+          "big": "Dirección corregida",
+          "detail": "Las webs vuelven a cargar",
+          "model": "mesa",
+          "layout": "amplia",
+          "motion": "corrige",
+          "actionCues": {
+            "167": "Corriges",
+            "178": "dirección",
+            "189": "vuelven"
+          }
+        },
+        {
+          "at": "always",
+          "big": "Expedientes nunca falló",
+          "detail": "Para llegar ahí no hace falta el proxy",
+          "model": "salida",
+          "layout": "amplia-izquierda",
+          "motion": "dentro",
+          "actionCues": {
+            "31": "Expedientes",
+            "41": "llegar",
+            "51": "falta"
+          }
+        }
+      ]
+    },
+    "s09-p3": {
+      "model": "criba",
+      "label": "LA WEB DE LA CASA  ·  EJEMPLO",
+      "heading": "La web de la casa",
+      "shortTitle": "La web de la casa",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "Que sea de la casa no cuenta",
+          "detail": "El archivo no lo sabe",
+          "model": "chuleta",
+          "layout": "amplia",
+          "motion": "dueno",
+          "actionCues": {
+            "35": "web",
+            "45": "casa",
+            "55": "cambia"
+          },
+          "style": "warning",
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "rule-c",
+          "big": "Compara lo que has escrito",
+          "detail": "Para salir sin proxy, otra regla",
+          "model": "chuleta",
+          "layout": "lateral",
+          "motion": "anade",
+          "actionCues": {
+            "67": "compara",
+            "78": "sabe",
+            "89": "añadir"
+          },
+          "label": "LA REGLA  ·  IMAGEN"
+        }
+      ]
+    },
+    "s10-wpad": {
+      "model": "pregon",
+      "label": "PROPUESTA DE EJEMPLO",
+      "heading": "La casilla tentadora",
+      "beats": [
+        {
+          "at": "tick",
+          "big": "¿Detectar automáticamente?",
+          "detail": "WPAD · cada navegador buscaría su archivo",
+          "model": "pregon",
+          "layout": "amplia",
+          "motion": "marca",
+          "actionCues": {
+            "1": "propone",
+            "12": "casilla",
+            "23": "buscaría"
+          }
+        },
+        {
+          "at": "search",
+          "big": "Pregunta en orden",
+          "model": "pregon",
+          "layout": "lateral",
+          "motion": "busca",
+          "actionCues": {
+            "35": "servidor",
+            "48": "DNS",
+            "61": "general"
+          },
+          "label": "WPAD  ·  LOS PASOS PRINCIPALES",
+          "style": "steps",
+          "title": "Dónde pregunta",
+          "rows": [
+            [
+              "DHCP",
+              "Opción 252"
+            ],
+            [
+              "DNS",
+              "wpad.ad.arcedo.example"
+            ],
+            [
+              "Y si no",
+              "wpad.arcedo.example"
+            ]
+          ],
+          "rowCues": {
+            "1": "servidor",
+            "2": "DNS",
+            "3": "probaría"
+          }
+        },
+        {
+          "at": "public",
+          "big": "Ese nombre ya es público",
+          "detail": "wpad.arcedo.example · zona que se gestiona fuera",
+          "model": "pregon",
+          "layout": "amplia",
+          "motion": "fuera",
+          "actionCues": {
+            "75": "dominio",
+            "85": "público",
+            "95": "gestiona"
+          }
+        },
+        {
+          "at": "risk",
+          "big": "Quien responde, decide",
+          "detail": "Su archivo elige por dónde sale todo",
+          "model": "pregon",
+          "layout": "amplia-izquierda",
+          "motion": "entrega",
+          "actionCues": {
+            "105": "responda",
+            "118": "archivo",
+            "130": "sale"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "ÉL DECIDE",
+              "word": "decide",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                420,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "draft",
+          "big": "Un borrador que caducó",
+          "detail": "draft-ietf-wrec-wpad-01 · 1999 · nunca fue RFC",
+          "model": "boletin",
+          "layout": "lateral",
+          "motion": "derogada",
+          "actionCues": {
+            "33": "borrador",
+            "46": "nunca",
+            "54": "norma"
+          },
+          "label": "WPAD  ·  IMAGEN"
+        },
+        {
+          "at": "exact",
+          "big": "El Consorcio da la dirección exacta",
+          "detail": "La del archivo PAC, en cada navegador",
+          "model": "mesa",
+          "layout": "lateral",
+          "motion": "corrige",
+          "actionCues": {
+            "178": "navegador",
+            "189": "exacta"
+          },
+          "label": "SIN WPAD  ·  CONSORCIO"
+        },
+        {
+          "at": "order",
+          "big": "Varias salidas, en orden",
+          "detail": "PROXY p1:8080;\nPROXY p2:8080",
+          "model": "salida",
+          "layout": "amplia",
+          "motion": "orden",
+          "actionCues": {
+            "155": "falla",
+            "166": "responde",
+            "177": "prueba"
+          },
+          "label": "SI FALLA EL PROXY  ·  EJEMPLO"
+        }
+      ]
+    },
+    "s11-p4": {
+      "model": "criba",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "Dos reglas para un nombre",
+      "shortTitle": "Dos reglas para un nombre",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "La segunda ni se mira",
+          "detail": "Aunque sea más concreta",
+          "model": "criba",
+          "layout": "amplia",
+          "motion": "segunda",
+          "actionCues": {
+            "147": "segunda",
+            "157": "concreta",
+            "167": "nunca"
+          },
+          "style": "warning"
+        },
+        {
+          "at": "rule-d",
+          "big": "Primero, las excepciones",
+          "detail": "Después, la regla general",
+          "model": "criba",
+          "layout": "lateral",
+          "motion": "cambia",
+          "actionCues": {
+            "177": "Escribe",
+            "188": "excepciones",
+            "199": "después"
+          },
+          "emphasis": [
+            {
+              "text": "Primero",
+              "as": "subraya",
+              "word": "antes"
+            }
+          ]
+        }
+      ]
+    },
+    "s12-cierre": {
+      "model": "recepcion",
+      "label": "LAS DOS LLAMADAS  ·  SUPUESTO",
+      "heading": "Las dos llamadas, resueltas",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "Las dos llamadas, resueltas",
+          "detail": "El puesto navega y la sede abre",
+          "model": "recepcion",
+          "layout": "amplia",
+          "motion": "reparte",
+          "actionCues": {
+            "35": "puesto",
+            "47": "vecina",
+            "59": "abrir"
+          }
+        },
+        {
+          "at": "rule-1",
+          "big": "Directo: lo elige quien navega",
+          "detail": "El navegador sabe que está ahí",
+          "model": "garitas",
+          "layout": "amplia",
+          "motion": "elige",
+          "actionCues": {
+            "1": "directo",
+            "12": "elige",
+            "22": "navega"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN",
+          "transition": "cortina"
+        },
+        {
+          "at": "rule-1",
+          "word": "inverso",
+          "big": "Inverso: lo pone el dueño de la web",
+          "detail": "Quien navega cree que es el servidor",
+          "model": "garitas",
+          "layout": "amplia-izquierda",
+          "motion": "duena",
+          "actionCues": {
+            "43": "pone",
+            "54": "web"
+          },
+          "label": "QUIÉN LO PONE  ·  IMAGEN"
+        },
+        {
+          "at": "rule-2",
+          "big": "Con HTTPS, el servidor y nada más",
+          "detail": "La página va dentro del cifrado",
+          "model": "recadero",
+          "layout": "amplia",
+          "motion": "precinto",
+          "actionCues": {
+            "105": "HTTPS",
+            "116": "servidor",
+            "127": "página"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "rule-3",
+          "big": "Si hay código, alguien contestó",
+          "detail": "Mira quién lo manda",
+          "model": "ventanillas",
+          "layout": "amplia",
+          "motion": "medio",
+          "actionCues": {
+            "12": "código",
+            "22": "alguien"
+          },
+          "label": "QUIÉN CONTESTA  ·  IMAGEN",
+          "transition": "relevo"
+        },
+        {
+          "at": "rule-4",
+          "big": "El PAC decide por dónde sale",
+          "detail": "La primera regla que se cumple",
+          "model": "criba",
+          "layout": "amplia-izquierda",
+          "motion": "resto",
+          "actionCues": {
+            "52": "por",
+            "64": "va"
+          },
+          "label": "EL ARCHIVO PAC  ·  IMAGEN"
+        },
+        {
+          "at": "phrase",
+          "big": "¿Hasta dónde llegó la petición?",
+          "detail": "Ese es el equipo que hay que mirar",
+          "model": "ventanillas",
+          "layout": "amplia",
+          "motion": "rastro",
+          "actionCues": {
+            "135": "web",
+            "146": "averigua",
+            "157": "llegó"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "second",
+          "big": "En el segundo vídeo",
+          "detail": "Una toma que no deja entrar a cualquiera",
+          "model": "toma",
+          "layout": "amplia-izquierda",
+          "motion": "cierra",
+          "actionCues": {
+            "1": "toma",
+            "14": "deja",
+            "25": "cualquiera"
+          },
+          "label": "SEGUNDA PARTE"
+        },
+        {
+          "at": "endcard",
+          "big": "Ahora, el cuestionario",
+          "detail": "Cubre las dos partes",
+          "model": "examen",
+          "layout": "amplia",
+          "motion": "plantilla",
+          "actionCues": {
+            "11": "cuestionario",
+            "24": "lección"
+          },
+          "label": "PARA PRACTICAR"
+        }
+      ]
+    }
+  },
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s04-01",
+    "s04-02",
+    "s04-03",
+    "s12-01",
+    "s12-02",
+    "s12-03",
+    "s12-04"
+  ]
+}

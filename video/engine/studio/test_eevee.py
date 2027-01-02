@@ -3,12 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 from PIL import Image
 
 import plates
-from cache import Cache
+from cache import Cache, atomic
 from crop import POSE
 from resources import EEVEE_BATCH, Job, blender_command, psutil, timing_key
 
@@ -69,6 +69,27 @@ class EngineTests(unittest.TestCase):
         calls = worker.worker.call_args_list
         self.assertEqual([len(c.args[1]["jobs"][0]["frames"]) for c in calls], [EEVEE_BATCH, 50])
         self.assertTrue(all(c.args[1]["stop"] == "pausa" for c in calls))
+
+    def test_a_driver_crash_on_exit_does_not_lose_a_finished_batch(self):
+        """Intel's OpenGL driver can fail while Blender closes, after the last pose is on disk."""
+        home = Path(self.job.home)
+        home.mkdir()
+        job = Mock(logs=home, run_id="r", status=dict(stage="maquetas"), signal=home / "avance.json",
+                   pause=home / "pausa", threads=4)  # fmt: skip
+        crash, other = "blender.exe (3221225477) · igxelpicd64.dll", "blender.exe (1) · Traceback"
+        for text, run_id, done, lost in (
+            (crash, "r", 3, False), (crash, "r", 2, True), (crash, "otra", 3, True), (other, "r", 3, True),
+        ):  # fmt: skip
+            def fake(*_, **__):
+                atomic(job.signal, dict(run=run_id, stage="maquetas", done=done, total=3, task="plaza"))
+                raise RuntimeError(text)
+
+            with self.subTest(text=text, run=run_id, done=done), patch("resources.run", fake):
+                if lost:
+                    with self.assertRaises(RuntimeError):
+                        Job.worker(job, ["blender"], dict(jobs=[]), "poses")
+                else:
+                    Job.worker(job, ["blender"], dict(jobs=[]), "poses")
 
     @unittest.skipUnless(os.name == "nt", "Prioridades de Windows")
     def test_a_full_processor_does_not_starve_eevee(self):
