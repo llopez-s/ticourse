@@ -1,5 +1,163 @@
 [
   {
+    "id": "proxy-arcedo",
+    "track": "opo",
+    "lessonId": "op3m5",
+    "title": "El proxy, sus errores y el archivo PAC: por dónde sale cada web",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "5NvDoatm3M8",
+    "poster": "videos/proxy-arcedo-poster.png",
+    "transcript": "videos/proxy-arcedo-transcript.txt",
+    "captions": "videos/proxy-arcedo-captions.vtt",
+    "durationSeconds": 490,
+    "verifiedAgainst": "videos/proxy-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Dentro sí, fuera no",
+        "start": 0
+      },
+      {
+        "title": "El recadero",
+        "start": 19
+      },
+      {
+        "title": "La caja precintada",
+        "start": 66
+      },
+      {
+        "title": "El informe imposible",
+        "start": 105
+      },
+      {
+        "title": "Quién manda el error",
+        "start": 142
+      },
+      {
+        "title": "La vecina y la sede",
+        "start": 188
+      },
+      {
+        "title": "Alguien se ha quedado esperando",
+        "start": 235
+      },
+      {
+        "title": "El archivo que decide",
+        "start": 269
+      },
+      {
+        "title": "La web de la casa",
+        "start": 323
+      },
+      {
+        "title": "La casilla tentadora",
+        "start": 361
+      },
+      {
+        "title": "Dos reglas para un nombre",
+        "start": 412
+      },
+      {
+        "title": "Las dos llamadas, resueltas",
+        "start": 449
+      }
+    ],
+    "production": {
+      "reviewed": "2027-01-02",
+      "project": "video/proxy-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "b56a078a9cae65a29930096fd43ca6c95321b263378531e42437c9b8099f022f",
+      "audioSourceHash": "d250dde477cdaccc5f627c8bc0a05ece8139161b82843da39a815ae269607659",
+      "renderedFiles": [
+        "proxy-arcedo.mp4"
+      ],
+      "renderedHash": "597a57b652b12406999fb5d995205ffda585b5c7a8c31c06fef775fe82d2c928",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/proxy-arcedo-poster.png": "5c2035854876cf9cfd7944898362c75ba7eb6246ab069261fcf0cd3e0182dbb6",
+        "videos/proxy-arcedo-transcript.txt": "8a80ffeb2671967e9746b0ec408566f7599e3d19f9c75e9ed6fcfe5178801720",
+        "videos/proxy-arcedo-captions.vtt": "f3d9bd59e715b41f0e2149a4729dfc69ee271c9c615bef46667bd9ef0f711616"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
+    "id": "mpls-sara-arcedo",
+    "track": "opo",
+    "lessonId": "op2m5",
+    "title": "VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "i4B8Lnb-vho",
+    "poster": "videos/mpls-sara-arcedo-poster.png",
+    "transcript": "videos/mpls-sara-arcedo-transcript.txt",
+    "captions": "videos/mpls-sara-arcedo-captions.vtt",
+    "durationSeconds": 491,
+    "verifiedAgainst": "videos/mpls-sara-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La cuarta oficina no responde",
+        "start": 0
+      },
+      {
+        "title": "Tu lado de la línea",
+        "start": 22
+      },
+      {
+        "title": "La red que nadie apuntó",
+        "start": 93
+      },
+      {
+        "title": "El guardamuebles",
+        "start": 131
+      },
+      {
+        "title": "La línea mal atada",
+        "start": 188
+      },
+      {
+        "title": "Llega, pero no entra",
+        "start": 226
+      },
+      {
+        "title": "El ping perdido",
+        "start": 299
+      },
+      {
+        "title": "Dos notas en el mismo mueble",
+        "start": 339
+      },
+      {
+        "title": "¿Quién puede leerlo?",
+        "start": 408
+      },
+      {
+        "title": "La oficina, en marcha",
+        "start": 444
+      }
+    ],
+    "production": {
+      "reviewed": "2027-01-02",
+      "project": "video/mpls-sara-arcedo/video.json",
+      "renderer": "Blender",
+      "timelineHash": "768965ea673ea580b1fbdd71da5c1acadc9225968754dbb30fae5dce738889da",
+      "audioSourceHash": "9a871587a121ff834b63b800e286059baa44bb1a062d5bac362c33299b3ac666",
+      "renderedFiles": [
+        "mpls-sara-arcedo.mp4"
+      ],
+      "renderedHash": "1a3f3dae754c01e9996ae21e732fa990c8ab29ed6a09d7bca7a7d49507643d91",
+      "publicationRegistered": true,
+      "assets": {
+        "videos/mpls-sara-arcedo-poster.png": "8f856472fd611b416714b731c8efd09083411bd10626df3d731d77f528c63b18",
+        "videos/mpls-sara-arcedo-transcript.txt": "dd5dd4c938cb03d248af4d7c5e4018d1d9f840d4707fe8ea0b15e5d9946adefe",
+        "videos/mpls-sara-arcedo-captions.vtt": "412abb7cb345c9beb390abc333948a2c9203ea1fe6863c298114dca520d11d90"
+      },
+      "assetHashFormat": "lf-text-v1"
+    }
+  },
+  {
     "id": "remoto-arcedo",
     "track": "opo",
     "lessonId": "op2m3",

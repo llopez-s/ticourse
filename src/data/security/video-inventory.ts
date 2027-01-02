@@ -2209,11 +2209,58 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "mpls-sara-arcedo",
     "track": "opo",
     "lessonId": "op2m5",
-    "title": "VPN MPLS por dentro",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/mpls-sara-arcedo/video.json",
-    "chapters": []
+    "title": "VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "i4B8Lnb-vho",
+    "poster": "videos/mpls-sara-arcedo-poster.png",
+    "transcript": "videos/mpls-sara-arcedo-transcript.txt",
+    "captions": "videos/mpls-sara-arcedo-captions.vtt",
+    "durationSeconds": 491,
+    "verifiedAgainst": "videos/mpls-sara-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "La cuarta oficina no responde",
+        "start": 0
+      },
+      {
+        "title": "Tu lado de la línea",
+        "start": 22
+      },
+      {
+        "title": "La red que nadie apuntó",
+        "start": 93
+      },
+      {
+        "title": "El guardamuebles",
+        "start": 131
+      },
+      {
+        "title": "La línea mal atada",
+        "start": 188
+      },
+      {
+        "title": "Llega, pero no entra",
+        "start": 226
+      },
+      {
+        "title": "El ping perdido",
+        "start": 299
+      },
+      {
+        "title": "Dos notas en el mismo mueble",
+        "start": 339
+      },
+      {
+        "title": "¿Quién puede leerlo?",
+        "start": 408
+      },
+      {
+        "title": "La oficina, en marcha",
+        "start": 444
+      }
+    ]
   },
   {
     "id": "muestra-candidatos",
@@ -2549,11 +2596,66 @@ export const VIDEO_INVENTORY: VideoResource[] = [
     "id": "proxy-arcedo",
     "track": "opo",
     "lessonId": "op3m5",
-    "title": "proxy y archivo PAC",
-    "status": "scripted",
-    "role": "complementary",
-    "evidence": "video/proxy-arcedo/video.json",
-    "chapters": []
+    "title": "El proxy, sus errores y el archivo PAC: por dónde sale cada web",
+    "status": "integrated",
+    "role": "principal",
+    "youtube": "5NvDoatm3M8",
+    "poster": "videos/proxy-arcedo-poster.png",
+    "transcript": "videos/proxy-arcedo-transcript.txt",
+    "captions": "videos/proxy-arcedo-captions.vtt",
+    "durationSeconds": 490,
+    "verifiedAgainst": "videos/proxy-arcedo-captions.vtt",
+    "evidence": "src/data/security/produced-videos.json",
+    "chapters": [
+      {
+        "title": "Dentro sí, fuera no",
+        "start": 0
+      },
+      {
+        "title": "El recadero",
+        "start": 19
+      },
+      {
+        "title": "La caja precintada",
+        "start": 66
+      },
+      {
+        "title": "El informe imposible",
+        "start": 105
+      },
+      {
+        "title": "Quién manda el error",
+        "start": 142
+      },
+      {
+        "title": "La vecina y la sede",
+        "start": 188
+      },
+      {
+        "title": "Alguien se ha quedado esperando",
+        "start": 235
+      },
+      {
+        "title": "El archivo que decide",
+        "start": 269
+      },
+      {
+        "title": "La web de la casa",
+        "start": 323
+      },
+      {
+        "title": "La casilla tentadora",
+        "start": 361
+      },
+      {
+        "title": "Dos reglas para un nombre",
+        "start": 412
+      },
+      {
+        "title": "Las dos llamadas, resueltas",
+        "start": 449
+      }
+    ]
   },
   {
     "id": "recuperacion-halden",

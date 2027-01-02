@@ -2,6 +2,26 @@
 import type {Module,YouTubeVideoBlock} from '../../lib/types';
 const PRODUCED: {lessonId:string;block:YouTubeVideoBlock}[] = [
   {
+    "lessonId": "op3m5",
+    "block": {
+      "t": "video",
+      "title": "El proxy, sus errores y el archivo PAC: por dónde sale cada web",
+      "youtube": "5NvDoatm3M8",
+      "poster": "videos/proxy-arcedo-poster.png",
+      "transcript": "videos/proxy-arcedo-transcript.txt"
+    }
+  },
+  {
+    "lessonId": "op2m5",
+    "block": {
+      "t": "video",
+      "title": "VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas",
+      "youtube": "i4B8Lnb-vho",
+      "poster": "videos/mpls-sara-arcedo-poster.png",
+      "transcript": "videos/mpls-sara-arcedo-transcript.txt"
+    }
+  },
+  {
     "lessonId": "op2m3",
     "block": {
       "t": "video",

@@ -174,6 +174,17 @@ def blender_command(executable, script, threads):
     ]
 
 
+def closed_late(signal, run_id, err):
+    """Intel's OpenGL driver can crash while Blender closes. The batch is lost only if a pose was missing."""
+    if "(3221225477)" not in str(err):
+        return False
+    try:
+        last = load(signal)
+    except (OSError, ValueError):
+        return False
+    return last.get("run") == run_id and last.get("total", 0) > 0 and last.get("done") == last["total"]
+
+
 def pose_window(threads, maximum, remaining):
     """Spend less time in a fixed Blender pool when the desktop is busy."""
     require(threads > 0 and maximum > 0 and remaining > 0, "Presupuesto de poses inválido")
@@ -587,9 +598,11 @@ class Job:
         except RuntimeError as err:
             if self.pause.exists():
                 raise Paused(self.status.get("pauseReason", "Pausa solicitada")) from err
-            if brake:
-                partial(self, brake, err, sum(len(batch["frames"]) for batch in payload["jobs"]))
-            raise
+            if not closed_late(self.signal, self.run_id, err):
+                if brake:
+                    partial(self, brake, err, sum(len(batch["frames"]) for batch in payload["jobs"]))
+                raise
+            print("  El controlador gráfico falló al cerrar Blender, con todas las poses guardadas; se sigue.")
         finally:
             self.active_worker = None
             self.window = self.brake = None

@@ -41,7 +41,7 @@
     {
       "id": "s02-02",
       "scene": "s02-papeles",
-      "text": "<steady> {pe}Al otro extremo de la línea está el PE, el borde del operador. {p}Y por dentro de su red hay más encaminadores, los P, que no se conectan con ningún cliente.",
+      "text": "<steady> {pe}Al otro extremo de la línea está el PE, el borde del operador. {p}Y por dentro de su red hay más encaminadores, los P, con una sola letra, que no se conectan con ningún cliente.",
       "pauseAfterMs": 300
     },
     {
@@ -92,7 +92,7 @@
         ],
         "answer": 1,
         "trap": 0,
-        "why": "Con rutas estáticas, el PE solo conoce las redes que alguien le ha escrito",
+        "why": "Con rutas estáticas, de esa delegación solo conoce las redes que alguien le ha escrito",
         "trapWhy": "Aprender mirando el tráfico es de los conmutadores, y aprenden direcciones MAC",
         "countdownMs": 5000,
         "revealAt": "ok-1",
@@ -296,13 +296,13 @@
     {
       "id": "s08-03",
       "scene": "s08-etiquetas",
-      "text": "<steady> {two}El paquete también lleva dos etiquetas, y se las pone el PE al entrar. {outer}La de fuera sirve para llegar hasta el PE de la sede. {swap}Los P la leen, la cambian por otra y pasan el paquete al siguiente.",
+      "text": "<steady> {two}El paquete también lleva dos etiquetas, y se las pone el PE al entrar. {outer}La de fuera sirve para llegar hasta el PE de la sede. {swap}Los de dentro, los P, la leen, la cambian por otra y pasan el paquete al siguiente.",
       "pauseAfterMs": 300
     },
     {
       "id": "s08-04",
       "scene": "s08-etiquetas",
-      "text": "<engaging> {inner}La de dentro dice en qué tabla hay que buscar, y no cambia por el camino. La eligió el propio PE de la sede cuando anunció la ruta.",
+      "text": "<engaging> {inner}En este caso, la de dentro dice en qué tabla hay que buscar, y no cambia por el camino. La eligió el propio PE de la sede cuando anunció la ruta.",
       "pauseAfterMs": 300
     },
     {
@@ -312,7 +312,7 @@
       "pauseAfterMs": 300,
       "exam": {
         "objective": "Infraestructuras",
-        "text": "Etiqueta exterior: hasta el PE. Interior: la VRF",
+        "text": "Etiqueta exterior: hasta el PE. Interior: la de la VPN",
         "at": "pblind",
         "holdSec": 5
       }
@@ -381,7 +381,7 @@
     {
       "id": "s10-03",
       "scene": "s10-cierre",
-      "text": "<steady> {rule-3}Por el camino, la etiqueta de fuera lleva hasta el PE, y la de dentro señala la tabla. {rule-4}Y si algo es confidencial, lo cifras tú.",
+      "text": "<steady> {rule-3}Por el camino, la etiqueta de fuera lleva hasta el PE, y la de dentro, en este caso, señala la tabla. {rule-4}Y si algo es confidencial, lo cifras tú.",
       "pauseAfterMs": 300
     },
     {

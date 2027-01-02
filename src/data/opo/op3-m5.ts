@@ -1,4 +1,5 @@
 import type { Module } from '../../lib/types';
+import { chapterLinks } from '../security/chapter-links';
 import { VIDEO_INVENTORY } from '../security/video-inventory';
 
 const chapters = VIDEO_INVENTORY.find(video => video.id === 'acceso-red-arcedo')?.chapters ?? [];
@@ -261,6 +262,14 @@ Con un Access-Reject el puerto sigue sin dar acceso.`,
       title: 'Lo que se confunde a menudo',
       md: '**Proxy directo frente a inverso:** el directo lo elige el **cliente**; el inverso es un **gateway** (RFC 9110) que se presenta como servidor de origen. **«Transparente»** suele significar **de interceptación**: no lo configura el cliente (RFC 3040 prefiere «interception proxy»). **Con proxy**, HTTP va en **absolute-form** y HTTPS con **CONNECT host:puerto**, sin puerto por defecto. **407** es del proxy (Proxy-Authenticate / Proxy-Authorization); **401**, del servidor. **502**: respuesta no válida de detrás; **504**: no llegó a tiempo. **Via** es estándar (9110), **Forwarded** también (7239); **X-Forwarded-For no** es norma. **Puertos de proxy:** 8080 es `http-alt` en la IANA; el 3128 es costumbre de producto. **PAC:** JavaScript con `FindProxyForURL(url, host)`, respuestas `DIRECT`, `PROXY` y `SOCKS`, tipo MIME `application/x-ns-proxy-autoconfig`; sin norma IETF. **WPAD:** borrador caducado de 1999, nunca RFC; opción DHCP **252** en el rango de uso privado; por defecto `/wpad.dat` en el puerto 80. **IPAM:** categoría de producto, sin norma. **802.1X:** suplicante, autenticador y servidor de autenticación; EAPOL entre los dos primeros y RADIUS entre los dos últimos; RADIUS **1812/1813**, no 1645/1646; VLAN con **Tunnel-Type = VLAN (13)**.',
     },
+    {
+      t: 'video',
+      title: 'El proxy, sus errores y el archivo PAC: por dónde sale cada web',
+      youtube: '5NvDoatm3M8',
+      poster: 'videos/proxy-arcedo-poster.png',
+      transcript: 'videos/proxy-arcedo-transcript.txt',
+    },
+    chapterLinks('proxy-arcedo', 'op3m5'),
     {
       t: 'video',
       title: 'La toma no está rota: quién entra en la red y quién tuvo cada dirección',

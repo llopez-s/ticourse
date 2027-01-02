@@ -40,6 +40,8 @@ PORCELANA = (
     "centralita", "oficinas", "credencial", "doblellave", "hotel", "peaje", "rodeo", "guias", "pasillo", "pasos", "estreno",
     "menu",
     "reparto",
+    "medianera", "guardamuebles", "contadores", "encajes", "camion", "porteadores", "mecanicas",
+    "mesa", "salida", "recadero", "tunel", "ventanillas", "recepcion", "garitas", "criba", "chuleta", "pregon",
 )
 
 

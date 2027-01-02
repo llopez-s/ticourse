@@ -1,0 +1,100 @@
+VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas
+Alertópolis · Redes y ENS · Infraestructuras de comunicaciones
+Consorcio Provincial de Arcedo: caso de ejemplo, con datos ficticios
+Locución sintética en español de España con la voz Locutor, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  La cuarta oficina no responde
+
+Supón que el Consorcio de Arcedo estrena una cuarta oficina. La línea del operador está encendida, pero desde la sede no se llega.
+¿Llamas al operador, o el fallo es tuyo? Para saberlo hay que ver hasta dónde llega lo tuyo y cómo se separan los clientes. Y después, cómo viaja un paquete por dentro.
+
+00:00:22  Tu lado de la línea
+
+Empieza por lo que puedes tocar. El encaminador de la oficina es del cliente, o sea, del Consorcio. La norma lo llama CE, el borde del cliente.
+Al otro extremo de la línea está el PE, el borde del operador. Y por dentro de su red hay más encaminadores, los P, con una sola letra, que no se conectan con ningún cliente.
+Tu encaminador y el PE se cuentan las redes que conocen. El tuyo le dice cuál hay en la oficina. El PE le dice cuáles hay en las otras sedes.
+Con los encaminadores de las otras sedes, el tuyo no habla de rutas. Por eso, abrir una oficina no obliga a montar un túnel con cada una de las otras.
+Tu encaminador y el PE se pueden contar las redes con un protocolo, como BGP. Si algo cambia, avisa él solo. La otra opción es escribir las rutas a mano en cada extremo.
+Así que entra primero en tu encaminador. Si la línea está caída, revisa el cable y avisa al operador. Si está activa, mira si le cuentas al PE la red de la oficina. Eso sí es cosa tuya.
+
+00:01:33  La red que nadie apuntó
+
+Un caso de otra empresa. El operador tiene escritas a mano las rutas hacia una delegación. Allí estrenan una red más, y desde la central no se llega a ella. ¿Qué falta?
+
+  A. Nada: el PE la aprenderá en cuanto vea pasar tráfico
+  B. Que el operador añada esa red a las rutas de su PE
+  C. Un túnel desde la central hasta la delegación
+  D. Una dirección pública para la red nueva
+
+Que el operador añada esa red en su PE. Allí las rutas se escriben a mano, y esta no la ha escrito nadie.
+El PE no la descubre viendo pasar el tráfico. Así aprende un conmutador, que es otra cosa. Con rutas a mano, cada red nueva hay que pedirla.
+
+00:02:11  El guardamuebles
+
+Volvemos a la oficina nueva. Tu lado está bien, así que llamas al operador. Te atiende una técnica, y abre la tabla de rutas del Consorcio.
+¿Por qué tenéis una tabla propia? Porque en ese PE hay más clientes. Y dos de ellos pueden usar las mismas direcciones privadas, sin saberlo.
+Piensa en un guardamuebles. Cada cliente alquila su trastero, y dentro numera las cajas como quiere. Habrá muchas cajas con el número uno, pero cada una está detrás de su puerta.
+En el PE, el trastero es la VRF, una tabla de rutas aparte para cada cliente. Y cada línea que llega al PE está atada a una de esas tablas.
+Si un paquete entra por la línea de tu oficina, el PE busca el destino en vuestra tabla. Las de los demás, ni las abre. Así tenéis una red privada dentro de la del operador, una VPN.
+
+00:03:08  La línea mal atada
+
+Todo depende de atar bien la línea. Supón que el operador se equivoca, y ata la de la oficina nueva a la tabla de otro cliente. ¿Qué pasa?
+
+  A. Nada: el PE reconoce al Consorcio por sus direcciones
+  B. Que une la red del Consorcio con la de ese cliente
+  C. Que queda en la red de ese cliente, no en la del Consorcio
+  D. Nada: los P la devuelven a la VRF que le toca
+
+Que la oficina queda en la red de ese otro cliente, y fuera de la del Consorcio.
+El PE no reconoce a nadie por sus direcciones. Se fía de la línea por la que entra el paquete. Por eso, en un alta, comprueba que llegas a lo tuyo, y también que no llegas a nada ajeno.
+
+00:03:46  Llega, pero no entra
+
+En nuestro caso, la línea está bien atada, y el PE de la oficina conoce la red nueva. Pero en el PE de la sede, vuestra tabla no la tiene.
+Los PE se pasan las rutas unos a otros por BGP. Y ahí viajan juntas las de muchos clientes, con direcciones que se pueden repetir.
+Es como si el guardamuebles hiciera un inventario de todos los trasteros. Saldría varias veces la caja uno. Para no confundirlas, delante se escribe otro número, distinto en cada trastero.
+En las rutas, ese número de delante es el RD, el distinguidor de ruta. Evita que se confundan dos rutas iguales, y nada más. No decide en qué tabla entran.
+Eso lo decide una marca que viaja con la ruta, el route target. Cada tabla marca las rutas que anuncia, y tiene una lista con las marcas que acepta. Si la marca no está en la lista, la ruta no entra.
+Y ahí está el fallo. Las rutas de la oficina nueva salen con una marca que la tabla de la sede no acepta.
+La técnica corrige la marca de salida. Ahora la sede ya tiene la ruta hacia la oficina.
+
+00:04:59  El ping perdido
+
+Pero falta la mitad. La tabla de la oficina todavía no acepta las rutas de la sede. Haces un ping a la sede, un mensaje de prueba que espera respuesta. ¿Dónde se pierde?
+
+  A. En el PE de la oficina, que no tiene la ruta en esa VRF
+  B. En el PE de la sede, que no sabe cómo volver
+  C. En un P, que no conoce las redes del cliente
+  D. En el CE de la sede, que no acepta un origen nuevo
+
+En el PE de la oficina, nada más salir. Busca la sede en esa tabla, no la encuentra, y ahí se acaba el viaje.
+El PE de la sede sí sabría devolver la respuesta, porque esa ruta ya la tiene. Para que un ping conteste hacen falta las dos rutas, la de ida y la de vuelta.
+
+00:05:39  Dos notas en el mismo mueble
+
+La técnica completa la lista de la oficina, y el ping contesta. Vamos a seguir un paquete por dentro. La red del operador es MPLS, o sea, lleva los paquetes mirando unas etiquetas.
+Imagina un mueble que va en camión a otro guardamuebles. Lleva dos notas. La de fuera dice adónde sigue el camión, y la cambian en cada parada. La de dentro dice en qué trastero se deja.
+El paquete también lleva dos etiquetas, y se las pone el PE al entrar. La de fuera sirve para llegar hasta el PE de la sede. Los de dentro, los P, la leen, la cambian por otra y pasan el paquete al siguiente.
+En este caso, la de dentro dice en qué tabla hay que buscar, y no cambia por el camino. La eligió el propio PE de la sede cuando anunció la ruta.
+Los P no miran esa etiqueta. Por eso no saben nada de la oficina nueva, ni falta que les hace.
+Y hay un atajo. El último P puede quitar la de fuera, porque al PE de la sede le basta con la de dentro.
+
+00:06:48  ¿Quién puede leerlo?
+
+La oficina ya trabaja, y sale otra duda. Una aplicación interna va sin cifrar, y no quieres que la pueda leer ni el operador. ¿Qué lo consigue?
+
+  A. Nada más: la VRF ya impide que la lea nadie
+  B. Un RD que no use ningún otro cliente
+  C. Que el último P quite la etiqueta exterior
+  D. Cifrarla antes de entregarla, por ejemplo con IPsec
+
+Cifrarla antes de entregársela al operador. Por ejemplo, con IPsec entre las sedes.
+La tabla aparte te separa de los demás clientes. Pero los paquetes los lleva el operador, y si van en claro, puede leerlos. Esta VPN separa, pero no cifra por sí sola.
+
+00:07:24  La oficina, en marcha
+
+La cuarta oficina ya funciona. Tu encaminador lo revisas tú. La línea y lo que hay detrás, el operador.
+Cada línea va atada a la tabla de su cliente. El RD distingue las rutas, y el route target decide en qué tabla entran.
+Por el camino, la etiqueta de fuera lleva hasta el PE, y la de dentro, en este caso, señala la tabla. Y si algo es confidencial, lo cifras tú.
+Si dos sedes no se ven, puede que falte una sola ruta, la de ida o la de vuelta. En el segundo vídeo, la misma red local en dos centros, y la red de las administraciones. El cuestionario de la lección cubre las dos partes.

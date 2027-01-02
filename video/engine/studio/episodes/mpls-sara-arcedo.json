@@ -1,0 +1,1133 @@
+{
+  "version": 3,
+  "slug": "mpls-sara-arcedo",
+  "title": "VPN MPLS por dentro: la cuarta oficina, el guardamuebles y las dos rutas",
+  "pilot": [
+    "s01-01",
+    "s01-02",
+    "s03-01",
+    "s03-02",
+    "s03-03",
+    "s10-01",
+    "s10-02",
+    "s10-03",
+    "s10-04"
+  ],
+  "takes": {
+    "s02-04": {
+      "emocion": "complicidad",
+      "seed": 324
+    },
+    "s02-05": {
+      "seed": 727
+    },
+    "s03-01": {
+      "reveal": {
+        "motion": "apunta",
+        "actionCues": {
+          "11": "mano",
+          "20": "escrito"
+        }
+      }
+    },
+    "s04-03": {
+      "emocion": "calidez",
+      "seed": 7
+    },
+    "s05-01": {
+      "reveal": {
+        "motion": "yerra",
+        "actionCues": {
+          "82": "cliente",
+          "94": "fuera"
+        }
+      }
+    },
+    "s06-02": {
+      "seed": 11
+    },
+    "s06-06": {
+      "emocion": "sorpresa"
+    },
+    "s07-01": {
+      "reveal": {
+        "motion": "hueco",
+        "actionCues": {
+          "117": "Busca",
+          "128": "encuentra"
+        }
+      }
+    },
+    "s08-02": {
+      "emocion": "calidez"
+    },
+    "s08-06": {
+      "emocion": "complicidad",
+      "seed": 7
+    },
+    "s09-01": {
+      "reveal": {
+        "motion": "cifra",
+        "actionCues": {
+          "83": "ejemplo",
+          "95": "sedes"
+        }
+      },
+      "seed": 324
+    },
+    "s10-01": {
+      "emocion": "calidez"
+    },
+    "s02-06": {
+      "seed": 324
+    },
+    "s06-04": {
+      "seed": 324
+    },
+    "s04-05": {
+      "seed": 324
+    },
+    "s04-02": {
+      "seed": 324
+    }
+  },
+  "scenes": {
+    "s01-hook": {
+      "model": "medianera",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "La oficina que no responde",
+      "beats": [
+        {
+          "at": "dead",
+          "big": "La cuarta oficina no responde",
+          "detail": "Consorcio Provincial de Arcedo · caso de ejemplo · datos ficticios",
+          "model": "medianera",
+          "layout": "amplia",
+          "motion": "silencio",
+          "actionCues": {
+            "1": "estrena",
+            "11": "encendida",
+            "20": "llega"
+          }
+        },
+        {
+          "at": "title",
+          "big": "VPN MPLS por dentro",
+          "detail": "¿El operador o tú?",
+          "model": "telefonillo",
+          "layout": "amplia-izquierda",
+          "motion": "habla",
+          "actionCues": {
+            "1": "Llamas",
+            "12": "operador",
+            "24": "fallo"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "promise",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Qué vas a ver",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Hasta dónde llega lo tuyo",
+              "color": "cyan",
+              "word": "tuyo"
+            },
+            {
+              "id": "b",
+              "label": "Cómo se separan los clientes",
+              "color": "amber",
+              "word": "separan"
+            },
+            {
+              "id": "c",
+              "label": "Cómo viaja un paquete",
+              "color": "cyan",
+              "word": "viaja"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "b",
+              "word": "separan"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "word": "viaja"
+            }
+          ]
+        }
+      ]
+    },
+    "s02-papeles": {
+      "model": "medianera",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "Tu lado de la línea",
+      "beats": [
+        {
+          "at": "own",
+          "big": "Tu lado de la valla",
+          "detail": "CE · Customer Edge, el encaminador del cliente",
+          "model": "medianera",
+          "layout": "protagonista",
+          "motion": "tuyo",
+          "actionCues": {
+            "31": "tocar",
+            "41": "encaminador",
+            "51": "Consorcio"
+          },
+          "pins": [
+            {
+              "anchor": "ce",
+              "text": "CE · del cliente",
+              "word": "CE",
+              "side": "izquierda"
+            }
+          ]
+        },
+        {
+          "at": "pe",
+          "big": "Al otro lado, el operador",
+          "detail": "Los P no tienen ningún CE conectado",
+          "model": "medianera",
+          "layout": "protagonista",
+          "motion": "detras",
+          "actionCues": {
+            "61": "extremo",
+            "72": "dentro",
+            "83": "conectan"
+          },
+          "pins": [
+            {
+              "anchor": "pe",
+              "text": "PE · Provider Edge",
+              "word": "PE"
+            },
+            {
+              "anchor": "p",
+              "text": "P · Provider",
+              "word": "P"
+            }
+          ]
+        },
+        {
+          "at": "peer",
+          "big": "Se cuentan las redes",
+          "detail": "Tu encaminador y su PE · RFC 4364 §1.2",
+          "model": "medianera",
+          "layout": "amplia",
+          "motion": "charla",
+          "actionCues": {
+            "93": "cuentan",
+            "103": "tuyo",
+            "114": "cuáles"
+          },
+          "label": "CE Y PE  ·  CIRCUITO DE ACCESO"
+        },
+        {
+          "at": "few",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "Cada encaminador, con su PE",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "ce",
+              "label": "Tu encaminador",
+              "color": "cyan",
+              "word": "tuyo"
+            },
+            {
+              "id": "pe",
+              "label": "Su PE",
+              "color": "amber",
+              "word": "rutas"
+            },
+            {
+              "id": "otras",
+              "label": "Otras sedes",
+              "color": "cyan",
+              "word": "sedes"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ce",
+              "to": "pe",
+              "word": "abrir"
+            },
+            {
+              "from": "pe",
+              "to": "otras",
+              "word": "oficina"
+            }
+          ]
+        },
+        {
+          "at": "how",
+          "big": "Con protocolo, avisa él solo",
+          "detail": "RIP, OSPF o BGP · el Consorcio no fija cuál",
+          "model": "ediciones",
+          "layout": "amplia",
+          "motion": "avisa",
+          "actionCues": {
+            "61": "algo"
+          },
+          "label": "IMAGEN"
+        },
+        {
+          "at": "static",
+          "big": "Rutas estáticas, a mano",
+          "detail": "Se escriben en los dos extremos",
+          "model": "libreta",
+          "layout": "amplia",
+          "motion": "apunta",
+          "actionCues": {
+            "1": "otra",
+            "11": "rutas",
+            "20": "mano"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "relevo",
+          "stamps": [
+            {
+              "text": "A MANO",
+              "word": "mano",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "check",
+          "big": "¿Caída o activa?",
+          "model": "medianera",
+          "layout": "lateral",
+          "motion": "revisa",
+          "actionCues": {
+            "125": "caída",
+            "135": "activa",
+            "145": "cuentas"
+          },
+          "label": "PRIMERO, TU LADO",
+          "style": "steps",
+          "title": "¿Caída o activa?",
+          "rows": [
+            [
+              "Caída",
+              "Cable y operador"
+            ],
+            [
+              "Activa",
+              "¿Anuncias tu red?"
+            ]
+          ],
+          "rowCues": {
+            "1": "caída",
+            "2": "activa"
+          }
+        }
+      ]
+    },
+    "s03-p1": {
+      "model": "libreta",
+      "label": "OTRA RED  ·  NO ES EL CONSORCIO",
+      "heading": "La red que no responde",
+      "shortTitle": "La red que no responde",
+      "beats": [
+        {
+          "at": "trap-1",
+          "big": "Así aprende un conmutador",
+          "detail": "Y aprende direcciones MAC, no rutas",
+          "model": "conmutador",
+          "layout": "amplia",
+          "motion": "apunta",
+          "actionCues": {
+            "31": "descubre",
+            "42": "aprende",
+            "52": "cosa"
+          },
+          "style": "warning",
+          "emphasis": [
+            {
+              "text": "conmutador",
+              "as": "subraya",
+              "word": "conmutador"
+            }
+          ]
+        },
+        {
+          "at": "rule-a",
+          "big": "La red nueva se pide",
+          "detail": "Ruta estática en el PE",
+          "model": "gestoria",
+          "layout": "lateral",
+          "motion": "encarga",
+          "actionCues": {
+            "1": "Con",
+            "11": "cada"
+          },
+          "emphasis": [
+            {
+              "text": "se pide",
+              "as": "subraya",
+              "word": "pedirla"
+            }
+          ]
+        }
+      ]
+    },
+    "s04-vrf": {
+      "model": "telefonillo",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "El guardamuebles",
+      "beats": [
+        {
+          "at": "call",
+          "big": "Ahora sí: llama al operador",
+          "detail": "Y te abre la tabla de rutas del Consorcio",
+          "model": "telefonillo",
+          "layout": "amplia-izquierda",
+          "motion": "decide",
+          "actionCues": {
+            "33": "llamas",
+            "42": "atiende",
+            "50": "abre"
+          },
+          "label": "IMAGEN"
+        },
+        {
+          "at": "many",
+          "big": "Dos clientes, las mismas direcciones",
+          "detail": "10.20.8.0/24 en los dos · ejemplo · RFC 4364 §1.3",
+          "model": "calle",
+          "layout": "amplia",
+          "motion": "confunde",
+          "actionCues": {
+            "13": "clientes",
+            "22": "mismas"
+          },
+          "label": "IMAGEN",
+          "stamps": [
+            {
+              "text": "IGUALES",
+              "word": "mismas",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "store",
+          "big": "Un trastero por cliente",
+          "detail": "La caja 1 se repite, y no se confunde",
+          "model": "guardamuebles",
+          "layout": "amplia",
+          "motion": "numera",
+          "actionCues": {
+            "1": "trastero",
+            "13": "cajas",
+            "25": "puerta"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "cortina"
+        },
+        {
+          "at": "vrf",
+          "big": "Una VRF por cliente",
+          "detail": "Cada circuito de acceso, a su tabla · RFC 4364 §3.1",
+          "model": "contadores",
+          "layout": "protagonista",
+          "motion": "ata",
+          "actionCues": {
+            "1": "trastero",
+            "12": "línea",
+            "24": "atada"
+          },
+          "pins": [
+            {
+              "anchor": "armario1",
+              "text": "VRF Consorcio",
+              "word": "VRF",
+              "side": "izquierda"
+            },
+            {
+              "anchor": "armario2",
+              "text": "VRF otro cliente",
+              "word": "cliente",
+              "side": "arriba"
+            }
+          ]
+        },
+        {
+          "at": "lookup",
+          "big": "La línea decide la tabla",
+          "detail": "Las otras ni se abren",
+          "model": "contadores",
+          "layout": "lateral",
+          "motion": "busca",
+          "actionCues": {
+            "35": "línea",
+            "47": "destino",
+            "59": "demás"
+          }
+        },
+        {
+          "at": "lookup",
+          "word": "Así",
+          "big": "Una red privada dentro de otra",
+          "detail": "VPN · red privada virtual",
+          "model": "carriles",
+          "layout": "lateral",
+          "motion": "separa",
+          "actionCues": {
+            "1": "Así",
+            "12": "privada",
+            "21": "operador"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "empuje"
+        }
+      ]
+    },
+    "s05-p2": {
+      "model": "contadores",
+      "label": "LA LÍNEA MAL ATADA  ·  SUPUESTO",
+      "heading": "La línea mal atada",
+      "beats": [
+        {
+          "at": "trap-2",
+          "big": "No mira de quién eres",
+          "detail": "Mira por qué circuito entras",
+          "model": "contadores",
+          "layout": "amplia",
+          "motion": "busca",
+          "actionCues": {
+            "35": "reconoce",
+            "47": "línea",
+            "59": "entra"
+          },
+          "style": "warning",
+          "emphasis": [
+            {
+              "text": "de quién eres",
+              "as": "tacha",
+              "word": "nadie"
+            }
+          ]
+        },
+        {
+          "at": "rule-b",
+          "big": "Llegas a lo tuyo, y a nada ajeno",
+          "detail": "Dos pruebas en cada alta",
+          "model": "pase",
+          "layout": "lateral",
+          "motion": "segundo",
+          "actionCues": {
+            "33": "alta",
+            "44": "tuyo",
+            "55": "ajeno"
+          },
+          "label": "EN UN ALTA  ·  IMAGEN"
+        }
+      ]
+    },
+    "s06-marcas": {
+      "model": "contadores",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "Llega, pero no entra",
+      "beats": [
+        {
+          "at": "tied",
+          "big": "En la sede falta la ruta",
+          "detail": "La línea está bien atada",
+          "model": "contadores",
+          "layout": "amplia-izquierda",
+          "motion": "hueco",
+          "actionCues": {
+            "105": "línea",
+            "117": "sede",
+            "128": "tiene"
+          }
+        },
+        {
+          "at": "bgp",
+          "big": "Los PE se pasan las rutas",
+          "detail": "BGP · las de muchos clientes, juntas",
+          "model": "telegrafo",
+          "layout": "amplia",
+          "motion": "cuenta",
+          "actionCues": {
+            "1": "pasan",
+            "12": "otros",
+            "22": "juntas"
+          },
+          "label": "ENTRE LOS PE  ·  BGP"
+        },
+        {
+          "at": "inventory",
+          "big": "¿Cuál es la caja 1?",
+          "detail": "Un inventario de todos los trasteros",
+          "model": "guardamuebles",
+          "layout": "amplia",
+          "motion": "inventaria",
+          "actionCues": {
+            "37": "inventario",
+            "48": "trasteros",
+            "59": "varias"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "transition": "cortina"
+        },
+        {
+          "at": "inventory",
+          "word": "confundirlas",
+          "big": "Un número delante",
+          "detail": "Distinto en cada trastero",
+          "model": "guardamuebles",
+          "layout": "protagonista",
+          "motion": "antepone",
+          "actionCues": {
+            "69": "confundirlas",
+            "80": "delante",
+            "91": "distinto"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO",
+          "pins": [
+            {
+              "anchor": "prefijo",
+              "text": "Otro número delante",
+              "word": "distinto",
+              "side": "izquierda"
+            }
+          ]
+        },
+        {
+          "at": "rd",
+          "big": "RD, distinguidor de ruta",
+          "detail": "8 bytes delante de la dirección IPv4 · RFC 4364 §4.1",
+          "model": "carnes",
+          "layout": "amplia",
+          "motion": "club",
+          "actionCues": {
+            "1": "número",
+            "14": "distinguidor",
+            "20": "iguales"
+          },
+          "label": "ROUTE DISTINGUISHER  ·  IMAGEN",
+          "stamps": [
+            {
+              "text": "NADA MÁS",
+              "word": "nada",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ],
+          "options": {
+            "scale": 0.95
+          }
+        },
+        {
+          "at": "rt",
+          "big": "Route Target: la marca",
+          "detail": "Viaja con la ruta · RFC 4364 §4.3.1",
+          "model": "encajes",
+          "layout": "lateral",
+          "motion": "marca",
+          "actionCues": {
+            "1": "marca",
+            "12": "route",
+            "24": "Cada"
+          },
+          "label": "EXPORT TARGETS  ·  LA QUE PONE"
+        },
+        {
+          "at": "list",
+          "word": "tiene",
+          "big": "Solo entra si la marca encaja",
+          "detail": "La lista de cada tabla: sus Import Targets",
+          "model": "encajes",
+          "layout": "amplia",
+          "motion": "acepta",
+          "actionCues": {
+            "35": "lista",
+            "47": "acepta",
+            "59": "entra"
+          },
+          "label": "IMPORT TARGETS  ·  LAS QUE ACEPTA",
+          "emphasis": [
+            {
+              "text": "encaja",
+              "as": "subraya",
+              "word": "acepta"
+            }
+          ]
+        },
+        {
+          "at": "found",
+          "big": "La marca no está en la lista",
+          "detail": "Marcas de ejemplo",
+          "model": "encajes",
+          "layout": "amplia-izquierda",
+          "motion": "rebota",
+          "actionCues": {
+            "71": "oficina",
+            "82": "marca",
+            "94": "acepta"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "NO ENTRA",
+              "word": "sede",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                420,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "fix",
+          "big": "Se corrige la marca de salida",
+          "detail": "La sede ya tiene la ruta",
+          "model": "encajes",
+          "layout": "amplia",
+          "motion": "corrige",
+          "actionCues": {
+            "105": "corrige",
+            "117": "marca",
+            "128": "ruta"
+          }
+        }
+      ]
+    },
+    "s07-p3": {
+      "model": "contadores",
+      "label": "FALTA LA MITAD  ·  SUPUESTO",
+      "heading": "El ping perdido",
+      "beats": [
+        {
+          "at": "trap-3",
+          "big": "La vuelta sí estaba",
+          "detail": "La tabla de la sede ya la tiene",
+          "model": "mecanicas",
+          "layout": "amplia",
+          "motion": "vuelta",
+          "actionCues": {
+            "1": "sede",
+            "12": "devolver",
+            "22": "ruta"
+          },
+          "style": "warning",
+          "label": "LA RUTA DE VUELTA  ·  IMAGEN"
+        },
+        {
+          "at": "rule-c",
+          "big": "Una de ida y otra de vuelta",
+          "detail": "Sin las dos, el ping no contesta",
+          "model": "mecanicas",
+          "layout": "lateral",
+          "motion": "dos",
+          "actionCues": {
+            "33": "ping",
+            "45": "ida",
+            "57": "vuelta"
+          },
+          "label": "DOS RUTAS  ·  IMAGEN"
+        }
+      ]
+    },
+    "s08-etiquetas": {
+      "model": "mecanicas",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "Dos notas en el mismo mueble",
+      "beats": [
+        {
+          "at": "works",
+          "big": "El ping contesta",
+          "detail": "Ya están la ida y la vuelta",
+          "model": "mecanicas",
+          "layout": "amplia",
+          "motion": "dos",
+          "actionCues": {
+            "33": "completa",
+            "45": "oficina",
+            "57": "contesta"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "trip",
+          "layout": "diagrama",
+          "style": "diagram",
+          "big": "MPLS, de PE a PE",
+          "arrange": "linea",
+          "nodes": [
+            {
+              "id": "ce1",
+              "label": "CE oficina",
+              "color": "cyan",
+              "word": "seguir"
+            },
+            {
+              "id": "pe1",
+              "label": "PE oficina",
+              "color": "amber",
+              "word": "paquete"
+            },
+            {
+              "id": "p",
+              "label": "P",
+              "color": "amber",
+              "word": "dentro"
+            },
+            {
+              "id": "pe2",
+              "label": "PE sede",
+              "color": "amber",
+              "word": "red"
+            },
+            {
+              "id": "ce2",
+              "label": "CE sede",
+              "color": "cyan",
+              "word": "operador"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ce1",
+              "to": "pe1",
+              "word": "paquete"
+            },
+            {
+              "from": "pe1",
+              "to": "p",
+              "word": "MPLS"
+            },
+            {
+              "from": "p",
+              "to": "pe2",
+              "word": "lleva"
+            },
+            {
+              "from": "pe2",
+              "to": "ce2",
+              "word": "mirando"
+            }
+          ]
+        },
+        {
+          "at": "truck",
+          "big": "Un mueble con dos notas",
+          "detail": "La de fuera cambia; la de dentro, no",
+          "model": "camion",
+          "layout": "amplia",
+          "motion": "viaje",
+          "actionCues": {
+            "1": "mueble",
+            "17": "fuera",
+            "33": "cambian",
+            "49": "dentro"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "two",
+          "big": "Dos etiquetas",
+          "detail": "Las pone el PE de la oficina · RFC 4364 §5",
+          "model": "porteadores",
+          "layout": "protagonista",
+          "motion": "viste",
+          "actionCues": {
+            "1": "paquete",
+            "12": "dos",
+            "24": "entrar"
+          },
+          "pins": [
+            {
+              "anchor": "exterior",
+              "text": "Exterior · hasta el PE de la sede",
+              "word": "fuera"
+            }
+          ]
+        },
+        {
+          "at": "swap",
+          "big": "Los P cambian la de fuera",
+          "detail": "En la lección: [304][72] pasa a [511][72]",
+          "model": "porteadores",
+          "layout": "amplia",
+          "motion": "cambia",
+          "actionCues": {
+            "35": "leen",
+            "45": "cambian",
+            "56": "pasan"
+          }
+        },
+        {
+          "at": "inner",
+          "big": "Aquí, la de dentro dice la tabla",
+          "detail": "La eligió el PE de la sede · RFC 4364 §5",
+          "model": "porteadores",
+          "layout": "amplia-izquierda",
+          "motion": "dentro",
+          "actionCues": {
+            "67": "dentro",
+            "78": "camino",
+            "89": "eligió"
+          },
+          "emphasis": [
+            {
+              "text": "la tabla",
+              "as": "marca",
+              "word": "tabla"
+            }
+          ]
+        },
+        {
+          "at": "pblind",
+          "big": "Los P solo miran la de fuera",
+          "detail": "No guardan nada de las VPN · RFC 4364 §1.5",
+          "model": "porteadores",
+          "layout": "lateral",
+          "motion": "ciega",
+          "actionCues": {
+            "99": "miran",
+            "108": "saben",
+            "118": "falta"
+          }
+        },
+        {
+          "at": "php",
+          "big": "El atajo del último P",
+          "detail": "Penultimate hop popping · RFC 3031 §3.16",
+          "model": "porteadores",
+          "layout": "amplia",
+          "motion": "atajo",
+          "actionCues": {
+            "127": "atajo",
+            "136": "quitar",
+            "146": "basta"
+          },
+          "stamps": [
+            {
+              "text": "OPCIONAL",
+              "word": "puede",
+              "color": "amber",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s09-p4": {
+      "model": "canaleta",
+      "label": "¿QUIÉN PUEDE LEERLO?  ·  SUPUESTO",
+      "heading": "¿Quién puede leerlo?",
+      "beats": [
+        {
+          "at": "trap-4",
+          "big": "Separado, pero a la vista",
+          "detail": "El operador lleva los paquetes",
+          "model": "guardamuebles",
+          "layout": "amplia",
+          "motion": "rendija",
+          "actionCues": {
+            "101": "separa",
+            "112": "operador",
+            "124": "leerlos"
+          },
+          "style": "warning",
+          "stamps": [
+            {
+              "text": "EN CLARO",
+              "word": "claro",
+              "color": "coral",
+              "tilt": -7,
+              "at": [
+                1520,
+                250
+              ]
+            }
+          ]
+        },
+        {
+          "at": "rule-d",
+          "big": "Separar no es cifrar",
+          "detail": "RFC 4364 §1.6 y §13.1",
+          "model": "cafeteria",
+          "layout": "lateral",
+          "motion": "habla",
+          "actionCues": {
+            "1": "Esta",
+            "11": "separa",
+            "22": "cifra"
+          },
+          "label": "LA REGLA  ·  IMAGEN",
+          "emphasis": [
+            {
+              "text": "no es cifrar",
+              "as": "subraya",
+              "word": "cifra"
+            }
+          ]
+        }
+      ]
+    },
+    "s10-cierre": {
+      "model": "medianera",
+      "label": "LA CUARTA OFICINA  ·  SUPUESTO",
+      "heading": "La oficina, en marcha",
+      "beats": [
+        {
+          "at": "recap",
+          "big": "La cuarta oficina funciona",
+          "detail": "Ya hay ruta de ida y de vuelta",
+          "model": "medianera",
+          "layout": "amplia",
+          "motion": "charla"
+        },
+        {
+          "at": "rule-1",
+          "big": "Lo tuyo acaba en la valla",
+          "detail": "La línea, el PE y los P, del operador",
+          "model": "medianera",
+          "layout": "amplia-izquierda",
+          "motion": "detras",
+          "actionCues": {
+            "61": "encaminador",
+            "72": "línea",
+            "83": "detrás"
+          }
+        },
+        {
+          "at": "rule-2",
+          "big": "Cada línea, a su tabla",
+          "detail": "Circuito de acceso y VRF",
+          "model": "contadores",
+          "layout": "amplia",
+          "motion": "ata",
+          "actionCues": {
+            "1": "línea",
+            "12": "atada",
+            "24": "tabla"
+          }
+        },
+        {
+          "at": "rule-2",
+          "word": "RD",
+          "big": "El RD distingue, la marca decide",
+          "detail": "El Route Target dice en qué tabla entra",
+          "model": "encajes",
+          "layout": "amplia",
+          "motion": "acepta",
+          "actionCues": {
+            "47": "route",
+            "59": "decide"
+          },
+          "transition": "empuje"
+        },
+        {
+          "at": "rule-3",
+          "big": "Fuera, el PE; dentro, la VPN",
+          "detail": "Las dos etiquetas",
+          "model": "camion",
+          "layout": "amplia",
+          "motion": "viaje",
+          "actionCues": {
+            "1": "camino",
+            "17": "fuera",
+            "33": "PE",
+            "49": "dentro"
+          },
+          "transition": "relevo",
+          "label": "DOS ETIQUETAS  ·  IMAGEN"
+        },
+        {
+          "at": "rule-4",
+          "big": "Lo confidencial, cifrado",
+          "detail": "Lo cifras tú, antes de entregarlo",
+          "model": "cafeteria",
+          "layout": "amplia-izquierda",
+          "motion": "clave",
+          "actionCues": {
+            "33": "algo",
+            "44": "cifras"
+          },
+          "label": "LO QUE LEE EL OPERADOR  ·  IMAGEN"
+        },
+        {
+          "at": "phrase",
+          "big": "¿Falta la ida o la vuelta?",
+          "detail": "Una sola que falte, y no se ven",
+          "model": "mecanicas",
+          "layout": "amplia",
+          "motion": "alterna",
+          "actionCues": {
+            "69": "falte",
+            "81": "ida",
+            "93": "vuelta"
+          },
+          "label": "IMAGEN  ·  NO ES EL CONSORCIO"
+        },
+        {
+          "at": "next",
+          "big": "En el segundo vídeo",
+          "detail": "La misma red local",
+          "model": "alfombra",
+          "layout": "doble",
+          "motion": "extiende",
+          "actionCues": {
+            "33": "misma",
+            "44": "centros"
+          },
+          "label": "SEGUNDA PARTE",
+          "second": {
+            "model": "plaza",
+            "pose": 62,
+            "label": "La Red SARA"
+          }
+        },
+        {
+          "at": "endcard",
+          "big": "Ahora, el cuestionario",
+          "detail": "Cubre las dos partes",
+          "model": "examen",
+          "layout": "amplia-izquierda",
+          "motion": "plantilla",
+          "actionCues": {
+            "1": "cuestionario",
+            "11": "lección"
+          },
+          "label": "PARA PRACTICAR"
+        }
+      ]
+    }
+  }
+}

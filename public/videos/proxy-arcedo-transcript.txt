@@ -1,0 +1,111 @@
+El proxy, sus errores y el archivo PAC: por dónde sale cada web
+Alertópolis · Redes y ENS · Servicios de red
+Consorcio Provincial de Arcedo: caso de ejemplo, con datos ficticios
+Locución sintética en español de España con la voz Locutor, creada con Qwen3-TTS de Qwen Team.
+
+00:00:00  Dentro sí, fuera no
+
+En un puesto recién cambiado de Arcedo, la aplicación de expedientes abre sin problemas. Pero no carga ninguna web de fuera.
+Es que no salen por el mismo sitio. Vamos a ver quién se pone en medio, quién manda cada error y cómo sabe el navegador por dónde salir.
+
+00:00:19  El recadero
+
+La aplicación de expedientes está en la red de la casa, y el puesto llega a ella sin intermediarios. Las webs de fuera tienen una parada más, el proxy.
+El proxy es como un recadero. Tú le dices qué quieres, va él y te lo trae. Y en la tienda solo lo ven a él.
+¿Para qué tanta vuelta? Para tener un solo sitio donde filtrar, dejar registro y guardar copias de lo que mucha gente pide.
+En el Consorcio no hay atajo. El cortafuegos solo deja salir la navegación que viene del proxy. Un puesto que lo intente por su cuenta no llega.
+Este se llama proxy directo, y lo elige el navegador, porque lo dice su configuración. Más adelante veremos dónde.
+
+00:01:06  La caja precintada
+
+¿Y qué le dice el navegador al proxy? Si la web va sin cifrar, le manda la dirección completa de la página, para que sepa adónde ir.
+Con HTTPS no puede hacer eso. El cifrado va de tu navegador a la web, y el proxy no puede leer la petición sin romperlo.
+Entonces le pide otra cosa, que abra un camino hasta ese servidor. Si el proxy acepta, se convierte en un túnel, y pasa los datos sin mirarlos.
+Ahora el recadero lleva una caja precintada. Por fuera pone a qué tienda va, y con eso le basta.
+
+00:01:45  El informe imposible
+
+Te piden un informe con las páginas que un puesto visitó en la web de un proveedor. La web usa HTTPS, y el proxy no descifra. ¿Qué puedes sacar de su registro?
+
+  A. La dirección completa de cada página que abrió
+  B. Que pidió un túnel a proveedor.example, y a qué hora
+  C. Solo que hubo tráfico cifrado, sin saber hacia dónde
+  D. Nada: con HTTPS, el navegador no habla con el proxy
+
+Que el puesto pidió un túnel hasta el servidor del proveedor, y a qué hora. Qué páginas abrió, no.
+La dirección completa de cada página la tendrías con una web sin cifrar. Con HTTPS, esa parte va cifrada. Dilo antes de prometer el informe.
+
+00:02:22  Quién manda el error
+
+Volvamos a la avería. Mira qué sale en la pantalla, porque un código de error también es una respuesta, y alguien la ha enviado.
+El 407 lo manda el proxy, que te pide que te identifiques. El 401 también pide credenciales, pero las pide la propia web.
+El 504 es de alguien que está en medio. Pasó tu petición al siguiente, y no le contestaron a tiempo.
+En nuestro puesto no sale ningún número, solo que no se puede conectar. Lo más probable es que no haya contestado nadie, ni siquiera el proxy.
+Pruebas en el puesto de al lado, y allí las webs abren. El proxy funciona, así que hay que mirar cómo sale este puesto.
+
+00:03:08  La vecina y la sede
+
+Mientras lo miras, entra otra llamada. Una vecina no consigue abrir la sede electrónica desde su casa, y ella no tiene ningún proxy.
+En su lado, no. Pero delante de los servidores de la sede hay un equipo del Consorcio. Recibe cada petición y se la pasa a uno de ellos.
+Eso es un proxy inverso. Lo pone el dueño de la web, y quien navega cree que habla con el servidor. La norma lo llama gateway.
+Hay un tercero, el de interceptación. Es la red la que desvía tu tráfico hacia él, sin que el navegador lo haya elegido. Mucha gente lo llama transparente.
+Si dudas entre los tres, pregunta quién lo ha puesto. El que navega, el dueño de la web o la red.
+
+00:03:55  Alguien se ha quedado esperando
+
+A la vecina le sale un 504. ¿Quién se ha quedado esperando una respuesta que no llega?
+
+  A. El navegador de la vecina, que no encuentra la sede
+  B. El proxy por el que navegan los puestos del Consorcio
+  C. El equipo que publica la sede: un servidor no le contesta
+  D. El servidor de la sede, que espera a la vecina
+
+El equipo que está delante de la sede electrónica. Le pasó la petición a un servidor de dentro, y no tuvo respuesta a tiempo.
+El proxy de los puestos solo atiende a los equipos del Consorcio, y ella viene de fuera. Así que no le pidas a la vecina que reinicie nada, y empieza por los servidores.
+
+00:04:29  El archivo que decide
+
+La sede electrónica ya la están revisando. Queda nuestro puesto. ¿Cómo sabe un navegador qué pasa por el proxy y qué no?
+Se lo dice un archivo, el PAC. Es un programa muy corto, que el navegador descarga y consulta antes de cada petición.
+El del Consorcio deja tres cosas sin proxy. Los nombres de una sola palabra, los del dominio interno y las direcciones internas escritas con números. Mira una regla tras otra y se queda con la primera que se cumple. Si no se cumple ninguna, toca el proxy.
+En el puesto nuevo, alguien escribió mal la dirección de ese archivo. El navegador no lo encuentra, no sabe que hay un proxy, y choca con el cortafuegos.
+Corriges la dirección y las webs vuelven a cargar. Expedientes nunca falló, porque para llegar ahí no hace falta el proxy.
+
+00:05:23  La web de la casa
+
+Con el puesto ya arreglado, alguien abre desde él la web pública del propio Consorcio. ¿Por dónde sale la petición?
+
+  A. Sin proxy (DIRECT), porque es una web del propio Consorcio
+  B. Por el proxy, porque todo nombre con puntos va por él
+  C. Sin proxy (DIRECT) y, si falla, por el proxy
+  D. Por el proxy, porque ninguna regla le da DIRECT
+
+Por el proxy. Ese nombre tiene más de una palabra, no es del dominio interno y tampoco es una dirección con números. No encaja en ninguna de las tres reglas.
+Que la web sea de la casa no cambia nada. El archivo compara lo que has escrito, y no sabe de quién es. Para que saliera sin proxy, habría que añadir otra regla.
+
+00:06:01  La casilla tentadora
+
+Para que no se repita, alguien propone marcar una casilla, la de detectar la configuración automáticamente. Así cada navegador buscaría su archivo.
+Primero preguntaría al servidor que reparte las direcciones. Más tarde buscaría en el DNS un nombre fijo. Si no está en el dominio interno, probaría en uno más general.
+En el Consorcio, ese dominio más general ya es el público, que se gestiona fuera. Y quien responda con un archivo suyo decide por dónde sale toda la navegación.
+Además, el método viene de un borrador de mil novecientos noventa y nueve que nunca llegó a norma. El Consorcio prefiere dar a cada navegador la dirección exacta.
+¿Y si un día falla el proxy? El archivo puede dar varias salidas, en orden. Si no responde la primera, el navegador prueba la siguiente.
+
+00:06:52  Dos reglas para un nombre
+
+En otra red, el archivo tiene dos reglas. La primera deja sin proxy todo lo de la empresa. Más abajo, otra manda por el proxy la web de pagos de la empresa. ¿Por dónde sale quien abre pagos?
+
+  A. Sin proxy (DIRECT), porque la primera regla ya se cumple
+  B. Por p1 y, si p1 falla, sin proxy (DIRECT)
+  C. Por p1, porque esa regla es la más concreta
+  D. Por ningún sitio, porque las dos reglas se contradicen
+
+Sale sin proxy. Pagos también es de la empresa, así que ya decide la primera regla.
+La segunda regla es más concreta, pero el archivo nunca llega a mirarla. Escribe antes las excepciones y después la regla general.
+
+00:07:29  Las dos llamadas, resueltas
+
+El puesto ya navega, y la vecina ha podido abrir la sede electrónica. Al proxy directo lo elige quien navega. El inverso lo pone el dueño de la web.
+Con HTTPS, el proxy sabe a qué servidor vas, pero no qué página lees. Si sale un código, es que alguien ha contestado. Y el PAC decide por dónde va cada petición.
+Si una web no carga, averigua hasta dónde llegó la petición, y sabrás qué equipo mirar.
+En el segundo vídeo, una toma de red que no deja entrar a cualquiera. Y con lo de hoy, ya puedes empezar el cuestionario de la lección.
