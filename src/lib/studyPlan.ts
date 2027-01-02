@@ -1,4 +1,4 @@
-import type { ExamDraftRead } from './examDraft';
+import type { PausedExamStatus } from './examDraftClock';
 
 /**
  * «Tengo diez minutos. ¿Qué estudio ahora?» A pure function from what the app
@@ -19,7 +19,7 @@ export interface PlanSignals {
   /** Steps the learner dismissed in this visit. */
   skipped?: readonly PlanKind[];
   /** A timed exam paused in this browser; its clock keeps running. */
-  examPaused?: { minutesLeft: number; answered: number; total: number };
+  examPaused?: PausedExamStatus;
   /** A notebook review series left half-way. */
   series?: { left: number };
   /** Notebook questions whose spaced review is due today. */
@@ -40,24 +40,6 @@ export interface PlanSignals {
   daysAway: number | null;
   /** Lessons read or convalidated so far. */
   lessonsDone: number;
-}
-
-/** Snapshot used by the dashboard without loading an exam bank. Wake only when
- * the displayed whole minute changes, or at expiry; a completed attempt
- * already points to correction and needs no clock. */
-export function pausedExamClock(read: ExamDraftRead | null, generation: number, now: number): {
-  paused: PlanSignals['examPaused']; refreshIn: number | null;
-} {
-  if (read?.status !== 'ok' || read.draft.generation !== generation)
-    return { paused: undefined, refreshIn: null };
-  const draft = read.draft;
-  const left = Math.max(0, draft.deadline - now);
-  const answered = draft.answers.length;
-  const total = draft.revision.length;
-  return {
-    paused: { minutesLeft: Math.ceil(left / 60_000), answered, total },
-    refreshIn: left > 0 && answered < total ? (left - 1) % 60_000 + 1 : null,
-  };
 }
 
 export interface PlanStep {

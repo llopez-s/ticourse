@@ -1,6 +1,6 @@
 // Fresh browser contexts only, fictitious answers. The common timed exam (GCTI, Redes y ENS)
 // survives a reload, never restarts its clock, and is graded once even with two tabs.
-// Usage: node scripts/check-exam-recovery.cjs [baseUrl]   (CH = Chromium path, optional)
+// Usage: node scripts/check-exam-recovery.cjs [baseUrl] [--clock-only]   (CH = Chromium path, optional)
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 
@@ -87,21 +87,88 @@ async function run(browser,base,track,width){
     await other.getByText(/esta versión no puede leer/).waitFor();
     assert.equal(await other.getByRole('button',{name:/Sprint/}).isDisabled(),true);
     assert.equal(await other.evaluate(k=>localStorage.getItem(k),'alertopolis:exam:v1:'+track),'{"v":99}');
-    other.on('dialog',d=>d.accept());
-    await other.getByRole('button',{name:/Descartar intento/}).click();
+    const discard=other.getByRole('button',{name:'Descartar intento',exact:true});
+    const confirmation=other.getByRole('dialog',{name:'¿Descartar este intento?'});
+    await discard.press('Enter');
+    await confirmation.waitFor();
+    assert.equal(await other.locator(':focus').innerText(),'Conservar intento');
+    await other.keyboard.press('Escape');
+    await confirmation.waitFor({state:'hidden'});
+    assert.ok(await discard.evaluate(el=>document.activeElement===el));
+    assert.equal(await other.evaluate(k=>localStorage.getItem(k),'alertopolis:exam:v1:'+track),'{"v":99}');
+    await discard.press('Enter');
+    await confirmation.getByRole('button',{name:'Conservar intento'}).press('Enter');
+    await confirmation.waitFor({state:'hidden'});
+    assert.ok(await discard.evaluate(el=>document.activeElement===el));
+    assert.equal(await other.evaluate(k=>localStorage.getItem(k),'alertopolis:exam:v1:'+track),'{"v":99}');
+    await discard.press('Enter');
+    await confirmation.getByRole('button',{name:'Confirmar descarte'}).press('Enter');
     await other.waitForFunction(k=>localStorage.getItem(k)===null,'alertopolis:exam:v1:'+track);
     assert.equal(await other.getByRole('button',{name:/Sprint/}).isDisabled(),false);
+    await other.locator('button:focus').filter({hasText:'Sprint'}).waitFor();
     assert.equal((await state(other)).exams.length,1);
     await fits(other);
     console.log(track,width,'reloaded, moved to a second tab, expired, graded once');
   }finally{await context.close()}
 }
+// The dashboard and exam page observe the same paused deadline. Simulate a
+// restored background tab, two minute boundaries and cross-tab completion.
+async function pausedViews(browser,base,track){
+  const context=await browser.newContext({viewport:{width:390,height:800}});
+  try{
+    await context.addInitScript(track=>{
+      if(!localStorage.getItem('intelforge-v1'))
+        localStorage.setItem('intelforge-v1',JSON.stringify({version:4,state:{track}}));
+    },track);
+    const exam=await context.newPage(), dashboard=await context.newPage();
+    // One Playwright clock per context, shared by both pages.
+    await exam.clock.install({time:new Date('2026-01-15T12:00:00Z')});
+    await exam.goto(base+'#/exam');
+    await exam.getByRole('button',{name:/Sprint/}).click();
+    await answer(exam,1);
+    const original=await draft(exam,track);
+    await exam.reload();
+    const panel=exam.locator('[data-paused-exam]');
+    await panel.waitFor();
+    await dashboard.goto(base);
+    const summary=dashboard.locator('[data-study-summary]');
+    await dashboard.locator('[data-study-primary="exam-resume"]').waitFor();
+    assert.match(await panel.innerText(),/1 de \d+ preguntas respondidas/);
+    assert.equal((await state(exam)).exams.length,0);
+    const now=await exam.evaluate(()=>Date.now());
+    await exam.clock.pauseAt(new Date(now+10_000));
+    await exam.clock.setSystemTime(new Date(original.deadline-60_001));
+    for(const page of [exam,dashboard])
+      await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    await exam.waitForFunction(()=>document.querySelector('[data-paused-exam]')?.textContent.includes('Quedan unos 2 min'),undefined,{polling:100,timeout:10000});
+    await dashboard.waitForFunction(()=>document.querySelector('[data-study-summary]')?.textContent.includes('unos 2 min'),undefined,{polling:100,timeout:10000});
+    await exam.clock.runFor(1);
+    await exam.waitForFunction(()=>document.querySelector('[data-paused-exam]')?.textContent.includes('Quedan unos 1 min'),undefined,{polling:100,timeout:10000});
+    assert.match(await summary.innerText(),/unos 1 min/);
+    await exam.clock.runFor(60_000);
+    await exam.getByRole('button',{name:'Corregir y ver el resultado'}).waitFor();
+    await dashboard.getByRole('link',{name:/Corregir y ver el resultado/}).first().waitFor();
+    assert.equal((await draft(exam,track)).deadline,original.deadline);
+    assert.equal((await state(exam)).exams.length,0);
+    // Neither paused timer grades; correction is a conscious action.
+    await exam.clock.resume();
+    await exam.getByRole('button',{name:'Corregir y ver el resultado'}).click();
+    await exam.locator('[data-quiz-result]').waitFor();
+    assert.equal((await state(exam)).exams.length,1);
+    assert.equal(await draft(exam,track),null);
+    await dashboard.locator('[data-study-primary="exam-resume"]').waitFor({state:'detached'});
+    console.log(track,'both paused views 2→1→correction, no early grading, cross-tab cleanup');
+  }finally{await context.close()}
+}
 (async()=>{
-  const server=process.argv[2]?null:await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
+  const baseArg=process.argv.slice(2).find(arg=>!arg.startsWith('--'));
+  const server=baseArg?null:await (await import('vite')).preview({preview:{host:'127.0.0.1'}});
   const browser=await chromium.launch({executablePath:process.env.CH});
   try{
-    for(const width of [320,390,1366])
-      for(const track of ['opo','gcti'])
-        await run(browser,process.argv[2]||server.resolvedUrls.local[0],track,width);
+    const base=baseArg||server.resolvedUrls.local[0];
+    if(!process.argv.includes('--clock-only'))
+      for(const width of [320,390,1366])
+        for(const track of ['opo','gcti']) await run(browser,base,track,width);
+    for(const track of ['opo','gcti']) await pausedViews(browser,base,track);
   }finally{await browser.close();server?.httpServer.close()}
 })();

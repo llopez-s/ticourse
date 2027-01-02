@@ -187,7 +187,13 @@ export function fraction(task: Activity, a?: Answer) {
   return total / task.rows.length;
 }
 
-export const points = (task: Activity, a?: Answer) => fraction(task, a) * (10 * weight(task.kind));
+/** Shared weighted score: callers that also need the raw portion never grade it twice. */
+export function activityScore(task: Activity, a?: Answer) {
+  const portion = fraction(task, a);
+  const maximum = 10 * weight(task.kind);
+  return { earned: portion * maximum, maximum, portion };
+}
+export const points = (task: Activity, a?: Answer) => activityScore(task, a).earned;
 /** Compare raw values, tolerating only accumulated floating-point error. */
 export const passes = (earned: number, max: number) => max > 0 && earned + 1e-10 >= max * 0.7;
 /** Keep the shared profile's pass threshold aligned with the actual ACTIC grading.

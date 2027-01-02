@@ -1,6 +1,6 @@
 import { DISTRICTS } from '../../data/actic/curriculum';
 import type { ExamDraft, Finished, Form } from './book';
-import { bankOf, finish, grade, interact, MAX_POINTS, type Bank, type Interaction } from './exam';
+import { bankOf, finish, interact, MAX_POINTS, type grade, type Bank, type Interaction } from './exam';
 import { fullySolved, grantProven } from './credits';
 import { register, write } from './progress';
 import { useStore } from '../store';
@@ -41,11 +41,11 @@ export function dispatchExam(bank: Bank, visible: ExamDraft, event: Interaction,
     if (!b.active || b.active !== visible) return b;
     const { draft, end } = interact(bank, b.active, event, now);
     if (!end) return draft === b.active ? b : { ...b, active: draft };
-    const next = finish(b, bank, draft, end, now);
-    if (next === b) return b;
-    const grading = grade(bank, draft);
+    const completion = finish(b, bank, draft, end, now);
+    if (!completion) return b;
+    const { book: next, finished, grading } = completion;
     summary = sharedResult(draft, grading);
-    result = next.history.at(-1);
+    result = finished;
     // Opening and leaving an empty form provides no evidence of ability.
     if (grading.blank === draft.ids.length) return next;
     // Keep only the objective and error magnitude in the learning planner.

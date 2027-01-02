@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  PLAN_MINUTES, buildPlan, pausedExamClock, readPlanPrefs, writePlanPrefs,
+  PLAN_MINUTES, buildPlan, readPlanPrefs, writePlanPrefs,
   type PlanKind, type PlanMinutes, type PlanSignals,
 } from '../lib/studyPlan';
 import type { TrackId } from '../lib/types';
 import { EXAM_DRAFT_PREFIX, readExamDraft } from '../lib/examDraft';
+import { pausedExamClock, watchPausedExamClock } from '../lib/examDraftClock';
 
 function readClock(track: TrackId, generation: number) {
   return pausedExamClock(track === 'secplus' ? null : readExamDraft(track), generation, Date.now());
@@ -32,28 +33,11 @@ export default function StudySession({ track, generation, signals, className = '
   const examPaused = clock.track === track && clock.generation === generation ? clock.paused : undefined;
   useEffect(() => {
     if (track === 'secplus') return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    function refresh() {
-      clearTimeout(timer);
+    return watchPausedExamClock(() => {
       const next = readClock(track, generation);
       setClock({ track, generation, ...next });
-      if (next.refreshIn !== null) timer = setTimeout(refresh, next.refreshIn);
-    }
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === EXAM_DRAFT_PREFIX + track) refresh();
-    };
-    refresh();
-    // A suspended/backgrounded tab may have skipped its scheduled tick.
-    document.addEventListener('visibilitychange', refresh);
-    window.addEventListener('pageshow', refresh);
-    // Another tab can resume, finish, discard or create an attempt.
-    window.addEventListener('storage', onStorage);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('visibilitychange', refresh);
-      window.removeEventListener('pageshow', refresh);
-      window.removeEventListener('storage', onStorage);
-    };
+      return next.refreshIn;
+    }, EXAM_DRAFT_PREFIX + track);
   }, [track, generation]);
   const plan = useMemo(
     () => buildPlan({ ...signals, examPaused, budget: prefs.minutes, examPrep, skipped }),

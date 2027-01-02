@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { bankOf, draw, startDraft, interact, endAt, grade, finish, MAX_POINTS, type Bank } from './exam';
+import { createHash } from 'node:crypto';
+import { bankOf, completeSet, draw, startDraft, interact, endAt, grade, finish, MAX_POINTS, type Bank } from './exam';
 import { emptyAnswer, tryStep, passes, passAlignedPercentage, type Activity } from './assessment';
 import { initialBook, validBook, validClosedBook, type ActicBook, type ExamDraft, type Finished } from './book';
 import sample from '../../data/actic/exams/examA';
@@ -26,10 +27,13 @@ describe('Temporitzador i registre', () => {
     d = interact(bank, d, { type: 'edit', answer: emptyAnswer() }, 6000).draft;
     const event = interact(bank, JSON.parse(JSON.stringify(d)), { type: 'finish' }, endAt(d));
     expect(event.end).toBe('timeout');
-    const result = finish({ ...initialBook(), active: d }, bank, event.draft, event.end!, endAt(d) + 99999);
-    expect(result.history[0].points).toBe(8);
-    expect(result.history[0].closed).toBe(endAt(d));
-    expect(finish(result, bank, d, 'manual', 7000)).toBe(result);
+    const completion = finish({ ...initialBook(), active: d }, bank, event.draft, event.end!, endAt(d) + 99999)!;
+    const { book: result, finished, grading } = completion;
+    expect(result.history[0]).toBe(finished);
+    expect(finished.points).toBe(8);
+    expect(finished.points).toBe(grading.earned);
+    expect(finished.closed).toBe(endAt(d));
+    expect(finish(result, bank, d, 'manual', 7000)).toBeNull();
     expect(validClosedBook(result)).toBe(true);
   });
   it('conserva intents de simulació, marca, ordre i límit ampliat', () => {
@@ -81,7 +85,7 @@ describe('Temporitzador i registre', () => {
       expect(pick.repeated).toBe(0);
       const d = startDraft(bank, form, history, seed, 100, 1000)!;
       expect(d.ids).toEqual(pick.ids);
-      history.push(finish({ ...initialBook(), active: d }, bank, d, 'manual', 1200).history[0]);
+      history.push(finish({ ...initialBook(), active: d }, bank, d, 'manual', 1200)!.finished);
     }
     expect(new Set(history.flatMap((h) => h.ids)).size).toBe(300);
     expect(draw(bank, 'extra', history, 'nou')?.repeated).toBe(60);
@@ -91,6 +95,19 @@ describe('Temporitzador i registre', () => {
     expect(draw(short, 'extra', [], 'nou')).toBeNull();
     delete short['A-2'];
     expect(startDraft(short, 'A', [], 'a', 100, 1)).toBeNull();
+  });
+
+  it('manté l’ordre exacte de la selecció sembrada i rebutja quotes mal classificades', () => {
+    // Frozen from the pre-refactor draw: grouping by quota must preserve the
+    // original globally shuffled order, including ties in the unseen pool.
+    const selected = draw(bank, 'extra', [], 'snapshot-20261229')!;
+    expect(selected.repeated).toBe(0);
+    expect(createHash('sha256').update(selected.ids.join('|')).digest('hex')).toBe('b0fd2656cbcedfd1ef9e1a938bc13a2d8bfcd1783d136033794b36a003667220');
+    const badArea = { ...bank, 'X-31': { ...bank['X-31'], indicator: '9.1.1' } };
+    const badFormat = { ...bank, 'X-31': { ...bank['X-31'], kind: 'single' as const } };
+    expect(draw(badArea, 'extra', [], 'bad')).toBeNull();
+    expect(draw(badFormat, 'extra', [], 'bad')).toBeNull();
+    expect(completeSet(bank, 'extra', [...selected.ids.slice(0, -1), selected.ids[0]])).toBe(false);
   });
 
   it('conserva l’aprovat exacte al 70 % en el resultat del perfil', () => {

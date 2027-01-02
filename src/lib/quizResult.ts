@@ -17,6 +17,13 @@ export interface QuizResult {
   review: { q: Question; chosen: number; ok: boolean; confirmed?: Confirmation }[];
 }
 
+/** Complete the review without penalising questions not reached by the deadline.
+ * Retain confirmed answers (including explicit blanks) in their original order. */
+export function completeQuizReview(questions: Question[], rev: QuizResult['review']): QuizResult['review'] {
+  const answeredIds = new Set(rev.map((r) => r.q.id));
+  return [...rev, ...questions.filter((q) => !answeredIds.has(q.id)).map((q) => ({ q, chosen: -1, ok: false }))];
+}
+
 export function buildQuizResult(rev: QuizResult['review'], total: number, penalty?: number): QuizResult {
   const domains: QuizResult['domains'] = {};
   let streak = 0;

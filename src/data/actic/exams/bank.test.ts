@@ -120,7 +120,7 @@ describe('Banc reservat de l’ACTIC avançat', () => {
       const totals = grade(bank, d);
       expect(totals.earned).toEqual(570);
       expect(totals.sections.map((s) => s.earned)).toEqual([114, 114, 114, 114, 114]);
-      book = finish({ ...book, active: d }, bank, d, 'validated', ++time);
+      book = finish({ ...book, active: d }, bank, d, 'validated', ++time)!.book;
       expect(validBook(JSON.parse(JSON.stringify(book)))).toBe(true);
     }
     expect(new Set(book.history.flatMap((h) => h.ids)).size).toBe(300);

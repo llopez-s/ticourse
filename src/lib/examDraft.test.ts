@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, clearExamDraft, discardExamDraft, finishExamDraft, ownsExamDraft, readExamDraft,
+  EXAM_DRAFT_PREFIX, checkExamDraft, claimExamDraft, clearExamDraft, confirmExamDiscard, discardExamDraft, finishExamDraft, ownsExamDraft, readExamDraft,
   saveExamDraft, type ExamDraft,
 } from './examDraft';
 import { signature } from './notebook';
@@ -127,6 +127,24 @@ describe('exam draft', () => {
     expect(clearExamDraft('opo', store)).toBe(true);
     expect(ownsExamDraft('opo', taken.seed, 'tab-b', store)).toBe(false);
     expect(saveExamDraft({ ...taken, answers: [] }, store)).toBe('taken');
+    expect(readExamDraft('opo', store)).toEqual({ status: 'none' });
+  });
+
+  it('invalidates an explicit discard after a cross-tab change even when local storage still shows the old bytes', () => {
+    const store = memory();
+    saveExamDraft(draft({ fresh: true }), store);
+    const expected = readExamDraft('opo', store);
+    const once = { expected, generation: 0, storageRevision: 4 };
+    const raw = store.data.get(EXAM_DRAFT_PREFIX + 'opo');
+    expect(confirmExamDiscard('opo', once, 0, 5, store)).toBe('changed');
+    expect(confirmExamDiscard('opo', once, 1, 4, store)).toBe('changed');
+    expect(store.data.get(EXAM_DRAFT_PREFIX + 'opo')).toBe(raw);
+    // The exact re-read still protects a newer row if the storage event has
+    // not arrived yet, and a fresh unchanged intent still clears normally.
+    saveExamDraft(draft({ answers: [{ chosen: 2, time: 2000, day: '2026-01-15' }] }), store);
+    expect(confirmExamDiscard('opo', once, 0, 4, store)).toBe('changed');
+    const fresh = { expected: readExamDraft('opo', store), generation: 0, storageRevision: 5 };
+    expect(confirmExamDiscard('opo', fresh, 0, 5, store)).toBe('cleared');
     expect(readExamDraft('opo', store)).toEqual({ status: 'none' });
   });
 

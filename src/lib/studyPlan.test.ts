@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, pausedExamClock, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
+import { PLAN_MINUTES, PLAN_PREFS_KEY, buildPlan, readPlanPrefs, writePlanPrefs, type PlanSignals } from './studyPlan';
+import { pausedExamClock } from './examDraftClock';
 import { cardsForSession, plannedCardSession } from './srs';
 import { plannedReview } from './notebook';
 import type { ExamDraft, ExamDraftRead } from './examDraft';

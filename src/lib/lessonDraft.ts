@@ -1,15 +1,9 @@
-import type { Conf, Question } from './types';
-import { matchesRevision, signature, type Confirmation } from './notebook';
+import type { Question } from './types';
+import { matchesRevision, signature } from './notebook';
 import { shuffle } from './util';
+import type { QuizStep } from './quizStep';
 
-export interface QuizStep {
-  idx: number;
-  chosen: number | null;
-  conf: Conf;
-  submitted: boolean;
-  review: { q: Question; chosen: number; ok: boolean; confirmed?: Confirmation }[];
-  combo: number;
-}
+export type { QuizStep } from './quizStep';
 
 const valid = (q: Question, i: number) => Number.isInteger(i) && i >= 0 && i < q.choices.length;
 

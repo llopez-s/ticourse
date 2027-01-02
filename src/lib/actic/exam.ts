@@ -6,10 +6,8 @@ import {
   FORMATS,
   emptyAnswer,
   filled,
-  points,
   readyToValidate,
-  weight,
-  fraction,
+  activityScore,
 } from './assessment';
 import { shuffle } from '../util';
 
@@ -28,33 +26,41 @@ export function bankOf(prefix: string, items: readonly Activity[]): Bank {
 export function fits(id: string, form: Form) {
   return form === 'extra' ? /^[XYZ]-/.test(id) : id.startsWith(form + '-');
 }
-function hasQuotas(bank: Bank, ids: string[], copies: number) {
-  if (ids.length !== copies * TOTAL || new Set(ids).size !== ids.length || ids.some((id) => !bank[id]))
-    return false;
-  return areas.every((area) =>
-    FORMATS.every(
-      (kind) =>
-        ids.filter((id) => bank[id].indicator.startsWith(area + '.') && bank[id].kind === kind).length ===
-        copies * quota(kind),
-    ),
-  );
+const bucketKey = (area: number, kind: Format) => area + ':' + kind;
+
+// Validation and selection share one ordered partition. Each exercise belongs
+// to exactly one area/format; no repeated scans or substitution across quotas.
+function quotaBuckets(bank: Bank, ids: string[], copies: number) {
+  if (ids.length !== copies * TOTAL || new Set(ids).size !== ids.length) return null;
+  const buckets = new Map<string, string[]>();
+  for (const id of ids) {
+    const task = bank[id];
+    const area = task && areas.find((n) => task.indicator.startsWith(n + '.'));
+    if (!area || !FORMATS.includes(task.kind)) return null;
+    const key = bucketKey(area, task.kind);
+    const part = buckets.get(key);
+    if (part) part.push(id);
+    else buckets.set(key, [id]);
+  }
+  return areas.every((area) => FORMATS.every((kind) =>
+    buckets.get(bucketKey(area, kind))?.length === copies * quota(kind),
+  )) ? buckets : null;
 }
 export function completeSet(bank: Bank, form: Form, ids: string[]) {
-  return ids.every((id) => fits(id, form)) && hasQuotas(bank, ids, 1);
+  return ids.every((id) => fits(id, form)) && quotaBuckets(bank, ids, 1) !== null;
 }
 export function draw(bank: Bank, form: Form, history: readonly Finished[], seed: string) {
   const available = Object.keys(bank).filter((id) => fits(id, form));
-  if (!hasQuotas(bank, available, form === 'extra' ? 3 : 1)) return null;
+  const copies = form === 'extra' ? 3 : 1;
+  if (available.length !== copies * TOTAL) return null;
   const seen = new Map<string, number>();
   history.forEach((result, i) => result.ids.forEach((id) => seen.set(id, i + 1)));
   const items = shuffle(available, seed + '-pool').sort((a, b) => (seen.get(a) ?? 0) - (seen.get(b) ?? 0));
+  const buckets = quotaBuckets(bank, items, copies);
+  if (!buckets) return null;
   const ids = shuffle(
     areas.flatMap((area) =>
-      FORMATS.flatMap((kind) =>
-        items
-          .filter((id) => bank[id].kind === kind && bank[id].indicator.startsWith(area + '.'))
-          .slice(0, quota(kind)),
-      ),
+      FORMATS.flatMap((kind) => buckets.get(bucketKey(area, kind))!.slice(0, quota(kind))),
     ),
     seed + '-order',
   );
@@ -147,9 +153,7 @@ export function grade(bank: Bank, d: ExamCore) {
       task,
       answer: a,
       area: Number(task.indicator[0]),
-      earned: points(task, a),
-      maximum: 10 * weight(task.kind),
-      portion: fraction(task, a),
+      ...activityScore(task, a),
       blank: !filled(a),
     };
   });
@@ -172,15 +176,19 @@ export function grade(bank: Bank, d: ExamCore) {
     perfect: results.filter((r) => r.portion === 1).length,
   };
 }
-export function finish(b: ActicBook, bank: Bank, d: ExamDraft, end: Finished['end'], now: number): ActicBook {
-  if (b.active?.id !== d.id || b.history.some((h) => h.id === d.id)) return b;
+/** One graded closure feeds the saved history and its shared summary/evidence.
+ * Returning no transition leaves an already closed or different attempt intact. */
+export function finish(b: ActicBook, bank: Bank, d: ExamDraft, end: Finished['end'], now: number) {
+  if (b.active?.id !== d.id || b.history.some((h) => h.id === d.id)) return null;
+  const grading = grade(bank, d);
   const { cursor: _cursor, edit: _edit, validated: _validated, flagged: _flagged, ...core } = d;
   const { active: _active, ...rest } = b;
   const finished: Finished = {
     ...core,
     end,
     closed: Math.max(d.started, Math.min(now, endAt(d))),
-    points: grade(bank, d).earned,
+    points: grading.earned,
   };
-  return { ...rest, history: [...rest.history, finished] };
+  const book: ActicBook = { ...rest, history: [...rest.history, finished] };
+  return { book, finished, grading };
 }

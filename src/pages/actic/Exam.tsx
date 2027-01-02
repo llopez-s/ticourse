@@ -78,7 +78,10 @@ export default function Exam() {
     setSeed(Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
     setChosen(value);
   };
-  if (activeBankProblem()) {
+  const saved = b.active ?? past;
+  const prepared = form && bank && !saved && !failed ? draw(bank, form, b.history, seed) : null;
+  const bankProblem = form && (failed || (bank && (saved ? !completeSet(bank, form, saved.ids) : !prepared)));
+  if (bankProblem) {
     return (
       <div className="ac-stack ac-page">
         <h1>Simulacres</h1>
@@ -114,13 +117,6 @@ export default function Exam() {
       </div>
     );
   }
-  function activeBankProblem() {
-    if (!form) return false;
-    if (failed) return true;
-    if (!bank) return false;
-    const saved = b.active ?? past;
-    return saved ? !completeSet(bank, form, saved.ids) : !draw(bank, form, b.history, seed);
-  }
   if (form && !bank)
     return (
       <div className="ac-stack">
@@ -152,8 +148,8 @@ export default function Exam() {
       />
     );
   if (past && bank) return <Results result={past} bank={bank} close={close} />;
-  if (chosen && bank) {
-    const next = draw(bank, chosen, b.history, seed)!;
+  if (chosen && bank && prepared) {
+    const next = prepared;
     return (
       <div className="ac-stack ac-page">
         <button type="button" className="ac-link" onClick={close}>

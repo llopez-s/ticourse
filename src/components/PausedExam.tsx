@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { sampleScope, type ExamScope } from '../data/examSample';
 import { checkExamDraft, type ExamDraft, type ExamDraftCheck, type ExamDraftRead } from '../lib/examDraft';
+import { pausedExamClock, watchPausedExamClock } from '../lib/examDraftClock';
 import { Panel } from './Bits';
 
 const action = 'min-h-11 rounded-lg px-4 py-2 text-sm font-semibold';
@@ -18,23 +19,12 @@ export default function PausedExam({ track, stored, generation, onResume, onDisc
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!draft) return;
-    let timer: ReturnType<typeof setTimeout>;
-    function refresh() {
-      clearTimeout(timer);
+    return watchPausedExamClock(() => {
       const current = Date.now();
       setNow(current);
-      const left = draft!.deadline - current;
-      if (left > 0) timer = setTimeout(refresh, (left - 1) % 60_000 + 1);
-    }
-    refresh();
-    document.addEventListener('visibilitychange', refresh);
-    window.addEventListener('pageshow', refresh);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('visibilitychange', refresh);
-      window.removeEventListener('pageshow', refresh);
-    };
-  }, [draft]);
+      return pausedExamClock(stored, generation, current).refreshIn;
+    });
+  }, [draft, stored, generation]);
   const expiredAt = draft && now >= draft.deadline ? draft.deadline : 0;
   const check = useMemo(
     () => draft && checkExamDraft(draft, sampleScope(track, draft.n, draft.seed), generation, expiredAt),
@@ -82,7 +72,7 @@ export default function PausedExam({ track, stored, generation, onResume, onDisc
   }
   const answered = check.review.length;
   const expired = check.state === 'expired';
-  const minutesLeft = Math.max(1, Math.ceil((draft.deadline - now) / 60_000));
+  const minutesLeft = Math.max(1, pausedExamClock(stored, generation, now).paused?.minutesLeft ?? 0);
   return (
     <Panel className="mb-4 border-cyan-500/50">
       <h2 className="text-sm font-bold text-slate-100">

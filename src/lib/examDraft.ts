@@ -214,6 +214,22 @@ export function discardExamDraft(track: TrackId, expected: ExamDraftRead, store:
   return clearExamDraft(track, store) ? 'cleared' : 'failed';
 }
 
+/** An explicit discard must refer to the displayed draft and profile. Track
+ * observed cross-tab changes too: a browser's localStorage view may lag. */
+export interface ExamDiscardIntent {
+  expected: ExamDraftRead;
+  generation: number;
+  storageRevision: number;
+}
+
+export function confirmExamDiscard(
+  track: TrackId, intent: ExamDiscardIntent, generation: number, storageRevision: number,
+  store: Store | null = storage(),
+): ExamDraftClear {
+  if (intent.generation !== generation || intent.storageRevision !== storageRevision) return 'changed';
+  return discardExamDraft(track, intent.expected, store);
+}
+
 /** A grade may proceed only after this tab's persisted attempt was removed.
  * A storage failure is distinguishable from another tab taking ownership. */
 export function finishExamDraft(track: TrackId, seed: string, tab: string, store: Store | null = storage()): ExamDraftClear {

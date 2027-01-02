@@ -13,8 +13,8 @@ import type { ExamScope } from '../data/examSample';
 import type { QuizStep } from '../lib/lessonDraft';
 import { signature } from '../lib/notebook';
 import {
-  EXAM_DRAFT_PREFIX, claimExamDraft, discardExamDraft, finishExamDraft, newTabId, readExamDraft,
-  saveExamDraft, type ExamDraft, type ExamDraftCheck, type ExamDraftRead,
+  EXAM_DRAFT_PREFIX, claimExamDraft, confirmExamDiscard, discardExamDraft, finishExamDraft, newTabId, readExamDraft,
+  saveExamDraft, type ExamDiscardIntent, type ExamDraftClear, type ExamDraft, type ExamDraftCheck, type ExamDraftRead,
 } from '../lib/examDraft';
 
 type Config = { n: number; minutes: number };
@@ -63,6 +63,10 @@ function Exam({ track }: { track: ExamScope }) {
   // Set once the attempt has reached local storage; until then leaving still loses it.
   const [persisted, setPersisted] = useState(false);
   const created = useRef(false);
+  const draftRevision = useRef(0);
+  const discardDialog = useRef<HTMLDialogElement>(null);
+  const sprintButton = useRef<HTMLButtonElement>(null);
+  const [discardIntent, setDiscardIntent] = useState<ExamDiscardIntent | null>(null);
   const config = active?.config ?? null;
 
   const location = useLocation();
@@ -80,6 +84,7 @@ function Exam({ track }: { track: ExamScope }) {
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== null && event.key !== EXAM_DRAFT_PREFIX + track.id) return;
+      draftRevision.current++;
       const now = readExamDraft(track.id);
       setStored(now);
       if (created.current && (now.status === 'unavailable' || now.status === 'unreadable')) {
@@ -192,15 +197,32 @@ function Exam({ track }: { track: ExamScope }) {
     });
   }
 
-  const removeDisplayed = useCallback((expected: ExamDraftRead) => {
-    const result = discardExamDraft(track.id, expected);
+  const showDiscardResult = useCallback((result: ExamDraftClear) => {
     if (result !== 'failed') setStored(readExamDraft(track.id));
     setNotice(result === 'cleared' ? null : result === 'changed' ? 'discard-changed' : 'discard-failed');
   }, [track.id]);
 
+  const removeDisplayed = useCallback((expected: ExamDraftRead) => {
+    showDiscardResult(discardExamDraft(track.id, expected));
+  }, [track.id, showDiscardResult]);
+
   function discard() {
-    if (!window.confirm('¿Descartar este intento? Se borrarán sus respuestas y no se guardará ninguna nota.')) return;
-    removeDisplayed(stored);
+    // Do not block the browser's event loop with window.confirm: another tab
+    // can confirm an answer while it is open and our storage view may lag.
+    setDiscardIntent({ expected: stored, generation, storageRevision: draftRevision.current });
+    discardDialog.current?.showModal();
+  }
+
+  function confirmDiscard() {
+    if (!discardIntent || !discardDialog.current?.open) return;
+    discardDialog.current.close();
+    const result = confirmExamDiscard(
+      track.id, discardIntent, useStore.getState().resetGeneration, draftRevision.current,
+    );
+    showDiscardResult(result);
+    // The trigger disappears after a successful discard. Otherwise the native
+    // dialog restores focus to the still-visible confirmation trigger.
+    if (result === 'cleared') requestAnimationFrame(() => sprintButton.current?.focus());
   }
 
   if (config && questions.length === 0) {
@@ -335,6 +357,18 @@ function Exam({ track }: { track: ExamScope }) {
         track={track} stored={stored} generation={generation}
         onResume={resume} onDiscard={discard} onClearStale={removeDisplayed}
       />
+      <dialog ref={discardDialog} onClose={() => setDiscardIntent(null)}
+        aria-labelledby="discard-exam-title" aria-describedby="discard-exam-description"
+        className="fixed inset-0 m-auto w-11/12 max-w-md rounded-xl border border-ink-600 bg-ink-900 p-5 text-slate-200 shadow-xl backdrop:bg-black/70">
+        <h2 id="discard-exam-title" className="font-bold">¿Descartar este intento?</h2>
+        <p id="discard-exam-description" className="mt-2 text-sm">Se borrarán sus respuestas y no se guardará ninguna nota.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className="min-h-11 rounded-lg border border-ink-600 px-4 py-2 text-sm font-semibold"
+            onClick={() => discardDialog.current?.close()}>Conservar intento</button>
+          <button type="button" className="min-h-11 rounded-lg border border-rose-400 px-4 py-2 text-sm font-semibold text-rose-200 disabled:opacity-50"
+            disabled={!discardIntent} onClick={confirmDiscard}>Confirmar descarte</button>
+        </div>
+      </dialog>
       <p id="exam-interruption" className="mb-4 border-l-2 border-amber-400 pl-3 text-sm leading-relaxed text-slate-200">
         <strong>El reloj es tiempo real.</strong> Si recargas, cierras la pestaña o cambias de itinerario,
         el intento se conserva en este navegador con sus respuestas y podrás continuarlo, pero el tiempo
@@ -342,6 +376,7 @@ function Exam({ track }: { track: ExamScope }) {
       </p>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         <button
+          ref={sprintButton}
           aria-describedby="exam-interruption"
           disabled={stored.status === 'ok' || stored.status === 'unreadable'}
           onClick={() => start(track.exam.sprint)}
